@@ -1,6 +1,6 @@
 import { Abilities, CharacterEffects, Traits } from '@simulacrum/ruleset'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
-import * as ActionTypes from '@simulacrum/ruleset-dnd4e/action-type'
+import * as ActionClasses from '@simulacrum/ruleset-dnd4e/action-class'
 import {
   AtWillPower,
   AttackPower,
@@ -32,7 +32,7 @@ export const CommandersStrike = Abilities.defineAbility('warlord/power/commander
       "**Warlord Attack 1**\n\n**At-Will** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** An ally of your choice makes a melee basic attack against the target\n\n**Hit:** Ally's basic attack damage + your Intelligence modifier."
     ),
   ],
-  actions: [{ name: "Commander's Strike", action: ActionTypes.StandardAction }],
+  actions: [{ name: "Commander's Strike", action: ActionClasses.StandardAction }],
 })
 
 export const FuriousSmash = Abilities.defineAbility('warlord/power/furious-smash', {
@@ -47,7 +47,7 @@ export const FuriousSmash = Abilities.defineAbility('warlord/power/furious-smash
       '**Warlord Attack 1**\n\n**At-Will** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. Fortitude\n\n**Hit:** Deal damage equal to your Strength modifier, and then choose one ally adjacent to either you or the target. This ally applies your Charisma modifier as a power bonus to the attack roll and the damage roll on his or her next attack against the target. If the ally does not attack the target by the end of his or her next turn, the bonus is lost.'
     ),
   ],
-  actions: [{ name: 'Furious Smash', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Furious Smash', action: ActionClasses.StandardAction }],
 })
 
 export const VipersStrike = Abilities.defineAbility('warlord/power/vipers-strike', {
@@ -61,7 +61,7 @@ export const VipersStrike = Abilities.defineAbility('warlord/power/vipers-strike
       '**Warlord Attack 1**\n\n**At-Will** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 1[W] + Strength modifier damage.\n\nIncrease damage to 2[W] + Strength modifier at 21st level.\n\n**Effect:** If the target shifts before the start of your next turn, it provokes an opportunity attack from an ally of your choice.'
     ),
   ],
-  actions: [{ name: "Viper's Strike", action: ActionTypes.StandardAction }],
+  actions: [{ name: "Viper's Strike", action: ActionClasses.StandardAction }],
 })
 
 export const WolfPackTactics = Abilities.defineAbility('warlord/power/wolf-pack-tactics', {
@@ -75,7 +75,7 @@ export const WolfPackTactics = Abilities.defineAbility('warlord/power/wolf-pack-
       '**Warlord Attack 1**\n\n**At-Will** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Special:** Before you attack, you let one ally adjacent to either you or the target shift 1 square as a free action.\n\n**Attack:** Strength vs. AC\n\n**Hit:** 1[W] + Strength modifier damage.\n\nIncrease damage to 2[W] + Strength modifier at 21st level.'
     ),
   ],
-  actions: [{ name: 'Wolf Pack Tactics', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Wolf Pack Tactics', action: ActionClasses.StandardAction }],
 })
 
 export const GuardingAttack = Abilities.defineAbility('warlord/power/guarding-attack', {
@@ -90,7 +90,7 @@ export const GuardingAttack = Abilities.defineAbility('warlord/power/guarding-at
       "**Warlord Attack 1**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage. Until the end of your next turn, one ally adjacent to either you or the target gains a +2 power bonus to AC against the target's attacks.\n\n**Inspiring Presence:** The power bonus to AC equals 1 + your Charisma modifier."
     ),
   ],
-  actions: [{ name: 'Guarding Attack', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Guarding Attack', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -106,7 +106,7 @@ export const HammerAndAnvil = Abilities.defineAbility('warlord/power/hammer-and-
       '**Warlord Attack 1**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. Reflex\n\n**Hit:** 1[W] + Strength modifier damage. One ally adjacent to the target makes a melee basic attack against it as a free action. The ally adds your Charisma modifier to the damage.'
     ),
   ],
-  actions: [{ name: 'Hammer and Anvil', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Hammer and Anvil', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -122,7 +122,7 @@ export const LeafOnTheWind = Abilities.defineAbility('warlord/power/leaf-on-the-
       '**Warlord Attack 1**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage. You or an ally adjacent to the target swaps places with the target.'
     ),
   ],
-  actions: [{ name: 'Leaf on the Wind', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Leaf on the Wind', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -138,7 +138,7 @@ export const WarlordsFavor = Abilities.defineAbility('warlord/power/warlords-fav
       '**Warlord Attack 1**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage. One ally within 5 squares of you gains a +2 power bonus to attack rolls against the target until the end of your next turn.\n\n**Tactical Presence:** The bonus to attack rolls that you grant equals 1 + your Intelligence modifier.'
     ),
   ],
-  actions: [{ name: "Warlord's Favor", action: ActionTypes.StandardAction }],
+  actions: [{ name: "Warlord's Favor", action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -154,7 +154,7 @@ export const BastionOfDefense = Abilities.defineAbility('warlord/power/bastion-o
       '**Warlord Attack 1**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 3[W] + Strength modifier damage. Allies within 5 squares of you gain a +1 power bonus to all defenses until the end of the encounter.\n\n**Effect:** Allies within 5 squares of you gain temporary hit points equal to 5 + your Charisma modifier.'
     ),
   ],
-  actions: [{ name: 'Bastion of Defense', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Bastion of Defense', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -170,7 +170,7 @@ export const LeadTheAttack = Abilities.defineAbility('warlord/power/lead-the-att
       '**Warlord Attack 1**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 3[W] + Strength modifier damage. Until the end of the encounter, you and each ally within 5 squares of you gain a power bonus to attack rolls against the target equal to 1 + your Intelligence modifier.\n\n**Miss:** Until the end of the encounter, you and each ally within 5 squares of you gain a +1 power bonus to attack rolls against the target.'
     ),
   ],
-  actions: [{ name: 'Lead the Attack', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Lead the Attack', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -186,7 +186,7 @@ export const PinTheFoe = Abilities.defineAbility('warlord/power/pin-the-foe', {
       '**Warlord Attack 1**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 3[W] + Strength modifier damage.\n\n**Effect:** Until the end of the encounter, the target cannot shift if at least two of your allies (or you and one ally) are adjacent to it.'
     ),
   ],
-  actions: [{ name: 'Pin the Foe', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Pin the Foe', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -203,7 +203,7 @@ export const WhiteRavenOnslaught = Abilities.defineAbility('warlord/power/white-
       '**Warlord Attack 1**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 3[W] + Strength modifier damage, and you slide an adjacent ally 1 square. Until the end of the encounter, whenever you or an ally within 10 squares of you makes a successful attack, the attacker slides an adjacent ally 1 square.\n\n**Miss:** Choose one ally within 10 squares. Until the end of the encounter, the ally slides an adjacent ally 1 square after making a successful attack.'
     ),
   ],
-  actions: [{ name: 'White Raven Onslaught', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'White Raven Onslaught', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -219,7 +219,7 @@ export const AidTheInjured = Abilities.defineAbility('warlord/power/aid-the-inju
       '**Warlord Utility 2**\n\n**Encounter** ✦ Healing, Martial\n\n**Standard Action** · Melee touch\n\n**Target:** You or one adjacent ally\n\n**Effect:** The target can spend a healing surge.'
     ),
   ],
-  actions: [{ name: 'Aid the Injured', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Aid the Injured', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -235,7 +235,7 @@ export const CrescendoOfViolence = Abilities.defineAbility('warlord/power/cresce
       '**Warlord Utility 2**\n\n**Encounter** ✦ Martial\n\n**Immediate Reaction** · Ranged 5\n\n**Trigger:** An ally within range scores a critical hit\n\n**Effect:** The ally gains temporary hit points equal to your Charisma modifier.'
     ),
   ],
-  actions: [{ name: 'Crescendo of Violence', action: ActionTypes.ImmediateReaction }],
+  actions: [{ name: 'Crescendo of Violence', action: ActionClasses.ImmediateReaction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -251,7 +251,7 @@ export const KnightsMove = Abilities.defineAbility('warlord/power/knights-move',
       '**Warlord Utility 2**\n\n**Encounter** ✦ Martial\n\n**Move Action** · Ranged 10\n\n**Target:** One ally\n\n**Effect:** The target takes a move action as a free action.'
     ),
   ],
-  actions: [{ name: "Knight's Move", action: ActionTypes.MoveAction }],
+  actions: [{ name: "Knight's Move", action: ActionClasses.MoveAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -267,7 +267,7 @@ export const ShakeItOff = Abilities.defineAbility('warlord/power/shake-it-off', 
       '**Warlord Utility 2**\n\n**Encounter** ✦ Martial\n\n**Minor Action** · Ranged 10\n\n**Target:** You or one ally\n\n**Effect:** The target makes a saving throw with a power bonus equal to your Charisma modifier.'
     ),
   ],
-  actions: [{ name: 'Shake It Off', action: ActionTypes.MinorAction }],
+  actions: [{ name: 'Shake It Off', action: ActionClasses.MinorAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -283,7 +283,7 @@ export const HoldTheLine = Abilities.defineAbility('warlord/power/hold-the-line'
       '**Warlord Attack 3**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 1[W] + Strength modifier damage.\n\n**Effect:** Until the end of your next turn, allies adjacent to you gain a +2 power bonus to AC and cannot be pulled, pushed, or slid.'
     ),
   ],
-  actions: [{ name: 'Hold the Line', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Hold the Line', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -300,7 +300,7 @@ export const InspiringWarCry = Abilities.defineAbility('warlord/power/inspiring-
       '**Warlord Attack 3**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage.\n\n**Effect:** One ally who can hear you and is within 5 squares of you makes a saving throw.'
     ),
   ],
-  actions: [{ name: 'Inspiring War Cry', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Inspiring War Cry', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -317,7 +317,7 @@ export const SteelMonsoon = Abilities.defineAbility('warlord/power/steel-monsoon
       '**Warlord Attack 3**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage, and one ally within 5 squares of you can shift 1 square.\n\n**Tactical Presence:** The number of allies who can shift equals your Intelligence modifier.'
     ),
   ],
-  actions: [{ name: 'Steel Monsoon', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Steel Monsoon', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -333,7 +333,7 @@ export const WarlordsStrike = Abilities.defineAbility('warlord/power/warlords-st
       '**Warlord Attack 3**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage. Until the end of your next turn, all of your allies gain a +2 bonus to damage rolls against the target.\n\n**Inspiring Presence:** The bonus to damage rolls equals 1 + your Charisma modifier.'
     ),
   ],
-  actions: [{ name: "Warlord's Strike", action: ActionTypes.StandardAction }],
+  actions: [{ name: "Warlord's Strike", action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -350,7 +350,7 @@ export const StandTheFallen = Abilities.defineAbility('warlord/power/stand-the-f
       '**Warlord Attack 5**\n\n**Daily** ✦ Healing, Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 3[W] + Strength modifier damage.\n\n**Effect:** Each ally within 10 squares can spend a healing surge and regains additional hit points equal to your Charisma modifier.'
     ),
   ],
-  actions: [{ name: 'Stand the Fallen', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Stand the Fallen', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -366,7 +366,7 @@ export const TurningPoint = Abilities.defineAbility('warlord/power/turning-point
       '**Warlord Attack 5**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage. You or one ally within 5 squares makes a saving throw.\n\n**Miss:** You or one ally makes a saving throw against one effect that the target caused and that a save can end.'
     ),
   ],
-  actions: [{ name: 'Turning Point', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Turning Point', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -382,7 +382,7 @@ export const VillainsNightmare = Abilities.defineAbility('warlord/power/villains
       '**Warlord Attack 5**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. Reflex\n\n**Hit:** 3[W] + Strength modifier damage.\n\n**Effect:** Until the end of the encounter, when you are adjacent to the target and it walks or runs, you can cancel that movement as an immediate interrupt.'
     ),
   ],
-  actions: [{ name: "Villain's Nightmare", action: ActionTypes.StandardAction }],
+  actions: [{ name: "Villain's Nightmare", action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -398,7 +398,7 @@ export const GuideTheCharge = Abilities.defineAbility('warlord/power/guide-the-c
       "**Warlord Utility 6**\n\n**Encounter** ✦ Martial\n\n**Immediate Interrupt** · Ranged 10\n\n**Trigger:** An ally charges\n\n**Effect:** If the ally hits, he or she adds your Intelligence modifier to the damage roll and pushes the attack's target 2 squares. The ally can shift 2 squares to remain adjacent to the target."
     ),
   ],
-  actions: [{ name: 'Guide the Charge', action: ActionTypes.ImmediateInterrupt }],
+  actions: [{ name: 'Guide the Charge', action: ActionClasses.ImmediateInterrupt }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -414,7 +414,7 @@ export const InspiringReaction = Abilities.defineAbility('warlord/power/inspirin
       '**Warlord Utility 6**\n\n**Encounter** ✦ Healing, Martial\n\n**Immediate Reaction** · Melee touch\n\n**Trigger:** You or an adjacent ally takes damage\n\n**Effect:** You or the ally can spend a healing surge and regain additional hit points equal to your Charisma modifier.'
     ),
   ],
-  actions: [{ name: 'Inspiring Reaction', action: ActionTypes.ImmediateReaction }],
+  actions: [{ name: 'Inspiring Reaction', action: ActionClasses.ImmediateReaction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -430,7 +430,7 @@ export const QuickStep = Abilities.defineAbility('warlord/power/quick-step', {
       "**Warlord Utility 6**\n\n**Daily** ✦ Martial\n\n**Minor Action** · Ranged 10\n\n**Target:** One ally\n\n**Effect:** Increase the ally's speed by 2 until the end of the encounter."
     ),
   ],
-  actions: [{ name: 'Quick Step', action: ActionTypes.MinorAction }],
+  actions: [{ name: 'Quick Step', action: ActionClasses.MinorAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -446,7 +446,7 @@ export const StandTough = Abilities.defineAbility('warlord/power/stand-tough', {
       '**Warlord Utility 6**\n\n**Daily** ✦ Healing, Martial\n\n**Minor Action** · Close burst 5\n\n**Targets:** You and each ally in burst\n\n**Effect:** The targets regain hit points equal to 10 + your Charisma modifier.'
     ),
   ],
-  actions: [{ name: 'Stand Tough', action: ActionTypes.MinorAction }],
+  actions: [{ name: 'Stand Tough', action: ActionClasses.MinorAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -463,7 +463,7 @@ export const LionsRoar = Abilities.defineAbility('warlord/power/lions-roar', {
       '**Warlord Attack 7**\n\n**Encounter** ✦ Healing, Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage.\n\n**Effect:** You or one ally within 5 squares of you can spend a healing surge.\n\n**Inspiring Presence:** Your ally (but not you) gains additional hit points equal to your Charisma modifier.'
     ),
   ],
-  actions: [{ name: "Lion's Roar", action: ActionTypes.StandardAction }],
+  actions: [{ name: "Lion's Roar", action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -479,7 +479,7 @@ export const SunderArmor = Abilities.defineAbility('warlord/power/sunder-armor',
       '**Warlord Attack 7**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage. Until the end of your next turn, any attack roll against the target can score a critical hit on a roll of 18–20.'
     ),
   ],
-  actions: [{ name: 'Sunder Armor', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Sunder Armor', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -495,7 +495,7 @@ export const SurpriseAttack = Abilities.defineAbility('warlord/power/surprise-at
       '**Warlord Attack 7**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 1[W] + Strength modifier damage. An ally within 5 squares of you makes a basic attack with combat advantage as a free action against a target of his or her choice.\n\n**Tactical Presence:** The ally gains a bonus to the attack roll equal to your Intelligence modifier.'
     ),
   ],
-  actions: [{ name: 'Surprise Attack', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Surprise Attack', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -511,7 +511,7 @@ export const SurroundFoe = Abilities.defineAbility('warlord/power/surround-foe',
       "**Warlord Attack 7**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage.\n\n**Effect:** You slide one willing ally who is adjacent to the target to any other square adjacent to the target. The ally can move through the target's square."
     ),
   ],
-  actions: [{ name: 'Surround Foe', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Surround Foe', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -528,7 +528,7 @@ export const IronDragonCharge = Abilities.defineAbility('warlord/power/iron-drag
       '**Warlord Attack 9**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Special:** You must charge as part of this attack.\n\n**Hit:** 3[W] + Strength modifier damage.\n\n**Effect:** Until the end of the encounter, as an immediate reaction, an ally of your choice within 5 squares of you can charge a target that you charge.'
     ),
   ],
-  actions: [{ name: 'Iron Dragon Charge', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Iron Dragon Charge', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -544,7 +544,7 @@ export const KnockThemDown = Abilities.defineAbility('warlord/power/knock-them-d
       '**Warlord Attack 9**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 3[W] + Strength modifier damage, and the target is knocked prone. Every ally within 10 squares of you can move 3 squares and make a melee basic attack against one target of his or her choice as a free action. These attacks deal no damage but knock a target prone on a hit.\n\n**Miss:** Half damage, and the target is knocked prone.'
     ),
   ],
-  actions: [{ name: 'Knock Them Down', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Knock Them Down', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -560,7 +560,7 @@ export const WhiteRavenStrike = Abilities.defineAbility('warlord/power/white-rav
       '**Warlord Attack 9**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 3[W] + Strength modifier damage.\n\n**Effect:** One or two allies within 10 squares gain 15 temporary hit points. If you dropped the target to 0 hit points or fewer with this attack, add your Charisma modifier to the temporary hit points your allies gain.'
     ),
   ],
-  actions: [{ name: 'White Raven Strike', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'White Raven Strike', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -576,7 +576,7 @@ export const DefensiveRally = Abilities.defineAbility('warlord/power/defensive-r
       '**Warlord Utility 10**\n\n**Daily** ✦ Healing, Martial\n\n**Standard Action** · Close burst 5\n\n**Target:** Each ally in burst\n\n**Effect:** Each target can spend a healing surge and make a saving throw against any single effect that a save can end. In addition, all targets gain a +2 power bonus to all defenses until the end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Defensive Rally', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Defensive Rally', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -592,7 +592,7 @@ export const EaseSuffering = Abilities.defineAbility('warlord/power/ease-sufferi
       '**Warlord Utility 10**\n\n**Daily** ✦ Martial\n\n**Minor Action** · Personal\n\n**Effect:** Allies ignore ongoing damage on any turn they start adjacent to you, neither taking ongoing damage nor making saving throws to end it. This effect persists until the end of the encounter or for 5 minutes.'
     ),
   ],
-  actions: [{ name: 'Ease Suffering', action: ActionTypes.MinorAction }],
+  actions: [{ name: 'Ease Suffering', action: ActionClasses.MinorAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -608,7 +608,7 @@ export const TacticalShift = Abilities.defineAbility('warlord/power/tactical-shi
       '**Warlord Utility 10**\n\n**Daily** ✦ Martial\n\n**Immediate Interrupt** · Ranged 10\n\n**Trigger:** A creature hits your ally with a melee or a ranged attack\n\n**Effect:** The ally can shift a number of squares equal to 1 + your Intelligence modifier.'
     ),
   ],
-  actions: [{ name: 'Tactical Shift', action: ActionTypes.ImmediateInterrupt }],
+  actions: [{ name: 'Tactical Shift', action: ActionClasses.ImmediateInterrupt }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })

@@ -1,5 +1,5 @@
+import * as ExpressionBuilders from '@bessemer/cornerstone/expression/expression-builder'
 import { ArrayExpressions, Expression, Expressions, NumericExpressions, ReducingExpression } from '@bessemer/cornerstone/expression'
-import * as ExpressionInternal from '@bessemer/cornerstone/expression/internal'
 import { ExpressionEvaluator } from '@bessemer/cornerstone/expression/expression-evaluator'
 import { UnknownRecord } from 'type-fest'
 import * as Objects from '@bessemer/cornerstone/object'
@@ -132,7 +132,7 @@ const isPatchableApplicable = (value: unknown, patchable: unknown): boolean => {
       return isApplicable(current, it)
     }
 
-    if (Objects.isObject(it) && !ExpressionInternal.isExpression(it)) {
+    if (Objects.isObject(it) && !ExpressionBuilders.isExpression(it)) {
       return !Objects.isNil(current) && isPatchableApplicable(current, it)
     }
 
@@ -147,7 +147,7 @@ const applyPatch = <T>(value: T, patch: Patchable<T>, evaluator: ExpressionEvalu
     }
 
     if (!isPatch(patch)) {
-      return ExpressionInternal.isExpression(patch) ? patch : undefined
+      return ExpressionBuilders.isExpression(patch) ? patch : undefined
     }
 
     return evaluator.evaluate(resolve(value, [patch as Patch<T>], evaluator))

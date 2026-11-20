@@ -11,6 +11,7 @@ import {
   ExpressionVariable,
   NumericExpressions,
   ParameterizedVariable,
+  RandomExpressions,
   StringExpressions,
 } from '@bessemer/cornerstone/expression'
 import { Signatures } from '@bessemer/cornerstone'
@@ -23,6 +24,8 @@ import {
   GreaterThanOrEqualExpression,
   LessThanExpression,
   LessThanOrEqualExpression,
+  list as listBuilder,
+  ListExpression,
   NotExpression,
   OrExpression,
   ValueExpression,
@@ -32,6 +35,26 @@ import { ExpressionMapper } from '@bessemer/cornerstone/expression/expression-ma
 
 export const evaluate = <T>(expression: Expression<T>, context: ExpressionContext, definitions: ExpressionDefinitions = []): T => {
   return createEvaluator(context, definitions).evaluate(expression)
+}
+
+/**
+ * Evaluates as much of an expression as the context allows. Unknown variables, and expressions whose
+ * definitions keep themselves partial (such as dice), stay as expressions. Only expressions whose definitions provide a
+ * partial hook are simplified; any other expression is left as it is.
+ *
+ * **Example**
+ *
+ * ```ts
+ * import { Expressions, NumericExpressions } from "@bessemer/cornerstone/expression"
+ *
+ * const expression = NumericExpressions.sum([Expressions.variable('level'), Expressions.variable('bonus'), 2])
+ * console.log(Expressions.partial(expression, { variables: { level: 3 } })) // { expressionKey: 'Numeric.Sum', operands: [{ expressionKey: 'Variable', name: 'bonus' }, 5] }
+ * ```
+ *
+ * @category evaluation
+ */
+export const partial = <T>(expression: Expression<T>, context: ExpressionContext, definitions: ExpressionDefinitions = []): Expression<T> => {
+  return createEvaluator(context, definitions).partial(expression)
 }
 
 /**
@@ -136,6 +159,8 @@ export const variable = <T>(name: string): ExpressionVariable<T> => {
   return VariableExpression.builder(name) as ExpressionVariable<T>
 }
 
+export const list = listBuilder
+
 export const not = NotExpression.builder
 
 export const and = AndExpression.builder
@@ -157,6 +182,7 @@ export const greaterThanOrEqual = GreaterThanOrEqualExpression.builder
 const DEFAULT_EXPRESSION_DEFINITIONS: ExpressionDefinitions = [
   ValueExpression,
   VariableExpression,
+  ListExpression,
   NotExpression,
   AndExpression,
   OrExpression,
@@ -172,7 +198,7 @@ const DEFAULT_EXPRESSION_DEFINITIONS: ExpressionDefinitions = [
   NumericExpressions.RoundExpression,
   NumericExpressions.MaxExpression,
   NumericExpressions.MinExpression,
-  StringExpressions.ConcatenateExpression,
+  StringExpressions.JoinExpression,
   StringExpressions.SubstringExpression,
   StringExpressions.UppercaseExpression,
   ArrayExpressions.ConcatenateExpression,
@@ -180,4 +206,5 @@ const DEFAULT_EXPRESSION_DEFINITIONS: ExpressionDefinitions = [
   ArrayExpressions.FilterExpression,
   ArrayExpressions.MapExpression,
   ArrayExpressions.LengthExpression,
+  RandomExpressions.DiceExpression,
 ]

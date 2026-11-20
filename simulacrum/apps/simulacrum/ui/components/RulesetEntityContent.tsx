@@ -23,7 +23,7 @@ import { useRuleset } from '@simulacrum/ui/ruleset/use-ruleset'
 import { CharacterSheetContext } from '@simulacrum/ui/character/character-sheet-context'
 import {
   getAbilityResourceLabels,
-  getActionTypeLabel,
+  getActionClassLabel,
   getDurationLabel,
   getPassiveEffects,
   getRangeLabel,
@@ -417,7 +417,7 @@ const ActionDetails = ({ action, evaluate }: { action: AbilityAction; evaluate: 
       sx={{ my: 1 }}
     >
       <ActionDetail icon={Bolt}>
-        {getActionTypeLabel(action.action, ruleset)}
+        {getActionClassLabel(action.action, ruleset)}
         {Objects.isPresent(action.annotation) && ` · ${action.annotation}`}
       </ActionDetail>
       {Object.entries(action.targeting).map(([key, selection]) => {

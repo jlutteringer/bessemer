@@ -7,7 +7,7 @@ import { SelectFeat } from '@simulacrum/ruleset-dnd5e/tag/feat'
 import { WeaponMasteryLoadout } from '@simulacrum/ruleset-dnd5e/loadout'
 import { CharacterOptions } from '@simulacrum/ruleset'
 import { PlayerCharacteristics } from '@simulacrum/ruleset-dnd5e/characteristic'
-import * as ActionTypes from '@simulacrum/ruleset-dnd5e/action-type'
+import * as ActionClasses from '@simulacrum/ruleset-dnd5e/action-class'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { ResourcePool } from '@simulacrum/ruleset/resource-pool'
 import { Patches } from '@bessemer/cornerstone'
@@ -85,7 +85,7 @@ export const Rage = Abilities.defineAbility('barbarian/rage', {
     ],
   },
   costs: [{ cost: 1 }],
-  actions: [{ name: 'Enter Rage', action: ActionTypes.BonusAction }],
+  actions: [{ name: 'Enter Rage', action: ActionClasses.BonusAction }],
 })
 
 export const DangerSense = Traits.defineTrait('barbarian/danger-sense', {
@@ -112,7 +112,7 @@ export const RecklessAttack = Abilities.defineAbility('barbarian/reckless-attack
       'When you make your first attack roll on your turn, you can choose to attack recklessly. Until the start of your next turn, you have **Advantage on attack rolls using Strength**, but attack rolls against you also have Advantage.'
     ),
   ],
-  actions: [{ name: 'Attack Recklessly', action: ActionTypes.Free }],
+  actions: [{ name: 'Attack Recklessly', action: ActionClasses.Free }],
 })
 
 export const BarbarianSubclass = Tags.defineTraitTag('barbarian/subclass', { name: 'Barbarian Subclass' })
@@ -221,7 +221,7 @@ export const WarriorOfTheGods = Abilities.defineAbility('barbarian/warrior-of-th
   actions: [
     {
       name: 'Use Warrior of the Gods',
-      action: ActionTypes.BonusAction,
+      action: ActionClasses.BonusAction,
     },
   ],
 })

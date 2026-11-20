@@ -2,7 +2,7 @@ import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffe
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions } from '@bessemer/cornerstone/expression'
-import * as ActionTypes from '@simulacrum/ruleset-pf2e/action-type'
+import * as ActionClasses from '@simulacrum/ruleset-pf2e/action-class'
 import {
   Arcane,
   Cantrip,
@@ -196,7 +196,7 @@ export const DrainBondedItem = Abilities.defineAbility('wizard/drain-bonded-item
   prerequisites: [Traits.traitPrerequisite(ArcaneBond)],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
-  actions: [{ name: 'Drain Bonded Item', action: ActionTypes.FreeAction }],
+  actions: [{ name: 'Drain Bonded Item', action: ActionClasses.FreeAction }],
 })
 
 export const WizardFeats = Traits.defineTrait('wizard/wizard-feats', {

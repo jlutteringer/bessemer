@@ -1,6 +1,6 @@
 import { CharacterOptions, CharacterEffects } from '@simulacrum/ruleset'
 import { Ruleset, RulesetReference } from '@simulacrum/ruleset/ruleset'
-import { AllActionTypes } from '@simulacrum/ruleset-dnd4e/action-type'
+import { AllActionClasses } from '@simulacrum/ruleset-dnd4e/action-class'
 import { AllTags, Class } from '@simulacrum/ruleset-dnd4e/tag'
 import { AllCharacteristicGroups, AllCharacteristics } from '@simulacrum/ruleset-dnd4e/characteristic'
 import { AllLoadouts, ArmorLoadout, ShieldLoadout } from '@simulacrum/ruleset-dnd4e/loadout'
@@ -74,7 +74,7 @@ export const Dnd4e: Ruleset = {
     AbilityIncrease,
     TrainedSkill,
     SkillFocus,
-    ...AllActionTypes,
+    ...AllActionClasses,
     ...AllLoadouts,
     ...AllArmorProficiencies,
     ...AllArmor,

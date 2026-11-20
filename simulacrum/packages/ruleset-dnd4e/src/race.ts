@@ -40,7 +40,7 @@ export const CastIronStomach = Traits.defineTrait('race/dwarf/cast-iron-stomach'
 export const DwarvenResilience = Traits.defineTrait('race/dwarf/dwarven-resilience', {
   name: 'Dwarven Resilience',
   description:
-    'You can use your [second wind](ability:common/second-wind) as a [minor action](action-type:minor-action) instead of a [standard action](action-type:standard-action).',
+    'You can use your [second wind](ability:common/second-wind) as a [minor action](action-class:minor-action) instead of a [standard action](action-class:standard-action).',
   tags: [RacialTrait],
   effects: [],
 })

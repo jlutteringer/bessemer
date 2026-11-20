@@ -1,5 +1,5 @@
 import { Content } from '@simulacrum/ruleset'
-import * as ActionType from '@simulacrum/ruleset-pf2e/action-type'
+import * as ActionClasses from '@simulacrum/ruleset-pf2e/action-class'
 import * as Characteristic from '@simulacrum/ruleset-pf2e/characteristic'
 
 export const IntroductionSection = Content.defineSection('introduction', {
@@ -550,19 +550,19 @@ export const ActivitiesSection = Content.defineSection('introduction/activities'
   },
 })
 
-export const SingleActionSection = Content.linkEntity(UnderstandingActionsSection, ActionType.SingleAction)
+export const SingleActionSection = Content.linkEntity(UnderstandingActionsSection, ActionClasses.SingleAction)
 
-export const TwoActionsSection = Content.linkEntity(UnderstandingActionsSection, ActionType.TwoActions)
+export const TwoActionsSection = Content.linkEntity(UnderstandingActionsSection, ActionClasses.TwoActions)
 
-export const ThreeActionsSection = Content.linkEntity(UnderstandingActionsSection, ActionType.ThreeActions)
+export const ThreeActionsSection = Content.linkEntity(UnderstandingActionsSection, ActionClasses.ThreeActions)
 
-export const VariableActionsSection = Content.linkEntity(UnderstandingActionsSection, ActionType.VariableActions)
+export const VariableActionsSection = Content.linkEntity(UnderstandingActionsSection, ActionClasses.VariableActions)
 
-export const FreeActionSection = Content.linkEntity(UnderstandingActionsSection, ActionType.FreeAction)
+export const FreeActionSection = Content.linkEntity(UnderstandingActionsSection, ActionClasses.FreeAction)
 
-export const ReactionSection = Content.linkEntity(UnderstandingActionsSection, ActionType.Reaction)
+export const ReactionSection = Content.linkEntity(UnderstandingActionsSection, ActionClasses.Reaction)
 
-export const ActivitySection = Content.linkEntity(UnderstandingActionsSection, ActionType.Activity)
+export const ActivitySection = Content.linkEntity(UnderstandingActionsSection, ActionClasses.Activity)
 
 export const ReadingRulesSection = Content.defineSection('introduction/reading-rules', {
   parent: FormatOfRulesSection,

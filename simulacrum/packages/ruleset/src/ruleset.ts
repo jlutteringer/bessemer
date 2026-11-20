@@ -1,5 +1,5 @@
 import { Trait } from '@simulacrum/ruleset/trait'
-import { AbilityTag, CreatureTag, TraitTag } from '@simulacrum/ruleset/tag'
+import { AbilityTag, ActionTag, ConditionTag, CreatureTag, TraitTag, ZoneTag } from '@simulacrum/ruleset/tag'
 import { ResourcePoolDefinition } from '@simulacrum/ruleset/resource-pool'
 import { LoadoutType } from '@simulacrum/ruleset/loadout'
 import { ProgressionTable } from '@simulacrum/ruleset/progression-table'
@@ -7,7 +7,7 @@ import { CharacterEffect } from '@simulacrum/ruleset/character-effect'
 import { Ability } from '@simulacrum/ruleset/ability'
 import { Characteristic, CharacteristicGroup } from '@simulacrum/ruleset/characteristic'
 import { ContentEntity, ContentSection } from '@simulacrum/ruleset/content'
-import { ActionType } from '@simulacrum/ruleset/action-type'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { DamageType } from '@simulacrum/ruleset/damage'
 import { Reference } from '@bessemer/cornerstone/reference'
 import { RulesetEntity, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
@@ -15,10 +15,13 @@ import { CharacterOption } from '@simulacrum/ruleset/character-option'
 import { DistanceUnit } from '@simulacrum/ruleset/targeting'
 
 export type RulesetEntityTypes = {
-  [RulesetEntityType.ActionType]: ActionType
+  [RulesetEntityType.ActionClass]: ActionClass
   [RulesetEntityType.TraitTag]: TraitTag
   [RulesetEntityType.AbilityTag]: AbilityTag
+  [RulesetEntityType.ActionTag]: ActionTag
+  [RulesetEntityType.ZoneTag]: ZoneTag
   [RulesetEntityType.CreatureTag]: CreatureTag
+  [RulesetEntityType.ConditionTag]: ConditionTag
   [RulesetEntityType.DamageType]: DamageType
   [RulesetEntityType.Trait]: Trait
   [RulesetEntityType.Ability]: Ability

@@ -3,25 +3,26 @@
 import * as React from 'react'
 import { ReactNode, useContext } from 'react'
 import { Box } from '@mui/material'
-import { Expression, Expressions, NumericExpressions, StringExpressions, ArrayExpressions } from '@bessemer/cornerstone/expression'
+import { ArrayExpressions, Expression, ExpressionBuilders, Expressions, NumericExpressions, StringExpressions } from '@bessemer/cornerstone/expression'
 import { ExpressionMapper } from '@bessemer/cornerstone/expression/expression-mapper'
 import {
   AndExpression,
   ContainsExpression,
   EqualsExpression,
+  getItems,
   GreaterThanExpression,
   GreaterThanOrEqualExpression,
   LessThanExpression,
   LessThanOrEqualExpression,
+  ListExpression,
   NotExpression,
   OrExpression,
   isValue,
   ValueExpression,
   VariableExpression,
 } from '@bessemer/cornerstone/expression/core-expression'
-import * as ExpressionInternal from '@bessemer/cornerstone/expression/internal'
 import { RoundingMode } from '@bessemer/cornerstone/math'
-import { Maths, Objects } from '@bessemer/cornerstone'
+import { Maths, Objects, Results } from '@bessemer/cornerstone'
 import { RulesetEntityReference } from '@simulacrum/ruleset/ruleset-entity'
 import { Ruleset } from '@simulacrum/common/engine/ruleset'
 import { Rulesets } from '@simulacrum/common/engine/engine'
@@ -79,7 +80,7 @@ const InfixExpressionKeys: Array<string> = [
 ]
 
 const renderOperand = (expression: Expression<unknown>, map: (expression: Expression<unknown>) => ReactNode): ReactNode => {
-  const isInfix = ExpressionInternal.isExpression(expression) && InfixExpressionKeys.includes(expression.expressionKey)
+  const isInfix = ExpressionBuilders.isExpression(expression) && InfixExpressionKeys.includes(expression.expressionKey)
   return isInfix ? <>({map(expression)})</> : map(expression)
 }
 
@@ -90,6 +91,11 @@ const renderList = (operands: Array<ReactNode>, separator: ReactNode): ReactNode
       {it}
     </React.Fragment>
   ))
+}
+
+const mapItems = (expression: Expression<Array<unknown>>, map: (expression: Expression<unknown>) => ReactNode): Array<ReactNode> => {
+  const items = getItems(expression)
+  return Results.isSuccess(items) ? items.map(map) : [map(expression)]
 }
 
 const renderFunction = (name: string, operands: Array<ReactNode>): ReactNode => {
@@ -159,8 +165,7 @@ ExpressionRenderer.register(NumericExpressions.MinExpression, ({ operands }, map
 
 ExpressionRenderer.register(NumericExpressions.MaxExpression, ({ operands }, map) => renderFunction('max', operands.map(map)))
 
-ExpressionRenderer.register(NumericExpressions.BoundExpression, ({ value, bounds }, map) => {
-  const [minimum, maximum] = bounds
+ExpressionRenderer.register(NumericExpressions.BoundExpression, ({ value, minimum, maximum }, map) => {
   if (Objects.isNil(minimum)) {
     return Objects.isNil(maximum) ? map(value) : renderFunction('min', [map(value), map(maximum)])
   }
@@ -201,14 +206,14 @@ ExpressionRenderer.register(OrExpression, ({ operands }, map) =>
 
 ExpressionRenderer.register(EqualsExpression, ({ operands }, map) =>
   renderList(
-    operands.map((it) => renderOperand(it, map)),
+    mapItems(operands, (it) => renderOperand(it, map)),
     ' = '
   )
 )
 
 ExpressionRenderer.register(ContainsExpression, ({ collection, operands }, map) => (
   <>
-    {map(collection)} include {renderList(operands.map(map), ' and ')}
+    {map(collection)} include {renderList(mapItems(operands, map), ' and ')}
   </>
 ))
 
@@ -236,7 +241,11 @@ ExpressionRenderer.register(GreaterThanOrEqualExpression, ({ left, right }, map)
   </>
 ))
 
-ExpressionRenderer.register(StringExpressions.ConcatenateExpression, ({ first, second }, map) => renderFunction('concat', [map(first), map(second)]))
+ExpressionRenderer.register(ListExpression, ({ items }, map) => <>[{renderList(items.map(map), ', ')}]</>)
+
+ExpressionRenderer.register(StringExpressions.JoinExpression, ({ operands, separator }, map) =>
+  renderFunction('join', separator === '' ? mapItems(operands, map) : [...mapItems(operands, map), map(separator)])
+)
 
 ExpressionRenderer.register(StringExpressions.SubstringExpression, ({ string, substring }, map) =>
   renderFunction('substring', [map(string), map(substring)])
@@ -244,6 +253,6 @@ ExpressionRenderer.register(StringExpressions.SubstringExpression, ({ string, su
 
 ExpressionRenderer.register(StringExpressions.UppercaseExpression, ({ value }, map) => renderFunction('uppercase', [map(value)]))
 
-ExpressionRenderer.register(ArrayExpressions.ConcatenateExpression, ({ operands }, map) => renderFunction('concat', operands.map(map)))
+ExpressionRenderer.register(ArrayExpressions.ConcatenateExpression, ({ operands }, map) => renderFunction('concat', mapItems(operands, map)))
 
-ExpressionRenderer.register(ArrayExpressions.FirstExpression, ({ operands }, map) => renderFunction('first', operands.map(map)))
+ExpressionRenderer.register(ArrayExpressions.FirstExpression, ({ operands }, map) => renderFunction('first', mapItems(operands, map)))

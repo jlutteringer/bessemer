@@ -22,7 +22,7 @@ import {
 import { HitPoints, Speed } from '@simulacrum/ruleset-pf2e/characteristic'
 import { SelectAncestryBoost } from '@simulacrum/ruleset-pf2e/attribute-boost'
 import { SelectTrainedSkill } from '@simulacrum/ruleset-pf2e/skill'
-import { FreeAction } from '@simulacrum/ruleset-pf2e/action-type'
+import { FreeAction } from '@simulacrum/ruleset-pf2e/action-class'
 import { HumanHeritage, SelectAncestryClassFeat1, SelectAncestryGeneralFeat1 } from '@simulacrum/ruleset-pf2e/ancestry/ancestry-common'
 import { UntrainedImprovisation } from '@simulacrum/ruleset-pf2e/feat/general-feat'
 

@@ -1,145 +1,143 @@
-import * as ExpressionInternal from '@bessemer/cornerstone/expression/internal'
-import { Expression } from '@bessemer/cornerstone/expression'
+import * as ExpressionBuilders from '@bessemer/cornerstone/expression/expression-builder'
+import * as Eithers from '@bessemer/cornerstone/either'
+import { Expression, ExpressionResult } from '@bessemer/cornerstone/expression'
 import { BasicType, NilableBasicType } from '@bessemer/cornerstone/types'
-import { Arrays, Assertions, Objects, Signatures } from '@bessemer/cornerstone'
-import { Result } from '@bessemer/cornerstone/result'
+import { Arrays, Objects, Signatures } from '@bessemer/cornerstone'
 import * as Results from '@bessemer/cornerstone/result'
+import { Result } from '@bessemer/cornerstone/result'
 
-export const ValueExpression = ExpressionInternal.defineExpression({
+export const ValueExpression = ExpressionBuilders.expression({
   expressionKey: 'Value',
   builder: (value: unknown) => {
     return { value }
   },
-  resolver: ({ value }, evaluate, context) => {
-    return value
+  resolver: ({ value }): ExpressionResult<unknown> => {
+    return Eithers.left(value)
   },
 })
 
 export const isValue = <T>(expression: Expression<T>): boolean => {
-  return ExpressionInternal.isRawValue(expression) || ExpressionInternal.isType(expression, ValueExpression)
+  return ExpressionBuilders.isRawValue(expression) || ExpressionBuilders.isType(expression, ValueExpression)
 }
 
 export const getValue = <T>(expression: Expression<T>): Result<T> => {
-  if (ExpressionInternal.isType(expression, ValueExpression)) {
+  if (ExpressionBuilders.isType(expression, ValueExpression)) {
     return Results.success(expression.value as T)
-  } else if (ExpressionInternal.isRawValue(expression)) {
+  } else if (ExpressionBuilders.isRawValue(expression)) {
     return Results.success(expression)
   } else {
     return Results.failure()
   }
 }
 
-export const VariableExpression = ExpressionInternal.defineExpression({
+export const VariableExpression = ExpressionBuilders.expression({
   expressionKey: 'Variable',
   builder: (name: string) => {
     return { name }
   },
-  resolver: ({ name }, evaluate, context) => {
-    const value = context.variables[name]
-    Assertions.assertPresent(value)
-    return value
+  resolver: (expression, resolve, context): ExpressionResult<unknown> => {
+    const value = context.variables[expression.name]
+    return Objects.isPresent(value) ? resolve(value) : Eithers.right(expression)
   },
 })
 
-export const NotExpression = ExpressionInternal.defineExpression({
+export const ListExpression = ExpressionBuilders.expression({
+  expressionKey: 'List',
+  builder: (items: Array<Expression<unknown>>) => {
+    return { items }
+  },
+  resolver: (expression, resolve): ExpressionResult<Array<unknown>> => {
+    return ExpressionBuilders.combine(
+      expression.items.map((it) => resolve(it)),
+      (values) => values,
+      (items) => ExpressionBuilders.copy(expression, { items })
+    )
+  },
+})
+
+export const list = <T>(items: Array<Expression<T>>): Expression<Array<T>> => {
+  return ListExpression.builder(items) as Expression<Array<T>>
+}
+
+export const getItems = <T>(expression: Expression<Array<T>>): Result<Array<Expression<T>>> => {
+  if (ExpressionBuilders.isType(expression, ListExpression)) {
+    return Results.success(expression.items as Array<Expression<T>>)
+  }
+
+  return getValue(expression)
+}
+
+export const NotExpression = ExpressionBuilders.expression({
   expressionKey: 'Not',
   builder: (value: Expression<boolean>) => {
     return { value }
   },
-  resolver: (expression, evaluate) => {
-    return !evaluate(expression.value)
-  },
+  evaluate: ({ value }) => !value,
 })
 
-export const AndExpression = ExpressionInternal.defineExpression({
+export const AndExpression = ExpressionBuilders.reducingExpression<boolean>({
   expressionKey: 'And',
-  builder: (operands: Array<Expression<boolean>>) => {
-    return { operands }
-  },
-  resolver: (expression, evaluate) => {
-    const values = expression.operands.map((it) => evaluate(it))
-    const falseValue = values.find((it) => !it)
-    return Objects.isNil(falseValue)
-  },
+  identity: true,
+  absorbing: false,
+  reduce: (x, y) => x && y,
 })
 
-export const OrExpression = ExpressionInternal.defineExpression({
+export const OrExpression = ExpressionBuilders.reducingExpression<boolean>({
   expressionKey: 'Or',
-  builder: (operands: Array<Expression<boolean>>) => {
-    return { operands }
-  },
-  resolver: (expression, evaluate) => {
-    const values = expression.operands.map((it) => evaluate(it))
-    const trueValue = values.find((it) => it)
-    return Objects.isPresent(trueValue)
-  },
+  identity: false,
+  absorbing: true,
+  reduce: (x, y) => x || y,
 })
 
-export const EqualsExpression = ExpressionInternal.defineExpression({
+const allEqual = (values: Array<NilableBasicType>): boolean => {
+  const signed = values.map(Signatures.sign)
+  return signed.every((it) => it === signed[0])
+}
+
+export const EqualsExpression = ExpressionBuilders.expression({
   expressionKey: 'Equals',
   builder: (operands: Array<Expression<NilableBasicType>>) => {
-    return { operands }
+    return { operands: list(operands) }
   },
-  resolver: (expression, evaluate) => {
-    const values = expression.operands.map((it) => evaluate(it)).map(Signatures.sign)
-
-    if (values.length === 0) {
-      return true
-    }
-
-    const first = values[0]
-    return values.every((val) => val === first)
-  },
+  evaluate: ({ operands }) => allEqual(operands),
 })
 
-export const ContainsExpression = ExpressionInternal.defineExpression({
+export const ContainsExpression = ExpressionBuilders.expression({
   expressionKey: 'Contains',
   builder: (collection: Expression<Array<NilableBasicType>>, operands: Array<Expression<NilableBasicType>>) => {
-    return { collection, operands }
+    return { collection, operands: list(operands) }
   },
-  resolver: (expression, evaluate) => {
-    const collection = evaluate(expression.collection)
-    const values = expression.operands.map((it) => evaluate(it))
-    return Arrays.containsAll(collection, values)
-  },
+  evaluate: ({ collection, operands }) => Arrays.containsAll(collection, operands),
 })
 
-export const LessThanExpression = ExpressionInternal.defineExpression({
+export const LessThanExpression = ExpressionBuilders.expression({
   expressionKey: 'Basic.LessThan',
   builder: (left: Expression<BasicType>, right: Expression<BasicType>) => {
     return { left, right }
   },
-  resolver: ({ left, right }, evaluate) => {
-    return evaluate(left) < evaluate(right)
-  },
+  evaluate: ({ left, right }) => left < right,
 })
 
-export const LessThanOrEqualExpression = ExpressionInternal.defineExpression({
+export const LessThanOrEqualExpression = ExpressionBuilders.expression({
   expressionKey: 'Basic.LessThanOrEqual',
   builder: (left: Expression<BasicType>, right: Expression<BasicType>) => {
     return { left, right }
   },
-  resolver: ({ left, right }, evaluate) => {
-    return evaluate(left) <= evaluate(right)
-  },
+  evaluate: ({ left, right }) => left <= right,
 })
 
-export const GreaterThanExpression = ExpressionInternal.defineExpression({
+export const GreaterThanExpression = ExpressionBuilders.expression({
   expressionKey: 'Basic.GreaterThan',
   builder: (left: Expression<BasicType>, right: Expression<BasicType>) => {
     return { left, right }
   },
-  resolver: ({ left, right }, evaluate) => {
-    return evaluate(left) > evaluate(right)
-  },
+  evaluate: ({ left, right }) => left > right,
 })
 
-export const GreaterThanOrEqualExpression = ExpressionInternal.defineExpression({
+export const GreaterThanOrEqualExpression = ExpressionBuilders.expression({
   expressionKey: 'Basic.GreaterThanOrEqual',
   builder: (left: Expression<BasicType>, right: Expression<BasicType>) => {
     return { left, right }
   },
-  resolver: ({ left, right }, evaluate) => {
-    return evaluate(left) >= evaluate(right)
-  },
+  evaluate: ({ left, right }) => left >= right,
 })

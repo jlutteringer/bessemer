@@ -1,3 +1,4 @@
+import * as ExpressionBuilders from '@bessemer/cornerstone/expression/expression-builder'
 import { ExpressionMapper } from '@bessemer/cornerstone/expression/expression-mapper'
 import { Arrays, Eithers, Entries, Objects, Results, Ulids } from '@bessemer/cornerstone'
 import { BasicType, Dictionary } from '@bessemer/cornerstone/types'
@@ -5,6 +6,7 @@ import {
   AndExpression,
   ContainsExpression,
   EqualsExpression,
+  getItems,
   getValue,
   GreaterThanExpression,
   GreaterThanOrEqualExpression,
@@ -15,7 +17,6 @@ import {
   ValueExpression,
   VariableExpression,
 } from '@bessemer/cornerstone/expression/core-expression'
-import * as ExpressionInternal from '@bessemer/cornerstone/expression/internal'
 import { SqlFragment, SqlParameterMap } from '@bessemer/cornerstone/sql'
 import { Expression } from '@bessemer/cornerstone/expression'
 
@@ -24,6 +25,15 @@ export type SqlExpressionParserContext = {
   parameters: SqlParameterMap
 }
 export class SqlExpressionParser extends ExpressionMapper<SqlFragment, SqlExpressionParserContext> {}
+
+const requireItems = <T>(expression: Expression<Array<T>>): Array<Expression<T>> => {
+  const items = getItems(expression)
+  if (Results.isFailure(items)) {
+    throw new Error(`SqlExpressionParser - Unable to resolve non-literal list as Sql: ${JSON.stringify(expression)}`)
+  }
+
+  return items
+}
 
 const resolveContainsExpression = (
   // JOHN should be easier to define this type
@@ -56,7 +66,7 @@ const resolveContainsExpression = (
     context.parameters[key] = value
   })
 
-  const containsExpression = expression.operands
+  const containsExpression = requireItems(expression.operands)
     .map(map)
     .map((sql) => {
       const conditions = []
@@ -99,7 +109,7 @@ DefaultSqlExpressionParser.register(VariableExpression, (expression, _, context)
   return variableName ?? expression.name
 })
 DefaultSqlExpressionParser.register(NotExpression, (expression, map, context) => {
-  if (ExpressionInternal.isType(expression.value, ContainsExpression)) {
+  if (ExpressionBuilders.isType(expression.value, ContainsExpression)) {
     return resolveContainsExpression(expression.value, map, context, true)
   } else {
     return `(NOT ${map(expression.value)})`
@@ -112,8 +122,9 @@ DefaultSqlExpressionParser.register(OrExpression, (expression, map) => {
   return `(${expression.operands.map(map).join(' OR ')})`
 })
 DefaultSqlExpressionParser.register(EqualsExpression, (expression, map) => {
-  const first = Arrays.first(expression.operands)!
-  const rest = Arrays.rest(expression.operands)
+  const operands = requireItems(expression.operands)
+  const first = Arrays.first(operands)!
+  const rest = Arrays.rest(operands)
 
   const mappedFirst = map(first)
   const equalsExpressions = rest

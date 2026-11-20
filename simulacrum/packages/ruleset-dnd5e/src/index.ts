@@ -33,7 +33,7 @@ import { CharacteristicGroups, PlayerCharacteristics } from '@simulacrum/ruleset
 import { Dash, Disengage, Dodge, HealingSurge } from '@simulacrum/ruleset-dnd5e/common'
 import { HitPointResourcePool } from '@simulacrum/ruleset-dnd5e/resource-pool'
 import { CantripLoadout, PreparedSpellLoadout, WeaponMasteryLoadout } from '@simulacrum/ruleset-dnd5e/loadout'
-import { AllActionTypes } from '@simulacrum/ruleset-dnd5e/action-type'
+import { AllActionClasses } from '@simulacrum/ruleset-dnd5e/action-class'
 
 export const SelectClassLevel = CharacterOptions.selectTraitOption('select-class-level', {
   name: 'Class',
@@ -460,7 +460,7 @@ export const Dnd5e: Ruleset = {
     HitPointResourcePool,
     Cleric.ChannelDivinityPool,
     Maneuvers.SuperiorityDice,
-    ...AllActionTypes,
+    ...AllActionClasses,
     CantripLoadout,
     PreparedSpellLoadout,
     WeaponMasteryLoadout,

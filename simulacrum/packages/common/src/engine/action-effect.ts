@@ -1,20 +1,18 @@
 export * from '@simulacrum/ruleset/action-effect'
-import { ActionAmount, ActionEffect, ActionEffectFilter, ActionEffectType, ActionDamage } from '@simulacrum/ruleset/action-effect'
+import { ActionAmount, ActionDamage, ActionEffect, ActionEffectFilter, ActionEffectType } from '@simulacrum/ruleset/action-effect'
 import { AbilityAction } from '@simulacrum/ruleset/ability'
 import { Duration } from '@simulacrum/ruleset/duration'
 import { ModifyActionEffectCharacterEffect } from '@simulacrum/ruleset/character-effect'
-import { Rolls } from '@simulacrum/ruleset'
+import { Arrays, Objects } from '@bessemer/cornerstone'
 import { Ability, AbilityValue } from '@simulacrum/common/engine/ability'
-import { Attribute, AttributeValue, Modifier } from '@simulacrum/common/engine/attribute'
 import * as Attributes from '@simulacrum/common/engine/attribute'
+import { Attribute, AttributeValue, Modifier } from '@simulacrum/common/engine/attribute'
 import * as Tags from '@simulacrum/common/engine/tag'
 import { CharacterSheet } from '@simulacrum/common/engine/character/character'
 import { Ruleset } from '@simulacrum/common/engine/ruleset'
 import { Abilities, CharacterEffects, Characteristics, Characters, Damage, Rulesets } from '@simulacrum/common/engine/engine'
-import { Expression, ExpressionContext, Expressions } from '@bessemer/cornerstone/expression'
-import * as ExpressionInternal from '@bessemer/cornerstone/expression/internal'
+import { Expression, ExpressionBuilders, ExpressionContext, Expressions, RandomExpressions } from '@bessemer/cornerstone/expression'
 import { ExpressionEvaluator } from '@bessemer/cornerstone/expression/expression-evaluator'
-import { Arrays, Objects } from '@bessemer/cornerstone'
 
 export type ActionEffectValue = AttributeValue<ActionEffect>
 
@@ -54,8 +52,9 @@ export const matchesFilter = (filter: ActionEffectFilter, effect: ActionEffect, 
 const getScore = (effect: ActionEffect, context: ExpressionContext): [number, number] => {
   const amount = getAmount(effect)
   const duration = getDuration(effect)
+
   return [
-    Objects.isNil(amount) ? 0 : Rolls.average(Damage.evaluateDamage(amount, context)),
+    Objects.isNil(amount) ? 0 : RandomExpressions.average(Damage.evaluateDamage(amount, context)),
     Objects.isNil(duration) ? 0 : Expressions.evaluate(duration.rounds, context),
   ]
 }
@@ -64,15 +63,14 @@ const compareScores = (first: [number, number], second: [number, number]): numbe
   return first[0] !== second[0] ? first[0] - second[0] : first[1] - second[1]
 }
 
-export const StrongestActionEffectExpression = ExpressionInternal.defineExpression({
+export const StrongestActionEffectExpression = ExpressionBuilders.expression({
   expressionKey: 'ActionEffect.Strongest',
   builder: (operands: Array<Expression<ActionEffect>>) => {
-    return { operands }
+    return { operands: Expressions.list(operands) }
   },
-  resolver: ({ operands }, evaluate, context): ActionEffect => {
-    const effects = operands.map((it) => evaluate(it))
-    const scores = effects.map((it) => getScore(it, context))
-    return effects[scores.reduce((best, it, index) => (compareScores(it, scores[best]!) > 0 ? index : best), 0)]!
+  evaluate: ({ operands }, context) => {
+    const scores = operands.map((it) => getScore(it, context))
+    return operands[scores.reduce((best, it, index) => (compareScores(it, scores[best]!) > 0 ? index : best), 0)]!
   },
 })
 
@@ -95,7 +93,7 @@ export const evaluateActionEffect = (
   optimizer: ExpressionEvaluator
 ): ActionEffectValue => {
   return Attributes.evaluateAttribute(buildAttribute(effect), modifiers, evaluator, {
-    resolver: Expressions.createDeferredEvaluator(Rolls.Definitions),
+    resolver: Expressions.createDeferredEvaluator(),
     optimizer,
   })
 }
@@ -112,10 +110,7 @@ export const evaluateAbility = (
   const optimizers = new Map(
     ability.value.actions.map((action) => [
       action,
-      Expressions.createEvaluator(Damage.buildPotencyContext(context, potencies.get(action)!), [
-        StrongestActionEffectExpression,
-        ...Rolls.Definitions,
-      ]),
+      Expressions.createEvaluator(Damage.buildPotencyContext(context, potencies.get(action)!), [StrongestActionEffectExpression]),
     ])
   )
 

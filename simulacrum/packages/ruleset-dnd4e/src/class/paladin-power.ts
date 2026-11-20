@@ -1,6 +1,6 @@
 import { Abilities, CharacterEffects, Traits } from '@simulacrum/ruleset'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
-import * as ActionTypes from '@simulacrum/ruleset-dnd4e/action-type'
+import * as ActionClasses from '@simulacrum/ruleset-dnd4e/action-class'
 import {
   AtWillPower,
   AttackPower,
@@ -32,7 +32,7 @@ export const BolsteringStrike = Abilities.defineAbility('paladin/power/bolsterin
       '**Paladin Attack 1**\n\n**At-Will** ✦ Divine, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Charisma vs. AC\n\n**Hit:** 1[W] + Charisma modifier damage, and you gain temporary hit points equal to your Wisdom modifier.\n\nIncrease damage to 2[W] + Charisma modifier at 21st level.'
     ),
   ],
-  actions: [{ name: 'Bolstering Strike', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Bolstering Strike', action: ActionClasses.StandardAction }],
 })
 
 export const EnfeeblingStrike = Abilities.defineAbility('paladin/power/enfeebling-strike', {
@@ -46,7 +46,7 @@ export const EnfeeblingStrike = Abilities.defineAbility('paladin/power/enfeeblin
       '**Paladin Attack 1**\n\n**At-Will** ✦ Divine, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Charisma vs. AC\n\n**Hit:** 1[W] + Charisma modifier damage. If you marked the target, it takes a –2 penalty to attack rolls until the end of your next turn.\n\nIncrease damage to 2[W] + Charisma modifier at 21st level.'
     ),
   ],
-  actions: [{ name: 'Enfeebling Strike', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Enfeebling Strike', action: ActionClasses.StandardAction }],
 })
 
 export const HolyStrike = Abilities.defineAbility('paladin/power/holy-strike', {
@@ -60,7 +60,7 @@ export const HolyStrike = Abilities.defineAbility('paladin/power/holy-strike', {
       '**Paladin Attack 1**\n\n**At-Will** ✦ Divine, Radiant, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 1[W] + Strength modifier radiant damage. If you marked the target, you gain a bonus to the damage roll equal to your Wisdom modifier.\n\nIncrease damage to 2[W] + Strength modifier at 21st level.'
     ),
   ],
-  actions: [{ name: 'Holy Strike', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Holy Strike', action: ActionClasses.StandardAction }],
 })
 
 export const ValiantStrike = Abilities.defineAbility('paladin/power/valiant-strike', {
@@ -74,7 +74,7 @@ export const ValiantStrike = Abilities.defineAbility('paladin/power/valiant-stri
       '**Paladin Attack 1**\n\n**At-Will** ✦ Divine, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength + 1 per enemy adjacent to you vs. AC\n\n**Hit:** 1[W] + Strength modifier damage.\n\nIncrease damage to 2[W] + Strength modifier at 21st level.'
     ),
   ],
-  actions: [{ name: 'Valiant Strike', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Valiant Strike', action: ActionClasses.StandardAction }],
 })
 
 export const FearsomeSmite = Abilities.defineAbility('paladin/power/fearsome-smite', {
@@ -88,7 +88,7 @@ export const FearsomeSmite = Abilities.defineAbility('paladin/power/fearsome-smi
       '**Paladin Attack 1**\n\n**Encounter** ✦ Divine, Fear, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Charisma vs. AC\n\n**Hit:** 2[W] + Charisma modifier damage. Until the end of your next turn, the target takes a penalty to attack rolls equal to your Wisdom modifier.'
     ),
   ],
-  actions: [{ name: 'Fearsome Smite', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Fearsome Smite', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -104,7 +104,7 @@ export const PiercingSmite = Abilities.defineAbility('paladin/power/piercing-smi
       '**Paladin Attack 1**\n\n**Encounter** ✦ Divine, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. Reflex\n\n**Hit:** 2[W] + Strength modifier damage, and the target and a number of enemies adjacent to you equal to your Wisdom modifier are marked until the end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Piercing Smite', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Piercing Smite', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -121,7 +121,7 @@ export const RadiantSmite = Abilities.defineAbility('paladin/power/radiant-smite
       '**Paladin Attack 1**\n\n**Encounter** ✦ Divine, Radiant, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier + Wisdom modifier radiant damage.'
     ),
   ],
-  actions: [{ name: 'Radiant Smite', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Radiant Smite', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -137,7 +137,7 @@ export const ShieldingSmite = Abilities.defineAbility('paladin/power/shielding-s
       '**Paladin Attack 1**\n\n**Encounter** ✦ Divine, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Charisma vs. AC\n\n**Hit:** 2[W] + Charisma modifier damage.\n\n**Effect:** Until the end of your next turn, one ally within 5 squares of you gains a power bonus to AC equal to your Wisdom modifier.'
     ),
   ],
-  actions: [{ name: 'Shielding Smite', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Shielding Smite', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -153,7 +153,7 @@ export const OnPainOfDeath = Abilities.defineAbility('paladin/power/on-pain-of-d
       '**Paladin Attack 1**\n\n**Daily** ✦ Divine, Implement\n\n**Standard Action** · Ranged 5\n\n**Target:** One creature\n\n**Attack:** Charisma vs. Will\n\n**Hit:** 3d8 + Charisma modifier damage. Once per round, the target takes 1d8 damage after making any attacks on its turn (save ends).\n\n**Miss:** Half damage. Once per round, the target takes 1d4 damage after making any attacks on its turn (save ends).'
     ),
   ],
-  actions: [{ name: 'On Pain of Death', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'On Pain of Death', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -169,7 +169,7 @@ export const PaladinsJudgment = Abilities.defineAbility('paladin/power/paladins-
       '**Paladin Attack 1**\n\n**Daily** ✦ Divine, Healing, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 3[W] + Strength modifier damage, and one ally within 5 squares of you can spend a healing surge.\n\n**Miss:** One ally within 5 squares of you can spend a healing surge.'
     ),
   ],
-  actions: [{ name: "Paladin's Judgment", action: ActionTypes.StandardAction }],
+  actions: [{ name: "Paladin's Judgment", action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -185,7 +185,7 @@ export const RadiantDelirium = Abilities.defineAbility('paladin/power/radiant-de
       '**Paladin Attack 1**\n\n**Daily** ✦ Divine, Implement, Radiant\n\n**Standard Action** · Ranged 5\n\n**Target:** One creature\n\n**Attack:** Charisma vs. Reflex\n\n**Hit:** 3d8 + Charisma modifier radiant damage, and the target is dazed until the end of your next turn. In addition, the target takes a –2 penalty to AC (save ends).\n\n**Miss:** Half damage, and the target is dazed until the end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Radiant Delirium', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Radiant Delirium', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -201,7 +201,7 @@ export const AstralSpeech = Abilities.defineAbility('paladin/power/astral-speech
       '**Paladin Utility 2**\n\n**Daily** ✦ Divine\n\n**Minor Action** · Personal\n\n**Effect:** You gain a +4 power bonus to Diplomacy checks until the end of the encounter.'
     ),
   ],
-  actions: [{ name: 'Astral Speech', action: ActionTypes.MinorAction }],
+  actions: [{ name: 'Astral Speech', action: ActionClasses.MinorAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -217,7 +217,7 @@ export const MartyrsBlessing = Abilities.defineAbility('paladin/power/martyrs-bl
       '**Paladin Utility 2**\n\n**Daily** ✦ Divine\n\n**Immediate Interrupt** · Close burst 1\n\n**Trigger:** An adjacent ally is hit by a melee or a ranged attack\n\n**Effect:** You are hit by the attack instead.'
     ),
   ],
-  actions: [{ name: "Martyr's Blessing", action: ActionTypes.ImmediateInterrupt }],
+  actions: [{ name: "Martyr's Blessing", action: ActionClasses.ImmediateInterrupt }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -234,7 +234,7 @@ export const SacredCircle = Abilities.defineAbility('paladin/power/sacred-circle
       '**Paladin Utility 2**\n\n**Daily** ✦ Divine, Implement, Zone\n\n**Standard Action** · Close burst 3\n\n**Effect:** The burst creates a zone that, until the end of the encounter, gives you and allies within it a +1 power bonus to AC.'
     ),
   ],
-  actions: [{ name: 'Sacred Circle', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Sacred Circle', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -250,7 +250,7 @@ export const ArcingSmite = Abilities.defineAbility('paladin/power/arcing-smite',
       '**Paladin Attack 3**\n\n**Encounter** ✦ Divine, Weapon\n\n**Standard Action** · Melee weapon\n\n**Targets:** One or two creatures\n\n**Attack:** Strength vs. AC, one attack per target\n\n**Hit:** 1[W] + Strength modifier damage, and the target is marked until the end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Arcing Smite', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Arcing Smite', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -266,7 +266,7 @@ export const InvigoratingSmite = Abilities.defineAbility('paladin/power/invigora
       '**Paladin Attack 3**\n\n**Encounter** ✦ Divine, Healing, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Charisma vs. Will\n\n**Hit:** 2[W] + Charisma modifier damage. If you are bloodied, you regain hit points equal to 5 + your Wisdom modifier. Bloodied allies within 5 squares of you also regain hit points equal to 5 + your Wisdom modifier.'
     ),
   ],
-  actions: [{ name: 'Invigorating Smite', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Invigorating Smite', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -282,7 +282,7 @@ export const RighteousSmite = Abilities.defineAbility('paladin/power/righteous-s
       '**Paladin Attack 3**\n\n**Encounter** ✦ Divine, Healing, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Charisma vs. AC\n\n**Hit:** 2[W] + Charisma modifier damage, and you and each ally within 5 squares of you gain temporary hit points equal to 5 + your Wisdom modifier.'
     ),
   ],
-  actions: [{ name: 'Righteous Smite', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Righteous Smite', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -298,7 +298,7 @@ export const StaggeringSmite = Abilities.defineAbility('paladin/power/staggering
       '**Paladin Attack 3**\n\n**Encounter** ✦ Divine, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage, and you push the target a number of squares equal to your Wisdom modifier.'
     ),
   ],
-  actions: [{ name: 'Staggering Smite', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Staggering Smite', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -315,7 +315,7 @@ export const HallowedCircle = Abilities.defineAbility('paladin/power/hallowed-ci
       '**Paladin Attack 5**\n\n**Daily** ✦ Divine, Implement, Zone\n\n**Standard Action** · Close burst 3\n\n**Target:** Each enemy in burst\n\n**Attack:** Charisma vs. Reflex\n\n**Hit:** 2d6 + Charisma modifier damage.\n\n**Effect:** The burst creates a zone of bright light. You and each ally within the zone gain a +1 power bonus to all defenses until the end of the encounter.'
     ),
   ],
-  actions: [{ name: 'Hallowed Circle', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Hallowed Circle', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -331,7 +331,7 @@ export const MartyrsRetribution = Abilities.defineAbility('paladin/power/martyrs
       '**Paladin Attack 5**\n\n**Daily** ✦ Divine, Radiant, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC, and you must spend a healing surge without regaining any hit points\n\n**Hit:** 4[W] + Strength modifier radiant damage.\n\n**Miss:** Half damage.'
     ),
   ],
-  actions: [{ name: "Martyr's Retribution", action: ActionTypes.StandardAction }],
+  actions: [{ name: "Martyr's Retribution", action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -347,7 +347,7 @@ export const SignOfVulnerability = Abilities.defineAbility('paladin/power/sign-o
       '**Paladin Attack 5**\n\n**Daily** ✦ Divine, Implement, Radiant\n\n**Standard Action** · Ranged 5\n\n**Target:** One creature\n\n**Attack:** Charisma vs. Fortitude\n\n**Hit:** 3d8 + Charisma modifier radiant damage, and the target gains vulnerability 5 to radiant damage until the end of the encounter.\n\n**Miss:** Half damage, and the target gains no vulnerability.'
     ),
   ],
-  actions: [{ name: 'Sign of Vulnerability', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Sign of Vulnerability', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -363,7 +363,7 @@ export const DivineBodyguard = Abilities.defineAbility('paladin/power/divine-bod
       "**Paladin Utility 6**\n\n**Daily** ✦ Divine\n\n**Minor Action** · Ranged 5\n\n**Effect:** Choose an ally within 5 squares of you. You take half that ally's damage until the end of the encounter or until you end the effect as a free action. No power or effect can reduce the damage you take from this power."
     ),
   ],
-  actions: [{ name: 'Divine Bodyguard', action: ActionTypes.MinorAction }],
+  actions: [{ name: 'Divine Bodyguard', action: ActionClasses.MinorAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -379,7 +379,7 @@ export const OneHeartOneMind = Abilities.defineAbility('paladin/power/one-heart-
       '**Paladin Utility 6**\n\n**Daily** ✦ Divine\n\n**Minor Action** · Close burst 6\n\n**Targets:** You and each ally in burst\n\n**Effect:** Until the end of the encounter, targets can communicate telepathically with each other out to a range of 20 squares, and your aid another actions give a +4 bonus instead of +2.'
     ),
   ],
-  actions: [{ name: 'One Heart, One Mind', action: ActionTypes.MinorAction }],
+  actions: [{ name: 'One Heart, One Mind', action: ActionClasses.MinorAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -395,7 +395,7 @@ export const WrathOfTheGods = Abilities.defineAbility('paladin/power/wrath-of-th
       '**Paladin Utility 6**\n\n**Daily** ✦ Divine\n\n**Minor Action** · Close burst 1\n\n**Targets:** You and each ally in burst\n\n**Effect:** The targets add your Charisma modifier to damage rolls until the end of the encounter.'
     ),
   ],
-  actions: [{ name: 'Wrath of the Gods', action: ActionTypes.MinorAction }],
+  actions: [{ name: 'Wrath of the Gods', action: ActionClasses.MinorAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -411,7 +411,7 @@ export const BeckonFoe = Abilities.defineAbility('paladin/power/beckon-foe', {
       '**Paladin Attack 7**\n\n**Encounter** ✦ Divine, Implement\n\n**Standard Action** · Ranged 5\n\n**Target:** One creature\n\n**Attack:** Charisma vs. Will\n\n**Hit:** 2d10 + Charisma modifier damage, and you pull the target a number of squares equal to your Wisdom modifier.'
     ),
   ],
-  actions: [{ name: 'Beckon Foe', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Beckon Foe', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -427,7 +427,7 @@ export const BenignTransposition = Abilities.defineAbility('paladin/power/benign
       '**Paladin Attack 7**\n\n**Encounter** ✦ Divine, Teleportation, Weapon\n\n**Standard Action** · Melee weapon\n\n**Primary Target:** One ally within a number of squares equal to your Wisdom modifier\n\n**Effect:** You and the target swap places. If an enemy is now within your melee reach, you can make a secondary attack against it.\n\n**Secondary Target:** One enemy\n\n**Secondary Attack:** Charisma vs. AC\n\n**Hit:** 2[W] + Charisma modifier damage.'
     ),
   ],
-  actions: [{ name: 'Benign Transposition', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Benign Transposition', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -443,7 +443,7 @@ export const DivineReverence = Abilities.defineAbility('paladin/power/divine-rev
       '**Paladin Attack 7**\n\n**Encounter** ✦ Divine, Implement, Radiant\n\n**Standard Action** · Close burst 1\n\n**Target:** Each enemy in burst\n\n**Attack:** Charisma vs. Will\n\n**Hit:** 1d8 + Charisma modifier radiant damage, and the target is dazed until the end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Divine Reverence', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Divine Reverence', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -459,7 +459,7 @@ export const ThunderSmite = Abilities.defineAbility('paladin/power/thunder-smite
       '**Paladin Attack 7**\n\n**Encounter** ✦ Divine, Thunder, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC (can score a critical hit against a marked enemy on a roll of 19–20)\n\n**Hit:** 2[W] + Strength modifier thunder damage, and the target is knocked prone.'
     ),
   ],
-  actions: [{ name: 'Thunder Smite', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Thunder Smite', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -475,7 +475,7 @@ export const CrownOfGlory = Abilities.defineAbility('paladin/power/crown-of-glor
       "**Paladin Attack 9**\n\n**Daily** ✦ Divine, Implement, Radiant\n\n**Standard Action** · Close burst 1\n\n**Target:** Each enemy in burst\n\n**Attack:** Charisma vs. Will\n\n**Hit:** 2d8 + Charisma modifier radiant damage.\n\n**Effect:** Any enemy that starts its turn adjacent to you is slowed until the end of your next turn.\n\n**Sustain Minor:** You can sustain the power's effect."
     ),
   ],
-  actions: [{ name: 'Crown of Glory', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Crown of Glory', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -491,7 +491,7 @@ export const OneStandsAlone = Abilities.defineAbility('paladin/power/one-stands-
       '**Paladin Attack 9**\n\n**Daily** ✦ Divine, Implement, Radiant\n\n**Standard Action** · Close burst 1\n\n**Target:** Each enemy in burst\n\n**Attack:** Charisma vs. Will\n\n**Hit:** 2d8 + Charisma modifier radiant damage.\n\n**Effect:** The targets are weakened (save ends).\n\n**Special:** You cannot use this power if any allies are within 5 squares of you.'
     ),
   ],
-  actions: [{ name: 'One Stands Alone', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'One Stands Alone', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -507,7 +507,7 @@ export const RadiantPulse = Abilities.defineAbility('paladin/power/radiant-pulse
       '**Paladin Attack 9**\n\n**Daily** ✦ Divine, Implement, Radiant\n\n**Standard Action** · Ranged 10\n\n**Primary Target:** One creature\n\n**Attack:** Charisma vs. Fortitude\n\n**Hit:** 1d10 + Charisma modifier radiant damage. Make a secondary attack.\n\n**Secondary Target:** Each enemy adjacent to the primary target\n\n**Secondary Attack:** Charisma vs. Fortitude\n\n**Hit:** 1d10 + Charisma modifier radiant damage, and you push the target 3 squares.\n\n**Sustain Minor:** When you sustain this power, you can repeat the secondary attack (the primary target is the same each time).\n\n**Miss:** Half damage, and no secondary attack.'
     ),
   ],
-  actions: [{ name: 'Radiant Pulse', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Radiant Pulse', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -524,7 +524,7 @@ export const CleansingSpirit = Abilities.defineAbility('paladin/power/cleansing-
       '**Paladin Utility 10**\n\n**Encounter** ✦ Divine\n\n**Minor Action** · Ranged 5\n\n**Target:** You or one ally\n\n**Effect:** The target makes a saving throw with a +2 bonus.'
     ),
   ],
-  actions: [{ name: 'Cleansing Spirit', action: ActionTypes.MinorAction }],
+  actions: [{ name: 'Cleansing Spirit', action: ActionClasses.MinorAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -541,7 +541,7 @@ export const NobleShield = Abilities.defineAbility('paladin/power/noble-shield',
       '**Paladin Utility 10**\n\n**Daily** ✦ Divine\n\n**Immediate Interrupt** · Personal\n\n**Trigger:** You are targeted by a close attack or an area attack\n\n**Effect:** A close attack or an area attack targeting you automatically hits you, and any of your allies who are also hit take only half damage. This power does not change other effects the attack might cause.'
     ),
   ],
-  actions: [{ name: 'Noble Shield', action: ActionTypes.ImmediateInterrupt }],
+  actions: [{ name: 'Noble Shield', action: ActionClasses.ImmediateInterrupt }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -558,7 +558,7 @@ export const TurnTheTide = Abilities.defineAbility('paladin/power/turn-the-tide'
       '**Paladin Utility 10**\n\n**Daily** ✦ Divine\n\n**Standard Action** · Close burst 3\n\n**Targets:** You and each ally in burst\n\n**Effect:** The targets make saving throws against every effect that a save can end.'
     ),
   ],
-  actions: [{ name: 'Turn the Tide', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Turn the Tide', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })

@@ -1,38 +1,33 @@
-import * as ExpressionInternal from '@bessemer/cornerstone/expression/internal'
+import * as ExpressionBuilders from '@bessemer/cornerstone/expression/expression-builder'
 import { Expression } from '@bessemer/cornerstone/expression'
+import { list } from '@bessemer/cornerstone/expression/core-expression'
 
-export const ConcatenateExpression = ExpressionInternal.defineExpression({
-  expressionKey: 'Concatenate',
-  builder: (first: Expression<string>, second: Expression<string>) => {
-    return { first, second }
+export const JoinExpression = ExpressionBuilders.expression({
+  expressionKey: 'Join',
+  builder: (operands: Array<Expression<string>>, separator: Expression<string> = '') => {
+    return { operands: list(operands), separator }
   },
-  resolver: (): string => {
-    throw new Error('Not yet implemented')
-  },
+  evaluate: ({ operands, separator }) => operands.join(separator),
 })
 
-export const concatenate = ConcatenateExpression.builder
+export const join = JoinExpression.builder
 
-export const UppercaseExpression = ExpressionInternal.defineExpression({
+export const UppercaseExpression = ExpressionBuilders.expression({
   expressionKey: 'Uppercase',
   builder: (value: Expression<string>) => {
     return { value }
   },
-  resolver: (): string => {
-    throw new Error('Not yet implemented')
-  },
+  evaluate: ({ value }) => value.toUpperCase(),
 })
 
 export const uppercase = UppercaseExpression.builder
 
-export const SubstringExpression = ExpressionInternal.defineExpression({
+export const SubstringExpression = ExpressionBuilders.expression({
   expressionKey: 'Substring',
   builder: (string: Expression<string>, substring: Expression<string>) => {
     return { string, substring }
   },
-  resolver: (): boolean => {
-    throw new Error('Not yet implemented')
-  },
+  evaluate: ({ string, substring }) => string.includes(substring),
 })
 
 export const substring = SubstringExpression.builder

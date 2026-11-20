@@ -26,7 +26,7 @@ import {
   StrengthAncestryBoost,
 } from '@simulacrum/ruleset-pf2e/attribute-boost'
 import { TrainedNature, TrainedStealth } from '@simulacrum/ruleset-pf2e/skill'
-import { Reaction, SingleAction, TwoActions } from '@simulacrum/ruleset-pf2e/action-type'
+import { Reaction, SingleAction, TwoActions } from '@simulacrum/ruleset-pf2e/action-class'
 import { Darkvision, LeshyHeritage, LowLightVision } from '@simulacrum/ruleset-pf2e/ancestry/ancestry-common'
 import { AdditionalLore, CatFall, SteadyBalance } from '@simulacrum/ruleset-pf2e/feat/skill-feat'
 

@@ -3,7 +3,7 @@ import { Patches } from '@bessemer/cornerstone'
 import { Expressions } from '@bessemer/cornerstone/expression'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { ResourcePool } from '@simulacrum/ruleset/resource-pool'
-import * as ActionTypes from '@simulacrum/ruleset-pf2e/action-type'
+import * as ActionClasses from '@simulacrum/ruleset-pf2e/action-class'
 import {
   Fortitude,
   LightArmor,
@@ -75,7 +75,7 @@ export const HealingFontHeal = Abilities.defineAbility('cleric/healing-font/heal
   resource: { size: 4, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
   universal: false,
-  actions: [{ name: 'Heal', action: ActionTypes.VariableActions }],
+  actions: [{ name: 'Heal', action: ActionClasses.VariableActions }],
 })
 
 export const HarmfulFontHarm = Abilities.defineAbility('cleric/harmful-font/harm', {
@@ -85,7 +85,7 @@ export const HarmfulFontHarm = Abilities.defineAbility('cleric/harmful-font/harm
   resource: { size: 4, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
   universal: false,
-  actions: [{ name: 'Harm', action: ActionTypes.VariableActions }],
+  actions: [{ name: 'Harm', action: ActionClasses.VariableActions }],
 })
 
 export const HealingFont = Traits.defineTrait('cleric/divine-font/healing-font', {

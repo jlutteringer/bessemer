@@ -2,7 +2,7 @@ import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffe
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
-import * as ActionTypes from '@simulacrum/ruleset-dnd4e/action-type'
+import * as ActionClasses from '@simulacrum/ruleset-dnd4e/action-class'
 import { AttackPower, Class, ClassFeature, EncounterPower, UtilityPower } from '@simulacrum/ruleset-dnd4e/tag'
 import { HealingSurges, HitPoints, Will } from '@simulacrum/ruleset-dnd4e/characteristic'
 import * as Armor from '@simulacrum/ruleset-dnd4e/armor'
@@ -31,7 +31,7 @@ export const DivineFortune = Abilities.defineAbility('cleric/feature/divine-fort
       '**Cleric Feature**\n\n**Encounter** ✦ Divine\n\n**Free Action** · Personal\n\n**Effect:** You gain a +1 bonus to your next attack roll or saving throw before the end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Channel Divinity: Divine Fortune', action: ActionTypes.FreeAction, costs: [{ cost: 1, resource: ChannelDivinity }] }],
+  actions: [{ name: 'Channel Divinity: Divine Fortune', action: ActionClasses.FreeAction, costs: [{ cost: 1, resource: ChannelDivinity }] }],
 })
 
 export const TurnUndead = Abilities.defineAbility('cleric/feature/turn-undead', {
@@ -44,7 +44,7 @@ export const TurnUndead = Abilities.defineAbility('cleric/feature/turn-undead', 
       '**Cleric Feature**\n\n**Encounter** ✦ Divine, Implement, Radiant\n\n**Standard Action** · Close burst 2 (5 at 11th level, 8 at 21st level)\n\n**Target:** Each undead creature in burst\n\n**Attack:** Wisdom vs. Will\n\n**Hit:** 1d10 + Wisdom modifier radiant damage, and you push the target a number of squares equal to 3 + your Charisma modifier. The target is immobilized until the end of your next turn.\n\nIncrease damage to 2d10 + Wisdom modifier at 5th level, 3d10 + Wisdom modifier at 11th level, 4d10 + Wisdom modifier at 15th level, 5d10 + Wisdom modifier at 21st level, and 6d10 + Wisdom modifier at 25th level.\n\n**Miss:** Half damage, and the target is not pushed or immobilized.'
     ),
   ],
-  actions: [{ name: 'Channel Divinity: Turn Undead', action: ActionTypes.StandardAction, costs: [{ cost: 1, resource: ChannelDivinity }] }],
+  actions: [{ name: 'Channel Divinity: Turn Undead', action: ActionClasses.StandardAction, costs: [{ cost: 1, resource: ChannelDivinity }] }],
 })
 
 export const HealersLore = Traits.defineTrait('cleric/healers-lore', {
@@ -73,7 +73,7 @@ export const HealingWord = Abilities.defineAbility('cleric/feature/healing-word'
       '**Cleric Feature**\n\n**Encounter (Special)** ✦ Divine, Healing\n\n**Special:** You can use this power twice per encounter, but only once per round. At 16th level, you can use this power three times per encounter.\n\n**Minor Action** · Close burst 5 (10 at 11th level, 15 at 21st level)\n\n**Target:** You or one ally\n\n**Effect:** The target can spend a healing surge and regain an additional 1d6 hit points.\n\nIncrease the amount of additional hit points regained to 2d6 at 6th level, 3d6 at 11th level, 4d6 at 16th level, 5d6 at 21st level, and 6d6 at 26th level.'
     ),
   ],
-  actions: [{ name: 'Healing Word', action: ActionTypes.MinorAction }],
+  actions: [{ name: 'Healing Word', action: ActionClasses.MinorAction }],
   resource: { size: 2, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })

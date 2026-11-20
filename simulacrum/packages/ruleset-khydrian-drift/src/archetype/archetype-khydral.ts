@@ -1,5 +1,5 @@
 import { Abilities, CharacterEffects, Traits } from '@simulacrum/ruleset'
-import * as ActionTypes from '@simulacrum/ruleset-khydrian-drift/action-type'
+import * as ActionClasses from '@simulacrum/ruleset-khydrian-drift/action-class'
 import { Primary } from '@simulacrum/ruleset-khydrian-drift/tag'
 import { GeneralLoadoutSlot } from '@simulacrum/ruleset-khydrian-drift/loadout'
 import { Stamina } from '@simulacrum/ruleset-khydrian-drift/resource-pool'
@@ -37,7 +37,7 @@ export const Fly = Abilities.defineAbility('khydral/fly', {
     {
       description:
         'For 10 rounds, the target gains a [flight speed](characteristic:flight-speed) equal to its [movement speed](characteristic:movement-speed). If the target is still airborne when the effect ends, it falls.',
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       costs: [{ cost: StaminaCost.Medium, resource: Stamina }],
       targeting: { target: { range: RangeBand.Touch, count: 1 } },
     },
@@ -60,7 +60,7 @@ export const TimeDilation = Abilities.defineAbility('khydral/time-dilation', {
       name: 'Time Dilation',
       description:
         "Choose a friendly creature you can see within 12 squares. For 10 rounds, the target has a pool of Deferred Damage, which starts empty. Whenever the target takes damage, that damage is added to the pool instead.\n\nDuring your Sustain Phase, the target takes damage equal to half the damage in the pool (rounded up), and that amount is removed from the pool. When the effect ends, the target immediately takes all damage remaining in the pool. Damage taken from the pool can't be deferred.",
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       costs: [{ cost: StaminaCost.High, resource: Stamina }],
       targeting: { target: { range: RangeBand.Long, count: 1 } },
     },
@@ -83,7 +83,7 @@ export const Rewind = Abilities.defineAbility('khydral/rewind', {
       name: 'Rewind',
       description:
         'When a target you can see within 12 squares is hit by an effect, you can take a Reaction to rewind that effect on the target, undoing it.',
-      action: ActionTypes.Reaction,
+      action: ActionClasses.Reaction,
       costs: [{ cost: StaminaCost.High, resource: Stamina }],
       targeting: { target: { range: RangeBand.Long, count: 1 } },
     },

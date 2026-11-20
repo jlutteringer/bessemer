@@ -17,7 +17,7 @@ import { ActionEffect } from '@simulacrum/ruleset/action-effect'
 import { Valued } from '@simulacrum/ruleset/attribute'
 import * as Attributes from '@simulacrum/ruleset/attribute'
 import { ActionTest, ActionTestProps } from '@simulacrum/ruleset/action-test'
-import { ActionType, ActionTypeReference } from '@simulacrum/ruleset/action-type'
+import { ActionClass, ActionClassReference } from '@simulacrum/ruleset/action-class'
 import { Characteristic, CharacteristicReference } from '@simulacrum/ruleset/characteristic'
 import { LoadoutType, LoadoutTypeReference } from '@simulacrum/ruleset/loadout'
 
@@ -39,7 +39,7 @@ export interface AbilityAction {
   name: string | null
   description: RichTextJson | null
 
-  action: ActionTypeReference
+  action: ActionClassReference
   annotation: string | null
   costs: Array<ResourceCost>
   potency: CharacteristicReference | null
@@ -64,7 +64,7 @@ export type AbilityProps = RulesetEntityProps & {
 export type AbilityActionProps = {
   name?: string
   description?: string
-  action: ActionType
+  action: ActionClass
   annotation?: string
 
   costs?: Array<ResourceCostProps>

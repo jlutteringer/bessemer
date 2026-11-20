@@ -2,8 +2,8 @@ import { ExpressionEvaluator } from '@bessemer/cornerstone/expression/expression
 export * from '@simulacrum/ruleset/resource-pool'
 import { ResourcePool, ResourcePoolDefinition, ResourcePoolReference } from '@simulacrum/ruleset/resource-pool'
 import { Valued } from '@simulacrum/ruleset/attribute'
-import { Expression, Expressions } from '@bessemer/cornerstone/expression'
-import * as ExpressionInternal from '@bessemer/cornerstone/expression/internal'
+import { Expression, ExpressionBuilders, ExpressionResult, Expressions } from '@bessemer/cornerstone/expression'
+import { Eithers } from '@bessemer/cornerstone'
 import * as Attributes from '@simulacrum/common/engine/attribute'
 import { Modifier, ModifierValue } from '@simulacrum/common/engine/attribute'
 import * as Rulesets from '@simulacrum/common/engine/ruleset'
@@ -14,15 +14,22 @@ export interface ResourcePoolValue extends ResourcePoolDefinition, Valued<number
   inactiveModifiers: Array<Modifier<ResourcePool>>
 }
 
-export const LargestResourcePoolExpression = ExpressionInternal.defineExpression({
+export const LargestResourcePoolExpression = ExpressionBuilders.expression({
   expressionKey: 'ResourcePool.Largest',
   builder: (operands: Array<Expression<ResourcePool>>) => {
     return { operands }
   },
-  resolver: ({ operands }, evaluate): ResourcePool => {
-    const pools = operands.map((it) => evaluate(it))
-    const sizes = pools.map((it) => evaluate(it.size))
-    return pools[sizes.reduce((best, it, index) => (it > sizes[best]! ? index : best), 0)]!
+  resolver: (expression, resolve): ExpressionResult<ResourcePool> => {
+    const pools = expression.operands.map((it) => resolve(it))
+    if (!pools.every(Eithers.isLeft)) {
+      return Eithers.right(ExpressionBuilders.copy(expression, { operands: pools.map(ExpressionBuilders.toExpression) }))
+    }
+
+    return ExpressionBuilders.combine<number, ResourcePool>(
+      pools.map((it) => resolve(it.size)),
+      (sizes) => pools[sizes.reduce((best, it, index) => (it > sizes[best]! ? index : best), 0)]!,
+      () => expression
+    )
   },
 })
 

@@ -1,6 +1,7 @@
-import { Abilities, ActionEffects, Rolls, Tags } from '@simulacrum/ruleset'
+import { Abilities, ActionEffects, Tags } from '@simulacrum/ruleset'
+import { NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
 import { Potency } from '@simulacrum/ruleset/damage'
-import * as ActionTypes from '@simulacrum/ruleset-khydrian-drift/action-type'
+import * as ActionClasses from '@simulacrum/ruleset-khydrian-drift/action-class'
 import { WeaponLoadout } from '@simulacrum/ruleset-khydrian-drift/loadout'
 import { Ballistic, Physical } from '@simulacrum/ruleset-khydrian-drift/damage-type'
 import {
@@ -36,13 +37,13 @@ export const Handgun = Abilities.defineAbility('weapon/handgun', {
   actions: [
     {
       name: 'Attack with Handgun',
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       targeting: { target: { range: RangeBand.Medium, count: 1 } },
       potency: AgilityPotency,
       test: {
         offense: AgilityAttackRating,
         defense: ArmorClass,
-        success: [ActionEffects.damage(Rolls.sum([Rolls.dice(1, 4), Potency]), Ballistic)],
+        success: [ActionEffects.damage(NumericExpressions.sum([RandomExpressions.dice(1, 4), Potency]), Ballistic)],
       },
     },
   ],
@@ -55,13 +56,13 @@ export const Dagger = Abilities.defineAbility('weapon/dagger', {
   actions: [
     {
       name: 'Attack with Dagger',
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       targeting: { target: { range: RangeBand.Touch, count: 1 } },
       potency: BrawnPotency,
       test: {
         offense: BrawnAttackRating,
         defense: ArmorClass,
-        success: [ActionEffects.damage(Rolls.sum([Rolls.dice(1, 6), Potency]), Physical)],
+        success: [ActionEffects.damage(NumericExpressions.sum([RandomExpressions.dice(1, 6), Potency]), Physical)],
       },
     },
   ],
@@ -74,13 +75,13 @@ export const SubmachineGun = Abilities.defineAbility('weapon/submachine-gun', {
   actions: [
     {
       name: 'Attack with Submachine Gun',
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       targeting: { target: { range: RangeBand.Medium, count: 1 } },
       potency: AgilityPotency,
       test: {
         offense: AgilityAttackRating,
         defense: ArmorClass,
-        success: [ActionEffects.damage(Rolls.sum([Rolls.dice(1, 6), Potency]), Ballistic)],
+        success: [ActionEffects.damage(NumericExpressions.sum([RandomExpressions.dice(1, 6), Potency]), Ballistic)],
       },
     },
   ],
@@ -93,13 +94,13 @@ export const HandCannon = Abilities.defineAbility('weapon/hand-cannon', {
   actions: [
     {
       name: 'Attack with Hand Cannon',
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       targeting: { target: { range: RangeBand.Short, count: 1 } },
       potency: AgilityPotency,
       test: {
         offense: AgilityAttackRating,
         defense: ArmorClass,
-        success: [ActionEffects.damage(Rolls.sum([Rolls.dice(1, 8), Potency]), Ballistic)],
+        success: [ActionEffects.damage(NumericExpressions.sum([RandomExpressions.dice(1, 8), Potency]), Ballistic)],
       },
     },
   ],
@@ -112,13 +113,13 @@ export const Carbine = Abilities.defineAbility('weapon/carbine', {
   actions: [
     {
       name: 'Attack with Carbine',
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       targeting: { target: { range: RangeBand.Long, count: 1 } },
       potency: AgilityPotency,
       test: {
         offense: AgilityAttackRating,
         defense: ArmorClass,
-        success: [ActionEffects.damage(Rolls.sum([Rolls.dice(1, 10), Potency]), Ballistic)],
+        success: [ActionEffects.damage(NumericExpressions.sum([RandomExpressions.dice(1, 10), Potency]), Ballistic)],
       },
     },
   ],
@@ -131,13 +132,13 @@ export const Shotgun = Abilities.defineAbility('weapon/shotgun', {
   actions: [
     {
       name: 'Attack with Shotgun',
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       targeting: { target: { range: RangeBand.Short, count: 1 } },
       potency: AgilityPotency,
       test: {
         offense: AgilityAttackRating,
         defense: ArmorClass,
-        success: [ActionEffects.damage(Rolls.sum([Rolls.dice(2, 6), Potency]), Ballistic)],
+        success: [ActionEffects.damage(NumericExpressions.sum([RandomExpressions.dice(2, 6), Potency]), Ballistic)],
       },
     },
   ],
@@ -151,13 +152,13 @@ export const SniperRifle = Abilities.defineAbility('weapon/sniper-rifle', {
     {
       name: 'Attack with Sniper Rifle',
       description: 'You have disadvantage when attacking targets within Medium range.',
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       targeting: { target: { range: RangeBand.Extreme, count: 1 } },
       potency: AgilityPotency,
       test: {
         offense: AgilityAttackRating,
         defense: ArmorClass,
-        success: [ActionEffects.damage(Rolls.sum([Rolls.dice(1, 12), Potency]), Ballistic)],
+        success: [ActionEffects.damage(NumericExpressions.sum([RandomExpressions.dice(1, 12), Potency]), Ballistic)],
       },
     },
   ],
@@ -170,13 +171,13 @@ export const Bow = Abilities.defineAbility('weapon/bow', {
   actions: [
     {
       name: 'Attack with Bow',
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       targeting: { target: { range: RangeBand.Long, count: 1 } },
       potency: AgilityPotency,
       test: {
         offense: AgilityAttackRating,
         defense: ArmorClass,
-        success: [ActionEffects.damage(Rolls.sum([Rolls.dice(1, 8), Potency]), Physical)],
+        success: [ActionEffects.damage(NumericExpressions.sum([RandomExpressions.dice(1, 8), Potency]), Physical)],
       },
     },
   ],

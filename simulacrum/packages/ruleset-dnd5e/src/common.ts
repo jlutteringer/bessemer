@@ -1,5 +1,5 @@
 import { Abilities, CharacterEffects, CharacterValues } from '@simulacrum/ruleset'
-import * as ActionTypes from '@simulacrum/ruleset-dnd5e/action-type'
+import * as ActionClasses from '@simulacrum/ruleset-dnd5e/action-class'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 
 export const Dodge = Abilities.defineAbility('common/dodge', {
@@ -11,7 +11,7 @@ export const Dodge = Abilities.defineAbility('common/dodge', {
   ],
   actions: [
     {
-      action: ActionTypes.Action,
+      action: ActionClasses.Action,
     },
   ],
 })
@@ -21,7 +21,7 @@ export const Disengage = Abilities.defineAbility('common/disengage', {
   effects: [CharacterEffects.descriptive("You move carefully: your movement doesn't provoke Opportunity Attacks for the rest of the current turn.")],
   actions: [
     {
-      action: ActionTypes.Action,
+      action: ActionClasses.Action,
     },
   ],
 })
@@ -35,7 +35,7 @@ export const Dash = Abilities.defineAbility('common/dash', {
   ],
   actions: [
     {
-      action: ActionTypes.Action,
+      action: ActionClasses.Action,
     },
   ],
 })
@@ -52,7 +52,7 @@ export const HealingSurge = Abilities.defineAbility('common/healing-surge', {
   costs: [{ cost: 1 }],
   actions: [
     {
-      action: ActionTypes.Action,
+      action: ActionClasses.Action,
     },
   ],
 })

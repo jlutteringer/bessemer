@@ -1,6 +1,6 @@
 import { Tags } from '@simulacrum/ruleset'
 
-export const Blinded = Tags.defineCreatureTag('condition/blinded', {
+export const Blinded = Tags.defineConditionTag('blinded', {
   name: 'Blinded',
   description: `A blinded creature can’t see, whether from a flashbang, a damaged optical implant, or total darkness.
 
@@ -9,7 +9,7 @@ export const Blinded = Tags.defineCreatureTag('condition/blinded', {
 - The creature’s attack rolls have disadvantage.`,
 })
 
-export const Burning = Tags.defineCreatureTag('condition/burning', {
+export const Burning = Tags.defineConditionTag('burning', {
   name: 'Burning',
   description: `A burning creature keeps taking damage over time, whether from flames, a bleeding wound, or anything else that keeps hurting it after the initial hit. Burning always comes with a damage amount and a [damage type](content:combat/damage-types), written as Burning (1d6 + P Fire) for flames or Burning (1d4 Physical) for bleeding, and lasts for the duration of the effect that applied it.
 
@@ -18,7 +18,7 @@ export const Burning = Tags.defineCreatureTag('condition/burning', {
 - Burning stacks. A creature can be burning from several effects at once, and takes the damage from each one, with each lasting for its own duration.`,
 })
 
-export const Charmed = Tags.defineCreatureTag('condition/charmed', {
+export const Charmed = Tags.defineConditionTag('charmed', {
   name: 'Charmed',
   description: `A charmed creature has been swayed by another creature, through manipulation, neural hacking, or chemical influence.
 
@@ -26,14 +26,14 @@ export const Charmed = Tags.defineCreatureTag('condition/charmed', {
 - The charmer has advantage on any check to interact socially with the creature.`,
 })
 
-export const Deafened = Tags.defineCreatureTag('condition/deafened', {
+export const Deafened = Tags.defineConditionTag('deafened', {
   name: 'Deafened',
   description: `A deafened creature can’t hear, whether from a concussive blast, a damaged auditory implant, or overwhelming noise.
 
 - The creature automatically fails any check that requires hearing.`,
 })
 
-export const Exhaustion = Tags.defineCreatureTag('condition/exhaustion', {
+export const Exhaustion = Tags.defineConditionTag('exhaustion', {
   name: 'Exhaustion',
   description: `Exhaustion builds up in levels, from 1 to 6, as a creature is pushed beyond its limits. Each time a creature gains this condition, its exhaustion level increases by 1.
 
@@ -43,7 +43,7 @@ export const Exhaustion = Tags.defineCreatureTag('condition/exhaustion', {
 - Finishing a long rest reduces the creature’s exhaustion level by 1. The condition ends when its exhaustion level reaches 0.`,
 })
 
-export const Frightened = Tags.defineCreatureTag('condition/frightened', {
+export const Frightened = Tags.defineConditionTag('frightened', {
   name: 'Frightened',
   description: `A frightened creature is overcome by fear of a particular source, such as an enemy or a threat it can’t overcome.
 
@@ -51,17 +51,17 @@ export const Frightened = Tags.defineCreatureTag('condition/frightened', {
 - The creature can’t willingly move closer to the source of its fear.`,
 })
 
-export const Grappled = Tags.defineCreatureTag('condition/grappled', {
+export const Grappled = Tags.defineConditionTag('grappled', {
   name: 'Grappled',
   description: `A grappled creature is held in place by another creature, its grappler. See [Grappling](content:combat/grappling) for how a creature grapples another and how to escape.
 
 - The creature’s speed is 0 and can’t increase.
 - The creature has disadvantage on attack rolls against any target other than the grappler.
 - The grappler can drag or carry the creature when it moves.
-- The condition ends if the grappler is [incapacitated](creature-tag:condition/incapacitated), or if an effect moves the creature out of the grappler’s reach.`,
+- The condition ends if the grappler is [incapacitated](condition-tag:incapacitated), or if an effect moves the creature out of the grappler’s reach.`,
 })
 
-export const Incapacitated = Tags.defineCreatureTag('condition/incapacitated', {
+export const Incapacitated = Tags.defineConditionTag('incapacitated', {
   name: 'Incapacitated',
   description: `An incapacitated creature is unable to act or defend itself.
 
@@ -71,7 +71,7 @@ export const Incapacitated = Tags.defineCreatureTag('condition/incapacitated', {
 - Attack rolls against the creature have advantage.`,
 })
 
-export const Invisible = Tags.defineCreatureTag('condition/invisible', {
+export const Invisible = Tags.defineConditionTag('invisible', {
   name: 'Invisible',
   description: `An invisible creature can’t be seen, whether through optical camouflage, a cloaking field, or similar technology.
 
@@ -81,44 +81,44 @@ export const Invisible = Tags.defineCreatureTag('condition/invisible', {
 - The creature’s attack rolls have advantage.`,
 })
 
-export const Paralyzed = Tags.defineCreatureTag('condition/paralyzed', {
+export const Paralyzed = Tags.defineConditionTag('paralyzed', {
   name: 'Paralyzed',
   description: `A paralyzed creature’s body has locked up, from a neurotoxin, a nerve disruptor, or a hijacked cybernetic system.
 
-- The creature is [incapacitated](creature-tag:condition/incapacitated).
+- The creature is [incapacitated](condition-tag:incapacitated).
 - The creature’s speed is 0 and can’t increase.
 - Attacks against the creature’s Fortitude and Reflex defense automatically hit.
 - Attack rolls against the creature have advantage.
 - Any attack that hits the creature is a critical hit if the attacker is within 1 square of it.`,
 })
 
-export const Petrified = Tags.defineCreatureTag('condition/petrified', {
+export const Petrified = Tags.defineConditionTag('petrified', {
   name: 'Petrified',
   description: `A petrified creature has been turned into, or encased in, an inanimate substance such as stone or a stasis field. Its weight increases by a factor of ten, and it stops aging.
 
-- The creature is [incapacitated](creature-tag:condition/incapacitated) and unaware of its surroundings.
+- The creature is [incapacitated](condition-tag:incapacitated) and unaware of its surroundings.
 - The creature’s speed is 0 and can’t increase.
 - Attacks against the creature’s Fortitude and Reflex defense automatically hit.
 - Attack rolls against the creature have advantage.
 - The creature takes half damage from all sources.
-- The creature can’t be [poisoned](creature-tag:condition/poisoned), and any poison already in its system is suspended.`,
+- The creature can’t be [poisoned](condition-tag:poisoned), and any poison already in its system is suspended.`,
 })
 
-export const Poisoned = Tags.defineCreatureTag('condition/poisoned', {
+export const Poisoned = Tags.defineConditionTag('poisoned', {
   name: 'Poisoned',
   description: `A poisoned creature is weakened by a toxin, a disease, or a corrupted chemical implant.
 
 - The creature has disadvantage on attack rolls and checks.`,
 })
 
-export const Primed = Tags.defineCreatureTag('condition/primed', {
+export const Primed = Tags.defineConditionTag('primed', {
   name: 'Primed',
   description: `Various effects prime creatures, and various effects detonate them.
 
 - **Detonate:** When an effect causes a primed creature to detonate, the condition ends. The effect says how much damage the detonation deals and which creatures it affects.`,
 })
 
-export const Prone = Tags.defineCreatureTag('condition/prone', {
+export const Prone = Tags.defineConditionTag('prone', {
   name: 'Prone',
   description: `A prone creature is lying on the ground, either because it was knocked down or because it threw itself down. See [Being Prone](content:combat/being-prone) for how a prone creature moves and stands up.
 
@@ -127,7 +127,7 @@ export const Prone = Tags.defineCreatureTag('condition/prone', {
 - Attack rolls against the creature have advantage if the attacker is within 1 square of it. Otherwise, they have disadvantage.`,
 })
 
-export const Restrained = Tags.defineCreatureTag('condition/restrained', {
+export const Restrained = Tags.defineConditionTag('restrained', {
   name: 'Restrained',
   description: `A restrained creature is bound or entangled, whether by restraints, a net, or a gravity snare.
 
@@ -136,7 +136,7 @@ export const Restrained = Tags.defineCreatureTag('condition/restrained', {
 - The creature’s attack rolls have disadvantage.`,
 })
 
-export const Stunned = Tags.defineCreatureTag('condition/stunned', {
+export const Stunned = Tags.defineConditionTag('stunned', {
   name: 'Stunned',
   description: `A stunned creature is overwhelmed and can barely react, from a shock baton, an EMP to its implants, or a powerful blow.
 
@@ -144,11 +144,11 @@ export const Stunned = Tags.defineCreatureTag('condition/stunned', {
 - The creature cannot move.`,
 })
 
-export const Unconscious = Tags.defineCreatureTag('condition/unconscious', {
+export const Unconscious = Tags.defineConditionTag('unconscious', {
   name: 'Unconscious',
   description: `An unconscious creature has been knocked out or has fallen unconscious from its injuries.
 
-- The creature is [incapacitated](creature-tag:condition/incapacitated) and [prone](creature-tag:condition/prone).
+- The creature is [incapacitated](condition-tag:incapacitated) and [prone](condition-tag:prone).
 - The creature’s speed is 0 and can’t increase.
 - The creature is unaware of its surroundings.
 - Attacks against the creature’s Fortitude and Reflex defense automatically hit.
@@ -156,7 +156,7 @@ export const Unconscious = Tags.defineCreatureTag('condition/unconscious', {
 - Any attack that hits the creature is a critical hit if the attacker is within 1 square of it.`,
 })
 
-export const Vulnerable = Tags.defineCreatureTag('condition/vulnerable', {
+export const Vulnerable = Tags.defineConditionTag('vulnerable', {
   name: 'Vulnerable',
   description: `A vulnerable creature has an opening in its defenses, from a cracked armor plate, a disrupted shield, or a moment of exposure.
 

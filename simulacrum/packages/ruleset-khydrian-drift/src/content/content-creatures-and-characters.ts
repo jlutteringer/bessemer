@@ -52,7 +52,7 @@ export const CreatureVitalityPoints = Content.defineSection('creatures/vitality-
     name: 'Vitality Points',
     description: `A creature's current vitality points can be any number from the creature's [vitality pool cap](characteristic:vitality-pool) down to 0. This number changes frequently as a creature [takes damage](content:combat/taking-damage) or [receives healing](content:combat/healing).
 
-Whenever a character’s vitality points reaches zero, it is [incapacitated](creature-tag:condition/incapacitated) and dying. See [dropping to 0 vitality points](content:combat/dropping-to-0-vitality-points) for details on how this works. Typically, whenever a creature’s vitality points reaches zero, it does not go through the dying phase and is simply considered dead.`,
+Whenever a character’s vitality points reaches zero, it is [incapacitated](condition-tag:incapacitated) and dying. See [dropping to 0 vitality points](content:combat/dropping-to-0-vitality-points) for details on how this works. Typically, whenever a creature’s vitality points reaches zero, it does not go through the dying phase and is simply considered dead.`,
   },
 })
 
@@ -186,7 +186,7 @@ export const Blindsight = Content.defineSection('creatures/blindsight', {
   parent: CreatureSenses,
   content: {
     name: 'Blindsight',
-    description: `A creature with blindsight perceives its surroundings without relying on sight, typically by using heightened senses like sound, echo location, or acute scent. Within a specified range, the creature can perceive everything, including [invisible](creature-tag:condition/invisible) creatures, regardless of lighting conditions.`,
+    description: `A creature with blindsight perceives its surroundings without relying on sight, typically by using heightened senses like sound, echo location, or acute scent. Within a specified range, the creature can perceive everything, including [invisible](condition-tag:invisible) creatures, regardless of lighting conditions.`,
   },
 })
 
@@ -194,7 +194,7 @@ export const Omnisight = Content.defineSection('creatures/omnisight', {
   parent: CreatureSenses,
   content: {
     name: 'Omnisight',
-    description: `Omnisight is a superior sense that allows a creature to see things as they truly are within a specified range. A creature with omnisight can see in any darkness, see [invisible](creature-tag:condition/invisible) creatures and objects, automatically detect holograms and other visual illusions, and perceive a creature's true form if it is disguised.`,
+    description: `Omnisight is a superior sense that allows a creature to see things as they truly are within a specified range. A creature with omnisight can see in any darkness, see [invisible](condition-tag:invisible) creatures and objects, automatically detect holograms and other visual illusions, and perceive a creature's true form if it is disguised.`,
   },
 })
 
@@ -202,7 +202,7 @@ export const Tremorsight = Content.defineSection('creatures/tremorsight', {
   parent: CreatureSenses,
   content: {
     name: 'Tremorsight',
-    description: `A creature with tremorsight can detect and pinpoint the origin of vibrations in the ground or other solid surfaces. Within a specified range, the creature can perceive the location of anything in contact with the ground or that is creating vibrations, even if it is [invisible](creature-tag:condition/invisible) or behind [total cover](content:combat/cover).`,
+    description: `A creature with tremorsight can detect and pinpoint the origin of vibrations in the ground or other solid surfaces. Within a specified range, the creature can perceive the location of anything in contact with the ground or that is creating vibrations, even if it is [invisible](condition-tag:invisible) or behind [total cover](content:combat/cover).`,
   },
 })
 
@@ -228,7 +228,7 @@ export const CreatureActions = Content.defineSection('creatures/actions', {
   parent: AnatomyOfACreature,
   content: {
     name: 'Actions',
-    description: `Actions are the things a creature can do on its turn, or in response to something on another creature’s turn. Each action has a type that determines when it can be taken: a [major action](action-type:major-action), a [minor action](action-type:minor-action), a [free action](action-type:free-action) or a [reaction](action-type:reaction). See [Turn](content:combat/turn) for how many of each a creature can take.
+    description: `Actions are the things a creature can do on its turn, or in response to something on another creature’s turn. Each action has a type that determines when it can be taken: a [major action](action-class:major-action), a [minor action](action-class:minor-action), a [free action](action-class:free-action) or a [reaction](action-class:reaction). See [Turn](content:combat/turn) for how many of each a creature can take.
 
 Some actions are basic and free to use, such as a [Basic Attack](content:combat/basic-attack) or [Dash](content:combat/dash). Others come from a creature’s abilities, and may cost [stamina points](content:creatures/stamina-points) or have other prerequisites.`,
   },

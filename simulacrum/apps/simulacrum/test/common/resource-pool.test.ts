@@ -1,6 +1,6 @@
 import { TestHarness } from '@simulacrum/test/test-harness'
 import { Abilities, Attributes, ResourcePools, CharacterOptions, Characters } from '@simulacrum/common/engine/engine'
-import * as ActionTypes from '@simulacrum/ruleset-dnd5e/action-type'
+import * as ActionClasses from '@simulacrum/ruleset-dnd5e/action-class'
 import { ResourcePool } from '@simulacrum/common/engine/resource-pool'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { Dnd5e, SelectClassLevel } from '@simulacrum/ruleset-dnd5e'
@@ -71,8 +71,8 @@ test('actions inherit the ability costs unless they set their own', () => {
     resource: Pool,
     costs: [{ cost: 1 }],
     actions: [
-      { name: 'Inherits', action: ActionTypes.BonusAction },
-      { name: 'Overrides', action: ActionTypes.Action, costs: [{ cost: 2 }, { cost: 1, resource: SuperiorityDice }] },
+      { name: 'Inherits', action: ActionClasses.BonusAction },
+      { name: 'Overrides', action: ActionClasses.Action, costs: [{ cost: 2 }, { cost: 1, resource: SuperiorityDice }] },
     ],
   })
 

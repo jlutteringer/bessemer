@@ -1,14 +1,11 @@
 import { RichTextJson } from '@bessemer/cornerstone/rich-text'
 import * as Tiptap from '@bessemer/core/tiptap'
-import { Objects } from '@bessemer/cornerstone'
+import { Objects, Patches } from '@bessemer/cornerstone'
 import { Expression } from '@bessemer/cornerstone/expression'
 import { Duration } from '@simulacrum/ruleset/duration'
-import { CreatureTag, CreatureTagReference } from '@simulacrum/ruleset/tag'
+import { ConditionTag, ConditionTagReference } from '@simulacrum/ruleset/tag'
 import { DamageType, DamageTypeReference } from '@simulacrum/ruleset/damage'
-import { Roll, RollOperand } from '@simulacrum/ruleset/roll'
-import * as Rolls from '@simulacrum/ruleset/roll'
 import { Patch } from '@bessemer/cornerstone/patch'
-import { Patches } from '@bessemer/cornerstone'
 import * as Tags from '@simulacrum/ruleset/tag'
 import { AbilityTag, AbilityTagReference, TagFilter, TagFilterProps } from '@simulacrum/ruleset/tag'
 import { Ability, AbilityReference } from '@simulacrum/ruleset/ability'
@@ -21,7 +18,7 @@ export enum ActionEffectType {
 }
 
 export type ActionAmount = {
-  amount: Expression<Roll>
+  amount: Expression<number>
   potency: Expression<number>
 }
 
@@ -30,7 +27,7 @@ export type ActionDamage = ActionAmount & {
 }
 
 export type ActionDamageProps = {
-  amount: Expression<Roll>
+  amount: Expression<number>
   type: DamageType
 }
 
@@ -42,7 +39,7 @@ export type DescriptiveActionEffect = {
 
 export type ConditionActionEffect = {
   type: ActionEffectType.Condition
-  condition: CreatureTagReference
+  condition: ConditionTagReference
   damage: ActionDamage | null
   duration: Duration | null
 }
@@ -75,7 +72,7 @@ export const descriptive = (description: string, options?: ActionEffectOptions):
   }
 }
 
-export const condition = (condition: CreatureTag, options?: ConditionActionEffectOptions): ConditionActionEffect => {
+export const condition = (condition: ConditionTag, options?: ConditionActionEffectOptions): ConditionActionEffect => {
   return {
     type: ActionEffectType.Condition,
     condition: condition.id,
@@ -84,14 +81,14 @@ export const condition = (condition: CreatureTag, options?: ConditionActionEffec
   }
 }
 
-export const damage = (amount: Expression<Roll>, type: DamageType): DamageActionEffect => {
+export const damage = (amount: Expression<number>, type: DamageType): DamageActionEffect => {
   return {
     type: ActionEffectType.Damage,
     damage: { amount, type: type.id, potency: 0 },
   }
 }
 
-export const healing = (amount: Expression<Roll>): HealingActionEffect => {
+export const healing = (amount: Expression<number>): HealingActionEffect => {
   return {
     type: ActionEffectType.Healing,
     healing: { amount, potency: 0 },
@@ -103,7 +100,7 @@ export type ActionEffectFilter<E extends ActionEffect = ActionEffect> = {
   abilities: Array<AbilityReference>
   abilityTags: TagFilter<AbilityTagReference>
   damageTypes: Array<DamageTypeReference>
-  conditions: Array<CreatureTagReference>
+  conditions: Array<ConditionTagReference>
 }
 
 export type ActionEffectFilterProps = {
@@ -113,7 +110,7 @@ export type ActionEffectFilterProps = {
 
 const buildFilter = <E extends ActionEffect>(
   effectTypes: Array<E['type']>,
-  props: ActionEffectFilterProps & { damageTypes?: Array<DamageType>; conditions?: Array<CreatureTag> }
+  props: ActionEffectFilterProps & { damageTypes?: Array<DamageType>; conditions?: Array<ConditionTag> }
 ): ActionEffectFilter<E> => {
   return {
     effectTypes,
@@ -130,12 +127,12 @@ export const damageFilter = (
   return buildFilter<DamageActionEffect | ConditionActionEffect>([ActionEffectType.Damage, ActionEffectType.Condition], props)
 }
 
-export const conditionFilter = (props: ActionEffectFilterProps & { conditions?: Array<CreatureTag> }): ActionEffectFilter<ConditionActionEffect> => {
+export const conditionFilter = (props: ActionEffectFilterProps & { conditions?: Array<ConditionTag> }): ActionEffectFilter<ConditionActionEffect> => {
   return buildFilter<ConditionActionEffect>([ActionEffectType.Condition], props)
 }
 
-export const addDamage = (bonus: RollOperand): Patch<DamageActionEffect | ConditionActionEffect> => {
-  return Patches.patch<DamageActionEffect | ConditionActionEffect>({ damage: { amount: Rolls.add(bonus) } })
+export const addDamage = (bonus: Expression<number>): Patch<DamageActionEffect | ConditionActionEffect> => {
+  return Patches.patch<DamageActionEffect | ConditionActionEffect>({ damage: { amount: Patches.sum(bonus) } })
 }
 
 export const increasePotency = (amount: Expression<number>): Patch<DamageActionEffect | ConditionActionEffect> => {

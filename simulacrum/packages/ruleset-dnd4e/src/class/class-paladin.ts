@@ -2,7 +2,7 @@ import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffe
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
-import * as ActionTypes from '@simulacrum/ruleset-dnd4e/action-type'
+import * as ActionClasses from '@simulacrum/ruleset-dnd4e/action-class'
 import { AtWillPower, Class, ClassFeature, EncounterPower, Feat, UtilityPower } from '@simulacrum/ruleset-dnd4e/tag'
 import { Fortitude, HealingSurges, HitPoints, Reflex, Will, WisdomModifier } from '@simulacrum/ruleset-dnd4e/characteristic'
 import { ChannelDivinity } from '@simulacrum/ruleset-dnd4e/common'
@@ -45,7 +45,7 @@ export const DivineMettle = Abilities.defineAbility('paladin/power/divine-mettle
       '**Paladin Feature**\n\n**Encounter** ✦ Divine\n\n**Minor Action** · Close burst 10\n\n**Target:** One creature in burst\n\n**Effect:** The target makes a saving throw with a bonus equal to your Charisma modifier.'
     ),
   ],
-  actions: [{ name: 'Channel Divinity: Divine Mettle', action: ActionTypes.MinorAction, costs: [{ cost: 1, resource: ChannelDivinity }] }],
+  actions: [{ name: 'Channel Divinity: Divine Mettle', action: ActionClasses.MinorAction, costs: [{ cost: 1, resource: ChannelDivinity }] }],
 })
 
 export const DivineStrength = Abilities.defineAbility('paladin/power/divine-strength', {
@@ -58,7 +58,7 @@ export const DivineStrength = Abilities.defineAbility('paladin/power/divine-stre
       '**Paladin Feature**\n\n**Encounter** ✦ Divine\n\n**Minor Action** · Personal\n\n**Effect:** Apply your Strength modifier as extra damage on your next attack this turn.'
     ),
   ],
-  actions: [{ name: 'Channel Divinity: Divine Strength', action: ActionTypes.MinorAction, costs: [{ cost: 1, resource: ChannelDivinity }] }],
+  actions: [{ name: 'Channel Divinity: Divine Strength', action: ActionClasses.MinorAction, costs: [{ cost: 1, resource: ChannelDivinity }] }],
 })
 
 export const DivineChallenge = Abilities.defineAbility('paladin/power/divine-challenge', {
@@ -71,7 +71,7 @@ export const DivineChallenge = Abilities.defineAbility('paladin/power/divine-cha
       "**Paladin Feature**\n\n**At-Will** ✦ Divine, Radiant\n\n**Minor Action** · Close burst 5\n\n**Target:** One creature in burst\n\n**Effect:** You mark the target. The target remains marked until you use this power against another target, or if you fail to engage the target (see below). A creature can be subject to only one mark at a time. A new mark supersedes a mark that was already in place.\n\nWhile a target is marked, it takes a –2 penalty to attack rolls for any attack that doesn't include you as a target. Also, it takes radiant damage equal to 3 + your Charisma modifier the first time it makes an attack that doesn't include you as a target before the start of your next turn. The damage increases to 6 + your Charisma modifier at 11th level, and to 9 + your Charisma modifier at 21st level.\n\nOn your turn, you must engage the target you challenged or challenge a different target. To engage the target, you must either attack it or end your turn adjacent to it. If none of these events occur by the end of your turn, the marked condition ends and you can't use *divine challenge* on your next turn.\n\nYou can use *divine challenge* once per turn.\n\n**Special:** Even though this ability is called a challenge, it doesn't rely on the intelligence or language ability of the target. It's a magical compulsion that affects the creature's behavior, regardless of the creature's nature. You can't place a divine challenge on a creature that is already affected by your or another character's divine challenge."
     ),
   ],
-  actions: [{ name: 'Divine Challenge', action: ActionTypes.MinorAction }],
+  actions: [{ name: 'Divine Challenge', action: ActionClasses.MinorAction }],
 })
 
 export const LayOnHands = Abilities.defineAbility('paladin/power/lay-on-hands', {
@@ -84,7 +84,7 @@ export const LayOnHands = Abilities.defineAbility('paladin/power/lay-on-hands', 
       '**Paladin Feature**\n\n**At-Will (Special)** ✦ Divine, Healing\n\n**Special:** You can use this power a number of times per day equal to your Wisdom modifier (minimum 1), but only once per round.\n\n**Minor Action** · Melee touch\n\n**Target:** One creature\n\n**Effect:** You spend a healing surge but regain no hit points. Instead, the target regains hit points as if it had spent a healing surge. You must have at least one healing surge remaining to use this power.'
     ),
   ],
-  actions: [{ name: 'Lay on Hands', action: ActionTypes.MinorAction }],
+  actions: [{ name: 'Lay on Hands', action: ActionClasses.MinorAction }],
   resource: {
     size: NumericExpressions.max([1, WisdomModifier.variable]),
     refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],

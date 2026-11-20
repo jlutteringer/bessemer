@@ -1,5 +1,5 @@
 import { Abilities, Tags, CharacterEffects } from '@simulacrum/ruleset'
-import * as ActionTypes from '@simulacrum/ruleset-dnd5e/action-type'
+import * as ActionClasses from '@simulacrum/ruleset-dnd5e/action-class'
 import { Bard, Cleric, Wizard } from '@simulacrum/ruleset-dnd5e/tag'
 
 export const Cantrip = Tags.defineAbilityTag('spell/cantrip', { name: 'Cantrip' })
@@ -25,7 +25,7 @@ export const Alarm = Abilities.defineAbility('spell/alarm', {
     ),
   ],
   tags: [Rank1, Abjuration, Wizard],
-  actions: [{ name: 'Cast Alarm', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Alarm', action: ActionClasses.Action }],
 })
 
 export const BurningHands = Abilities.defineAbility('spell/burning-hands', {
@@ -37,7 +37,7 @@ export const BurningHands = Abilities.defineAbility('spell/burning-hands', {
     ),
   ],
   tags: [Rank1, Evocation, Wizard],
-  actions: [{ name: 'Cast Burning Hands', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Burning Hands', action: ActionClasses.Action }],
 })
 
 export const CharmPerson = Abilities.defineAbility('spell/charm-person', {
@@ -49,7 +49,7 @@ export const CharmPerson = Abilities.defineAbility('spell/charm-person', {
     ),
   ],
   tags: [Rank1, Enchantment, Wizard, Bard],
-  actions: [{ name: 'Cast Charm Person', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Charm Person', action: ActionClasses.Action }],
 })
 
 export const ChromaticOrb = Abilities.defineAbility('spell/chromatic-orb', {
@@ -61,7 +61,7 @@ export const ChromaticOrb = Abilities.defineAbility('spell/chromatic-orb', {
     ),
   ],
   tags: [Rank1, Evocation, Wizard],
-  actions: [{ name: 'Cast Chromatic Orb', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Chromatic Orb', action: ActionClasses.Action }],
 })
 
 export const ColorSpray = Abilities.defineAbility('spell/color-spray', {
@@ -73,7 +73,7 @@ export const ColorSpray = Abilities.defineAbility('spell/color-spray', {
     ),
   ],
   tags: [Rank1, Illusion, Wizard, Bard],
-  actions: [{ name: 'Cast Color Spray', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Color Spray', action: ActionClasses.Action }],
 })
 
 export const ComprehendLanguages = Abilities.defineAbility('spell/comprehend-languages', {
@@ -85,7 +85,7 @@ export const ComprehendLanguages = Abilities.defineAbility('spell/comprehend-lan
     ),
   ],
   tags: [Rank1, Divination, Wizard, Bard],
-  actions: [{ name: 'Cast Comprehend Languages', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Comprehend Languages', action: ActionClasses.Action }],
 })
 
 export const DetectMagic = Abilities.defineAbility('spell/detect-magic', {
@@ -97,7 +97,7 @@ export const DetectMagic = Abilities.defineAbility('spell/detect-magic', {
     ),
   ],
   tags: [Rank1, Divination, Cleric, Wizard, Bard],
-  actions: [{ name: 'Cast Detect Magic', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Detect Magic', action: ActionClasses.Action }],
 })
 
 export const DisguiseSelf = Abilities.defineAbility('spell/disguise-self', {
@@ -109,7 +109,7 @@ export const DisguiseSelf = Abilities.defineAbility('spell/disguise-self', {
     ),
   ],
   tags: [Rank1, Illusion, Wizard, Bard],
-  actions: [{ name: 'Cast Disguise Self', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Disguise Self', action: ActionClasses.Action }],
 })
 
 export const ExpeditiousRetreat = Abilities.defineAbility('spell/expeditious-retreat', {
@@ -121,7 +121,7 @@ export const ExpeditiousRetreat = Abilities.defineAbility('spell/expeditious-ret
     ),
   ],
   tags: [Rank1, Transmutation, Wizard],
-  actions: [{ name: 'Cast Expeditious Retreat', action: ActionTypes.BonusAction }],
+  actions: [{ name: 'Cast Expeditious Retreat', action: ActionClasses.BonusAction }],
 })
 
 export const FalseLife = Abilities.defineAbility('spell/false-life', {
@@ -133,7 +133,7 @@ export const FalseLife = Abilities.defineAbility('spell/false-life', {
     ),
   ],
   tags: [Rank1, Necromancy, Wizard],
-  actions: [{ name: 'Cast False Life', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast False Life', action: ActionClasses.Action }],
 })
 
 export const FeatherFall = Abilities.defineAbility('spell/feather-fall', {
@@ -145,7 +145,7 @@ export const FeatherFall = Abilities.defineAbility('spell/feather-fall', {
     ),
   ],
   tags: [Rank1, Transmutation, Wizard, Bard],
-  actions: [{ name: 'Cast Feather Fall', action: ActionTypes.Reaction }],
+  actions: [{ name: 'Cast Feather Fall', action: ActionClasses.Reaction }],
 })
 
 export const FindFamiliar = Abilities.defineAbility('spell/find-familiar', {
@@ -157,7 +157,7 @@ export const FindFamiliar = Abilities.defineAbility('spell/find-familiar', {
     ),
   ],
   tags: [Rank1, Conjuration, Wizard],
-  actions: [{ name: 'Cast Find Familiar', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Find Familiar', action: ActionClasses.Action }],
 })
 
 export const FogCloud = Abilities.defineAbility('spell/fog-cloud', {
@@ -169,7 +169,7 @@ export const FogCloud = Abilities.defineAbility('spell/fog-cloud', {
     ),
   ],
   tags: [Rank1, Conjuration, Wizard],
-  actions: [{ name: 'Cast Fog Cloud', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Fog Cloud', action: ActionClasses.Action }],
 })
 
 export const Grease = Abilities.defineAbility('spell/grease', {
@@ -181,7 +181,7 @@ export const Grease = Abilities.defineAbility('spell/grease', {
     ),
   ],
   tags: [Rank1, Conjuration, Wizard],
-  actions: [{ name: 'Cast Grease', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Grease', action: ActionClasses.Action }],
 })
 
 export const IceKnife = Abilities.defineAbility('spell/ice-knife', {
@@ -193,7 +193,7 @@ export const IceKnife = Abilities.defineAbility('spell/ice-knife', {
     ),
   ],
   tags: [Rank1, Conjuration, Wizard],
-  actions: [{ name: 'Cast Ice Knife', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Ice Knife', action: ActionClasses.Action }],
 })
 
 export const Identify = Abilities.defineAbility('spell/identify', {
@@ -205,7 +205,7 @@ export const Identify = Abilities.defineAbility('spell/identify', {
     ),
   ],
   tags: [Rank1, Divination, Wizard, Bard],
-  actions: [{ name: 'Cast Identify', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Identify', action: ActionClasses.Action }],
 })
 
 export const IllusoryScript = Abilities.defineAbility('spell/illusory-script', {
@@ -217,7 +217,7 @@ export const IllusoryScript = Abilities.defineAbility('spell/illusory-script', {
     ),
   ],
   tags: [Rank1, Illusion, Wizard, Bard],
-  actions: [{ name: 'Cast Illusory Script', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Illusory Script', action: ActionClasses.Action }],
 })
 
 export const Jump = Abilities.defineAbility('spell/jump', {
@@ -229,7 +229,7 @@ export const Jump = Abilities.defineAbility('spell/jump', {
     ),
   ],
   tags: [Rank1, Transmutation, Wizard],
-  actions: [{ name: 'Cast Jump', action: ActionTypes.BonusAction }],
+  actions: [{ name: 'Cast Jump', action: ActionClasses.BonusAction }],
 })
 
 export const Longstrider = Abilities.defineAbility('spell/longstrider', {
@@ -241,7 +241,7 @@ export const Longstrider = Abilities.defineAbility('spell/longstrider', {
     ),
   ],
   tags: [Rank1, Transmutation, Wizard, Bard],
-  actions: [{ name: 'Cast Longstrider', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Longstrider', action: ActionClasses.Action }],
 })
 
 export const MageArmor = Abilities.defineAbility('spell/mage-armor', {
@@ -253,7 +253,7 @@ export const MageArmor = Abilities.defineAbility('spell/mage-armor', {
     ),
   ],
   tags: [Rank1, Abjuration, Wizard],
-  actions: [{ name: 'Cast Mage Armor', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Mage Armor', action: ActionClasses.Action }],
 })
 
 export const MagicMissile = Abilities.defineAbility('spell/magic-missile', {
@@ -265,7 +265,7 @@ export const MagicMissile = Abilities.defineAbility('spell/magic-missile', {
     ),
   ],
   tags: [Rank1, Evocation, Wizard],
-  actions: [{ name: 'Cast Magic Missile', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Magic Missile', action: ActionClasses.Action }],
 })
 
 export const ProtectionFromEvilAndGood = Abilities.defineAbility('spell/protection-from-evil-and-good', {
@@ -277,7 +277,7 @@ export const ProtectionFromEvilAndGood = Abilities.defineAbility('spell/protecti
     ),
   ],
   tags: [Rank1, Abjuration, Cleric, Wizard],
-  actions: [{ name: 'Cast Protection from Evil and Good', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Protection from Evil and Good', action: ActionClasses.Action }],
 })
 
 export const RayOfSickness = Abilities.defineAbility('spell/ray-of-sickness', {
@@ -289,7 +289,7 @@ export const RayOfSickness = Abilities.defineAbility('spell/ray-of-sickness', {
     ),
   ],
   tags: [Rank1, Necromancy, Wizard],
-  actions: [{ name: 'Cast Ray of Sickness', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Ray of Sickness', action: ActionClasses.Action }],
 })
 
 export const Shield = Abilities.defineAbility('spell/shield', {
@@ -301,7 +301,7 @@ export const Shield = Abilities.defineAbility('spell/shield', {
     ),
   ],
   tags: [Rank1, Abjuration, Wizard],
-  actions: [{ name: 'Cast Shield', action: ActionTypes.Reaction }],
+  actions: [{ name: 'Cast Shield', action: ActionClasses.Reaction }],
 })
 
 export const SilentImage = Abilities.defineAbility('spell/silent-image', {
@@ -313,7 +313,7 @@ export const SilentImage = Abilities.defineAbility('spell/silent-image', {
     ),
   ],
   tags: [Rank1, Illusion, Wizard, Bard],
-  actions: [{ name: 'Cast Silent Image', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Silent Image', action: ActionClasses.Action }],
 })
 
 export const Sleep = Abilities.defineAbility('spell/sleep', {
@@ -325,7 +325,7 @@ export const Sleep = Abilities.defineAbility('spell/sleep', {
     ),
   ],
   tags: [Rank1, Enchantment, Wizard, Bard],
-  actions: [{ name: 'Cast Sleep', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Sleep', action: ActionClasses.Action }],
 })
 
 export const TashasHideousLaughter = Abilities.defineAbility('spell/tashas-hideous-laughter', {
@@ -337,7 +337,7 @@ export const TashasHideousLaughter = Abilities.defineAbility('spell/tashas-hideo
     ),
   ],
   tags: [Rank1, Enchantment, Wizard, Bard],
-  actions: [{ name: "Cast Tasha's Hideous Laughter", action: ActionTypes.Action }],
+  actions: [{ name: "Cast Tasha's Hideous Laughter", action: ActionClasses.Action }],
 })
 
 export const TensersFloatingDisk = Abilities.defineAbility('spell/tensers-floating-disk', {
@@ -349,7 +349,7 @@ export const TensersFloatingDisk = Abilities.defineAbility('spell/tensers-floati
     ),
   ],
   tags: [Rank1, Conjuration, Wizard],
-  actions: [{ name: "Cast Tenser's Floating Disk", action: ActionTypes.Action }],
+  actions: [{ name: "Cast Tenser's Floating Disk", action: ActionClasses.Action }],
 })
 
 export const Thunderwave = Abilities.defineAbility('spell/thunderwave', {
@@ -361,7 +361,7 @@ export const Thunderwave = Abilities.defineAbility('spell/thunderwave', {
     ),
   ],
   tags: [Rank1, Evocation, Wizard, Bard],
-  actions: [{ name: 'Cast Thunderwave', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Thunderwave', action: ActionClasses.Action }],
 })
 
 export const UnseenServant = Abilities.defineAbility('spell/unseen-servant', {
@@ -373,7 +373,7 @@ export const UnseenServant = Abilities.defineAbility('spell/unseen-servant', {
     ),
   ],
   tags: [Rank1, Conjuration, Wizard, Bard],
-  actions: [{ name: 'Cast Unseen Servant', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Unseen Servant', action: ActionClasses.Action }],
 })
 
 export const WitchBolt = Abilities.defineAbility('spell/witch-bolt', {
@@ -385,7 +385,7 @@ export const WitchBolt = Abilities.defineAbility('spell/witch-bolt', {
     ),
   ],
   tags: [Rank1, Evocation, Wizard],
-  actions: [{ name: 'Cast Witch Bolt', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Witch Bolt', action: ActionClasses.Action }],
 })
 
 export const AlterSelf = Abilities.defineAbility('spell/alter-self', {
@@ -397,7 +397,7 @@ export const AlterSelf = Abilities.defineAbility('spell/alter-self', {
     ),
   ],
   tags: [Rank2, Transmutation, Wizard],
-  actions: [{ name: 'Cast Alter Self', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Alter Self', action: ActionClasses.Action }],
 })
 
 export const ArcaneLock = Abilities.defineAbility('spell/arcane-lock', {
@@ -409,7 +409,7 @@ export const ArcaneLock = Abilities.defineAbility('spell/arcane-lock', {
     ),
   ],
   tags: [Rank2, Abjuration, Wizard],
-  actions: [{ name: 'Cast Arcane Lock', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Arcane Lock', action: ActionClasses.Action }],
 })
 
 export const ArcaneVigor = Abilities.defineAbility('spell/arcane-vigor', {
@@ -421,7 +421,7 @@ export const ArcaneVigor = Abilities.defineAbility('spell/arcane-vigor', {
     ),
   ],
   tags: [Rank2, Abjuration, Wizard],
-  actions: [{ name: 'Cast Arcane Vigor', action: ActionTypes.BonusAction }],
+  actions: [{ name: 'Cast Arcane Vigor', action: ActionClasses.BonusAction }],
 })
 
 export const Augury = Abilities.defineAbility('spell/augury', {
@@ -433,7 +433,7 @@ export const Augury = Abilities.defineAbility('spell/augury', {
     ),
   ],
   tags: [Rank2, Divination, Cleric, Wizard],
-  actions: [{ name: 'Cast Augury', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Augury', action: ActionClasses.Action }],
 })
 
 export const BlindnessDeafness = Abilities.defineAbility('spell/blindness-deafness', {
@@ -445,7 +445,7 @@ export const BlindnessDeafness = Abilities.defineAbility('spell/blindness-deafne
     ),
   ],
   tags: [Rank2, Transmutation, Cleric, Wizard, Bard],
-  actions: [{ name: 'Cast Blindness/Deafness', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Blindness/Deafness', action: ActionClasses.Action }],
 })
 
 export const Blur = Abilities.defineAbility('spell/blur', {
@@ -457,7 +457,7 @@ export const Blur = Abilities.defineAbility('spell/blur', {
     ),
   ],
   tags: [Rank2, Illusion, Wizard],
-  actions: [{ name: 'Cast Blur', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Blur', action: ActionClasses.Action }],
 })
 
 export const CloudOfDaggers = Abilities.defineAbility('spell/cloud-of-daggers', {
@@ -469,7 +469,7 @@ export const CloudOfDaggers = Abilities.defineAbility('spell/cloud-of-daggers', 
     ),
   ],
   tags: [Rank2, Conjuration, Wizard, Bard],
-  actions: [{ name: 'Cast Cloud of Daggers', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Cloud of Daggers', action: ActionClasses.Action }],
 })
 
 export const ContinualFlame = Abilities.defineAbility('spell/continual-flame', {
@@ -481,7 +481,7 @@ export const ContinualFlame = Abilities.defineAbility('spell/continual-flame', {
     ),
   ],
   tags: [Rank2, Evocation, Cleric, Wizard],
-  actions: [{ name: 'Cast Continual Flame', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Continual Flame', action: ActionClasses.Action }],
 })
 
 export const CrownOfMadness = Abilities.defineAbility('spell/crown-of-madness', {
@@ -493,7 +493,7 @@ export const CrownOfMadness = Abilities.defineAbility('spell/crown-of-madness', 
     ),
   ],
   tags: [Rank2, Enchantment, Wizard, Bard],
-  actions: [{ name: 'Cast Crown of Madness', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Crown of Madness', action: ActionClasses.Action }],
 })
 
 export const Darkness = Abilities.defineAbility('spell/darkness', {
@@ -505,7 +505,7 @@ export const Darkness = Abilities.defineAbility('spell/darkness', {
     ),
   ],
   tags: [Rank2, Evocation, Wizard],
-  actions: [{ name: 'Cast Darkness', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Darkness', action: ActionClasses.Action }],
 })
 
 export const Darkvision = Abilities.defineAbility('spell/darkvision', {
@@ -517,7 +517,7 @@ export const Darkvision = Abilities.defineAbility('spell/darkvision', {
     ),
   ],
   tags: [Rank2, Transmutation, Wizard],
-  actions: [{ name: 'Cast Darkvision', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Darkvision', action: ActionClasses.Action }],
 })
 
 export const DetectThoughts = Abilities.defineAbility('spell/detect-thoughts', {
@@ -529,7 +529,7 @@ export const DetectThoughts = Abilities.defineAbility('spell/detect-thoughts', {
     ),
   ],
   tags: [Rank2, Divination, Wizard, Bard],
-  actions: [{ name: 'Cast Detect Thoughts', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Detect Thoughts', action: ActionClasses.Action }],
 })
 
 export const DragonsBreath = Abilities.defineAbility('spell/dragons-breath', {
@@ -541,7 +541,7 @@ export const DragonsBreath = Abilities.defineAbility('spell/dragons-breath', {
     ),
   ],
   tags: [Rank2, Transmutation, Wizard],
-  actions: [{ name: "Cast Dragon's Breath", action: ActionTypes.BonusAction }],
+  actions: [{ name: "Cast Dragon's Breath", action: ActionClasses.BonusAction }],
 })
 
 export const EnhanceAbility = Abilities.defineAbility('spell/enhance-ability', {
@@ -553,7 +553,7 @@ export const EnhanceAbility = Abilities.defineAbility('spell/enhance-ability', {
     ),
   ],
   tags: [Rank2, Transmutation, Cleric, Wizard, Bard],
-  actions: [{ name: 'Cast Enhance Ability', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Enhance Ability', action: ActionClasses.Action }],
 })
 
 export const EnlargeReduce = Abilities.defineAbility('spell/enlarge-reduce', {
@@ -565,7 +565,7 @@ export const EnlargeReduce = Abilities.defineAbility('spell/enlarge-reduce', {
     ),
   ],
   tags: [Rank2, Transmutation, Wizard, Bard],
-  actions: [{ name: 'Cast Enlarge/Reduce', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Enlarge/Reduce', action: ActionClasses.Action }],
 })
 
 export const FlamingSphere = Abilities.defineAbility('spell/flaming-sphere', {
@@ -577,7 +577,7 @@ export const FlamingSphere = Abilities.defineAbility('spell/flaming-sphere', {
     ),
   ],
   tags: [Rank2, Conjuration, Wizard],
-  actions: [{ name: 'Cast Flaming Sphere', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Flaming Sphere', action: ActionClasses.Action }],
 })
 
 export const GentleRepose = Abilities.defineAbility('spell/gentle-repose', {
@@ -589,7 +589,7 @@ export const GentleRepose = Abilities.defineAbility('spell/gentle-repose', {
     ),
   ],
   tags: [Rank2, Necromancy, Cleric, Wizard],
-  actions: [{ name: 'Cast Gentle Repose', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Gentle Repose', action: ActionClasses.Action }],
 })
 
 export const GustOfWind = Abilities.defineAbility('spell/gust-of-wind', {
@@ -601,7 +601,7 @@ export const GustOfWind = Abilities.defineAbility('spell/gust-of-wind', {
     ),
   ],
   tags: [Rank2, Evocation, Wizard],
-  actions: [{ name: 'Cast Gust of Wind', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Gust of Wind', action: ActionClasses.Action }],
 })
 
 export const HoldPerson = Abilities.defineAbility('spell/hold-person', {
@@ -613,7 +613,7 @@ export const HoldPerson = Abilities.defineAbility('spell/hold-person', {
     ),
   ],
   tags: [Rank2, Enchantment, Cleric, Wizard, Bard],
-  actions: [{ name: 'Cast Hold Person', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Hold Person', action: ActionClasses.Action }],
 })
 
 export const Invisibility = Abilities.defineAbility('spell/invisibility', {
@@ -625,7 +625,7 @@ export const Invisibility = Abilities.defineAbility('spell/invisibility', {
     ),
   ],
   tags: [Rank2, Illusion, Wizard, Bard],
-  actions: [{ name: 'Cast Invisibility', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Invisibility', action: ActionClasses.Action }],
 })
 
 export const Knock = Abilities.defineAbility('spell/knock', {
@@ -637,7 +637,7 @@ export const Knock = Abilities.defineAbility('spell/knock', {
     ),
   ],
   tags: [Rank2, Transmutation, Wizard, Bard],
-  actions: [{ name: 'Cast Knock', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Knock', action: ActionClasses.Action }],
 })
 
 export const Levitate = Abilities.defineAbility('spell/levitate', {
@@ -649,7 +649,7 @@ export const Levitate = Abilities.defineAbility('spell/levitate', {
     ),
   ],
   tags: [Rank2, Transmutation, Wizard],
-  actions: [{ name: 'Cast Levitate', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Levitate', action: ActionClasses.Action }],
 })
 
 export const LocateObject = Abilities.defineAbility('spell/locate-object', {
@@ -661,7 +661,7 @@ export const LocateObject = Abilities.defineAbility('spell/locate-object', {
     ),
   ],
   tags: [Rank2, Divination, Cleric, Wizard, Bard],
-  actions: [{ name: 'Cast Locate Object', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Locate Object', action: ActionClasses.Action }],
 })
 
 export const MagicMouth = Abilities.defineAbility('spell/magic-mouth', {
@@ -673,7 +673,7 @@ export const MagicMouth = Abilities.defineAbility('spell/magic-mouth', {
     ),
   ],
   tags: [Rank2, Illusion, Wizard, Bard],
-  actions: [{ name: 'Cast Magic Mouth', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Magic Mouth', action: ActionClasses.Action }],
 })
 
 export const MagicWeapon = Abilities.defineAbility('spell/magic-weapon', {
@@ -685,7 +685,7 @@ export const MagicWeapon = Abilities.defineAbility('spell/magic-weapon', {
     ),
   ],
   tags: [Rank2, Transmutation, Wizard],
-  actions: [{ name: 'Cast Magic Weapon', action: ActionTypes.BonusAction }],
+  actions: [{ name: 'Cast Magic Weapon', action: ActionClasses.BonusAction }],
 })
 
 export const MelfsAcidArrow = Abilities.defineAbility('spell/melfs-acid-arrow', {
@@ -697,7 +697,7 @@ export const MelfsAcidArrow = Abilities.defineAbility('spell/melfs-acid-arrow', 
     ),
   ],
   tags: [Rank2, Evocation, Wizard],
-  actions: [{ name: "Cast Melf's Acid Arrow", action: ActionTypes.Action }],
+  actions: [{ name: "Cast Melf's Acid Arrow", action: ActionClasses.Action }],
 })
 
 export const MindSpike = Abilities.defineAbility('spell/mind-spike', {
@@ -709,7 +709,7 @@ export const MindSpike = Abilities.defineAbility('spell/mind-spike', {
     ),
   ],
   tags: [Rank2, Divination, Wizard],
-  actions: [{ name: 'Cast Mind Spike', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Mind Spike', action: ActionClasses.Action }],
 })
 
 export const MirrorImage = Abilities.defineAbility('spell/mirror-image', {
@@ -721,7 +721,7 @@ export const MirrorImage = Abilities.defineAbility('spell/mirror-image', {
     ),
   ],
   tags: [Rank2, Illusion, Wizard, Bard],
-  actions: [{ name: 'Cast Mirror Image', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Mirror Image', action: ActionClasses.Action }],
 })
 
 export const MistyStep = Abilities.defineAbility('spell/misty-step', {
@@ -733,7 +733,7 @@ export const MistyStep = Abilities.defineAbility('spell/misty-step', {
     ),
   ],
   tags: [Rank2, Conjuration, Wizard],
-  actions: [{ name: 'Cast Misty Step', action: ActionTypes.BonusAction }],
+  actions: [{ name: 'Cast Misty Step', action: ActionClasses.BonusAction }],
 })
 
 export const NystulsMagicAura = Abilities.defineAbility('spell/nystuls-magic-aura', {
@@ -745,7 +745,7 @@ export const NystulsMagicAura = Abilities.defineAbility('spell/nystuls-magic-aur
     ),
   ],
   tags: [Rank2, Illusion, Wizard],
-  actions: [{ name: "Cast Nystul's Magic Aura", action: ActionTypes.Action }],
+  actions: [{ name: "Cast Nystul's Magic Aura", action: ActionClasses.Action }],
 })
 
 export const PhantasmalForce = Abilities.defineAbility('spell/phantasmal-force', {
@@ -757,7 +757,7 @@ export const PhantasmalForce = Abilities.defineAbility('spell/phantasmal-force',
     ),
   ],
   tags: [Rank2, Illusion, Wizard, Bard],
-  actions: [{ name: 'Cast Phantasmal Force', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Phantasmal Force', action: ActionClasses.Action }],
 })
 
 export const RayOfEnfeeblement = Abilities.defineAbility('spell/ray-of-enfeeblement', {
@@ -769,7 +769,7 @@ export const RayOfEnfeeblement = Abilities.defineAbility('spell/ray-of-enfeeblem
     ),
   ],
   tags: [Rank2, Necromancy, Wizard],
-  actions: [{ name: 'Cast Ray of Enfeeblement', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Ray of Enfeeblement', action: ActionClasses.Action }],
 })
 
 export const RopeTrick = Abilities.defineAbility('spell/rope-trick', {
@@ -781,7 +781,7 @@ export const RopeTrick = Abilities.defineAbility('spell/rope-trick', {
     ),
   ],
   tags: [Rank2, Transmutation, Wizard],
-  actions: [{ name: 'Cast Rope Trick', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Rope Trick', action: ActionClasses.Action }],
 })
 
 export const ScorchingRay = Abilities.defineAbility('spell/scorching-ray', {
@@ -793,7 +793,7 @@ export const ScorchingRay = Abilities.defineAbility('spell/scorching-ray', {
     ),
   ],
   tags: [Rank2, Evocation, Wizard],
-  actions: [{ name: 'Cast Scorching Ray', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Scorching Ray', action: ActionClasses.Action }],
 })
 
 export const SeeInvisibility = Abilities.defineAbility('spell/see-invisibility', {
@@ -805,7 +805,7 @@ export const SeeInvisibility = Abilities.defineAbility('spell/see-invisibility',
     ),
   ],
   tags: [Rank2, Divination, Wizard, Bard],
-  actions: [{ name: 'Cast See Invisibility', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast See Invisibility', action: ActionClasses.Action }],
 })
 
 export const Shatter = Abilities.defineAbility('spell/shatter', {
@@ -817,7 +817,7 @@ export const Shatter = Abilities.defineAbility('spell/shatter', {
     ),
   ],
   tags: [Rank2, Evocation, Wizard, Bard],
-  actions: [{ name: 'Cast Shatter', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Shatter', action: ActionClasses.Action }],
 })
 
 export const SpiderClimb = Abilities.defineAbility('spell/spider-climb', {
@@ -829,7 +829,7 @@ export const SpiderClimb = Abilities.defineAbility('spell/spider-climb', {
     ),
   ],
   tags: [Rank2, Transmutation, Wizard],
-  actions: [{ name: 'Cast Spider Climb', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Spider Climb', action: ActionClasses.Action }],
 })
 
 export const Suggestion = Abilities.defineAbility('spell/suggestion', {
@@ -841,7 +841,7 @@ export const Suggestion = Abilities.defineAbility('spell/suggestion', {
     ),
   ],
   tags: [Rank2, Enchantment, Wizard, Bard],
-  actions: [{ name: 'Cast Suggestion', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Suggestion', action: ActionClasses.Action }],
 })
 
 export const Web = Abilities.defineAbility('spell/web', {
@@ -853,7 +853,7 @@ export const Web = Abilities.defineAbility('spell/web', {
     ),
   ],
   tags: [Rank2, Conjuration, Wizard],
-  actions: [{ name: 'Cast Web', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Web', action: ActionClasses.Action }],
 })
 
 export const AnimateDead = Abilities.defineAbility('spell/animate-dead', {
@@ -865,7 +865,7 @@ export const AnimateDead = Abilities.defineAbility('spell/animate-dead', {
     ),
   ],
   tags: [Rank3, Necromancy, Cleric, Wizard],
-  actions: [{ name: 'Cast Animate Dead', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Animate Dead', action: ActionClasses.Action }],
 })
 
 export const BestowCurse = Abilities.defineAbility('spell/bestow-curse', {
@@ -877,7 +877,7 @@ export const BestowCurse = Abilities.defineAbility('spell/bestow-curse', {
     ),
   ],
   tags: [Rank3, Necromancy, Cleric, Wizard, Bard],
-  actions: [{ name: 'Cast Bestow Curse', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Bestow Curse', action: ActionClasses.Action }],
 })
 
 export const Blink = Abilities.defineAbility('spell/blink', {
@@ -889,7 +889,7 @@ export const Blink = Abilities.defineAbility('spell/blink', {
     ),
   ],
   tags: [Rank3, Transmutation, Wizard],
-  actions: [{ name: 'Cast Blink', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Blink', action: ActionClasses.Action }],
 })
 
 export const Clairvoyance = Abilities.defineAbility('spell/clairvoyance', {
@@ -901,7 +901,7 @@ export const Clairvoyance = Abilities.defineAbility('spell/clairvoyance', {
     ),
   ],
   tags: [Rank3, Divination, Cleric, Wizard, Bard],
-  actions: [{ name: 'Cast Clairvoyance', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Clairvoyance', action: ActionClasses.Action }],
 })
 
 export const Counterspell = Abilities.defineAbility('spell/counterspell', {
@@ -913,7 +913,7 @@ export const Counterspell = Abilities.defineAbility('spell/counterspell', {
     ),
   ],
   tags: [Rank3, Abjuration, Wizard],
-  actions: [{ name: 'Cast Counterspell', action: ActionTypes.Reaction }],
+  actions: [{ name: 'Cast Counterspell', action: ActionClasses.Reaction }],
 })
 
 export const DispelMagic = Abilities.defineAbility('spell/dispel-magic', {
@@ -925,7 +925,7 @@ export const DispelMagic = Abilities.defineAbility('spell/dispel-magic', {
     ),
   ],
   tags: [Rank3, Abjuration, Cleric, Wizard, Bard],
-  actions: [{ name: 'Cast Dispel Magic', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Dispel Magic', action: ActionClasses.Action }],
 })
 
 export const Fear = Abilities.defineAbility('spell/fear', {
@@ -937,7 +937,7 @@ export const Fear = Abilities.defineAbility('spell/fear', {
     ),
   ],
   tags: [Rank3, Illusion, Wizard, Bard],
-  actions: [{ name: 'Cast Fear', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Fear', action: ActionClasses.Action }],
 })
 
 export const FeignDeath = Abilities.defineAbility('spell/feign-death', {
@@ -949,7 +949,7 @@ export const FeignDeath = Abilities.defineAbility('spell/feign-death', {
     ),
   ],
   tags: [Rank3, Necromancy, Cleric, Wizard, Bard],
-  actions: [{ name: 'Cast Feign Death', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Feign Death', action: ActionClasses.Action }],
 })
 
 export const Fireball = Abilities.defineAbility('spell/fireball', {
@@ -961,7 +961,7 @@ export const Fireball = Abilities.defineAbility('spell/fireball', {
     ),
   ],
   tags: [Rank3, Evocation, Wizard],
-  actions: [{ name: 'Cast Fireball', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Fireball', action: ActionClasses.Action }],
 })
 
 export const Fly = Abilities.defineAbility('spell/fly', {
@@ -973,7 +973,7 @@ export const Fly = Abilities.defineAbility('spell/fly', {
     ),
   ],
   tags: [Rank3, Transmutation, Wizard],
-  actions: [{ name: 'Cast Fly', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Fly', action: ActionClasses.Action }],
 })
 
 export const GaseousForm = Abilities.defineAbility('spell/gaseous-form', {
@@ -985,7 +985,7 @@ export const GaseousForm = Abilities.defineAbility('spell/gaseous-form', {
     ),
   ],
   tags: [Rank3, Transmutation, Wizard],
-  actions: [{ name: 'Cast Gaseous Form', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Gaseous Form', action: ActionClasses.Action }],
 })
 
 export const GlyphOfWarding = Abilities.defineAbility('spell/glyph-of-warding', {
@@ -997,7 +997,7 @@ export const GlyphOfWarding = Abilities.defineAbility('spell/glyph-of-warding', 
     ),
   ],
   tags: [Rank3, Abjuration, Cleric, Wizard, Bard],
-  actions: [{ name: 'Cast Glyph of Warding', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Glyph of Warding', action: ActionClasses.Action }],
 })
 
 export const Haste = Abilities.defineAbility('spell/haste', {
@@ -1009,7 +1009,7 @@ export const Haste = Abilities.defineAbility('spell/haste', {
     ),
   ],
   tags: [Rank3, Transmutation, Wizard],
-  actions: [{ name: 'Cast Haste', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Haste', action: ActionClasses.Action }],
 })
 
 export const HypnoticPattern = Abilities.defineAbility('spell/hypnotic-pattern', {
@@ -1021,7 +1021,7 @@ export const HypnoticPattern = Abilities.defineAbility('spell/hypnotic-pattern',
     ),
   ],
   tags: [Rank3, Illusion, Wizard, Bard],
-  actions: [{ name: 'Cast Hypnotic Pattern', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Hypnotic Pattern', action: ActionClasses.Action }],
 })
 
 export const LeomundsTinyHut = Abilities.defineAbility('spell/leomunds-tiny-hut', {
@@ -1033,7 +1033,7 @@ export const LeomundsTinyHut = Abilities.defineAbility('spell/leomunds-tiny-hut'
     ),
   ],
   tags: [Rank3, Evocation, Wizard, Bard],
-  actions: [{ name: "Cast Leomund's Tiny Hut", action: ActionTypes.Action }],
+  actions: [{ name: "Cast Leomund's Tiny Hut", action: ActionClasses.Action }],
 })
 
 export const LightningBolt = Abilities.defineAbility('spell/lightning-bolt', {
@@ -1045,7 +1045,7 @@ export const LightningBolt = Abilities.defineAbility('spell/lightning-bolt', {
     ),
   ],
   tags: [Rank3, Evocation, Wizard],
-  actions: [{ name: 'Cast Lightning Bolt', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Lightning Bolt', action: ActionClasses.Action }],
 })
 
 export const MagicCircle = Abilities.defineAbility('spell/magic-circle', {
@@ -1057,7 +1057,7 @@ export const MagicCircle = Abilities.defineAbility('spell/magic-circle', {
     ),
   ],
   tags: [Rank3, Abjuration, Cleric, Wizard],
-  actions: [{ name: 'Cast Magic Circle', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Magic Circle', action: ActionClasses.Action }],
 })
 
 export const MajorImage = Abilities.defineAbility('spell/major-image', {
@@ -1069,7 +1069,7 @@ export const MajorImage = Abilities.defineAbility('spell/major-image', {
     ),
   ],
   tags: [Rank3, Illusion, Wizard, Bard],
-  actions: [{ name: 'Cast Major Image', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Major Image', action: ActionClasses.Action }],
 })
 
 export const Nondetection = Abilities.defineAbility('spell/nondetection', {
@@ -1081,7 +1081,7 @@ export const Nondetection = Abilities.defineAbility('spell/nondetection', {
     ),
   ],
   tags: [Rank3, Abjuration, Wizard, Bard],
-  actions: [{ name: 'Cast Nondetection', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Nondetection', action: ActionClasses.Action }],
 })
 
 export const PhantomSteed = Abilities.defineAbility('spell/phantom-steed', {
@@ -1093,7 +1093,7 @@ export const PhantomSteed = Abilities.defineAbility('spell/phantom-steed', {
     ),
   ],
   tags: [Rank3, Illusion, Wizard],
-  actions: [{ name: 'Cast Phantom Steed', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Phantom Steed', action: ActionClasses.Action }],
 })
 
 export const ProtectionFromEnergy = Abilities.defineAbility('spell/protection-from-energy', {
@@ -1105,7 +1105,7 @@ export const ProtectionFromEnergy = Abilities.defineAbility('spell/protection-fr
     ),
   ],
   tags: [Rank3, Abjuration, Cleric, Wizard],
-  actions: [{ name: 'Cast Protection from Energy', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Protection from Energy', action: ActionClasses.Action }],
 })
 
 export const RemoveCurse = Abilities.defineAbility('spell/remove-curse', {
@@ -1117,7 +1117,7 @@ export const RemoveCurse = Abilities.defineAbility('spell/remove-curse', {
     ),
   ],
   tags: [Rank3, Abjuration, Cleric, Wizard],
-  actions: [{ name: 'Cast Remove Curse', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Remove Curse', action: ActionClasses.Action }],
 })
 
 export const Sending = Abilities.defineAbility('spell/sending', {
@@ -1129,7 +1129,7 @@ export const Sending = Abilities.defineAbility('spell/sending', {
     ),
   ],
   tags: [Rank3, Divination, Cleric, Wizard, Bard],
-  actions: [{ name: 'Cast Sending', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Sending', action: ActionClasses.Action }],
 })
 
 export const SleetStorm = Abilities.defineAbility('spell/sleet-storm', {
@@ -1141,7 +1141,7 @@ export const SleetStorm = Abilities.defineAbility('spell/sleet-storm', {
     ),
   ],
   tags: [Rank3, Conjuration, Wizard],
-  actions: [{ name: 'Cast Sleet Storm', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Sleet Storm', action: ActionClasses.Action }],
 })
 
 export const Slow = Abilities.defineAbility('spell/slow', {
@@ -1153,7 +1153,7 @@ export const Slow = Abilities.defineAbility('spell/slow', {
     ),
   ],
   tags: [Rank3, Transmutation, Wizard, Bard],
-  actions: [{ name: 'Cast Slow', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Slow', action: ActionClasses.Action }],
 })
 
 export const SpeakWithDead = Abilities.defineAbility('spell/speak-with-dead', {
@@ -1165,7 +1165,7 @@ export const SpeakWithDead = Abilities.defineAbility('spell/speak-with-dead', {
     ),
   ],
   tags: [Rank3, Necromancy, Cleric, Wizard, Bard],
-  actions: [{ name: 'Cast Speak with Dead', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Speak with Dead', action: ActionClasses.Action }],
 })
 
 export const StinkingCloud = Abilities.defineAbility('spell/stinking-cloud', {
@@ -1177,7 +1177,7 @@ export const StinkingCloud = Abilities.defineAbility('spell/stinking-cloud', {
     ),
   ],
   tags: [Rank3, Conjuration, Wizard, Bard],
-  actions: [{ name: 'Cast Stinking Cloud', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Stinking Cloud', action: ActionClasses.Action }],
 })
 
 export const SummonFey = Abilities.defineAbility('spell/summon-fey', {
@@ -1189,7 +1189,7 @@ export const SummonFey = Abilities.defineAbility('spell/summon-fey', {
     ),
   ],
   tags: [Rank3, Conjuration, Wizard],
-  actions: [{ name: 'Cast Summon Fey', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Summon Fey', action: ActionClasses.Action }],
 })
 
 export const SummonUndead = Abilities.defineAbility('spell/summon-undead', {
@@ -1201,7 +1201,7 @@ export const SummonUndead = Abilities.defineAbility('spell/summon-undead', {
     ),
   ],
   tags: [Rank3, Necromancy, Wizard],
-  actions: [{ name: 'Cast Summon Undead', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Summon Undead', action: ActionClasses.Action }],
 })
 
 export const Tongues = Abilities.defineAbility('spell/tongues', {
@@ -1213,7 +1213,7 @@ export const Tongues = Abilities.defineAbility('spell/tongues', {
     ),
   ],
   tags: [Rank3, Divination, Cleric, Wizard, Bard],
-  actions: [{ name: 'Cast Tongues', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Tongues', action: ActionClasses.Action }],
 })
 
 export const VampiricTouch = Abilities.defineAbility('spell/vampiric-touch', {
@@ -1225,7 +1225,7 @@ export const VampiricTouch = Abilities.defineAbility('spell/vampiric-touch', {
     ),
   ],
   tags: [Rank3, Necromancy, Wizard],
-  actions: [{ name: 'Cast Vampiric Touch', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Vampiric Touch', action: ActionClasses.Action }],
 })
 
 export const WaterBreathing = Abilities.defineAbility('spell/water-breathing', {
@@ -1237,7 +1237,7 @@ export const WaterBreathing = Abilities.defineAbility('spell/water-breathing', {
     ),
   ],
   tags: [Rank3, Transmutation, Wizard],
-  actions: [{ name: 'Cast Water Breathing', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Water Breathing', action: ActionClasses.Action }],
 })
 
 // Cleric domain spells
@@ -1251,7 +1251,7 @@ export const Bless = Abilities.defineAbility('spell/bless', {
     ),
   ],
   tags: [Rank1, Enchantment, Cleric],
-  actions: [{ name: 'Cast Bless', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Bless', action: ActionClasses.Action }],
 })
 
 export const CureWounds = Abilities.defineAbility('spell/cure-wounds', {
@@ -1263,7 +1263,7 @@ export const CureWounds = Abilities.defineAbility('spell/cure-wounds', {
     ),
   ],
   tags: [Rank1, Abjuration, Cleric, Bard],
-  actions: [{ name: 'Cast Cure Wounds', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Cure Wounds', action: ActionClasses.Action }],
 })
 
 export const FaerieFire = Abilities.defineAbility('spell/faerie-fire', {
@@ -1275,7 +1275,7 @@ export const FaerieFire = Abilities.defineAbility('spell/faerie-fire', {
     ),
   ],
   tags: [Rank1, Evocation, Bard],
-  actions: [{ name: 'Cast Faerie Fire', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Faerie Fire', action: ActionClasses.Action }],
 })
 
 export const GuidingBolt = Abilities.defineAbility('spell/guiding-bolt', {
@@ -1287,7 +1287,7 @@ export const GuidingBolt = Abilities.defineAbility('spell/guiding-bolt', {
     ),
   ],
   tags: [Rank1, Evocation, Cleric],
-  actions: [{ name: 'Cast Guiding Bolt', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Guiding Bolt', action: ActionClasses.Action }],
 })
 
 export const ShieldOfFaith = Abilities.defineAbility('spell/shield-of-faith', {
@@ -1299,7 +1299,7 @@ export const ShieldOfFaith = Abilities.defineAbility('spell/shield-of-faith', {
     ),
   ],
   tags: [Rank1, Abjuration, Cleric],
-  actions: [{ name: 'Cast Shield of Faith', action: ActionTypes.BonusAction }],
+  actions: [{ name: 'Cast Shield of Faith', action: ActionClasses.BonusAction }],
 })
 
 export const Aid = Abilities.defineAbility('spell/aid', {
@@ -1311,7 +1311,7 @@ export const Aid = Abilities.defineAbility('spell/aid', {
     ),
   ],
   tags: [Rank2, Abjuration, Cleric, Bard],
-  actions: [{ name: 'Cast Aid', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Aid', action: ActionClasses.Action }],
 })
 
 export const LesserRestoration = Abilities.defineAbility('spell/lesser-restoration', {
@@ -1323,7 +1323,7 @@ export const LesserRestoration = Abilities.defineAbility('spell/lesser-restorati
     ),
   ],
   tags: [Rank2, Abjuration, Cleric, Bard],
-  actions: [{ name: 'Cast Lesser Restoration', action: ActionTypes.BonusAction }],
+  actions: [{ name: 'Cast Lesser Restoration', action: ActionClasses.BonusAction }],
 })
 
 export const PassWithoutTrace = Abilities.defineAbility('spell/pass-without-trace', {
@@ -1335,7 +1335,7 @@ export const PassWithoutTrace = Abilities.defineAbility('spell/pass-without-trac
     ),
   ],
   tags: [Rank2, Abjuration],
-  actions: [{ name: 'Cast Pass without Trace', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Pass without Trace', action: ActionClasses.Action }],
 })
 
 export const SpiritualWeapon = Abilities.defineAbility('spell/spiritual-weapon', {
@@ -1347,7 +1347,7 @@ export const SpiritualWeapon = Abilities.defineAbility('spell/spiritual-weapon',
     ),
   ],
   tags: [Rank2, Evocation, Cleric],
-  actions: [{ name: 'Cast Spiritual Weapon', action: ActionTypes.BonusAction }],
+  actions: [{ name: 'Cast Spiritual Weapon', action: ActionClasses.BonusAction }],
 })
 
 export const CrusadersMantle = Abilities.defineAbility('spell/crusaders-mantle', {
@@ -1359,7 +1359,7 @@ export const CrusadersMantle = Abilities.defineAbility('spell/crusaders-mantle',
     ),
   ],
   tags: [Rank3, Evocation],
-  actions: [{ name: "Cast Crusader's Mantle", action: ActionTypes.Action }],
+  actions: [{ name: "Cast Crusader's Mantle", action: ActionClasses.Action }],
 })
 
 export const Daylight = Abilities.defineAbility('spell/daylight', {
@@ -1371,7 +1371,7 @@ export const Daylight = Abilities.defineAbility('spell/daylight', {
     ),
   ],
   tags: [Rank3, Evocation, Cleric],
-  actions: [{ name: 'Cast Daylight', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Daylight', action: ActionClasses.Action }],
 })
 
 export const MassHealingWord = Abilities.defineAbility('spell/mass-healing-word', {
@@ -1383,7 +1383,7 @@ export const MassHealingWord = Abilities.defineAbility('spell/mass-healing-word'
     ),
   ],
   tags: [Rank3, Abjuration, Cleric, Bard],
-  actions: [{ name: 'Cast Mass Healing Word', action: ActionTypes.BonusAction }],
+  actions: [{ name: 'Cast Mass Healing Word', action: ActionClasses.BonusAction }],
 })
 
 export const Revivify = Abilities.defineAbility('spell/revivify', {
@@ -1395,7 +1395,7 @@ export const Revivify = Abilities.defineAbility('spell/revivify', {
     ),
   ],
   tags: [Rank3, Necromancy, Cleric],
-  actions: [{ name: 'Cast Revivify', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Revivify', action: ActionClasses.Action }],
 })
 
 export const SpiritGuardians = Abilities.defineAbility('spell/spirit-guardians', {
@@ -1407,7 +1407,7 @@ export const SpiritGuardians = Abilities.defineAbility('spell/spirit-guardians',
     ),
   ],
   tags: [Rank3, Conjuration, Cleric],
-  actions: [{ name: 'Cast Spirit Guardians', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Spirit Guardians', action: ActionClasses.Action }],
 })
 
 // Cleric level 1 spells
@@ -1421,7 +1421,7 @@ export const Bane = Abilities.defineAbility('spell/bane', {
     ),
   ],
   tags: [Rank1, Enchantment, Cleric, Bard],
-  actions: [{ name: 'Cast Bane', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Bane', action: ActionClasses.Action }],
 })
 
 export const Command = Abilities.defineAbility('spell/command', {
@@ -1433,7 +1433,7 @@ export const Command = Abilities.defineAbility('spell/command', {
     ),
   ],
   tags: [Rank1, Enchantment, Cleric, Bard],
-  actions: [{ name: 'Cast Command', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Command', action: ActionClasses.Action }],
 })
 
 export const CreateOrDestroyWater = Abilities.defineAbility('spell/create-or-destroy-water', {
@@ -1445,7 +1445,7 @@ export const CreateOrDestroyWater = Abilities.defineAbility('spell/create-or-des
     ),
   ],
   tags: [Rank1, Transmutation, Cleric],
-  actions: [{ name: 'Cast Create or Destroy Water', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Create or Destroy Water', action: ActionClasses.Action }],
 })
 
 export const DetectEvilAndGood = Abilities.defineAbility('spell/detect-evil-and-good', {
@@ -1457,7 +1457,7 @@ export const DetectEvilAndGood = Abilities.defineAbility('spell/detect-evil-and-
     ),
   ],
   tags: [Rank1, Divination, Cleric],
-  actions: [{ name: 'Cast Detect Evil and Good', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Detect Evil and Good', action: ActionClasses.Action }],
 })
 
 export const DetectPoisonAndDisease = Abilities.defineAbility('spell/detect-poison-and-disease', {
@@ -1469,7 +1469,7 @@ export const DetectPoisonAndDisease = Abilities.defineAbility('spell/detect-pois
     ),
   ],
   tags: [Rank1, Divination, Cleric],
-  actions: [{ name: 'Cast Detect Poison and Disease', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Detect Poison and Disease', action: ActionClasses.Action }],
 })
 
 export const HealingWord = Abilities.defineAbility('spell/healing-word', {
@@ -1481,7 +1481,7 @@ export const HealingWord = Abilities.defineAbility('spell/healing-word', {
     ),
   ],
   tags: [Rank1, Abjuration, Cleric, Bard],
-  actions: [{ name: 'Cast Healing Word', action: ActionTypes.BonusAction }],
+  actions: [{ name: 'Cast Healing Word', action: ActionClasses.BonusAction }],
 })
 
 export const InflictWounds = Abilities.defineAbility('spell/inflict-wounds', {
@@ -1493,7 +1493,7 @@ export const InflictWounds = Abilities.defineAbility('spell/inflict-wounds', {
     ),
   ],
   tags: [Rank1, Necromancy, Cleric],
-  actions: [{ name: 'Cast Inflict Wounds', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Inflict Wounds', action: ActionClasses.Action }],
 })
 
 export const PurifyFoodAndDrink = Abilities.defineAbility('spell/purify-food-and-drink', {
@@ -1505,7 +1505,7 @@ export const PurifyFoodAndDrink = Abilities.defineAbility('spell/purify-food-and
     ),
   ],
   tags: [Rank1, Transmutation, Cleric],
-  actions: [{ name: 'Cast Purify Food and Drink', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Purify Food and Drink', action: ActionClasses.Action }],
 })
 
 export const Sanctuary = Abilities.defineAbility('spell/sanctuary', {
@@ -1517,7 +1517,7 @@ export const Sanctuary = Abilities.defineAbility('spell/sanctuary', {
     ),
   ],
   tags: [Rank1, Abjuration, Cleric],
-  actions: [{ name: 'Cast Sanctuary', action: ActionTypes.BonusAction }],
+  actions: [{ name: 'Cast Sanctuary', action: ActionClasses.BonusAction }],
 })
 
 // Cantrips
@@ -1531,7 +1531,7 @@ export const AcidSplash = Abilities.defineAbility('spell/acid-splash', {
     ),
   ],
   tags: [Cantrip, Evocation, Wizard],
-  actions: [{ name: 'Cast Acid Splash', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Acid Splash', action: ActionClasses.Action }],
 })
 
 export const BladeWard = Abilities.defineAbility('spell/blade-ward', {
@@ -1543,7 +1543,7 @@ export const BladeWard = Abilities.defineAbility('spell/blade-ward', {
     ),
   ],
   tags: [Cantrip, Abjuration, Wizard, Bard],
-  actions: [{ name: 'Cast Blade Ward', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Blade Ward', action: ActionClasses.Action }],
 })
 
 export const ChillTouch = Abilities.defineAbility('spell/chill-touch', {
@@ -1555,7 +1555,7 @@ export const ChillTouch = Abilities.defineAbility('spell/chill-touch', {
     ),
   ],
   tags: [Cantrip, Necromancy, Wizard],
-  actions: [{ name: 'Cast Chill Touch', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Chill Touch', action: ActionClasses.Action }],
 })
 
 export const DancingLights = Abilities.defineAbility('spell/dancing-lights', {
@@ -1567,7 +1567,7 @@ export const DancingLights = Abilities.defineAbility('spell/dancing-lights', {
     ),
   ],
   tags: [Cantrip, Illusion, Wizard, Bard],
-  actions: [{ name: 'Cast Dancing Lights', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Dancing Lights', action: ActionClasses.Action }],
 })
 
 export const Elementalism = Abilities.defineAbility('spell/elementalism', {
@@ -1579,7 +1579,7 @@ export const Elementalism = Abilities.defineAbility('spell/elementalism', {
     ),
   ],
   tags: [Cantrip, Transmutation, Wizard],
-  actions: [{ name: 'Cast Elementalism', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Elementalism', action: ActionClasses.Action }],
 })
 
 export const FireBolt = Abilities.defineAbility('spell/fire-bolt', {
@@ -1591,7 +1591,7 @@ export const FireBolt = Abilities.defineAbility('spell/fire-bolt', {
     ),
   ],
   tags: [Cantrip, Evocation, Wizard],
-  actions: [{ name: 'Cast Fire Bolt', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Fire Bolt', action: ActionClasses.Action }],
 })
 
 export const Light = Abilities.defineAbility('spell/light', {
@@ -1603,7 +1603,7 @@ export const Light = Abilities.defineAbility('spell/light', {
     ),
   ],
   tags: [Cantrip, Evocation, Cleric, Wizard, Bard],
-  actions: [{ name: 'Cast Light', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Light', action: ActionClasses.Action }],
 })
 
 export const MageHand = Abilities.defineAbility('spell/mage-hand', {
@@ -1615,7 +1615,7 @@ export const MageHand = Abilities.defineAbility('spell/mage-hand', {
     ),
   ],
   tags: [Cantrip, Conjuration, Wizard, Bard],
-  actions: [{ name: 'Cast Mage Hand', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Mage Hand', action: ActionClasses.Action }],
 })
 
 export const Mending = Abilities.defineAbility('spell/mending', {
@@ -1627,7 +1627,7 @@ export const Mending = Abilities.defineAbility('spell/mending', {
     ),
   ],
   tags: [Cantrip, Transmutation, Cleric, Wizard, Bard],
-  actions: [{ name: 'Cast Mending', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Mending', action: ActionClasses.Action }],
 })
 
 export const Message = Abilities.defineAbility('spell/message', {
@@ -1639,7 +1639,7 @@ export const Message = Abilities.defineAbility('spell/message', {
     ),
   ],
   tags: [Cantrip, Transmutation, Wizard, Bard],
-  actions: [{ name: 'Cast Message', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Message', action: ActionClasses.Action }],
 })
 
 export const MindSliver = Abilities.defineAbility('spell/mind-sliver', {
@@ -1651,7 +1651,7 @@ export const MindSliver = Abilities.defineAbility('spell/mind-sliver', {
     ),
   ],
   tags: [Cantrip, Enchantment, Wizard],
-  actions: [{ name: 'Cast Mind Sliver', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Mind Sliver', action: ActionClasses.Action }],
 })
 
 export const MinorIllusion = Abilities.defineAbility('spell/minor-illusion', {
@@ -1663,7 +1663,7 @@ export const MinorIllusion = Abilities.defineAbility('spell/minor-illusion', {
     ),
   ],
   tags: [Cantrip, Illusion, Wizard, Bard],
-  actions: [{ name: 'Cast Minor Illusion', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Minor Illusion', action: ActionClasses.Action }],
 })
 
 export const PoisonSpray = Abilities.defineAbility('spell/poison-spray', {
@@ -1675,7 +1675,7 @@ export const PoisonSpray = Abilities.defineAbility('spell/poison-spray', {
     ),
   ],
   tags: [Cantrip, Necromancy, Wizard],
-  actions: [{ name: 'Cast Poison Spray', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Poison Spray', action: ActionClasses.Action }],
 })
 
 export const Prestidigitation = Abilities.defineAbility('spell/prestidigitation', {
@@ -1687,7 +1687,7 @@ export const Prestidigitation = Abilities.defineAbility('spell/prestidigitation'
     ),
   ],
   tags: [Cantrip, Transmutation, Wizard, Bard],
-  actions: [{ name: 'Cast Prestidigitation', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Prestidigitation', action: ActionClasses.Action }],
 })
 
 export const RayOfFrost = Abilities.defineAbility('spell/ray-of-frost', {
@@ -1699,7 +1699,7 @@ export const RayOfFrost = Abilities.defineAbility('spell/ray-of-frost', {
     ),
   ],
   tags: [Cantrip, Evocation, Wizard],
-  actions: [{ name: 'Cast Ray of Frost', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Ray of Frost', action: ActionClasses.Action }],
 })
 
 export const ShockingGrasp = Abilities.defineAbility('spell/shocking-grasp', {
@@ -1711,7 +1711,7 @@ export const ShockingGrasp = Abilities.defineAbility('spell/shocking-grasp', {
     ),
   ],
   tags: [Cantrip, Evocation, Wizard],
-  actions: [{ name: 'Cast Shocking Grasp', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Shocking Grasp', action: ActionClasses.Action }],
 })
 
 export const Thunderclap = Abilities.defineAbility('spell/thunderclap', {
@@ -1723,7 +1723,7 @@ export const Thunderclap = Abilities.defineAbility('spell/thunderclap', {
     ),
   ],
   tags: [Cantrip, Evocation, Wizard, Bard],
-  actions: [{ name: 'Cast Thunderclap', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Thunderclap', action: ActionClasses.Action }],
 })
 
 export const TollTheDead = Abilities.defineAbility('spell/toll-the-dead', {
@@ -1735,7 +1735,7 @@ export const TollTheDead = Abilities.defineAbility('spell/toll-the-dead', {
     ),
   ],
   tags: [Cantrip, Necromancy, Cleric, Wizard],
-  actions: [{ name: 'Cast Toll the Dead', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Toll the Dead', action: ActionClasses.Action }],
 })
 
 export const TrueStrike = Abilities.defineAbility('spell/true-strike', {
@@ -1747,7 +1747,7 @@ export const TrueStrike = Abilities.defineAbility('spell/true-strike', {
     ),
   ],
   tags: [Cantrip, Divination, Wizard, Bard],
-  actions: [{ name: 'Cast True Strike', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast True Strike', action: ActionClasses.Action }],
 })
 
 export const Guidance = Abilities.defineAbility('spell/guidance', {
@@ -1759,7 +1759,7 @@ export const Guidance = Abilities.defineAbility('spell/guidance', {
     ),
   ],
   tags: [Cantrip, Divination, Cleric],
-  actions: [{ name: 'Cast Guidance', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Guidance', action: ActionClasses.Action }],
 })
 
 export const Resistance = Abilities.defineAbility('spell/resistance', {
@@ -1771,7 +1771,7 @@ export const Resistance = Abilities.defineAbility('spell/resistance', {
     ),
   ],
   tags: [Cantrip, Abjuration, Cleric],
-  actions: [{ name: 'Cast Resistance', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Resistance', action: ActionClasses.Action }],
 })
 
 export const SacredFlame = Abilities.defineAbility('spell/sacred-flame', {
@@ -1783,7 +1783,7 @@ export const SacredFlame = Abilities.defineAbility('spell/sacred-flame', {
     ),
   ],
   tags: [Cantrip, Evocation, Cleric],
-  actions: [{ name: 'Cast Sacred Flame', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Sacred Flame', action: ActionClasses.Action }],
 })
 
 export const SpareTheDying = Abilities.defineAbility('spell/spare-the-dying', {
@@ -1795,7 +1795,7 @@ export const SpareTheDying = Abilities.defineAbility('spell/spare-the-dying', {
     ),
   ],
   tags: [Cantrip, Necromancy, Cleric],
-  actions: [{ name: 'Cast Spare the Dying', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Spare the Dying', action: ActionClasses.Action }],
 })
 
 export const Thaumaturgy = Abilities.defineAbility('spell/thaumaturgy', {
@@ -1807,7 +1807,7 @@ export const Thaumaturgy = Abilities.defineAbility('spell/thaumaturgy', {
     ),
   ],
   tags: [Cantrip, Transmutation, Cleric],
-  actions: [{ name: 'Cast Thaumaturgy', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Thaumaturgy', action: ActionClasses.Action }],
 })
 
 export const WordOfRadiance = Abilities.defineAbility('spell/word-of-radiance', {
@@ -1819,7 +1819,7 @@ export const WordOfRadiance = Abilities.defineAbility('spell/word-of-radiance', 
     ),
   ],
   tags: [Cantrip, Evocation, Cleric],
-  actions: [{ name: 'Cast Word of Radiance', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Word of Radiance', action: ActionClasses.Action }],
 })
 
 // Spells granted by Barbarian features. They're on the Druid and Ranger lists, which aren't modelled yet, so they have no class tag
@@ -1833,7 +1833,7 @@ export const SpeakWithAnimals = Abilities.defineAbility('spell/speak-with-animal
     ),
   ],
   tags: [Rank1, Divination, Bard],
-  actions: [{ name: 'Cast Speak with Animals', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Speak with Animals', action: ActionClasses.Action }],
 })
 
 export const BeastSense = Abilities.defineAbility('spell/beast-sense', {
@@ -1845,7 +1845,7 @@ export const BeastSense = Abilities.defineAbility('spell/beast-sense', {
     ),
   ],
   tags: [Rank2, Divination],
-  actions: [{ name: 'Cast Beast Sense', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Beast Sense', action: ActionClasses.Action }],
 })
 
 // Bard spells
@@ -1859,7 +1859,7 @@ export const Friends = Abilities.defineAbility('spell/friends', {
     ),
   ],
   tags: [Cantrip, Enchantment, Bard, Wizard],
-  actions: [{ name: 'Cast Friends', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Friends', action: ActionClasses.Action }],
 })
 
 export const StarryWisp = Abilities.defineAbility('spell/starry-wisp', {
@@ -1871,7 +1871,7 @@ export const StarryWisp = Abilities.defineAbility('spell/starry-wisp', {
     ),
   ],
   tags: [Cantrip, Evocation, Bard],
-  actions: [{ name: 'Cast Starry Wisp', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Starry Wisp', action: ActionClasses.Action }],
 })
 
 export const ViciousMockery = Abilities.defineAbility('spell/vicious-mockery', {
@@ -1883,7 +1883,7 @@ export const ViciousMockery = Abilities.defineAbility('spell/vicious-mockery', {
     ),
   ],
   tags: [Cantrip, Enchantment, Bard],
-  actions: [{ name: 'Cast Vicious Mockery', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Vicious Mockery', action: ActionClasses.Action }],
 })
 
 export const AnimalFriendship = Abilities.defineAbility('spell/animal-friendship', {
@@ -1895,7 +1895,7 @@ export const AnimalFriendship = Abilities.defineAbility('spell/animal-friendship
     ),
   ],
   tags: [Rank1, Enchantment, Bard],
-  actions: [{ name: 'Cast Animal Friendship', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Animal Friendship', action: ActionClasses.Action }],
 })
 
 export const DissonantWhispers = Abilities.defineAbility('spell/dissonant-whispers', {
@@ -1907,7 +1907,7 @@ export const DissonantWhispers = Abilities.defineAbility('spell/dissonant-whispe
     ),
   ],
   tags: [Rank1, Enchantment, Bard],
-  actions: [{ name: 'Cast Dissonant Whispers', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Dissonant Whispers', action: ActionClasses.Action }],
 })
 
 export const Heroism = Abilities.defineAbility('spell/heroism', {
@@ -1919,7 +1919,7 @@ export const Heroism = Abilities.defineAbility('spell/heroism', {
     ),
   ],
   tags: [Rank1, Enchantment, Bard],
-  actions: [{ name: 'Cast Heroism', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Heroism', action: ActionClasses.Action }],
 })
 
 export const AnimalMessenger = Abilities.defineAbility('spell/animal-messenger', {
@@ -1931,7 +1931,7 @@ export const AnimalMessenger = Abilities.defineAbility('spell/animal-messenger',
     ),
   ],
   tags: [Rank2, Enchantment, Bard],
-  actions: [{ name: 'Cast Animal Messenger', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Animal Messenger', action: ActionClasses.Action }],
 })
 
 export const CalmEmotions = Abilities.defineAbility('spell/calm-emotions', {
@@ -1943,7 +1943,7 @@ export const CalmEmotions = Abilities.defineAbility('spell/calm-emotions', {
     ),
   ],
   tags: [Rank2, Enchantment, Bard, Cleric],
-  actions: [{ name: 'Cast Calm Emotions', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Calm Emotions', action: ActionClasses.Action }],
 })
 
 export const Enthrall = Abilities.defineAbility('spell/enthrall', {
@@ -1955,7 +1955,7 @@ export const Enthrall = Abilities.defineAbility('spell/enthrall', {
     ),
   ],
   tags: [Rank2, Enchantment, Bard],
-  actions: [{ name: 'Cast Enthrall', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Enthrall', action: ActionClasses.Action }],
 })
 
 export const HeatMetal = Abilities.defineAbility('spell/heat-metal', {
@@ -1967,7 +1967,7 @@ export const HeatMetal = Abilities.defineAbility('spell/heat-metal', {
     ),
   ],
   tags: [Rank2, Transmutation, Bard],
-  actions: [{ name: 'Cast Heat Metal', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Heat Metal', action: ActionClasses.Action }],
 })
 
 export const LocateAnimalsOrPlants = Abilities.defineAbility('spell/locate-animals-or-plants', {
@@ -1979,7 +1979,7 @@ export const LocateAnimalsOrPlants = Abilities.defineAbility('spell/locate-anima
     ),
   ],
   tags: [Rank2, Divination, Bard],
-  actions: [{ name: 'Cast Locate Animals or Plants', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Locate Animals or Plants', action: ActionClasses.Action }],
 })
 
 export const Silence = Abilities.defineAbility('spell/silence', {
@@ -1991,7 +1991,7 @@ export const Silence = Abilities.defineAbility('spell/silence', {
     ),
   ],
   tags: [Rank2, Illusion, Bard, Cleric],
-  actions: [{ name: 'Cast Silence', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Silence', action: ActionClasses.Action }],
 })
 
 export const ZoneOfTruth = Abilities.defineAbility('spell/zone-of-truth', {
@@ -2003,7 +2003,7 @@ export const ZoneOfTruth = Abilities.defineAbility('spell/zone-of-truth', {
     ),
   ],
   tags: [Rank2, Enchantment, Bard, Cleric],
-  actions: [{ name: 'Cast Zone of Truth', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Zone of Truth', action: ActionClasses.Action }],
 })
 
 export const PlantGrowth = Abilities.defineAbility('spell/plant-growth', {
@@ -2015,7 +2015,7 @@ export const PlantGrowth = Abilities.defineAbility('spell/plant-growth', {
     ),
   ],
   tags: [Rank3, Transmutation, Bard],
-  actions: [{ name: 'Cast Plant Growth', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Plant Growth', action: ActionClasses.Action }],
 })
 
 export const SpeakWithPlants = Abilities.defineAbility('spell/speak-with-plants', {
@@ -2027,7 +2027,7 @@ export const SpeakWithPlants = Abilities.defineAbility('spell/speak-with-plants'
     ),
   ],
   tags: [Rank3, Transmutation, Bard],
-  actions: [{ name: 'Cast Speak with Plants', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Speak with Plants', action: ActionClasses.Action }],
 })
 
 export const ThornWhip = Abilities.defineAbility('spell/thorn-whip', {
@@ -2039,7 +2039,7 @@ export const ThornWhip = Abilities.defineAbility('spell/thorn-whip', {
     ),
   ],
   tags: [Cantrip, Transmutation],
-  actions: [{ name: 'Cast Thorn Whip', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Thorn Whip', action: ActionClasses.Action }],
 })
 
 export const ProtectionFromPoison = Abilities.defineAbility('spell/protection-from-poison', {
@@ -2051,7 +2051,7 @@ export const ProtectionFromPoison = Abilities.defineAbility('spell/protection-fr
     ),
   ],
   tags: [Rank2, Abjuration, Cleric],
-  actions: [{ name: 'Cast Protection from Poison', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Protection from Poison', action: ActionClasses.Action }],
 })
 
 export const ShiningSmite = Abilities.defineAbility('spell/shining-smite', {
@@ -2063,7 +2063,7 @@ export const ShiningSmite = Abilities.defineAbility('spell/shining-smite', {
     ),
   ],
   tags: [Rank2, Transmutation],
-  actions: [{ name: 'Cast Shining Smite', action: ActionTypes.BonusAction }],
+  actions: [{ name: 'Cast Shining Smite', action: ActionClasses.BonusAction }],
 })
 
 export const WardingBond = Abilities.defineAbility('spell/warding-bond', {
@@ -2075,7 +2075,7 @@ export const WardingBond = Abilities.defineAbility('spell/warding-bond', {
     ),
   ],
   tags: [Rank2, Abjuration, Cleric],
-  actions: [{ name: 'Cast Warding Bond', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Warding Bond', action: ActionClasses.Action }],
 })
 
 export const All = [

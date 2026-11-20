@@ -26,7 +26,7 @@ import {
   StrengthAncestryBoost,
 } from '@simulacrum/ruleset-pf2e/attribute-boost'
 import { TrainedAcrobatics, TrainedNature, TrainedStealth } from '@simulacrum/ruleset-pf2e/skill'
-import { FreeAction, Reaction, TwoActions } from '@simulacrum/ruleset-pf2e/action-type'
+import { FreeAction, Reaction, TwoActions } from '@simulacrum/ruleset-pf2e/action-class'
 import { HalflingHeritage, LowLightVision } from '@simulacrum/ruleset-pf2e/ancestry/ancestry-common'
 import { AdoptedAncestry } from '@simulacrum/ruleset-pf2e/feat/general-feat'
 import { AdditionalLore } from '@simulacrum/ruleset-pf2e/feat/skill-feat'

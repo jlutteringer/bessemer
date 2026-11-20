@@ -1,13 +1,13 @@
-import { Characteristics, CharacterValues, Rolls } from '@simulacrum/ruleset'
+import { Characteristics, CharacterValues } from '@simulacrum/ruleset'
+import { ObjectPaths } from '@bessemer/cornerstone'
 import { Potency } from '@simulacrum/ruleset/damage'
 import { Characteristic, CharacteristicTemplate } from '@simulacrum/ruleset/characteristic'
-import { Expression, NumericExpressions } from '@bessemer/cornerstone/expression'
-import { ObjectPaths } from '@bessemer/cornerstone'
+import { Expression, NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
 import { RoundingMode } from '@bessemer/cornerstone/math'
 
 export const VitalityPoolTemplate: CharacteristicTemplate = Characteristics.defineTemplate('vitality-pool', {
   name: 'Vitality Pool',
-  description: `The vitality pool represents the total amount of damage a creature can take before it is [incapacitated](creature-tag:condition/incapacitated). A creature’s [vitality points](content:creatures/vitality-points) cannot go above the vitality pool cap and this cap typically remains static.`,
+  description: `The vitality pool represents the total amount of damage a creature can take before it is [incapacitated](condition-tag:incapacitated). A creature’s [vitality points](content:creatures/vitality-points) cannot go above the vitality pool cap and this cap typically remains static.`,
   path: ObjectPaths.from('vitalityPool'),
 })
 export const StaminaPoolTemplate: CharacteristicTemplate = Characteristics.defineTemplate('stamina-pool', {
@@ -160,12 +160,12 @@ export const RangeBand = {
 }
 
 export const DamageBand = {
-  Minimal: Rolls.dice(1, 6),
-  Low: Rolls.sum([Rolls.dice(1, 6), Potency]),
-  Medium: Rolls.sum([Rolls.dice(2, 6), NumericExpressions.multiply([2, Potency])]),
-  High: Rolls.sum([Rolls.dice(3, 6), NumericExpressions.multiply([3, Potency])]),
-  VeryHigh: Rolls.sum([Rolls.dice(4, 6), NumericExpressions.multiply([4, Potency])]),
-  Extreme: Rolls.sum([Rolls.dice(6, 6), NumericExpressions.multiply([6, Potency])]),
+  Minimal: RandomExpressions.dice(1, 6),
+  Low: NumericExpressions.sum([RandomExpressions.dice(1, 6), Potency]),
+  Medium: NumericExpressions.sum([RandomExpressions.dice(2, 6), NumericExpressions.multiply([2, Potency])]),
+  High: NumericExpressions.sum([RandomExpressions.dice(3, 6), NumericExpressions.multiply([3, Potency])]),
+  VeryHigh: NumericExpressions.sum([RandomExpressions.dice(4, 6), NumericExpressions.multiply([4, Potency])]),
+  Extreme: NumericExpressions.sum([RandomExpressions.dice(6, 6), NumericExpressions.multiply([6, Potency])]),
 }
 
 export const StaminaBase = 24

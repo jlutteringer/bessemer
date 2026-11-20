@@ -26,7 +26,7 @@ import {
   StrengthAncestryBoost,
 } from '@simulacrum/ruleset-pf2e/attribute-boost'
 import { ExpertCrafting, TrainedCrafting, TrainedReligion } from '@simulacrum/ruleset-pf2e/skill'
-import { Reaction, SingleAction, TwoActions } from '@simulacrum/ruleset-pf2e/action-type'
+import { Reaction, SingleAction, TwoActions } from '@simulacrum/ruleset-pf2e/action-class'
 import { Darkvision, DwarfHeritage } from '@simulacrum/ruleset-pf2e/ancestry/ancestry-common'
 import { AdditionalLore } from '@simulacrum/ruleset-pf2e/feat/skill-feat'
 

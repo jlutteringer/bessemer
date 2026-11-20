@@ -6,7 +6,7 @@ import * as Spells from '@simulacrum/ruleset-dnd5e/tag/spell'
 import { SelectFeat } from '@simulacrum/ruleset-dnd5e/tag/feat'
 import { CharacterOptions } from '@simulacrum/ruleset'
 import { PlayerCharacteristics } from '@simulacrum/ruleset-dnd5e/characteristic'
-import * as ActionTypes from '@simulacrum/ruleset-dnd5e/action-type'
+import * as ActionClasses from '@simulacrum/ruleset-dnd5e/action-class'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { NumericExpressions } from '@bessemer/cornerstone/expression'
 import { Patches } from '@bessemer/cornerstone'
@@ -113,7 +113,7 @@ export const DivineSpark = Abilities.defineAbility('cleric/divine-spark', {
       'As a **Magic action**, you point your Holy Symbol at another creature you can see within 30 feet and roll **1d8 + your Wisdom modifier**. Either the creature regains that many Hit Points, or it makes a Constitution save, taking that much Necrotic or Radiant damage (your choice) on a failure or half as much on a success.\n\nThe roll increases to 2d8 at Cleric level 7, 3d8 at level 13, and 4d8 at level 18.'
     ),
   ],
-  actions: [{ name: 'Use Divine Spark', action: ActionTypes.Action, costs: [{ cost: 1, resource: ChannelDivinityPool }] }],
+  actions: [{ name: 'Use Divine Spark', action: ActionClasses.Action, costs: [{ cost: 1, resource: ChannelDivinityPool }] }],
 })
 
 export const TurnUndead = Abilities.defineAbility('cleric/turn-undead', {
@@ -124,7 +124,7 @@ export const TurnUndead = Abilities.defineAbility('cleric/turn-undead', {
       'As a **Magic action**, you present your Holy Symbol and censure the undead. Each Undead of your choice within 30 feet of you makes a Wisdom save. On a failure, it has the Frightened and Incapacitated conditions for 1 minute, and tries to move as far from you as it can on its turns.\n\nThe effect ends early on a creature if it takes damage, if you have the Incapacitated condition, or if you die.'
     ),
   ],
-  actions: [{ name: 'Use Turn Undead', action: ActionTypes.Action, costs: [{ cost: 1, resource: ChannelDivinityPool }] }],
+  actions: [{ name: 'Use Turn Undead', action: ActionClasses.Action, costs: [{ cost: 1, resource: ChannelDivinityPool }] }],
 })
 
 export const Level2 = Traits.defineTrait('cleric/level-2', {
@@ -223,7 +223,7 @@ export const PreserveLife = Abilities.defineAbility('cleric/preserve-life', {
       'As a **Magic action**, you expend a use of your **Channel Divinity** and present your Holy Symbol to evoke healing energy that can restore Hit Points equal to **five times your Cleric level**. Divide those Hit Points among any Bloodied creatures within 30 feet of you, which can include you.\n\nThis feature can restore a creature to no more than half its Hit Point maximum.'
     ),
   ],
-  actions: [{ name: 'Use Preserve Life', action: ActionTypes.Action, costs: [{ cost: 1, resource: ChannelDivinityPool }] }],
+  actions: [{ name: 'Use Preserve Life', action: ActionClasses.Action, costs: [{ cost: 1, resource: ChannelDivinityPool }] }],
 })
 
 export const LightDomainSpells = Traits.defineTrait('cleric/light-domain-spells', {
@@ -258,7 +258,7 @@ export const RadianceOfTheDawn = Abilities.defineAbility('cleric/radiance-of-the
       'As a **Magic action**, you expend a use of your **Channel Divinity** and present your Holy Symbol, dispelling any magical Darkness within 30 feet of you. Each creature of your choice within that radius makes a Constitution save, taking Radiant damage equal to **2d10 + your Cleric level** on a failure or half as much on a success.'
     ),
   ],
-  actions: [{ name: 'Use Radiance of the Dawn', action: ActionTypes.Action, costs: [{ cost: 1, resource: ChannelDivinityPool }] }],
+  actions: [{ name: 'Use Radiance of the Dawn', action: ActionClasses.Action, costs: [{ cost: 1, resource: ChannelDivinityPool }] }],
 })
 
 export const WardingFlare = Abilities.defineAbility('cleric/warding-flare', {
@@ -274,7 +274,7 @@ export const WardingFlare = Abilities.defineAbility('cleric/warding-flare', {
   actions: [
     {
       name: 'Use Warding Flare',
-      action: ActionTypes.Reaction,
+      action: ActionClasses.Reaction,
     },
   ],
 })
@@ -311,7 +311,7 @@ export const BlessingOfTheTrickster = Abilities.defineAbility('cleric/blessing-o
       'As a **Magic action**, you can choose yourself or a willing creature within 30 feet of you to have **Advantage on Dexterity (Stealth) checks**. The blessing lasts until you finish a Long Rest or you use this feature again.'
     ),
   ],
-  actions: [{ name: 'Use Blessing of the Trickster', action: ActionTypes.Action }],
+  actions: [{ name: 'Use Blessing of the Trickster', action: ActionClasses.Action }],
 })
 
 export const InvokeDuplicity = Abilities.defineAbility('cleric/invoke-duplicity', {
@@ -325,7 +325,7 @@ export const InvokeDuplicity = Abilities.defineAbility('cleric/invoke-duplicity'
       "**Cast Spells:** you can cast spells as though you were in the illusion's space, using your own senses. **Distract:** when both you and your illusion are within 5 feet of a creature that can see the illusion, you have Advantage on attack rolls against that creature."
     ),
   ],
-  actions: [{ name: 'Use Invoke Duplicity', action: ActionTypes.BonusAction, costs: [{ cost: 1, resource: ChannelDivinityPool }] }],
+  actions: [{ name: 'Use Invoke Duplicity', action: ActionClasses.BonusAction, costs: [{ cost: 1, resource: ChannelDivinityPool }] }],
 })
 
 export const WarDomainSpells = Traits.defineTrait('cleric/war-domain-spells', {
@@ -361,8 +361,8 @@ export const GuidedStrike = Abilities.defineAbility('cleric/guided-strike', {
     ),
   ],
   actions: [
-    { name: 'Guide Your Own Strike', action: ActionTypes.Free, costs: [{ cost: 1, resource: ChannelDivinityPool }] },
-    { name: "Guide an Ally's Strike", action: ActionTypes.Reaction, costs: [{ cost: 1, resource: ChannelDivinityPool }] },
+    { name: 'Guide Your Own Strike', action: ActionClasses.Free, costs: [{ cost: 1, resource: ChannelDivinityPool }] },
+    { name: "Guide an Ally's Strike", action: ActionClasses.Reaction, costs: [{ cost: 1, resource: ChannelDivinityPool }] },
   ],
 })
 
@@ -385,7 +385,7 @@ export const WarPriest = Abilities.defineAbility('cleric/war-priest', {
   actions: [
     {
       name: 'Use War Priest',
-      action: ActionTypes.BonusAction,
+      action: ActionClasses.BonusAction,
     },
   ],
 })

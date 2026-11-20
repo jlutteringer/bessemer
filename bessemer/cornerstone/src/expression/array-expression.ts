@@ -1,31 +1,25 @@
-import * as ExpressionInternal from '@bessemer/cornerstone/expression/internal'
-import { EvaluateExpression, Expression, ExpressionVariable } from '@bessemer/cornerstone/expression'
-import { Arrays, Objects } from '@bessemer/cornerstone'
-import { Dictionary } from '@bessemer/cornerstone/types'
-import { ValueExpression, VariableExpression } from '@bessemer/cornerstone/expression/core-expression'
+import * as ExpressionBuilders from '@bessemer/cornerstone/expression/expression-builder'
+import * as Eithers from '@bessemer/cornerstone/either'
+import { Expression, ExpressionResult, ExpressionVariable, IExpression, ResolveExpression } from '@bessemer/cornerstone/expression'
+import { Arrays } from '@bessemer/cornerstone'
+import { list, VariableExpression } from '@bessemer/cornerstone/expression/core-expression'
 
-export const ConcatenateExpression = ExpressionInternal.defineExpression({
+export const ConcatenateExpression = ExpressionBuilders.expression({
   expressionKey: 'Array.Concatenate',
   builder: (operands: Array<Expression<Array<Expression<unknown>>>>) => {
-    return { operands }
+    return { operands: list(operands) }
   },
-  resolver: ({ operands }, evaluate) => {
-    const values = evaluate(operands).map((it) => evaluate(it))
-    return Arrays.flatten(values)
-  },
+  evaluate: ({ operands }) => Arrays.flatten(operands),
 })
 
 export const concatenate = ConcatenateExpression.builder
 
-export const FirstExpression = ExpressionInternal.defineExpression({
+export const FirstExpression = ExpressionBuilders.expression({
   expressionKey: 'Array.First',
   builder: (operands: Array<Expression<Array<Expression<unknown>>>>) => {
-    return { operands }
+    return { operands: list(operands) }
   },
-  resolver: ({ operands }, evaluate) => {
-    const values = evaluate(operands).map((it) => evaluate(it))
-    return Arrays.first(values)
-  },
+  evaluate: ({ operands }) => Arrays.first(operands),
 })
 
 export const first = FirstExpression.builder
@@ -38,8 +32,7 @@ export type Lambda<ReturnType> = {
 let lambdaDepth = 0
 
 const lambda = <T, ReturnType>(body: (item: ExpressionVariable<T>) => Expression<ReturnType>): Lambda<ReturnType> => {
-  const variable = `$item${lambdaDepth}`
-  lambdaDepth++
+  const variable = `$item${lambdaDepth++}`
   try {
     return { variable, body: body(VariableExpression.builder(variable) as ExpressionVariable<T>) }
   } finally {
@@ -47,52 +40,43 @@ const lambda = <T, ReturnType>(body: (item: ExpressionVariable<T>) => Expression
   }
 }
 
-const isLambda = (value: Dictionary<unknown>): value is Lambda<unknown> => {
-  return typeof value['variable'] === 'string' && 'body' in value
-}
-
-const substitute = (value: Expression<unknown>, variable: string, item: unknown): unknown => {
-  if (ExpressionInternal.isType(value, VariableExpression) && value.name === variable) {
-    return ValueExpression.builder(item)
+const resolveEach = <ReturnType>(
+  expression: IExpression<Array<unknown>> & { list: Expression<Array<unknown>> },
+  { variable, body }: Lambda<ReturnType>,
+  resolve: ResolveExpression,
+  finish: (items: Array<unknown>, results: Array<ReturnType>) => Array<unknown>
+): ExpressionResult<Array<unknown>> => {
+  const items = resolve(expression.list)
+  if (Eithers.isRight(items)) {
+    return Eithers.right(ExpressionBuilders.copy(expression, { list: items.value }))
   }
 
-  if (Array.isArray(value)) {
-    return value.map((it) => substitute(it, variable, item))
-  }
-
-  if (Objects.isObject(value) && !(isLambda(value) && value.variable === variable)) {
-    return Objects.mapValues(value, (it) => substitute(it, variable, item))
-  }
-
-  return value
+  return ExpressionBuilders.combine(
+    items.map((item) => resolve(body, { [variable]: item })),
+    (results) => finish(items, results),
+    () => ExpressionBuilders.copy(expression, { list: items })
+  )
 }
 
-const apply = <ReturnType>({ variable, body }: Lambda<ReturnType>, item: unknown, evaluate: EvaluateExpression): ReturnType => {
-  return evaluate(substitute(body, variable, item) as Expression<ReturnType>)
-}
-
-export const FilterExpression = ExpressionInternal.defineExpression({
+export const FilterExpression = ExpressionBuilders.expression({
   expressionKey: 'Array.Filter',
   builder: (list: Expression<Array<unknown>>, predicate: Lambda<boolean>) => {
     return { list, predicate }
   },
-  resolver: ({ list, predicate }, evaluate) => {
-    return evaluate(list).filter((it) => apply(predicate, it, evaluate))
-  },
+  resolver: (expression, resolve): ExpressionResult<Array<unknown>> =>
+    resolveEach(expression, expression.predicate, resolve, (items, matches) => items.filter((_, index) => matches[index])),
 })
 
 export const filter = <T>(list: Expression<Array<T>>, predicate: (item: ExpressionVariable<T>) => Expression<boolean>): Expression<Array<T>> => {
   return FilterExpression.builder(list, lambda(predicate)) as Expression<Array<T>>
 }
 
-export const MapExpression = ExpressionInternal.defineExpression({
+export const MapExpression = ExpressionBuilders.expression({
   expressionKey: 'Array.Map',
   builder: (list: Expression<Array<unknown>>, mapper: Lambda<unknown>) => {
     return { list, mapper }
   },
-  resolver: ({ list, mapper }, evaluate) => {
-    return evaluate(list).map((it) => apply(mapper, it, evaluate))
-  },
+  resolver: (expression, resolve): ExpressionResult<Array<unknown>> => resolveEach(expression, expression.mapper, resolve, (_, results) => results),
 })
 
 export const map = <T, ReturnType>(
@@ -102,14 +86,12 @@ export const map = <T, ReturnType>(
   return MapExpression.builder(list, lambda(mapper)) as Expression<Array<ReturnType>>
 }
 
-export const LengthExpression = ExpressionInternal.defineExpression({
+export const LengthExpression = ExpressionBuilders.expression({
   expressionKey: 'Array.Length',
   builder: (list: Expression<Array<unknown>>) => {
     return { list }
   },
-  resolver: ({ list }, evaluate) => {
-    return evaluate(list).length
-  },
+  evaluate: ({ list }) => list.length,
 })
 
 export const length = (list: Expression<Array<unknown>>): Expression<number> => {

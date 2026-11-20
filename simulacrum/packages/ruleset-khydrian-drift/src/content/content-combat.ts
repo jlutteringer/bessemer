@@ -1,7 +1,7 @@
 import { Content } from '@simulacrum/ruleset'
 import * as ConditionTags from '@simulacrum/ruleset-khydrian-drift/condition'
 import * as DamageTypeEntities from '@simulacrum/ruleset-khydrian-drift/damage-type'
-import * as ActionTypes from '@simulacrum/ruleset-khydrian-drift/action-type'
+import * as ActionClasses from '@simulacrum/ruleset-khydrian-drift/action-class'
 
 export const Combat = Content.defineSection('combat', {
   content: {
@@ -48,7 +48,7 @@ export const Turn = Content.defineSection('combat/turn', {
   parent: OrderOfCombat,
   content: {
     name: 'Turn',
-    description: `On a turn, a creature can move a distance up to its [movement speed](characteristic:movement-speed), take one [major action](action-type:major-action), take one [minor action](action-type:minor-action), and take any number of [free actions](action-type:free-action).
+    description: `On a turn, a creature can move a distance up to its [movement speed](characteristic:movement-speed), take one [major action](action-class:major-action), take one [minor action](action-class:minor-action), and take any number of [free actions](action-class:free-action).
 
 It decides whether to move first or take its action first. Its speed, sometimes called walking speed, is noted in its statistics.
 
@@ -58,13 +58,13 @@ At the end of its turn, as long as it is able to take actions, a creature always
   },
 })
 
-export const MajorAction = Content.linkEntity(Turn, ActionTypes.MajorAction)
+export const MajorAction = Content.linkEntity(Turn, ActionClasses.MajorAction)
 
-export const MinorAction = Content.linkEntity(Turn, ActionTypes.MinorAction)
+export const MinorAction = Content.linkEntity(Turn, ActionClasses.MinorAction)
 
-export const FreeAction = Content.linkEntity(Turn, ActionTypes.FreeAction)
+export const FreeAction = Content.linkEntity(Turn, ActionClasses.FreeAction)
 
-export const ReactionAction = Content.linkEntity(Turn, ActionTypes.Reaction)
+export const ReactionAction = Content.linkEntity(Turn, ActionClasses.Reaction)
 
 export const SustainPhase = Content.defineSection('combat/sustain-phase', {
   parent: Turn,

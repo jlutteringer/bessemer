@@ -144,12 +144,12 @@ export const KeywordCategoriesSection = Content.defineSection('classes/keyword-c
   },
 })
 
-export const ActionTypeSection = Content.defineSection('classes/action-type', {
+export const ActionTypeSection = Content.defineSection('classes/action-class', {
   parent: HowToReadAPowerSection,
   content: {
     name: 'Action Type',
     description:
-      'The next line of a power description begins with what type of action you have to take when you use the power. Most powers require a **[standard action](action-type:standard-action)**. Some powers are **[move actions](action-type:move-action)**, a few are **[immediate interrupts](action-type:immediate-interrupt)** or **[immediate reactions](action-type:immediate-reaction)**, a handful are **[minor actions](action-type:minor-action)** or **[free actions](action-type:free-action)**, and a scant few require **[no action](action-type:no-action)**. Action types are described on [page 267](content:combat/action-types).\n\n**Trigger:** An ally in range is hit by an attack\n\n**Trigger:** An adjacent enemy moves away from you\n\n**Trigger:** Some powers come into effect only if a triggering condition occurs. Examples of some typical “Trigger” entries are given above.',
+      'The next line of a power description begins with what type of action you have to take when you use the power. Most powers require a **[standard action](action-class:standard-action)**. Some powers are **[move actions](action-class:move-action)**, a few are **[immediate interrupts](action-class:immediate-interrupt)** or **[immediate reactions](action-class:immediate-reaction)**, a handful are **[minor actions](action-class:minor-action)** or **[free actions](action-class:free-action)**, and a scant few require **[no action](action-class:no-action)**. Action types are described on [page 267](content:combat/action-types).\n\n**Trigger:** An ally in range is hit by an attack\n\n**Trigger:** An adjacent enemy moves away from you\n\n**Trigger:** Some powers come into effect only if a triggering condition occurs. Examples of some typical “Trigger” entries are given above.',
   },
 })
 

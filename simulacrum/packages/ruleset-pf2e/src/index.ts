@@ -1,7 +1,7 @@
 import { CharacterEffects } from '@simulacrum/ruleset'
 import { Ruleset, RulesetReference } from '@simulacrum/ruleset/ruleset'
 import { Expressions } from '@bessemer/cornerstone/expression'
-import { AllActionTypes } from '@simulacrum/ruleset-pf2e/action-type'
+import { AllActionClasses } from '@simulacrum/ruleset-pf2e/action-class'
 import { AllTags } from '@simulacrum/ruleset-pf2e/tag'
 import { AllCharacteristicGroups, AllCharacteristics, Intelligence } from '@simulacrum/ruleset-pf2e/characteristic'
 import { AllAttributeBoosts, SelectLevel1Boost, SelectLevel5Boost, SelectLevel10Boost } from '@simulacrum/ruleset-pf2e/attribute-boost'
@@ -54,7 +54,7 @@ export const Pf2e: Ruleset = {
     ...AllCharacteristics,
     ...AllCharacteristicGroups,
     ...AllTags,
-    ...AllActionTypes,
+    ...AllActionClasses,
     ...AllAttributeBoosts,
     ...AllSkillTraits,
     ...AllLoadouts,

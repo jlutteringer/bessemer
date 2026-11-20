@@ -939,7 +939,7 @@ export const MagicCircleSection = Content.defineSection('rituals/magic-circle', 
 
 You inscribe a circle on the ground, a circle emblazoned with arcane symbols of protection. If drawn correctly, these symbols make it difficult for creatures of a particular origin to enter or pass. When performing the ritual, you choose aberrant, elemental, fey, immortal, natural, shadow, or all. The last option applies a –5 penalty to your check. The circle requires 1 minute to inscribe per square inside the circle (and it must be a circle).
 
-An affected creature whose level is lower than your Arcana check result minus 10 cannot pass through the circle, affect creatures through the circle’s boundary, or affect the boundary in any way. Other creatures of an affected origin take force damage equal to your Arcana check result when passing through the boundary, but doing so breaks the circle. Unaffected creatures can take a [standard action](action-type:standard-action) to obscure the inscription and break the circle.`,
+An affected creature whose level is lower than your Arcana check result minus 10 cannot pass through the circle, affect creatures through the circle’s boundary, or affect the boundary in any way. Other creatures of an affected origin take force damage equal to your Arcana check result when passing through the boundary, but doing so breaks the circle. Unaffected creatures can take a [standard action](action-class:standard-action) to obscure the inscription and break the circle.`,
   },
 })
 
@@ -1238,7 +1238,7 @@ export const TensersFloatingDiskSection = Content.defineSection('rituals/tensers
 | 25–39 | 1,000 pounds |
 | 40 or higher | 2,000 pounds |
 
-You create a slightly concave, circular plane of force that floats a foot off the ground and can carry what you lay upon it. The disk is 3 feet in diameter and 1 inch deep at its center. It remains stationary unless you move more than 5 squares away from it, in which case it moves with your base [speed](characteristic:speed) once per round until it is within 5 squares of you. You can command the disk to move up to your speed as a [move action](action-type:move-action). If you are more than 5 squares from the disk for 2 consecutive rounds, the disk disappears, dropping whatever it was carrying.
+You create a slightly concave, circular plane of force that floats a foot off the ground and can carry what you lay upon it. The disk is 3 feet in diameter and 1 inch deep at its center. It remains stationary unless you move more than 5 squares away from it, in which case it moves with your base [speed](characteristic:speed) once per round until it is within 5 squares of you. You can command the disk to move up to your speed as a [move action](action-class:move-action). If you are more than 5 squares from the disk for 2 consecutive rounds, the disk disappears, dropping whatever it was carrying.
 
 Your Arcana check result determines the maximum load the disk can carry.`,
   },
@@ -1326,7 +1326,7 @@ export const WaterWalkSection = Content.defineSection('rituals/water-walk', {
 
 **Key Skill:** [Nature](characteristic:skill/nature) (no check)
 
-You or an ally can move on water as if it were solid ground. Rapids or choppy seas are considered difficult terrain. The target of this ritual can end its benefits as a [free action](action-type:free-action). The target can immerse itself in water or swim underwater if desired without needing to end the ritual.`,
+You or an ally can move on water as if it were solid ground. Rapids or choppy seas are considered difficult terrain. The target of this ritual can end its benefits as a [free action](action-class:free-action). The target can immerse itself in water or swim underwater if desired without needing to end the ritual.`,
   },
 })
 

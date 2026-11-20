@@ -25,7 +25,7 @@ import {
   StrengthAncestryBoost,
   WisdomAncestryBoost,
 } from '@simulacrum/ruleset-pf2e/attribute-boost'
-import { FreeAction, SingleAction } from '@simulacrum/ruleset-pf2e/action-type'
+import { FreeAction, SingleAction } from '@simulacrum/ruleset-pf2e/action-class'
 import { Darkvision, GnomeHeritage, LowLightVision } from '@simulacrum/ruleset-pf2e/ancestry/ancestry-common'
 import { AdditionalLore, Assurance } from '@simulacrum/ruleset-pf2e/feat/skill-feat'
 

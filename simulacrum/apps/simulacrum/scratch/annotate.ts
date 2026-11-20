@@ -1,6 +1,7 @@
 import * as fs from 'fs'
 import { Examples } from './examples'
 import { describeExample } from './describe'
+import { Objects } from '@bessemer/cornerstone'
 
 const file = 'scratch/examples.ts'
 const marker = '  // Rendered:'
@@ -10,7 +11,7 @@ const findClose = (text: string, open: number): number => {
   let quote: string | null = null
   for (let index = open; index < text.length; index++) {
     const char = text[index]!
-    if (quote !== null) {
+    if (Objects.isPresent(quote)) {
       if (char === '\\') {
         index++
       } else if (char === quote) {

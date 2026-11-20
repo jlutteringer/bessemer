@@ -1,9 +1,10 @@
-import { Abilities, ActionEffects, Attributes, CharacterEffects, Rolls, Traits } from '@simulacrum/ruleset'
+import { Abilities, ActionEffects, Attributes, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
 import { AreaShape } from '@simulacrum/ruleset/targeting'
 import { Burning, Primed, Stunned } from '@simulacrum/ruleset-khydrian-drift/condition'
 import { Mechanical } from '@simulacrum/ruleset-khydrian-drift/creature-type'
 import { Acid, Electric, Fire } from '@simulacrum/ruleset-khydrian-drift/damage-type'
-import * as ActionTypes from '@simulacrum/ruleset-khydrian-drift/action-type'
+import * as ActionClasses from '@simulacrum/ruleset-khydrian-drift/action-class'
 import { Allied, Primary } from '@simulacrum/ruleset-khydrian-drift/tag'
 import { GeneralLoadoutSlot, LargeTechHardpoint, MediumTechHardpoint, SmallTechHardpoint } from '@simulacrum/ruleset-khydrian-drift/loadout'
 import { Omnitool } from '@simulacrum/ruleset-khydrian-drift/tech-hardpoint'
@@ -54,7 +55,7 @@ export const LivingBomb = Abilities.defineAbility('technology/living-bomb', {
   prerequisites: [Traits.traitPrerequisite(FutureWarfare), Abilities.abilityPrerequisite(Omnitool)],
   actions: [
     {
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       costs: [{ cost: StaminaCost.Medium, resource: Stamina }],
       targeting: { target: { range: RangeBand.Medium, count: 1 } },
       potency: IntelligencePotency,
@@ -66,7 +67,7 @@ export const LivingBomb = Abilities.defineAbility('technology/living-bomb', {
     },
     {
       name: 'Detonation',
-      action: ActionTypes.FreeAction,
+      action: ActionClasses.FreeAction,
       annotation: 'When Living Bomb ends on a Primed creature',
       targeting: { area: { range: 0, count: 1, area: { type: AreaShape.Sphere, radius: 3 } } },
       potency: IntelligencePotency,
@@ -77,7 +78,7 @@ export const LivingBomb = Abilities.defineAbility('technology/living-bomb', {
           ActionEffects.damage(DamageBand.High, Fire),
           ActionEffects.descriptive('The target is affected by *[Living Bomb](ability:technology/living-bomb)*.'),
         ],
-        failure: [ActionEffects.damage(Rolls.multiply(DamageBand.High, 0.5), Fire)],
+        failure: [ActionEffects.damage(NumericExpressions.multiply([DamageBand.High, 0.5]), Fire)],
       },
     },
   ],
@@ -89,7 +90,7 @@ export const AcidSplash = Abilities.defineAbility('technology/acid-splash', {
   prerequisites: [Traits.traitPrerequisite(FutureWarfare), Abilities.abilityPrerequisite(Omnitool)],
   actions: [
     {
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       costs: [{ cost: StaminaCost.Medium, resource: Stamina }],
       targeting: { target: { range: RangeBand.Medium, count: 1 } },
       potency: IntelligencePotency,
@@ -111,11 +112,11 @@ export const Cauterize = Abilities.defineAbility('technology/cauterize', {
   prerequisites: [Traits.traitPrerequisite(FutureWarfare), Abilities.abilityPrerequisite(Omnitool)],
   actions: [
     {
-      action: ActionTypes.MinorAction,
+      action: ActionClasses.MinorAction,
       costs: [{ cost: StaminaCost.Medium, resource: Stamina }],
       targeting: { target: { range: RangeBand.Touch, count: 1, filter: { tags: [Allied] } } },
       effects: [
-        ActionEffects.damage(Rolls.dice(2, 6), Fire),
+        ActionEffects.damage(RandomExpressions.dice(2, 6), Fire),
         ActionEffects.descriptive('The target can end any number of [conditions](content:combat/conditions) affecting it.'),
       ],
     },
@@ -128,12 +129,12 @@ export const Combustion = Abilities.defineAbility('technology/combustion', {
   prerequisites: [Traits.traitPrerequisite(FutureWarfare), Abilities.abilityPrerequisite(Omnitool)],
   actions: [
     {
-      action: ActionTypes.MinorAction,
+      action: ActionClasses.MinorAction,
       costs: [{ cost: StaminaCost.Medium, resource: Stamina }],
       targeting: { target: { range: RangeBand.Medium, count: 1, filter: { tags: [Primed, Burning] } } },
       effects: [
         ActionEffects.descriptive(
-          'The target [Detonates](creature-tag:condition/primed) and immediately takes the damage from each of its [Burning](creature-tag:condition/burning) conditions. Then those conditions end.'
+          'The target [Detonates](condition-tag:primed) and immediately takes the damage from each of its [Burning](condition-tag:burning) conditions. Then those conditions end.'
         ),
       ],
     },
@@ -146,7 +147,7 @@ export const GoutOfFlame = Abilities.defineAbility('technology/gout-of-flame', {
   prerequisites: [Traits.traitPrerequisite(FutureWarfare), Abilities.abilityPrerequisite(Omnitool)],
   actions: [
     {
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       costs: [{ cost: StaminaCost.Medium, resource: Stamina }],
       targeting: { area: { range: 0, count: 1, area: { type: AreaShape.Cone, length: 3 } } },
       potency: IntelligencePotency,
@@ -154,7 +155,7 @@ export const GoutOfFlame = Abilities.defineAbility('technology/gout-of-flame', {
         offense: IntelligenceAttackRating,
         defense: ReflexDefense,
         success: [ActionEffects.damage(DamageBand.Medium, Fire)],
-        failure: [ActionEffects.damage(Rolls.multiply(DamageBand.Medium, 0.5), Fire)],
+        failure: [ActionEffects.damage(NumericExpressions.multiply([DamageBand.Medium, 0.5]), Fire)],
       },
     },
   ],
@@ -166,7 +167,7 @@ export const Overload = Abilities.defineAbility('technology/overload', {
   prerequisites: [Traits.traitPrerequisite(FutureWarfare), Abilities.abilityPrerequisite(Omnitool)],
   actions: [
     {
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       costs: [{ cost: StaminaCost.Medium, resource: Stamina }],
       targeting: { target: { range: RangeBand.Medium, count: 1 } },
       potency: IntelligencePotency,
@@ -178,7 +179,7 @@ export const Overload = Abilities.defineAbility('technology/overload', {
     },
     {
       name: 'Mechanical Overload',
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       costs: [{ cost: StaminaCost.Medium, resource: Stamina }],
       targeting: { target: { range: RangeBand.Medium, count: 1, filter: { tags: [Mechanical] } } },
       potency: IntelligencePotency,
@@ -198,7 +199,7 @@ export const ChainLightning = Abilities.defineAbility('technology/chain-lightnin
   actions: [
     {
       description: 'The lightning strikes the first target, then arcs to up to three other creatures near it.',
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       costs: [{ cost: StaminaCost.VeryHigh, resource: Stamina }],
       targeting: {
         first: { range: RangeBand.Long, count: 1 },
@@ -209,7 +210,7 @@ export const ChainLightning = Abilities.defineAbility('technology/chain-lightnin
         offense: IntelligenceAttackRating,
         defense: ReflexDefense,
         success: [ActionEffects.damage(DamageBand.High, Electric)],
-        failure: [ActionEffects.damage(Rolls.multiply(DamageBand.High, 0.5), Electric)],
+        failure: [ActionEffects.damage(NumericExpressions.multiply([DamageBand.High, 0.5]), Electric)],
       },
     },
   ],
@@ -221,7 +222,7 @@ export const Incinerate = Abilities.defineAbility('technology/incinerate', {
   prerequisites: [Traits.traitPrerequisite(FutureWarfare), Abilities.abilityPrerequisite(Omnitool)],
   actions: [
     {
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       costs: [{ cost: StaminaCost.Medium, resource: Stamina }],
       targeting: { target: { range: RangeBand.Medium, count: 1 } },
       potency: IntelligencePotency,
@@ -245,7 +246,7 @@ export const Arsonist = Traits.defineTrait('technology/arsonist', {
       Attributes.modifier(ActionEffects.extendDuration(1))
     ),
     CharacterEffects.descriptive('Your [Potency](content:characters/potency) increases by 1 for [Fire](damage-type:fire) damage.'),
-    CharacterEffects.descriptive('[Burning](creature-tag:condition/burning) conditions you apply last 1 round longer.'),
+    CharacterEffects.descriptive('[Burning](condition-tag:burning) conditions you apply last 1 round longer.'),
   ],
 })
 
@@ -279,7 +280,7 @@ export const ScorchingRay = Abilities.defineAbility('technology/scorching-ray', 
   actions: [
     {
       description: 'You fire three rays. They can strike the same target or different ones, and you make a separate attack for each ray.',
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       costs: [{ cost: StaminaCost.High, resource: Stamina }],
       targeting: { target: { range: RangeBand.Long, count: 3 } },
       potency: IntelligencePotency,
@@ -298,7 +299,7 @@ export const LightningRail = Abilities.defineAbility('technology/lightning-rail'
   prerequisites: [Traits.traitPrerequisite(FutureWarfare), Abilities.abilityPrerequisite(Omnitool)],
   actions: [
     {
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       costs: [{ cost: StaminaCost.High, resource: Stamina }],
       targeting: { area: { range: 0, count: 1, area: { type: AreaShape.Line, length: 20, width: 1 } } },
       potency: IntelligencePotency,
@@ -306,7 +307,7 @@ export const LightningRail = Abilities.defineAbility('technology/lightning-rail'
         offense: IntelligenceAttackRating,
         defense: ReflexDefense,
         success: [ActionEffects.damage(DamageBand.High, Electric)],
-        failure: [ActionEffects.damage(Rolls.multiply(DamageBand.High, 0.5), Electric)],
+        failure: [ActionEffects.damage(NumericExpressions.multiply([DamageBand.High, 0.5]), Electric)],
       },
     },
   ],

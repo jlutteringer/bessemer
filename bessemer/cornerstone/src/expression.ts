@@ -1,10 +1,13 @@
 import * as NumericExpressions from '@bessemer/cornerstone/expression/numeric-expression'
 import * as StringExpressions from '@bessemer/cornerstone/expression/string-expression'
 import * as ArrayExpressions from '@bessemer/cornerstone/expression/array-expression'
+import * as RandomExpressions from '@bessemer/cornerstone/expression/random-expression'
+import * as ExpressionBuilders from '@bessemer/cornerstone/expression/expression-builder'
 import * as Expressions from '@bessemer/cornerstone/expression/expression'
 import { NilableBasicType } from '@bessemer/cornerstone/types'
 import { WeakBrand } from '@bessemer/cornerstone/brand'
 import { UnknownRecord } from 'type-fest'
+import { Either } from '@bessemer/cornerstone/either'
 
 export {
   /**
@@ -23,6 +26,8 @@ export {
    * @since 2.0.0
    */
   ArrayExpressions,
+  RandomExpressions,
+  ExpressionBuilders,
 }
 
 export type ExpressionKey<ReturnType, ArgumentType extends Array<unknown>> = string & WeakBrand<'ExpressionKey', [ReturnType, ArgumentType]>
@@ -41,6 +46,10 @@ export interface ReducingExpression<ReturnType, ArgumentType> extends Expression
 
 export type EvaluateExpression = <T>(expression: Expression<T>) => T
 
+export type ExpressionResult<T> = Either<T, Expression<T>>
+
+export type ResolveExpression = <T>(expression: Expression<T>, variables?: UnknownRecord) => ExpressionResult<T>
+
 export type ExpressionDefinition<
   ReturnType,
   ArgumentType extends Array<unknown>,
@@ -48,7 +57,7 @@ export type ExpressionDefinition<
 > = ExpressionReference<ReturnType, ArgumentType> & {
   expressionKey: ExpressionKey<ReturnType, ArgumentType>
   builder: (...parameters: ArgumentType) => ExpressionType
-  resolver: (expression: ExpressionType, evaluate: EvaluateExpression, context: ExpressionContext) => ReturnType
+  resolver: (expression: ExpressionType, resolve: ResolveExpression, context: ExpressionContext) => ExpressionResult<ReturnType>
 }
 
 export type ExpressionDefinitions = Array<ExpressionDefinition<unknown, Array<any>, Expression<any>>>

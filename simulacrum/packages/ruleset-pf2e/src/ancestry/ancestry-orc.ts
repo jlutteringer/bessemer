@@ -27,7 +27,7 @@ import {
   TrainedReligion,
   TrainedSurvival,
 } from '@simulacrum/ruleset-pf2e/skill'
-import { Reaction } from '@simulacrum/ruleset-pf2e/action-type'
+import { Reaction } from '@simulacrum/ruleset-pf2e/action-class'
 import { Darkvision, OrcHeritage } from '@simulacrum/ruleset-pf2e/ancestry/ancestry-common'
 import { DromaarHeritage } from '@simulacrum/ruleset-pf2e/ancestry/versatile-heritage'
 import { Diehard, Pet } from '@simulacrum/ruleset-pf2e/feat/general-feat'

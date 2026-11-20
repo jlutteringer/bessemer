@@ -243,7 +243,7 @@ export const EscapeArtistSection = Content.defineSection('feats/escape-artist', 
   content: {
     name: 'Escape Artist',
     description:
-      '**Prerequisite:** Trained in [Acrobatics](characteristic:skill/acrobatics)\n\n**Benefit:** You can attempt to escape a grab as a [minor action](action-type:minor-action), instead of as a [move action](action-type:move-action).\n\nYou gain a +2 feat bonus to Acrobatics checks.',
+      '**Prerequisite:** Trained in [Acrobatics](characteristic:skill/acrobatics)\n\n**Benefit:** You can attempt to escape a grab as a [minor action](action-class:minor-action), instead of as a [move action](action-class:move-action).\n\nYou gain a +2 feat bonus to Acrobatics checks.',
   },
 })
 
@@ -534,7 +534,7 @@ export const StudentOfTheSwordSection = Content.defineSection('feats/student-of-
   content: {
     name: 'Student of the Sword [Multiclass Fighter]',
     description:
-      '**Prerequisite:** [Str](characteristic:strength) 13\n\n**Benefit:** You gain training in one skill from the fighter’s class skill list.\n\nChoose either one-handed melee weapons or two-handed melee weapons. Once per encounter as a [free action](action-type:free-action), you can add a +1 bonus to the next attack roll you make with a weapon of that category. Whether the attack hits or misses, you mark the target until the end of your next turn.',
+      '**Prerequisite:** [Str](characteristic:strength) 13\n\n**Benefit:** You gain training in one skill from the fighter’s class skill list.\n\nChoose either one-handed melee weapons or two-handed melee weapons. Once per encounter as a [free action](action-class:free-action), you can add a +1 bonus to the next attack roll you make with a weapon of that category. Whether the attack hits or misses, you mark the target until the end of your next turn.',
   },
 })
 

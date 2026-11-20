@@ -26,7 +26,7 @@ import {
   TrainedReligion,
   TrainedSociety,
 } from '@simulacrum/ruleset-pf2e/skill'
-import { TwoActions } from '@simulacrum/ruleset-pf2e/action-type'
+import { TwoActions } from '@simulacrum/ruleset-pf2e/action-class'
 import { Darkvision, ElfHeritage, LowLightVision } from '@simulacrum/ruleset-pf2e/ancestry/ancestry-common'
 import { Diehard } from '@simulacrum/ruleset-pf2e/feat/general-feat'
 import { AdditionalLore, CharmingLiar, ImpressivePerformance, LieToMe, Multilingual } from '@simulacrum/ruleset-pf2e/feat/skill-feat'

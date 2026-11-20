@@ -1,6 +1,6 @@
 import { Area, AreaShape } from '@simulacrum/ruleset/targeting'
-import { AbilityFilterProps } from '@simulacrum/ruleset/ability'
-import { Strings } from '@bessemer/cornerstone'
+import { Objects, Strings } from '@bessemer/cornerstone'
+import { GameTimeUnit } from '@simulacrum/ruleset/types'
 import { Expression } from '@bessemer/cornerstone/expression'
 import { RichTextJson } from '@bessemer/cornerstone/rich-text'
 import { AbilityEffect, CharacterEffectTypeEnum } from '@simulacrum/ruleset/character-effect'
@@ -9,10 +9,11 @@ import {
   ActionRole,
   ActionEffect,
   ActionEffectType,
-  ActionKind,
+  ActionType,
   ActionOutcome,
   ActionOutcomes,
   ActionChoice,
+  ActionFilterProps,
   ActionOverrides,
   ActionRelation,
   ActionSelection,
@@ -20,18 +21,22 @@ import {
   ActionZone,
   AnyNumber,
   BasicAction,
-  Duration,
-  Lasts,
+  ConditionDefinition,
+  ConditionIdentity,
+  getConditionDefinition,
+  isConditionDefinition,
   ModifyTarget,
   Resolution,
   TriggeredAction,
   TriggerEvent,
   TriggerParty,
+  PreviousTargets,
 } from './action-model'
+import { ActionDuration, ActionDurationPart, ActionDurationType, TurnPoint } from './action-durations'
 import { Examples } from './examples'
 
 const toPlainText = (node: RichTextJson): string => {
-  if (node.text != null) {
+  if (Objects.isPresent(node.text)) {
     return node.text
   }
 
@@ -41,7 +46,7 @@ const toPlainText = (node: RichTextJson): string => {
     .trim()
 }
 
-const referenceName = (reference: string): string => titleCase(reference.split(/[:/]/).pop() ?? reference)
+const referenceName = (reference: string): string => Strings.titleCase((reference.split(/[:/]/).pop() ?? reference).replace(/-/g, ' '))
 
 const describePassive = (effect: AbilityEffect): string => {
   if (effect.type === CharacterEffectTypeEnum.Descriptive) {
@@ -84,25 +89,44 @@ const Pf2e: Vocabulary = {
 
 type Context = {
   vocabulary: Vocabulary
+  potency?: string
   current: string
   condition?: string
   bearer?: string
-  bearerIsPlace?: boolean
   currentIsPlace?: boolean
 }
 
 const named = (entity: { name: string } | string): string => (Strings.isString(entity) ? entity : entity.name)
 
 const describeAttack = (
-  { offense, defense, attackBonus }: { offense?: { name: string }; defense?: { name: string }; attackBonus?: Expression<number> },
+  {
+    offense,
+    defense,
+    attackBonus,
+    roll,
+  }: { offense?: { name: string }; defense?: { name: string }; attackBonus?: Expression<number>; roll?: Expression<number> | null },
   context: Context
 ): string => {
-  const bonus = attackBonus == null ? '' : `, with a bonus to the attack roll equal to ${formatExpression(attackBonus)}`
-  return `**Attack:** ${offense ? named(offense) : 'its usual attack'} vs. ${defense ? named(defense) : 'its usual defense'}${bonus}`
+  const bonus = Objects.isNil(attackBonus) ? '' : `, with a bonus to the attack roll equal to ${formatExpression(attackBonus)}`
+  const rolled = Objects.isNil(roll) ? '' : `, ${describeTestRoll(roll, context)}`
+  return `**Attack:** ${offense ? named(offense) : 'its usual attack'} vs. ${defense ? named(defense) : 'its usual defense'}${rolled}${bonus}`
 }
 
-const titleCase = (value: string): string =>
-  value.replace(/(^|[\s-])(\w)/g, (_, space: string, letter: string) => `${space === '-' ? ' ' : space}${letter.toUpperCase()}`)
+const describeTestRoll = (roll: Expression<number>, context: Context): string => {
+  const it = record(roll)
+  const operands = (it['operands'] as Array<Expression<unknown>> | undefined) ?? []
+  const extreme = it['expressionKey'] === 'Numeric.Max' || it['expressionKey'] === 'Numeric.Min'
+  if (extreme && operands.every((operand) => record(operand)['name'] === 'test-die')) {
+    const pair = operands.length === 2
+    const kept = it['expressionKey'] === 'Numeric.Max' ? (pair ? 'higher' : 'highest') : pair ? 'lower' : 'lowest'
+    return `rolling ${pair ? 'twice' : `${operands.length} times`} and using the ${kept}`
+  }
+
+  return `rolling ${formatExpression(roll, context)}`
+}
+
+const conditionName = (condition: ConditionIdentity): string =>
+  isConditionDefinition(condition) ? getConditionDefinition(condition).name : named(condition)
 
 const record = (value: unknown): Record<string, unknown> => value as Record<string, unknown>
 
@@ -115,35 +139,57 @@ const formatExpression = (expression: Expression<unknown>, context?: Context): s
   switch (it['expressionKey']) {
     case 'Variable': {
       const name = String(it['name'])
-      return name === 'potency' ? 'P' : titleCase(name.split(/[:/]/).pop() ?? name)
+      return name === 'potency'
+        ? context?.potency ?? 'P'
+        : name === 'attack-damage'
+        ? 'the same'
+        : name === 'test-die'
+        ? 'the die'
+        : referenceName(name)
     }
-    case 'Roll.Dice':
+    case 'Random.Dice':
       return `${formatExpression(it['count'] as Expression<number>, context)}d${it['sides']}`
-    case 'Roll.Sum':
+    case 'Numeric.Max':
+    case 'Numeric.Min':
+      return `the ${it['expressionKey'] === 'Numeric.Max' ? 'highest' : 'lowest'} of ${(it['operands'] as Array<Expression<unknown>>)
+        .map((operand) => formatExpression(operand, context))
+        .join(', ')}`
     case 'Numeric.Sum':
       return (it['operands'] as Array<Expression<unknown>>).map((operand) => formatExpression(operand, context)).join(' + ')
     case 'Numeric.Multiply': {
       const operands = it['operands'] as Array<Expression<unknown>>
-      return operands.includes(-1)
-        ? `−${formatExpression(operands.find((operand) => operand !== -1)!)}`
-        : operands.map((operand) => formatExpression(operand, context)).join(' × ')
-    }
-    case 'Roll.Multiply': {
-      const factor = it['factor']
-      const inner = formatExpression(it['roll'] as Expression<unknown>, context)
-      return factor === 0.5
-        ? `half of ${inner}`
-        : factor === 2
-        ? `double ${inner}`
-        : `${inner} × ${formatExpression(factor as Expression<number>, context)}`
+      if (operands.includes(-1)) {
+        const negated = formatExpression(operands.find((operand) => operand !== -1)!, context)
+        return negated.includes(' ') ? `−(${negated})` : `−${negated}`
+      }
+
+      const [amount, factor] = operands
+      const plain = record(amount)['expressionKey'] === 'Variable' && record(amount)['name'] !== 'attack-damage'
+      if (operands.length === 2 && (factor === 0.5 || factor === 2) && !plain) {
+        if (record(amount)['name'] === 'attack-damage') {
+          return factor === 0.5 ? 'half' : 'double'
+        }
+
+        const formatted = formatExpression(amount as Expression<unknown>, context)
+        const inner = formatted.includes(' + ') ? `(${formatted})` : formatted
+        return factor === 0.5 ? `half of ${inner}` : `double ${inner}`
+      }
+
+      return operands.map((operand) => formatExpression(operand, context)).join(' × ')
     }
     case 'Roll.Amount': {
       const multiplier = it['potencyMultiplier'] as Expression<number> | undefined
       const parts = [
-        it['dice'] == null ? null : formatExpression(it['dice'] as Expression<unknown>, context),
-        multiplier == null || multiplier === 0 ? null : multiplier === 1 ? 'P' : `${formatExpression(multiplier, context)}P`,
-        it['bonus'] == null ? null : formatExpression(it['bonus'] as Expression<unknown>, context),
-      ].filter((part) => part !== null)
+        Objects.isNil(it['dice']) ? null : formatExpression(it['dice'] as Expression<unknown>, context),
+        Objects.isNil(multiplier) || multiplier === 0
+          ? null
+          : multiplier === 1
+          ? context?.potency ?? 'P'
+          : Objects.isNil(context?.potency)
+          ? `${formatExpression(multiplier, context)}P`
+          : `${formatExpression(multiplier, context)} × ${context.potency}`,
+        Objects.isNil(it['bonus']) ? null : formatExpression(it['bonus'] as Expression<unknown>, context),
+      ].filter((part) => Objects.isPresent(part))
       return parts.join(' + ')
     }
     case 'Roll.Total':
@@ -161,11 +207,11 @@ const formatExpression = (expression: Expression<unknown>, context?: Context): s
     case 'Creature.Conditions':
       return `the conditions on ${creatureName(it['creature'] as ActionRole, context)}`
     case 'Condition.Is':
-      return titleCase(String(it['condition']).split(/[:/]/).pop() ?? '')
+      return referenceName(String(it['condition']))
     case 'Creature.OngoingDamage':
       return `the total ongoing damage of ${
         it['creature'] === ActionRole.Target ? context?.current ?? 'the target' : creatureName(it['creature'] as ActionRole, context)
-      }'s ${titleCase(String(it['condition']).split(/[:/]/).pop() ?? '')} conditions`
+      }'s ${referenceName(String(it['condition']))} conditions`
     case 'Condition.Damage':
       return 'the damage'
     case 'Array.Length':
@@ -175,10 +221,17 @@ const formatExpression = (expression: Expression<unknown>, context?: Context): s
         it['creature'] as ActionRole,
         context
       )}`
+    case 'Creature.HasCondition': {
+      const condition = String(it['condition'])
+      const creature = it['creature'] === ActionRole.Target ? context?.current ?? 'the target' : creatureName(it['creature'] as ActionRole, context)
+      return condition.startsWith('condition-definition:')
+        ? `${creature} is affected by ${getConditionDefinition({ type: 'ConditionDefinition', id: condition }).name}`
+        : `${creature} is ${referenceName(condition)}`
+    }
     case 'Creature.HasTag':
       return `${
         it['creature'] === ActionRole.Target ? context?.current ?? 'the target' : creatureName(it['creature'] as ActionRole, context)
-      } is ${titleCase(String(it['tag']).split(/[:/]/).pop() ?? '')}`
+      } is ${referenceName(String(it['tag']))}`
     case 'Creature.IsRelation':
       return `${String(it['relation']).toLowerCase()}`
     default:
@@ -222,8 +275,8 @@ const creatureName = (creature: ActionRole, context?: Context): string => {
 }
 
 const relationNoun = (relations: Array<ActionRelation> | undefined, plural: boolean, origin: string): string => {
-  const targets = relations == null || relations.length === 3 ? undefined : relations
-  const has = (relation: ActionRelation) => targets == null || targets.includes(relation)
+  const targets = Objects.isNil(relations) || relations.length === 3 ? undefined : relations
+  const has = (relation: ActionRelation) => Objects.isNil(targets) || targets.includes(relation)
   const others =
     has(ActionRelation.Ally) && has(ActionRelation.Enemy)
       ? plural
@@ -236,7 +289,7 @@ const relationNoun = (relations: Array<ActionRelation> | undefined, plural: bool
       : plural
       ? 'enemies'
       : 'enemy'
-  if (targets == null) {
+  if (Objects.isNil(targets)) {
     return plural ? 'creatures' : 'creature'
   }
 
@@ -248,10 +301,10 @@ const relationNoun = (relations: Array<ActionRelation> | undefined, plural: bool
 }
 
 const describeArea = (selection: ActionZone, context: Context): string => {
-  const origin = selection.from == null ? context.current : creatureName(selection.from, context)
+  const origin = Objects.isNil(selection.from) ? context.current : creatureName(selection.from, context)
   const measuredFrom = origin === 'you' ? '' : ` of ${origin}`
-  const within = selection.range == null ? '' : ` within ${formatDistance(selection.range, context)}${measuredFrom}`
-  if (selection.area == null) {
+  const within = Objects.isNil(selection.range) ? '' : ` within ${formatDistance(selection.range, context)}${measuredFrom}`
+  if (Objects.isNil(selection.area)) {
     return `a point${within}`
   }
 
@@ -263,17 +316,20 @@ type LastingEffect = Extract<ActionEffect, { type: ActionEffectType.Condition }>
 
 const describeZone = (zone: ActionZone, context: Context, depth: number): Array<string> => {
   const name = zone.name ?? 'the zone'
-  const inner: Context = { ...context, current: 'a creature in it', condition: name, bearer: name, bearerIsPlace: true, currentIsPlace: false }
-  const isLasting = (it: ActionEffect): it is LastingEffect => it.type === ActionEffectType.Condition && it.duration === null
+  const inner: Context = { ...context, current: 'a creature in it', condition: name, bearer: name, currentIsPlace: false }
+  const isLasting = (it: ActionEffect): it is LastingEffect => it.type === ActionEffectType.Condition && Objects.isNil(it.duration)
   const lasting = zone.ongoingEffects.filter(isLasting)
   const recurring = zone.ongoingEffects.filter((it) => !isLasting(it))
   return [
-    `${indent(depth)}Creates ${name} in ${describeArea(zone, context)}${describeDuration(zone.duration)}.`,
+    `${indent(depth)}Creates ${name} in ${describeArea(zone, context)}${describeDuration(zone.duration, context)}.`,
+    ...(zone.tags.length === 0 ? [] : [`${indent(depth + 1)}${name} is ${zone.tags.map(named).join(' and ')}.`]),
     ...describeZoneEffects(zone.immediateEffects, `When it appears, against each creature in ${name}:`, name, context, depth),
-    ...(lasting.length === 0 ? [] : [`${indent(depth + 1)}Creatures in ${name} are ${lasting.map((it) => named(it.condition)).join(' and ')}.`]),
+    ...(lasting.length === 0
+      ? []
+      : [`${indent(depth + 1)}Creatures in ${name} are ${lasting.map((it) => conditionName(it.condition)).join(' and ')}.`]),
     ...describeZoneEffects(recurring, `Ongoing, against each creature in ${name}:`, name, context, depth),
     ...describeZoneEffects(zone.endEffects, `When it ends, against each creature in ${name}:`, name, context, depth),
-    ...zone.actions.flatMap((it) => describeAction(it, inner, depth + 1)),
+    ...[...zone.actions, ...upkeepActions(zone.duration)].flatMap((it) => describeAction(it, inner, depth + 1)),
   ]
 }
 
@@ -287,95 +343,156 @@ const describeZoneEffects = (effects: Array<ActionEffect>, header: string, name:
 ]
 
 const describeSelection = (selection: ActionSelection, context: Context): string => {
-  const origin = selection.from == null ? context.current : creatureName(selection.from, context)
+  const origin = Objects.isNil(selection.from) ? context.current : creatureName(selection.from, context)
   const tags = selection.filter.length === 0 ? '' : ` that is ${selection.filter.map(named).join(' and ')}`
 
-  if (selection.range == null && selection.area == null) {
-    if (selection.from === ActionRole.Bearer && context.bearerIsPlace) {
-      return `each creature in ${context.bearer}`
-    }
-
-    if (selection.from == null && context.currentIsPlace) {
+  if (Objects.isNil(selection.range) && Objects.isNil(selection.area)) {
+    if (Objects.isNil(selection.from) && context.currentIsPlace) {
       return `each creature in ${context.current}`
     }
 
-    if (selection.from != null) {
+    if (Objects.isPresent(selection.from)) {
       return `${creatureName(selection.from, context)}${
         selection.filter.length === 0 ? '' : `, if it is ${selection.filter.map(named).join(' and ')}`
       }`
     }
 
-    return selection.effects?.some((it) => it.type === ActionEffectType.UseAction) ? `one creature within reach${tags}` : context.current
+    if (selection.effects?.some((it) => it.type === ActionEffectType.UseAction)) {
+      const count = selection.count ?? 1
+      const quantity = count === AnyNumber ? 'any number of creatures' : count === 1 ? 'one creature' : `up to ${formatExpression(count)} creatures`
+      const repeats = selection.repeats ? ' (the same creature can be chosen more than once)' : ''
+      return `${quantity} within range${tags}${repeats}`
+    }
+
+    return context.current
   }
 
   const measuredFrom = origin === 'you' ? '' : ` of ${origin}`
-  if (selection.area != null) {
+  const only = selection.previous === PreviousTargets.Only
+  if (Objects.isPresent(selection.area)) {
     const size = formatArea(selection.area, context)
-    const placed =
-      selection.range == null
-        ? origin === 'you'
-          ? ' around you'
-          : ` around ${origin}`
-        : ` within ${formatDistance(selection.range, context)}${measuredFrom}`
-    if (selection.count == null) {
-      return `each ${relationNoun(selection.targets, false, origin)}${tags} in a ${size}${placed}`
+    const placed = Objects.isNil(selection.range)
+      ? origin === 'you'
+        ? ' around you'
+        : ` around ${origin}`
+      : ` within ${formatDistance(selection.range, context)}${measuredFrom}`
+    if (Objects.isNil(selection.count)) {
+      return `each ${only ? 'target' : relationNoun(selection.targets, false, origin)}${tags} in a ${size}${placed}`
     }
 
     const chosen = selection.count === AnyNumber ? 'any number of' : `up to ${formatExpression(selection.count)}`
-    return `${chosen} ${relationNoun(selection.targets, true, origin)}${tags} of your choice in a ${size}${placed}`
+    return `${chosen} ${only ? 'the targets' : relationNoun(selection.targets, true, origin)}${tags}${
+      only ? '' : ' of your choice'
+    } in a ${size}${placed}`
   }
 
   const count = selection.count ?? 1
+  const includesOrigin = Objects.isPresent(selection.targets) && selection.targets.length !== 3 && selection.targets.includes(ActionRelation.Origin)
   const quantity =
     count === AnyNumber
       ? 'any number of'
       : count === 1
-      ? selection.targets?.length === 1 && selection.targets[0] === ActionRelation.Ally
+      ? includesOrigin
+        ? ''
+        : selection.targets?.length === 1 && selection.targets[0] === ActionRelation.Ally
         ? 'an'
         : 'one'
       : `up to ${formatExpression(count)}`
-  const distinct = selection.distinct ? ' different' : ''
+  const distinct = selection.previous === PreviousTargets.Exclude ? 'different' : ''
   const repeats = selection.repeats ? ' (the same creature can be chosen more than once)' : ''
-  return `${quantity}${distinct} ${relationNoun(selection.targets, count !== 1, origin)}${tags} within ${formatDistance(
-    selection.range!,
-    context
-  )}${measuredFrom}${repeats}`
+  return `${[
+    only ? (count === 1 ? 'one of' : quantity === 'any number of' ? quantity : `${quantity} of`) : quantity,
+    distinct,
+    only ? 'the targets' : relationNoun(selection.targets, count !== 1, origin),
+  ]
+    .filter((it) => it !== '')
+    .join(' ')}${tags} within ${formatDistance(selection.range!, context)}${measuredFrom}${repeats}`
 }
 
-const describeFilter = (filter: AbilityFilterProps): string => {
-  if (filter.specificOptions != null) {
-    return `a ${filter.specificOptions.map(named).join(' or ')}`
-  }
-
+const describeFilter = (filter: ActionFilterProps, basic: boolean): string => {
   const tags = (filter.tags ?? []).map((group) => (Array.isArray(group) ? group.map(named).join(' or ') : named(group)))
-  return `a ${tags.join(' ')} action`
+  return `a ${[...tags, basic ? 'basic attack' : 'action'].join(' ')}`
 }
 
-const describeDuration = (duration: Lasts | null): string => {
-  if (duration == null) {
+const plural = (amount: Expression<number>, unit: string): string => `${formatExpression(amount)} ${amount === 1 ? unit : `${unit}s`}`
+
+const describeDurationPart = (part: ActionDurationPart, context: Context): string => {
+  switch (part.type) {
+    case ActionDurationType.Rounds: {
+      if (Objects.isNil(part.anchor)) {
+        return `for ${plural(part.amount, 'round')}`
+      }
+
+      const boundary = `the ${part.anchor.point === TurnPoint.Start ? 'start' : 'end'} of ${part.anchor.of === ActionRole.You ? 'your' : 'its'}`
+      if (part.amount === 0) {
+        return `until ${boundary} turn`
+      }
+
+      return part.amount === 1 ? `until ${boundary} next turn` : `for ${plural(part.amount, 'round')}, until ${boundary} turn`
+    }
+    case ActionDurationType.Time:
+      return `for ${plural(part.amount, part.unit.toLowerCase())}`
+    case ActionDurationType.Until:
+      switch (part.unit) {
+        case GameTimeUnit.Encounter:
+          return 'until the end of the encounter'
+        case GameTimeUnit.ShortRest:
+          return 'until the next short rest'
+        case GameTimeUnit.LongRest:
+          return 'until the next long rest'
+        default:
+          return `until the end of the ${part.unit.toLowerCase()}`
+      }
+    case ActionDurationType.Unlimited:
+      return 'indefinitely'
+    case ActionDurationType.While:
+      return `while it is ${isConditionDefinition(part.condition) ? `affected by ${conditionName(part.condition)}` : conditionName(part.condition)}`
+    case ActionDurationType.Ends: {
+      const when = describeTrigger(part.trigger, { ...context, current: 'it' }, true)
+      if (Objects.isNil(part.test)) {
+        return `until ${when}`
+      }
+
+      const { offense, defense, defenderRolls } = part.test
+      return defenderRolls
+        ? `until it succeeds on a ${named(defense)} save against your ${named(offense)}, made when ${when}`
+        : `until it beats your ${named(offense)} with its ${named(defense)}, made when ${when}`
+    }
+    case ActionDurationType.Upkeep:
+      return `until the end of your next turn, extended each time you use ${part.action.name ?? 'its upkeep action'}`
+    case ActionDurationType.Tagged:
+      return `(${part.tag.name.toLowerCase()})`
+  }
+}
+
+const upkeepActions = (duration: ActionDuration | null): Array<Action> =>
+  (duration ?? []).flatMap((it) => (it.type === ActionDurationType.Upkeep ? [it.action] : []))
+
+const describeDuration = (duration: ActionDuration | null, context: Context): string => {
+  if (Objects.isNil(duration)) {
     return ''
   }
 
-  switch (duration) {
-    case Duration.SaveEnds:
-      return ' (save ends)'
-    case Duration.Encounter:
-      return ' until the end of the encounter'
-    case Duration.Sustained:
-      return ' (sustained)'
-    default:
-      return ` for ${formatExpression(duration.rounds)} ${duration.rounds === 1 ? 'round' : 'rounds'}`
-  }
+  const upkept = duration.some((it) => it.type === ActionDurationType.Upkeep)
+  const isCap = (it: ActionDurationPart) => upkept && it.type === ActionDurationType.Time
+  const timed = duration.filter((it) => it.type !== ActionDurationType.Tagged && !isCap(it)).map((it) => describeDurationPart(it, context))
+  const caps = duration.filter(isCap).map((it) => describeDurationPart(it, context).replace(/^for /, 'for up to '))
+  const tagged = duration.filter((it) => it.type === ActionDurationType.Tagged).map((it) => describeDurationPart(it, context))
+  return [[timed.join(' or '), ...caps].filter((it) => it !== '').join(', '), ...tagged]
+    .filter((it) => it !== '')
+    .map((it) => ` ${it}`)
+    .join('')
 }
 
 const describeOverrideDamage = ({ dice, potency, factor }: ActionOverrides, context: Context): string | null => {
-  const scaled = factor == null ? '' : factor === 0.5 ? 'half of ' : `${formatExpression(factor)}× `
-  if (dice == null && potency == null) {
-    return factor == null ? null : `${titleCase(context.current)} takes ${scaled}its usual damage.`
+  const scaled = Objects.isNil(factor) ? '' : factor === 0.5 ? 'half of ' : `${formatExpression(factor)}× `
+  if (Objects.isNil(dice) && Objects.isNil(potency)) {
+    return Objects.isNil(factor) ? null : `${subject(context, 'takes', 'take')} ${scaled}its usual damage.`
   }
 
-  const rolled = dice == null ? 'ability damage dice' : `${formatExpression(dice)}× ability damage dice`
-  return `${titleCase(context.current)} takes ${scaled}${rolled} + ${potency ? named(potency) : 'its usual modifier'} damage.`
+  const rolled = Objects.isNil(dice) ? 'ability damage dice' : `${formatExpression(dice)}× ability damage dice`
+  const amount = `${rolled} + ${potency ? referenceName(potency.id) : 'its usual modifier'}`
+  return `${subject(context, 'takes', 'take')} ${scaled}${Objects.isNil(factor) ? amount : `(${amount})`} damage.`
 }
 
 const BaseOutcomes: Vocabulary['additionalOutcomes'] = [
@@ -384,14 +501,14 @@ const BaseOutcomes: Vocabulary['additionalOutcomes'] = [
 ]
 
 const withHit = (lines: Array<string>, hit: string | null, depth: number): Array<string> => {
-  if (hit === null) {
+  if (Objects.isNil(hit)) {
     return lines
   }
 
   const label = `**${BaseOutcomes[0]!.label}:**`
   const extra = lines.find((it) => it.trimStart().startsWith(label))
   return [
-    `${indent(depth)}${label} ${hit}${extra === undefined ? '' : ` ${extra.trim().replace(`${label} `, '')}`}`,
+    `${indent(depth)}${label} ${hit}${Objects.isNil(extra) ? '' : ` ${extra.trim().replace(`${label} `, '')}`}`,
     ...lines.filter((it) => it !== extra),
   ]
 }
@@ -405,8 +522,19 @@ const describeOutcomes = ({ outcomes }: ActionOutcomes, context: Context, depth:
 
 const indent = (depth: number): string => '  '.repeat(depth)
 
+const subject = (context: Context, verb: string, youVerb: string): string =>
+  `${Strings.capitalize(context.current)} ${context.current === 'you' ? youVerb : verb}`
+
+const possessive = (context: Context): string => (context.current === 'you' ? 'Your' : `${Strings.capitalize(context.current)}'s`)
+
+const describeEffects = (effects: Array<ActionEffect>, context: Context, depth: number): Array<string> =>
+  effects.flatMap((effect, index) => {
+    const lines = describeEffect(effect, context, depth)
+    return index === 0 ? lines.map((it, at) => (at === 0 ? it.replace('Then, against', 'Against') : it)) : lines
+  })
+
 const inline = (effects: Array<ActionEffect>, context: Context, depth: number): string => {
-  const lines = effects.flatMap((effect) => describeEffect(effect, context, depth + 1))
+  const lines = describeEffects(effects, context, depth + 1)
   const [first = '', ...rest] = lines
   return [first.trim(), ...rest].join('\n')
 }
@@ -422,29 +550,44 @@ const describeEffect = (effect: ActionEffect, context: Context, depth: number): 
           ]
         : [`${indent(depth)}${describeAttack(effect, context)}`, ...describeOutcomes(effect, context, depth)]
     case ActionEffectType.UseAction: {
-      const actor = effect.by == null ? 'You make' : `${titleCase(creatureName(effect.by, context))} makes`
+      const actor = Objects.isNil(effect.by) ? 'You make' : `${Strings.capitalize(creatureName(effect.by, context))} makes`
       const against = effect.by === ActionRole.Target ? '' : ` against ${context.current}`
-      const { offense, defense, attackBonus, range } = effect.overrides
+      const { offense, defense, attackBonus, damageBonus, range } = effect.overrides
       const outcomeContext = effect.by === ActionRole.Target ? { ...context, current: 'the creature it attacks' } : context
       return [
-        `${indent(depth)}${actor} ${describeFilter(effect.filter)}${against}${
-          range == null ? '' : `, with a range of ${formatDistance(range, context)}`
+        `${indent(depth)}${actor} ${describeFilter(effect.filter, effect.basic)}${against}${
+          Objects.isNil(range) ? '' : `, with a range of ${formatDistance(range, context)}`
+        }${
+          Objects.isNil(damageBonus)
+            ? ''
+            : `, adding ${Objects.isPresent(effect.by) && record(damageBonus)['expressionKey'] === 'Variable' ? 'your ' : ''}${formatExpression(
+                damageBonus,
+                context
+              )} to its damage`
         }.`,
-        ...(offense != null || defense != null || attackBonus != null ? [`${indent(depth)}${describeAttack(effect.overrides, context)}`] : []),
+        ...(Objects.isPresent(offense) || Objects.isPresent(defense) || Objects.isPresent(attackBonus) || Objects.isPresent(effect.overrides.roll)
+          ? [`${indent(depth)}${describeAttack(effect.overrides, context)}`]
+          : []),
         ...withHit(describeOutcomes(effect, outcomeContext, depth), describeOverrideDamage(effect.overrides, outcomeContext), depth),
       ]
     }
     case ActionEffectType.Select: {
-      const single =
-        effect.from != null &&
-        effect.from !== ActionRole.You &&
-        effect.range == null &&
-        effect.area == null &&
-        !(effect.from === ActionRole.Bearer && context.bearerIsPlace)
-      const current = single ? creatureName(effect.from!, context) : 'each of them'
+      const single = Objects.isPresent(effect.from) && Objects.isNil(effect.range) && Objects.isNil(effect.area)
+      if (single) {
+        return describeEffects(effect.effects, { ...context, current: creatureName(effect.from!, context), currentIsPlace: false }, depth)
+      }
+
       return [
         `${indent(depth)}Then, against ${describeSelection(effect, context)}:`,
-        ...(effect.effects ?? []).flatMap((it) => describeEffect(it, { ...context, current, currentIsPlace: false }, depth + 1)),
+        ...describeEffects(
+          effect.effects,
+          {
+            ...context,
+            current: Objects.isNil(effect.count) && Objects.isNil(effect.area) ? 'that creature' : 'each of them',
+            currentIsPlace: false,
+          },
+          depth + 1
+        ),
       ]
     }
     case ActionEffectType.Zone:
@@ -454,63 +597,60 @@ const describeEffect = (effect: ActionEffect, context: Context, depth: number): 
       const computed = String(record(effect.amount)['expressionKey'] ?? '').startsWith('Creature.')
       return line(
         computed
-          ? `${titleCase(context.current)} takes ${type}damage equal to ${formatExpression(effect.amount, context)}.`
-          : `${titleCase(context.current)} takes ${formatExpression(effect.amount)} ${type}damage.`
+          ? `${subject(context, 'takes', 'take')} ${type}damage equal to ${formatExpression(effect.amount, context)}.`
+          : `${subject(context, 'takes', 'take')} ${formatExpression(effect.amount, context)} ${type}damage.`
       )
     }
     case ActionEffectType.Healing:
       return line(
         effect.temporary
-          ? `${titleCase(context.current)} gains ${formatExpression(effect.amount)} temporary hit points.`
-          : `${titleCase(context.current)} regains ${formatExpression(effect.amount)} hit points.`
+          ? `${subject(context, 'gains', 'gain')} ${formatExpression(effect.amount, context)} temporary hit points.`
+          : `${subject(context, 'regains', 'regain')} ${formatExpression(effect.amount, context)} hit points.`
       )
-    case ActionEffectType.Move:
-      return line(`${titleCase(effect.kind)} ${context.current} ${formatDistance(effect.distance, context)}${effect.towardYou ? ' toward you' : ''}.`)
+    case ActionEffectType.Move: {
+      const mover = context.current === 'you' ? `You ${effect.movement.toLowerCase()}` : `${Strings.capitalize(effect.movement)} ${context.current}`
+      const distance = Objects.isNil(effect.distance)
+        ? null
+        : `${context.current === 'you' && record(effect.distance)['expressionKey'] === 'Variable' ? 'your ' : ''}${formatDistance(
+            effect.distance,
+            context
+          )}`
+      const within = Objects.isNil(effect.destination)
+        ? null
+        : `within ${formatDistance(effect.destination.within, context)} of ${creatureName(effect.destination.of, context)}`
+      const where = Objects.isNil(distance)
+        ? `to a space ${within ?? 'anywhere'}`
+        : Objects.isNil(within)
+        ? distance
+        : `up to ${distance}, ending ${within}`
+      return line(`${mover} ${where}.`)
+    }
     case ActionEffectType.Condition: {
-      const name = named(effect.condition)
-      const passive = effect.effects.map((it) => `${indent(depth + 1)}${describePassive(it)}`)
-      const inner: Context = {
-        ...context,
-        current: 'the affected creature',
-        condition: name,
-        bearer: 'the affected creature',
-        bearerIsPlace: false,
-        currentIsPlace: false,
+      const name = conditionName(effect.condition)
+      if (isConditionDefinition(effect.condition)) {
+        const duration = effect.duration ?? getConditionDefinition(effect.condition).duration
+        return line(`${subject(context, 'is', 'are')} affected by ${name}${describeDuration(duration, context)}.`)
       }
-      const ongoing =
-        effect.ongoingEffects.length === 0
-          ? []
-          : [`${indent(depth + 1)}Ongoing:`, ...effect.ongoingEffects.flatMap((it) => describeEffect(it, inner, depth + 2))]
-      const ending =
-        effect.endEffects.length === 0
-          ? []
-          : [`${indent(depth + 1)}When it ends:`, ...effect.endEffects.flatMap((it) => describeEffect(it, inner, depth + 2))]
-      const actions = effect.actions.flatMap((it) => describeAction(it, inner, depth + 1))
-      const triggers = effect.triggers.flatMap((it) => describeTriggered(it, inner, depth + 1))
+
       return [
-        `${indent(depth)}${titleCase(context.current)} is ${Strings.isString(effect.condition) ? `affected by ${name}` : name}${describeDuration(
-          effect.duration
+        `${indent(depth)}${subject(context, 'is', 'are')} ${Strings.isString(effect.condition) ? `affected by ${name}` : name}${describeDuration(
+          effect.duration,
+          context
         )}.`,
-        ...passive,
-        ...ongoing,
-        ...ending,
-        ...triggers,
-        ...actions,
+        ...describeConditionBody(effect, name, context, depth),
       ]
     }
     case ActionEffectType.Choose:
-      return describeChoice(effect, context, depth, (effects, at) => effects.flatMap((it) => describeEffect(it, context, at)))
+      return describeChoice(effect, context, depth, (effects, at) => describeEffects(effects, context, at))
     case ActionEffectType.When:
       return [
-        `${indent(depth)}If ${formatExpression(effect.predicate, context)}:`,
-        ...effect.effects.flatMap((it) => describeEffect(it, context, depth + 1)),
-        ...(effect.otherwise.length === 0
-          ? []
-          : [`${indent(depth)}Otherwise:`, ...effect.otherwise.flatMap((it) => describeEffect(it, context, depth + 1))]),
+        `${indent(depth)}If ${formatExpression(effect.predicate, { ...context, current: context.current.replace(/^each /, 'a ') })}:`,
+        ...describeEffects(effect.effects, context, depth + 1),
+        ...(effect.otherwise.length === 0 ? [] : [`${indent(depth)}Otherwise:`, ...describeEffects(effect.otherwise, context, depth + 1)]),
       ]
     case ActionEffectType.Modify: {
       const what = effect.what === ModifyTarget.Roll ? 'roll' : effect.what === ModifyTarget.Damage ? 'damage' : 'action cost'
-      return line(`The triggering ${what} is modified by ${formatExpression(effect.amount)}.`)
+      return line(`The triggering ${what} is modified by ${formatExpression(effect.amount, context)}.`)
     }
     case ActionEffectType.Redirect:
       return line(`The triggering attack targets ${context.current} instead.`)
@@ -520,7 +660,9 @@ const describeEffect = (effect: ActionEffect, context: Context, depth: number): 
       return line('The triggering action has no effect.')
     case ActionEffectType.End:
       return line(
-        effect.condition == null ? `${context.condition ?? 'This effect'} ends.` : `${titleCase(context.current)}'s ${named(effect.condition)} ends.`
+        Objects.isNil(effect.condition)
+          ? `${context.condition ?? 'This effect'} ends.`
+          : `${possessive(context)} ${conditionName(effect.condition)} ends.`
       )
     case ActionEffectType.Refund:
       return line('This use is not expended.')
@@ -530,7 +672,7 @@ const describeEffect = (effect: ActionEffect, context: Context, depth: number): 
 }
 
 const describeParty = (party: TriggerParty | null, fallback: string, context: Context): string => {
-  if (party == null) {
+  if (Objects.isNil(party)) {
     return fallback
   }
 
@@ -541,16 +683,18 @@ const describeParty = (party: TriggerParty | null, fallback: string, context: Co
   const noun = relationNoun(party.targets, false, 'you')
   const article = noun.startsWith('you') ? '' : /^[aeiou]/.test(noun) ? 'an ' : 'a '
   const tags = party.filter.length === 0 ? '' : ` that is ${party.filter.map(named).join(' and ')}`
-  return `${article}${noun}${tags}${party.range == null ? '' : ` within ${formatDistance(party.range, context)}`}`
+  return `${article}${noun}${tags}${Objects.isNil(party.range) ? '' : ` within ${formatDistance(party.range, context)}`}`
 }
 
 const describeTrigger = (trigger: ActionTrigger, context: Context, onCondition: boolean): string => {
   const subject = describeParty(trigger.subject, onCondition ? context.current : 'you', context)
   const object = describeParty(trigger.object, 'a creature', context)
-  const source = trigger.source == null ? '' : ` with ${describeFilter(trigger.source)}`
+  const source = Objects.isNil(trigger.source) ? '' : ` with ${describeFilter(trigger.source, false)}`
   switch (trigger.event) {
     case TriggerEvent.StartOfTurn:
       return `${subject} starts its turn`
+    case TriggerEvent.EndOfTurn:
+      return `${subject} ends its turn`
     case TriggerEvent.FailedSave:
       return `${subject} fails a saving throw against ${context.condition ?? 'this effect'}`
     case TriggerEvent.Attacks:
@@ -565,43 +709,97 @@ const describeTrigger = (trigger: ActionTrigger, context: Context, onCondition: 
       return `${subject} takes damage${source}`
     case TriggerEvent.FailsCheck:
       return `${subject} fails a check`
-    case TriggerEvent.Casts:
-      return `${subject} casts ${trigger.source == null ? 'a spell' : describeFilter(trigger.source).replace(/^a /, 'a ')}`
   }
 }
 
 const describeTriggered = (triggered: TriggeredAction, context: Context, depth: number): Array<string> => {
   return [
-    `${indent(depth)}**Trigger:** ${describeTrigger(triggered, context, context.condition != null)}`,
+    `${indent(depth)}**Trigger:** ${describeTrigger(triggered, context, Objects.isPresent(context.condition))}`,
     ...describeResolution(triggered, context, depth),
   ]
 }
 
 const describeBasic = (basic: BasicAction, context: Context, depth: number): Array<string> => {
-  const header = [basic.name, basic.action.name].filter(Boolean).join(' · ')
-  const damage = `${titleCase('the target')} takes ${formatExpression(basic.dice)} + P ${named(basic.damageType)} damage.`
+  const header = [basic.name, basic.class.name].filter(Boolean).join(' · ')
+  const damage = `${Strings.capitalize('the target')} takes ${formatExpression(basic.dice)} + ${referenceName(basic.potency.id)} ${named(
+    basic.damageType
+  )} damage.`
   const target: Context = { ...context, current: 'the target', currentIsPlace: false }
   return [
     `${indent(depth)}**${header}**`,
     `${indent(depth)}**Target:** one creature within ${formatDistance(basic.range, context)}`,
     `${indent(depth)}${describeAttack(basic, context)}`,
     ...withHit(describeOutcomes(basic, target, depth), damage, depth),
-    ...basic.effects.flatMap((it) => describeEffect(it, target, depth)),
+    ...describeEffects(basic.effects, target, depth),
   ]
 }
 
-export const describeAction = (action: Action | BasicAction, context: Context, depth = 0): Array<string> => {
-  if (action.kind === ActionKind.Basic) {
+export const describeAction = (action: Action, context: Context, depth = 0): Array<string> => {
+  if (action.type === ActionType.Basic) {
     return describeBasic(action, context, depth)
   }
 
-  const header = [action.name, action.action.name].filter(Boolean).join(' · ')
+  const header = [action.name, action.class.name].filter(Boolean).join(' · ')
   const lines: Array<string> = [`${indent(depth)}**${header}**${action.requirement ? ` · Requirement: ${action.requirement}` : ''}`]
-  if (action.trigger != null) {
-    lines.push(`${indent(depth)}**Trigger:** ${describeTrigger(action.trigger, context, context.condition != null)}`)
+  if (Objects.isPresent(action.trigger)) {
+    lines.push(`${indent(depth)}**Trigger:** ${describeTrigger(action.trigger, context, Objects.isPresent(context.condition))}`)
   }
 
   return [...lines, ...describeResolution(action, context, depth)]
+}
+
+const describeConditionBody = (
+  body: Pick<ConditionDefinition, 'effects' | 'ongoingEffects' | 'endEffects' | 'actions' | 'triggers' | 'duration'>,
+  name: string,
+  context: Context,
+  depth: number
+): Array<string> => {
+  const inner: Context = {
+    ...context,
+    current: 'the affected creature',
+    condition: name,
+    bearer: 'the affected creature',
+    currentIsPlace: false,
+  }
+  return [
+    ...body.effects.map((it) => `${indent(depth + 1)}${describePassive(it)}`),
+    ...(body.ongoingEffects.length === 0 ? [] : [`${indent(depth + 1)}Ongoing:`, ...describeEffects(body.ongoingEffects, inner, depth + 2)]),
+    ...(body.endEffects.length === 0 ? [] : [`${indent(depth + 1)}When it ends:`, ...describeEffects(body.endEffects, inner, depth + 2)]),
+    ...body.triggers.flatMap((it) => describeTriggered(it, inner, depth + 1)),
+    ...[...body.actions, ...upkeepActions(body.duration)].flatMap((it) => describeAction(it, inner, depth + 1)),
+  ]
+}
+
+const describeDefinition = (definition: ConditionDefinition, context: Context): Array<string> => {
+  const tags = definition.tags.length === 0 ? '' : ` (${definition.tags.map(named).join(', ')})`
+  return [
+    `**${definition.name}** · Condition${tags}${describeDuration(definition.duration, context)}`,
+    ...describeConditionBody(definition, definition.name, context, 0),
+  ]
+}
+
+type ReferencedDefinition = { definition: ConditionDefinition; potency: string | undefined }
+
+const referencedDefinitions = (
+  value: unknown,
+  potency: string | undefined = undefined,
+  found: Map<string, ReferencedDefinition> = new Map()
+): Map<string, ReferencedDefinition> => {
+  if (isConditionDefinition(value)) {
+    if (!found.has(value.id)) {
+      const definition = getConditionDefinition(value)
+      found.set(value.id, { definition, potency })
+      referencedDefinitions({ ...definition, type: undefined }, potency, found)
+    }
+  } else if (Array.isArray(value)) {
+    value.forEach((it) => referencedDefinitions(it, potency, found))
+  } else if (Objects.isObject(value)) {
+    const resolution = value as Partial<Resolution>
+    const applied = Objects.isPresent(resolution.targeting) && Objects.isPresent(resolution.potency) ? referenceName(resolution.potency.id) : potency
+    Object.values(value).forEach((it) => referencedDefinitions(it, applied, found))
+  }
+
+  return found
 }
 
 const describeChoice = (
@@ -610,17 +808,23 @@ const describeChoice = (
   depth: number,
   describeEffects: (effects: Array<ActionEffect>, depth: number) => Array<string>
 ): Array<string> => {
-  const chooser = choice.by == null ? 'You' : titleCase(creatureName(choice.by, context))
+  const chooser = Objects.isNil(choice.by) ? 'You' : Strings.capitalize(creatureName(choice.by, context))
   if (choice.optional && choice.options.length === 1) {
+    const lines = describeEffects(choice.options[0]!.effects, depth)
+    const only = lines.length === 1 ? lines[0]!.trim() : null
+    if (only?.startsWith(`${chooser} `)) {
+      return [`${indent(depth)}${chooser} can ${only.slice(chooser.length + 1)}`]
+    }
+
     return [`${indent(depth)}${chooser} can:`, ...describeEffects(choice.options[0]!.effects, depth + 1)]
   }
 
-  const verb = choice.optional ? 'can choose' : choice.by == null ? 'choose' : 'chooses'
+  const verb = choice.optional ? 'can choose' : Objects.isNil(choice.by) ? 'choose' : 'chooses'
   return [
     `${indent(depth)}${chooser} ${verb} one:`,
     ...choice.options.flatMap((option) => {
       const [first = '', ...rest] = describeEffects(option.effects, depth + 2)
-      return [`${indent(depth + 1)}- ${option.label === null ? '' : `**${option.label}:** `}${first.trim()}`, ...rest]
+      return [`${indent(depth + 1)}- ${Objects.isNil(option.label) ? '' : `**${option.label}:** `}${first.trim()}`, ...rest]
     }),
   ]
 }
@@ -634,7 +838,8 @@ const describeTargeting = (targeting: Array<ActionEffect>, context: Context, dep
         return describeChoice(it, context, depth, (effects, at) => describeTargeting(effects, context, at))
       case ActionEffectType.Select: {
         const target = describeSelection(it, context)
-        const current = it.range == null && it.area == null && it.from != null ? target : 'the target'
+        const many = Objects.isNil(it.count) ? Objects.isPresent(it.area) : it.count !== 1
+        const current = Objects.isNil(it.range) && Objects.isNil(it.area) && Objects.isPresent(it.from) ? target : many ? 'each target' : 'the target'
         return [
           `${indent(depth)}**Target:** ${target}`,
           ...it.effects.flatMap((effect) => describeEffect(effect, { ...context, current, currentIsPlace: false }, depth)),
@@ -645,8 +850,10 @@ const describeTargeting = (targeting: Array<ActionEffect>, context: Context, dep
     }
   })
 
-const describeResolution = (resolution: Resolution, context: Context, depth: number): Array<string> =>
-  describeTargeting(resolution.targeting, context, depth).filter((it) => it.trim() !== '')
+const describeResolution = (resolution: Resolution, context: Context, depth: number): Array<string> => {
+  const inner = Objects.isNil(resolution.potency) ? context : { ...context, potency: referenceName(resolution.potency.id) }
+  return describeTargeting(resolution.targeting, inner, depth).filter((it) => it.trim() !== '')
+}
 
 const vocabularyFor = (name: string): Vocabulary => (name.includes('(4e)') ? Dnd4e : name.includes('(PF2e)') ? Pf2e : KhydrianDrift)
 
@@ -657,6 +864,10 @@ export const describeExample = (example: (typeof Examples)[number]): string => {
     '',
     ...(example.triggers ?? []).flatMap((it) => [...describeTriggered(it, context, 0), '']),
     ...(example.actions ?? []).flatMap((action) => [...describeAction(action, context), '']),
+    ...[...referencedDefinitions(example).values()].flatMap(({ definition, potency }) => [
+      ...describeDefinition(definition, { ...context, potency }),
+      '',
+    ]),
   ].join('\n')
 }
 

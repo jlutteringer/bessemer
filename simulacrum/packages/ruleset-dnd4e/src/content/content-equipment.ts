@@ -906,7 +906,7 @@ Lvl 10 +2 5,000 gp
 
 **Enhancement:** AC
 
-**Power (Daily):** [Minor Action](action-type:minor-action). Gain a +2 power bonus to AC until the end of the encounter. Each time an attack hits your AC, reduce this bonus by 1 (minimum 0).
+**Power (Daily):** [Minor Action](action-class:minor-action). Gain a +2 power bonus to AC until the end of the encounter. Each time an attack hits your AC, reduce this bonus by 1 (minimum 0).
 
 Level 15 or 20: Gain a +3 power bonus.
 
@@ -978,7 +978,7 @@ Lvl 9 +2 4,200 gp
 
 **Enhancement:** AC
 
-**Power (Healing Surge):** [Minor Action](action-type:minor-action). While you are [bloodied](characteristic:bloodied), use this armor to gain resist 10 to all damage until the end of your next turn.
+**Power (Healing Surge):** [Minor Action](action-class:minor-action). While you are [bloodied](characteristic:bloodied), use this armor to gain resist 10 to all damage until the end of your next turn.
 
 Level 14 or 19: Resist 15 to all damage.
 
@@ -1022,7 +1022,7 @@ Lvl 8 +2 3,400 gp
 
 **Enhancement:** AC
 
-**Power (Daily):** [Immediate Reaction](action-type:immediate-reaction). You can use this power when an enemy hits you with an attack. That enemy takes a –2 penalty to attack rolls (save ends). When the enemy saves against the penalty, the enemy takes a –1 penalty to attack rolls (save ends).
+**Power (Daily):** [Immediate Reaction](action-class:immediate-reaction). You can use this power when an enemy hits you with an attack. That enemy takes a –2 penalty to attack rolls (save ends). When the enemy saves against the penalty, the enemy takes a –1 penalty to attack rolls (save ends).
 
 Level 13 or 18: –3 penalty.
 
@@ -1068,7 +1068,7 @@ Lvl 10 +2 5,000 gp
 
 **Property:** Resist 5 necrotic and resist 5 poison.
 
-**Power (Daily ✦ Necrotic):** [Immediate Reaction](action-type:immediate-reaction). You can use this power when an enemy hits you with a melee attack. Deal 1d10 + [Charisma modifier](characteristic:charisma-modifier) necrotic damage to that enemy.
+**Power (Daily ✦ Necrotic):** [Immediate Reaction](action-class:immediate-reaction). You can use this power when an enemy hits you with a melee attack. Deal 1d10 + [Charisma modifier](characteristic:charisma-modifier) necrotic damage to that enemy.
 
 Level 15 or 20: 2d10 + Charisma modifier necrotic damage.
 
@@ -1094,7 +1094,7 @@ Lvl 7 +2 2,600 gp
 
 **Property:** Gain an item bonus to [Endurance](characteristic:skill/endurance) checks equal to the armor’s enhancement bonus.
 
-**Power (Daily ✦ Healing):** [Free Action](action-type:free-action). Regain hit points as if you had spent a [healing surge](characteristic:healing-surges).`,
+**Power (Daily ✦ Healing):** [Free Action](action-class:free-action). Regain hit points as if you had spent a [healing surge](characteristic:healing-surges).`,
   },
 })
 
@@ -1114,7 +1114,7 @@ Lvl 8 +2 3,400 gp
 
 **Enhancement:** AC
 
-**Power (Daily):** [Free Action](action-type:free-action). Gain a +2 power bonus to a saving throw you just rolled; use the new result.`,
+**Power (Daily):** [Free Action](action-class:free-action). Gain a +2 power bonus to a saving throw you just rolled; use the new result.`,
   },
 })
 
@@ -1160,7 +1160,7 @@ Lvl 8 +2 3,400 gp
 
 **Property:** Gain a +5 item bonus to [saving throws](content:combat/saving-throws) against being [slowed](content:combat/slowed) or [immobilized](content:combat/immobilized).
 
-**Power (Encounter):** [Minor Action](action-type:minor-action). Gain a +2 power bonus to [speed](characteristic:speed) until the end of your next turn.`,
+**Power (Encounter):** [Minor Action](action-class:minor-action). Gain a +2 power bonus to [speed](characteristic:speed) until the end of your next turn.`,
   },
 })
 
@@ -1180,7 +1180,7 @@ Lvl 10 +2 5,000 gp
 
 **Enhancement:** AC
 
-**Power (Daily ✦ Healing):** [Minor Action](action-type:minor-action). Until the end of your turn, each character healed by one of your encounter powers or daily powers regains additional hit points equal to 1d10 + your [Charisma modifier](characteristic:charisma-modifier).`,
+**Power (Daily ✦ Healing):** [Minor Action](action-class:minor-action). Until the end of your turn, each character healed by one of your encounter powers or daily powers regains additional hit points equal to 1d10 + your [Charisma modifier](characteristic:charisma-modifier).`,
   },
 })
 
@@ -1202,7 +1202,7 @@ Lvl 8 +2 3,400 gp
 
 **Property:** You automatically succeed on saving throws against ongoing fire damage.
 
-**Power (Daily ✦ Fire):** [Minor Action](action-type:minor-action). Until the end of your next turn, any creature that hits you with a melee attack takes 1d8 + [Charisma modifier](characteristic:charisma-modifier) fire damage.
+**Power (Daily ✦ Fire):** [Minor Action](action-class:minor-action). Until the end of your next turn, any creature that hits you with a melee attack takes 1d8 + [Charisma modifier](characteristic:charisma-modifier) fire damage.
 
 Level 13 or 18: 2d8 + Charisma modifier fire damage.
 
@@ -1232,7 +1232,7 @@ Level 19 or 24: Resist 10 necrotic.
 
 Level 29: Resist 15 necrotic.
 
-**Power (Daily):** [Minor Action](action-type:minor-action). Become [insubstantial](content:combat/insubstantial) until the end of your next turn.
+**Power (Daily):** [Minor Action](action-class:minor-action). Become [insubstantial](content:combat/insubstantial) until the end of your next turn.
 
 Level 24 or 29: Become insubstantial and gain [phasing](content:combat/phasing) until the end of your next turn.`,
   },
@@ -1270,7 +1270,7 @@ Lvl 8 +2 3,400 gp
 
 **Enhancement:** AC
 
-**Power (Encounter):** [Immediate Interrupt](action-type:immediate-interrupt). You can use this power when you are subjected to a pull, a push, or a slide effect. Reduce the forced movement by 1 square.
+**Power (Encounter):** [Immediate Interrupt](action-class:immediate-interrupt). You can use this power when you are subjected to a pull, a push, or a slide effect. Reduce the forced movement by 1 square.
 
 Level 18 or 23: Reduce the forced movement by 2 squares.
 
@@ -1322,7 +1322,7 @@ Level 17 or 22: Resist 10 radiant.
 
 Level 27: Resist 15 radiant.
 
-**Power (Daily ✦ Radiant):** [Free Action](action-type:free-action). You can use this power when an enemy hits you with an opportunity attack. Deal 1d10 + [Dexterity modifier](characteristic:dexterity-modifier) radiant damage to that enemy.
+**Power (Daily ✦ Radiant):** [Free Action](action-class:free-action). You can use this power when an enemy hits you with an opportunity attack. Deal 1d10 + [Dexterity modifier](characteristic:dexterity-modifier) radiant damage to that enemy.
 
 Level 12 or 17: 2d10 + Dexterity modifier radiant damage.
 
@@ -1417,7 +1417,7 @@ Lvl 10 +2 5,000 gp
 
 **Critical:** +1d10 damage per plus
 
-**Power (Daily):** [Minor Action](action-type:minor-action). Gain a +2 power bonus to attack rolls and damage rolls with this weapon and take a –5 penalty to all defenses. You also gain resist 5 to all damage. The effects last until the end of the encounter or until you fall [unconscious](content:combat/unconscious).
+**Power (Daily):** [Minor Action](action-class:minor-action). Gain a +2 power bonus to attack rolls and damage rolls with this weapon and take a –5 penalty to all defenses. You also gain resist 5 to all damage. The effects last until the end of the encounter or until you fall [unconscious](content:combat/unconscious).
 
 Level 20 or 25: Resist 10 to all damage.
 
@@ -1449,7 +1449,7 @@ Level 14 or 19: Resist 10
 
 Level 24 or 29: Resist 15
 
-**Power (Daily):** [Minor Action](action-type:minor-action). Your next attack with this weapon against a dragon, if made before the end of your turn, gains a +5 power bonus to the attack roll and automatically ignores any resistance the dragon has.`,
+**Power (Daily):** [Minor Action](action-class:minor-action). Your next attack with this weapon against a dragon, if made before the end of your turn, gains a +5 power bonus to the attack roll and automatically ignores any resistance the dragon has.`,
   },
 })
 
@@ -1471,7 +1471,7 @@ Lvl 8 +2 3,400 gp
 
 **Critical:** +1d6 damage per plus, or +1d8 damage per plus if you have combat advantage
 
-**Power (Daily):** [Minor Action](action-type:minor-action). You have combat advantage against the next creature you attack with this weapon on this turn.`,
+**Power (Daily):** [Minor Action](action-class:minor-action). You have combat advantage against the next creature you attack with this weapon on this turn.`,
   },
 })
 
@@ -1493,7 +1493,7 @@ Lvl 8 +2 3,400 gp
 
 **Critical:** +1d6 fire damage per plus
 
-**Power (Daily ✦ Fire):** [Minor Action](action-type:minor-action). The next [ranged basic attack](ability:common/ranged-basic-attack) you make with this weapon before the end of your turn becomes a burst 1 centered on the target. Use your normal attack bonus for the basic attack, but against [Reflex](characteristic:reflex). Instead of normal damage, each target hit takes ongoing 5 fire damage (save ends).
+**Power (Daily ✦ Fire):** [Minor Action](action-class:minor-action). The next [ranged basic attack](ability:common/ranged-basic-attack) you make with this weapon before the end of your turn becomes a burst 1 centered on the target. Use your normal attack bonus for the basic attack, but against [Reflex](characteristic:reflex). Instead of normal damage, each target hit takes ongoing 5 fire damage (save ends).
 
 Level 13 or 18: Burst 2; ongoing 10 fire damage.
 
@@ -1519,7 +1519,7 @@ Lvl 10 +2 5,000 gp
 
 **Critical:** +1d6 fire damage per plus
 
-**Power (At-Will ✦ Fire):** [Free Action](action-type:free-action). All damage dealt by this weapon is fire damage. Another free action returns the damage to normal.
+**Power (At-Will ✦ Fire):** [Free Action](action-class:free-action). All damage dealt by this weapon is fire damage. Another free action returns the damage to normal.
 
 **Power (Daily ✦ Fire):** Free Action. Use this power when you hit with the weapon. Deal an extra 1d6 fire damage, and the target takes ongoing 5 fire damage (save ends).
 
@@ -1547,7 +1547,7 @@ Lvl 8 +2 3,400 gp
 
 **Critical:** +1d6 cold damage per plus
 
-**Power (At-Will ✦ Cold):** [Free Action](action-type:free-action). All damage dealt by this weapon is cold damage. Another free action returns the damage to normal.
+**Power (At-Will ✦ Cold):** [Free Action](action-class:free-action). All damage dealt by this weapon is cold damage. Another free action returns the damage to normal.
 
 **Power (Daily ✦ Cold):** Free Action. Use this power when you hit with the weapon. The target takes an extra 1d8 cold damage and is slowed until the end of your next turn.
 
@@ -1601,7 +1601,7 @@ Lvl 10 +2 5,000 gp
 
 **Critical:** +1d6 lightning damage per plus
 
-**Power (At-Will ✦ Lightning):** [Free Action](action-type:free-action). All damage dealt by this weapon is lightning damage. Another free action returns the damage to normal.
+**Power (At-Will ✦ Lightning):** [Free Action](action-class:free-action). All damage dealt by this weapon is lightning damage. Another free action returns the damage to normal.
 
 **Power (Daily ✦ Lightning):** Free Action. Use this power when you hit with the weapon. The target and each enemy within 2 squares of the target take 1d6 lightning damage.
 
@@ -1675,7 +1675,7 @@ Lvl 7 +2 2,600 gp
 
 **Critical:** +1d6 thunder damage per plus
 
-**Power (Daily):** [Free Action](action-type:free-action). Use this power when you hit with the weapon. The target is dazed until the end of your next turn.`,
+**Power (Daily):** [Free Action](action-class:free-action). Use this power when you hit with the weapon. The target is dazed until the end of your next turn.`,
   },
 })
 
@@ -1697,7 +1697,7 @@ Lvl 9 +2 4,200 gp
 
 **Critical:** +1d8 damage per plus
 
-**Power (Daily ✦ Fear):** [Free Action](action-type:free-action). Use this power when you hit with the weapon. The target takes a –2 penalty to all defenses (save ends).`,
+**Power (Daily ✦ Fear):** [Free Action](action-class:free-action). Use this power when you hit with the weapon. The target takes a –2 penalty to all defenses (save ends).`,
   },
 })
 
@@ -1719,7 +1719,7 @@ Lvl 9 +2 4,200 gp
 
 **Critical:** +1d6 thunder damage per plus
 
-**Power (Daily ✦ Thunder):** [Minor Action](action-type:minor-action). The next [ranged basic attack](ability:common/ranged-basic-attack) you make with this weapon before the end of your turn becomes a burst 1 centered on the target. Use your normal attack bonus for the basic attack, but against [Fortitude](characteristic:fortitude). Each target hit takes thunder damage equal to the normal damage you would deal with a ranged basic attack with the weapon.
+**Power (Daily ✦ Thunder):** [Minor Action](action-class:minor-action). The next [ranged basic attack](ability:common/ranged-basic-attack) you make with this weapon before the end of your turn becomes a burst 1 centered on the target. Use your normal attack bonus for the basic attack, but against [Fortitude](characteristic:fortitude). Each target hit takes thunder damage equal to the normal damage you would deal with a ranged basic attack with the weapon.
 
 Level 14 or 19: Burst 2.
 
@@ -1745,7 +1745,7 @@ Lvl 8 +2 3,400 gp
 
 **Critical:** +1d6 thunder damage per plus
 
-**Power (Daily ✦ Thunder):** [Free Action](action-type:free-action). Use this power when you hit with the weapon. Deal an extra 1d8 thunder damage and push the target 1 square.
+**Power (Daily ✦ Thunder):** [Free Action](action-class:free-action). Use this power when you hit with the weapon. Deal an extra 1d8 thunder damage and push the target 1 square.
 
 Level 13 or 18: 2d8 extra thunder damage.
 
@@ -1838,7 +1838,7 @@ Lvl 10 +2 5,000 gp
 
 **Critical:** +1d8 damage per plus
 
-**Power (Daily):** [Free Action](action-type:free-action). Use this power when you hit with an attack using this holy symbol. Deal an extra 1d10 damage.
+**Power (Daily):** [Free Action](action-class:free-action). Use this power when you hit with an attack using this holy symbol. Deal an extra 1d10 damage.
 
 Level 15 or 20: 2d10 extra damage.
 
@@ -1864,7 +1864,7 @@ Lvl 8 +2 3,400 gp
 
 **Critical:** +1d6 damage per plus
 
-**Power (Daily):** [Immediate Reaction](action-type:immediate-reaction). You can use this power when you or an ally within 5 squares of you is hit by an effect that a save can end. You or the ally gains a +5 power bonus to saving throws against the effect.`,
+**Power (Daily):** [Immediate Reaction](action-class:immediate-reaction). You can use this power when you or an ally within 5 squares of you is hit by an effect that a save can end. You or the ally gains a +5 power bonus to saving throws against the effect.`,
   },
 })
 
@@ -1886,7 +1886,7 @@ Lvl 7 +2 2,600 gp
 
 **Critical:** +1d6 damage per plus
 
-**Power (Daily ✦ Healing):** [Minor Action](action-type:minor-action). Until the end of your turn, any character healed by one of your encounter powers or daily powers regains an additional 1d6 hit points.
+**Power (Daily ✦ Healing):** [Minor Action](action-class:minor-action). Until the end of your turn, any character healed by one of your encounter powers or daily powers regains an additional 1d6 hit points.
 
 Level 12 or 17: Regains an additional 2d6 hit points.
 
@@ -1930,7 +1930,7 @@ Lvl 9 +2 4,200 gp
 
 **Critical:** +1d8 damage per plus
 
-**Power (Daily):** [Free Action](action-type:free-action). You can use this power when you or an ally within 5 squares of you scores a [critical hit](content:combat/critical-hits). That character gains an [action point](content:combat/action-points).`,
+**Power (Daily):** [Free Action](action-class:free-action). You can use this power when you or an ally within 5 squares of you scores a [critical hit](content:combat/critical-hits). That character gains an [action point](content:combat/action-points).`,
   },
 })
 
@@ -1993,7 +1993,7 @@ Lvl 7 +2 2,600 gp
 
 **Critical:** +1d6 damage per plus
 
-**Power (Daily):** [Minor Action](action-type:minor-action). Until the end of your next turn, any attack that hits a flying creature within 10 squares of you also forces that creature to gently fall 10 squares. If a descent of that distance would bring the creature to ground, it lands [prone](content:combat/prone) but takes no damage from the fall.`,
+**Power (Daily):** [Minor Action](action-class:minor-action). Until the end of your next turn, any attack that hits a flying creature within 10 squares of you also forces that creature to gently fall 10 squares. If a descent of that distance would bring the creature to ground, it lands [prone](content:combat/prone) but takes no damage from the fall.`,
   },
 })
 
@@ -2015,7 +2015,7 @@ Lvl 8 +2 3,400 gp
 
 **Critical:** +1d6 damage per plus
 
-**Power (Daily):** [Minor Action](action-type:minor-action). One of your powers that is due to end at the end of this turn instead lasts until the end of your next turn.`,
+**Power (Daily):** [Minor Action](action-class:minor-action). One of your powers that is due to end at the end of this turn instead lasts until the end of your next turn.`,
   },
 })
 
@@ -2035,7 +2035,7 @@ Lvl 9 +2 4,200 gp
 
 **Critical:** +1d6 damage per plus
 
-**Power (Daily):** [Minor Action](action-type:minor-action). Until the end of your next turn, your attacks treat any resistance possessed by a target as vulnerable 5 to the same damage type.
+**Power (Daily):** [Minor Action](action-class:minor-action). Until the end of your next turn, your attacks treat any resistance possessed by a target as vulnerable 5 to the same damage type.
 
 Level 14 or 19: Vulnerable 10.
 
@@ -2061,7 +2061,7 @@ Lvl 10 +2 5,000 gp
 
 **Critical:** +1d6 damage per plus, or +1d10 damage per plus against [bloodied](characteristic:bloodied) creatures
 
-**Power (Daily):** [Minor Action](action-type:minor-action). Deal 1d6 + [Intelligence modifier](characteristic:intelligence-modifier) damage to each bloodied creature within 5 squares of you.
+**Power (Daily):** [Minor Action](action-class:minor-action). Deal 1d6 + [Intelligence modifier](characteristic:intelligence-modifier) damage to each bloodied creature within 5 squares of you.
 
 Level 15 or 20: 2d6 + Intelligence modifier damage.
 
@@ -2220,7 +2220,7 @@ Lvl 10 +2 5,000 gp
 
 **Critical:** +1d6 fire damage per plus
 
-**Power (Daily):** [Free Action](action-type:free-action). When you place your [Warlock’s Curse](trait:warlock/warlocks-curse) on a target, the creature gains vulnerability 2 fire until the end of your next turn.
+**Power (Daily):** [Free Action](action-class:free-action). When you place your [Warlock’s Curse](trait:warlock/warlocks-curse) on a target, the creature gains vulnerability 2 fire until the end of your next turn.
 
 Level 15: Vulnerability 3 fire.
 
@@ -2298,7 +2298,7 @@ Lvl 7 +2 2,600 gp
 
 **Critical:** 1d8 fire damage per plus
 
-**Power (Daily):** [Free Action](action-type:free-action). Use this power when using a power that has the fire keyword. After rolling damage, you can reroll a number of damage dice equal to or less than the staff’s enhancement bonus. You must keep the new results, and you can’t reroll any die more than once.`,
+**Power (Daily):** [Free Action](action-class:free-action). Use this power when using a power that has the fire keyword. After rolling damage, you can reroll a number of damage dice equal to or less than the staff’s enhancement bonus. You must keep the new results, and you can’t reroll any die more than once.`,
   },
 })
 
@@ -2320,7 +2320,7 @@ Lvl 10 +2 5,000 gp
 
 **Critical:** +1d6 lightning or thunder damage per plus
 
-**Power (Daily ✦ Lightning, Thunder):** [Free Action](action-type:free-action). Use this power when using a power that has the lightning or the thunder keyword. After resolving the power, deal 1d8 lightning and thunder damage to every creature in a close blast 3.
+**Power (Daily ✦ Lightning, Thunder):** [Free Action](action-class:free-action). Use this power when using a power that has the lightning or the thunder keyword. After resolving the power, deal 1d8 lightning and thunder damage to every creature in a close blast 3.
 
 Level 15 or 20: 2d8 lightning and thunder damage.
 
@@ -2346,7 +2346,7 @@ Lvl 8 +2 3,400 gp
 
 **Critical:** +1d8 damage per plus
 
-**Power (Daily):** [Free Action](action-type:free-action). Use this power when using a power that has a blast or a burst effect. Increase the size of the blast or the burst by 1.`,
+**Power (Daily):** [Free Action](action-class:free-action). Use this power when using a power that has a blast or a burst effect. Increase the size of the blast or the burst by 1.`,
   },
 })
 
@@ -2368,7 +2368,7 @@ Lvl 9 +2 4,200 gp
 
 **Critical:** +1d6 cold damage per plus
 
-**Power (Daily):** [Free Action](action-type:free-action). Use this power when using a power that has the cold keyword. After you resolve the power, all enemies within 3 squares of you are immobilized (save ends).`,
+**Power (Daily):** [Free Action](action-class:free-action). Use this power when using a power that has the cold keyword. After you resolve the power, all enemies within 3 squares of you are immobilized (save ends).`,
   },
 })
 
@@ -2388,7 +2388,7 @@ Lvl 8 +2 3,400 gp
 
 **Critical:** +1d8 thunder damage per plus
 
-**Power (Daily ✦ Thunder):** [Free Action](action-type:free-action). Use this power when you would push one or more creatures with one of your powers. Instead of pushing those creatures, knock them [prone](content:combat/prone) and deal xd6 thunder damage to each one, where x equals the number of squares you would normally push each one.
+**Power (Daily ✦ Thunder):** [Free Action](action-class:free-action). Use this power when you would push one or more creatures with one of your powers. Instead of pushing those creatures, knock them [prone](content:combat/prone) and deal xd6 thunder damage to each one, where x equals the number of squares you would normally push each one.
 
 Level 13 or 18: xd8 thunder damage.
 
@@ -2468,7 +2468,7 @@ Lvl 8 +2 3,400 gp
 
 **Critical:** +1d6 damage per plus
 
-**Power (Daily ✦ Arcane, Implement):** [Standard Action](action-type:standard-action). As the warlock’s _[eldritch rain](ability:warlock/power/eldritch-rain)_ power.`,
+**Power (Daily ✦ Arcane, Implement):** [Standard Action](action-class:standard-action). As the warlock’s _[eldritch rain](ability:warlock/power/eldritch-rain)_ power.`,
   },
 })
 
@@ -2488,7 +2488,7 @@ Lvl 8 +2 3,400 gp
 
 **Critical:** +1d6 damage per plus
 
-**Power (Daily ✦ Arcane, Fire, Implement):** [Standard Action](action-type:standard-action). As the warlock’s _[fiery bolt](ability:warlock/power/fiery-bolt)_ power.`,
+**Power (Daily ✦ Arcane, Fire, Implement):** [Standard Action](action-class:standard-action). As the warlock’s _[fiery bolt](ability:warlock/power/fiery-bolt)_ power.`,
   },
 })
 
@@ -2508,7 +2508,7 @@ Lvl 8 +2 3,400 gp
 
 **Critical:** +1d6 damage per plus
 
-**Power (Daily ✦ Arcane, Cold, Implement):** [Standard Action](action-type:standard-action). As the wizard’s _[icy rays](ability:wizard/power/icy-rays)_ power.`,
+**Power (Daily ✦ Arcane, Cold, Implement):** [Standard Action](action-class:standard-action). As the wizard’s _[icy rays](ability:wizard/power/icy-rays)_ power.`,
   },
 })
 
@@ -2530,7 +2530,7 @@ Lvl 8 +2 3,400 gp
 
 **Critical:** +1d6 damage per plus
 
-**Power (Daily ✦ Arcane, Implement, Necrotic):** [Standard Action](action-type:standard-action). As the wizard’s _[ray of enfeeblement](ability:wizard/power/ray-of-enfeeblement)_ power.`,
+**Power (Daily ✦ Arcane, Implement, Necrotic):** [Standard Action](action-class:standard-action). As the wizard’s _[ray of enfeeblement](ability:wizard/power/ray-of-enfeeblement)_ power.`,
   },
 })
 
@@ -2550,7 +2550,7 @@ Lvl 8 +2 3,400 gp
 
 **Critical:** +1d6 damage per plus
 
-**Power (Daily ✦ Arcane, Force):** [Immediate Interrupt](action-type:immediate-interrupt). As the wizard’s _[shield](ability:wizard/power/shield)_ power.`,
+**Power (Daily ✦ Arcane, Force):** [Immediate Interrupt](action-class:immediate-interrupt). As the wizard’s _[shield](ability:wizard/power/shield)_ power.`,
   },
 })
 
@@ -2572,7 +2572,7 @@ Lvl 8 +2 3,400 gp
 
 **Critical:** +1d6 damage per plus
 
-**Power (Daily ✦ Arcane, Fire, Implement):** [Standard Action](action-type:standard-action). As the warlock’s _[witchfire](ability:warlock/power/witchfire)_ power.`,
+**Power (Daily ✦ Arcane, Fire, Implement):** [Standard Action](action-class:standard-action). As the warlock’s _[witchfire](ability:warlock/power/witchfire)_ power.`,
   },
 })
 
@@ -2608,7 +2608,7 @@ Lvl 5 1,000 gp
 
 **Item Slot:** Arms
 
-**Power (Daily):** [Free Action](action-type:free-action). Use this power when you hit an enemy with a melee attack. Push the enemy 1d4 squares after applying the attack’s effects.
+**Power (Daily):** [Free Action](action-class:free-action). Use this power when you hit an enemy with a melee attack. Push the enemy 1d4 squares after applying the attack’s effects.
 
 Level 15: Push 2d4 squares.
 
@@ -2628,7 +2628,7 @@ Lvl 7 2,600 gp
 
 **Item Slot:** Arms
 
-**Power (Daily):** [Immediate Interrupt](action-type:immediate-interrupt). You can use this power when you are hit by a melee attack. Reduce the damage dealt to you by the attack by 10.
+**Power (Daily):** [Immediate Interrupt](action-class:immediate-interrupt). You can use this power when you are hit by a melee attack. Reduce the damage dealt to you by the attack by 10.
 
 Level 17: Reduce the damage dealt by 20.
 
@@ -2688,7 +2688,7 @@ Lvl 10 5,000 gp
 
 **Item Slot:** Arms
 
-**Power (Daily):** [Immediate Interrupt](action-type:immediate-interrupt). You can use this power when an adjacent ally is hit by an attack. You are hit by the attack instead. You then gain resistance to all damage equal to half the damage dealt by the attack (if any) until the start of your next turn.
+**Power (Daily):** [Immediate Interrupt](action-class:immediate-interrupt). You can use this power when an adjacent ally is hit by an attack. You are hit by the attack instead. You then gain resistance to all damage equal to half the damage dealt by the attack (if any) until the start of your next turn.
 
 Level 20: Protect an ally within 5 squares of you.
 
@@ -2708,7 +2708,7 @@ Lvl 8 3,400 gp
 
 **Item Slot:** Arms
 
-**Power (Daily ✦ Healing):** [Immediate Reaction](action-type:immediate-reaction). You can use this power when a [critical hit](content:combat/critical-hits) is scored on you. You can spend a [healing surge](characteristic:healing-surges).
+**Power (Daily ✦ Healing):** [Immediate Reaction](action-class:immediate-reaction). You can use this power when a [critical hit](content:combat/critical-hits) is scored on you. You can spend a [healing surge](characteristic:healing-surges).
 
 Level 18: Regain an additional 2d6 hit points.
 
@@ -2728,7 +2728,7 @@ Lvl 3 680 gp
 
 **Item Slot:** Arms
 
-**Power (Daily):** [Standard Action](action-type:standard-action). You and an adjacent ally gain resist 10 to all damage until the end of your next turn.
+**Power (Daily):** [Standard Action](action-class:standard-action). You and an adjacent ally gain resist 10 to all damage until the end of your next turn.
 
 Level 13: Resist 15 to all damage.
 
@@ -2767,7 +2767,7 @@ _These enchanted boots enhance your acrobatic skills._
 
 **Property:** Gain a +1 item bonus to [Acrobatics](characteristic:skill/acrobatics) checks.
 
-**Power (At-Will):** [Minor Action](action-type:minor-action). Stand up from prone.`,
+**Power (At-Will):** [Minor Action](action-class:minor-action). Stand up from prone.`,
   },
 })
 
@@ -2783,7 +2783,7 @@ _These enchanted boots enhance your ability to climb._
 
 **Property:** When you make an [Athletics](characteristic:skill/athletics) check to climb, you can climb at your normal speed instead of one-half your speed.
 
-**Power (Daily):** [Move Action](action-type:move-action). On this move action, you move with a climb speed equal to your speed.`,
+**Power (Daily):** [Move Action](action-class:move-action). On this move action, you move with a climb speed equal to your speed.`,
   },
 })
 
@@ -2813,7 +2813,7 @@ _These enchanted boots reduce falling damage and enhance your acrobatics and ath
 
 **Property:** When you fall or jump down, you take only half normal falling damage and always land on your feet.
 
-**Power (Daily):** [Free Action](action-type:free-action). Gain a +5 power bonus to your next [Acrobatics](characteristic:skill/acrobatics) check or [Athletics](characteristic:skill/athletics) check.`,
+**Power (Daily):** [Free Action](action-class:free-action). Gain a +5 power bonus to your next [Acrobatics](characteristic:skill/acrobatics) check or [Athletics](characteristic:skill/athletics) check.`,
   },
 })
 
@@ -2827,7 +2827,7 @@ _This enchanted leg armor, crafted in the dwarven tradition, can be activated to
 
 **Item Slot:** Feet · 2,600 gp
 
-**Power (Daily):** [Immediate Interrupt](action-type:immediate-interrupt). You can use this power when you are hit by a power that has a pull, a push, or a slide effect. You negate the forced movement.`,
+**Power (Daily):** [Immediate Interrupt](action-class:immediate-interrupt). You can use this power when you are hit by a power that has a pull, a push, or a slide effect. You negate the forced movement.`,
   },
 })
 
@@ -2843,7 +2843,7 @@ _These enchanted boots allow you to walk across liquid as if it were solid land.
 
 **Property:** If you begin your turn standing on a solid surface, you can move across liquid as if it were normal terrain. If you are still on liquid at the end of your turn, you fall in.
 
-**Power (Daily):** [Minor Action](action-type:minor-action). You can move across liquid surfaces as if they were normal terrain until the end of the encounter.`,
+**Power (Daily):** [Minor Action](action-class:minor-action). You can move across liquid surfaces as if they were normal terrain until the end of the encounter.`,
   },
 })
 
@@ -2891,7 +2891,7 @@ _These oversized armored gloves increase your strength and can be activated to i
 
 **Property:** Gain a +1 item bonus to [Athletics](characteristic:skill/athletics) checks and [Strength](characteristic:strength) ability checks (but not Strength attacks).
 
-**Power (Daily):** [Free Action](action-type:free-action). Use this power when you hit with a melee attack. Add a +5 power bonus to the damage roll.`,
+**Power (Daily):** [Free Action](action-class:free-action). Use this power when you hit with a melee attack. Add a +5 power bonus to the damage roll.`,
   },
 })
 
@@ -2919,7 +2919,7 @@ _These enchanted gloves can be activated to ignore an opponent’s resistances f
 
 **Item Slot:** Hands · 680 gp
 
-**Power (Daily):** [Minor Action](action-type:minor-action). Until the end of the encounter, your attacks ignore any resistance of 10 or lower.`,
+**Power (Daily):** [Minor Action](action-class:minor-action). Until the end of the encounter, your attacks ignore any resistance of 10 or lower.`,
   },
 })
 
@@ -2935,7 +2935,7 @@ Lvl 6 1,800 gp
 
 **Item Slot:** Hands
 
-**Power (Daily ✦ Necrotic):** [Minor Action](action-type:minor-action). Change the damage type dealt by the next arcane power you use to necrotic. Add 1d6 to the damage dealt by that power (if any).
+**Power (Daily ✦ Necrotic):** [Minor Action](action-class:minor-action). Change the damage type dealt by the next arcane power you use to necrotic. Add 1d6 to the damage dealt by that power (if any).
 
 Level 16: Add 2d6 to the damage dealt.
 
@@ -3025,7 +3025,7 @@ Lvl 10 5,000 gp
 
 Level 30: +5 item bonus.
 
-**Power (Daily):** [Free Action](action-type:free-action). Use this power when you grant an ally a [basic attack](content:combat/basic-attack). That ally can take a standard action instead. The ally gains a +2 power bonus to any damage rolls made during that standard action.
+**Power (Daily):** [Free Action](action-class:free-action). Use this power when you grant an ally a [basic attack](content:combat/basic-attack). That ally can take a standard action instead. The ally gains a +2 power bonus to any damage rolls made during that standard action.
 
 Level 20: +5 power bonus to damage rolls.
 
@@ -3091,7 +3091,7 @@ Lvl 9 +2 4,200 gp
 
 **Enhancement:** Fortitude, Reflex, and Will
 
-**Power (Daily):** [Minor Action](action-type:minor-action). Use this power when you are [bloodied](characteristic:bloodied) to gain [temporary hit points](content:combat/temporary-hit-points) equal to your [healing surge value](characteristic:surge-value).`,
+**Power (Daily):** [Minor Action](action-class:minor-action). Use this power when you are [bloodied](characteristic:bloodied) to gain [temporary hit points](content:combat/temporary-hit-points) equal to your [healing surge value](characteristic:surge-value).`,
   },
 })
 
@@ -3153,7 +3153,7 @@ Lvl 7 +2 2,600 gp
 
 **Enhancement:** Fortitude, Reflex, and Will
 
-**Power (Daily):** [Minor Action](action-type:minor-action). Gain resist 5 to all damage until the start of your next turn.
+**Power (Daily):** [Minor Action](action-class:minor-action). Gain resist 5 to all damage until the start of your next turn.
 
 Level 12 or 17: Resist 10 to all damage.
 
@@ -3264,7 +3264,7 @@ Level 17: +2 item bonus.
 
 Level 27: +3 item bonus.
 
-**Power (Daily ✦ Healing):** [Minor Action](action-type:minor-action). Lose two [healing surges](characteristic:healing-surges). An ally within 5 squares of you regains one healing surge.`,
+**Power (Daily ✦ Healing):** [Minor Action](action-class:minor-action). Lose two [healing surges](characteristic:healing-surges). An ally within 5 squares of you regains one healing surge.`,
   },
 })
 
@@ -3306,7 +3306,7 @@ Level 19: +4 item bonus.
 
 Level 29: +6 item bonus.
 
-**Power (Daily):** [Free Action](action-type:free-action). Reroll an Acrobatics check or an Athletics check you just rolled. Use the new result.`,
+**Power (Daily):** [Free Action](action-class:free-action). Reroll an Acrobatics check or an Athletics check you just rolled. Use the new result.`,
   },
 })
 
@@ -3322,7 +3322,7 @@ Lvl 5 1,000 gp
 
 **Item Slot:** Waist
 
-**Power (Daily):** [Minor Action](action-type:minor-action). Gain resist 5 to all weapon damage until the end of your next turn.
+**Power (Daily):** [Minor Action](action-class:minor-action). Gain resist 5 to all weapon damage until the end of your next turn.
 
 Level 15: Resist 10 to all weapon damage.
 
@@ -3405,7 +3405,7 @@ _A coil of golden rope._
 
 **Property:** This 100-foot-long rope has 100 hit points and can hold up to 2,500 pounds (roughly 10 Medium creatures and their gear).
 
-**Power (At-Will):** [Minor Action](action-type:minor-action). The rope moves up to 10 squares along a horizontal or a vertical surface. As part of the same action, it can tie itself around an object to create a secure point for climbing. It can’t tie itself to or otherwise affect a creature.
+**Power (At-Will):** [Minor Action](action-class:minor-action). The rope moves up to 10 squares along a horizontal or a vertical surface. As part of the same action, it can tie itself around an object to create a secure point for climbing. It can’t tie itself to or otherwise affect a creature.
 
 Anyone holding the rope can activate its power. On command, the rope unties itself as a minor action.`,
   },
@@ -3437,7 +3437,7 @@ _This simple potion draws on the body’s natural healing ability to cure your w
 
 **Potion** · 50 gp
 
-**Power (Consumable ✦ Healing):** [Minor Action](action-type:minor-action). Drink this potion and spend a [healing surge](characteristic:healing-surges). Instead of the hit points you would normally regain, you regain 10 hit points.`,
+**Power (Consumable ✦ Healing):** [Minor Action](action-class:minor-action). Drink this potion and spend a [healing surge](characteristic:healing-surges). Instead of the hit points you would normally regain, you regain 10 hit points.`,
   },
 })
 

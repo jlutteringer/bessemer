@@ -1,6 +1,6 @@
 import { Abilities, Tags, CharacterEffects, Traits, CharacterValues } from '@simulacrum/ruleset'
 import { CharacterOptions } from '@simulacrum/ruleset'
-import * as ActionTypes from '@simulacrum/ruleset-dnd5e/action-type'
+import * as ActionClasses from '@simulacrum/ruleset-dnd5e/action-class'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { Expressions } from '@bessemer/cornerstone/expression'
 import { SelectOriginFeat } from '@simulacrum/ruleset-dnd5e/tag/feat'
@@ -68,7 +68,7 @@ export const HealingHands = Abilities.defineAbility('species/aasimar/healing-han
   actions: [
     {
       name: 'Use Healing Hands',
-      action: ActionTypes.Action,
+      action: ActionClasses.Action,
     },
   ],
 })
@@ -87,19 +87,19 @@ export const CelestialRevelation = Abilities.defineAbility('species/aasimar/cele
     {
       name: 'Heavenly Wings',
       description: 'Two spectral wings sprout from your back temporarily. Until the transformation ends, you have a Fly Speed equal to your Speed.',
-      action: ActionTypes.BonusAction,
+      action: ActionClasses.BonusAction,
     },
     {
       name: 'Inner Radiance',
       description:
         'Searing light temporarily radiates from your eyes and mouth. For the duration, you shed Bright Light in a 10-foot radius and Dim Light for an additional 10 feet, and at the end of each of your turns, each creature within 10 feet of you takes Radiant damage equal to your Proficiency Bonus.',
-      action: ActionTypes.BonusAction,
+      action: ActionClasses.BonusAction,
     },
     {
       name: 'Necrotic Shroud',
       description:
         'Your eyes briefly become pools of darkness, and flightless wings sprout from your back temporarily. Creatures other than your allies within 10 feet of you must succeed on a Charisma saving throw (DC 8 plus your Charisma modifier and Proficiency Bonus) or have the Frightened condition until the end of your next turn.',
-      action: ActionTypes.BonusAction,
+      action: ActionClasses.BonusAction,
     },
   ],
 })

@@ -1,5 +1,5 @@
 import { Abilities, CharacterEffects, Traits } from '@simulacrum/ruleset'
-import * as ActionTypes from '@simulacrum/ruleset-khydrian-drift/action-type'
+import * as ActionClasses from '@simulacrum/ruleset-khydrian-drift/action-class'
 import { CyberwareLoadout } from '@simulacrum/ruleset-khydrian-drift/loadout'
 import { Primary } from '@simulacrum/ruleset-khydrian-drift/tag'
 
@@ -29,7 +29,7 @@ export const HardLanding = Abilities.defineAbility('cybernetics/hard-landing', {
       'When you fall, you can take a Reaction to land without taking damage from a fall of 6 squares or less. If you fell at least 2 squares, make a Brawn attack against the Fortitude of each creature adjacent to where you land. On a hit, the creature is knocked prone.'
     ),
   ],
-  actions: [{ name: 'Use Hard Landing', action: ActionTypes.Reaction }],
+  actions: [{ name: 'Use Hard Landing', action: ActionClasses.Reaction }],
 })
 
 export const ClosedLoopCirculation = Traits.defineTrait('cybernetics/closed-loop-circulation', {

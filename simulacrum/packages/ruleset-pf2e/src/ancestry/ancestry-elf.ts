@@ -25,7 +25,7 @@ import {
   WisdomAncestryBoost,
 } from '@simulacrum/ruleset-pf2e/attribute-boost'
 import { TrainedArcana, TrainedNature } from '@simulacrum/ruleset-pf2e/skill'
-import { SingleAction } from '@simulacrum/ruleset-pf2e/action-type'
+import { SingleAction } from '@simulacrum/ruleset-pf2e/action-class'
 import { Darkvision, ElfHeritage, LowLightVision } from '@simulacrum/ruleset-pf2e/ancestry/ancestry-common'
 import { AiuvarinHeritage } from '@simulacrum/ruleset-pf2e/ancestry/versatile-heritage'
 import { AdditionalLore } from '@simulacrum/ruleset-pf2e/feat/skill-feat'

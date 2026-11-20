@@ -9,7 +9,7 @@ import { Duration } from '@simulacrum/ruleset/duration'
 import { ActionAmount, ActionEffect, ActionEffectType } from '@simulacrum/ruleset/action-effect'
 import { ActionTest, ActionTestType } from '@simulacrum/ruleset/action-test'
 import { Characteristic } from '@simulacrum/ruleset/characteristic'
-import { ActionTypeReference } from '@simulacrum/ruleset/action-type'
+import { ActionClassReference } from '@simulacrum/ruleset/action-class'
 import { CharacterEffectSource, CharacterEffectSourceType } from '@simulacrum/common/engine/character-effect'
 import { ActionEffectValue } from '@simulacrum/common/engine/action-effect'
 import { CooldownRate } from '@simulacrum/common/engine/resource-pool'
@@ -17,19 +17,10 @@ import { RulesetEntity, RulesetEntityType } from '@simulacrum/ruleset/ruleset-en
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { RichTextJson } from '@bessemer/cornerstone/rich-text'
 import * as Tiptap from '@bessemer/core/tiptap'
-import { EvaluateExpression, Expression, ExpressionContext, Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
+import { EvaluateExpression, Expression, ExpressionBuilders, ExpressionContext, Expressions, NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
 import { ExpressionMapper } from '@bessemer/cornerstone/expression/expression-mapper'
-import * as ExpressionInternal from '@bessemer/cornerstone/expression/internal'
 import { ValueExpression, VariableExpression } from '@bessemer/cornerstone/expression/core-expression'
 import { Potency } from '@simulacrum/ruleset/damage'
-import {
-  DiceExpression,
-  MultiplyExpression as RollMultiplyExpression,
-  Roll,
-  RollOperand,
-  SumExpression as RollSumExpression,
-} from '@simulacrum/ruleset/roll'
-import { Rolls } from '@simulacrum/ruleset'
 import { Arrays, Assertions, Maths, Objects } from '@bessemer/cornerstone'
 
 export const getPassiveEffects = (trait: Trait, ruleset: Ruleset): Array<RichTextJson> => {
@@ -39,8 +30,8 @@ export const getPassiveEffects = (trait: Trait, ruleset: Ruleset): Array<RichTex
   return [...loadoutSlots, ...CharacterEffects.filter(trait.effects, CharacterEffects.Descriptive).map((it) => it.description)]
 }
 
-export const getActionTypeLabel = (actionType: ActionTypeReference, ruleset: Ruleset): string => {
-  return Rulesets.getEntityById(actionType, ruleset).name
+export const getActionClassLabel = (actionClass: ActionClassReference, ruleset: Ruleset): string => {
+  return Rulesets.getEntityById(actionClass, ruleset).name
 }
 
 const RecoveryPeriods: Record<GameTimeUnit, string> = {
@@ -180,38 +171,56 @@ export const hasDescribedActions = (ability: Ability): boolean => {
 
 const DamageFormatter = new ExpressionMapper<string, void>()
 
-const formatSum = ({ operands }: { operands: Array<RollOperand> }, map: (expression: RollOperand) => string): string => {
+const formatSum = ({ operands }: { operands: Array<Expression<number>> }, map: (expression: Expression<number>) => string): string => {
   return operands.map((it, index) => (index === 0 ? map(it) : Maths.isNumber(it) && it < 0 ? ` − ${Math.abs(it)}` : ` + ${map(it)}`)).join('')
 }
 
-DamageFormatter.register(ValueExpression, ({ value }) => (Maths.isNumber(value) ? String(value) : Rolls.format(value as Roll)))
-DamageFormatter.register(VariableExpression, ({ name }) => (name === Potency.name ? 'P' : name))
-DamageFormatter.register(DiceExpression, ({ count, sides }, map) => `${map(count)}d${sides}`)
-DamageFormatter.register(RollSumExpression, formatSum)
-DamageFormatter.register(NumericExpressions.SumExpression, formatSum)
-DamageFormatter.register(NumericExpressions.MultiplyExpression, ({ operands }, map) => operands.map(map).join(''))
-DamageFormatter.register(RollMultiplyExpression, ({ roll, factor }, map) =>
-  formatRollFactor(map(roll), roll, Maths.isNumber(factor) ? factor : map(factor))
-)
+const containsDice = (value: unknown): boolean => {
+  if (ExpressionBuilders.isType(value as Expression<number>, RandomExpressions.DiceExpression)) {
+    return true
+  }
 
-const isCompoundRoll = (amount: RollOperand): boolean => {
-  return ExpressionInternal.isType(amount, RollSumExpression)
+  return (Objects.isObject(value) || Array.isArray(value)) && Object.values(value).some(containsDice)
 }
 
-const formatRollFactor = (label: string, roll: RollOperand, factor: number | string): string => {
+const splitFactor = (amount: Expression<number>): { roll: Expression<number>; factor: Expression<number> } | null => {
+  if (!ExpressionBuilders.isType(amount, NumericExpressions.MultiplyExpression) || !amount.operands.some(containsDice)) {
+    return null
+  }
+
+  const [roll, ...rest] = [...amount.operands.filter(containsDice), ...amount.operands.filter((it) => !containsDice(it))]
+  return { roll: roll!, factor: rest.length === 1 ? rest[0]! : NumericExpressions.multiply(rest) }
+}
+
+DamageFormatter.register(ValueExpression, ({ value }) => String(value))
+DamageFormatter.register(VariableExpression, ({ name }) => (name === Potency.name ? 'P' : name))
+DamageFormatter.register(RandomExpressions.DiceExpression, ({ count, sides }, map) => `${map(count)}d${sides}`)
+DamageFormatter.register(NumericExpressions.SumExpression, formatSum)
+DamageFormatter.register(NumericExpressions.MultiplyExpression, (expression, map) => {
+  const split = splitFactor(expression)
+  return Objects.isNil(split)
+    ? expression.operands.map(map).join('')
+    : formatRollFactor(map(split.roll), split.roll, Maths.isNumber(split.factor) ? split.factor : map(split.factor))
+})
+
+const isCompoundRoll = (amount: Expression<number>): boolean => {
+  return ExpressionBuilders.isType(amount, NumericExpressions.SumExpression)
+}
+
+const formatRollFactor = (label: string, roll: Expression<number>, factor: number | string): string => {
   if (Maths.isNumber(factor)) {
-    return Rolls.formatFactor(label, factor, isCompoundRoll(roll))
+    return RandomExpressions.formatFactor(label, factor, isCompoundRoll(roll))
   }
 
   return `${isCompoundRoll(roll) ? `(${label})` : label} × ${factor}`
 }
 
-const formatDamage = (amount: RollOperand): string => {
+const formatDamage = (amount: Expression<number>): string => {
   return DamageFormatter.map(amount, undefined)
 }
 
-const getDamageTermLabel = (term: RollOperand, context: ExpressionContext | null, isFirst: boolean): string => {
-  const label = ExpressionInternal.isType(term, RollMultiplyExpression) ? getRollLabel(term, context) : getLeafLabel(term, context)
+const getDamageTermLabel = (term: Expression<number>, context: ExpressionContext | null, isFirst: boolean): string => {
+  const label = Objects.isPresent(splitFactor(term)) ? getRollLabel(term, context) : getLeafLabel(term, context)
   if (isFirst) {
     return label
   }
@@ -219,16 +228,17 @@ const getDamageTermLabel = (term: RollOperand, context: ExpressionContext | null
   return label.startsWith('-') ? ` − ${label.slice(1)}` : ` + ${label}`
 }
 
-const getLeafLabel = (term: RollOperand, context: ExpressionContext | null): string => {
+const getLeafLabel = (term: Expression<number>, context: ExpressionContext | null): string => {
   const formula = formatDamage(term)
-  const value = Objects.isNil(context) ? formula : Rolls.format(Damage.evaluate(term, context))
+  const value = Objects.isNil(context) ? formula : RandomExpressions.format(Expressions.partial(term, context))
   return value === formula ? value : `${value}(${formula})`
 }
 
-const getRollLabel = (amount: RollOperand, context: ExpressionContext | null): string => {
-  if (ExpressionInternal.isType(amount, RollMultiplyExpression)) {
-    const factor = Maths.isNumber(amount.factor) || Objects.isNil(context) ? amount.factor : Expressions.evaluate(amount.factor, context)
-    return formatRollFactor(getRollLabel(amount.roll, context), amount.roll, Maths.isNumber(factor) ? factor : formatDamage(factor))
+const getRollLabel = (amount: Expression<number>, context: ExpressionContext | null): string => {
+  const split = splitFactor(amount)
+  if (Objects.isPresent(split)) {
+    const factor = Maths.isNumber(split.factor) || Objects.isNil(context) ? split.factor : Expressions.evaluate(split.factor, context)
+    return formatRollFactor(getRollLabel(split.roll, context), split.roll, Maths.isNumber(factor) ? factor : formatDamage(factor))
   }
 
   return getDamageTerms(amount)
@@ -241,8 +251,8 @@ export const getDamageLabel = (damage: ActionAmount, context: ExpressionContext 
   return getRollLabel(damage.amount, hasPotency ? Damage.buildDamageContext(damage, context) : null)
 }
 
-const getDamageTerms = (amount: RollOperand): Array<RollOperand> => {
-  return ExpressionInternal.isType(amount, RollSumExpression) ? amount.operands : [amount]
+const getDamageTerms = (amount: Expression<number>): Array<Expression<number>> => {
+  return ExpressionBuilders.isType(amount, NumericExpressions.SumExpression) ? amount.operands : [amount]
 }
 
 const getEffectDamage = (effect: ActionEffect): ActionAmount | null => {
@@ -253,7 +263,7 @@ const getEffectDuration = (effect: ActionEffect): Duration | null => {
   return ActionEffects.getDuration(effect)
 }
 
-const getAmountChange = (previous: Expression<Roll>, next: Expression<Roll>): string => {
+const getAmountChange = (previous: Expression<number>, next: Expression<number>): string => {
   const previousTerms = getDamageTerms(previous)
   const nextTerms = getDamageTerms(next)
   const isAppended = previousTerms.every((it, index) => Objects.deepEqual(it, nextTerms[index]))

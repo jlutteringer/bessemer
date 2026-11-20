@@ -1,10 +1,10 @@
-import { Abilities, ActionEffects, Attributes, CharacterEffects, Rolls } from '@simulacrum/ruleset'
+import { Abilities, ActionEffects, Attributes, CharacterEffects } from '@simulacrum/ruleset'
+import { Patches } from '@bessemer/cornerstone'
 import { AreaShape } from '@simulacrum/ruleset/targeting'
 import { Blinded, Burning, Deafened, Primed } from '@simulacrum/ruleset-khydrian-drift/condition'
 import { Acid, Fire, Physical } from '@simulacrum/ruleset-khydrian-drift/damage-type'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
-import * as ActionTypes from '@simulacrum/ruleset-khydrian-drift/action-type'
-import { Patches } from '@bessemer/cornerstone'
+import * as ActionClasses from '@simulacrum/ruleset-khydrian-drift/action-class'
 import { NumericExpressions } from '@bessemer/cornerstone/expression'
 import {
   AgilityAttackRating,
@@ -27,19 +27,19 @@ export const GrenadeBandolier = Abilities.defineAbility('hardpoint/grenade-bando
   actions: [
     {
       name: 'Impact Grenade',
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       targeting: { area: { range: RangeBand.Medium, area: { type: AreaShape.Sphere, radius: 2 }, count: 1 } },
       potency: AgilityPotency,
       test: {
         offense: AgilityAttackRating,
         defense: ReflexDefense,
         success: [ActionEffects.damage(DamageBand.Medium, Physical)],
-        failure: [ActionEffects.damage(Rolls.multiply(DamageBand.Medium, 0.5), Physical)],
+        failure: [ActionEffects.damage(NumericExpressions.multiply([DamageBand.Medium, 0.5]), Physical)],
       },
     },
     {
       name: 'Flashbang',
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       targeting: { area: { range: RangeBand.Medium, area: { type: AreaShape.Sphere, radius: 2 }, count: 1 } },
       test: {
         offense: AgilityAttackRating,
@@ -53,13 +53,13 @@ export const GrenadeBandolier = Abilities.defineAbility('hardpoint/grenade-bando
     },
     {
       name: 'Smoke Grenade',
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       targeting: { area: { range: RangeBand.Medium, area: { type: AreaShape.Sphere, radius: 3 }, count: 1 } },
       effects: [ActionEffects.descriptive('A cloud of thick smoke fills the area.', { duration: { rounds: 3 } })],
     },
     {
       name: 'Gas Grenade',
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       targeting: { area: { range: RangeBand.Medium, area: { type: AreaShape.Sphere, radius: 2 }, count: 1 } },
       potency: AgilityPotency,
       test: {
@@ -79,7 +79,7 @@ export const Medkit = Abilities.defineAbility('hardpoint/medkit', {
   costs: [{ cost: 1 }],
   actions: [
     {
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       targeting: { target: { range: RangeBand.Touch, count: 1 } },
       potency: IntelligencePotency,
       effects: [ActionEffects.healing(DamageBand.Low)],
@@ -161,7 +161,7 @@ export const Flamethrower = Abilities.defineAbility('hardpoint/flamethrower', {
   costs: [{ cost: 1 }],
   actions: [
     {
-      action: ActionTypes.MajorAction,
+      action: ActionClasses.MajorAction,
       targeting: { area: { range: 0, count: 1, area: { type: AreaShape.Cone, length: 3 } } },
       potency: AgilityPotency,
       test: {

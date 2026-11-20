@@ -212,6 +212,10 @@ export const capitalize = <T extends string>(str: T): Capitalize<T> => {
   return (str.charAt(0).toUpperCase() + str.slice(1)) as Capitalize<T>
 }
 
+export const titleCase = (str: string): string => {
+  return str.replace(/(^|\s)(\S)/g, (_, space: string, letter: string) => space + letter.toUpperCase())
+}
+
 export namespace Schema {
   const Text = Zod.string().trim().min(1)
 

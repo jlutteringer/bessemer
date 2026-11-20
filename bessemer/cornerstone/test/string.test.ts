@@ -19,3 +19,10 @@ test('Strings.splitLast', () => {
   expect(Strings.splitLast('test/', '/')).toEqual({ selection: '', separator: '/', rest: 'test' })
   expect(Strings.splitLast('//test/', '/')).toEqual({ selection: '', separator: '/', rest: '//test' })
 })
+
+test('Strings.titleCase', () => {
+  expect(Strings.titleCase('the affected creature')).toEqual('The Affected Creature')
+  expect(Strings.titleCase('  spaced   out ')).toEqual('  Spaced   Out ')
+  expect(Strings.titleCase('already Title')).toEqual('Already Title')
+  expect(Strings.titleCase('')).toEqual('')
+})

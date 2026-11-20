@@ -1,6 +1,6 @@
 import { Abilities, CharacterEffects, Traits } from '@simulacrum/ruleset'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
-import * as ActionTypes from '@simulacrum/ruleset-dnd4e/action-type'
+import * as ActionClasses from '@simulacrum/ruleset-dnd4e/action-class'
 import {
   AtWillPower,
   AttackPower,
@@ -33,7 +33,7 @@ export const LanceOfFaith = Abilities.defineAbility('cleric/power/lance-of-faith
       '**Cleric Attack 1**\n\n**At-Will** ✦ Divine, Implement, Radiant\n\n**Standard Action** · Ranged 5\n\n**Target:** One creature\n\n**Attack:** Wisdom vs. Reflex\n\n**Hit:** 1d8 + Wisdom modifier radiant damage, and one ally you can see gains a +2 power bonus to his or her next attack roll against the target.\n\nIncrease damage to 2d8 + Wisdom modifier at 21st level.'
     ),
   ],
-  actions: [{ name: 'Lance of Faith', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Lance of Faith', action: ActionClasses.StandardAction }],
 })
 
 export const PriestsShield = Abilities.defineAbility('cleric/power/priests-shield', {
@@ -47,7 +47,7 @@ export const PriestsShield = Abilities.defineAbility('cleric/power/priests-shiel
       '**Cleric Attack 1**\n\n**At-Will** ✦ Divine, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 1[W] + Strength modifier damage, and you and one adjacent ally gain a +1 power bonus to AC until the end of your next turn.\n\nIncrease damage to 2[W] + Strength modifier at 21st level.'
     ),
   ],
-  actions: [{ name: "Priest's Shield", action: ActionTypes.StandardAction }],
+  actions: [{ name: "Priest's Shield", action: ActionClasses.StandardAction }],
 })
 
 export const RighteousBrand = Abilities.defineAbility('cleric/power/righteous-brand', {
@@ -62,7 +62,7 @@ export const RighteousBrand = Abilities.defineAbility('cleric/power/righteous-br
       '**Cleric Attack 1**\n\n**At-Will** ✦ Divine, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 1[W] + Strength modifier damage, and one ally within 5 squares of you gains a power bonus to melee attack rolls against the target equal to your Strength modifier until the end of your next turn.\n\nIncrease damage to 2[W] + Strength modifier at 21st level.'
     ),
   ],
-  actions: [{ name: 'Righteous Brand', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Righteous Brand', action: ActionClasses.StandardAction }],
 })
 
 export const SacredFlame = Abilities.defineAbility('cleric/power/sacred-flame', {
@@ -77,7 +77,7 @@ export const SacredFlame = Abilities.defineAbility('cleric/power/sacred-flame', 
       '**Cleric Attack 1**\n\n**At-Will** ✦ Divine, Implement, Radiant\n\n**Standard Action** · Ranged 5\n\n**Target:** One creature\n\n**Attack:** Wisdom vs. Reflex\n\n**Hit:** 1d6 + Wisdom modifier radiant damage, and one ally you can see chooses either to gain temporary hit points equal to your Charisma modifier + one-half your level or to make a saving throw.\n\nIncrease damage to 2d6 + Wisdom modifier at 21st level.'
     ),
   ],
-  actions: [{ name: 'Sacred Flame', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Sacred Flame', action: ActionClasses.StandardAction }],
 })
 
 export const CauseFear = Abilities.defineAbility('cleric/power/cause-fear', {
@@ -91,7 +91,7 @@ export const CauseFear = Abilities.defineAbility('cleric/power/cause-fear', {
       '**Cleric Attack 1**\n\n**Encounter** ✦ Divine, Fear, Implement\n\n**Standard Action** · Ranged 10\n\n**Target:** One creature\n\n**Attack:** Wisdom vs. Will\n\n**Hit:** The target moves its speed + your Charisma modifier away from you. The fleeing target avoids unsafe squares and difficult terrain if it can. This movement provokes opportunity attacks.'
     ),
   ],
-  actions: [{ name: 'Cause Fear', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Cause Fear', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -108,7 +108,7 @@ export const DivineGlow = Abilities.defineAbility('cleric/power/divine-glow', {
       '**Cleric Attack 1**\n\n**Encounter** ✦ Divine, Implement, Radiant\n\n**Standard Action** · Close blast 3\n\n**Target:** Each enemy in blast\n\n**Attack:** Wisdom vs. Reflex\n\n**Hit:** 1d8 + Wisdom modifier radiant damage.\n\n**Effect:** Allies in the blast gain a +2 power bonus to attack rolls until the end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Divine Glow', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Divine Glow', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -125,7 +125,7 @@ export const HealingStrike = Abilities.defineAbility('cleric/power/healing-strik
       '**Cleric Attack 1**\n\n**Encounter** ✦ Divine, Healing, Radiant, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier radiant damage, and the target is marked until the end of your next turn. In addition, you or one ally within 5 squares of you can spend a healing surge.'
     ),
   ],
-  actions: [{ name: 'Healing Strike', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Healing Strike', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -141,7 +141,7 @@ export const WrathfulThunder = Abilities.defineAbility('cleric/power/wrathful-th
       '**Cleric Attack 1**\n\n**Encounter** ✦ Divine, Thunder, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 1[W] + Strength modifier thunder damage, and the target is dazed until the end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Wrathful Thunder', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Wrathful Thunder', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -157,7 +157,7 @@ export const AvengingFlame = Abilities.defineAbility('cleric/power/avenging-flam
       "**Cleric Attack 1**\n\n**Daily** ✦ Divine, Fire, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage, and ongoing 5 fire damage (save ends).\n\n**Miss:** Half damage, and no ongoing fire damage.\n\n**Special:** If the target attacks on its turn, it can't attempt a saving throw against the ongoing damage."
     ),
   ],
-  actions: [{ name: 'Avenging Flame', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Avenging Flame', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -174,7 +174,7 @@ export const BeaconOfHope = Abilities.defineAbility('cleric/power/beacon-of-hope
       '**Cleric Attack 1**\n\n**Daily** ✦ Divine, Healing, Implement\n\n**Standard Action** · Close burst 3\n\n**Target:** Each enemy in burst\n\n**Attack:** Wisdom vs. Will\n\n**Hit:** The target is weakened until the end of its next turn.\n\n**Effect:** You and all your allies in the burst regain 5 hit points, and your healing powers restore +5 hit points until the end of the encounter.'
     ),
   ],
-  actions: [{ name: 'Beacon of Hope', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Beacon of Hope', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -190,7 +190,7 @@ export const CascadeOfLight = Abilities.defineAbility('cleric/power/cascade-of-l
       '**Cleric Attack 1**\n\n**Daily** ✦ Divine, Implement, Radiant\n\n**Standard Action** · Ranged 10\n\n**Target:** One creature\n\n**Attack:** Wisdom vs. Will\n\n**Hit:** 3d8 + Wisdom modifier radiant damage, and the target gains vulnerability 5 to all your attacks (save ends).\n\n**Miss:** Half damage, and the target gains no vulnerability.'
     ),
   ],
-  actions: [{ name: 'Cascade of Light', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Cascade of Light', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -207,7 +207,7 @@ export const GuardianOfFaith = Abilities.defineAbility('cleric/power/guardian-of
       '**Cleric Attack 1**\n\n**Daily** ✦ Conjuration, Divine, Implement, Radiant\n\n**Standard Action** · Ranged 5\n\n**Effect:** You conjure a guardian that occupies 1 square within range. Every round, you can move the guardian 3 squares as a move action. The guardian lasts until the end of the encounter. Any creature that ends its turn next to the conjured guardian is subject to a Wisdom vs. Fortitude attack. On a hit, the attack deals 1d8 + Wisdom modifier radiant damage.'
     ),
   ],
-  actions: [{ name: 'Guardian of Faith', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Guardian of Faith', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -223,7 +223,7 @@ export const Bless = Abilities.defineAbility('cleric/power/bless', {
       '**Cleric Utility 2**\n\n**Daily** ✦ Divine\n\n**Standard Action** · Close burst 20\n\n**Targets:** You and each ally in burst\n\n**Effect:** Until the end of the encounter, all targets gain a +1 power bonus to attack rolls.'
     ),
   ],
-  actions: [{ name: 'Bless', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Bless', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -240,7 +240,7 @@ export const CureLightWounds = Abilities.defineAbility('cleric/power/cure-light-
       '**Cleric Utility 2**\n\n**Daily** ✦ Divine, Healing\n\n**Standard Action** · Melee touch\n\n**Target:** You or one creature\n\n**Effect:** The target regains hit points as if it had spent a healing surge.'
     ),
   ],
-  actions: [{ name: 'Cure Light Wounds', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Cure Light Wounds', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -256,7 +256,7 @@ export const DivineAid = Abilities.defineAbility('cleric/power/divine-aid', {
       '**Cleric Utility 2**\n\n**Encounter** ✦ Divine\n\n**Standard Action** · Ranged 5\n\n**Target:** You or one ally\n\n**Effect:** The target makes a saving throw with a bonus equal to your Charisma modifier.'
     ),
   ],
-  actions: [{ name: 'Divine Aid', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Divine Aid', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -272,7 +272,7 @@ export const Sanctuary = Abilities.defineAbility('cleric/power/sanctuary', {
       '**Cleric Utility 2**\n\n**Encounter** ✦ Divine\n\n**Standard Action** · Ranged 10\n\n**Target:** You or one creature\n\n**Effect:** The target receives a +5 bonus to all defenses. The effect lasts until the target attacks or until the end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Sanctuary', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Sanctuary', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -288,7 +288,7 @@ export const ShieldOfFaith = Abilities.defineAbility('cleric/power/shield-of-fai
       '**Cleric Utility 2**\n\n**Daily** ✦ Divine\n\n**Standard Action** · Close burst 5\n\n**Targets:** You and each ally in burst\n\n**Effect:** The targets gain a +2 power bonus to AC until the end of the encounter.'
     ),
   ],
-  actions: [{ name: 'Shield of Faith', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Shield of Faith', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -305,7 +305,7 @@ export const BlazingBeacon = Abilities.defineAbility('cleric/power/blazing-beaco
       '**Cleric Attack 3**\n\n**Encounter** ✦ Divine, Radiant, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 1[W] + Strength modifier radiant damage, and all ranged attack rolls against the target gain a +4 power bonus until the end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Blazing Beacon', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Blazing Beacon', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -322,7 +322,7 @@ export const Command = Abilities.defineAbility('cleric/power/command', {
       '**Cleric Attack 3**\n\n**Encounter** ✦ Charm, Divine, Implement\n\n**Standard Action** · Ranged 10\n\n**Target:** One creature\n\n**Attack:** Wisdom vs. Will\n\n**Hit:** The target is dazed until the end of your next turn. In addition, you can choose to knock the target prone or slide the target a number of squares equal to 3 + your Charisma modifier.'
     ),
   ],
-  actions: [{ name: 'Command', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Command', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -338,7 +338,7 @@ export const DauntingLight = Abilities.defineAbility('cleric/power/daunting-ligh
       '**Cleric Attack 3**\n\n**Encounter** ✦ Divine, Implement, Radiant\n\n**Standard Action** · Ranged 10\n\n**Target:** One creature\n\n**Attack:** Wisdom vs. Reflex\n\n**Hit:** 2d10 + Wisdom modifier radiant damage.\n\n**Effect:** One ally you can see gains combat advantage against the target until the end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Daunting Light', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Daunting Light', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -355,7 +355,7 @@ export const SplitTheSky = Abilities.defineAbility('cleric/power/split-the-sky',
       '**Cleric Attack 3**\n\n**Encounter** ✦ Divine, Thunder, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. Fortitude\n\n**Hit:** 1[W] + Strength modifier thunder damage, and you push the target 2 squares and knock it prone.'
     ),
   ],
-  actions: [{ name: 'Split the Sky', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Split the Sky', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -372,7 +372,7 @@ export const ConsecratedGround = Abilities.defineAbility('cleric/power/consecrat
       '**Cleric Attack 5**\n\n**Daily** ✦ Divine, Healing, Radiant, Zone\n\n**Standard Action** · Close burst 1\n\n**Effect:** The burst creates a zone of sanctified ground that lasts until the end of your next turn. You can move the origin square of the zone 3 squares as a move action. Enemies that start their turns within the zone take 1d6 + your Charisma modifier radiant damage. You and any allies who are bloodied and start their turns within the zone regain hit points equal to 1 + your Charisma modifier.\n\n**Sustain Minor:** The zone persists.'
     ),
   ],
-  actions: [{ name: 'Consecrated Ground', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Consecrated Ground', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -388,7 +388,7 @@ export const RuneOfPeace = Abilities.defineAbility('cleric/power/rune-of-peace',
       '**Cleric Attack 5**\n\n**Daily** ✦ Charm, Divine, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. Will\n\n**Hit:** 1[W] + Strength modifier damage, and the target cannot attack (save ends).\n\n**Miss:** The target cannot attack you until the end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Rune of Peace', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Rune of Peace', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -405,7 +405,7 @@ export const SpiritualWeapon = Abilities.defineAbility('cleric/power/spiritual-w
       "**Cleric Attack 5**\n\n**Daily** ✦ Conjuration, Divine, Implement\n\n**Standard Action** · Ranged 10\n\n**Target:** One creature\n\n**Attack:** Wisdom vs. AC\n\n**Hit:** 1d10 + Wisdom modifier damage.\n\n**Effect:** You conjure a weapon that appears in the target's square and attacks. Your allies gain combat advantage against the target. You can move the weapon up to 10 squares to another enemy's square as a move action. The weapon lasts until the end of your next turn.\n\n**Sustain Minor:** When you sustain the power, repeat the attack. Your allies continue to gain combat advantage against the weapon's target."
     ),
   ],
-  actions: [{ name: 'Spiritual Weapon', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Spiritual Weapon', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -421,7 +421,7 @@ export const WeaponOfTheGods = Abilities.defineAbility('cleric/power/weapon-of-t
       "**Cleric Attack 5**\n\n**Daily** ✦ Divine, Radiant, Weapon\n\n**Minor Action** · Melee touch\n\n**Target:** One held weapon\n\n**Effect:** Until the end of the encounter, all attacks made with the weapon deal an extra 1d6 radiant damage. When the weapon hits an enemy, the enemy takes a –2 penalty to AC until the end of the weapon wielder's next turn."
     ),
   ],
-  actions: [{ name: 'Weapon of the Gods', action: ActionTypes.MinorAction }],
+  actions: [{ name: 'Weapon of the Gods', action: ActionClasses.MinorAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -437,7 +437,7 @@ export const BastionOfHealth = Abilities.defineAbility('cleric/power/bastion-of-
       '**Cleric Utility 6**\n\n**Encounter** ✦ Divine, Healing\n\n**Minor Action** · Ranged 10\n\n**Target:** You or one ally\n\n**Effect:** The target can spend a healing surge. Add your Charisma modifier to the hit points regained.'
     ),
   ],
-  actions: [{ name: 'Bastion of Health', action: ActionTypes.MinorAction }],
+  actions: [{ name: 'Bastion of Health', action: ActionClasses.MinorAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -454,7 +454,7 @@ export const CureSeriousWounds = Abilities.defineAbility('cleric/power/cure-seri
       '**Cleric Utility 6**\n\n**Daily** ✦ Divine, Healing\n\n**Standard Action** · Melee touch\n\n**Target:** You or one creature\n\n**Effect:** The target regains hit points as if it had spent two healing surges.'
     ),
   ],
-  actions: [{ name: 'Cure Serious Wounds', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Cure Serious Wounds', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -470,7 +470,7 @@ export const DivineVigor = Abilities.defineAbility('cleric/power/divine-vigor', 
       '**Cleric Utility 6**\n\n**Daily** ✦ Divine, Healing\n\n**Minor Action** · Close burst 5\n\n**Targets:** You and each ally in burst\n\n**Effect:** Each target regains the use of his or her second wind.'
     ),
   ],
-  actions: [{ name: 'Divine Vigor', action: ActionTypes.MinorAction }],
+  actions: [{ name: 'Divine Vigor', action: ActionClasses.MinorAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -486,7 +486,7 @@ export const HolyLantern = Abilities.defineAbility('cleric/power/holy-lantern', 
       '**Cleric Utility 6**\n\n**At-Will** ✦ Conjuration, Divine\n\n**Standard Action** · Ranged 3\n\n**Effect:** You conjure a lantern that appears in 1 square within range and sheds light 5 squares in all directions. You and allies in the light gain a +2 power bonus to Perception and Insight checks. You can move the lantern up to your speed as a minor action. The lantern lasts for 10 hours, but you can have only a single holy lantern active at a time.'
     ),
   ],
-  actions: [{ name: 'Holy Lantern', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Holy Lantern', action: ActionClasses.StandardAction }],
 })
 
 export const AweStrike = Abilities.defineAbility('cleric/power/awe-strike', {
@@ -500,7 +500,7 @@ export const AweStrike = Abilities.defineAbility('cleric/power/awe-strike', {
       '**Cleric Attack 7**\n\n**Encounter** ✦ Divine, Fear, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. Will\n\n**Hit:** 1[W] + Strength modifier damage, and the target is immobilized until the end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Awe Strike', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Awe Strike', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -516,7 +516,7 @@ export const BreakTheSpirit = Abilities.defineAbility('cleric/power/break-the-sp
       '**Cleric Attack 7**\n\n**Encounter** ✦ Charm, Divine, Implement, Radiant\n\n**Standard Action** · Ranged 10\n\n**Target:** One creature\n\n**Attack:** Wisdom vs. Will\n\n**Hit:** 2d8 + Wisdom modifier radiant damage, and the target takes a penalty to attack rolls equal to your Charisma modifier until the end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Break the Spirit', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Break the Spirit', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -533,7 +533,7 @@ export const SearingLight = Abilities.defineAbility('cleric/power/searing-light'
       '**Cleric Attack 7**\n\n**Encounter** ✦ Divine, Implement, Radiant\n\n**Standard Action** · Ranged 10\n\n**Target:** One creature\n\n**Attack:** Wisdom vs. Reflex\n\n**Hit:** 2d6 + Wisdom modifier radiant damage, and the target is blinded until the end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Searing Light', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Searing Light', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -550,7 +550,7 @@ export const StrengthenTheFaithful = Abilities.defineAbility('cleric/power/stren
       '**Cleric Attack 7**\n\n**Encounter** ✦ Divine, Healing, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage, and you and each ally adjacent to the target can spend a healing surge. Add your Charisma modifier to the hit points regained.'
     ),
   ],
-  actions: [{ name: 'Strengthen the Faithful', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Strengthen the Faithful', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -567,7 +567,7 @@ export const AstralDefenders = Abilities.defineAbility('cleric/power/astral-defe
       "**Cleric Attack 9**\n\n**Daily** ✦ Conjuration, Divine, Implement, Radiant\n\n**Standard Action** · Ranged 10\n\n**Effect:** You conjure two soldiers, each occupying 1 square within range. The conjured soldiers don't attack normally, but whenever an opportunity attack would be provoked from a conjured soldier, the soldier makes a Wisdom vs. Reflex attack. On a hit, the attack deals 1d10 + Wisdom modifier radiant damage.\n\nYou can move one soldier or both a total of 3 squares as a move action. Creatures can move through the spaces occupied by the soldiers. The soldiers last until the end of the encounter."
     ),
   ],
-  actions: [{ name: 'Astral Defenders', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Astral Defenders', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -583,7 +583,7 @@ export const BladeBarrier = Abilities.defineAbility('cleric/power/blade-barrier'
       "**Cleric Attack 9**\n\n**Daily** ✦ Conjuration, Divine, Implement\n\n**Standard Action** · Area wall 5 within 10 squares\n\n**Effect:** You conjure a wall of contiguous squares filled with spinning blades of astral energy that lasts until the end of your next turn. The wall can be up to 5 squares long and up to 2 squares high. The spaces occupied by the blade barrier are difficult terrain.\n\nIf a creature enters the barrier's space or starts its turn there, it takes 3d6 + Wisdom modifier damage plus ongoing 5 damage (save ends).\n\n**Sustain Minor:** The barrier persists."
     ),
   ],
-  actions: [{ name: 'Blade Barrier', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Blade Barrier', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -600,7 +600,7 @@ export const DivinePower = Abilities.defineAbility('cleric/power/divine-power', 
       '**Cleric Attack 9**\n\n**Daily** ✦ Divine, Healing, Radiant, Weapon\n\n**Standard Action** · Close burst 2\n\n**Target:** Each enemy in burst you can see\n\n**Attack:** Strength vs. Fortitude\n\n**Hit:** 2[W] + Strength modifier radiant damage, and you push the target 1 square.\n\n**Effect:** Until the end of the encounter, you gain regeneration 5, and you and each ally within the burst gain a +2 power bonus to AC.'
     ),
   ],
-  actions: [{ name: 'Divine Power', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Divine Power', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -616,7 +616,7 @@ export const FlameStrike = Abilities.defineAbility('cleric/power/flame-strike', 
       '**Cleric Attack 9**\n\n**Daily** ✦ Divine, Fire, Implement\n\n**Standard Action** · Area burst 2 within 10 squares\n\n**Target:** Each enemy in burst\n\n**Attack:** Wisdom vs. Reflex\n\n**Hit:** 2d10 + Wisdom modifier fire damage, and ongoing 5 + Wisdom modifier fire damage (save ends).\n\n**Miss:** Half damage, and no ongoing fire damage.'
     ),
   ],
-  actions: [{ name: 'Flame Strike', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Flame Strike', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -633,7 +633,7 @@ export const AstralRefuge = Abilities.defineAbility('cleric/power/astral-refuge'
       '**Cleric Utility 10**\n\n**Daily** ✦ Divine, Healing, Teleportation\n\n**Standard Action** · Melee touch\n\n**Target:** One willing ally\n\n**Effect:** The target is whisked away to a place of safety in the Astral Sea for 3 rounds. While there, the target can spend a healing surge each round but cannot take any other actions. At the end of the effect, the target reappears in the space he or she left or, if the space is not vacant, in the nearest unoccupied space.'
     ),
   ],
-  actions: [{ name: 'Astral Refuge', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Astral Refuge', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -649,7 +649,7 @@ export const KnightsOfUnyieldingValor = Abilities.defineAbility('cleric/power/kn
       "**Cleric Utility 10**\n\n**Daily** ✦ Conjuration, Divine\n\n**Standard Action** · Ranged 10\n\n**Effect:** You conjure four ghostly warriors, each occupying 1 square within range. As a move action, you can move any of the knights 2 squares. They can't attack or be attacked or damaged, and they last until the end of the encounter.\n\nEnemies can't enter a square occupied by a conjured knight, but allies can move through the knights' spaces as if the knights were allies. The conjured knights grant cover to allies but not enemies."
     ),
   ],
-  actions: [{ name: 'Knights of Unyielding Valor', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Knights of Unyielding Valor', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -665,7 +665,7 @@ export const MassCureLightWounds = Abilities.defineAbility('cleric/power/mass-cu
       '**Cleric Utility 10**\n\n**Daily** ✦ Divine, Healing\n\n**Standard Action** · Close burst 5\n\n**Targets:** You and each ally in burst\n\n**Effect:** The targets regain hit points as if they had spent a healing surge. Add your Charisma modifier to the hit points regained.'
     ),
   ],
-  actions: [{ name: 'Mass Cure Light Wounds', action: ActionTypes.StandardAction }],
+  actions: [{ name: 'Mass Cure Light Wounds', action: ActionClasses.StandardAction }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -681,7 +681,7 @@ export const ShieldingWord = Abilities.defineAbility('cleric/power/shielding-wor
       '**Cleric Utility 10**\n\n**Encounter** ✦ Divine\n\n**Immediate Interrupt** · Ranged 5\n\n**Trigger:** An ally in range is hit by an attack\n\n**Effect:** The ally gains a +4 power bonus to AC until the end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Shielding Word', action: ActionTypes.ImmediateInterrupt }],
+  actions: [{ name: 'Shielding Word', action: ActionClasses.ImmediateInterrupt }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })

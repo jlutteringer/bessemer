@@ -26,7 +26,7 @@ import {
   WisdomAncestryBoost,
 } from '@simulacrum/ruleset-pf2e/attribute-boost'
 import { TrainedNature, TrainedStealth, TrainedThievery } from '@simulacrum/ruleset-pf2e/skill'
-import { Reaction, SingleAction } from '@simulacrum/ruleset-pf2e/action-type'
+import { Reaction, SingleAction } from '@simulacrum/ruleset-pf2e/action-class'
 import { Darkvision, GoblinHeritage } from '@simulacrum/ruleset-pf2e/ancestry/ancestry-common'
 import { Ride } from '@simulacrum/ruleset-pf2e/feat/general-feat'
 import { AdditionalLore } from '@simulacrum/ruleset-pf2e/feat/skill-feat'

@@ -1,6 +1,6 @@
+import * as ExpressionBuilders from '@bessemer/cornerstone/expression/expression-builder'
 import { Expression, ExpressionDefinition } from '@bessemer/cornerstone/expression'
 import { Dictionary } from '@bessemer/cornerstone/types'
-import * as ExpressionInternal from '@bessemer/cornerstone/expression/internal'
 import { Assertions } from '@bessemer/cornerstone'
 import * as ExpressionDefs from '@bessemer/cornerstone/expression/expression'
 import { ValueExpression } from '@bessemer/cornerstone/expression/core-expression'
@@ -15,7 +15,7 @@ export class ExpressionMapper<MappingType, ContextType> {
   private readonly resolverMap: Dictionary<ExpressionResolver<any, MappingType, ContextType>> = {}
 
   map(expression: Expression<unknown>, context: ContextType): MappingType {
-    if (ExpressionInternal.isExpression(expression)) {
+    if (ExpressionBuilders.isExpression(expression)) {
       const resolver = this.resolverMap[expression.expressionKey]
       Assertions.assertPresent(
         resolver,

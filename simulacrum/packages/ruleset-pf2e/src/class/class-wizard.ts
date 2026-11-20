@@ -2,7 +2,7 @@ import { Tags, Attributes, CharacterOptions, CharacterValues, CharacterEffects, 
 import { AbilityPatchProps } from '@simulacrum/ruleset/ability'
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
-import * as ActionTypes from '@simulacrum/ruleset-pf2e/action-type'
+import * as ActionClasses from '@simulacrum/ruleset-pf2e/action-class'
 import { Class, ClassFeature, FeatLevel1, WizardFeat } from '@simulacrum/ruleset-pf2e/tag'
 import {
   ClassDC,
@@ -72,7 +72,7 @@ export const ImprovedFamiliarAttunement = Traits.defineTrait('wizard/arcane-thes
       Attributes.modifier(
         Patches.patch<AbilityPatchProps>({
           name: 'Drain Familiar',
-          actions: Patches.set([{ name: 'Drain Familiar', action: ActionTypes.FreeAction }]),
+          actions: Patches.set([{ name: 'Drain Familiar', action: ActionClasses.FreeAction }]),
         })
       )
     ),

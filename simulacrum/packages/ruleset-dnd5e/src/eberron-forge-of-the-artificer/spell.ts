@@ -1,5 +1,5 @@
 import { Abilities, CharacterEffects } from '@simulacrum/ruleset'
-import * as ActionTypes from '@simulacrum/ruleset-dnd5e/action-type'
+import * as ActionClasses from '@simulacrum/ruleset-dnd5e/action-class'
 import { Conjuration, Rank2 } from '@simulacrum/ruleset-dnd5e/tag/spell'
 
 export const HomunculusServant = Abilities.defineAbility('spell/homunculus-servant', {
@@ -11,5 +11,5 @@ export const HomunculusServant = Abilities.defineAbility('spell/homunculus-serva
     ),
   ],
   tags: [Rank2, Conjuration],
-  actions: [{ name: 'Cast Homunculus Servant', action: ActionTypes.Action }],
+  actions: [{ name: 'Cast Homunculus Servant', action: ActionClasses.Action }],
 })

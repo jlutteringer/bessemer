@@ -217,7 +217,7 @@ export const Bluff: Characteristic = Characteristics.defineCharacteristic({
       '**Key Ability:** Charisma\n\n' +
       'You can make what’s false appear to be true, what’s outrageous seem plausible, and what’s suspicious seem ordinary. You make a Bluff check to fast-talk a guard, con a merchant, gamble, pass off a disguise or fake documentation, and otherwise tell lies.\n\n' +
       'Your Bluff check is opposed by an observer’s [Insight](characteristic:skill/insight) check. Your check might be opposed by multiple Insight checks, depending on how many observers can see and hear you and care about what’s going on. During a skill challenge, you might need to beat your observers’ Insight checks multiple times to succeed at bluffing them.\n\n' +
-      '**Bluff:** [Standard action](action-type:standard-action) in combat or part of a skill challenge.\n\n' +
+      '**Bluff:** [Standard action](action-class:standard-action) in combat or part of a skill challenge.\n\n' +
       '- **Opposed Check:** Bluff vs. Insight.\n' +
       '- **Gain Combat Advantage:** Once per combat encounter, you can try to gain combat advantage against an adjacent enemy by feinting. As a standard action, make a Bluff check opposed by the enemy’s Insight check. If you succeed, you gain combat advantage against the enemy until the end of your next turn.\n' +
       '- **Create a Diversion to Hide:** Once per combat encounter, you can create a diversion to hide. As a standard action, make a Bluff check opposed by the Insight check of an enemy that can see you (if multiple enemies can see you, your Bluff check is opposed by each enemy’s Insight check). If you succeed, you create a diversion and can immediately make a [Stealth](characteristic:skill/stealth) check to hide.',
@@ -311,7 +311,7 @@ export const Insight: Characteristic = Characteristics.defineCharacteristic({
       'You can discern intent and decipher body language during social interactions. You make an Insight check to comprehend motives, to read between the lines, to get a sense of moods and attitudes, and to determine how truthful someone is being.\n\n' +
       'You use Insight to counter a [Bluff](characteristic:skill/bluff) check, and Insight is used as the social counterpart to the [Perception](characteristic:skill/perception) skill. In skill challenges that require a number of successes, use Insight checks to oppose someone’s Bluff checks. Insight can also be used to gain clues, figure out how well you might be doing in a social situation, and to determine if someone is under the influence of an outside force.\n\n' +
       'Whenever you use Insight, you’re making a best guess as to what you think a motive or attitude is or how truthful a target is being. Insight is not an exact science or a supernatural power; it represents your ability to get a sense of how a person is behaving.\n\n' +
-      '**Insight:** No action required when countering a Bluff check, [minor action](action-type:minor-action) in combat, or part of a skill challenge. Requires some amount of interaction to get a read on a target.\n\n' +
+      '**Insight:** No action required when countering a Bluff check, [minor action](action-class:minor-action) in combat, or part of a skill challenge. Requires some amount of interaction to get a read on a target.\n\n' +
       '- **DC:** See the table. If you’re trying to see through a bluff, this is an opposed check against your opponent’s Bluff check.\n' +
       '- **Success:** You counter a Bluff check, gain a clue about a social situation, sense an outside influence on someone, or recognize an effect as illusory.\n' +
       '- **Failure:** You can’t try again until circumstances change.\n' +
@@ -334,7 +334,7 @@ export const Intimidate: Characteristic = Characteristics.defineCharacteristic({
       '**Key Ability:** Charisma\n\n' +
       'Make an Intimidate check to influence others through hostile actions, overt threats, and deadly persuasion.\n\n' +
       'Intimidate can be used in combat encounters or as part of a skill challenge that requires a number of successes. Your Intimidate checks are made against a target’s [Will](characteristic:will) defense or a DC set by the DM. The target’s general attitude toward you and other conditional modifiers (such as what you might be seeking to accomplish or what you’re asking for) might apply to the DC.\n\n' +
-      '**Intimidate:** [Standard action](action-type:standard-action) in combat or part of a skill challenge.\n\n' +
+      '**Intimidate:** [Standard action](action-class:standard-action) in combat or part of a skill challenge.\n\n' +
       '- **Opposed Check:** Intimidate vs. Will (see the table for modifiers to your target’s defense). If you can’t speak a language your target understands, you take a –5 penalty to your check. If you attempt to intimidate multiple enemies at once, make a separate Intimidate check against each enemy’s Will defense. Each target must be able to see and hear you.\n' +
       '- **Success:** You force a bloodied target to surrender, get a target to reveal secrets against its will, or cow a target into taking some other action.\n' +
       '- **Failure:** If you attempted to intimidate the target during combat, you can’t try again against that target during this encounter.\n' +
@@ -369,7 +369,7 @@ export const Perception: Characteristic = Characteristics.defineCharacteristic({
       '**Key Ability:** Wisdom\n\n' +
       'Make a Perception check to notice clues, detect secret doors, spot imminent dangers, find traps, follow tracks, listen for sounds behind a closed door, or locate hidden objects.\n\n' +
       'This skill is used against another creature’s [Stealth](characteristic:skill/stealth) check or against a DC set by the DM. In most situations, the DM uses your passive Perception check result to determine if you notice a clue or an imminent danger.\n\n' +
-      '**Perception:** No action required—either you notice something or you don’t. Your DM usually uses your passive Perception check result. If you want to use the skill actively, you need to take a [standard action](action-type:standard-action) or spend 1 minute listening or searching, depending on the task.\n\n' +
+      '**Perception:** No action required—either you notice something or you don’t. Your DM usually uses your passive Perception check result. If you want to use the skill actively, you need to take a [standard action](action-class:standard-action) or spend 1 minute listening or searching, depending on the task.\n\n' +
       '- **Opposed Check:** Perception vs. Stealth when trying to spot or hear a creature using Stealth. Your check might be modified by distance or if you’re listening through a door or a wall (see the table).\n' +
       '- **DC:** See the table for DCs when you’re trying to hear or spot something, searching an area, or looking for tracks.\n' +
       '- **Success:** You spot or hear something.\n' +
