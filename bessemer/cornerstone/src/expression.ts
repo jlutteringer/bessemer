@@ -4,7 +4,6 @@ import * as ArrayExpressions from '@bessemer/cornerstone/expression/array-expres
 import * as RandomExpressions from '@bessemer/cornerstone/expression/random-expression'
 import * as ExpressionBuilders from '@bessemer/cornerstone/expression/expression-builder'
 import * as Expressions from '@bessemer/cornerstone/expression/expression'
-import { NilableBasicType } from '@bessemer/cornerstone/types'
 import { WeakBrand } from '@bessemer/cornerstone/brand'
 import { UnknownRecord } from 'type-fest'
 import { Either } from '@bessemer/cornerstone/either'
@@ -57,7 +56,7 @@ export type ExpressionDefinition<
 > = ExpressionReference<ReturnType, ArgumentType> & {
   expressionKey: ExpressionKey<ReturnType, ArgumentType>
   builder: (...parameters: ArgumentType) => ExpressionType
-  resolver: (expression: ExpressionType, resolve: ResolveExpression, context: ExpressionContext) => ExpressionResult<ReturnType>
+  resolver: (expression: ExpressionType, resolve: ResolveExpression, context: ExpressionResolverContext) => ExpressionResult<ReturnType>
 }
 
 export type ExpressionDefinitions = Array<ExpressionDefinition<unknown, Array<any>, Expression<any>>>
@@ -67,10 +66,10 @@ export interface ExpressionVariable<T> extends IExpression<T> {
   name: string
 }
 
-export interface ParameterizedVariable<ValueType, ParameterType extends Array<NilableBasicType>> {
-  apply(...parameters: ParameterType): ExpressionVariable<ValueType>
-}
-
 export type ExpressionContext = {
   variables: UnknownRecord
+}
+
+export type ExpressionResolverContext = ExpressionContext & {
+  evaluate: boolean
 }

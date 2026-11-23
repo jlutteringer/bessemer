@@ -9,9 +9,13 @@ export const DiceExpression = ExpressionBuilders.expression({
   builder: (count: Expression<number>, sides: number) => {
     return { count, sides }
   },
-  resolver: (expression, resolve): ExpressionResult<number> => {
+  resolver: (expression, resolve, { evaluate }): ExpressionResult<number> => {
     const count = resolve(expression.count)
-    return count === 0 ? Eithers.left(0) : Eithers.right(ExpressionBuilders.copy(expression, { count: ExpressionBuilders.toExpression(count) }))
+    if (Eithers.isLeft(count) && (evaluate || count === 0)) {
+      return Eithers.left(Array.from({ length: count }).reduce<number>((total) => total + Math.floor(Math.random() * expression.sides) + 1, 0))
+    }
+
+    return Eithers.right(ExpressionBuilders.copy(expression, { count: ExpressionBuilders.toExpression(count) }))
   },
 })
 
@@ -51,10 +55,14 @@ const distribution = (expression: Expression<number>): Distribution => {
 
   if (ExpressionBuilders.isType(expression, DiceExpression)) {
     const die: Distribution = new Map(Array.from({ length: expression.sides }, (_, index) => [index + 1, 1 / expression.sides]))
-    return Array.from({ length: expression.count as number }).reduce<Distribution>(
-      (total) => combine(total, die, (left, right) => left + right),
-      new Map([[0, 1]])
+    const result: Distribution = new Map()
+
+    distribution(expression.count).forEach((countChance, count) =>
+      Array.from({ length: count })
+        .reduce<Distribution>((total) => combine(total, die, (left, right) => left + right), new Map([[0, 1]]))
+        .forEach((chance, value) => result.set(value, (result.get(value) ?? 0) + countChance * chance))
     )
+    return result
   }
 
   if (ExpressionBuilders.isType(expression, NumericExpressions.SumExpression)) {
@@ -87,7 +95,7 @@ export const average = (expression: Expression<number>): number => {
   }
 
   if (ExpressionBuilders.isType(expression, DiceExpression)) {
-    return ((expression.count as number) * (expression.sides + 1)) / 2
+    return (average(expression.count) * (expression.sides + 1)) / 2
   }
 
   if (ExpressionBuilders.isType(expression, NumericExpressions.SumExpression)) {
@@ -99,38 +107,6 @@ export const average = (expression: Expression<number>): number => {
   }
 
   return Array.from(distribution(expression)).reduce((total, [value, chance]) => total + value * chance, 0)
-}
-
-export const roll = (expression: Expression<number>): number => {
-  if (Maths.isNumber(expression)) {
-    return expression
-  }
-
-  if (ExpressionBuilders.isType(expression, DiceExpression)) {
-    return Array.from({ length: roll(expression.count) }).reduce<number>((total) => total + Math.floor(Math.random() * expression.sides) + 1, 0)
-  }
-
-  if (ExpressionBuilders.isType(expression, NumericExpressions.SumExpression)) {
-    return expression.operands.reduce<number>((total, it) => total + roll(it), 0)
-  }
-
-  if (ExpressionBuilders.isType(expression, NumericExpressions.MultiplyExpression)) {
-    return expression.operands.reduce<number>((product, it) => product * roll(it), 1)
-  }
-
-  if (ExpressionBuilders.isType(expression, NumericExpressions.MaxExpression)) {
-    return Math.max(...expression.operands.map(roll))
-  }
-
-  if (ExpressionBuilders.isType(expression, NumericExpressions.MinExpression)) {
-    return Math.min(...expression.operands.map(roll))
-  }
-
-  if (ExpressionBuilders.isType(expression, NumericExpressions.RoundExpression)) {
-    return Maths.round(roll(expression.value), expression.scale, expression.roundingMode)
-  }
-
-  throw new Error(`Unable to roll an unresolved expression: ${(expression as { expressionKey: string }).expressionKey}`)
 }
 
 export const formatFactor = (label: string, factor: number, isCompound: boolean): string => {

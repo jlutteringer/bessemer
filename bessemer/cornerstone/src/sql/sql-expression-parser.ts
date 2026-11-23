@@ -14,7 +14,6 @@ import {
   LessThanOrEqualExpression,
   NotExpression,
   OrExpression,
-  ValueExpression,
   VariableExpression,
 } from '@bessemer/cornerstone/expression/core-expression'
 import { SqlFragment, SqlParameterMap } from '@bessemer/cornerstone/sql'
@@ -90,9 +89,7 @@ const resolveContainsExpression = (
   return `(${containsExpression})`
 }
 
-export const DefaultSqlExpressionParser = new SqlExpressionParser()
-DefaultSqlExpressionParser.register(ValueExpression, (expression, _, context) => {
-  const value = expression.value
+export const DefaultSqlExpressionParser = new SqlExpressionParser((value, _, context) => {
   const parameterName = `_${Ulids.generate()}`
   if (value === null) {
     throw new Error(`SqlExpressionParser - Unable to resolve null ValueExpression as Sql`)

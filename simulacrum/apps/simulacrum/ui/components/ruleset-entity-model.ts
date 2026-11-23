@@ -17,9 +17,17 @@ import { RulesetEntity, RulesetEntityType } from '@simulacrum/ruleset/ruleset-en
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { RichTextJson } from '@bessemer/cornerstone/rich-text'
 import * as Tiptap from '@bessemer/core/tiptap'
-import { EvaluateExpression, Expression, ExpressionBuilders, ExpressionContext, Expressions, NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
+import {
+  EvaluateExpression,
+  Expression,
+  ExpressionBuilders,
+  ExpressionContext,
+  Expressions,
+  NumericExpressions,
+  RandomExpressions,
+} from '@bessemer/cornerstone/expression'
 import { ExpressionMapper } from '@bessemer/cornerstone/expression/expression-mapper'
-import { ValueExpression, VariableExpression } from '@bessemer/cornerstone/expression/core-expression'
+import { VariableExpression } from '@bessemer/cornerstone/expression/core-expression'
 import { Potency } from '@simulacrum/ruleset/damage'
 import { Arrays, Assertions, Maths, Objects } from '@bessemer/cornerstone'
 
@@ -169,7 +177,7 @@ export const hasDescribedActions = (ability: Ability): boolean => {
   return ability.actions.length > 1 && ability.actions.some((it) => Objects.isPresent(it.description) || !Arrays.isEmpty(getAllActionEffects(it)))
 }
 
-const DamageFormatter = new ExpressionMapper<string, void>()
+const DamageFormatter = new ExpressionMapper<string, void, number>((value) => String(value))
 
 const formatSum = ({ operands }: { operands: Array<Expression<number>> }, map: (expression: Expression<number>) => string): string => {
   return operands.map((it, index) => (index === 0 ? map(it) : Maths.isNumber(it) && it < 0 ? ` − ${Math.abs(it)}` : ` + ${map(it)}`)).join('')
@@ -192,7 +200,6 @@ const splitFactor = (amount: Expression<number>): { roll: Expression<number>; fa
   return { roll: roll!, factor: rest.length === 1 ? rest[0]! : NumericExpressions.multiply(rest) }
 }
 
-DamageFormatter.register(ValueExpression, ({ value }) => String(value))
 DamageFormatter.register(VariableExpression, ({ name }) => (name === Potency.name ? 'P' : name))
 DamageFormatter.register(RandomExpressions.DiceExpression, ({ count, sides }, map) => `${map(count)}d${sides}`)
 DamageFormatter.register(NumericExpressions.SumExpression, formatSum)

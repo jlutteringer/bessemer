@@ -1,4 +1,11 @@
-import { ArrayExpressions, Expressions, NumericExpressions, RandomExpressions, StringExpressions } from '@bessemer/cornerstone/expression'
+import {
+  ArrayExpressions,
+  ExpressionBuilders,
+  Expressions,
+  NumericExpressions,
+  RandomExpressions,
+  StringExpressions,
+} from '@bessemer/cornerstone/expression'
 import { Ranges } from '@bessemer/cornerstone'
 
 test('TODO', () => {
@@ -103,7 +110,9 @@ test('partial simplifies boolean expressions around unknowns', () => {
 })
 
 test('evaluate fails when something stays unresolved', () => {
-  expect(() => Expressions.evaluate(NumericExpressions.sum([Expressions.variable('level'), 2]), { variables: {} })).toThrow('Unable to fully evaluate')
+  expect(() => Expressions.evaluate(NumericExpressions.sum([Expressions.variable('level'), 2]), { variables: {} })).toThrow(
+    'Unable to fully evaluate'
+  )
 })
 
 test('string expressions resolve once their inputs are known', () => {
@@ -130,8 +139,10 @@ test('a variable bound to dice stays partial', () => {
   expect(RandomExpressions.format(result)).toEqual('(2d6 + 3) / 2')
 })
 
-test('rolling a resolved expression stays within its range', () => {
-  const result = RandomExpressions.roll(NumericExpressions.sum([RandomExpressions.dice(2, 6), 4]))
+test('evaluating dice rolls them', () => {
+  const result = Expressions.evaluate(NumericExpressions.sum([RandomExpressions.dice(Expressions.variable('count'), 6), 4]), {
+    variables: { count: 2 },
+  })
   expect(result).toBeGreaterThanOrEqual(6)
   expect(result).toBeLessThanOrEqual(16)
 })
@@ -143,4 +154,14 @@ test('bound clamps once its inputs are known', () => {
   expect(Expressions.evaluate(expression, { variables: { level: -2 } })).toEqual(1)
   expect(Expressions.evaluate(NumericExpressions.bound(level, Ranges.of([null, 5])), { variables: { level: 3 } })).toEqual(3)
   expect(Expressions.partial(expression, { variables: {} })).toEqual(expression)
+})
+
+test('later definitions override earlier ones', () => {
+  const fixedDice = ExpressionBuilders.expression({
+    expressionKey: RandomExpressions.DiceExpression.expressionKey,
+    builder: RandomExpressions.DiceExpression.builder,
+    evaluate: ({ count, sides }) => count * sides,
+  })
+
+  expect(Expressions.evaluate(RandomExpressions.dice(2, 6), Expressions.defaultContext(), [fixedDice])).toEqual(12)
 })

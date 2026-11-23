@@ -5,31 +5,27 @@ import {
   ExpressionDefinition,
   ExpressionDefinitions,
   ExpressionReference,
-  IExpression,
   ExpressionResult,
+  ResolveExpression,
+  ExpressionResolverContext,
 } from '@bessemer/cornerstone/expression'
 import { Assertions } from '@bessemer/cornerstone'
 import * as Eithers from '@bessemer/cornerstone/either'
 import { UnknownRecord } from 'type-fest'
 
 export class ExpressionEvaluator {
-  constructor(protected readonly expressionDefinitions: ExpressionDefinitions, protected readonly context: ExpressionContext) {}
+  private readonly definitionsByKey: Map<string, ExpressionDefinitions[number]>
+
+  constructor(protected readonly expressionDefinitions: ExpressionDefinitions, protected readonly context: ExpressionContext) {
+    this.definitionsByKey = new Map(expressionDefinitions.map((it) => [it.expressionKey, it]))
+  }
 
   resolve = <T>(expression: Expression<T>, variables?: UnknownRecord): ExpressionResult<T> => {
-    if (variables) {
-      const context = { ...this.context, variables: { ...this.context.variables, ...variables } }
-      return new ExpressionEvaluator(this.expressionDefinitions, context).resolve(expression)
-    }
-
-    if (ExpressionBuilders.isRawValue(expression)) {
-      return Eithers.left(expression)
-    }
-
-    return this.getDefinition(expression).resolver(expression, this.resolve, this.context)
+    return this.resolver({ ...this.context, evaluate: false })(expression, variables)
   }
 
   evaluate = <T>(expression: Expression<T>): T => {
-    const result = this.resolve(expression)
+    const result = this.resolver({ ...this.context, evaluate: true })(expression)
     if (!Eithers.isLeft(result)) {
       throw new Error(`Unable to fully evaluate expression: ${JSON.stringify(ExpressionBuilders.toExpression(result))}`)
     }
@@ -41,10 +37,26 @@ export class ExpressionEvaluator {
     return ExpressionBuilders.toExpression(this.resolve(expression))
   }
 
-  private getDefinition = <T>(expression: IExpression<T>): ExpressionDefinition<T, Array<any>, Expression<T>> => {
-    const matchingExpressionDefinition = this.expressionDefinitions.find((it) => it.expressionKey === expression.expressionKey)
-    Assertions.assertPresent(matchingExpressionDefinition, () => `Unable to find Expression Definition for type: ${expression.expressionKey}`)
-    return matchingExpressionDefinition as ExpressionDefinition<T, Array<any>, Expression<T>>
+  private resolver = (context: ExpressionResolverContext): ResolveExpression => {
+    const resolve = <T>(expression: Expression<T>, variables?: UnknownRecord): ExpressionResult<T> => {
+      if (variables) {
+        return this.resolver({ ...context, variables: { ...context.variables, ...variables } })(expression)
+      }
+
+      if (ExpressionBuilders.isRawValue(expression)) {
+        return Eithers.left(expression)
+      }
+
+      return this.getDefinition<T>(expression.expressionKey).resolver(expression, resolve, context)
+    }
+
+    return resolve
+  }
+
+  private getDefinition = <T>(expressionKey: string): ExpressionDefinition<T, Array<any>, Expression<T>> => {
+    const definition = this.definitionsByKey.get(expressionKey)
+    Assertions.assertPresent(definition, () => `Unable to find Expression Definition for type: ${expressionKey}`)
+    return definition as ExpressionDefinition<T, Array<any>, Expression<T>>
   }
 
   withDefinitions = (definitions: ExpressionDefinitions): ExpressionEvaluator => {
@@ -55,9 +67,7 @@ export class ExpressionEvaluator {
     reference: ExpressionReference<ReturnType, ArgumentType>,
     ...args: ArgumentType
   ): Expression<ReturnType> => {
-    const matchingExpressionDefinition = this.expressionDefinitions.find((it) => it.expressionKey === reference.expressionKey)
-    Assertions.assertPresent(matchingExpressionDefinition, () => `Unable to find Expression Definition for type: ${reference.expressionKey}`)
-    return matchingExpressionDefinition.builder(...args)
+    return this.getDefinition<ReturnType>(reference.expressionKey).builder(...args)
   }
 }
 

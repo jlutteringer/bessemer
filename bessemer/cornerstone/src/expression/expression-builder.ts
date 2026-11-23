@@ -6,6 +6,7 @@ import {
   ExpressionResult,
   IExpression,
   ResolveExpression,
+  ExpressionResolverContext,
 } from '@bessemer/cornerstone/expression'
 import { UnknownRecord } from 'type-fest'
 import * as Objects from '@bessemer/cornerstone/object'
@@ -22,7 +23,7 @@ type ResolverOptions<ReturnType, ArgumentType extends Array<unknown>, PayloadTyp
   resolver: (
     expression: IExpression<NoInfer<ReturnType>> & PayloadType,
     resolve: ResolveExpression,
-    context: ExpressionContext
+    context: ExpressionResolverContext
   ) => ExpressionResult<ReturnType>
 }
 

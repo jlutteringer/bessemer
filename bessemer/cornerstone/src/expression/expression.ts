@@ -1,5 +1,4 @@
 import { DeferredExpressionEvaluator, ExpressionEvaluator } from '@bessemer/cornerstone/expression/expression-evaluator'
-import { NilableBasicType } from '@bessemer/cornerstone/types'
 import {
   ArrayExpressions,
   EvaluateExpression,
@@ -10,11 +9,9 @@ import {
   ExpressionReference,
   ExpressionVariable,
   NumericExpressions,
-  ParameterizedVariable,
   RandomExpressions,
   StringExpressions,
 } from '@bessemer/cornerstone/expression'
-import { Signatures } from '@bessemer/cornerstone'
 import { UnknownRecord } from 'type-fest'
 import {
   AndExpression,
@@ -128,17 +125,6 @@ export const dereference = <ReturnType, ArgumentType extends Array<unknown>>(
   ...args: ArgumentType
 ): Expression<ReturnType> => {
   return createEvaluator(defaultContext()).dereference(reference, ...args)
-}
-
-export const parameterizedVariable = <ValueType, ParameterType extends Array<NilableBasicType>>(
-  name: string
-): ParameterizedVariable<ValueType, ParameterType> => {
-  return {
-    apply(...parameters: ParameterType): ExpressionVariable<ValueType> {
-      const parameterString = parameters.map(Signatures.sign).join('.')
-      return variable(`${name}.${parameterString}`)
-    },
-  }
 }
 
 export const buildVariable = <T>(variable: ExpressionVariable<T>, value: T): UnknownRecord => {

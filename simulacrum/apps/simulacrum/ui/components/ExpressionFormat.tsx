@@ -3,7 +3,14 @@
 import * as React from 'react'
 import { ReactNode, useContext } from 'react'
 import { Box } from '@mui/material'
-import { ArrayExpressions, Expression, ExpressionBuilders, Expressions, NumericExpressions, StringExpressions } from '@bessemer/cornerstone/expression'
+import {
+  ArrayExpressions,
+  Expression,
+  ExpressionBuilders,
+  Expressions,
+  NumericExpressions,
+  StringExpressions,
+} from '@bessemer/cornerstone/expression'
 import { ExpressionMapper } from '@bessemer/cornerstone/expression/expression-mapper'
 import {
   AndExpression,
@@ -18,7 +25,6 @@ import {
   NotExpression,
   OrExpression,
   isValue,
-  ValueExpression,
   VariableExpression,
 } from '@bessemer/cornerstone/expression/core-expression'
 import { RoundingMode } from '@bessemer/cornerstone/math'
@@ -64,7 +70,7 @@ export const ExpressionFormat = ({ expression }: { expression: Expression<unknow
   )
 }
 
-const ExpressionRenderer = new ExpressionMapper<ReactNode, ExpressionRenderContext>()
+const ExpressionRenderer = new ExpressionMapper<ReactNode, ExpressionRenderContext>((value, map, context) => renderValue(value, map, context))
 
 const InfixExpressionKeys: Array<string> = [
   NumericExpressions.SumExpression.expressionKey,
@@ -120,7 +126,7 @@ const renderEntity = (reference: string, context: ExpressionRenderContext): Reac
   )
 }
 
-ExpressionRenderer.register(ValueExpression, ({ value }, map, context) => {
+const renderValue = (value: unknown, map: (expression: Expression<unknown>) => ReactNode, context: ExpressionRenderContext): ReactNode => {
   if (Array.isArray(value)) {
     return renderList(
       value.map((it) => map(it)),
@@ -133,7 +139,7 @@ ExpressionRenderer.register(ValueExpression, ({ value }, map, context) => {
   }
 
   return String(value)
-})
+}
 
 ExpressionRenderer.register(VariableExpression, ({ name }, map, context) => renderEntity(name, context))
 
