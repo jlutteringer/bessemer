@@ -10,58 +10,61 @@ import * as Tiptap from '@bessemer/core/tiptap'
 import { LoadoutType, LoadoutTypeReference } from '@simulacrum/ruleset/loadout'
 import { Expression } from '@bessemer/cornerstone/expression'
 import { ActionEffect, ActionEffectFilter } from '@simulacrum/ruleset/action-effect'
+import { ValueOf } from 'type-fest'
 
-export enum CharacterEffectTypeEnum {
-  Descriptive = 'Descriptive',
-  GainCharacterOption = 'GainCharacterOption',
-  GainTrait = 'GainTrait',
-  GainCharacteristic = 'GainCharacteristic',
-  ModifyCharacteristic = 'ModifyCharacteristic',
-  GainAbility = 'GainAbility',
-  ModifyAbility = 'ModifyAbility',
-  GainResourcePool = 'GainResourcePool',
-  ModifyResourcePool = 'ModifyResourcePool',
-  GainLoadoutSlot = 'GainLoadoutSlot',
-  Conditional = 'Conditional',
-  ModifyActionEffect = 'ModifyActionEffect',
-}
+export const CharacterEffectTypeEnum = {
+  Descriptive: 'Descriptive',
+  GainCharacterOption: 'GainCharacterOption',
+  GainTrait: 'GainTrait',
+  GainCharacteristic: 'GainCharacteristic',
+  ModifyCharacteristic: 'ModifyCharacteristic',
+  GainAbility: 'GainAbility',
+  ModifyAbility: 'ModifyAbility',
+  GainResourcePool: 'GainResourcePool',
+  ModifyResourcePool: 'ModifyResourcePool',
+  GainLoadoutSlot: 'GainLoadoutSlot',
+  Conditional: 'Conditional',
+  ModifyActionEffect: 'ModifyActionEffect',
+} as const
+export type CharacterEffectTypeEnum = ValueOf<typeof CharacterEffectTypeEnum>
 
 export interface CharacterEffect {
   type: CharacterEffectTypeEnum
   source?: CharacterEffectSource
 }
 
-export enum CharacterEffectSourceType {
-  Ruleset = 'Ruleset',
-  Trait = 'Trait',
-  Ability = 'Ability',
-}
+export const CharacterEffectSourceType = {
+  Ruleset: 'Ruleset',
+  Trait: 'Trait',
+  Ability: 'Ability',
+} as const
+export type CharacterEffectSourceType = ValueOf<typeof CharacterEffectSourceType>
 
 export type CharacterEffectSource =
-  | { type: CharacterEffectSourceType.Ruleset }
-  | { type: CharacterEffectSourceType.Trait; trait: TraitReference }
-  | { type: CharacterEffectSourceType.Ability; ability: AbilityReference }
+  | { type: typeof CharacterEffectSourceType.Ruleset }
+  | { type: typeof CharacterEffectSourceType.Trait; trait: TraitReference }
+  | { type: typeof CharacterEffectSourceType.Ability; ability: AbilityReference }
 
 export type CharacterEffectType<T extends CharacterEffect> = { type: CharacterEffectTypeEnum }
 
 export const Descriptive: CharacterEffectType<DescriptiveEffect> = { type: CharacterEffectTypeEnum.Descriptive }
 
 export type DescriptiveEffect = CharacterEffect & {
-  type: CharacterEffectTypeEnum.Descriptive
+  type: typeof CharacterEffectTypeEnum.Descriptive
   description: RichTextJson
 }
 
 export const GainCharacterOption: CharacterEffectType<GainCharacterOptionEffect> = { type: CharacterEffectTypeEnum.GainCharacterOption }
 
 export type GainCharacterOptionEffect = CharacterEffect & {
-  type: CharacterEffectTypeEnum.GainCharacterOption
+  type: typeof CharacterEffectTypeEnum.GainCharacterOption
   option: CharacterOption
 }
 
 export const Conditional: CharacterEffectType<ConditionalEffect> = { type: CharacterEffectTypeEnum.Conditional }
 
 export type ConditionalEffect = CharacterEffect & {
-  type: CharacterEffectTypeEnum.Conditional
+  type: typeof CharacterEffectTypeEnum.Conditional
   condition: Expression<boolean>
   effects: Array<CharacterEffect>
 }
@@ -69,21 +72,21 @@ export type ConditionalEffect = CharacterEffect & {
 export const GainTrait: CharacterEffectType<GainTraitEffect> = { type: CharacterEffectTypeEnum.GainTrait }
 
 export type GainTraitEffect = CharacterEffect & {
-  type: CharacterEffectTypeEnum.GainTrait
+  type: typeof CharacterEffectTypeEnum.GainTrait
   trait: TraitReference
 }
 
 export const GainCharacteristic: CharacterEffectType<GainCharacteristicEffect> = { type: CharacterEffectTypeEnum.GainCharacteristic }
 
 export type GainCharacteristicEffect = CharacterEffect & {
-  type: CharacterEffectTypeEnum.GainCharacteristic
+  type: typeof CharacterEffectTypeEnum.GainCharacteristic
   characteristic: CharacteristicReference
 }
 
 export const ModifyCharacteristic: CharacterEffectType<ModifyCharacteristicEffect> = { type: CharacterEffectTypeEnum.ModifyCharacteristic }
 
 export type ModifyCharacteristicEffect = CharacterEffect & {
-  type: CharacterEffectTypeEnum.ModifyCharacteristic
+  type: typeof CharacterEffectTypeEnum.ModifyCharacteristic
   characteristic: CharacteristicReference
   modifier: Modifier<unknown>
 }
@@ -94,7 +97,7 @@ export type AbilityEffect = DescriptiveEffect | ModifyCharacteristicEffect
 export const GainAbility: CharacterEffectType<GainAbilityEffect> = { type: CharacterEffectTypeEnum.GainAbility }
 
 export type GainAbilityEffect = CharacterEffect & {
-  type: CharacterEffectTypeEnum.GainAbility
+  type: typeof CharacterEffectTypeEnum.GainAbility
   name: string
   ability: AbilityReference
   loadout: LoadoutTypeReference | null
@@ -103,14 +106,14 @@ export type GainAbilityEffect = CharacterEffect & {
 export const GainResourcePool: CharacterEffectType<GainResourcePoolEffect> = { type: CharacterEffectTypeEnum.GainResourcePool }
 
 export type GainResourcePoolEffect = CharacterEffect & {
-  type: CharacterEffectTypeEnum.GainResourcePool
+  type: typeof CharacterEffectTypeEnum.GainResourcePool
   resourcePool: ResourcePoolReference
 }
 
 export const ModifyResourcePool: CharacterEffectType<ModifyResourcePoolEffect> = { type: CharacterEffectTypeEnum.ModifyResourcePool }
 
 export type ModifyResourcePoolEffect = CharacterEffect & {
-  type: CharacterEffectTypeEnum.ModifyResourcePool
+  type: typeof CharacterEffectTypeEnum.ModifyResourcePool
   resourcePool: ResourcePoolReference
   modifier: Modifier<unknown>
 }
@@ -118,7 +121,7 @@ export type ModifyResourcePoolEffect = CharacterEffect & {
 export const ModifyAbility: CharacterEffectType<ModifyAbilityEffect> = { type: CharacterEffectTypeEnum.ModifyAbility }
 
 export type ModifyAbilityEffect = CharacterEffect & {
-  type: CharacterEffectTypeEnum.ModifyAbility
+  type: typeof CharacterEffectTypeEnum.ModifyAbility
   ability: AbilityReference
   modifier: Modifier<unknown>
 }
@@ -126,7 +129,7 @@ export type ModifyAbilityEffect = CharacterEffect & {
 export const ModifyActionEffect: CharacterEffectType<ModifyActionEffectCharacterEffect> = { type: CharacterEffectTypeEnum.ModifyActionEffect }
 
 export type ModifyActionEffectCharacterEffect = CharacterEffect & {
-  type: CharacterEffectTypeEnum.ModifyActionEffect
+  type: typeof CharacterEffectTypeEnum.ModifyActionEffect
   filter: ActionEffectFilter
   modifier: Modifier<ActionEffect>
 }
@@ -134,7 +137,7 @@ export type ModifyActionEffectCharacterEffect = CharacterEffect & {
 export const GainLoadoutSlot: CharacterEffectType<GainLoadoutSlotEffect> = { type: CharacterEffectTypeEnum.GainLoadoutSlot }
 
 export type GainLoadoutSlotEffect = CharacterEffect & {
-  type: CharacterEffectTypeEnum.GainLoadoutSlot
+  type: typeof CharacterEffectTypeEnum.GainLoadoutSlot
   loadoutType: LoadoutTypeReference
 }
 

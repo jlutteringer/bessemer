@@ -6,11 +6,13 @@ import { LoadoutType, LoadoutTypeReference } from '@simulacrum/ruleset/loadout'
 import * as Tiptap from '@bessemer/core/tiptap'
 import { buildReference, RulesetEntity, RulesetEntityProps, RulesetEntityReference, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
 import { Ruleset } from '@simulacrum/ruleset/ruleset'
+import { ValueOf } from 'type-fest'
 
-export enum CharacterOptionType {
-  SelectTrait = 'SelectTrait',
-  SelectAbility = 'SelectAbility',
-}
+export const CharacterOptionType = {
+  SelectTrait: 'SelectTrait',
+  SelectAbility: 'SelectAbility',
+} as const
+export type CharacterOptionType = ValueOf<typeof CharacterOptionType>
 
 export type CharacterOptionReference = RulesetEntityReference<typeof RulesetEntityType.CharacterOption>
 
@@ -23,12 +25,12 @@ type CharacterOptionBase = RulesetEntity & {
 }
 
 export type SelectTraitOption = CharacterOptionBase & {
-  type: CharacterOptionType.SelectTrait
+  type: typeof CharacterOptionType.SelectTrait
   filter: TraitFilter
 }
 
 export type SelectAbilityOption = CharacterOptionBase & {
-  type: CharacterOptionType.SelectAbility
+  type: typeof CharacterOptionType.SelectAbility
   filter: AbilityFilter
   loadout?: LoadoutTypeReference | null
 }

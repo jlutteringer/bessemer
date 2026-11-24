@@ -2,11 +2,13 @@ import { Characteristic, CharacteristicReference } from '@simulacrum/ruleset/cha
 import { ActionEffect } from '@simulacrum/ruleset/action-effect'
 import { Valued } from '@simulacrum/ruleset/attribute'
 import * as Attributes from '@simulacrum/ruleset/attribute'
+import { ValueOf } from 'type-fest'
 
-export enum ActionTestType {
-  Attack = 'Attack',
-  Save = 'Save',
-}
+export const ActionTestType = {
+  Attack: 'Attack',
+  Save: 'Save',
+} as const
+export type ActionTestType = ValueOf<typeof ActionTestType>
 
 export interface ActionTest {
   offense: CharacteristicReference

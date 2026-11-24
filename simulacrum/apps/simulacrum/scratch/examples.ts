@@ -1,13 +1,15 @@
 import { AreaShape } from '@simulacrum/ruleset/targeting'
-import { ResourcePool } from '@simulacrum/ruleset/resource-pool'
+import { ResourceCostProps, ResourcePool } from '@simulacrum/ruleset/resource-pool'
+import * as ResourcePools from '@simulacrum/ruleset/resource-pool'
 import { GameTimeUnit } from '@simulacrum/ruleset/types'
-import { ArrayExpressions, NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
+import { ArrayExpressions, Expressions, NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
 import { CharacterEffects, Damage, Tags } from '@simulacrum/ruleset'
 import * as ActionClasses from '@simulacrum/ruleset-khydrian-drift/action-class'
 import * as Dnd4eActionClasses from '@simulacrum/ruleset-dnd4e/action-class'
 import * as Pf2eActionClasses from '@simulacrum/ruleset-pf2e/action-class'
 import * as Dnd4e from '@simulacrum/ruleset-dnd4e/characteristic'
 import * as Pf2e from '@simulacrum/ruleset-pf2e/characteristic'
+import { FocusPoints } from '@simulacrum/ruleset-pf2e/spellcasting'
 import { Acid, Electric, Fire, Physical } from '@simulacrum/ruleset-khydrian-drift/damage-type'
 import {
   AgilityAttackRating,
@@ -27,6 +29,7 @@ import {
   ActionRole,
   AbilityBaseProps,
   TriggerEvent,
+  TurnBoundary,
   ModifyTarget,
   MovementType,
   action,
@@ -38,7 +41,7 @@ import {
   select,
   zone,
   damage,
-  healing,
+  gainResource,
   move,
   condition,
   choose,
@@ -59,9 +62,13 @@ import {
   amount,
   half,
   AnyNumber,
+  UnlimitedRange,
   PreviousTargets,
   AttackDamage,
   TestDie,
+  ConditionStacks,
+  removeStacks,
+  testDuration,
   double,
   negative,
   bonus,
@@ -69,7 +76,6 @@ import {
   PerEncounter,
 } from './action-model'
 import * as ActionDurations from './action-durations'
-import { TurnPoint } from './action-durations'
 
 const Band = {
   Low: amount({ dice: RandomExpressions.dice(1, 6), potencyMultiplier: 1 }),
@@ -83,22 +89,30 @@ const placeholderTag = (name: string) => Tags.defineActionTag(`scratch/${name.to
 const placeholderCreatureTag = (name: string) => Tags.defineCreatureTag(`scratch/${name.toLowerCase().replace(/ /g, '-')}`, { name })
 const placeholderConditionTag = (name: string) => Tags.defineConditionTag(`scratch/${name.toLowerCase().replace(/ /g, '-')}`, { name })
 const placeholderZoneTag = (name: string) => Tags.defineZoneTag(`scratch/${name.toLowerCase().replace(/ /g, '-')}`, { name })
-const placeholderDurationTag = (name: string) => ActionDurations.defineTag(`scratch/${name.toLowerCase().replace(/ /g, '-')}`, { name })
+const placeholderDurationTag = (name: string, props: { test?: string } = {}) =>
+  ActionDurations.defineTag(`scratch/${name.toLowerCase().replace(/ /g, '-')}`, { name, ...props })
 const placeholderDamageType = (name: string) => Damage.defineDamageType(`scratch/${name.toLowerCase()}`, { name })
 
 const Weapon = placeholderTag('Weapon')
 const LightBlade = placeholderTag('Light Blade')
+const Crossbow = placeholderTag('Crossbow')
+const Sling = placeholderTag('Sling')
 const Melee = placeholderTag('Melee')
 const Ranged = placeholderTag('Ranged')
 const HealSpell = placeholderTag('Heal Spell')
 const HarmSpell = placeholderTag('Harm Spell')
+const placeholderResource = (name: string) =>
+  ResourcePools.defineResourcePool(`scratch/${name.toLowerCase().replace(/ /g, '-')}`, { name, size: 0, refresh: [] })
+const HitPoints = placeholderResource('Hit Points')
+const TemporaryHitPoints = placeholderResource('Temporary Hit Points')
 const Slowed = placeholderConditionTag('Slowed')
 const Grabbed = placeholderConditionTag('Grabbed')
 const Weakened = placeholderConditionTag('Weakened')
+const Dazed = placeholderConditionTag('Dazed')
 const PersistentBleed = placeholderConditionTag('Persistent Bleed')
 const Undead = placeholderCreatureTag('Undead')
 const HeavilyObscured = placeholderZoneTag('Heavily Obscured')
-const SaveEnds = placeholderDurationTag('Save Ends')
+const SaveEnds = placeholderDurationTag('Save Ends', { test: 'a saving throw' })
 const SustainMinor = placeholderDurationTag('Sustain Minor')
 const Cold = placeholderDamageType('Cold')
 const Radiant = placeholderDamageType('Radiant')
@@ -132,6 +146,7 @@ const LivingBomb = defineCondition('scratch/living-bomb', (self) => ({
 export type Example = AbilityBaseProps & {
   name: string
   resource?: ResourcePool
+  costs?: Array<ResourceCostProps>
 }
 
 export const Examples: Array<Example> = [
@@ -164,7 +179,7 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Major Action**
-  // **Target:** each creature in a 1-square burst within 8 squares
+  // **Target:** Each creature in a 1-square burst within 8 squares
   // **Attack:** Agility vs. Reflex
   // **Success:** Each target takes 1d6 + Agility Potency Acid damage.
   //   Each target is affected by Corroded for 3 rounds.
@@ -189,7 +204,7 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Attack with Dagger · Major Action**
-  // **Target:** one creature within 1 square
+  // **Target:** One creature within 1 square
   // **Attack:** Brawn vs. Armor Class
   // **Success:** The target takes 1d6 + Brawn Potency Physical damage.
   {
@@ -216,7 +231,7 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Major Action**
-  // **Target:** each creature in a 2-square burst within 8 squares
+  // **Target:** Each creature in a 2-square burst within 8 squares
   // **Attack:** Agility vs. Reflex
   // **Success:** Each target takes 2d6 + 2 × Agility Potency Physical damage.
   // **Failure:** Each target takes half Physical damage.
@@ -227,14 +242,18 @@ export const Examples: Array<Example> = [
       action({
         class: ActionClasses.MajorAction,
         potency: IntelligencePotency,
-        targeting: select({ range: RangeBand.Touch, targets: [ActionRelation.Origin, ActionRelation.Ally], effects: [healing(Band.Low)] }),
+        targeting: select({
+          range: RangeBand.Touch,
+          targets: [ActionRelation.Origin, ActionRelation.Ally],
+          effects: [gainResource(HitPoints, Band.Low)],
+        }),
       }),
     ],
   },
   // Rendered:
   // **Major Action**
-  // **Target:** you or an ally within 1 square
-  // The target regains 1d6 + Intelligence Potency hit points.
+  // **Target:** You or an ally within 1 square
+  // The target gains 1d6 + Intelligence Potency hit points.
   {
     // Agility vs. Fortitude against each creature in a 2-square sphere within medium range. Hit: Blinded, Deafened and Primed for 1 round.
     name: 'Flashbang',
@@ -263,7 +282,7 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Major Action**
-  // **Target:** each creature in a 2-square burst within 8 squares
+  // **Target:** Each creature in a 2-square burst within 8 squares
   // **Attack:** Agility vs. Fortitude
   // **Success:** Each target is Blinded for 1 round.
   //   Each target is Deafened for 1 round.
@@ -357,11 +376,11 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Major Action**
-  // **Target:** one creature within 12 squares
+  // **Target:** One creature within 12 squares
   // **Attack:** Intelligence vs. Reflex
   // **Success:** The target takes 3d6 + 3 × Intelligence Potency Electric damage.
   // **Failure:** The target takes half Electric damage.
-  // Then, against up to 3 other creatures within 8 squares of the target:
+  // Then, against up to 3 creatures within 8 squares of the target:
   //   **Attack:** Intelligence vs. Reflex
   //   **Success:** Each of them takes 3d6 + 3 × Intelligence Potency Electric damage.
   //   **Failure:** Each of them takes half Electric damage.
@@ -391,7 +410,7 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Major Action**
-  // **Target:** one creature within 8 squares
+  // **Target:** One creature within 8 squares
   // **Attack:** Intelligence vs. Fortitude
   // **Success:** The target is affected by Living Bomb for 2 rounds.
   //
@@ -401,7 +420,7 @@ export const Examples: Array<Example> = [
   //   When it ends:
   //     If the affected creature is Primed:
   //       The affected creature's Primed ends.
-  //       Then, against each other creature in a 3-square burst around the affected creature:
+  //       Then, against each creature in a 3-square burst around the affected creature:
   //         **Attack:** Intelligence vs. Reflex
   //         **Success:** Each of them takes 3d6 + 3 × Intelligence Potency Fire damage.
   //           Each of them is affected by Living Bomb for 2 rounds.
@@ -423,7 +442,7 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Minor Action**
-  // **Target:** one creature that is Primed and Burning within 8 squares
+  // **Target:** One creature that is Primed and Burning within 8 squares
   // The target takes Fire damage equal to the total ongoing damage of the target's Burning conditions.
   // The target's Burning ends.
   // The target's Primed ends.
@@ -444,11 +463,11 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Major Action**
-  // **Target:** one creature within 12 squares
+  // **Target:** One creature within 12 squares
   // The target takes 2d6 + 2 × Agility Potency Physical damage.
-  // **Target:** one different creature within 12 squares
+  // **Target:** One different creature within 12 squares
   // The target is Prone.
-  // **Target:** one different creature within 12 squares
+  // **Target:** One different creature within 12 squares
   // The target is Slowed for 1 round.
   {
     // An ally within 6 squares makes a melee basic attack against a creature within its reach. Hit: the ally adds your Intelligence modifier to the
@@ -467,7 +486,7 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Standard Action**
-  // **Target:** an ally within 6 squares
+  // **Target:** An ally within 6 squares
   // The target makes a Melee basic attack, adding your Intelligence Modifier to its damage.
   {
     // Strength vs. AC. Hit: 3[W] + Strength modifier damage, and you can slide an ally adjacent to you 1 square. Until the end of the encounter,
@@ -476,6 +495,7 @@ export const Examples: Array<Example> = [
     // slide an ally adjacent to him or her 1 square.
     name: 'White Raven Onslaught (4e)',
     resource: PerDay,
+    costs: [{ cost: 1 }],
     actions: [
       action({
         class: Dnd4eActionClasses.StandardAction,
@@ -494,20 +514,20 @@ export const Examples: Array<Example> = [
                       [
                         {
                           effects: [
-                            select({ from: ActionRole.You, range: 1, targets: [ActionRelation.Ally], effects: [move(MovementType.Slide, 1)] }),
+                            select({ from: ActionRole.Self, range: 1, targets: [ActionRelation.Ally], effects: [move(MovementType.Slide, 1)] }),
                           ],
                         },
                       ],
                       { optional: true }
                     ),
                     select({
-                      from: ActionRole.You,
+                      from: ActionRole.Self,
                       effects: [
                         condition('White Raven Onslaught', {
                           duration: ActionDurations.until(GameTimeUnit.Encounter),
                           triggers: [
                             trigger({
-                              event: TriggerEvent.Hits,
+                              event: TriggerEvent.HitsWithAttack,
                               subject: { range: 10, targets: [ActionRelation.Origin, ActionRelation.Ally] },
                               targeting: choose(
                                 [
@@ -532,7 +552,7 @@ export const Examples: Array<Example> = [
                   ],
                   failure: [
                     select({
-                      from: ActionRole.You,
+                      from: ActionRole.Self,
                       range: 10,
                       targets: [ActionRelation.Ally],
                       effects: [
@@ -540,7 +560,7 @@ export const Examples: Array<Example> = [
                           duration: ActionDurations.until(GameTimeUnit.Encounter),
                           triggers: [
                             trigger({
-                              event: TriggerEvent.Hits,
+                              event: TriggerEvent.HitsWithAttack,
                               subject: ActionRole.Bearer,
                               targeting: choose(
                                 [
@@ -573,22 +593,22 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Standard Action**
-  // **Target:** one creature within range
+  // **Target:** One creature within range
   // You make a Weapon basic attack against the target.
   // **Attack:** Strength Modifier vs. Armor Class
   // **Success:** The target takes 3× ability damage dice + Strength Modifier damage. You can:
   //     Against an ally within 1 square:
   //       Slide that creature 1 square.
   //   You are affected by White Raven Onslaught until the end of the encounter.
-  //     **Trigger:** you or an ally within 10 squares hits with an attack
+  //     **Trigger:** You or an ally within 10 squares hits with an attack
   //     The triggering creature can:
-  //       **Target:** an ally within 1 square of the triggering creature
+  //       **Target:** An ally within 1 square of the triggering creature
   //       Slide the target 1 square.
   // **Failure:** Against an ally within 10 squares:
   //     That creature is affected by White Raven Onslaught until the end of the encounter.
-  //       **Trigger:** the affected creature hits with an attack
+  //       **Trigger:** The affected creature hits with an attack
   //       The triggering creature can:
-  //         **Target:** an ally within 1 square of the triggering creature
+  //         **Target:** An ally within 1 square of the triggering creature
   //         Slide the target 1 square.
   {
     // Requirement: wielding a light blade. Dexterity vs. AC against one creature in melee. Hit: 1[W] + Dex damage. If the target attacks you before
@@ -608,11 +628,11 @@ export const Examples: Array<Example> = [
                 outcomes: {
                   success: [
                     condition('Riposte', {
-                      duration: ActionDurations.rounds(1, { point: TurnPoint.Start }),
+                      duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart }),
                       actions: [
                         action({
                           class: Dnd4eActionClasses.ImmediateInterrupt,
-                          trigger: { event: TriggerEvent.Attacks, object: ActionRole.You },
+                          trigger: { event: TriggerEvent.Attacks, object: ActionRole.Self },
                           targeting: select({
                             from: ActionRole.Subject,
                             effects: [
@@ -637,13 +657,13 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Standard Action**
-  // **Target:** one creature within range
+  // **Target:** One creature within range
   // You make a Weapon Light Blade basic attack against the target.
   // **Attack:** Dexterity Modifier vs. Armor Class
   // **Success:** The target takes ability damage dice + Dexterity Modifier damage. The target is affected by Riposte until the start of your next turn.
   //     **Immediate Interrupt**
-  //     **Trigger:** the affected creature attacks you
-  //     **Target:** the triggering creature
+  //     **Trigger:** The affected creature attacks you
+  //     **Target:** The triggering creature
   //     You make a Weapon Light Blade basic attack against the triggering creature.
   //     **Attack:** Strength Modifier vs. Armor Class
   //     **Success:** The triggering creature takes ability damage dice + Strength Modifier damage.
@@ -654,6 +674,7 @@ export const Examples: Array<Example> = [
     // Will attack against the target. On a hit, you teleport the target to an unoccupied square within 3 squares of you. On a miss, the effect ends.
     name: 'Summons of Khirad (4e)',
     resource: PerDay,
+    costs: [{ cost: 1 }],
     actions: [
       action({
         class: Dnd4eActionClasses.StandardAction,
@@ -667,7 +688,7 @@ export const Examples: Array<Example> = [
               outcomes: {
                 success: [
                   damage(amount({ dice: RandomExpressions.dice(2, 10), potencyMultiplier: 1 }), Psychic),
-                  move(MovementType.Teleport, null, { destination: { within: 3, of: ActionRole.You } }),
+                  move(MovementType.Teleport, null, { destination: { within: 3, of: ActionRole.Self } }),
                   condition('Summons of Khirad', {
                     duration: [
                       ActionDurations.upkeep(
@@ -680,7 +701,7 @@ export const Examples: Array<Example> = [
                                 offense: Dnd4e.ConstitutionModifier,
                                 defense: Dnd4e.Will,
                                 outcomes: {
-                                  success: [move(MovementType.Teleport, null, { destination: { within: 3, of: ActionRole.You } })],
+                                  success: [move(MovementType.Teleport, null, { destination: { within: 3, of: ActionRole.Self } })],
                                   failure: [end()],
                                 },
                               }),
@@ -701,15 +722,15 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Standard Action**
-  // **Target:** one creature within 10 squares
+  // **Target:** One creature within 10 squares
   // **Attack:** Constitution Modifier vs. Will
   // **Success:** The target takes 2d10 + Constitution Modifier Psychic damage.
   //   Teleport the target to a space within 3 squares of you.
   //   The target is affected by Summons of Khirad until the end of your next turn, extended each time you use Sustain, for up to 5 minutes.
   //     **Sustain · Minor Action**
-  //     **Target:** the affected creature
+  //     **Target:** The affected creature
   //     **Attack:** Constitution Modifier vs. Will
-  //     **Success:** Teleport the target to a space within 3 squares of you.
+  //     **Success:** Teleport the affected creature to a space within 3 squares of you.
   //     **Failure:** Summons of Khirad ends.
   {
     // Daily, Arcane, Cold, Conjuration, Implement. Ranged 20. Effect: You conjure a 5-foot-tall hand of ice in an unoccupied square within range,
@@ -719,6 +740,7 @@ export const Examples: Array<Example> = [
     // power. As a standard action, you can attack another target with the hand, but it must release a target it has grabbed.
     name: "Bigby's Icy Grasp (4e)",
     resource: PerDay,
+    costs: [{ cost: 1 }],
     actions: [
       action({
         class: Dnd4eActionClasses.StandardAction,
@@ -806,33 +828,34 @@ export const Examples: Array<Example> = [
   //   **Target:** Icy Hand
   //   Move Icy Hand 6 squares.
   //   **Attack · Standard Action**
-  //   **Target:** one creature that is Grabbed within 1 square of Icy Hand
+  //   **Target:** One creature that is Grabbed within 1 square of Icy Hand
   //   The target's Grabbed ends.
-  //   **Target:** one creature within 1 square of Icy Hand
+  //   **Target:** One creature within 1 square of Icy Hand
   //   **Attack:** Intelligence Modifier vs. Reflex
   //   **Success:** The target takes 2d8 + Intelligence Modifier Cold damage.
   //     The target is Grabbed (sustain minor).
   //     If the target attempts to escape, the hand uses your Fortitude or Reflex defense.
   //   **Sustain · Minor Action**
-  //   **Target:** one creature that is Grabbed within 1 square of Icy Hand
+  //   **Target:** One creature that is Grabbed within 1 square of Icy Hand
   //   The target takes 1d8 + Intelligence Modifier Cold damage.
   {
     // Daily, Divine. Immediate Interrupt. Close burst 1. Trigger: An adjacent ally is hit by a melee or a ranged attack. Effect: You are hit by the
     // attack instead.
     name: "Martyr's Blessing (4e)",
     resource: PerDay,
+    costs: [{ cost: 1 }],
     actions: [
       action({
         class: Dnd4eActionClasses.ImmediateInterrupt,
-        trigger: { event: TriggerEvent.Hit, subject: { range: 1, targets: [ActionRelation.Ally] }, source: { tags: [[Melee, Ranged]] } },
-        targeting: select({ from: ActionRole.You, effects: [redirect()] }),
+        trigger: { event: TriggerEvent.HitByAttack, subject: { range: 1, targets: [ActionRelation.Ally] }, source: { tags: [[Melee, Ranged]] } },
+        targeting: select({ from: ActionRole.Self, effects: [redirect()] }),
       }),
     ],
   },
   // Rendered:
   // **Immediate Interrupt**
-  // **Trigger:** an ally within 1 square is hit by an attack with a Melee or Ranged action
-  // **Target:** you
+  // **Trigger:** An ally within 1 square is hit by an attack with a Melee or Ranged action
+  // **Target:** Self
   // The triggering attack targets you instead.
   {
     // Encounter, Martial, Weapon. Immediate Interrupt. Melee or Ranged weapon. Trigger: You or an ally is attacked by a creature. Target: The
@@ -840,6 +863,7 @@ export const Examples: Array<Example> = [
     // Dexterity modifier damage (ranged). The target takes a penalty to its attack roll for the triggering attack equal to 3 + your Wisdom modifier.
     name: 'Disruptive Strike (4e)',
     resource: PerEncounter,
+    costs: [{ cost: 1 }],
     actions: [
       action({
         class: Dnd4eActionClasses.ImmediateInterrupt,
@@ -888,8 +912,8 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Immediate Interrupt**
-  // **Trigger:** a creature attacks you or an ally
-  // **Target:** the triggering creature
+  // **Trigger:** A creature attacks you or an ally
+  // **Target:** The triggering creature
   // You choose one:
   //   - **Melee:** You make a Melee basic attack against the triggering creature.
   //     **Attack:** Strength Modifier vs. Armor Class
@@ -903,11 +927,12 @@ export const Examples: Array<Example> = [
     // Strength modifier damage (melee) or 3[W] + Dexterity modifier damage (ranged) per attack. Miss: Half damage per attack.
     name: 'Attacks on the Run (4e)',
     resource: PerDay,
+    costs: [{ cost: 1 }],
     actions: [
       action({
         class: Dnd4eActionClasses.StandardAction,
         targeting: select({
-          from: ActionRole.You,
+          from: ActionRole.Self,
           effects: [
             choose([{ effects: [move(MovementType.Stride, Dnd4e.Speed.variable)] }], { optional: true }),
             descriptive('You can make the attacks at any point during the move.'),
@@ -962,7 +987,7 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Standard Action**
-  // **Target:** you
+  // **Target:** Self
   // You can stride your Speed squares.
   // You can make the attacks at any point during the move.
   // You choose one:
@@ -982,18 +1007,19 @@ export const Examples: Array<Example> = [
     // (close burst 1). Attack: Strength vs. AC. Hit: 1[W] + Strength modifier damage.
     name: 'Come and Get It (4e)',
     resource: PerEncounter,
+    costs: [{ cost: 1 }],
     actions: [
       action({
         class: Dnd4eActionClasses.StandardAction,
         targeting: [
           select({
-            from: ActionRole.You,
+            from: ActionRole.Self,
             area: { type: AreaShape.Sphere, radius: 3 },
             targets: [ActionRelation.Enemy],
-            effects: [move(MovementType.Shift, 2, { destination: { within: 1, of: ActionRole.You } })],
+            effects: [move(MovementType.Shift, 2, { destination: { within: 1, of: ActionRole.Self } })],
           }),
           select({
-            from: ActionRole.You,
+            from: ActionRole.Self,
             area: { type: AreaShape.Sphere, radius: 1 },
             count: AnyNumber,
             previous: PreviousTargets.Only,
@@ -1005,9 +1031,9 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Standard Action**
-  // **Target:** each enemy in a 3-square burst around you
+  // **Target:** Each enemy in a 3-square burst around you
   // Shift each target up to 2 squares, ending within 1 square of you.
-  // **Target:** any number of the targets in a 1-square burst around you
+  // **Target:** Any number of the targets in a 1-square burst around you
   // You make a Melee basic attack against each target.
   // **Attack:** Strength Modifier vs. Armor Class
   // **Success:** Each target takes ability damage dice + Strength Modifier damage.
@@ -1016,6 +1042,7 @@ export const Examples: Array<Example> = [
     // Make two attack rolls, take the higher result, and apply it to both targets. Hit: 2[W] + Dexterity modifier damage.
     name: 'Split the Tree (4e)',
     resource: PerDay,
+    costs: [{ cost: 1 }],
     actions: [
       action({
         class: Dnd4eActionClasses.StandardAction,
@@ -1056,7 +1083,7 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Standard Action**
-  // **Target:** one creature within range
+  // **Target:** One creature within range
   // You make a Ranged basic attack against the target.
   // **Attack:** Dexterity Modifier vs. Armor Class, rolling twice and using the higher
   // **Success:** The target takes 2× ability damage dice + Dexterity Modifier damage.
@@ -1065,29 +1092,38 @@ export const Examples: Array<Example> = [
   //   **Attack:** Dexterity Modifier vs. Armor Class, rolling twice and using the higher
   //   **Success:** That creature takes 2× ability damage dice + Dexterity Modifier damage.
   {
-    // Primary attack: Dexterity vs. AC. Miss: make a secondary attack against the same target: Dexterity vs. AC, half damage.
+    // Daily, Martial, Weapon. Standard Action. Melee or Ranged weapon. Requirement: You must be wielding a crossbow, a light blade, or a sling.
+    // Target: One creature. Attack: Dexterity vs. AC. Hit: 3[W] + Dexterity modifier damage, and you slide the target 1 square.
+    // Effect: Until the end of the encounter, each time you hit the target you slide it 1 square.
     name: 'Trick Strike (4e)',
+    resource: PerDay,
+    costs: [{ cost: 1 }],
     actions: [
       action({
         class: Dnd4eActionClasses.StandardAction,
         targeting: select({
           effects: [
             useBasic(
-              { tags: [Weapon] },
+              { tags: [Weapon, [LightBlade, Crossbow, Sling]] },
               {
                 offense: Dnd4e.DexterityModifier,
                 defense: Dnd4e.ArmorClass,
                 potency: Dnd4e.DexterityModifier,
-                outcomes: {
-                  failure: [
-                    useBasic(
-                      { tags: [Weapon] },
-                      { offense: Dnd4e.DexterityModifier, defense: Dnd4e.ArmorClass, potency: Dnd4e.DexterityModifier, factor: 0.5 }
-                    ),
-                  ],
-                },
+                dice: 3,
+                outcomes: { success: [move(MovementType.Slide, 1)] },
               }
             ),
+            condition('Trick Strike', {
+              duration: ActionDurations.until(GameTimeUnit.Encounter),
+              triggers: [
+                trigger({
+                  event: TriggerEvent.HitByAttack,
+                  subject: ActionRole.Bearer,
+                  object: ActionRole.Self,
+                  targeting: select({ from: ActionRole.Bearer, effects: [move(MovementType.Slide, 1)] }),
+                }),
+              ],
+            }),
           ],
         }),
       }),
@@ -1095,18 +1131,20 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Standard Action**
-  // **Target:** one creature within range
-  // You make a Weapon basic attack against the target.
+  // **Target:** One creature within range
+  // You make a Weapon (Light Blade, Crossbow or Sling) basic attack against the target.
   // **Attack:** Dexterity Modifier vs. Armor Class
-  // **Success:** The target takes ability damage dice + Dexterity Modifier damage.
-  // **Failure:** You make a Weapon basic attack against the target.
-  //   **Attack:** Dexterity Modifier vs. Armor Class
-  //   **Success:** The target takes half of (ability damage dice + Dexterity Modifier) damage.
+  // **Success:** The target takes 3× ability damage dice + Dexterity Modifier damage. Slide the target 1 square.
+  // The target is affected by Trick Strike until the end of the encounter.
+  //   **Trigger:** The affected creature is hit by an attack from you
+  //   Slide the affected creature 1 square.
   {
-    // Area burst 2 within 20 squares. Intelligence vs. Will. Hit: the target is slowed (save ends). If the target fails its first saving throw, it
-    // becomes unconscious (save ends). Miss: the target is slowed (save ends).
+    // Daily, Arcane, Implement, Sleep. Standard Action. Area burst 2 within 20 squares. Target: Each creature in burst. Attack: Intelligence vs. Will.
+    // Hit: The target is slowed (save ends). If the target fails its first saving throw against this power, the target becomes unconscious (save ends).
+    // Miss: The target is slowed (save ends).
     name: 'Sleep (4e)',
     resource: PerDay,
+    costs: [{ cost: 1 }],
     actions: [
       action({
         class: Dnd4eActionClasses.StandardAction,
@@ -1123,7 +1161,7 @@ export const Examples: Array<Example> = [
                     duration: SaveEnds,
                     triggers: [
                       trigger({
-                        event: TriggerEvent.FailedSave,
+                        event: TriggerEvent.FailsSave,
                         targeting: select({ effects: [condition(Unconscious, { duration: SaveEnds }), end()] }),
                       }),
                     ],
@@ -1139,31 +1177,34 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Standard Action**
-  // **Target:** each creature in a 2-square burst within 20 squares
+  // **Target:** Each creature in a 2-square burst within 20 squares
   // **Attack:** Intelligence Modifier vs. Will
   // **Success:** Each target is Slowed (save ends).
-  //     **Trigger:** the affected creature fails a saving throw against Slowed
-  //     **Target:** the affected creature
-  //     The target is Unconscious (save ends).
+  //     **Trigger:** The affected creature fails a saving throw against Slowed
+  //     The affected creature is Unconscious (save ends).
   //     Slowed ends.
   // **Failure:** Each target is Slowed (save ends).
   {
-    // You gain a +6 bonus to AC until the end of the encounter. Each time an attack misses you, the bonus decreases by 2.
+    // Daily, Arcane, Illusion. Minor Action. Personal. Effect: Three duplicate images of yourself appear in your space, and you gain a +6 power
+    // bonus to AC. Each time an attack misses you, one of your duplicate images disappears and the bonus granted by this power decreases by 2. When
+    // the bonus reaches 0, all your images are gone and the power ends. Otherwise, the effect lasts for 1 hour.
     name: 'Mirror Image (4e)',
     resource: PerDay,
+    costs: [{ cost: 1 }],
     actions: [
       action({
         class: Dnd4eActionClasses.MinorAction,
         targeting: select({
-          from: ActionRole.You,
+          from: ActionRole.Self,
           effects: [
             condition('Mirror Image', {
-              duration: ActionDurations.until(GameTimeUnit.Encounter),
-              effects: [bonus(Dnd4e.ArmorClass, 6)],
+              duration: ActionDurations.hours(1),
+              stacks: 3,
+              effects: [bonus(Dnd4e.ArmorClass, NumericExpressions.multiply([ConditionStacks, 2]))],
               triggers: [
                 trigger({
-                  event: TriggerEvent.Missed,
-                  targeting: select({ effects: [descriptive('The bonus decreases by 2. When it reaches 0, Mirror Image ends.')] }),
+                  event: TriggerEvent.MissedByAttack,
+                  targeting: select({ effects: [removeStacks(1)] }),
                 }),
               ],
             }),
@@ -1174,16 +1215,18 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Minor Action**
-  // **Target:** you
-  // You are affected by Mirror Image until the end of the encounter.
-  //   +6 Armor Class
-  //   **Trigger:** an attack misses the affected creature
-  //   **Target:** the affected creature
-  //   The bonus decreases by 2. When it reaches 0, Mirror Image ends.
+  // **Target:** Self
+  // You are affected by Mirror Image (3 stacks) for 1 hour. It ends early if it has no stacks left.
+  //   +2 Armor Class per stack
+  //   **Trigger:** An attack misses you
+  //   Remove 1 stack from Mirror Image.
   {
-    // Wisdom vs. Will. Hit: choose one: the target is knocked prone, or you slide it 3 squares.
+    // Encounter, Charm, Divine, Implement. Standard Action. Ranged 10. Target: One creature. Attack: Wisdom vs. Will. Hit: The target is dazed until
+    // the end of your next turn. In addition, you can choose to knock the target prone or slide the target a number of squares equal to 3 + your
+    // Charisma modifier.
     name: 'Command (4e)',
     resource: PerEncounter,
+    costs: [{ cost: 1 }],
     actions: [
       action({
         class: Dnd4eActionClasses.StandardAction,
@@ -1195,10 +1238,14 @@ export const Examples: Array<Example> = [
               defense: Dnd4e.Will,
               outcomes: {
                 success: [
-                  choose([
-                    { label: 'Prone', effects: [condition(Prone)] },
-                    { label: 'Slide', effects: [move(MovementType.Slide, 3)] },
-                  ]),
+                  condition(Dazed, { duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnEnd }) }),
+                  choose(
+                    [
+                      { label: 'Prone', effects: [condition(Prone)] },
+                      { label: 'Slide', effects: [move(MovementType.Slide, NumericExpressions.sum([3, Dnd4e.CharismaModifier.variable]))] },
+                    ],
+                    { optional: true }
+                  ),
                 ],
               },
             }),
@@ -1209,14 +1256,16 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Standard Action**
-  // **Target:** one creature within 10 squares
+  // **Target:** One creature within 10 squares
   // **Attack:** Wisdom Modifier vs. Will
-  // **Success:** You choose one:
+  // **Success:** The target is Dazed until the end of your next turn.
+  //   You can choose one:
   //     - **Prone:** The target is Prone.
-  //     - **Slide:** Slide the target 3 squares.
+  //     - **Slide:** Slide the target 3 + Charisma Modifier squares.
   {
-    // Wisdom vs. Reflex. Hit: 1d6 + Wis radiant damage, and one ally you can see chooses either to gain temporary hit points equal to your Charisma
-    // modifier or to make a saving throw.
+    // At-Will, Divine, Implement, Radiant. Standard Action. Ranged 5. Target: One creature. Attack: Wisdom vs. Reflex. Hit: 1d6 + Wisdom modifier
+    // radiant damage, and one ally you can see chooses either to gain temporary hit points equal to your Charisma modifier + one-half your level or to
+    // make a saving throw. Increase damage to 2d6 + Wisdom modifier at 21st level.
     name: 'Sacred Flame (4e)',
     actions: [
       action({
@@ -1232,17 +1281,22 @@ export const Examples: Array<Example> = [
                 success: [
                   damage(amount({ dice: RandomExpressions.dice(1, 6), potencyMultiplier: 1 }), Radiant),
                   select({
-                    from: ActionRole.You,
-                    range: 10,
+                    from: ActionRole.Self,
+                    range: UnlimitedRange,
                     targets: [ActionRelation.Ally],
                     effects: [
                       choose(
                         [
                           {
                             label: 'Temporary hit points',
-                            effects: [healing(amount({ bonus: Dnd4e.CharismaModifier.variable }), { temporary: true })],
+                            effects: [
+                              gainResource(
+                                TemporaryHitPoints,
+                                amount({ bonus: NumericExpressions.sum([Dnd4e.CharismaModifier.variable, Dnd4e.HalfLevel]) })
+                              ),
+                            ],
                           },
-                          { label: 'Saving throw', effects: [descriptive('The ally makes a saving throw.')] },
+                          { label: 'Saving throw', effects: [testDuration(SaveEnds)] },
                         ],
                         { by: ActionRole.Target }
                       ),
@@ -1258,26 +1312,27 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Standard Action**
-  // **Target:** one creature within 5 squares
+  // **Target:** One creature within 5 squares
   // **Attack:** Wisdom Modifier vs. Reflex
   // **Success:** The target takes 1d6 + Wisdom Modifier Radiant damage.
-  //   Then, against an ally within 10 squares:
-  //     The target chooses one:
-  //       - **Temporary hit points:** That creature gains Charisma Modifier temporary hit points.
-  //       - **Saving throw:** The ally makes a saving throw.
+  //   An ally chooses one:
+  //     - **Temporary hit points:** It gains Charisma Modifier + one-half Level temporary hit points.
+  //     - **Saving throw:** It makes a saving throw.
   {
-    // The target gains a +5 bonus to all defenses until it attacks or until the end of your next turn.
+    // Encounter, Divine. Standard Action. Ranged 10. Target: You or one creature. Effect: The target receives a +5 bonus to all defenses. The effect
+    // lasts until the target attacks or until the end of your next turn.
     name: 'Sanctuary (4e)',
     resource: PerEncounter,
+    costs: [{ cost: 1 }],
     actions: [
       action({
         class: Dnd4eActionClasses.StandardAction,
         targeting: select({
-          range: 5,
-          targets: [ActionRelation.Ally],
+          range: 10,
+          targets: [ActionRelation.Origin, ActionRelation.Ally, ActionRelation.Enemy],
           effects: [
             condition('Sanctuary', {
-              duration: [ActionDurations.rounds(1, { point: TurnPoint.End }), ActionDurations.endsOn({ event: TriggerEvent.Attacks })],
+              duration: [ActionDurations.rounds(1, { boundary: TurnBoundary.TurnEnd }), ActionDurations.endsOn({ event: TriggerEvent.Attacks })],
               effects: [bonus(Dnd4e.ArmorClass, 5), bonus(Dnd4e.Fortitude, 5), bonus(Dnd4e.Reflex, 5), bonus(Dnd4e.Will, 5)],
             }),
           ],
@@ -1287,24 +1342,29 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Standard Action**
-  // **Target:** an ally within 5 squares
+  // **Target:** You or one creature within 10 squares
   // The target is affected by Sanctuary until the end of your next turn or until it attacks a creature.
   //   +5 Armor Class
   //   +5 Fortitude
   //   +5 Reflex
   //   +5 Will
   {
-    // Close burst 1, each enemy in the burst. Charisma vs. Will. Hit: 2d8 + Cha radiant damage. Effect: the targets are weakened (save ends). You
-    // can't use this power if any ally is within 5 squares of you.
+    // Daily, Divine, Implement, Radiant. Standard Action. Close burst 1. Target: Each enemy in burst. Attack: Charisma vs. Will. Hit: 2d8 + Charisma
+    // modifier radiant damage. Effect: The targets are weakened (save ends). Special: You cannot use this power if any allies are within 5 squares of
+    // you.
     name: 'One Stands Alone (4e)',
     resource: PerDay,
+    costs: [{ cost: 1 }],
     actions: [
       action({
         class: Dnd4eActionClasses.StandardAction,
-        requirement: 'No ally is within 5 squares of you.',
+        requirement: Expressions.equals([
+          ArrayExpressions.length(ArrayExpressions.filter(creaturesWithin(ActionRole.Self, 5), (it) => isRelation(it, ActionRelation.Ally))),
+          0,
+        ]),
         potency: Dnd4e.CharismaModifier,
         targeting: select({
-          from: ActionRole.You,
+          from: ActionRole.Self,
           area: { type: AreaShape.Sphere, radius: 1 },
           targets: [ActionRelation.Enemy],
           effects: [
@@ -1321,28 +1381,27 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Standard Action** · Requirement: No ally is within 5 squares of you.
-  // **Target:** each enemy in a 1-square burst around you
+  // **Target:** Each enemy in a 1-square burst around you
   // **Attack:** Charisma Modifier vs. Will
   // **Success:** Each target takes 2d8 + Charisma Modifier Radiant damage.
   // Each target is Weakened (save ends).
   {
-    // Strength vs. AC, with a +1 bonus to the attack roll for each enemy adjacent to you. Hit: 2[W] + Str damage.
+    // At-Will, Divine, Weapon. Standard Action. Melee weapon. Target: One creature. Attack: Strength + 1 per enemy adjacent to you vs. AC. Hit: 1[W]
+    // + Strength modifier damage. Increase damage to 2[W] + Strength modifier at 21st level.
     name: 'Valiant Strike (4e)',
-    resource: PerEncounter,
     actions: [
       action({
         class: Dnd4eActionClasses.StandardAction,
         targeting: select({
           effects: [
             useBasic(
-              { tags: [Weapon] },
+              { tags: [Melee] },
               {
                 offense: Dnd4e.StrengthModifier,
                 defense: Dnd4e.ArmorClass,
                 potency: Dnd4e.StrengthModifier,
-                dice: 2,
                 attackBonus: ArrayExpressions.length(
-                  ArrayExpressions.filter(creaturesWithin(ActionRole.You, 1), (it) => isRelation(it, ActionRelation.Enemy))
+                  ArrayExpressions.filter(creaturesWithin(ActionRole.Self, 1), (it) => isRelation(it, ActionRelation.Enemy))
                 ),
               }
             ),
@@ -1353,31 +1412,33 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Standard Action**
-  // **Target:** one creature within range
-  // You make a Weapon basic attack against the target.
-  // **Attack:** Strength Modifier vs. Armor Class, with a bonus to the attack roll equal to the number of creatures within 1 of you that are enemy
-  // **Success:** The target takes 2× ability damage dice + Strength Modifier damage.
+  // **Target:** One creature within range
+  // You make a Melee basic attack against the target.
+  // **Attack:** Strength Modifier vs. Armor Class, with a bonus to the attack roll equal to the number of enemies within 1 square of you
+  // **Success:** The target takes ability damage dice + Strength Modifier damage.
   {
-    // Stance. Until the stance ends, any enemy that starts its turn adjacent to you takes 1[W] damage, as long as you are able to make opportunity
-    // attacks.
+    // Daily, Martial, Stance, Weapon. Minor Action. Personal. Effect: Any enemy that starts its turn adjacent to you takes 1[W] damage, as long as
+    // you are able to make opportunity attacks.
     name: 'Rain of Steel (4e)',
     resource: PerDay,
+    costs: [{ cost: 1 }],
     actions: [
       action({
         class: Dnd4eActionClasses.MinorAction,
         targeting: select({
-          from: ActionRole.You,
+          from: ActionRole.Self,
           effects: [
             condition('Rain of Steel', {
               duration: ActionDurations.until(GameTimeUnit.Encounter),
               effects: [CharacterEffects.descriptive('This is a stance. It ends when you take another stance.')],
               triggers: [
                 trigger({
-                  event: TriggerEvent.StartOfTurn,
+                  event: TriggerEvent.TurnStart,
                   subject: { range: 1, targets: [ActionRelation.Enemy] },
+                  requirement: 'You are able to make opportunity attacks.',
                   targeting: select({
                     from: ActionRole.Subject,
-                    effects: [descriptive('The target takes 1[W] damage, as long as you are able to make opportunity attacks.')],
+                    effects: [descriptive('The triggering creature takes 1[W] damage.')],
                   }),
                 }),
               ],
@@ -1389,16 +1450,16 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Minor Action**
-  // **Target:** you
+  // **Target:** Self
   // You are affected by Rain of Steel until the end of the encounter.
   //   This is a stance. It ends when you take another stance.
-  //   **Trigger:** an enemy within 1 square starts its turn
-  //   **Target:** the triggering creature
-  //   The target takes 1[W] damage, as long as you are able to make opportunity attacks.
+  //   **Trigger:** An enemy within 1 square starts its turn · Requirement: You are able to make opportunity attacks.
+  //   The triggering creature takes 1[W] damage.
   {
     // Targets one conjuration or zone. Intelligence vs. the Will of its creator. Hit: the conjuration or zone is destroyed.
     name: 'Dispel Magic (4e)',
     resource: PerEncounter,
+    costs: [{ cost: 1 }],
     actions: [
       action({
         class: Dnd4eActionClasses.StandardAction,
@@ -1415,12 +1476,13 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Standard Action**
-  // **Target:** one creature within 10 squares
+  // **Target:** One creature within 10 squares
   // Target one conjuration or zone. Make an Intelligence attack against the Will of its creator. **Hit:** the conjuration or zone is destroyed.
   {
     // Reliable. Strength vs. AC. Hit: 3[W] + Str damage. If you miss, the power is not expended.
     name: 'Brute Strike (4e)',
     resource: PerDay,
+    costs: [{ cost: 1 }],
     actions: [
       action({
         class: Dnd4eActionClasses.StandardAction,
@@ -1443,7 +1505,7 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Standard Action**
-  // **Target:** one creature within range
+  // **Target:** One creature within range
   // You make a Weapon basic attack against the target.
   // **Attack:** Strength Modifier vs. Armor Class
   // **Success:** The target takes 3× ability damage dice + Strength Modifier damage.
@@ -1486,7 +1548,7 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Two Actions ◆◆** · Requirement: Expend a heal or harm spell.
-  // **Target:** one creature within range
+  // **Target:** One creature within range
   // You make a Weapon Melee basic attack against the target.
   // **Success:** You make a Heal Spell or Harm Spell action against the target.
   //   **Success:** Cast the 1-action version of the expended spell on the target. It automatically fails its save, or critically fails on a critical hit.
@@ -1499,11 +1561,11 @@ export const Examples: Array<Example> = [
         class: Pf2eActionClasses.TwoActions,
         targeting: [
           select({
-            from: ActionRole.You,
+            from: ActionRole.Self,
             effects: [
               move(MovementType.Stride, NumericExpressions.multiply([Pf2e.Speed.variable, 2])),
               select({
-                from: ActionRole.You,
+                from: ActionRole.Self,
                 effects: [
                   descriptive('Roll one Athletics check and compare it to the Fortitude DC of each creature whose space you move through.'),
                   test({
@@ -1522,29 +1584,30 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Two Actions ◆◆**
-  // **Target:** you
+  // **Target:** Self
   // You stride Speed × 2 feet.
   // Roll one Athletics check and compare it to the Fortitude DC of each creature whose space you move through.
   // **Attack:** Athletics vs. Fortitude
   // **Success:** You move through its space.
-  // **Target:** one creature within range
+  // **Target:** One creature within range
   // You make a Weapon Melee basic attack against the target.
   {
     // Free action, once per day. Trigger: you fail a check. Reroll it and use the new result.
     name: 'Halfling Luck (PF2e)',
     resource: PerDay,
+    costs: [{ cost: 1 }],
     actions: [
       action({
         class: Pf2eActionClasses.FreeAction,
         trigger: { event: TriggerEvent.FailsCheck },
-        targeting: select({ from: ActionRole.You, effects: [reroll()] }),
+        targeting: select({ from: ActionRole.Self, effects: [reroll()] }),
       }),
     ],
   },
   // Rendered:
   // **Free Action ◇**
-  // **Trigger:** you fails a check
-  // **Target:** you
+  // **Trigger:** You fail a check
+  // **Target:** Self
   // Reroll the triggering roll and use the new result.
   {
     // Reaction. Trigger: you would take physical damage while your shield is raised. Reduce the damage by the shield's Hardness; you and the shield
@@ -1553,10 +1616,10 @@ export const Examples: Array<Example> = [
     actions: [
       action({
         class: Pf2eActionClasses.Reaction,
-        trigger: { event: TriggerEvent.Damaged },
+        trigger: { event: TriggerEvent.TakesDamage },
         requirement: 'Your shield is raised.',
         targeting: select({
-          from: ActionRole.You,
+          from: ActionRole.Self,
           effects: [descriptive("Reduce the damage by your shield's Hardness. You and your shield each take any remaining damage.")],
         }),
       }),
@@ -1564,18 +1627,19 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Reaction ⟲** · Requirement: Your shield is raised.
-  // **Trigger:** you takes damage
-  // **Target:** you
+  // **Trigger:** You take damage
+  // **Target:** Self
   // Reduce the damage by your shield's Hardness. You and your shield each take any remaining damage.
   {
     // Free action, once per day. Your next spell this turn costs 1 fewer action, if it is a cantrip or at least 2 ranks below your highest rank.
     name: 'Quickened Casting (PF2e)',
     resource: PerDay,
+    costs: [{ cost: 1 }],
     actions: [
       action({
         class: Pf2eActionClasses.FreeAction,
         targeting: select({
-          from: ActionRole.You,
+          from: ActionRole.Self,
           effects: [
             // FLAG: needs a spell-cast trigger. TriggerEvent.Casts was removed because not every ruleset has spells.
             descriptive('Your next spell this turn costs 1 fewer action, if it is a cantrip or at least 2 ranks below your highest rank.'),
@@ -1586,7 +1650,7 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Free Action ◇**
-  // **Target:** you
+  // **Target:** Self
   // Your next spell this turn costs 1 fewer action, if it is a cantrip or at least 2 ranks below your highest rank.
   {
     // Summon a guardian with 50 HP within 120 feet. When you cast it and each time you Sustain it, move it up to 20 feet and choose: Attack (spell
@@ -1739,7 +1803,7 @@ export const Examples: Array<Example> = [
                   },
                 }),
               ],
-              { otherwise: [healing(amount({ dice: RandomExpressions.dice(1, 8) }))] }
+              { otherwise: [gainResource(HitPoints, amount({ dice: RandomExpressions.dice(1, 8) }))] }
             ),
           ],
         }),
@@ -1764,7 +1828,7 @@ export const Examples: Array<Example> = [
                   },
                 }),
               ],
-              { otherwise: [healing(amount({ dice: RandomExpressions.dice(1, 8), bonus: 8 }))] }
+              { otherwise: [gainResource(HitPoints, amount({ dice: RandomExpressions.dice(1, 8), bonus: 8 }))] }
             ),
           ],
         }),
@@ -1773,7 +1837,7 @@ export const Examples: Array<Example> = [
         name: '3 actions',
         class: Pf2eActionClasses.ThreeActions,
         targeting: select({
-          from: ActionRole.You,
+          from: ActionRole.Self,
           area: { type: AreaShape.Sphere, radius: 30 },
           effects: [
             when(
@@ -1790,7 +1854,7 @@ export const Examples: Array<Example> = [
                   },
                 }),
               ],
-              { otherwise: [healing(amount({ dice: RandomExpressions.dice(1, 8) }))] }
+              { otherwise: [gainResource(HitPoints, amount({ dice: RandomExpressions.dice(1, 8) }))] }
             ),
           ],
         }),
@@ -1799,34 +1863,34 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **1 action · Single Action ◆**
-  // **Target:** one creature within 1 foot
+  // **Target:** One creature within 1 foot
   // If the target is Undead:
   //   **Fortitude save** against your Spell DC
   //   **Success:** The target takes half Vitality damage.
   //   **Failure:** The target takes 1d8 Vitality damage.
   //   **Critical Failure:** The target takes double Vitality damage.
   // Otherwise:
-  //   The target regains 1d8 hit points.
+  //   The target gains 1d8 hit points.
   //
   // **2 actions · Two Actions ◆◆**
-  // **Target:** one creature within 30 feet
+  // **Target:** One creature within 30 feet
   // If the target is Undead:
   //   **Fortitude save** against your Spell DC
   //   **Success:** The target takes half Vitality damage.
   //   **Failure:** The target takes 1d8 + 8 Vitality damage.
   //   **Critical Failure:** The target takes double Vitality damage.
   // Otherwise:
-  //   The target regains 1d8 + 8 hit points.
+  //   The target gains 1d8 + 8 hit points.
   //
   // **3 actions · Three Actions ◆◆◆**
-  // **Target:** each creature in a 30-foot burst around you
+  // **Target:** Each creature in a 30-foot burst around you
   // If a target is Undead:
   //   **Fortitude save** against your Spell DC
   //   **Success:** Each target takes half Vitality damage.
   //   **Failure:** Each target takes 1d8 Vitality damage.
   //   **Critical Failure:** Each target takes double Vitality damage.
   // Otherwise:
-  //   Each target regains 1d8 hit points.
+  //   Each target gains 1d8 hit points.
   {
     // One ray per action spent (1 to 3), each against a different creature, each with its own spell attack roll. The multiple attack penalty
     // increases only after all of the rays. At 2+ actions each ray deals more damage.
@@ -1854,19 +1918,19 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **1 action · Single Action ◆**
-  // **Target:** one creature within 60 feet
+  // **Target:** One creature within 60 feet
   // **Attack:** Spell Attack vs. Armor Class
   // **Success:** The target takes 2d6 Fire damage.
   // **Critical Success:** The target takes double Fire damage.
   //
   // **2 actions · Two Actions ◆◆**
-  // **Target:** up to 2 creatures within 60 feet
+  // **Target:** Up to 2 creatures within 60 feet
   // **Attack:** Spell Attack vs. Armor Class
   // **Success:** Each target takes 4d6 Fire damage.
   // **Critical Success:** Each target takes double Fire damage.
   //
   // **3 actions · Three Actions ◆◆◆**
-  // **Target:** up to 3 creatures within 60 feet
+  // **Target:** Up to 3 creatures within 60 feet
   // **Attack:** Spell Attack vs. Armor Class
   // **Success:** Each target takes 4d6 Fire damage.
   // **Critical Success:** Each target takes double Fire damage.
@@ -1887,7 +1951,7 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Two Actions ◆◆**
-  // **Target:** up to 2 creatures within range
+  // **Target:** Up to 2 creatures within range
   // Roll once and compare the result to each target's AC.
   // You make a Weapon Melee basic attack against each target.
   {
@@ -1914,9 +1978,9 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Two Actions ◆◆** · Requirement: You are wielding two melee weapons, each in a different hand.
-  // **Target:** one creature within range
+  // **Target:** One creature within range
   // You make a Weapon Melee basic attack against the target.
-  // **Target:** one creature within range
+  // **Target:** One creature within range
   // You make a Weapon Melee basic attack against the target.
   // Use your other weapon. If both Strikes hit the same target, combine their damage before applying resistances and weaknesses.
   {
@@ -1928,7 +1992,7 @@ export const Examples: Array<Example> = [
         // FLAG: needs a spell-cast trigger. TriggerEvent.Casts was removed because not every ruleset has spells.
         requirement: 'Expend your prepared copy of the triggering spell.',
         targeting: select({
-          from: ActionRole.You,
+          from: ActionRole.Self,
           effects: [descriptive('Attempt to counteract the triggering spell. If you succeed, it has no effect.'), cancel()],
         }),
       }),
@@ -1936,7 +2000,7 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Reaction ⟲** · Requirement: Expend your prepared copy of the triggering spell.
-  // **Target:** you
+  // **Target:** Self
   // Attempt to counteract the triggering spell. If you succeed, it has no effect.
   // The triggering action has no effect.
   {
@@ -1948,7 +2012,7 @@ export const Examples: Array<Example> = [
         class: Pf2eActionClasses.Reaction,
         // FLAG: needs a spell-cast trigger. TriggerEvent.Casts was removed because not every ruleset has spells.
         targeting: select({
-          from: ActionRole.You,
+          from: ActionRole.Self,
           effects: [
             descriptive('The GM rolls this check in secret.'),
             test({
@@ -1967,7 +2031,7 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Reaction ⟲**
-  // **Target:** you
+  // **Target:** Self
   // The GM rolls this check in secret.
   // **Attack:** Arcana vs. Spell DC
   // **Success:** You identify the spell.
@@ -1980,9 +2044,9 @@ export const Examples: Array<Example> = [
     actions: [
       action({
         class: Pf2eActionClasses.FreeAction,
-        requirement: 'Spend 1 Focus Point.',
+        costs: [{ cost: 1, resource: FocusPoints }],
         targeting: select({
-          from: ActionRole.You,
+          from: ActionRole.Self,
           effects: [
             test({
               offense: Pf2e.Performance,
@@ -1999,8 +2063,8 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **Free Action ◇** · Requirement: Spend 1 Focus Point.
-  // **Target:** you
+  // **Free Action ◇** · Cost: 1 Focus Point
+  // **Target:** Self
   // **Attack:** Performance vs. Will
   // **Success:** Your next composition cantrip lasts 3 rounds.
   // **Failure:** Your next composition cantrip lasts 1 round.
@@ -2032,7 +2096,7 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Two Actions ◆◆**
-  // **Target:** one creature within 30 feet
+  // **Target:** One creature within 30 feet
   // **Will save** against your Spell DC
   // **Failure:** The target spends its first action on its next turn obeying your command.
   // **Critical Failure:** The target spends all its actions on its next turn obeying your command.
@@ -2083,7 +2147,7 @@ export const Examples: Array<Example> = [
   //     **Failure:** Each of them is Prone.
   //
   // **Object · Two Actions ◆◆**
-  // **Target:** one creature within 30 feet
+  // **Target:** One creature within 30 feet
   // Target one object of 1 Bulk or less. If it's unattended, it becomes slippery. If it's held, its wielder must succeed at a Reflex save or drop it.
   {
     // Will save. Failure: the target is banished. You can spend an extra action and a material cost to give the target a −2 penalty to its save.
@@ -2100,7 +2164,7 @@ export const Examples: Array<Example> = [
               defense: Pf2e.Will,
               defenderRolls: true,
               outcomes: {
-                criticalFailure: [select({ from: ActionRole.You, effects: [condition(Stunned, { duration: ActionDurations.rounds(1) })] })],
+                criticalFailure: [select({ from: ActionRole.Self, effects: [condition(Stunned, { duration: ActionDurations.rounds(1) })] })],
                 success: [descriptive('The target is banished to its home plane.')],
                 criticalSuccess: [descriptive("The target is banished and can't return by any means for 1 week.")],
               },
@@ -2121,7 +2185,7 @@ export const Examples: Array<Example> = [
               defense: Pf2e.Will,
               defenderRolls: true,
               outcomes: {
-                criticalFailure: [select({ from: ActionRole.You, effects: [condition(Stunned, { duration: ActionDurations.rounds(1) })] })],
+                criticalFailure: [select({ from: ActionRole.Self, effects: [condition(Stunned, { duration: ActionDurations.rounds(1) })] })],
                 success: [descriptive('The target is banished to its home plane.')],
                 criticalSuccess: [descriptive("The target is banished and can't return by any means for 1 week.")],
               },
@@ -2133,14 +2197,14 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Two Actions ◆◆**
-  // **Target:** one creature within 30 feet
+  // **Target:** One creature within 30 feet
   // **Will save** against your Spell DC
   // **Failure:** The target is banished to its home plane.
   // **Critical Success:** You are Stunned for 1 round.
   // **Critical Failure:** The target is banished and can't return by any means for 1 week.
   //
   // **With material · Three Actions ◆◆◆** · Requirement: A material component tied to the target.
-  // **Target:** one creature within 30 feet
+  // **Target:** One creature within 30 feet
   // The target takes a −2 status penalty to its save.
   // **Will save** against your Spell DC
   // **Failure:** The target is banished to its home plane.
@@ -2160,8 +2224,8 @@ export const Examples: Array<Example> = [
               offense: Pf2e.Medicine,
               defense: Pf2e.ClassDC,
               outcomes: {
-                criticalSuccess: [healing(amount({ dice: RandomExpressions.dice(4, 8), bonus: 10 }))],
-                success: [healing(amount({ dice: RandomExpressions.dice(2, 8) }))],
+                criticalSuccess: [gainResource(HitPoints, amount({ dice: RandomExpressions.dice(4, 8), bonus: 10 }))],
+                success: [gainResource(HitPoints, amount({ dice: RandomExpressions.dice(2, 8) }))],
                 criticalFailure: [damage(amount({ dice: RandomExpressions.dice(1, 8) }))],
               },
             }),
@@ -2173,10 +2237,10 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Single Action ◆**
-  // **Target:** you or an ally within 1 foot
+  // **Target:** You or an ally within 1 foot
   // **Attack:** Medicine vs. Class DC
-  // **Success:** The target regains 2d8 hit points.
-  // **Critical Success:** The target regains 4d8 + 10 hit points.
+  // **Success:** The target gains 2d8 hit points.
+  // **Critical Success:** The target gains 4d8 + 10 hit points.
   // **Critical Failure:** The target takes 1d8 damage.
   // The target is immune to your Battle Medicine for 1 day.
   {
@@ -2187,8 +2251,8 @@ export const Examples: Array<Example> = [
     actions: [
       action({
         class: Pf2eActionClasses.Reaction,
-        trigger: { event: TriggerEvent.Damaged },
-        requirement: 'Spend 1 Focus Point.',
+        trigger: { event: TriggerEvent.TakesDamage },
+        costs: [{ cost: 1, resource: FocusPoints }],
         targeting: select({
           from: ActionRole.Object,
           effects: [
@@ -2217,9 +2281,9 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **Reaction ⟲** · Requirement: Spend 1 Focus Point.
-  // **Trigger:** you takes damage
-  // **Target:** the creature it targeted
+  // **Reaction ⟲** · Cost: 1 Focus Point
+  // **Trigger:** You take damage
+  // **Target:** The creature it targeted
   // **Will save** against your Spell DC
   // **Success:** The creature it targeted is Persistent Bleed.
   //     Ongoing:
@@ -2247,9 +2311,9 @@ export const Examples: Array<Example> = [
               duration: ActionDurations.minutes(10),
               triggers: [
                 trigger({
-                  event: TriggerEvent.StartOfTurn,
-                  subject: ActionRole.You,
-                  targeting: select({ effects: [descriptive('You lose up to 2 Hit Points and the target regains that many.')] }),
+                  event: TriggerEvent.TurnStart,
+                  subject: ActionRole.Self,
+                  targeting: select({ effects: [descriptive('You lose up to 2 Hit Points and the affected creature regains that many.')] }),
                 }),
               ],
             }),
@@ -2260,12 +2324,11 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Two Actions ◆◆**
-  // **Target:** an ally within 30 feet
+  // **Target:** An ally within 30 feet
   // You lose up to 2 Hit Points and the target regains that many. This ignores modifiers and temporary Hit Points.
   // The target is affected by Spirit Link for 10 minutes.
-  //   **Trigger:** you starts its turn
-  //   **Target:** the affected creature
-  //   You lose up to 2 Hit Points and the target regains that many.
+  //   **Trigger:** You start your turn
+  //   You lose up to 2 Hit Points and the affected creature regains that many.
   {
     // Choose one transformation from the options your feats grant; some options require the 2-action cast. Heightened, you can choose more at once (2
     // at 6th rank, 3 at 10th).
@@ -2274,7 +2337,7 @@ export const Examples: Array<Example> = [
       action({
         class: Pf2eActionClasses.SingleAction,
         targeting: select({
-          from: ActionRole.You,
+          from: ActionRole.Self,
           effects: [
             descriptive(
               'Choose one transformation granted by your untamed order feats. Heightened (6th): choose two. Heightened (10th): choose three.'
@@ -2286,7 +2349,7 @@ export const Examples: Array<Example> = [
         name: '2 actions',
         class: Pf2eActionClasses.TwoActions,
         targeting: select({
-          from: ActionRole.You,
+          from: ActionRole.Self,
           effects: [descriptive('As the 1-action version, and you can also choose transformations that require the 2-action cast.')],
         }),
       }),
@@ -2294,11 +2357,11 @@ export const Examples: Array<Example> = [
   },
   // Rendered:
   // **Single Action ◆**
-  // **Target:** you
+  // **Target:** Self
   // Choose one transformation granted by your untamed order feats. Heightened (6th): choose two. Heightened (10th): choose three.
   //
   // **2 actions · Two Actions ◆◆**
-  // **Target:** you
+  // **Target:** Self
   // As the 1-action version, and you can also choose transformations that require the 2-action cast.
   {
     // Summon an animal whose level is set by a table by spell rank (level −1 at rank 1, level 1 at rank 2, ...). Sustained up to 1 minute.

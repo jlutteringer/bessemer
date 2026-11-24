@@ -9633,6 +9633,7 @@ __metadata:
     next: "npm:16.3.7"
     react: "npm:19.3.0"
     react-dom: "npm:19.3.0"
+    type-fest: "npm:4.32.0"
   languageName: unknown
   linkType: soft
 

@@ -9,13 +9,15 @@ import { Patch } from '@bessemer/cornerstone/patch'
 import * as Tags from '@simulacrum/ruleset/tag'
 import { AbilityTag, AbilityTagReference, TagFilter, TagFilterProps } from '@simulacrum/ruleset/tag'
 import { Ability, AbilityReference } from '@simulacrum/ruleset/ability'
+import { ValueOf } from 'type-fest'
 
-export enum ActionEffectType {
-  Descriptive = 'Descriptive',
-  Condition = 'Condition',
-  Damage = 'Damage',
-  Healing = 'Healing',
-}
+export const ActionEffectType = {
+  Descriptive: 'Descriptive',
+  Condition: 'Condition',
+  Damage: 'Damage',
+  Healing: 'Healing',
+} as const
+export type ActionEffectType = ValueOf<typeof ActionEffectType>
 
 export type ActionAmount = {
   amount: Expression<number>
@@ -32,25 +34,25 @@ export type ActionDamageProps = {
 }
 
 export type DescriptiveActionEffect = {
-  type: ActionEffectType.Descriptive
+  type: typeof ActionEffectType.Descriptive
   description: RichTextJson
   duration: Duration | null
 }
 
 export type ConditionActionEffect = {
-  type: ActionEffectType.Condition
+  type: typeof ActionEffectType.Condition
   condition: ConditionTagReference
   damage: ActionDamage | null
   duration: Duration | null
 }
 
 export type DamageActionEffect = {
-  type: ActionEffectType.Damage
+  type: typeof ActionEffectType.Damage
   damage: ActionDamage
 }
 
 export type HealingActionEffect = {
-  type: ActionEffectType.Healing
+  type: typeof ActionEffectType.Healing
   healing: ActionAmount
 }
 

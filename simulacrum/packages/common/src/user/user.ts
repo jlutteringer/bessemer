@@ -2,11 +2,13 @@ import Zod from 'zod'
 import { Uuid7 } from '@bessemer/cornerstone'
 import { UuidV7 } from '@bessemer/cornerstone/uuid/uuid-v7'
 import { BaseEntityDto, BaseEntityShape } from '@simulacrum/common/entity/entity'
+import { ValueOf } from 'type-fest'
 
-export enum UserStatus {
-  Active = 'active',
-  Inactive = 'inactive',
-}
+export const UserStatus = {
+  Active: 'active',
+  Inactive: 'inactive',
+} as const
+export type UserStatus = ValueOf<typeof UserStatus>
 
 export const UserStatusSchema: Zod.ZodType<UserStatus> = Zod.enum(UserStatus)
 

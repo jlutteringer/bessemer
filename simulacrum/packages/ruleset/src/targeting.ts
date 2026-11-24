@@ -2,6 +2,7 @@ import { Expression } from '@bessemer/cornerstone/expression'
 import { Objects } from '@bessemer/cornerstone'
 import * as Tags from '@simulacrum/ruleset/tag'
 import { TagFilter, TagFilterProps, CreatureTag, CreatureTagReference } from '@simulacrum/ruleset/tag'
+import { ValueOf } from 'type-fest'
 
 export type Range = Expression<number>
 
@@ -10,20 +11,21 @@ export type DistanceUnit = {
   plural: string
 }
 
-export enum AreaShape {
-  Cone = 'Cone',
-  Cube = 'Cube',
-  Cylinder = 'Cylinder',
-  Line = 'Line',
-  Sphere = 'Sphere',
-}
+export const AreaShape = {
+  Cone: 'Cone',
+  Cube: 'Cube',
+  Cylinder: 'Cylinder',
+  Line: 'Line',
+  Sphere: 'Sphere',
+} as const
+export type AreaShape = ValueOf<typeof AreaShape>
 
 export type Area =
-  | { type: AreaShape.Cone; length: Expression<number> }
-  | { type: AreaShape.Cube; size: Expression<number> }
-  | { type: AreaShape.Cylinder; radius: Expression<number>; height: Expression<number> }
-  | { type: AreaShape.Line; length: Expression<number>; width: Expression<number> }
-  | { type: AreaShape.Sphere; radius: Expression<number> }
+  | { type: typeof AreaShape.Cone; length: Expression<number> }
+  | { type: typeof AreaShape.Cube; size: Expression<number> }
+  | { type: typeof AreaShape.Cylinder; radius: Expression<number>; height: Expression<number> }
+  | { type: typeof AreaShape.Line; length: Expression<number>; width: Expression<number> }
+  | { type: typeof AreaShape.Sphere; radius: Expression<number> }
 
 export type TargetSelection = {
   from: string | null

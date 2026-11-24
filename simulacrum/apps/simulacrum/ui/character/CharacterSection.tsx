@@ -28,15 +28,17 @@ import { ContentLabel } from '@bessemer/core/codex/component/ContentLabel'
 import { getRulesetLabel } from '@simulacrum/ui/ruleset/ruleset-label'
 import { CharacterSummaryDto } from '@simulacrum/common/character/character'
 import { copyCharacter, deleteCharacter } from '@simulacrum/application/character/character-actions'
+import { ValueOf } from 'type-fest'
 
-enum SortOrder {
-  CreatedOldest = 'CreatedOldest',
-  CreatedNewest = 'CreatedNewest',
-}
+const SortOrder = {
+  CreatedOldest: 'CreatedOldest',
+  CreatedNewest: 'CreatedNewest',
+} as const
+type SortOrder = ValueOf<typeof SortOrder>
 
 export const CharacterSection = ({ characters }: { characters: Array<CharacterSummaryDto> }) => {
   const [search, setSearch] = useState('')
-  const [sortOrder, setSortOrder] = useState(SortOrder.CreatedOldest)
+  const [sortOrder, setSortOrder] = useState<SortOrder>(SortOrder.CreatedOldest)
   const [characterToDelete, setCharacterToDelete] = useState<CharacterSummaryDto | null>(null)
 
   const visibleCharacters = useMemo(() => {
