@@ -26,7 +26,8 @@ import {
   StrengthAncestryBoost,
 } from '@simulacrum/ruleset-pf2e/attribute-boost'
 import { TrainedAcrobatics, TrainedNature, TrainedStealth } from '@simulacrum/ruleset-pf2e/skill'
-import { FreeAction, Reaction, TwoActions } from '@simulacrum/ruleset-pf2e/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-pf2e/action-economy'
 import { HalflingHeritage, LowLightVision } from '@simulacrum/ruleset-pf2e/ancestry/ancestry-common'
 import { AdoptedAncestry } from '@simulacrum/ruleset-pf2e/feat/general-feat'
 import { AdditionalLore } from '@simulacrum/ruleset-pf2e/feat/skill-feat'
@@ -84,7 +85,8 @@ export const Jinx = Abilities.defineAbility('heritage/jinxed-halfling/jinx', {
   description:
     '*Curse, Occult*\n\n**Frequency** once per day\n\nYou can curse another creature with clumsiness. This curse has a range of 30 feet, and you must be able to see your target. The target gets a [Will saving throw](characteristic:will) against your [class DC](characteristic:class-dc) or [spell DC](characteristic:spell-dc), whichever is higher.\n\n**Success** The target is unaffected and temporarily immune for 24 hours.\n\n**Failure** The target is [clumsy 1](content:conditions/clumsy) for 1 minute.\n\n**Critical Failure** The target is clumsy 2 for 1 minute.',
   prerequisites: [Traits.traitPrerequisite(JinxedHalfling)],
-  actions: [{ name: 'Jinx', action: TwoActions }],
+  actions: [{ name: 'Jinx', action: ActionClass.Action }],
+  costs: [{ cost: 2, resource: ActionEconomy.Actions }],
 })
 
 export const SelectHalflingHeritage = CharacterOptions.selectTraitOption('ancestry/halfling/select-heritage', {
@@ -249,7 +251,7 @@ export const HalflingLuckAction = Abilities.defineAbility('ancestry/halfling/hal
       name: 'Halfling Luck',
       description:
         "**Frequency** once per day\n\n**Trigger** You fail a skill check or saving throw\n\nYour happy-go-lucky nature makes it seem like misfortune avoids you, and to an extent, that might even be true. You can reroll the triggering check, but you must use the new result, even if it's worse.",
-      action: FreeAction,
+      action: ActionClass.Free,
     },
   ],
 })
@@ -263,9 +265,10 @@ export const StepLivelyAction = Abilities.defineAbility('ancestry/halfling/step-
       name: 'Step Lively',
       description:
         '**Trigger** A Large or larger enemy ends a move action adjacent to you\n\nYou are an expert at avoiding the lumbering footsteps of larger creatures. You [Step](content:playing-the-game/step) to another space adjacent to the enemy.',
-      action: Reaction,
+      action: ActionClass.Reaction,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
 
 export const DanceUnderfoot = Traits.defineTrait('ancestry/halfling/dance-underfoot', {

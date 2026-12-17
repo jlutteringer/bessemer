@@ -26,7 +26,8 @@ import {
   StrengthAncestryBoost,
 } from '@simulacrum/ruleset-pf2e/attribute-boost'
 import { ExpertCrafting, TrainedCrafting, TrainedReligion } from '@simulacrum/ruleset-pf2e/skill'
-import { Reaction, SingleAction, TwoActions } from '@simulacrum/ruleset-pf2e/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-pf2e/action-economy'
 import { Darkvision, DwarfHeritage } from '@simulacrum/ruleset-pf2e/ancestry/ancestry-common'
 import { AdditionalLore } from '@simulacrum/ruleset-pf2e/feat/skill-feat'
 
@@ -75,7 +76,8 @@ export const CallOnAncientBlood = Abilities.defineAbility('heritage/ancient-bloo
   description:
     "**Trigger** You attempt a saving throw against a magical effect, but you haven't rolled yet.\n\nYour ancestors' innate resistance to magic surges, before slowly ebbing down. You gain a +1 circumstance bonus until the end of this turn. This bonus also applies to the triggering save.",
   prerequisites: [Traits.traitPrerequisite(AncientBloodedDwarf)],
-  actions: [{ name: 'Call on Ancient Blood', action: Reaction }],
+  actions: [{ name: 'Call on Ancient Blood', action: ActionClass.Reaction }],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
 
 export const SelectDwarfHeritage = CharacterOptions.selectTraitOption('ancestry/dwarf/select-heritage', {
@@ -223,9 +225,10 @@ export const BoulderRollAction = Abilities.defineAbility('ancestry/dwarf/boulder
       name: 'Boulder Roll',
       description:
         "**Prerequisites** [Rock Runner](trait:ancestry/dwarf/rock-runner)\n\nYour dwarven build allows you to push foes around, just like a mighty boulder tumbles through a subterranean cavern. Take a [Step](content:playing-the-game/step) into the square of a foe that is your size or smaller, and the foe must move into the empty space directly behind it. The foe must move even if doing so places it in harm's way. The foe can attempt a [Fortitude](characteristic:fortitude) saving throw against your [Athletics](characteristic:skill/athletics) DC to block your Step. If the foe attempts this saving throw, it takes bludgeoning damage equal to your level plus your [Strength modifier](characteristic:strength) unless it critically succeeds.\n\nIf the foe can't move into an empty space (if it is surrounded by solid objects or other creatures, for example), your Boulder Roll has no effect.",
-      action: TwoActions,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 2, resource: ActionEconomy.Actions }],
 })
 
 export const EchoesInStone = Traits.defineTrait('ancestry/dwarf/echoes-in-stone', {
@@ -269,9 +272,10 @@ export const EchoesInStoneAction = Abilities.defineAbility('ancestry/dwarf/echoe
       name: 'Echoes in Stone',
       description:
         '**Requirements** You are standing on a stone or earthen surface\n\nYou pause a moment to attune your senses to the stone around you. Until the start of your next turn, you gain imprecise tremorsense with a range of 20 feet.',
-      action: SingleAction,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const StoneBonesAction = Abilities.defineAbility('ancestry/dwarf/stone-bones/action', {
@@ -283,9 +287,10 @@ export const StoneBonesAction = Abilities.defineAbility('ancestry/dwarf/stone-bo
       name: 'Stone Bones',
       description:
         '**Trigger** You are struck by a critical hit that deals physical damage\n\nYour intractable nature can help you shrug off even the most grievous injuries. Attempt a DC 17 flat check. If you are successful, the attack becomes a normal hit.',
-      action: Reaction,
+      action: ActionClass.Reaction,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
 
 export const AllDwarfEntities = [

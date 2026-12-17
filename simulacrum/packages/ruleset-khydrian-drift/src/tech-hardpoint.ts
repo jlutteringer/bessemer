@@ -4,7 +4,8 @@ import { AreaShape } from '@simulacrum/ruleset/targeting'
 import { Blinded, Burning, Deafened, Primed } from '@simulacrum/ruleset-khydrian-drift/condition'
 import { Acid, Fire, Physical } from '@simulacrum/ruleset-khydrian-drift/damage-type'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
-import * as ActionClasses from '@simulacrum/ruleset-khydrian-drift/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-khydrian-drift/action-economy'
 import { NumericExpressions } from '@bessemer/cornerstone/expression'
 import {
   AgilityAttackRating,
@@ -23,11 +24,11 @@ export const GrenadeBandolier = Abilities.defineAbility('hardpoint/grenade-bando
   name: 'Grenade Bandolier',
   loadout: SmallTechHardpoint,
   resource: { size: 3, refresh: [{ period: GameTimeUnit.Day, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1 }],
+  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }, { cost: 1 }],
   actions: [
     {
       name: 'Impact Grenade',
-      action: ActionClasses.MajorAction,
+      action: ActionClass.Action,
       targeting: { area: { range: RangeBand.Medium, area: { type: AreaShape.Sphere, radius: 2 }, count: 1 } },
       potency: AgilityPotency,
       test: {
@@ -39,7 +40,7 @@ export const GrenadeBandolier = Abilities.defineAbility('hardpoint/grenade-bando
     },
     {
       name: 'Flashbang',
-      action: ActionClasses.MajorAction,
+      action: ActionClass.Action,
       targeting: { area: { range: RangeBand.Medium, area: { type: AreaShape.Sphere, radius: 2 }, count: 1 } },
       test: {
         offense: AgilityAttackRating,
@@ -53,13 +54,13 @@ export const GrenadeBandolier = Abilities.defineAbility('hardpoint/grenade-bando
     },
     {
       name: 'Smoke Grenade',
-      action: ActionClasses.MajorAction,
+      action: ActionClass.Action,
       targeting: { area: { range: RangeBand.Medium, area: { type: AreaShape.Sphere, radius: 3 }, count: 1 } },
       effects: [ActionEffects.descriptive('A cloud of thick smoke fills the area.', { duration: { rounds: 3 } })],
     },
     {
       name: 'Gas Grenade',
-      action: ActionClasses.MajorAction,
+      action: ActionClass.Action,
       targeting: { area: { range: RangeBand.Medium, area: { type: AreaShape.Sphere, radius: 2 }, count: 1 } },
       potency: AgilityPotency,
       test: {
@@ -76,10 +77,10 @@ export const Medkit = Abilities.defineAbility('hardpoint/medkit', {
   name: 'Medkit',
   loadout: SmallTechHardpoint,
   resource: { size: 3, refresh: [{ period: GameTimeUnit.Day, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1 }],
+  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }, { cost: 1 }],
   actions: [
     {
-      action: ActionClasses.MajorAction,
+      action: ActionClass.Action,
       targeting: { target: { range: RangeBand.Touch, count: 1 } },
       potency: IntelligencePotency,
       effects: [ActionEffects.healing(DamageBand.Low)],
@@ -158,10 +159,10 @@ export const Flamethrower = Abilities.defineAbility('hardpoint/flamethrower', {
   name: 'Flamethrower',
   loadout: MediumTechHardpoint,
   resource: { size: 3, refresh: [{ period: GameTimeUnit.Day, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1 }],
+  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }, { cost: 1 }],
   actions: [
     {
-      action: ActionClasses.MajorAction,
+      action: ActionClass.Action,
       targeting: { area: { range: 0, count: 1, area: { type: AreaShape.Cone, length: 3 } } },
       potency: AgilityPotency,
       test: {

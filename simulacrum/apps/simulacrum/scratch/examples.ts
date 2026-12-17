@@ -4,9 +4,10 @@ import * as ResourcePools from '@simulacrum/ruleset/resource-pool'
 import { GameTimeUnit } from '@simulacrum/ruleset/types'
 import { ArrayExpressions, Expressions, NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
 import { CharacterEffects, Damage, Tags } from '@simulacrum/ruleset'
-import * as ActionClasses from '@simulacrum/ruleset-khydrian-drift/action-class'
-import * as Dnd4eActionClasses from '@simulacrum/ruleset-dnd4e/action-class'
-import * as Pf2eActionClasses from '@simulacrum/ruleset-pf2e/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-khydrian-drift/action-economy'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as Dnd4eActionEconomy from '@simulacrum/ruleset-dnd4e/action-economy'
+import * as Pf2eActionEconomy from '@simulacrum/ruleset-pf2e/action-economy'
 import * as Dnd4e from '@simulacrum/ruleset-dnd4e/characteristic'
 import * as Pf2e from '@simulacrum/ruleset-pf2e/characteristic'
 import { FocusPoints } from '@simulacrum/ruleset-pf2e/spellcasting'
@@ -39,6 +40,9 @@ import {
   useAttack,
   select,
   zone,
+  conjure,
+  creature,
+  ActionEffect,
   damage,
   gainResource,
   move,
@@ -50,6 +54,8 @@ import {
   hasTag,
   ongoingDamage,
   modify,
+  setCost,
+  ActionCost,
   redirect,
   reroll,
   cancel,
@@ -68,6 +74,7 @@ import {
   half,
   AnyNumber,
   UnlimitedRange,
+  TouchRange,
   PreviousTargets,
   TestDamage,
   TestDie,
@@ -109,6 +116,26 @@ const Flourish = placeholderTag('Flourish')
 const Fortune = placeholderTag('Fortune')
 const Concentrate = placeholderTag('Concentrate')
 const Metamagic = placeholderTag('Metamagic')
+const Manipulate = placeholderTag('Manipulate')
+const Sanctified = placeholderTag('Sanctified')
+const SpiritTrait = placeholderTag('Spirit')
+const FireTrait = placeholderTag('Fire')
+const Healing = placeholderTag('Healing')
+const AttackTrait = placeholderTag('Attack')
+const Secret = placeholderTag('Secret')
+const Spellshape = placeholderTag('Spellshape')
+const Composition = placeholderTag('Composition')
+const Auditory = placeholderTag('Auditory')
+const Linguistic = placeholderTag('Linguistic')
+const Mental = placeholderTag('Mental')
+const Incapacitation = placeholderTag('Incapacitation')
+const Curse = placeholderTag('Curse')
+const Morph = placeholderTag('Morph')
+const Summon = placeholderTag('Summon')
+const Animal = placeholderCreatureTag('Animal')
+const VitalityTrait = placeholderTag('Vitality')
+const Cantrip = placeholderTag('Cantrip')
+const Spell = placeholderTag('Spell')
 const SkillCheck = placeholderTestTag('Skill Check')
 const SavingThrow = placeholderTestTag('Saving Throw')
 const HealSpell = placeholderTag('Heal Spell')
@@ -165,6 +192,51 @@ export type Example = AbilityBaseProps & {
   costs?: Array<ResourceCostProps>
 }
 
+const SpiritualGuardian = creature({
+  name: 'Spiritual Guardian',
+  characteristics: { [Pf2e.HitPoints.id]: 50 },
+  effects: [
+    CharacterEffects.descriptive(
+      "It can lose Hit Points only when protecting a creature, and can't recover them. Creatures can move through its space but can't end their movement in it, and you and your allies can flank with it."
+    ),
+  ],
+})
+
+const SpiritualGuardianCommand: Array<ActionEffect> = [
+  move(MovementType.Move, null, { destination: { within: 120, of: ActionRole.Self } }),
+  choose([
+    {
+      label: 'Attack',
+      effects: [
+        select({
+          range: 5,
+          effects: [
+            test({
+              offense: Pf2e.SpellAttack,
+              defense: Pf2e.ArmorClass,
+              outcomes: {
+                success: [damage(amount({ dice: RandomExpressions.dice(3, 8) }))],
+                criticalSuccess: [damage(double(TestDamage))],
+              },
+            }),
+            descriptive(
+              "The damage type is the chosen weapon's (or spirit, if more detrimental). This attack uses and contributes to your multiple attack penalty."
+            ),
+          ],
+        }),
+      ],
+    },
+    {
+      label: 'Protect',
+      effects: [
+        descriptive(
+          'The guardian protects a creature of your choice: each time it would take damage while the guardian is adjacent, the guardian takes the first 10 damage instead, until you command the guardian to attack or protect another creature.'
+        ),
+      ],
+    },
+  ]),
+]
+
 export const Examples: Array<Example> = [
   {
     // Agility vs. Reflex against each creature in a 1-square sphere within medium range. Hit: Low acid damage, and the target is Corroded for 3
@@ -172,7 +244,7 @@ export const Examples: Array<Example> = [
     name: 'Acid Splash',
     actions: [
       action({
-        class: ActionClasses.MajorAction,
+        class: ActionClass.Action,
         potency: AgilityPotency,
         targeting: select({
           range: RangeBand.Medium,
@@ -192,9 +264,10 @@ export const Examples: Array<Example> = [
         }),
       }),
     ],
+    costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
   },
   // Rendered:
-  // **Major Action**
+  // **1 Major Action**
   // **Target:** Each creature in a 1-square burst within 8 squares
   //   **Attack:** Agility vs. Reflex
   //   **Success:** Each target takes 1d6 + Agility Potency Acid damage.
@@ -208,8 +281,8 @@ export const Examples: Array<Example> = [
       attack({
         name: 'Attack with Dagger',
         tags: [Weapon, Melee],
-        class: ActionClasses.MajorAction,
-        range: RangeBand.Touch,
+        class: ActionClass.Action,
+        range: TouchRange,
         offense: BrawnAttackRating,
         defense: ArmorClass,
         dice: RandomExpressions.dice(1, 6),
@@ -217,10 +290,11 @@ export const Examples: Array<Example> = [
         potency: BrawnPotency,
       }),
     ],
+    costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
   },
   // Rendered:
-  // **Attack with Dagger · Major Action**
-  // **Target:** One creature within 1 square
+  // **Attack with Dagger** · 1 Major Action
+  // **Target:** One creature within reach
   //   **Attack:** Brawn vs. Armor Class
   //   **Success:** The target takes 1d6 + Brawn Potency Physical damage.
   {
@@ -229,7 +303,7 @@ export const Examples: Array<Example> = [
     name: 'Impact Grenade',
     actions: [
       action({
-        class: ActionClasses.MajorAction,
+        class: ActionClass.Action,
         potency: AgilityPotency,
         targeting: select({
           range: RangeBand.Medium,
@@ -244,9 +318,10 @@ export const Examples: Array<Example> = [
         }),
       }),
     ],
+    costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
   },
   // Rendered:
-  // **Major Action**
+  // **1 Major Action**
   // **Target:** Each creature in a 2-square burst within 8 squares
   //   **Attack:** Agility vs. Reflex
   //   **Success:** Each target takes 2d6 + 2 × Agility Potency Physical damage.
@@ -256,26 +331,27 @@ export const Examples: Array<Example> = [
     name: 'Medkit',
     actions: [
       action({
-        class: ActionClasses.MajorAction,
+        class: ActionClass.Action,
         potency: IntelligencePotency,
         targeting: select({
-          range: RangeBand.Touch,
+          range: TouchRange,
           targets: [ActionRelation.Origin, ActionRelation.Ally],
           effects: [gainResource(HitPoints, Band.Low)],
         }),
       }),
     ],
+    costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
   },
   // Rendered:
-  // **Major Action**
-  // **Target:** You or an ally within 1 square
+  // **1 Major Action**
+  // **Target:** You or an ally within reach
   //   The target gains 1d6 + Intelligence Potency hit points.
   {
     // Agility vs. Fortitude against each creature in a 2-square sphere within medium range. Hit: Blinded, Deafened and Primed for 1 round.
     name: 'Flashbang',
     actions: [
       action({
-        class: ActionClasses.MajorAction,
+        class: ActionClass.Action,
         targeting: select({
           range: RangeBand.Medium,
           area: { type: AreaShape.Sphere, radius: 2 },
@@ -295,9 +371,10 @@ export const Examples: Array<Example> = [
         }),
       }),
     ],
+    costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
   },
   // Rendered:
-  // **Major Action**
+  // **1 Major Action**
   // **Target:** Each creature in a 2-square burst within 8 squares
   //   **Attack:** Agility vs. Fortitude
   //   **Success:** Each target is Blinded for 1 round.
@@ -308,7 +385,7 @@ export const Examples: Array<Example> = [
     name: 'Smoke Grenade',
     actions: [
       action({
-        class: ActionClasses.MajorAction,
+        class: ActionClass.Action,
         targeting: zone({
           name: 'Smoke',
           range: RangeBand.Medium,
@@ -318,9 +395,10 @@ export const Examples: Array<Example> = [
         }),
       }),
     ],
+    costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
   },
   // Rendered:
-  // **Major Action**
+  // **1 Major Action**
   // Creates Smoke in a 3-square burst centered on a point within 8 squares for 3 rounds.
   //   Smoke is Heavily Obscured.
   {
@@ -329,7 +407,7 @@ export const Examples: Array<Example> = [
     name: 'Gas Grenade',
     actions: [
       action({
-        class: ActionClasses.MajorAction,
+        class: ActionClass.Action,
         potency: AgilityPotency,
         targeting: zone({
           name: 'Toxic Cloud',
@@ -347,9 +425,10 @@ export const Examples: Array<Example> = [
         }),
       }),
     ],
+    costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
   },
   // Rendered:
-  // **Major Action**
+  // **1 Major Action**
   // Creates Toxic Cloud in a 2-square burst centered on a point within 8 squares for 3 rounds.
   //   When it appears, against each creature in Toxic Cloud:
   //     **Attack:** Agility vs. Fortitude
@@ -363,7 +442,7 @@ export const Examples: Array<Example> = [
     name: 'Chain Lightning',
     actions: [
       action({
-        class: ActionClasses.MajorAction,
+        class: ActionClass.Action,
         potency: IntelligencePotency,
         targeting: select({
           range: RangeBand.Long,
@@ -389,9 +468,10 @@ export const Examples: Array<Example> = [
         }),
       }),
     ],
+    costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
   },
   // Rendered:
-  // **Major Action**
+  // **1 Major Action**
   // **Target:** One creature within 12 squares
   //   **Attack:** Intelligence vs. Reflex
   //   **Success:** The target takes 3d6 + 3 × Intelligence Potency Electric damage.
@@ -407,7 +487,7 @@ export const Examples: Array<Example> = [
     name: 'Living Bomb',
     actions: [
       action({
-        class: ActionClasses.MajorAction,
+        class: ActionClass.Action,
         potency: IntelligencePotency,
         targeting: select({
           range: RangeBand.Medium,
@@ -423,9 +503,10 @@ export const Examples: Array<Example> = [
         }),
       }),
     ],
+    costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
   },
   // Rendered:
-  // **Major Action**
+  // **1 Major Action**
   // **Target:** One creature within 8 squares
   //   **Attack:** Intelligence vs. Fortitude
   //   **Success:** The target is affected by Living Bomb for 2 rounds.
@@ -447,7 +528,7 @@ export const Examples: Array<Example> = [
     name: 'Combustion',
     actions: [
       action({
-        class: ActionClasses.MinorAction,
+        class: ActionClass.Action,
         targeting: select({
           range: RangeBand.Medium,
           filter: [Primed, Burning],
@@ -455,9 +536,10 @@ export const Examples: Array<Example> = [
         }),
       }),
     ],
+    costs: [{ cost: 1, resource: ActionEconomy.MinorActions }],
   },
   // Rendered:
-  // **Minor Action**
+  // **1 Minor Action**
   // **Target:** One creature that is Primed and Burning within 8 squares
   //   The target takes Fire damage equal to the total ongoing damage of the target's Burning conditions.
   //   The target's Burning ends.
@@ -467,7 +549,7 @@ export const Examples: Array<Example> = [
     name: 'Split Shot',
     actions: [
       action({
-        class: ActionClasses.MajorAction,
+        class: ActionClass.Action,
         potency: AgilityPotency,
         targeting: [
           select({ range: RangeBand.Long, effects: [damage(Band.Medium, Physical)] }),
@@ -476,9 +558,10 @@ export const Examples: Array<Example> = [
         ],
       }),
     ],
+    costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
   },
   // Rendered:
-  // **Major Action**
+  // **1 Major Action**
   // **Target:** One creature within 12 squares
   //   The target takes 2d6 + 2 × Agility Potency Physical damage.
   // Then, **Target:** One different creature within 12 squares
@@ -491,7 +574,7 @@ export const Examples: Array<Example> = [
     name: "Commander's Strike (4e)",
     actions: [
       action({
-        class: Dnd4eActionClasses.StandardAction,
+        class: ActionClass.Action,
         targeting: select({
           range: 6,
           targets: [ActionRelation.Ally],
@@ -499,9 +582,10 @@ export const Examples: Array<Example> = [
         }),
       }),
     ],
+    costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }],
   },
   // Rendered:
-  // **Standard Action**
+  // **1 Standard Action**
   // **Target:** An ally within 6 squares
   //   The target makes a Melee attack, adding your Intelligence Modifier to its damage.
   {
@@ -511,10 +595,10 @@ export const Examples: Array<Example> = [
     // slide an ally adjacent to him or her 1 square.
     name: 'White Raven Onslaught (4e)',
     resource: PerDay,
-    costs: [{ cost: 1 }],
+    costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }, { cost: 1 }],
     actions: [
       action({
-        class: Dnd4eActionClasses.StandardAction,
+        class: ActionClass.Action,
         targeting: select({
           effects: [
             useAttack(
@@ -608,7 +692,7 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **Standard Action**
+  // **1 Standard Action**
   // **Target:** One creature within range
   //   You make a Weapon attack against the target.
   //   **Attack:** Strength Modifier vs. Armor Class
@@ -632,7 +716,7 @@ export const Examples: Array<Example> = [
     name: 'Riposte Strike (4e)',
     actions: [
       action({
-        class: Dnd4eActionClasses.StandardAction,
+        class: ActionClass.Action,
         targeting: select({
           effects: [
             useAttack(
@@ -647,7 +731,8 @@ export const Examples: Array<Example> = [
                       duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart }),
                       actions: [
                         action({
-                          class: Dnd4eActionClasses.ImmediateInterrupt,
+                          class: ActionClass.Interrupt,
+                          costs: [{ cost: 1, resource: Dnd4eActionEconomy.ImmediateActions }],
                           trigger: { event: TriggerEvent.Attacks, object: ActionRole.Self },
                           targeting: select({
                             from: ActionRole.Subject,
@@ -670,14 +755,15 @@ export const Examples: Array<Example> = [
         }),
       }),
     ],
+    costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }],
   },
   // Rendered:
-  // **Standard Action**
+  // **1 Standard Action**
   // **Target:** One creature within range
   //   You make a Weapon Light Blade attack against the target.
   //   **Attack:** Dexterity Modifier vs. Armor Class
   //   **Success:** The target takes ability damage dice + Dexterity Modifier damage. The target is affected by Riposte until the start of your next turn.
-  //       **Immediate Interrupt**
+  //       **Interrupt** · 1 Immediate Action
   //       **Trigger:** The affected creature attacks you
   //       **Target:** The triggering creature
   //         You make a Weapon Light Blade attack against the triggering creature.
@@ -690,10 +776,10 @@ export const Examples: Array<Example> = [
     // Will attack against the target. On a hit, you teleport the target to an unoccupied square within 3 squares of you. On a miss, the effect ends.
     name: 'Summons of Khirad (4e)',
     resource: PerDay,
-    costs: [{ cost: 1 }],
+    costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }, { cost: 1 }],
     actions: [
       action({
-        class: Dnd4eActionClasses.StandardAction,
+        class: ActionClass.Action,
         potency: Dnd4e.ConstitutionModifier,
         targeting: select({
           range: 10,
@@ -710,7 +796,8 @@ export const Examples: Array<Example> = [
                       ActionDurations.upkeep(
                         action({
                           name: 'Sustain',
-                          class: Dnd4eActionClasses.MinorAction,
+                          class: ActionClass.Action,
+                          costs: [{ cost: 1, resource: Dnd4eActionEconomy.MinorActions }],
                           targeting: select({
                             effects: [
                               test({
@@ -737,13 +824,13 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **Standard Action**
+  // **1 Standard Action**
   // **Target:** One creature within 10 squares
   //   **Attack:** Constitution Modifier vs. Will
   //   **Success:** The target takes 2d10 + Constitution Modifier Psychic damage.
   //     Teleport the target to a space within 3 squares of you.
   //     The target is affected by Summons of Khirad until the end of your next turn, extended each time you use Sustain, for up to 5 minutes.
-  //       **Sustain · Minor Action**
+  //       **Sustain** · 1 Minor Action
   //       **Target:** The affected creature
   //         **Attack:** Constitution Modifier vs. Will
   //         **Success:** Teleport the affected creature to a space within 3 squares of you.
@@ -756,10 +843,10 @@ export const Examples: Array<Example> = [
     // power. As a standard action, you can attack another target with the hand, but it must release a target it has grabbed.
     name: "Bigby's Icy Grasp (4e)",
     resource: PerDay,
-    costs: [{ cost: 1 }],
+    costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }, { cost: 1 }],
     actions: [
       action({
-        class: Dnd4eActionClasses.StandardAction,
+        class: ActionClass.Action,
         potency: Dnd4e.IntelligenceModifier,
         targeting: zone({
           name: 'Icy Hand',
@@ -768,7 +855,8 @@ export const Examples: Array<Example> = [
             ActionDurations.upkeep(
               action({
                 name: 'Sustain',
-                class: Dnd4eActionClasses.MinorAction,
+                class: ActionClass.Action,
+                costs: [{ cost: 1, resource: Dnd4eActionEconomy.MinorActions }],
                 targeting: select({
                   from: ActionRole.Bearer,
                   range: 1,
@@ -800,12 +888,14 @@ export const Examples: Array<Example> = [
           actions: [
             action({
               name: 'Move',
-              class: Dnd4eActionClasses.MoveAction,
+              class: ActionClass.Action,
+              costs: [{ cost: 1, resource: Dnd4eActionEconomy.MoveActions }],
               targeting: select({ from: ActionRole.Bearer, effects: [move(MovementType.Move, 6)] }),
             }),
             action({
               name: 'Attack',
-              class: Dnd4eActionClasses.StandardAction,
+              class: ActionClass.Action,
+              costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }],
               targeting: [
                 select({ from: ActionRole.Bearer, range: 1, filter: [Grabbed], effects: [end(Grabbed)] }),
                 select({
@@ -833,17 +923,17 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **Standard Action**
+  // **1 Standard Action**
   // Creates Icy Hand in a point within 20 squares until the end of your next turn, extended each time you use Sustain, for up to 5 minutes.
   //   Then, against one creature within 1 square of Icy Hand:
   //     **Attack:** Intelligence Modifier vs. Reflex
   //     **Success:** That creature takes 2d8 + Intelligence Modifier Cold damage.
   //       That creature is Grabbed (sustain minor).
   //       If the target attempts to escape, the hand uses your Fortitude or Reflex defense.
-  //   **Move · Move Action**
+  //   **Move** · 1 Move Action
   //   **Target:** Icy Hand
   //     Move Icy Hand 6 squares.
-  //   **Attack · Standard Action**
+  //   **Attack** · 1 Standard Action
   //   **Target:** One creature that is Grabbed within 1 square of Icy Hand
   //     The target's Grabbed ends.
   //   Then, **Target:** One creature within 1 square of Icy Hand
@@ -851,7 +941,7 @@ export const Examples: Array<Example> = [
   //     **Success:** The target takes 2d8 + Intelligence Modifier Cold damage.
   //       The target is Grabbed (sustain minor).
   //       If the target attempts to escape, the hand uses your Fortitude or Reflex defense.
-  //   **Sustain · Minor Action**
+  //   **Sustain** · 1 Minor Action
   //   **Target:** One creature that is Grabbed within 1 square of Icy Hand
   //     The target takes 1d8 + Intelligence Modifier Cold damage.
   {
@@ -859,17 +949,17 @@ export const Examples: Array<Example> = [
     // attack instead.
     name: "Martyr's Blessing (4e)",
     resource: PerDay,
-    costs: [{ cost: 1 }],
+    costs: [{ cost: 1, resource: Dnd4eActionEconomy.ImmediateActions }, { cost: 1 }],
     actions: [
       action({
-        class: Dnd4eActionClasses.ImmediateInterrupt,
+        class: ActionClass.Interrupt,
         trigger: { event: TriggerEvent.HitByAttack, subject: { range: 1, targets: [ActionRelation.Ally] }, source: { tags: [[Melee, Ranged]] } },
         targeting: select({ from: ActionRole.Self, effects: [redirect()] }),
       }),
     ],
   },
   // Rendered:
-  // **Immediate Interrupt**
+  // **Interrupt** · 1 Immediate Action
   // **Trigger:** An ally within 1 square is hit by an attack with a Melee or Ranged action
   // **Target:** Self
   //   The triggering attack targets you instead.
@@ -879,10 +969,10 @@ export const Examples: Array<Example> = [
     // Dexterity modifier damage (ranged). The target takes a penalty to its attack roll for the triggering attack equal to 3 + your Wisdom modifier.
     name: 'Disruptive Strike (4e)',
     resource: PerEncounter,
-    costs: [{ cost: 1 }],
+    costs: [{ cost: 1, resource: Dnd4eActionEconomy.ImmediateActions }, { cost: 1 }],
     actions: [
       action({
-        class: Dnd4eActionClasses.ImmediateInterrupt,
+        class: ActionClass.Interrupt,
         trigger: {
           event: TriggerEvent.Attacks,
           subject: { targets: [ActionRelation.Origin, ActionRelation.Ally, ActionRelation.Enemy] },
@@ -927,7 +1017,7 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **Immediate Interrupt**
+  // **Interrupt** · 1 Immediate Action
   // **Trigger:** A creature attacks you or an ally
   // **Target:** The triggering creature
   //   You choose one:
@@ -943,10 +1033,10 @@ export const Examples: Array<Example> = [
     // Strength modifier damage (melee) or 3[W] + Dexterity modifier damage (ranged) per attack. Miss: Half damage per attack.
     name: 'Attacks on the Run (4e)',
     resource: PerDay,
-    costs: [{ cost: 1 }],
+    costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }, { cost: 1 }],
     actions: [
       action({
-        class: Dnd4eActionClasses.StandardAction,
+        class: ActionClass.Action,
         targeting: select({
           from: ActionRole.Self,
           effects: [
@@ -1002,7 +1092,7 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **Standard Action**
+  // **1 Standard Action**
   // **Target:** Self
   //   You can stride your Speed squares.
   //   You can make the attacks at any point during the move.
@@ -1023,10 +1113,10 @@ export const Examples: Array<Example> = [
     // (close burst 1). Attack: Strength vs. AC. Hit: 1[W] + Strength modifier damage.
     name: 'Come and Get It (4e)',
     resource: PerEncounter,
-    costs: [{ cost: 1 }],
+    costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }, { cost: 1 }],
     actions: [
       action({
-        class: Dnd4eActionClasses.StandardAction,
+        class: ActionClass.Action,
         targeting: [
           select({
             from: ActionRole.Self,
@@ -1046,7 +1136,7 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **Standard Action**
+  // **1 Standard Action**
   // **Target:** Each enemy in a 3-square burst around you
   //   Shift each target up to 2 squares, ending within 1 square of you.
   // Then, **Target:** Any number of the targets in a 1-square burst around you
@@ -1058,10 +1148,10 @@ export const Examples: Array<Example> = [
     // Make two attack rolls, take the higher result, and apply it to both targets. Hit: 2[W] + Dexterity modifier damage.
     name: 'Split the Tree (4e)',
     resource: PerDay,
-    costs: [{ cost: 1 }],
+    costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }, { cost: 1 }],
     actions: [
       action({
-        class: Dnd4eActionClasses.StandardAction,
+        class: ActionClass.Action,
         targeting: select({
           count: 1,
           effects: [
@@ -1098,7 +1188,7 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **Standard Action**
+  // **1 Standard Action**
   // **Target:** One creature within range
   //   You make a Ranged attack against the target.
   //   **Attack:** Dexterity Modifier vs. Armor Class, rolling twice and using the higher
@@ -1113,10 +1203,10 @@ export const Examples: Array<Example> = [
     // Effect: Until the end of the encounter, each time you hit the target you slide it 1 square.
     name: 'Trick Strike (4e)',
     resource: PerDay,
-    costs: [{ cost: 1 }],
+    costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }, { cost: 1 }],
     actions: [
       action({
-        class: Dnd4eActionClasses.StandardAction,
+        class: ActionClass.Action,
         targeting: select({
           effects: [
             useAttack(
@@ -1146,7 +1236,7 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **Standard Action**
+  // **1 Standard Action**
   // **Target:** One creature within range
   //   You make a Weapon (Light Blade, Crossbow or Sling) attack against the target.
   //   **Attack:** Dexterity Modifier vs. Armor Class
@@ -1160,10 +1250,10 @@ export const Examples: Array<Example> = [
     // Miss: The target is slowed (save ends).
     name: 'Sleep (4e)',
     resource: PerDay,
-    costs: [{ cost: 1 }],
+    costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }, { cost: 1 }],
     actions: [
       action({
-        class: Dnd4eActionClasses.StandardAction,
+        class: ActionClass.Action,
         targeting: select({
           range: 20,
           area: { type: AreaShape.Sphere, radius: 2 },
@@ -1192,7 +1282,7 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **Standard Action**
+  // **1 Standard Action**
   // **Target:** Each creature in a 2-square burst within 20 squares
   //   **Attack:** Intelligence Modifier vs. Will
   //   **Success:** Each target is Slowed (save ends).
@@ -1206,10 +1296,10 @@ export const Examples: Array<Example> = [
     // the bonus reaches 0, all your images are gone and the power ends. Otherwise, the effect lasts for 1 hour.
     name: 'Mirror Image (4e)',
     resource: PerDay,
-    costs: [{ cost: 1 }],
+    costs: [{ cost: 1, resource: Dnd4eActionEconomy.MinorActions }, { cost: 1 }],
     actions: [
       action({
-        class: Dnd4eActionClasses.MinorAction,
+        class: ActionClass.Action,
         targeting: select({
           from: ActionRole.Self,
           effects: [
@@ -1230,7 +1320,7 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **Minor Action**
+  // **1 Minor Action**
   // **Target:** Self
   //   You are affected by Mirror Image (3 stacks) for 1 hour. It ends early if it has no stacks left.
   //     +2 Armor Class per stack
@@ -1242,10 +1332,10 @@ export const Examples: Array<Example> = [
     // Charisma modifier.
     name: 'Command (4e)',
     resource: PerEncounter,
-    costs: [{ cost: 1 }],
+    costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }, { cost: 1 }],
     actions: [
       action({
-        class: Dnd4eActionClasses.StandardAction,
+        class: ActionClass.Action,
         targeting: select({
           range: 10,
           effects: [
@@ -1271,7 +1361,7 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **Standard Action**
+  // **1 Standard Action**
   // **Target:** One creature within 10 squares
   //   **Attack:** Wisdom Modifier vs. Will
   //   **Success:** The target is Dazed until the end of your next turn.
@@ -1285,7 +1375,7 @@ export const Examples: Array<Example> = [
     name: 'Sacred Flame (4e)',
     actions: [
       action({
-        class: Dnd4eActionClasses.StandardAction,
+        class: ActionClass.Action,
         potency: Dnd4e.WisdomModifier,
         targeting: select({
           range: 5,
@@ -1325,9 +1415,10 @@ export const Examples: Array<Example> = [
         }),
       }),
     ],
+    costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }],
   },
   // Rendered:
-  // **Standard Action**
+  // **1 Standard Action**
   // **Target:** One creature within 5 squares
   //   **Attack:** Wisdom Modifier vs. Reflex
   //   **Success:** The target takes 1d6 + Wisdom Modifier Radiant damage.
@@ -1339,10 +1430,10 @@ export const Examples: Array<Example> = [
     // lasts until the target attacks or until the end of your next turn.
     name: 'Sanctuary (4e)',
     resource: PerEncounter,
-    costs: [{ cost: 1 }],
+    costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }, { cost: 1 }],
     actions: [
       action({
-        class: Dnd4eActionClasses.StandardAction,
+        class: ActionClass.Action,
         targeting: select({
           range: 10,
           targets: [ActionRelation.Origin, ActionRelation.Ally, ActionRelation.Enemy],
@@ -1357,7 +1448,7 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **Standard Action**
+  // **1 Standard Action**
   // **Target:** You or one creature within 10 squares
   //   The target is affected by Sanctuary until the end of your next turn or until it attacks a creature.
   //     +5 Armor Class
@@ -1370,10 +1461,10 @@ export const Examples: Array<Example> = [
     // you.
     name: 'One Stands Alone (4e)',
     resource: PerDay,
-    costs: [{ cost: 1 }],
+    costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }, { cost: 1 }],
     actions: [
       action({
-        class: Dnd4eActionClasses.StandardAction,
+        class: ActionClass.Action,
         requirement: Expressions.equals([
           ArrayExpressions.length(ArrayExpressions.filter(creaturesWithin(ActionRole.Self, 5), (it) => isRelation(it, ActionRelation.Ally))),
           0,
@@ -1396,7 +1487,7 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **Standard Action** · Requirement: No ally is within 5 squares of you.
+  // **1 Standard Action** · Requirement: No ally is within 5 squares of you.
   // **Target:** Each enemy in a 1-square burst around you
   //   **Attack:** Charisma Modifier vs. Will
   //   **Success:** Each target takes 2d8 + Charisma Modifier Radiant damage.
@@ -1407,7 +1498,7 @@ export const Examples: Array<Example> = [
     name: 'Valiant Strike (4e)',
     actions: [
       action({
-        class: Dnd4eActionClasses.StandardAction,
+        class: ActionClass.Action,
         targeting: select({
           effects: [
             useAttack(
@@ -1425,9 +1516,10 @@ export const Examples: Array<Example> = [
         }),
       }),
     ],
+    costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }],
   },
   // Rendered:
-  // **Standard Action**
+  // **1 Standard Action**
   // **Target:** One creature within range
   //   You make a Melee attack against the target.
   //   **Attack:** Strength Modifier vs. Armor Class, with a bonus to the attack roll equal to the number of enemies within 1 square of you
@@ -1437,10 +1529,10 @@ export const Examples: Array<Example> = [
     // you are able to make opportunity attacks.
     name: 'Rain of Steel (4e)',
     resource: PerDay,
-    costs: [{ cost: 1 }],
+    costs: [{ cost: 1, resource: Dnd4eActionEconomy.MinorActions }, { cost: 1 }],
     actions: [
       action({
-        class: Dnd4eActionClasses.MinorAction,
+        class: ActionClass.Action,
         targeting: select({
           from: ActionRole.Self,
           effects: [
@@ -1465,7 +1557,7 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **Minor Action**
+  // **1 Minor Action**
   // **Target:** Self
   //   You are affected by Rain of Steel until the end of the encounter.
   //     This is a stance. It ends when you take another stance.
@@ -1475,10 +1567,10 @@ export const Examples: Array<Example> = [
     // Daily. Arcane. Standard Action, Ranged 10. Target: One conjuration or zone. Attack: Intelligence vs. the Will defense of the creator of the conjuration or the zone. Hit: The conjuration or the zone is destroyed. All its effects end, including those that normally last until a target saves.
     name: 'Dispel Magic (4e)',
     resource: PerDay,
-    costs: [{ cost: 1 }],
+    costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }, { cost: 1 }],
     actions: [
       action({
-        class: Dnd4eActionClasses.StandardAction,
+        class: ActionClass.Action,
         targeting: select({
           range: 10,
           types: [TargetType.Conjuration, TargetType.Zone],
@@ -1495,7 +1587,7 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **Standard Action**
+  // **1 Standard Action**
   // **Target:** One conjuration or zone within 10 squares
   //   **Attack:** Intelligence Modifier vs. Will of its creator
   //   **Success:** The conjuration or zone is destroyed.
@@ -1504,10 +1596,10 @@ export const Examples: Array<Example> = [
     // damage. Reliable: if you miss, the power is not expended.
     name: 'Brute Strike (4e)',
     resource: PerDay,
-    costs: [{ cost: 1 }],
+    costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }, { cost: 1 }],
     actions: [
       action({
-        class: Dnd4eActionClasses.StandardAction,
+        class: ActionClass.Action,
         targeting: select({
           effects: [
             useAttack(
@@ -1526,7 +1618,7 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **Standard Action**
+  // **1 Standard Action**
   // **Target:** One creature within range
   //   You make a Melee Weapon attack against the target.
   //   **Attack:** Strength Modifier vs. Armor Class
@@ -1539,7 +1631,7 @@ export const Examples: Array<Example> = [
     name: 'Channel Smite (PF2e)',
     actions: [
       action({
-        class: Pf2eActionClasses.TwoActions,
+        class: ActionClass.Action,
         targeting: select({
           effects: [
             withAttack(
@@ -1561,9 +1653,10 @@ export const Examples: Array<Example> = [
         }),
       }),
     ],
+    costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
   },
   // Rendered:
-  // **Two Actions ◆◆**
+  // **2 Actions**
   // **Target:** One creature within range
   //   You expend a Heal Spell or Harm Spell attack.
   //   You make a Melee Weapon attack against the target.
@@ -1576,7 +1669,7 @@ export const Examples: Array<Example> = [
     name: 'Barreling Charge (PF2e)',
     actions: [
       action({
-        class: Pf2eActionClasses.TwoActions,
+        class: ActionClass.Action,
         tags: [Flourish],
         targeting: [
           select({
@@ -1595,9 +1688,10 @@ export const Examples: Array<Example> = [
         ],
       }),
     ],
+    costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
   },
   // Rendered:
-  // **Two Actions ◆◆**
+  // **2 Actions**
   // **Target:** Self
   //   You stride your Speed feet.
   //   During this Stride you can try to move through enemies' spaces. Roll one Athletics check and compare it to the Fortitude DC of each enemy whose space you try to enter: on a success you move through its space, on a failure your movement ends before you enter it.
@@ -1611,7 +1705,7 @@ export const Examples: Array<Example> = [
     costs: [{ cost: 1 }],
     actions: [
       action({
-        class: Pf2eActionClasses.FreeAction,
+        class: ActionClass.Free,
         tags: [Fortune],
         trigger: { event: TriggerEvent.FailsTest, tests: [SkillCheck, SavingThrow] },
         targeting: select({ from: ActionRole.Self, effects: [reroll()] }),
@@ -1619,7 +1713,7 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **Free Action ◇**
+  // **Free Action**
   // **Trigger:** You fail a skill check or saving throw
   // **Target:** Self
   //   Reroll the triggering roll and use the new result.
@@ -1630,7 +1724,7 @@ export const Examples: Array<Example> = [
     name: 'Shield Block (PF2e)',
     actions: [
       action({
-        class: Pf2eActionClasses.Reaction,
+        class: ActionClass.Reaction,
         trigger: {
           event: TriggerEvent.HitByAttack,
           damageTypes: [Bludgeoning, Piercing, Slashing],
@@ -1646,9 +1740,10 @@ export const Examples: Array<Example> = [
         }),
       }),
     ],
+    costs: [{ cost: 1, resource: Pf2eActionEconomy.Reactions }],
   },
   // Rendered:
-  // **Reaction ⟲**
+  // **Reaction** · 1 Reaction
   // **Trigger:** You are hit by an attack that deals bludgeoning, piercing or slashing damage · Requirement: Your shield is raised.
   // **Target:** Self
   //   Your shield prevents you from taking an amount of damage up to its Hardness. You and the shield each take any remaining damage, possibly breaking or destroying the shield.
@@ -1660,100 +1755,105 @@ export const Examples: Array<Example> = [
     costs: [{ cost: 1 }],
     actions: [
       action({
-        class: Pf2eActionClasses.FreeAction,
+        class: ActionClass.Free,
         tags: [Concentrate, Metamagic],
         targeting: select({
           from: ActionRole.Self,
           effects: [
-            // FLAG: needs a trigger on your next action. TriggerEvent.Casts was removed because not every ruleset has spells.
-            descriptive(
-              'If your next action is to cast a cantrip or a spell at least 2 ranks lower than your highest-rank spell slot, reduce the number of actions to cast it by 1 (minimum 1 action).'
-            ),
+            condition('Quickened Casting', {
+              duration: ActionDurations.endsOn({ event: TriggerEvent.UsesAction }),
+              triggers: [
+                trigger({
+                  event: TriggerEvent.UsesAction,
+                  source: { tags: [[Cantrip, Spell]] },
+                  requirement: 'If it is not a cantrip, it is at least 2 ranks lower than your highest-rank spell slot.',
+                  targeting: select({
+                    from: ActionRole.Self,
+                    effects: [setCost(Pf2eActionEconomy.Actions, NumericExpressions.max([1, NumericExpressions.sum([ActionCost, -1])]))],
+                  }),
+                }),
+              ],
+            }),
           ],
         }),
       }),
     ],
   },
   // Rendered:
-  // **Free Action ◇**
+  // **Free Action**
   // **Target:** Self
-  //   If your next action is to cast a cantrip or a spell at least 2 ranks lower than your highest-rank spell slot, reduce the number of actions to cast it by 1 (minimum 1 action).
+  //   You are affected by Quickened Casting until you use an action.
+  //     **Trigger:** You use a Cantrip or Spell action · Requirement: If it is not a cantrip, it is at least 2 ranks lower than your highest-rank spell slot.
+  //     The triggering action costs 1 fewer Action (minimum 1).
   {
-    // Summon a guardian with 50 HP within 120 feet. When you cast it and each time you Sustain it, move it up to 20 feet and choose: Attack (spell
-    // attack against an adjacent creature, counts toward your multiple attack penalty) or Protect (it takes up to 10 damage instead of an adjacent
-    // ally). Sustained up to 1 minute.
+    // Concentrate, Manipulate, Sanctified, Spirit. Range 120 feet. Duration: sustained up to 1 minute. A Medium guardian made of magical force
+    // appears in an unoccupied space in range. It has 50 Hit Points that it can't recover and can lose only when protecting a creature. When you
+    // Cast the Spell and each time you Sustain it, you can have the guardian move to any unoccupied space within 120 feet of you and either attack
+    // or protect. Attack: the guardian makes a melee spell attack against an adjacent creature, dealing 3d8 damage on a hit (double on a critical
+    // hit), of the chosen weapon's damage type (or spirit, if more detrimental). This attack uses and contributes to your multiple attack penalty.
+    // Protect: the guardian protects a creature of your choice; each time that creature would take damage while the guardian is adjacent to it,
+    // the guardian takes the first 10 damage instead. This lasts until you command the guardian to attack or protect another creature, or it is
+    // destroyed. Heightened (+2): damage +1d8, Hit Points +20.
     name: 'Spiritual Guardian (PF2e)',
     actions: [
       action({
-        class: Pf2eActionClasses.TwoActions,
-        targeting: zone({
-          name: 'Spiritual Guardian',
+        class: ActionClass.Action,
+        tags: [Concentrate, Manipulate, Sanctified, SpiritTrait],
+        targeting: conjure({
+          creature: SpiritualGuardian,
           range: 120,
           duration: [
             ActionDurations.minutes(1),
             ActionDurations.upkeep(
               action({
                 name: 'Sustain',
-                class: Pf2eActionClasses.SingleAction,
-                targeting: select({
-                  from: ActionRole.Bearer,
-                  effects: [
-                    move(MovementType.Move, 20),
-                    choose([
-                      {
-                        label: 'Attack',
-                        effects: [
-                          select({
-                            range: 1,
-                            effects: [
-                              test({
-                                offense: Pf2e.SpellAttack,
-                                defense: Pf2e.ArmorClass,
-                                outcomes: { success: [descriptive('Force damage, per the spell.')] },
-                              }),
-                            ],
-                          }),
-                        ],
-                      },
-                      {
-                        label: 'Protect',
-                        effects: [descriptive('Until your next turn, the guardian takes up to 10 damage instead of an adjacent ally.')],
-                      },
-                    ]),
-                  ],
-                }),
+                class: ActionClass.Action,
+                costs: [{ cost: 1, resource: Pf2eActionEconomy.Actions }],
+                targeting: select({ from: ActionRole.Bearer, effects: SpiritualGuardianCommand }),
               })
             ),
           ],
-          immediateEffects: [
-            descriptive(
-              'The guardian has 50 HP. When you cast this spell and each time you Sustain it, move the guardian up to 20 feet and choose Attack or Protect.'
-            ),
-          ],
+          onCreate: SpiritualGuardianCommand,
         }),
       }),
     ],
+    costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
   },
   // Rendered:
-  // **Two Actions ◆◆**
-  // Creates Spiritual Guardian in a point within 120 feet until the end of your next turn, extended each time you use Sustain, for up to 1 minute.
-  //   When it appears, against each creature in Spiritual Guardian:
-  //     The guardian has 50 HP. When you cast this spell and each time you Sustain it, move the guardian up to 20 feet and choose Attack or Protect.
-  //   **Sustain · Single Action ◆**
-  //   **Target:** Spiritual Guardian
-  //     Move Spiritual Guardian 20 feet.
+  // **2 Actions**
+  // Conjures Spiritual Guardian in an unoccupied space within 120 feet until the end of your next turn, extended each time you use Sustain, for up to 1 minute.
+  //   Spiritual Guardian has 50 Hit Points.
+  //   It can lose Hit Points only when protecting a creature, and can't recover them. Creatures can move through its space but can't end their movement in it, and you and your allies can flank with it.
+  //   When it appears:
+  //     Move Spiritual Guardian to a space within 120 feet of you.
   //     You choose one:
-  //       - **Attack:** Against one creature within 1 foot of Spiritual Guardian:
+  //       - **Attack:** Against one creature within 5 feet of Spiritual Guardian:
   //           **Attack:** Spell Attack vs. Armor Class
-  //           **Success:** Force damage, per the spell.
-  //       - **Protect:** Until your next turn, the guardian takes up to 10 damage instead of an adjacent ally.
+  //           **Success:** That creature takes 3d8 damage.
+  //           **Critical Success:** That creature takes double damage.
+  //           The damage type is the chosen weapon's (or spirit, if more detrimental). This attack uses and contributes to your multiple attack penalty.
+  //       - **Protect:** The guardian protects a creature of your choice: each time it would take damage while the guardian is adjacent, the guardian takes the first 10 damage instead, until you command the guardian to attack or protect another creature.
+  //   **Sustain** · 1 Action
+  //   **Target:** Spiritual Guardian
+  //     Move Spiritual Guardian to a space within 120 feet of you.
+  //     You choose one:
+  //       - **Attack:** Against one creature within 5 feet of Spiritual Guardian:
+  //           **Attack:** Spell Attack vs. Armor Class
+  //           **Success:** That creature takes 3d8 damage.
+  //           **Critical Success:** That creature takes double damage.
+  //           The damage type is the chosen weapon's (or spirit, if more detrimental). This attack uses and contributes to your multiple attack penalty.
+  //       - **Protect:** The guardian protects a creature of your choice: each time it would take damage while the guardian is adjacent, the guardian takes the first 10 damage instead, until you command the guardian to attack or protect another creature.
   {
-    // A 5-foot flame deals fire damage to creatures in its square (basic Reflex). Sustain: move it up to 10 feet, damaging each creature along its
-    // path; a creature can be damaged only once per round. Sustained up to 1 minute.
+    // Concentrate, Fire, Manipulate. Range 30 feet; Area one 5-foot square; Defense Reflex; sustained up to 1 minute. You create a fire that burns
+    // without fuel and moves to your commands. The flame deals 3d6 fire damage to each creature in the square in which it appears, with a basic
+    // Reflex save. When you Sustain this spell, you can levitate the flame up to 10 feet. It then deals damage to each creature whose space it shared
+    // at any point during its flight. This uses the same damage and save, and you roll the damage once each time you Sustain. A given creature can
+    // take damage from floating flame only once per round. Heightened (+1): the damage increases by 1d6.
     name: 'Floating Flame (PF2e)',
     actions: [
       action({
-        class: Pf2eActionClasses.TwoActions,
+        class: ActionClass.Action,
+        tags: [Concentrate, FireTrait, Manipulate],
         targeting: zone({
           name: 'Floating Flame',
           range: 30,
@@ -1763,13 +1863,14 @@ export const Examples: Array<Example> = [
             ActionDurations.upkeep(
               action({
                 name: 'Sustain',
-                class: Pf2eActionClasses.SingleAction,
+                class: ActionClass.Action,
+                costs: [{ cost: 1, resource: Pf2eActionEconomy.Actions }],
                 targeting: select({
                   from: ActionRole.Bearer,
                   effects: [
                     move(MovementType.Move, 10),
                     descriptive(
-                      'Each creature it passes through takes the damage again (basic Reflex), but a creature can be damaged only once per round.'
+                      'Each creature whose space it shared during its flight takes the same damage with the same save; roll the damage once each time you Sustain. A creature can take damage from Floating Flame only once per round.'
                     ),
                   ],
                 }),
@@ -1791,29 +1892,35 @@ export const Examples: Array<Example> = [
         }),
       }),
     ],
+    costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
   },
   // Rendered:
-  // **Two Actions ◆◆**
+  // **2 Actions**
   // Creates Floating Flame in a 5-foot cube centered on a point within 30 feet until the end of your next turn, extended each time you use Sustain, for up to 1 minute.
   //   When it appears, against each creature in Floating Flame:
   //     **Reflex save** against your Spell DC
   //     **Success:** Each of them takes half Fire damage.
   //     **Failure:** Each of them takes 3d6 Fire damage.
   //     **Critical Failure:** Each of them takes double Fire damage.
-  //   **Sustain · Single Action ◆**
+  //   **Sustain** · 1 Action
   //   **Target:** Floating Flame
   //     Move Floating Flame 10 feet.
-  //     Each creature it passes through takes the damage again (basic Reflex), but a creature can be damaged only once per round.
+  //     Each creature whose space it shared during its flight takes the same damage with the same save; roll the damage once each time you Sustain. A creature can take damage from Floating Flame only once per round.
   {
-    // 1 action: touch a willing living creature to restore 1d8 HP, or an undead creature to deal 1d8 vitality damage (basic Fortitude). 2 actions:
-    // range 30 feet; healing a living creature restores 8 more. 3 actions: every living and undead creature in a 30-foot emanation.
+    // Healing, Manipulate, Vitality. Target: 1 willing living creature or 1 undead creature. You channel vital energy to heal the living or damage
+    // the undead. If the target is a willing living creature, you restore 1d8 Hit Points. If the target is undead, you deal that amount of vitality
+    // damage to it, and it gets a basic Fortitude save. 1 action: the spell has a range of touch. 2 actions (concentrate): the spell has a range of
+    // 30 feet; if you're healing a living creature, increase the Hit Points restored by 8. 3 actions (concentrate): you disperse vital energy in a
+    // 30-foot emanation; this targets all living and undead creatures in the burst. Heightened (+1): the healing or damage increases by 1d8, and the
+    // extra healing for the 2-action version increases by 8.
     name: 'Heal (PF2e)',
     actions: [
       attack({
         name: '1 action (damage)',
-        class: Pf2eActionClasses.SingleAction,
-        tags: [HealSpell],
-        range: 1,
+        class: ActionClass.Action,
+        costs: [{ cost: 1, resource: Pf2eActionEconomy.Actions }],
+        tags: [HealSpell, Healing, Manipulate, VitalityTrait],
+        range: TouchRange,
         offense: Pf2e.SpellDC,
         defense: Pf2e.Fortitude,
         defenderRolls: true,
@@ -1826,17 +1933,20 @@ export const Examples: Array<Example> = [
       }),
       action({
         name: '1 action (healing)',
-        class: Pf2eActionClasses.SingleAction,
+        class: ActionClass.Action,
+        tags: [Healing, Manipulate, VitalityTrait],
+        costs: [{ cost: 1, resource: Pf2eActionEconomy.Actions }],
         targeting: select({
-          range: 1,
+          range: TouchRange,
           filter: [Living],
           effects: [gainResource(HitPoints, amount({ dice: RandomExpressions.dice(1, 8) }))],
         }),
       }),
       attack({
         name: '2 actions (damage)',
-        class: Pf2eActionClasses.TwoActions,
-        tags: [HealSpell],
+        class: ActionClass.Action,
+        costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
+        tags: [HealSpell, Healing, Manipulate, VitalityTrait, Concentrate],
         range: 30,
         offense: Pf2e.SpellDC,
         defense: Pf2e.Fortitude,
@@ -1850,7 +1960,9 @@ export const Examples: Array<Example> = [
       }),
       action({
         name: '2 actions (healing)',
-        class: Pf2eActionClasses.TwoActions,
+        class: ActionClass.Action,
+        tags: [Healing, Manipulate, VitalityTrait, Concentrate],
+        costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
         targeting: select({
           range: 30,
           filter: [Living],
@@ -1859,7 +1971,9 @@ export const Examples: Array<Example> = [
       }),
       action({
         name: '3 actions',
-        class: Pf2eActionClasses.ThreeActions,
+        class: ActionClass.Action,
+        tags: [Healing, Manipulate, VitalityTrait, Concentrate],
+        costs: [{ cost: 3, resource: Pf2eActionEconomy.Actions }],
         targeting: select({
           from: ActionRole.Self,
           area: { type: AreaShape.Sphere, radius: 30 },
@@ -1878,7 +1992,7 @@ export const Examples: Array<Example> = [
                   },
                 }),
               ],
-              { otherwise: [gainResource(HitPoints, amount({ dice: RandomExpressions.dice(1, 8) }))] }
+              { otherwise: [when(hasTag(Living), [gainResource(HitPoints, amount({ dice: RandomExpressions.dice(1, 8) }))])] }
             ),
           ],
         }),
@@ -1886,29 +2000,29 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **1 action (damage) · Single Action ◆**
-  // **Target:** One creature within 1 foot
+  // **1 action (damage)** · 1 Action
+  // **Target:** One creature within reach
   //   **Fortitude save** against your Spell DC
   //   **Success:** The target takes half Vitality damage.
   //   **Failure:** The target takes 1d8 Vitality damage.
   //   **Critical Failure:** The target takes double Vitality damage.
   //
-  // **1 action (healing) · Single Action ◆**
-  // **Target:** One creature that is Living within 1 foot
+  // **1 action (healing)** · 1 Action
+  // **Target:** One creature that is Living within reach
   //   The target gains 1d8 hit points.
   //
-  // **2 actions (damage) · Two Actions ◆◆**
+  // **2 actions (damage)** · 2 Actions
   // **Target:** One creature within 30 feet
   //   **Fortitude save** against your Spell DC
   //   **Success:** The target takes half Vitality damage.
   //   **Failure:** The target takes 1d8 Vitality damage.
   //   **Critical Failure:** The target takes double Vitality damage.
   //
-  // **2 actions (healing) · Two Actions ◆◆**
+  // **2 actions (healing)** · 2 Actions
   // **Target:** One creature that is Living within 30 feet
   //   The target gains 1d8 + 8 hit points.
   //
-  // **3 actions · Three Actions ◆◆◆**
+  // **3 actions** · 3 Actions
   // **Target:** Each creature in a 30-foot burst around you
   //   If a target is Undead:
   //     **Fortitude save** against your Spell DC
@@ -1916,15 +2030,20 @@ export const Examples: Array<Example> = [
   //     **Failure:** Each target takes 1d8 Vitality damage.
   //     **Critical Failure:** Each target takes double Vitality damage.
   //   Otherwise:
-  //     Each target gains 1d8 hit points.
+  //     If a target is Living, it gains 1d8 hit points.
   {
-    // One ray per action spent (1 to 3), each against a different creature, each with its own spell attack roll. The multiple attack penalty
-    // increases only after all of the rays. At 2+ actions each ray deals more damage.
+    // Attack, Concentrate, Fire, Manipulate. Range 60 feet; Target 1 or more creatures; Defense AC. You fire a ray of heat and flame. Make a spell
+    // attack roll against a single creature. On a hit, the target takes 2d6 fire damage, and on a critical hit, double damage. For each additional
+    // action you use when Casting the Spell, you can fire an additional ray at a different target, to a maximum of three rays for 3 actions. These
+    // attacks each increase your multiple attack penalty, but you don't increase it until after all the spell attack rolls. With 2 or more actions,
+    // the damage increases to 4d6 fire damage on a hit. Heightened (+1): +1d6 per target for the 1-action version, +2d6 for the 2- and 3-action
+    // versions.
     name: 'Blazing Bolt (PF2e)',
     actions: [1, 2, 3].map((count) =>
       action({
-        name: `${count} action${count === 1 ? '' : 's'}`,
-        class: [Pf2eActionClasses.SingleAction, Pf2eActionClasses.TwoActions, Pf2eActionClasses.ThreeActions][count - 1]!,
+        class: ActionClass.Action,
+        tags: [AttackTrait, Concentrate, FireTrait, Manipulate],
+        costs: [{ cost: count, resource: Pf2eActionEconomy.Actions }],
         targeting: select({
           range: 60,
           count,
@@ -1937,151 +2056,220 @@ export const Examples: Array<Example> = [
                 success: [damage(amount({ dice: RandomExpressions.dice(count === 1 ? 2 : 4, 6) }), Fire)],
               },
             }),
+            descriptive("Each ray increases your multiple attack penalty, but not until after all of this spell's attack rolls."),
           ],
         }),
       })
     ),
   },
   // Rendered:
-  // **1 action · Single Action ◆**
+  // **1 Action**
   // **Target:** One creature within 60 feet
   //   **Attack:** Spell Attack vs. Armor Class
   //   **Success:** The target takes 2d6 Fire damage.
   //   **Critical Success:** The target takes double Fire damage.
+  //   Each ray increases your multiple attack penalty, but not until after all of this spell's attack rolls.
   //
-  // **2 actions · Two Actions ◆◆**
+  // **2 Actions**
   // **Target:** Up to 2 creatures within 60 feet
   //   **Attack:** Spell Attack vs. Armor Class
   //   **Success:** Each target takes 4d6 Fire damage.
   //   **Critical Success:** Each target takes double Fire damage.
+  //   Each ray increases your multiple attack penalty, but not until after all of this spell's attack rolls.
   //
-  // **3 actions · Three Actions ◆◆◆**
+  // **3 Actions**
   // **Target:** Up to 3 creatures within 60 feet
   //   **Attack:** Spell Attack vs. Armor Class
   //   **Success:** Each target takes 4d6 Fire damage.
   //   **Critical Success:** Each target takes double Fire damage.
+  //   Each ray increases your multiple attack penalty, but not until after all of this spell's attack rolls.
   {
-    // One Strike against two adjacent foes, both within reach. Roll once and compare the result to each AC; roll damage once. Counts as two attacks
-    // for your multiple attack penalty.
+    // Barbarian, Fighter, Flourish. You make a wide, arcing swing. Make a melee Strike and compare the attack roll result to the AC of up to two
+    // foes, each of whom must be within your melee reach and adjacent to each other. Roll damage only once and apply it to each creature you hit.
+    // A Swipe counts as two attacks for your multiple attack penalty. If you're using a weapon with the sweep trait, its modifier applies to all
+    // your Swipe attacks.
     name: 'Swipe (PF2e)',
     actions: [
       action({
-        class: Pf2eActionClasses.TwoActions,
+        class: ActionClass.Action,
+        tags: [Flourish],
         targeting: select({
           count: 2,
           targets: [ActionRelation.Enemy],
-          effects: [descriptive("Roll once and compare the result to each target's AC."), useAttack({ tags: [Weapon, Melee] })],
+          effects: [
+            descriptive(
+              "The targets must be adjacent to each other. Roll the attack once and compare it to each target's AC, and roll damage once for every target you hit."
+            ),
+            useAttack({ tags: [Melee, Weapon] }),
+            descriptive(
+              'Swipe counts as two attacks for your multiple attack penalty. With a sweep weapon, its modifier applies to all your Swipe attacks.'
+            ),
+          ],
         }),
       }),
     ],
+    costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
   },
   // Rendered:
-  // **Two Actions ◆◆**
+  // **2 Actions**
   // **Target:** Up to 2 enemies within range
-  //   Roll once and compare the result to each target's AC.
-  //   You make a Weapon Melee attack against each target.
+  //   The targets must be adjacent to each other. Roll the attack once and compare it to each target's AC, and roll damage once for every target you hit.
+  //   You make a Melee Weapon attack against each target.
+  //   Swipe counts as two attacks for your multiple attack penalty. With a sweep weapon, its modifier applies to all your Swipe attacks.
   {
-    // Make two Strikes, one with each weapon, both at your current multiple attack penalty. If both hit the same target, add the damage together
-    // before applying resistances and weaknesses.
+    // Fighter. Requirements: You are wielding two melee weapons, each in a different hand. Make two Strikes, one with each of your two melee weapons,
+    // each using your current multiple attack penalty. Both Strikes must have the same target. If the second Strike is made with a weapon that
+    // doesn't have the agile trait, it takes a –2 penalty. If both attacks hit, combine their damage, and then add any other applicable effects
+    // from both weapons. You add any precision damage only once, to the attack of your choice. Combine the damage from both Strikes and apply
+    // resistances and weaknesses only once. This counts as two attacks when calculating your multiple attack penalty.
     name: 'Double Slice (PF2e)',
     actions: [
       action({
-        class: Pf2eActionClasses.TwoActions,
+        class: ActionClass.Action,
         requirement: 'You are wielding two melee weapons, each in a different hand.',
-        targeting: [
-          select({ effects: [useAttack({ tags: [Weapon, Melee] })] }),
-          select({
-            effects: [
-              useAttack({ tags: [Weapon, Melee] }),
-              descriptive(
-                'Use your other weapon. If both Strikes hit the same target, combine their damage before applying resistances and weaknesses.'
-              ),
-            ],
-          }),
-        ],
-      }),
-    ],
-  },
-  // Rendered:
-  // **Two Actions ◆◆** · Requirement: You are wielding two melee weapons, each in a different hand.
-  // **Target:** One creature within range
-  //   You make a Weapon Melee attack against the target.
-  // Then, **Target:** One creature within range
-  //   You make a Weapon Melee attack against the target.
-  //   Use your other weapon. If both Strikes hit the same target, combine their damage before applying resistances and weaknesses.
-  {
-    // Reaction. Trigger: a creature casts a spell you have prepared. Expend your prepared copy and attempt to counteract the triggering spell.
-    name: 'Counterspell (PF2e)',
-    actions: [
-      action({
-        class: Pf2eActionClasses.Reaction,
-        // FLAG: needs a spell-cast trigger. TriggerEvent.Casts was removed because not every ruleset has spells.
-        requirement: 'Expend your prepared copy of the triggering spell.',
         targeting: select({
-          from: ActionRole.Self,
-          effects: [descriptive('Attempt to counteract the triggering spell. If you succeed, it has no effect.'), cancel()],
+          effects: [
+            useAttack({ tags: [Melee, Weapon] }),
+            useAttack({ tags: [Melee, Weapon] }),
+            descriptive(
+              'Use a different weapon for each Strike, both at your current multiple attack penalty; the second takes a –2 penalty unless its weapon is agile. If both hit, combine their damage (precision damage only once) and apply resistances and weaknesses once. This counts as two attacks for your multiple attack penalty.'
+            ),
+          ],
         }),
       }),
     ],
+    costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
   },
   // Rendered:
-  // **Reaction ⟲** · Requirement: Expend your prepared copy of the triggering spell.
-  // **Target:** Self
-  //   Attempt to counteract the triggering spell. If you succeed, it has no effect.
-  //   The triggering action has no effect.
+  // **2 Actions** · Requirement: You are wielding two melee weapons, each in a different hand.
+  // **Target:** One creature within range
+  //   You make a Melee Weapon attack against the target.
+  //   You make a Melee Weapon attack against the target.
+  //   Use a different weapon for each Strike, both at your current multiple attack penalty; the second takes a –2 penalty unless its weapon is agile. If both hit, combine their damage (precision damage only once) and apply resistances and weaknesses once. This counts as two attacks for your multiple attack penalty.
   {
-    // Reaction. The GM rolls your check in secret. Critical success / success: you identify the spell. Critical failure: you misidentify it as
-    // another spell. Trained in the tradition: low-rank spells can't do worse than success.
-    name: 'Recognize Spell (PF2e)',
+    // Witch, Wizard. Trigger: A creature Casts a Spell that you have prepared. When a foe Casts a Spell and you can see its manifestations, you can
+    // use your magic to disrupt it. You expend a prepared spell to counter the triggering creature's casting of that same spell. You lose your
+    // spell slot as if you had cast the triggering spell. You then attempt to counteract the triggering spell. Special: this feat has the trait
+    // corresponding to the tradition of spells you cast.
+    name: 'Counterspell (PF2e)',
     actions: [
       action({
-        class: Pf2eActionClasses.Reaction,
-        // FLAG: needs a spell-cast trigger. TriggerEvent.Casts was removed because not every ruleset has spells.
+        class: ActionClass.Reaction,
+        trigger: {
+          event: TriggerEvent.UsesAction,
+          subject: { targets: [ActionRelation.Enemy] },
+          source: { tags: [Spell] },
+          requirement: 'You have the triggering spell prepared and can see its manifestations.',
+        },
         targeting: select({
           from: ActionRole.Self,
           effects: [
-            descriptive('The GM rolls this check in secret.'),
+            descriptive(
+              'Expend your prepared copy of the triggering spell, losing the slot as if you had cast it. Then attempt to counteract the triggering spell; if you succeed, it has no effect.'
+            ),
+          ],
+        }),
+      }),
+    ],
+    costs: [{ cost: 1, resource: Pf2eActionEconomy.Reactions }],
+  },
+  // Rendered:
+  // **Reaction** · 1 Reaction
+  // **Trigger:** An enemy uses a Spell action · Requirement: You have the triggering spell prepared and can see its manifestations.
+  // **Target:** Self
+  //   Expend your prepared copy of the triggering spell, losing the slot as if you had cast it. Then attempt to counteract the triggering spell; if you succeed, it has no effect.
+  {
+    // General, Secret, Skill. Prerequisites: trained in Arcana, Nature, Occultism, or Religion. Trigger: A creature within line of sight casts a
+    // spell that you don't have prepared or in your spell repertoire, or a trap or similar object casts such a spell. You must be aware of the
+    // casting. If you are trained in the appropriate skill for the spell's tradition and it's a common spell of 2nd rank or lower, you automatically
+    // identify it (you still roll to attempt to get a critical success, but can't get a worse result than success). The highest rank you
+    // automatically identify increases to 4 if you're an expert, 6 if you're a master, and 10 if you're legendary. The GM rolls a secret Arcana,
+    // Nature, Occultism, or Religion check, whichever corresponds to the tradition of the spell being cast. If you're not trained in the skill, you
+    // can't get a result better than failure. Critical Success: You correctly recognize the spell and gain a +1 circumstance bonus to your saving
+    // throw or your AC against it. Success: You correctly recognize the spell. Failure: You fail to recognize the spell. Critical Failure: You
+    // misidentify the spell as another spell entirely, of the GM's choice.
+    name: 'Recognize Spell (PF2e)',
+    actions: [
+      action({
+        class: ActionClass.Reaction,
+        tags: [Secret],
+        trigger: {
+          event: TriggerEvent.UsesAction,
+          subject: { targets: [ActionRelation.Ally, ActionRelation.Enemy] },
+          source: { tags: [Spell] },
+          requirement: "You are aware of the casting and don't have the spell prepared or in your repertoire.",
+        },
+        targeting: select({
+          from: ActionRole.Self,
+          effects: [
+            descriptive(
+              "The GM rolls the check for the spell's tradition (Arcana, Nature, Occultism or Religion) in secret. Trained in it, a common spell of 2nd rank or lower (4th expert, 6th master, 10th legendary) can't do worse than success; untrained, it can't do better than failure."
+            ),
             test({
               offense: Pf2e.Arcana,
               defense: Pf2e.SpellDC,
               outcomes: {
-                criticalSuccess: [descriptive('You identify the spell and gain a +1 bonus to your save or AC against it.')],
-                success: [descriptive('You identify the spell.')],
-                criticalFailure: [descriptive('You misidentify the spell as another spell entirely, of the GM’s choice.')],
+                criticalSuccess: [descriptive('You recognize the spell and gain a +1 circumstance bonus to your saving throw or AC against it.')],
+                success: [descriptive('You recognize the spell.')],
+                failure: [descriptive('You fail to recognize the spell.')],
+                criticalFailure: [descriptive("You misidentify the spell as another spell entirely, of the GM's choice.")],
               },
             }),
           ],
         }),
       }),
     ],
+    costs: [{ cost: 1, resource: Pf2eActionEconomy.Reactions }],
   },
   // Rendered:
-  // **Reaction ⟲**
+  // **Reaction** · 1 Reaction
+  // **Trigger:** A creature uses a Spell action · Requirement: You are aware of the casting and don't have the spell prepared or in your repertoire.
   // **Target:** Self
-  //   The GM rolls this check in secret.
+  //   The GM rolls the check for the spell's tradition (Arcana, Nature, Occultism or Religion) in secret. Trained in it, a common spell of 2nd rank or lower (4th expert, 6th master, 10th legendary) can't do worse than success; untrained, it can't do better than failure.
   //   **Attack:** Arcana vs. Spell DC
-  //   **Success:** You identify the spell.
-  //   **Critical Success:** You identify the spell and gain a +1 bonus to your save or AC against it.
-  //   **Critical Failure:** You misidentify the spell as another spell entirely, of the GM’s choice.
+  //   **Success:** You recognize the spell.
+  //   **Failure:** You fail to recognize the spell.
+  //   **Critical Success:** You recognize the spell and gain a +1 circumstance bonus to your saving throw or AC against it.
+  //   **Critical Failure:** You misidentify the spell as another spell entirely, of the GM's choice.
   {
-    // Make a Performance check. The result sets how long your next composition cantrip lasts (4 rounds on a critical success, 3 on a success). On a
-    // failure, the composition lasts 1 round and you don't spend the Focus Point.
+    // Uncommon, Bard, Concentrate, Focus, Spellshape. You add a flourish to your composition to extend its benefits. If your next action is to cast
+    // a cantrip composition with a duration of 1 round, attempt a Performance check. The DC is usually a standard-difficulty DC of a level equal to
+    // the highest-level target of your composition, but the GM can assign a different DC based on the circumstances. Critical Success: The
+    // composition lasts 4 rounds. Success: The composition lasts 3 rounds. Failure: The composition lasts 1 round, but you don't spend the Focus
+    // Point for casting this spell.
     name: 'Lingering Composition (PF2e)',
     actions: [
       action({
-        class: Pf2eActionClasses.FreeAction,
+        class: ActionClass.Free,
+        tags: [Concentrate, Spellshape],
         costs: [{ cost: 1, resource: FocusPoints }],
         targeting: select({
           from: ActionRole.Self,
           effects: [
-            test({
-              offense: Pf2e.Performance,
-              defense: Pf2e.Will,
-              outcomes: {
-                criticalSuccess: [descriptive('Your next composition cantrip lasts 4 rounds.')],
-                success: [descriptive('Your next composition cantrip lasts 3 rounds.')],
-                failure: [descriptive('Your next composition cantrip lasts 1 round.'), refund()],
-              },
+            condition('Lingering Composition', {
+              duration: ActionDurations.endsOn({ event: TriggerEvent.UsesAction }),
+              triggers: [
+                trigger({
+                  event: TriggerEvent.UsesAction,
+                  source: { tags: [Cantrip, Composition] },
+                  requirement: 'The composition has a duration of 1 round.',
+                  targeting: select({
+                    from: ActionRole.Self,
+                    effects: [
+                      descriptive('The DC is usually a standard-difficulty DC of a level equal to the highest-level target of your composition.'),
+                      test({
+                        offense: Pf2e.Performance,
+                        defense: Pf2e.Will,
+                        outcomes: {
+                          criticalSuccess: [descriptive('The composition lasts 4 rounds.')],
+                          success: [descriptive('The composition lasts 3 rounds.')],
+                          failure: [descriptive("The composition lasts 1 round, but you don't spend the Focus Point for Lingering Composition.")],
+                        },
+                      }),
+                    ],
+                  }),
+                }),
+              ],
             }),
           ],
         }),
@@ -2089,58 +2277,79 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **Free Action ◇** · Cost: 1 Focus Point
+  // **Free Action** · 1 Focus Point
   // **Target:** Self
-  //   **Attack:** Performance vs. Will
-  //   **Success:** Your next composition cantrip lasts 3 rounds.
-  //   **Failure:** Your next composition cantrip lasts 1 round.
-  //     This use is not expended.
-  //   **Critical Success:** Your next composition cantrip lasts 4 rounds.
+  //   You are affected by Lingering Composition until you use an action.
+  //     **Trigger:** You use a Cantrip Composition action · Requirement: The composition has a duration of 1 round.
+  //     The DC is usually a standard-difficulty DC of a level equal to the highest-level target of your composition.
+  //     **Attack:** Performance vs. Will
+  //     **Success:** The composition lasts 3 rounds.
+  //     **Failure:** The composition lasts 1 round, but you don't spend the Focus Point for Lingering Composition.
+  //     **Critical Success:** The composition lasts 4 rounds.
   {
-    // Will save. Failure: the target spends its first action on its next turn obeying your command. Critical failure: it spends all its actions
-    // obeying.
+    // Auditory, Concentrate, Linguistic, Manipulate, Mental. Range 30 feet; Target 1 creature; Defense Will; Duration until the end of the target's
+    // next turn. You shout a command that's hard to ignore. You can command the target to approach you, run away (as if it had the fleeing
+    // condition), release what it's holding, drop prone, or stand in place. It can't Delay or take any reactions until it has obeyed your command.
+    // Success: The creature is unaffected. Failure: The creature must spend the first action on its next turn to obey your command. Critical
+    // Failure: The target must use all its actions on its next turn to obey your command. Heightened (5th): You can target up to 10 creatures.
     name: 'Command (PF2e)',
     actions: [
       action({
-        class: Pf2eActionClasses.TwoActions,
+        class: ActionClass.Action,
+        tags: [Auditory, Concentrate, Linguistic, Manipulate, Mental],
         targeting: select({
           range: 30,
           effects: [
+            descriptive(
+              "Command the target to approach you, run away (as if fleeing), release what it's holding, drop prone, or stand in place. It can't Delay or take any reactions until it has obeyed."
+            ),
             test({
               offense: Pf2e.SpellDC,
               defense: Pf2e.Will,
               defenderRolls: true,
               outcomes: {
-                success: [descriptive('The target spends its first action on its next turn obeying your command.')],
-                criticalSuccess: [descriptive('The target spends all its actions on its next turn obeying your command.')],
+                failure: [descriptive('The target is unaffected.')],
+                success: [descriptive('The target must spend the first action on its next turn to obey your command.')],
+                criticalSuccess: [descriptive('The target must use all its actions on its next turn to obey your command.')],
               },
             }),
           ],
         }),
       }),
     ],
+    costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
   },
   // Rendered:
-  // **Two Actions ◆◆**
+  // **2 Actions**
   // **Target:** One creature within 30 feet
+  //   Command the target to approach you, run away (as if fleeing), release what it's holding, drop prone, or stand in place. It can't Delay or take any reactions until it has obeyed.
   //   **Will save** against your Spell DC
-  //   **Failure:** The target spends its first action on its next turn obeying your command.
-  //   **Critical Failure:** The target spends all its actions on its next turn obeying your command.
+  //   **Success:** The target is unaffected.
+  //   **Failure:** The target must spend the first action on its next turn to obey your command.
+  //   **Critical Failure:** The target must use all its actions on its next turn to obey your command.
   {
-    // Choose a mode. Area: a 4-square area becomes slippery; creatures entering or starting there must succeed at a Reflex save or Acrobatics check
-    // or fall prone. Object: an unattended object becomes slippery, or a held object's wielder must save or drop it.
+    // Concentrate, Manipulate. Range 30 feet; Area 4 contiguous 5-foot squares or Target 1 object of 1 Bulk or less; Duration 1 minute. You conjure
+    // grease, choosing an area or target. Area: All solid ground in the area is covered with grease. Each creature standing on the greasy surface must
+    // succeed at a Reflex save or an Acrobatics check against your spell DC or fall prone. Creatures using an action to move onto the greasy surface
+    // during the spell's duration must attempt either a Reflex save or an Acrobatics check to Balance. A creature that Steps or Crawls doesn't have
+    // to attempt a check or save. Target: If you Cast the Spell on an unattended object, anyone trying to pick up the object must succeed at an
+    // Acrobatics check or Reflex save against your spell DC to do so. If you target an attended object, the creature that has the object must
+    // attempt an Acrobatics check or Reflex save. On a failure, the holder or wielder takes a –2 circumstance penalty to all checks that involve using
+    // the object; on a critical failure, the holder or wielder releases the item. The object lands in an adjacent square of the GM's choice. If you
+    // Cast this Spell on a worn object, the wearer gains a +2 circumstance bonus to Fortitude saves against attempts to grapple them.
     name: 'Grease (PF2e)',
     actions: [
       action({
         name: 'Area',
-        class: Pf2eActionClasses.TwoActions,
+        class: ActionClass.Action,
+        tags: [Concentrate, Manipulate],
         targeting: zone({
           name: 'Grease',
           range: 30,
-          area: { type: AreaShape.Sphere, radius: 5 },
+          area: { type: AreaShape.Cube, size: 10 },
           duration: ActionDurations.minutes(1),
-          ongoingEffects: [
-            descriptive('The creature can use Acrobatics instead of its Reflex save.'),
+          immediateEffects: [
+            descriptive('Any 4 contiguous 5-foot squares. A creature can use Acrobatics instead of its Reflex save.'),
             test({
               offense: Pf2e.SpellDC,
               defenderRolls: true,
@@ -2148,40 +2357,58 @@ export const Examples: Array<Example> = [
               outcomes: { success: [condition(Prone)] },
             }),
           ],
+          ongoingEffects: [
+            descriptive(
+              "A creature that uses an action to move onto the grease must attempt a Reflex save or an Acrobatics check to Balance. A creature that Steps or Crawls doesn't."
+            ),
+          ],
         }),
       }),
       action({
         name: 'Object',
-        class: Pf2eActionClasses.TwoActions,
+        class: ActionClass.Action,
+        tags: [Concentrate, Manipulate],
         targeting: select({
           range: 30,
+          types: [TargetType.Object],
           effects: [
             descriptive(
-              "Target one object of 1 Bulk or less. If it's unattended, it becomes slippery. If it's held, its wielder must succeed at a Reflex save or drop it."
+              "It must be 1 Bulk or less, and lasts 1 minute. Unattended: anyone trying to pick it up must succeed at an Acrobatics check or Reflex save against your spell DC. Attended: the creature that has it attempts an Acrobatics check or Reflex save; on a failure it takes a –2 circumstance penalty to checks using the object, and on a critical failure it releases the object into an adjacent square of the GM's choice. Worn: the wearer gains a +2 circumstance bonus to Fortitude saves against being grappled."
             ),
           ],
         }),
       }),
     ],
+    costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
   },
   // Rendered:
-  // **Area · Two Actions ◆◆**
-  // Creates Grease in a 5-foot burst centered on a point within 30 feet for 1 minute.
-  //   Ongoing, against each creature in Grease:
-  //     The creature can use Acrobatics instead of its Reflex save.
+  // **Area** · 2 Actions
+  // Creates Grease in a 10-foot cube centered on a point within 30 feet for 1 minute.
+  //   When it appears, against each creature in Grease:
+  //     Any 4 contiguous 5-foot squares. A creature can use Acrobatics instead of its Reflex save.
   //     **Reflex save** against your Spell DC
   //     **Failure:** Each of them is Prone.
+  //   Ongoing, against each creature in Grease:
+  //     A creature that uses an action to move onto the grease must attempt a Reflex save or an Acrobatics check to Balance. A creature that Steps or Crawls doesn't.
   //
-  // **Object · Two Actions ◆◆**
-  // **Target:** One creature within 30 feet
-  //   Target one object of 1 Bulk or less. If it's unattended, it becomes slippery. If it's held, its wielder must succeed at a Reflex save or drop it.
+  // **Object** · 2 Actions
+  // **Target:** One object within 30 feet
+  //   It must be 1 Bulk or less, and lasts 1 minute. Unattended: anyone trying to pick it up must succeed at an Acrobatics check or Reflex save against your spell DC. Attended: the creature that has it attempts an Acrobatics check or Reflex save; on a failure it takes a –2 circumstance penalty to checks using the object, and on a critical failure it releases the object into an adjacent square of the GM's choice. Worn: the wearer gains a +2 circumstance bonus to Fortitude saves against being grappled.
   {
-    // Will save. Failure: the target is banished. You can spend an extra action and a material cost to give the target a −2 penalty to its save.
-    // Critical success: the target is unaffected and you are stunned 1.
+    // Concentrate, Incapacitation, Manipulate. Range 30 feet; Target 1 creature that isn't on its home plane; Defense Will. You send the target back
+    // to its home plane. The target must attempt a Will save. You can spend an extra action while Casting this Spell and add a cost to the spell to
+    // give the creature a –2 circumstance penalty to its save. The cost must be a specially gathered object that is anathema to the creature. This
+    // spell fails if you aren't on your home plane when you cast it. Critical Success: The target resists being banished and you are stunned 1.
+    // Success: The target resists being banished. Failure: The target is banished. Critical Failure: The target is banished and can't return by any
+    // means to the plane it's banished from for 1 week. Heightened (9th): You can target up to 10 creatures. The extra cost affects targets to which
+    // it is anathema.
     name: 'Banishment (PF2e)',
     actions: [
       action({
-        class: Pf2eActionClasses.TwoActions,
+        class: ActionClass.Action,
+        tags: [Concentrate, Incapacitation, Manipulate],
+        costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
+        requirement: "The target isn't on its home plane, and you are on yours.",
         targeting: select({
           range: 30,
           effects: [
@@ -2191,29 +2418,33 @@ export const Examples: Array<Example> = [
               defenderRolls: true,
               outcomes: {
                 criticalFailure: [select({ from: ActionRole.Self, effects: [condition(Stunned, { duration: ActionDurations.rounds(1) })] })],
-                success: [descriptive('The target is banished to its home plane.')],
-                criticalSuccess: [descriptive("The target is banished and can't return by any means for 1 week.")],
+                failure: [descriptive('The target resists being banished.')],
+                success: [descriptive('The target is banished.')],
+                criticalSuccess: [descriptive("The target is banished and can't return by any means to the plane it's banished from for 1 week.")],
               },
             }),
           ],
         }),
       }),
       action({
-        name: 'With material',
-        class: Pf2eActionClasses.ThreeActions,
-        requirement: 'A material component tied to the target.',
+        name: 'With anathema',
+        class: ActionClass.Action,
+        tags: [Concentrate, Incapacitation, Manipulate],
+        costs: [{ cost: 3, resource: Pf2eActionEconomy.Actions }],
+        requirement: "The target isn't on its home plane, and you are on yours. A specially gathered object that is anathema to the target.",
         targeting: select({
           range: 30,
           effects: [
-            descriptive('The target takes a −2 status penalty to its save.'),
+            descriptive('The target takes a –2 circumstance penalty to its save.'),
             test({
               offense: Pf2e.SpellDC,
               defense: Pf2e.Will,
               defenderRolls: true,
               outcomes: {
                 criticalFailure: [select({ from: ActionRole.Self, effects: [condition(Stunned, { duration: ActionDurations.rounds(1) })] })],
-                success: [descriptive('The target is banished to its home plane.')],
-                criticalSuccess: [descriptive("The target is banished and can't return by any means for 1 week.")],
+                failure: [descriptive('The target resists being banished.')],
+                success: [descriptive('The target is banished.')],
+                criticalSuccess: [descriptive("The target is banished and can't return by any means to the plane it's banished from for 1 week.")],
               },
             }),
           ],
@@ -2222,63 +2453,79 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **Two Actions ◆◆**
+  // **2 Actions** · Requirement: The target isn't on its home plane, and you are on yours.
   // **Target:** One creature within 30 feet
   //   **Will save** against your Spell DC
-  //   **Failure:** The target is banished to its home plane.
+  //   **Success:** The target resists being banished.
+  //   **Failure:** The target is banished.
   //   **Critical Success:** You are Stunned for 1 round.
-  //   **Critical Failure:** The target is banished and can't return by any means for 1 week.
+  //   **Critical Failure:** The target is banished and can't return by any means to the plane it's banished from for 1 week.
   //
-  // **With material · Three Actions ◆◆◆** · Requirement: A material component tied to the target.
+  // **With anathema** · 3 Actions · Requirement: The target isn't on its home plane, and you are on yours. A specially gathered object that is anathema to the target.
   // **Target:** One creature within 30 feet
-  //   The target takes a −2 status penalty to its save.
+  //   The target takes a –2 circumstance penalty to its save.
   //   **Will save** against your Spell DC
-  //   **Failure:** The target is banished to its home plane.
+  //   **Success:** The target resists being banished.
+  //   **Failure:** The target is banished.
   //   **Critical Success:** You are Stunned for 1 round.
-  //   **Critical Failure:** The target is banished and can't return by any means for 1 week.
+  //   **Critical Failure:** The target is banished and can't return by any means to the plane it's banished from for 1 week.
   {
-    // Make a Medicine check to restore HP to an adjacent creature. The target is then immune to your Battle Medicine for 1 day.
+    // General, Healing, Manipulate, Skill. Prerequisites: trained in Medicine. Requirements: You're holding or wearing a healer's toolkit. You can patch
+    // up wounds, even in combat. Attempt a Medicine check with the same DC as for Treat Wounds and restore the corresponding amount of HP; this
+    // doesn't remove the wounded condition. As with Treat Wounds, you can attempt checks against higher DCs if you have the minimum proficiency rank.
+    // The target is then immune to your Battle Medicine for 1 day. This does not make them immune to, or otherwise count as, Treat Wounds.
     name: 'Battle Medicine (PF2e)',
     actions: [
       action({
-        class: Pf2eActionClasses.SingleAction,
+        class: ActionClass.Action,
+        tags: [Healing, Manipulate],
+        requirement: "You're holding or wearing a healer's toolkit.",
         targeting: select({
-          range: 1,
+          range: 5,
           targets: [ActionRelation.Origin, ActionRelation.Ally],
           effects: [
+            descriptive(
+              "The DC is Treat Wounds' (DC 15, or a higher DC with the proficiency for it, which adds HP). This doesn't remove the wounded condition."
+            ),
             test({
               offense: Pf2e.Medicine,
               defense: Pf2e.ClassDC,
               outcomes: {
-                criticalSuccess: [gainResource(HitPoints, amount({ dice: RandomExpressions.dice(4, 8), bonus: 10 }))],
+                criticalSuccess: [gainResource(HitPoints, amount({ dice: RandomExpressions.dice(4, 8) }))],
                 success: [gainResource(HitPoints, amount({ dice: RandomExpressions.dice(2, 8) }))],
                 criticalFailure: [damage(amount({ dice: RandomExpressions.dice(1, 8) }))],
               },
             }),
-            descriptive('The target is immune to your Battle Medicine for 1 day.'),
+            descriptive("The target is immune to your Battle Medicine for 1 day. This doesn't count as Treat Wounds."),
           ],
         }),
       }),
     ],
+    costs: [{ cost: 1, resource: Pf2eActionEconomy.Actions }],
   },
   // Rendered:
-  // **Single Action ◆**
-  // **Target:** You or an ally within 1 foot
+  // **1 Action** · Requirement: You're holding or wearing a healer's toolkit.
+  // **Target:** You or an ally within 5 feet
+  //   The DC is Treat Wounds' (DC 15, or a higher DC with the proficiency for it, which adds HP). This doesn't remove the wounded condition.
   //   **Attack:** Medicine vs. Class DC
   //   **Success:** The target gains 2d8 hit points.
-  //   **Critical Success:** The target gains 4d8 + 10 hit points.
+  //   **Critical Success:** The target gains 4d8 hit points.
   //   **Critical Failure:** The target takes 1d8 damage.
-  //   The target is immune to your Battle Medicine for 1 day.
+  //   The target is immune to your Battle Medicine for 1 day. This doesn't count as Treat Wounds.
   {
-    // Reaction. Trigger: a creature deals piercing, slashing or persistent bleed damage to you. The triggering creature takes persistent bleed damage
-    // (basic Will: half on a success, doubled on a critical failure). Failure also gives it weakness to piercing, slashing, and bludgeoning until the
-    // bleed ends.
+    // Curse. Trigger: A creature deals piercing, slashing, or persistent bleed damage to you. Requirements: You can bleed. Range 30 feet; Target the
+    // triggering creature; Defense Will; Duration varies. You curse the target, punishing it for having the audacity to spill your blood. The target
+    // takes 2d6 persistent bleed damage and must attempt a Will save. Critical Success: The target is unaffected. Success: The target takes half the
+    // persistent bleed damage. Failure: The target takes the full persistent bleed damage. Until the bleeding stops, the target has weakness 1 to
+    // piercing and slashing damage. Critical Failure: As failure, but the target takes double the persistent bleed damage. Heightened (+2): The
+    // persistent bleed damage increases by 2d6.
     name: 'Blood Vendetta (PF2e)',
     actions: [
       action({
-        class: Pf2eActionClasses.Reaction,
-        trigger: { event: TriggerEvent.TakesDamage },
-        costs: [{ cost: 1, resource: FocusPoints }],
+        class: ActionClass.Reaction,
+        tags: [Curse],
+        trigger: { event: TriggerEvent.TakesDamage, damageTypes: [Piercing, Slashing, Bleed], requirement: 'You can bleed.' },
+        costs: [{ cost: 1, resource: Pf2eActionEconomy.Reactions }],
         targeting: select({
           from: ActionRole.Object,
           effects: [
@@ -2288,14 +2535,15 @@ export const Examples: Array<Example> = [
               defenderRolls: true,
               outcomes: {
                 criticalSuccess: [
-                  condition(PersistentBleed, { ongoingEffects: [damage(double(amount({ dice: RandomExpressions.dice(2, 6) })), Bleed)] }),
+                  condition(PersistentBleed, {
+                    ongoingEffects: [damage(double(amount({ dice: RandomExpressions.dice(2, 6) })), Bleed)],
+                    effects: [CharacterEffects.descriptive('Until the bleeding stops, the target has weakness 1 to piercing and slashing damage.')],
+                  }),
                 ],
                 success: [
                   condition(PersistentBleed, {
                     ongoingEffects: [damage(amount({ dice: RandomExpressions.dice(2, 6) }), Bleed)],
-                    effects: [
-                      CharacterEffects.descriptive('The creature has weakness 1 to piercing, slashing and bludgeoning damage until the bleed ends.'),
-                    ],
+                    effects: [CharacterEffects.descriptive('Until the bleeding stops, the target has weakness 1 to piercing and slashing damage.')],
                   }),
                 ],
                 failure: [condition(PersistentBleed, { ongoingEffects: [damage(half(amount({ dice: RandomExpressions.dice(2, 6) })), Bleed)] })],
@@ -2307,39 +2555,59 @@ export const Examples: Array<Example> = [
     ],
   },
   // Rendered:
-  // **Reaction ⟲** · Cost: 1 Focus Point
-  // **Trigger:** You take damage
-  // **Target:** The creature it targeted
+  // **Reaction** · 1 Reaction
+  // **Trigger:** You take piercing, slashing or bleed damage · Requirement: You can bleed.
+  // **Target:** The creature that dealt the damage
   //   **Will save** against your Spell DC
-  //   **Success:** The creature it targeted is Persistent Bleed.
+  //   **Success:** The creature that dealt the damage is Persistent Bleed.
   //       Ongoing:
   //         The affected creature takes half of 2d6 Bleed damage.
-  //   **Failure:** The creature it targeted is Persistent Bleed.
-  //       The creature has weakness 1 to piercing, slashing and bludgeoning damage until the bleed ends.
+  //   **Failure:** The creature that dealt the damage is Persistent Bleed.
+  //       Until the bleeding stops, the target has weakness 1 to piercing and slashing damage.
   //       Ongoing:
   //         The affected creature takes 2d6 Bleed damage.
-  //   **Critical Failure:** The creature it targeted is Persistent Bleed.
+  //   **Critical Failure:** The creature that dealt the damage is Persistent Bleed.
+  //       Until the bleeding stops, the target has weakness 1 to piercing and slashing damage.
   //       Ongoing:
   //         The affected creature takes 2× 2d6 Bleed damage.
   {
-    // When you cast it and at the start of each of your turns, you lose up to 2 HP and the target regains the same amount. This ignores modifiers and
-    // temporary HP.
+    // Concentrate, Healing, Manipulate, Spirit. Range 30 feet; Target 1 willing creature; Duration 10 minutes. You form a spiritual link with another
+    // creature, taking in its pain. When you Cast this Spell and at the start of each of your turns, if the target is below maximum Hit Points, it
+    // regains 2 Hit Points (or the difference between its current and maximum Hit Points, if that's lower). You lose as many Hit Points as the target
+    // regained. This is a spiritual transfer, so no effects apply that would increase the Hit Points the target regains or decrease the Hit Points you
+    // lose. This transfer also ignores any temporary Hit Points you or the target have. Since this effect doesn't involve vitality or void energy,
+    // spirit link works even if you or the target is undead. While the duration persists, you gain no benefit from regeneration or fast healing. You
+    // can Dismiss this spell, and if you're ever at 0 Hit Points, spirit link ends automatically. Heightened (+1): The number of Hit Points
+    // transferred each time increases by 2.
     name: 'Spirit Link (PF2e)',
     actions: [
       action({
-        class: Pf2eActionClasses.TwoActions,
+        class: ActionClass.Action,
+        tags: [Concentrate, Healing, Manipulate, SpiritTrait],
         targeting: select({
           range: 30,
-          targets: [ActionRelation.Ally],
           effects: [
-            descriptive('You lose up to 2 Hit Points and the target regains that many. This ignores modifiers and temporary Hit Points.'),
+            descriptive(
+              'The target must be willing. If it is below maximum Hit Points, it regains 2 Hit Points (or up to its maximum, if that is fewer), and you lose as many. Nothing increases what it regains or decreases what you lose, and temporary Hit Points are ignored.'
+            ),
             condition('Spirit Link', {
               duration: ActionDurations.minutes(10),
+              effects: [
+                CharacterEffects.descriptive(
+                  "It works even if you or the target is undead. While it lasts, you gain no benefit from regeneration or fast healing. You can Dismiss it, and it ends if you're ever at 0 Hit Points."
+                ),
+              ],
               triggers: [
                 trigger({
                   event: TriggerEvent.TurnStart,
                   subject: ActionRole.Self,
-                  targeting: select({ effects: [descriptive('You lose up to 2 Hit Points and the affected creature regains that many.')] }),
+                  targeting: select({
+                    effects: [
+                      descriptive(
+                        'If the affected creature is below maximum Hit Points, it regains 2 Hit Points (or up to its maximum), and you lose as many.'
+                      ),
+                    ],
+                  }),
                 }),
               ],
             }),
@@ -2347,74 +2615,135 @@ export const Examples: Array<Example> = [
         }),
       }),
     ],
+    costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
   },
   // Rendered:
-  // **Two Actions ◆◆**
-  // **Target:** An ally within 30 feet
-  //   You lose up to 2 Hit Points and the target regains that many. This ignores modifiers and temporary Hit Points.
+  // **2 Actions**
+  // **Target:** One creature within 30 feet
+  //   The target must be willing. If it is below maximum Hit Points, it regains 2 Hit Points (or up to its maximum, if that is fewer), and you lose as many. Nothing increases what it regains or decreases what you lose, and temporary Hit Points are ignored.
   //   The target is affected by Spirit Link for 10 minutes.
+  //     It works even if you or the target is undead. While it lasts, you gain no benefit from regeneration or fast healing. You can Dismiss it, and it ends if you're ever at 0 Hit Points.
   //     **Trigger:** You start your turn
-  //     You lose up to 2 Hit Points and the affected creature regains that many.
+  //     If the affected creature is below maximum Hit Points, it regains 2 Hit Points (or up to its maximum), and you lose as many.
   {
-    // Choose one transformation from the options your feats grant; some options require the 2-action cast. Heightened, you can choose more at once (2
-    // at 6th rank, 3 at 10th).
+    // Uncommon, Concentrate, Druid, Focus, Manipulate, Morph. Duration 1 minute. You transform just a part of your body. Choose any one effect that
+    // matches an untamed order feat you have. Untamed Form: your hands transform into claws, an agile, finesse unarmed attack dealing 1d6 slashing
+    // damage; you can still hold and use items, but must have a hand free to attack with it. Insect Shape: your mouth becomes jaws, an unarmed attack
+    // dealing 1d8 piercing damage. Elemental Shape: resistance 5 to critical hits and precision damage. Plant Shape: your reach increases to 10 feet
+    // (15 feet with a reach weapon). Soaring Shape: you must cast untamed shift using 2 actions; you gain a fly Speed of 30 feet. Heightened (6th):
+    // choose up to two effects; claws also deal 2d6 persistent bleed and jaws 2d6 persistent poison on a hit. Heightened (10th): up to three effects;
+    // 4d6 persistent bleed and poison.
     name: 'Untamed Shift (PF2e)',
     actions: [
       action({
-        class: Pf2eActionClasses.SingleAction,
+        class: ActionClass.Action,
+        tags: [Concentrate, Manipulate, Morph],
+        costs: [
+          { cost: 1, resource: Pf2eActionEconomy.Actions },
+          { cost: 1, resource: FocusPoints },
+        ],
         targeting: select({
           from: ActionRole.Self,
           effects: [
-            descriptive(
-              'Choose one transformation granted by your untamed order feats. Heightened (6th): choose two. Heightened (10th): choose three.'
-            ),
+            descriptive('Choose one effect that matches an untamed order feat you have. It lasts 1 minute.'),
+            choose([
+              {
+                label: 'Untamed Form',
+                effects: [
+                  descriptive(
+                    'Your hands become claws: an agile, finesse unarmed attack dealing 1d6 slashing damage. You can still hold and use items, but need a free hand to attack with one.'
+                  ),
+                ],
+              },
+              { label: 'Insect Shape', effects: [descriptive('Your mouth becomes jaws: an unarmed attack dealing 1d8 piercing damage.')] },
+              { label: 'Elemental Shape', effects: [descriptive('You gain resistance 5 to critical hits and precision damage.')] },
+              { label: 'Plant Shape', effects: [descriptive('Your reach increases to 10 feet (15 feet with a reach weapon).')] },
+            ]),
           ],
         }),
       }),
       action({
-        name: '2 actions',
-        class: Pf2eActionClasses.TwoActions,
+        class: ActionClass.Action,
+        tags: [Concentrate, Manipulate, Morph],
+        costs: [
+          { cost: 2, resource: Pf2eActionEconomy.Actions },
+          { cost: 1, resource: FocusPoints },
+        ],
         targeting: select({
           from: ActionRole.Self,
-          effects: [descriptive('As the 1-action version, and you can also choose transformations that require the 2-action cast.')],
+          effects: [
+            descriptive('Choose one effect that matches an untamed order feat you have. It lasts 1 minute.'),
+            choose([
+              {
+                label: 'Untamed Form',
+                effects: [
+                  descriptive(
+                    'Your hands become claws: an agile, finesse unarmed attack dealing 1d6 slashing damage. You can still hold and use items, but need a free hand to attack with one.'
+                  ),
+                ],
+              },
+              { label: 'Insect Shape', effects: [descriptive('Your mouth becomes jaws: an unarmed attack dealing 1d8 piercing damage.')] },
+              { label: 'Elemental Shape', effects: [descriptive('You gain resistance 5 to critical hits and precision damage.')] },
+              { label: 'Plant Shape', effects: [descriptive('Your reach increases to 10 feet (15 feet with a reach weapon).')] },
+              { label: 'Soaring Shape', effects: [descriptive('You grow wings and gain a fly Speed of 30 feet.')] },
+            ]),
+          ],
         }),
       }),
     ],
   },
   // Rendered:
-  // **Single Action ◆**
+  // **1 Action** · 1 Focus Point
   // **Target:** Self
-  //   Choose one transformation granted by your untamed order feats. Heightened (6th): choose two. Heightened (10th): choose three.
+  //   Choose one effect that matches an untamed order feat you have. It lasts 1 minute.
+  //   You choose one:
+  //     - **Untamed Form:** Your hands become claws: an agile, finesse unarmed attack dealing 1d6 slashing damage. You can still hold and use items, but need a free hand to attack with one.
+  //     - **Insect Shape:** Your mouth becomes jaws: an unarmed attack dealing 1d8 piercing damage.
+  //     - **Elemental Shape:** You gain resistance 5 to critical hits and precision damage.
+  //     - **Plant Shape:** Your reach increases to 10 feet (15 feet with a reach weapon).
   //
-  // **2 actions · Two Actions ◆◆**
+  // **2 Actions** · 1 Focus Point
   // **Target:** Self
-  //   As the 1-action version, and you can also choose transformations that require the 2-action cast.
+  //   Choose one effect that matches an untamed order feat you have. It lasts 1 minute.
+  //   You choose one:
+  //     - **Untamed Form:** Your hands become claws: an agile, finesse unarmed attack dealing 1d6 slashing damage. You can still hold and use items, but need a free hand to attack with one.
+  //     - **Insect Shape:** Your mouth becomes jaws: an unarmed attack dealing 1d8 piercing damage.
+  //     - **Elemental Shape:** You gain resistance 5 to critical hits and precision damage.
+  //     - **Plant Shape:** Your reach increases to 10 feet (15 feet with a reach weapon).
+  //     - **Soaring Shape:** You grow wings and gain a fly Speed of 30 feet.
   {
-    // Summon an animal whose level is set by a table by spell rank (level −1 at rank 1, level 1 at rank 2, ...). Sustained up to 1 minute.
+    // Concentrate, Manipulate, Summon. Range 30 feet; Duration sustained up to 1 minute. You summon a creature that has the animal trait and whose
+    // level is –1 to fight for you. Heightened: level 1 (2nd), 2 (3rd), 3 (4th), 5 (5th), 7 (6th), 9 (7th), 11 (8th), 13 (9th), 15 (10th).
     name: 'Summon Animal (PF2e)',
     actions: [
       action({
-        class: Pf2eActionClasses.ThreeActions,
-        targeting: zone({
-          name: 'Summoned Animal',
+        class: ActionClass.Action,
+        tags: [Concentrate, Manipulate, Summon],
+        targeting: conjure({
+          creature: creature({
+            name: 'Summoned Animal',
+            tags: [Animal],
+            effects: [
+              CharacterEffects.descriptive(
+                'Any creature with the animal trait of level –1 (heightened: 1 at 2nd rank, 2 at 3rd, 3 at 4th, 5 at 5th, 7 at 6th, 9 at 7th, 11 at 8th, 13 at 9th, 15 at 10th). It fights for you.'
+              ),
+            ],
+          }),
           range: 30,
           duration: [
             ActionDurations.minutes(1),
-            ActionDurations.upkeep(action({ name: 'Sustain', class: Pf2eActionClasses.SingleAction, targeting: [] })),
-          ],
-          immediateEffects: [
-            descriptive(
-              'You summon a creature with the animal trait of level −1 (rank 1), 1 (rank 2), 2 (rank 3), 3 (rank 4) or 5 (rank 5). It lasts up to 1 minute.'
+            ActionDurations.upkeep(
+              action({ name: 'Sustain', class: ActionClass.Action, costs: [{ cost: 1, resource: Pf2eActionEconomy.Actions }], targeting: [] })
             ),
           ],
         }),
       }),
     ],
+    costs: [{ cost: 3, resource: Pf2eActionEconomy.Actions }],
   },
   // Rendered:
-  // **Three Actions ◆◆◆**
-  // Creates Summoned Animal in a point within 30 feet until the end of your next turn, extended each time you use Sustain, for up to 1 minute.
-  //   When it appears, against each creature in Summoned Animal:
-  //     You summon a creature with the animal trait of level −1 (rank 1), 1 (rank 2), 2 (rank 3), 3 (rank 4) or 5 (rank 5). It lasts up to 1 minute.
-  //   **Sustain · Single Action ◆**
+  // **3 Actions**
+  // Conjures Summoned Animal in an unoccupied space within 30 feet until the end of your next turn, extended each time you use Sustain, for up to 1 minute.
+  //   Any creature with the animal trait of level –1 (heightened: 1 at 2nd rank, 2 at 3rd, 3 at 4th, 5 at 5th, 7 at 6th, 9 at 7th, 11 at 8th, 13 at 9th, 15 at 10th). It fights for you.
+  //   **Sustain** · 1 Action
 ]

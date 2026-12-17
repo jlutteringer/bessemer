@@ -1,7 +1,8 @@
 import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
-import * as ActionClasses from '@simulacrum/ruleset-pf2e/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-pf2e/action-economy'
 import {
   Class,
   ClassFeature,
@@ -238,9 +239,10 @@ export const ReactiveStrikeAction = Abilities.defineAbility('fighter/reactive-st
       name: 'Reactive Strike',
       description:
         "Ever watchful for weaknesses, you can quickly attack foes that leave an opening in their defenses. You gain the Reactive [Strike](content:playing-the-game/strike) reaction.\n\n**Trigger** A creature within your reach uses a [manipulate](content:traits/manipulate) action or a [move](content:traits/move) action, makes a ranged attack, or leaves a square during a move action it's using.\n\nYou lash out at a foe that leaves an opening. Make a melee [Strike](content:playing-the-game/strike) against the triggering creature. If your attack is a critical hit and the trigger was a [manipulate](content:traits/manipulate) action, you [disrupt](content:playing-the-game/disrupting-actions) that action. This Strike doesn't count toward your multiple attack penalty, and your multiple attack penalty doesn't apply to this Strike.",
-      action: ActionClasses.Reaction,
+      action: ActionClass.Reaction,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
 
 export const FighterShieldBlock = Traits.defineTrait('fighter/shield-block', {

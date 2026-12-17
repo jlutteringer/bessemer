@@ -1,7 +1,8 @@
 import { Abilities, Tags, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
-import * as ActionClasses from '@simulacrum/ruleset-pf2e/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-pf2e/action-economy'
 import {
   Class,
   ClassFeature,
@@ -126,9 +127,10 @@ export const HuntPreyAction = Abilities.defineAbility('ranger/hunt-prey/action',
       name: 'Hunt Prey',
       description:
         "You designate a single creature as your prey and focus your attacks against that creature. You must be able to see or hear the prey, or you must be tracking the prey during exploration. You gain a +2 circumstance bonus to [Perception](characteristic:perception) checks when you [Seek](content:playing-the-game/seek) your prey and a +2 circumstance bonus to [Survival](characteristic:skill/survival) checks when you [Track](content:skills/track) your prey. You also ignore the penalty for making ranged attacks within your second range increment against the prey you're hunting.\n\nYou can have only one creature designated as your prey at a time. If you use Hunt Prey against a creature when you already have a creature designated, the prior creature loses the designation and the new prey gains the designation. Your designation lasts until your next daily preparations.",
-      action: ActionClasses.SingleAction,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const HuntersEdgeFeature = Traits.defineTrait('ranger/hunters-edge', {

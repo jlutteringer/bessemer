@@ -7,7 +7,6 @@ import { CharacterEffect } from '@simulacrum/ruleset/character-effect'
 import { Ability } from '@simulacrum/ruleset/ability'
 import { Characteristic, CharacteristicGroup } from '@simulacrum/ruleset/characteristic'
 import { ContentEntity, ContentSection } from '@simulacrum/ruleset/content'
-import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { DamageType } from '@simulacrum/ruleset/damage'
 import { Reference } from '@bessemer/cornerstone/reference'
 import { RulesetEntity, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
@@ -15,7 +14,6 @@ import { CharacterOption } from '@simulacrum/ruleset/character-option'
 import { DistanceUnit } from '@simulacrum/ruleset/targeting'
 
 export type RulesetEntityTypes = {
-  [RulesetEntityType.ActionClass]: ActionClass
   [RulesetEntityType.TraitTag]: TraitTag
   [RulesetEntityType.AbilityTag]: AbilityTag
   [RulesetEntityType.ActionTag]: ActionTag

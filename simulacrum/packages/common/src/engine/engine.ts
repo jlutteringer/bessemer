@@ -11,6 +11,7 @@ import * as Rulesets from '@simulacrum/common/engine/ruleset'
 import * as Damage from '@simulacrum/common/engine/damage'
 import * as ActionEffects from '@simulacrum/common/engine/action-effect'
 import * as Characters from '@simulacrum/common/engine/character/character'
+import * as Creatures from '@simulacrum/common/engine/creature'
 import * as CharacterOptions from '@simulacrum/common/engine/character/character-option'
 import * as CharacterProgression from '@simulacrum/common/engine/character/character-progression'
 
@@ -28,6 +29,7 @@ export {
   Damage,
   ActionEffects,
   Characters,
+  Creatures,
   CharacterOptions,
   CharacterProgression,
 }

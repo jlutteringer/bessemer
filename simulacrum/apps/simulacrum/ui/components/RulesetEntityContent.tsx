@@ -7,6 +7,7 @@ import { Bolt, Casino, HourglassBottom, InfoOutlined, TrackChanges } from '@mui/
 import { Arrays, Objects } from '@bessemer/cornerstone'
 import { RulesetEntity, RulesetEntityReference, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
 import { Ability, AbilityAction, AbilityValue, ActionValue } from '@simulacrum/common/engine/ability'
+import { CreatureAction } from '@simulacrum/common/engine/creature'
 import { Trait } from '@simulacrum/common/engine/trait'
 import { RichTextJson } from '@bessemer/cornerstone/rich-text'
 import { Characteristic } from '@simulacrum/ruleset/characteristic'
@@ -23,7 +24,7 @@ import { useRuleset } from '@simulacrum/ui/ruleset/use-ruleset'
 import { CharacterSheetContext } from '@simulacrum/ui/character/character-sheet-context'
 import {
   getAbilityResourceLabels,
-  getActionClassLabel,
+  getActionLabel,
   getDurationLabel,
   getPassiveEffects,
   getRangeLabel,
@@ -174,7 +175,7 @@ const AbilityContent = ({ ability: entity }: { ability: Ability }) => {
         ability.actions.map((it, index) => (
           <React.Fragment key={index}>
             <ActionDetails
-              action={it}
+              action={{ ...it, ability: ability.id }}
               evaluate={evaluate}
             />
             {Objects.isPresent(it.description) && (
@@ -205,7 +206,7 @@ const AbilityActions = ({ ability, evaluate }: { ability: AbilityValue; evaluate
         <Box key={index}>
           {Objects.isPresent(action.name) && <Typography variant="subtitle2">{action.name}</Typography>}
           <ActionDetails
-            action={action}
+            action={{ ...action, ability: ability.id }}
             evaluate={evaluate}
           />
           {Objects.isPresent(action.description) && (
@@ -407,7 +408,7 @@ const ActionEffectModifiers = ({ breakdown }: { breakdown: ActionEffectBreakdown
   )
 }
 
-const ActionDetails = ({ action, evaluate }: { action: AbilityAction; evaluate: EvaluateExpression | null }) => {
+const ActionDetails = ({ action, evaluate }: { action: AbilityAction & Pick<CreatureAction, 'ability'>; evaluate: EvaluateExpression | null }) => {
   const ruleset = useRuleset()
   const characterContext = useContext(CharacterSheetContext)
 
@@ -417,7 +418,7 @@ const ActionDetails = ({ action, evaluate }: { action: AbilityAction; evaluate: 
       sx={{ my: 1 }}
     >
       <ActionDetail icon={Bolt}>
-        {getActionClassLabel(action.action, ruleset)}
+        {getActionLabel(action, ruleset, evaluate)}
         {Objects.isPresent(action.annotation) && ` · ${action.annotation}`}
       </ActionDetail>
       {Object.entries(action.targeting).map(([key, selection]) => {

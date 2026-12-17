@@ -235,7 +235,7 @@ export const AcrobaticStuntSection = Content.defineSection('skills/acrobatic-stu
     name: 'Acrobatic Stunt',
     description:
       'Make an [Acrobatics](characteristic:skill/acrobatics) check to swing from a chandelier, somersault over an opponent, slide down a staircase on your shield, or attempt any other acrobatic stunt that you can imagine and that your DM agrees to let you try. The DM sets the DC based on the complexity of the stunt and the danger of the situation. If the stunt fails, you fall prone in the square where you began the stunt (the DM might change where you land, depending on the specific stunt and situation). Your DM always has the right to say that a stunt won’t work in a particular situation or to set a high DC.\n\n' +
-      '**Acrobatic Stunt:** [Standard action](action-class:standard-action) or [move action](action-class:move-action), depending on the stunt.\n\n' +
+      '**Acrobatic Stunt:** [Standard action](resource-pool:standard-action) or [move action](resource-pool:move-action), depending on the stunt.\n\n' +
       '- **DC:** Base DC 15.\n' +
       '- **Success:** You perform an acrobatic stunt.\n' +
       '- **Failure:** You fail to pull off the stunt and might fall or suffer some other consequence.',
@@ -248,7 +248,7 @@ export const BalanceSection = Content.defineSection('skills/balance', {
     name: 'Balance',
     description:
       'Make an [Acrobatics](characteristic:skill/acrobatics) check to move across a surface less than 1 foot wide (such as a ledge or a tightrope) or across an unstable surface (such as a wind-tossed rope bridge or a rocking log).\n\n' +
-      '**Balance:** Part of a [move action](action-class:move-action).\n\n' +
+      '**Balance:** Part of a [move action](resource-pool:move-action).\n\n' +
       '- **DC:** See the table.\n' +
       '- **Success:** You can move one-half your [speed](characteristic:speed) across a narrow or unstable surface.\n' +
       '- **Fail by 4 or Less:** You stay in the square you started in and lose the rest of your move action, but you don’t fall. You can try again as part of a move action.\n' +
@@ -280,7 +280,7 @@ export const EscapeFromRestraintsSection = Content.defineSection('skills/escape-
       'Make an [Acrobatics](characteristic:skill/acrobatics) check to slip free of restraints.\n\n' +
       '**Escape from Restraints:** 5 minutes.\n\n' +
       '- **DC:** Base DC 20. The DC is determined by the type of restraint and its quality, as set by the DM.\n' +
-      '- **Fast Escape:** You can make an escape attempt as a [standard action](action-class:standard-action), but the DC increases by 10.\n' +
+      '- **Fast Escape:** You can make an escape attempt as a [standard action](resource-pool:standard-action), but the DC increases by 10.\n' +
       '- **Success:** You slip free of a physical restraint.\n' +
       '- **Failure:** You can try again only if someone else aids you.',
   },
@@ -292,7 +292,7 @@ export const ReduceFallingDamageSection = Content.defineSection('skills/reduce-f
     name: 'Reduce Falling Damage (Trained Only)',
     description:
       'If you fall or jump down from a height, you can make an [Acrobatics](characteristic:skill/acrobatics) check to reduce the amount of falling damage you take.\n\n' +
-      '**Reduce Falling Damage:** [Free action](action-class:free-action) if you fall or a [move action](action-class:move-action) if you jump down.\n\n' +
+      '**Reduce Falling Damage:** [Free action](content:combat/free-action) if you fall or a [move action](resource-pool:move-action) if you jump down.\n\n' +
       '- **Damage Reduced:** Make an Acrobatics check, and reduce the amount of falling damage you take by one-half your check result (round down).\n\n' +
       '_Example:_ The floor beneath Kora swings open over a pit, and she makes an Acrobatics check to reduce the falling damage. The pit is 40 feet deep, resulting in 24 points of damage (from a roll of 4d10). Her Acrobatics check result is 21, which reduces the damage by 10. She takes 14 points of damage from the fall.',
   },
@@ -326,11 +326,11 @@ export const DetectMagicSection = Content.defineSection('skills/detect-magic-tra
     name: 'Detect Magic (Trained Only)',
     description:
       'Your knowledge of magic allows you to identify magical effects and sense the presence of magic.\n\n' +
-      '**Identify Conjuration or Zone:** [Minor action](action-class:minor-action).\n\n' +
+      '**Identify Conjuration or Zone:** [Minor action](resource-pool:minor-action).\n\n' +
       '- **DC:** DC 15 + one-half the power’s level. You must be able to see the effect of the conjuration or zone.\n' +
       '- **Success:** You identify the power used to create the effect and its power source and keywords.\n' +
       '- **Failure:** You can’t try to identify the effect again during this encounter.\n\n' +
-      '**Identify Ritual:** [Standard action](action-class:standard-action).\n\n' +
+      '**Identify Ritual:** [Standard action](resource-pool:standard-action).\n\n' +
       '- **DC:** DC 20 + one-half the ritual’s level. You must be able to see or otherwise detect the ritual’s effects.\n' +
       '- **Success:** You identify the ritual and its category.\n' +
       '- **Failure:** You can’t try to identify the ritual again until after an extended rest.\n\n' +
@@ -355,7 +355,7 @@ export const ClimbSection = Content.defineSection('skills/climb', {
     name: 'Climb',
     description:
       'Make an [Athletics](characteristic:skill/athletics) check to climb up or down a surface. Different circumstances and surfaces make climbing easier or harder.\n\n' +
-      '**Climb:** Part of a [move action](action-class:move-action).\n\n' +
+      '**Climb:** Part of a [move action](resource-pool:move-action).\n\n' +
       '- **DC:** See the table. If you use a climber’s kit, you get a +2 bonus to your Athletics check. If you can brace yourself between two surfaces, you get a +5 bonus to your check.\n' +
       '- **Success:** You climb at one-half your [speed](characteristic:speed). When you climb to reach the top of a surface, such as when you climb out of a pit, the distance to reach the top includes allowing you to arrive in the square adjacent to the surface. The last square of movement places you on that square.\n' +
       '- **Fail by 4 or Less:** You stay where you started and lose the rest of your move action, but you don’t fall. You can try again as part of a move action.\n' +
@@ -363,7 +363,7 @@ export const ClimbSection = Content.defineSection('skills/climb', {
       '- **Grant Combat Advantage:** While you are climbing, all enemies have combat advantage against you.\n' +
       '- **Uses Movement:** Count the number of squares you climb as part of your move.\n' +
       '- **Taking Damage:** If you take damage while climbing, you must make a Climb check using the DC for the surface you’re climbing. If that damage makes you [bloodied](characteristic:bloodied), increase the DC by 5. If you fail the check, you fall from your current height. If you try to catch hold when you fall, add the damage you take to the DC to catch yourself.\n' +
-      '- **Catch Hold:** If you fall while climbing, you can make an Athletics check as a [free action](action-class:free-action) to catch hold of something to stop your fall. The base DC to catch hold of something is the DC of the surface you were climbing plus 5, modified by circumstances. You can make one check to catch hold. If you fail, you can’t try again unless the DM rules otherwise.\n' +
+      '- **Catch Hold:** If you fall while climbing, you can make an Athletics check as a [free action](content:combat/free-action) to catch hold of something to stop your fall. The base DC to catch hold of something is the DC of the surface you were climbing plus 5, modified by circumstances. You can make one check to catch hold. If you fail, you can’t try again unless the DM rules otherwise.\n' +
       '- **Climb Speed:** While climbing, creatures that have a climb speed (such as monstrous spiders) use that speed, ignore difficult terrain, do not grant combat advantage because of climbing, and do not make Athletics checks to climb.\n\n' +
       '| Surface | Athletics DC |\n' +
       '| :--- | :--- |\n' +
@@ -391,7 +391,7 @@ export const JumpSection = Content.defineSection('skills/jump', {
     name: 'Jump',
     description:
       'Make an [Athletics](characteristic:skill/athletics) check to jump vertically to reach a dangling rope or a high ledge or to jump horizontally to leap across a pit, a patch of difficult terrain, a low wall, or some other obstacle.\n\n' +
-      '**High Jump:** Part of a [move action](action-class:move-action).\n\n' +
+      '**High Jump:** Part of a [move action](resource-pool:move-action).\n\n' +
       '- **Distance Jumped Vertically:** Make an Athletics check and divide your check result by 10 (round down). This is the number of feet you can leap up. The result determines the height that your feet clear with a jump. To determine if you can reach something while leaping, add your character’s height plus one-third rounded down (a 6-foot-tall character would add 8 feet to the final distance, and a 4-foot-tall character would add 5 feet).\n' +
       '- **Running Start:** If you move at least 2 squares before making the jump, divide your check result by 5, not 10.\n' +
       '- **Uses Movement:** Count the number of squares you jump as part of your move. If you run out of movement, you fall. You can end your first move in midair if you double move ([page 284](content:combat/double-move)).\n\n' +
@@ -411,7 +411,7 @@ export const SwimSection = Content.defineSection('skills/swim', {
     name: 'Swim',
     description:
       'Make an [Athletics](characteristic:skill/athletics) check to swim or to tread water. Different conditions make swimming harder. See the [Endurance](characteristic:skill/endurance) skill for information on swimming or treading water for an hour or more.\n\n' +
-      '**Swim or Tread Water:** Part of a [move action](action-class:move-action).\n\n' +
+      '**Swim or Tread Water:** Part of a [move action](resource-pool:move-action).\n\n' +
       '- **DC:** See the table.\n' +
       '- **Success:** You swim at one-half your [speed](characteristic:speed), or you stay afloat and tread water.\n' +
       '- **Fail by 4 or Less:** Stay where you are and lose the rest of your move action. You can try again as part of a move action.\n' +
@@ -475,7 +475,7 @@ export const FirstAidSection = Content.defineSection('skills/first-aid', {
     name: 'First Aid',
     description:
       'Make a [Heal](characteristic:skill/heal) check to administer first aid.\n\n' +
-      '**First Aid:** [Standard action](action-class:standard-action).\n\n' +
+      '**First Aid:** [Standard action](resource-pool:standard-action).\n\n' +
       '- **DC:** Varies depending on the task you’re attempting.\n' +
       '- **Use Second Wind:** Make a DC 10 Heal check to allow an adjacent character to use his or her [second wind](ability:common/second-wind) ([page 291](content:combat/second-wind)) without the character having to spend an action. The character doesn’t gain the defense bonuses normally granted by second wind.\n' +
       '- **Stabilize the Dying:** Make a DC 15 Heal check to stabilize an adjacent dying character. If you succeed, the character can stop making death saving throws until he or she takes damage. The character’s current [hit point](characteristic:hit-points) total doesn’t change as a result of being stabilized.\n' +
@@ -579,7 +579,7 @@ export const DisableTrapSection = Content.defineSection('skills/disable-trap', {
     name: 'Disable Trap',
     description:
       'Make a [Thievery](characteristic:skill/thievery) check to prevent a trap from triggering. You need to be aware of a trap to try to disable it. Make a [Perception](characteristic:skill/perception) check to find a hidden trap.\n\n' +
-      '**Disable Trap:** [Standard action](action-class:standard-action) in combat or part of a skill challenge.\n\n' +
+      '**Disable Trap:** [Standard action](resource-pool:standard-action) in combat or part of a skill challenge.\n\n' +
       '- **DC:** See the table. You get a +2 bonus to the check if you use thieves’ tools.\n' +
       '- **Delay Trap:** You get a +5 bonus to the check if you try to delay a trap, rather than disable it.\n' +
       '- **Success:** You disable or delay the trap. Disabling a trap makes it harmless until it resets. Delaying a trap makes the trapped area safe for passage until the end of your next turn.\n' +
@@ -599,7 +599,7 @@ export const OpenLockSection = Content.defineSection('skills/open-lock', {
     name: 'Open Lock',
     description:
       'Make a [Thievery](characteristic:skill/thievery) check to pick a lock.\n\n' +
-      '**Open Lock:** [Standard action](action-class:standard-action) in combat or part of a skill challenge.\n\n' +
+      '**Open Lock:** [Standard action](resource-pool:standard-action) in combat or part of a skill challenge.\n\n' +
       '- **DC:** See the table. You get a +2 bonus to the check if you use thieves’ tools.\n' +
       '- **Success:** You pick the lock.\n' +
       '- **Failure:** You can try again as a new action.\n\n' +
@@ -617,7 +617,7 @@ export const PickPocketSection = Content.defineSection('skills/pick-pocket', {
     name: 'Pick Pocket',
     description:
       'Make a [Thievery](characteristic:skill/thievery) check to lift a small object (such as a purse or an amulet) from a creature without that creature being aware of the theft. It must be an object that the creature isn’t holding.\n\n' +
-      '**Pick Pocket:** [Standard action](action-class:standard-action).\n\n' +
+      '**Pick Pocket:** [Standard action](resource-pool:standard-action).\n\n' +
       '- **DC:** DC 20 + your target’s level. If in combat, you take a –10 penalty to your check.\n' +
       '- **Success:** You lift a small object from the target without the target noticing.\n' +
       '- **Fail by 4 or Less:** You don’t get the object, but the target didn’t notice. You can try again as a new action.\n' +
@@ -631,7 +631,7 @@ export const SleightOfHandSection = Content.defineSection('skills/sleight-of-han
     name: 'Sleight of Hand',
     description:
       'Make a [Thievery](characteristic:skill/thievery) check to palm an unattended object small enough to fit into your hand (such as a coin or a ring) or to perform an act of legerdemain.\n\n' +
-      '**Sleight of Hand:** [Standard action](action-class:standard-action) in combat or part of a skill challenge.\n\n' +
+      '**Sleight of Hand:** [Standard action](resource-pool:standard-action) in combat or part of a skill challenge.\n\n' +
       '- **DC:** Base DC 15.\n' +
       '- **Success:** You palm an unattended, small object or perform an act of legerdemain.\n' +
       '- **Failure:** You can still pick up the object, but onlookers see you pick it up, or they see through your act of legerdemain.',

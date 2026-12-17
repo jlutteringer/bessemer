@@ -1,5 +1,6 @@
 import { Abilities, Tags, CharacterEffects, ResourcePools } from '@simulacrum/ruleset'
-import * as ActionClasses from '@simulacrum/ruleset-dnd5e/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-dnd5e/action-economy'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { CharacterOptions } from '@simulacrum/ruleset'
 
@@ -31,7 +32,7 @@ export const Ambush = Abilities.defineAbility('maneuver/ambush', {
     ),
   ],
   tags: [Maneuver],
-  actions: [{ action: ActionClasses.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
+  actions: [{ action: ActionClass.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
 })
 
 export const BaitAndSwitch = Abilities.defineAbility('maneuver/bait-and-switch', {
@@ -43,7 +44,7 @@ export const BaitAndSwitch = Abilities.defineAbility('maneuver/bait-and-switch',
     ),
   ],
   tags: [Maneuver],
-  actions: [{ action: ActionClasses.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
+  actions: [{ action: ActionClass.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
 })
 
 export const CommandersStrike = Abilities.defineAbility('maneuver/commanders-strike', {
@@ -55,7 +56,7 @@ export const CommandersStrike = Abilities.defineAbility('maneuver/commanders-str
     ),
   ],
   tags: [Maneuver],
-  actions: [{ action: ActionClasses.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
+  actions: [{ action: ActionClass.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
 })
 
 export const CommandingPresence = Abilities.defineAbility('maneuver/commanding-presence', {
@@ -67,7 +68,7 @@ export const CommandingPresence = Abilities.defineAbility('maneuver/commanding-p
     ),
   ],
   tags: [Maneuver],
-  actions: [{ action: ActionClasses.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
+  actions: [{ action: ActionClass.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
 })
 
 export const DisarmingAttack = Abilities.defineAbility('maneuver/disarming-attack', {
@@ -79,7 +80,7 @@ export const DisarmingAttack = Abilities.defineAbility('maneuver/disarming-attac
     ),
   ],
   tags: [Maneuver],
-  actions: [{ action: ActionClasses.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
+  actions: [{ action: ActionClass.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
 })
 
 export const DistractingStrike = Abilities.defineAbility('maneuver/distracting-strike', {
@@ -91,7 +92,7 @@ export const DistractingStrike = Abilities.defineAbility('maneuver/distracting-s
     ),
   ],
   tags: [Maneuver],
-  actions: [{ action: ActionClasses.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
+  actions: [{ action: ActionClass.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
 })
 
 export const EvasiveFootwork = Abilities.defineAbility('maneuver/evasive-footwork', {
@@ -103,7 +104,15 @@ export const EvasiveFootwork = Abilities.defineAbility('maneuver/evasive-footwor
     ),
   ],
   tags: [Maneuver],
-  actions: [{ action: ActionClasses.BonusAction, costs: [{ cost: 1, resource: SuperiorityDice }] }],
+  actions: [
+    {
+      action: ActionClass.Action,
+      costs: [
+        { cost: 1, resource: ActionEconomy.BonusActions },
+        { cost: 1, resource: SuperiorityDice },
+      ],
+    },
+  ],
 })
 
 export const FeintingAttack = Abilities.defineAbility('maneuver/feinting-attack', {
@@ -115,7 +124,15 @@ export const FeintingAttack = Abilities.defineAbility('maneuver/feinting-attack'
     ),
   ],
   tags: [Maneuver],
-  actions: [{ action: ActionClasses.BonusAction, costs: [{ cost: 1, resource: SuperiorityDice }] }],
+  actions: [
+    {
+      action: ActionClass.Action,
+      costs: [
+        { cost: 1, resource: ActionEconomy.BonusActions },
+        { cost: 1, resource: SuperiorityDice },
+      ],
+    },
+  ],
 })
 
 export const GoadingAttack = Abilities.defineAbility('maneuver/goading-attack', {
@@ -127,7 +144,7 @@ export const GoadingAttack = Abilities.defineAbility('maneuver/goading-attack', 
     ),
   ],
   tags: [Maneuver],
-  actions: [{ action: ActionClasses.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
+  actions: [{ action: ActionClass.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
 })
 
 export const LungingAttack = Abilities.defineAbility('maneuver/lunging-attack', {
@@ -139,7 +156,15 @@ export const LungingAttack = Abilities.defineAbility('maneuver/lunging-attack', 
     ),
   ],
   tags: [Maneuver],
-  actions: [{ action: ActionClasses.BonusAction, costs: [{ cost: 1, resource: SuperiorityDice }] }],
+  actions: [
+    {
+      action: ActionClass.Action,
+      costs: [
+        { cost: 1, resource: ActionEconomy.BonusActions },
+        { cost: 1, resource: SuperiorityDice },
+      ],
+    },
+  ],
 })
 
 export const ManeuveringAttack = Abilities.defineAbility('maneuver/maneuvering-attack', {
@@ -151,7 +176,7 @@ export const ManeuveringAttack = Abilities.defineAbility('maneuver/maneuvering-a
     ),
   ],
   tags: [Maneuver],
-  actions: [{ action: ActionClasses.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
+  actions: [{ action: ActionClass.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
 })
 
 export const MenacingAttack = Abilities.defineAbility('maneuver/menacing-attack', {
@@ -163,7 +188,7 @@ export const MenacingAttack = Abilities.defineAbility('maneuver/menacing-attack'
     ),
   ],
   tags: [Maneuver],
-  actions: [{ action: ActionClasses.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
+  actions: [{ action: ActionClass.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
 })
 
 export const Parry = Abilities.defineAbility('maneuver/parry', {
@@ -175,7 +200,15 @@ export const Parry = Abilities.defineAbility('maneuver/parry', {
     ),
   ],
   tags: [Maneuver],
-  actions: [{ action: ActionClasses.Reaction, costs: [{ cost: 1, resource: SuperiorityDice }] }],
+  actions: [
+    {
+      action: ActionClass.Reaction,
+      costs: [
+        { cost: 1, resource: ActionEconomy.Reactions },
+        { cost: 1, resource: SuperiorityDice },
+      ],
+    },
+  ],
 })
 
 export const PrecisionAttack = Abilities.defineAbility('maneuver/precision-attack', {
@@ -187,7 +220,7 @@ export const PrecisionAttack = Abilities.defineAbility('maneuver/precision-attac
     ),
   ],
   tags: [Maneuver],
-  actions: [{ action: ActionClasses.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
+  actions: [{ action: ActionClass.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
 })
 
 export const PushingAttack = Abilities.defineAbility('maneuver/pushing-attack', {
@@ -199,7 +232,7 @@ export const PushingAttack = Abilities.defineAbility('maneuver/pushing-attack', 
     ),
   ],
   tags: [Maneuver],
-  actions: [{ action: ActionClasses.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
+  actions: [{ action: ActionClass.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
 })
 
 export const Rally = Abilities.defineAbility('maneuver/rally', {
@@ -211,7 +244,15 @@ export const Rally = Abilities.defineAbility('maneuver/rally', {
     ),
   ],
   tags: [Maneuver],
-  actions: [{ action: ActionClasses.BonusAction, costs: [{ cost: 1, resource: SuperiorityDice }] }],
+  actions: [
+    {
+      action: ActionClass.Action,
+      costs: [
+        { cost: 1, resource: ActionEconomy.BonusActions },
+        { cost: 1, resource: SuperiorityDice },
+      ],
+    },
+  ],
 })
 
 export const Riposte = Abilities.defineAbility('maneuver/riposte', {
@@ -223,7 +264,15 @@ export const Riposte = Abilities.defineAbility('maneuver/riposte', {
     ),
   ],
   tags: [Maneuver],
-  actions: [{ action: ActionClasses.Reaction, costs: [{ cost: 1, resource: SuperiorityDice }] }],
+  actions: [
+    {
+      action: ActionClass.Reaction,
+      costs: [
+        { cost: 1, resource: ActionEconomy.Reactions },
+        { cost: 1, resource: SuperiorityDice },
+      ],
+    },
+  ],
 })
 
 export const SweepingAttack = Abilities.defineAbility('maneuver/sweeping-attack', {
@@ -235,7 +284,7 @@ export const SweepingAttack = Abilities.defineAbility('maneuver/sweeping-attack'
     ),
   ],
   tags: [Maneuver],
-  actions: [{ action: ActionClasses.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
+  actions: [{ action: ActionClass.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
 })
 
 export const TacticalAssessment = Abilities.defineAbility('maneuver/tactical-assessment', {
@@ -247,7 +296,7 @@ export const TacticalAssessment = Abilities.defineAbility('maneuver/tactical-ass
     ),
   ],
   tags: [Maneuver],
-  actions: [{ action: ActionClasses.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
+  actions: [{ action: ActionClass.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
 })
 
 export const TripAttack = Abilities.defineAbility('maneuver/trip-attack', {
@@ -259,5 +308,5 @@ export const TripAttack = Abilities.defineAbility('maneuver/trip-attack', {
     ),
   ],
   tags: [Maneuver],
-  actions: [{ action: ActionClasses.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
+  actions: [{ action: ActionClass.Free, costs: [{ cost: 1, resource: SuperiorityDice }] }],
 })

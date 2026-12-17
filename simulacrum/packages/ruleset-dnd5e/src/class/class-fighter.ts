@@ -9,7 +9,8 @@ import { SelectManeuver, SuperiorityDice } from '@simulacrum/ruleset-dnd5e/tag/m
 import { SelectFeat } from '@simulacrum/ruleset-dnd5e/tag/feat'
 import { PlayerCharacteristics } from '@simulacrum/ruleset-dnd5e/characteristic'
 import { AbilityPatchProps } from '@simulacrum/ruleset/ability'
-import * as ActionClasses from '@simulacrum/ruleset-dnd5e/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-dnd5e/action-economy'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { Expressions } from '@bessemer/cornerstone/expression'
 import { ResourcePool } from '@simulacrum/ruleset/resource-pool'
@@ -80,11 +81,11 @@ export const SecondWind = Abilities.defineAbility('fighter/second-wind', {
       },
     ],
   },
-  costs: [{ cost: 1 }],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     {
       name: 'Use Second Wind',
-      action: ActionClasses.BonusAction,
+      action: ActionClass.Action,
     },
   ],
 })
@@ -102,7 +103,7 @@ export const TacticalMind = Traits.defineTrait('fighter/tactical-mind', {
             {
               name: 'Tactical Mind',
               description: "When you fail an ability check, roll **1d10** and add it to the check. If it still fails, the use isn't expended.",
-              action: ActionClasses.Free,
+              action: ActionClass.Free,
               costs: [{ cost: 1 }],
             },
           ]),
@@ -142,7 +143,7 @@ export const ActionSurge = Abilities.defineAbility('fighter/action-surge', {
   costs: [{ cost: 1 }],
   actions: [
     {
-      action: ActionClasses.Free,
+      action: ActionClass.Free,
     },
   ],
 })

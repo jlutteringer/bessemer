@@ -59,12 +59,12 @@ export const evaluateModifiers = (ability: Ability, modifiers: Array<Modifier<Ab
   return Attributes.evaluateAttribute(buildAttribute(ability), modifiers, evaluator)
 }
 
-export const mapActionEffects = (
-  ability: AttributeValue<Ability>,
+export const mapAction = (
+  action: AbilityAction,
   map: (effect: ActionEffect, action: AbilityAction) => ActionEffectValue,
   getPotency: (action: AbilityAction) => number | null = () => null
-): AbilityValue => {
-  const actions = ability.value.actions.map((action) => ({
+): ActionValue => {
+  return {
     ...action,
     potencyValue: getPotency(action),
     effects: action.effects.map((it) => map(it.value, action)),
@@ -75,7 +75,15 @@ export const mapActionEffects = (
           success: action.test.success.map((it) => map(it.value, action)),
           failure: action.test.failure.map((it) => map(it.value, action)),
         },
-  }))
+  }
+}
+
+export const mapActionEffects = (
+  ability: AttributeValue<Ability>,
+  map: (effect: ActionEffect, action: AbilityAction) => ActionEffectValue,
+  getPotency: (action: AbilityAction) => number | null = () => null
+): AbilityValue => {
+  const actions = ability.value.actions.map((action) => mapAction(action, map, getPotency))
 
   return { ...ability.value, actions, activeModifiers: ability.activeModifiers, inactiveModifiers: ability.inactiveModifiers }
 }

@@ -1,5 +1,6 @@
 import { Abilities, ActionEffects, CharacterEffects, RulesetEntities, Tags, Traits } from '@simulacrum/ruleset'
-import * as ActionClasses from '@simulacrum/ruleset-khydrian-drift/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-khydrian-drift/action-economy'
 import { Expressions } from '@bessemer/cornerstone/expression'
 import { Primary } from '@simulacrum/ruleset-khydrian-drift/tag'
 import { GeneralLoadoutSlot } from '@simulacrum/ruleset-khydrian-drift/loadout'
@@ -24,8 +25,11 @@ export const BackInTheFight = Abilities.defineAbility('combat/back-in-the-fight'
     {
       name: 'Back in the Fight',
       description: 'Choose a creature adjacent to you. The target can end any [conditions](content:combat/conditions) affecting it.',
-      action: ActionClasses.MajorAction,
-      costs: [{ cost: StaminaCost.Medium, resource: Stamina }],
+      action: ActionClass.Action,
+      costs: [
+        { cost: 1, resource: ActionEconomy.MajorActions },
+        { cost: StaminaCost.Medium, resource: Stamina },
+      ],
       targeting: { target: { range: RangeBand.Touch, count: 1 } },
     },
   ],
@@ -39,8 +43,11 @@ export const Blackjack = Abilities.defineAbility('combat/blackjack', {
     {
       name: 'Blackjack',
       description: 'Make a melee weapon attack against the Fortitude of a creature. On a hit, the target is stunned for 2 rounds.',
-      action: ActionClasses.MajorAction,
-      costs: [{ cost: StaminaCost.Medium, resource: Stamina }],
+      action: ActionClass.Action,
+      costs: [
+        { cost: 1, resource: ActionEconomy.MajorActions },
+        { cost: StaminaCost.Medium, resource: Stamina },
+      ],
       targeting: { target: { range: RangeBand.Touch, count: 1 } },
     },
   ],
@@ -55,8 +62,11 @@ export const Tumble = Abilities.defineAbility('combat/tumble', {
       name: 'Tumble',
       description:
         "For the rest of your turn, your movement doesn't provoke Opportunity Attacks, and you can move through enemies' spaces as if they were allies.",
-      action: ActionClasses.MinorAction,
-      costs: [{ cost: StaminaCost.Low, resource: Stamina }],
+      action: ActionClass.Action,
+      costs: [
+        { cost: 1, resource: ActionEconomy.MinorActions },
+        { cost: StaminaCost.Low, resource: Stamina },
+      ],
     },
   ],
 })
@@ -69,8 +79,11 @@ export const ActionSurge = Abilities.defineAbility('combat/action-surge', {
     {
       name: 'Action Surge',
       description: 'You can take one additional Major Action this turn.',
-      action: ActionClasses.MinorAction,
-      costs: [{ cost: StaminaCost.High, resource: Stamina }],
+      action: ActionClass.Action,
+      costs: [
+        { cost: 1, resource: ActionEconomy.MinorActions },
+        { cost: StaminaCost.High, resource: Stamina },
+      ],
     },
   ],
 })
@@ -81,8 +94,11 @@ export const ExploitWeakness = Abilities.defineAbility('combat/exploit-weakness'
   prerequisites: [Traits.traitPrerequisite(BasicCombatTraining)],
   actions: [
     {
-      action: ActionClasses.MajorAction,
-      costs: [{ cost: StaminaCost.Medium, resource: Stamina }],
+      action: ActionClass.Action,
+      costs: [
+        { cost: 1, resource: ActionEconomy.MajorActions },
+        { cost: StaminaCost.Medium, resource: Stamina },
+      ],
       targeting: { target: { range: RangeBand.Touch, count: 1 } },
       potency: AgilityPotency,
       test: {

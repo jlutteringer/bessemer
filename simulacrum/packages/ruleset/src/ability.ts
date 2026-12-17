@@ -17,7 +17,7 @@ import { ActionEffect } from '@simulacrum/ruleset/action-effect'
 import { Valued } from '@simulacrum/ruleset/attribute'
 import * as Attributes from '@simulacrum/ruleset/attribute'
 import { ActionTest, ActionTestProps } from '@simulacrum/ruleset/action-test'
-import { ActionClass, ActionClassReference } from '@simulacrum/ruleset/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { Characteristic, CharacteristicReference } from '@simulacrum/ruleset/characteristic'
 import { LoadoutType, LoadoutTypeReference } from '@simulacrum/ruleset/loadout'
 
@@ -39,7 +39,7 @@ export interface AbilityAction {
   name: string | null
   description: RichTextJson | null
 
-  action: ActionClassReference
+  action: ActionClass
   annotation: string | null
   costs: Array<ResourceCost>
   potency: CharacteristicReference | null
@@ -82,7 +82,7 @@ const resolveAction = (props: AbilityActionProps, defaultCosts: Array<ResourceCo
   return {
     name: props.name ?? null,
     description: Objects.isNil(props.description) ? null : Tiptap.markdownToJson(props.description),
-    action: props.action.id,
+    action: props.action,
     annotation: props.annotation ?? null,
     costs: Objects.isNil(props.costs) ? defaultCosts : props.costs.map(resolveCost),
     potency: props.potency?.id ?? null,

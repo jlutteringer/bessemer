@@ -7,7 +7,8 @@ import * as Spells from '@simulacrum/ruleset-dnd5e/tag/spell'
 import { SelectFeat } from '@simulacrum/ruleset-dnd5e/tag/feat'
 import { CharacterOptions } from '@simulacrum/ruleset'
 import { PlayerCharacteristics } from '@simulacrum/ruleset-dnd5e/characteristic'
-import * as ActionClasses from '@simulacrum/ruleset-dnd5e/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-dnd5e/action-economy'
 import { ResourcePool } from '@simulacrum/ruleset/resource-pool'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { NumericExpressions } from '@bessemer/cornerstone/expression'
@@ -93,8 +94,8 @@ export const BardicInspiration = Abilities.defineAbility('bard/bardic-inspiratio
     ),
   ],
   resource: { size: CharismaModifierUses, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1 }],
-  actions: [{ name: 'Use Bardic Inspiration', action: ActionClasses.BonusAction }],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  actions: [{ name: 'Use Bardic Inspiration', action: ActionClass.Action }],
 })
 
 export const Spellcasting = Abilities.defineAbility('bard/spellcasting', {
@@ -183,7 +184,16 @@ export const MantleOfInspiration = Abilities.defineAbility('bard/mantle-of-inspi
       'As a **Bonus Action**, spend a use of Bardic Inspiration and roll the die. Up to a number of other creatures within 60 feet equal to your Charisma modifier (minimum one) each gain Temporary Hit Points equal to **twice the roll**, and can use their Reaction to move up to their Speed without provoking Opportunity Attacks.'
     ),
   ],
-  actions: [{ name: 'Use Mantle of Inspiration', action: ActionClasses.BonusAction, costs: [{ cost: 1, resource: BardicInspiration.resource }] }],
+  actions: [
+    {
+      name: 'Use Mantle of Inspiration',
+      action: ActionClass.Action,
+      costs: [
+        { cost: 1, resource: ActionEconomy.BonusActions },
+        { cost: 1, resource: BardicInspiration.resource },
+      ],
+    },
+  ],
 })
 
 export const BonusProficiencies = Traits.defineTrait('bard/bonus-proficiencies', {
@@ -211,7 +221,16 @@ export const CuttingWords = Abilities.defineAbility('bard/cutting-words', {
       "When a creature you can see within 60 feet makes a damage roll or succeeds on an ability check or attack roll, you can use your **Reaction** to spend a use of Bardic Inspiration. Roll the die and subtract it from the creature's roll, possibly reducing the damage or turning the success into a failure."
     ),
   ],
-  actions: [{ name: 'Use Cutting Words', action: ActionClasses.Reaction, costs: [{ cost: 1, resource: BardicInspiration.resource }] }],
+  actions: [
+    {
+      name: 'Use Cutting Words',
+      action: ActionClass.Reaction,
+      costs: [
+        { cost: 1, resource: ActionEconomy.Reactions },
+        { cost: 1, resource: BardicInspiration.resource },
+      ],
+    },
+  ],
 })
 
 export const CombatInspiration = Traits.defineTrait('bard/combat-inspiration', {

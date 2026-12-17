@@ -1,7 +1,8 @@
 import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions } from '@bessemer/cornerstone/expression'
-import * as ActionClasses from '@simulacrum/ruleset-pf2e/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-pf2e/action-economy'
 import { Feat, FeatLevel1, FeatLevel3, FeatLevel7, GeneralFeat } from '@simulacrum/ruleset-pf2e/tag'
 import {
   Constitution,
@@ -183,9 +184,10 @@ export const ShieldBlockAction = Abilities.defineAbility('feat/shield-block/acti
       name: 'Shield Block',
       description:
         '**Trigger** While you have your shield raised, you would take physical damage (bludgeoning, piercing, or slashing) from an attack.\n\nYou snap your shield in place to ward off a blow. Your shield prevents you from taking an amount of damage up to the shield’s Hardness. You and the shield each take any remaining damage, possibly breaking or destroying the shield.',
-      action: ActionClasses.Reaction,
+      action: ActionClass.Reaction,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
 
 export const Toughness = Traits.defineTrait('feat/toughness', {

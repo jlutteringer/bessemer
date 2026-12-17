@@ -27,7 +27,8 @@ import {
   TrainedReligion,
   TrainedSurvival,
 } from '@simulacrum/ruleset-pf2e/skill'
-import { Reaction } from '@simulacrum/ruleset-pf2e/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-pf2e/action-economy'
 import { Darkvision, OrcHeritage } from '@simulacrum/ruleset-pf2e/ancestry/ancestry-common'
 import { DromaarHeritage } from '@simulacrum/ruleset-pf2e/ancestry/versatile-heritage'
 import { Diehard, Pet } from '@simulacrum/ruleset-pf2e/feat/general-feat'
@@ -281,9 +282,10 @@ export const OrcFerocityAction = Abilities.defineAbility('ancestry/orc/orc-feroc
       name: 'Orc Ferocity',
       description:
         '**Frequency** once per day\n\n**Trigger** You would be reduced to 0 [Hit Points](characteristic:hit-points) but not immediately killed\n\nFierceness in battle runs through your blood, and you refuse to fall from your injuries no matter how terrible they may be. You avoid being knocked out and remain at 1 Hit Point, and your [wounded](content:conditions/wounded) condition increases by 1.',
-      action: Reaction,
+      action: ActionClass.Reaction,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
 
 export const OrcSuperstitionAction = Abilities.defineAbility('ancestry/orc/orc-superstition/action', {
@@ -295,9 +297,10 @@ export const OrcSuperstitionAction = Abilities.defineAbility('ancestry/orc/orc-s
       name: 'Orc Superstition',
       description:
         '**Trigger** You attempt a saving throw against a spell or magical effect, and have not yet rolled\n\nYou defend yourself against magic by relying on techniques derived from orc cultural superstitions. You gain a +1 circumstance bonus to your saving throw against the triggering spell or magical effect.',
-      action: Reaction,
+      action: ActionClass.Reaction,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
 
 export const PervasiveSuperstition = Traits.defineTrait('ancestry/orc/pervasive-superstition', {

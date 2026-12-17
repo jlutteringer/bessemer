@@ -228,7 +228,7 @@ export const CreatureActions = Content.defineSection('creatures/actions', {
   parent: AnatomyOfACreature,
   content: {
     name: 'Actions',
-    description: `Actions are the things a creature can do on its turn, or in response to something on another creature’s turn. Each action has a type that determines when it can be taken: a [major action](action-class:major-action), a [minor action](action-class:minor-action), a [free action](action-class:free-action) or a [reaction](action-class:reaction). See [Turn](content:combat/turn) for how many of each a creature can take.
+    description: `Actions are the things a creature can do on its turn, or in response to something on another creature’s turn. Each action has a type that determines when it can be taken: a [major action](resource-pool:major-action), a [minor action](resource-pool:minor-action), a [free action](content:combat/free-action) or a [reaction](content:combat/reaction). See [Turn](content:combat/turn) for how many of each a creature can take.
 
 Some actions are basic and free to use, such as a [Basic Attack](content:combat/basic-attack) or [Dash](content:combat/dash). Others come from a creature’s abilities, and may cost [stamina points](content:creatures/stamina-points) or have other prerequisites.`,
   },

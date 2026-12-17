@@ -2,7 +2,8 @@ import { Abilities, Attributes, CharacterOptions, CharacterEffects, Traits } fro
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions } from '@bessemer/cornerstone/expression'
 import { ResourcePool } from '@simulacrum/ruleset/resource-pool'
-import * as ActionClasses from '@simulacrum/ruleset-pf2e/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-pf2e/action-economy'
 import * as Spells from '@simulacrum/ruleset-pf2e/spell/spell'
 import * as BardFocusSpells from '@simulacrum/ruleset-pf2e/class/bard-focus-spell'
 import {
@@ -93,9 +94,10 @@ export const ReachSpellAction = Abilities.defineAbility('feat/reach-spell/action
       name: 'Reach Spell',
       description:
         'You can extend your spells’ range. If the next action you use is to [Cast a Spell](content:spells/cast-a-spell) that has a range, increase that spell’s range by 30 feet. As is standard for increasing spell ranges, if the spell normally has a range of touch, you extend its range to 30 feet.',
-      action: ActionClasses.SingleAction,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const VersatilePerformance = Traits.defineTrait('feat/versatile-performance', {
@@ -157,9 +159,10 @@ export const EmotionalPushAction = Abilities.defineAbility('feat/emotional-push/
       name: 'Emotional Push',
       description:
         '**Trigger** An enemy you’re aware of fails its save against an emotion spell\n\nYou prepare to take advantage of your enemy’s sudden change in emotions. The target is [off-guard](content:conditions/off-guard) against your next attack before the end of your next turn.',
-      action: ActionClasses.Reaction,
+      action: ActionClass.Reaction,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
 
 export const EsotericPolymath = Traits.defineTrait('feat/esoteric-polymath', {
@@ -260,9 +263,10 @@ export const CombatReadingAction = Abilities.defineAbility('feat/combat-reading/
       name: 'Combat Reading',
       description:
         "You use a performer’s cold reading techniques, aura reading, and other tricks to discover your foe’s strengths and weaknesses. The GM rolls a secret [Occultism](characteristic:skill/occultism) check for you against the [Deception](characteristic:skill/deception) or [Stealth](characteristic:skill/stealth) DC (whichever is higher) of an enemy of your choice who is not [concealed](content:conditions/concealed) from you, [hidden](content:conditions/hidden) from you, or [undetected](content:conditions/undetected) by you, and who is engaged in combat. The GM might apply a penalty for the distance between you and the enemy. The enemy is then temporarily immune to your Combat Reading for 1 day.\n\n**Critical Success** The GM chooses and tells you two of the following pieces of information about the enemy: which of the enemy's weaknesses is highest, which of the enemy's saving throws has the lowest modifier, one immunity the enemy has, or which of the enemy's resistances is highest. In the event of a tie, the GM should pick one at random.\n\n**Success** The GM chooses one piece of information from the above list to tell you about the enemy.\n\n**Critical Failure** The GM gives you false information (the GM makes up the information).",
-      action: ActionClasses.SingleAction,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const CourageousAdvance = Traits.defineTrait('feat/courageous-advance', {
@@ -283,9 +287,10 @@ export const CourageousAdvanceAction = Abilities.defineAbility('feat/courageous-
       name: 'Courageous Advance',
       description:
         '**Prerequisites** warrior muse\n\nWith a rousing call, you exhort an ally to advance. If your next action is to cast the [_courageous anthem_](ability:spell/courageous-anthem) composition cantrip, one ally of your choice who gains a status bonus from the spell can immediately use their reaction to [Stride](content:playing-the-game/stride).',
-      action: ActionClasses.SingleAction,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const InTune = Traits.defineTrait('feat/in-tune', {
@@ -306,9 +311,10 @@ export const InTuneAction = Abilities.defineAbility('feat/in-tune/action', {
       name: 'In Tune',
       description:
         '**Prerequisites** maestro muse\n\nYou attune your great skill in performing to another, granting them a small measure of your skill as though anyone could do it. If your next action is casting a composition spell with an [emanation](content:playing-the-game/emanation) area, its area spreads from a willing ally of your choice within 60 feet instead of you.\n\nIf you have [Directed Audience](trait:feat/directed-audience), you can have that cone originate from the ally instead.',
-      action: ActionClasses.SingleAction,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const MelodiousSpell = Traits.defineTrait('feat/melodious-spell', {
@@ -328,9 +334,10 @@ export const MelodiousSpellAction = Abilities.defineAbility('feat/melodious-spel
       name: 'Melodious Spell',
       description:
         'You subtly weave your spellcasting into a performance. If the next action you use is to [Cast a Spell](content:spells/cast-a-spell), the spell gains the [subtle](content:traits/subtle) trait, hiding the shining runes, sparks of magic, and other manifestations that would usually give away your spellcasting. The trait hides only the spell’s spellcasting actions and manifestations, not its effects, so an observer might still see a ray streak out from you or see you vanish into thin air.\n\nAs part of using Melodious Spell, you can choose to [Create a Diversion](content:skills/create-a-diversion), [Demoralize](content:skills/demoralize), [Perform](content:skills/perform), or [Request](content:skills/request). If you do so, the spell you cast must have the [auditory](content:traits/auditory), [emotion](content:traits/emotion), [sonic](content:traits/sonic), or [visual](content:traits/visual) trait to gain the subtle trait.',
-      action: ActionClasses.SingleAction,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const RallyingAnthem = Traits.defineTrait('feat/rallying-anthem', {
@@ -393,9 +400,10 @@ export const DefensiveCoordinationAction = Abilities.defineAbility('feat/defensi
       name: 'Defensive Coordination',
       description:
         '**Prerequisites** warrior muse; [Rallying Anthem](trait:feat/rallying-anthem)\n\nLike the storied heroes who persist in the face of overwhelming odds, you and your allies will hold the line. If your next action is to cast the [_rallying anthem_](ability:spell/rallying-anthem) composition cantrip, you can [Raise a Shield](content:playing-the-game/raise-a-shield), and one ally of your choice who gains a status bonus from the spell can immediately use their reaction to Raise a Shield.',
-      action: ActionClasses.SingleAction,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const DirgeOfDoom = Traits.defineTrait('feat/dirge-of-doom', {
@@ -424,9 +432,10 @@ export const EducateAlliesAction = Abilities.defineAbility('feat/educate-allies/
       name: 'Educate Allies',
       description:
         '**Prerequisites** [Well-Versed](trait:feat/well-versed)\n\n**Trigger** An ally benefiting from one of your composition spells is subject to an effect with the auditory, illusion, linguistic, sonic, or visual trait\n\nYou tweak the properties of your [composition](content:traits/composition) spell to convey a bit of your defensive knowledge. All allies affected by your composition spell gain your +1 circumstance bonus from [Well-Versed](trait:feat/well-versed) until the start of your next turn. Teaching your allies also bolsters your own skills; your personal circumstance bonus from Well-Versed also increases to +2 until the start of your next turn.',
-      action: ActionClasses.Reaction,
+      action: ActionClass.Reaction,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
 
 export const Harmonize = Traits.defineTrait('feat/harmonize', {
@@ -447,9 +456,10 @@ export const HarmonizeAction = Abilities.defineAbility('feat/harmonize/action', 
       name: 'Harmonize',
       description:
         '**Prerequisites** maestro muse\n\nYou can perform multiple compositions simultaneously, typically by performing in multiple ways at the same time, using special vocal techniques to double your voice, or creating occult magic that replicates your song or speech. If your next action is to cast a [composition](content:traits/composition), it becomes a harmonized composition. Unlike a normal composition, a harmonized composition doesn’t end if you cast another composition, and you can cast another composition on the same turn as a harmonized one. Casting another harmonized composition ends any harmonized composition you already have in effect.',
-      action: ActionClasses.SingleAction,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const SongOfMarching = Traits.defineTrait('feat/song-of-marching', {
@@ -485,9 +495,10 @@ export const AccompanyAction = Abilities.defineAbility('feat/accompany/action', 
       name: 'Accompany',
       description:
         '**Trigger** An ally within 30 feet Casts a Spell\n\nYou use your performance to supplement an ally’s spellcasting, providing magical energy for their spell in their stead. Attempt a [Performance](characteristic:skill/performance) check, using a very high DC for the ally’s level (GM Core 53), and either spend a Focus Point (if the triggering spell is a focus spell) or expend a spell slot at least 1 rank higher than the triggering spell. If you succeed at your Performance check, your ally’s spell doesn’t cost the Focus Point or spell slot that ally would normally need to spend.',
-      action: ActionClasses.Reaction,
+      action: ActionClass.Reaction,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
 
 export const CallAndResponse = Traits.defineTrait('feat/call-and-response', {
@@ -507,9 +518,10 @@ export const CallAndResponseAction = Abilities.defineAbility('feat/call-and-resp
       name: 'Call and Response',
       description:
         'Your composition takes the form of a call-and-response chant that lets your allies continue the effect without you. If your next action is to cast a composition cantrip with a duration of 1 round, it becomes a call. While the spell is active, one ally of your choice affected by the spell can respond to your call as a single action that has the auditory and concentrate traits to extend the spell’s duration by 1 round. Only one ally can respond to a given call, and responding to the ally’s response has no additional effect',
-      action: ActionClasses.SingleAction,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const EclecticSkill = Traits.defineTrait('feat/eclectic-skill', {
@@ -560,9 +572,10 @@ export const ReflexiveCourageAction = Abilities.defineAbility('feat/reflexive-co
       name: 'Reflexive Courage',
       description:
         '**Prerequisites** warrior muse\n\n**Trigger** A creature within your reach uses an auditory effect, manipulate action, or move action; makes a ranged attack; or leaves a square during its move action\n\n**Requirements** You are affected by courageous anthem\n\nYou bellow a ferocious call to arms, inspiring yourself to lash out at a foe. Make a melee [Strike](content:playing-the-game/strike) against the triggering creature. If the attack is a critical hit and the trigger was a manipulate action, the action is disrupted.',
-      action: ActionClasses.Reaction,
+      action: ActionClass.Reaction,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
 
 export const Soulsight = Traits.defineTrait('feat/soulsight', {
@@ -599,9 +612,10 @@ export const CourageousAssaultAction = Abilities.defineAbility('feat/courageous-
       name: 'Courageous Assault',
       description:
         '**Prerequisites** warrior muse\n\nWith a mighty shout, you can stir an ally to attack. If your next action is to cast the [_courageous anthem_](ability:spell/courageous-anthem) composition cantrip, one ally of your choice who gains a status bonus from the spell can immediately use their reaction to make a melee [Strike](content:playing-the-game/strike).',
-      action: ActionClasses.SingleAction,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const HouseOfImaginaryWalls = Traits.defineTrait('feat/house-of-imaginary-walls', {
@@ -640,7 +654,7 @@ export const QuickenedCastingAction = Abilities.defineAbility('feat/quickened-ca
       name: 'Quickened Casting',
       description:
         '**Frequency** once per day\n\nIf your next action is to cast a [cantrip](content:traits/cantrip) or a spell that is at least 2 ranks lower than the highest-rank spell slot you have, reduce the number of actions to cast it by 1 (minimum 1 action).\n\n**Special** This feat can only be used on a cantrip or spell that is at least 2 ranks lower than the highest-rank spell slot from the class or archetype matching the one you gained this feat from.',
-      action: ActionClasses.FreeAction,
+      action: ActionClass.Free,
     },
   ],
 })
@@ -674,9 +688,10 @@ export const UnusualCompositionAction = Abilities.defineAbility('feat/unusual-co
       name: 'Unusual Composition',
       description:
         '**Prerequisites** polymath muse\n\nYou can translate the emotion and power of a composition to other mediums. If your next action is to cast a [composition](content:traits/composition) spell that is [auditory](content:traits/auditory) or [visual](content:traits/visual), you can have it affect creatures who can witness it with any sense, not just those the traits indicate, even including [special senses](content:playing-the-game/special-senses) like [tremorsense](content:playing-the-game/tremorsense). You can choose to exclude any senses you choose.',
-      action: ActionClasses.SingleAction,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const AllBardFeatEntities = [

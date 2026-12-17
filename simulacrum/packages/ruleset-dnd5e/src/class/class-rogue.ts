@@ -9,7 +9,8 @@ import { WeaponMasteryLoadout } from '@simulacrum/ruleset-dnd5e/loadout'
 import { CharacterOptions } from '@simulacrum/ruleset'
 import { PlayerCharacteristics } from '@simulacrum/ruleset-dnd5e/characteristic'
 import { AbilityPatchProps } from '@simulacrum/ruleset/ability'
-import * as ActionClasses from '@simulacrum/ruleset-dnd5e/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-dnd5e/action-economy'
 import { ResourcePool } from '@simulacrum/ruleset/resource-pool'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { Patches } from '@bessemer/cornerstone'
@@ -92,7 +93,8 @@ export const CunningAction = Abilities.defineAbility('rogue/cunning-action', {
   name: 'Cunning Action',
   prerequisites: [Traits.traitPrerequisite(Level2)],
   effects: [CharacterEffects.descriptive('On your turn, you can take the **Dash**, **Disengage**, or **Hide** action as a Bonus Action.')],
-  actions: [{ name: 'Use Cunning Action', action: ActionClasses.BonusAction }],
+  actions: [{ name: 'Use Cunning Action', action: ActionClass.Action }],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
 })
 
 export const RogueSubclass = Tags.defineTraitTag('rogue/subclass', { name: 'Rogue Subclass' })
@@ -119,7 +121,8 @@ export const SteadyAim = Abilities.defineAbility('rogue/steady-aim', {
       "As a **Bonus Action**, if you haven't moved this turn, you give yourself Advantage on your next attack roll this turn. Your Speed is then 0 until the end of the turn."
     ),
   ],
-  actions: [{ name: 'Use Steady Aim', action: ActionClasses.BonusAction }],
+  actions: [{ name: 'Use Steady Aim', action: ActionClass.Action }],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
 })
 
 export const Level4 = Traits.defineTrait('rogue/level-4', {
@@ -154,7 +157,8 @@ export const UncannyDodge = Abilities.defineAbility('rogue/uncanny-dodge', {
   name: 'Uncanny Dodge',
   prerequisites: [Traits.traitPrerequisite(Level5)],
   effects: [CharacterEffects.descriptive('When an attacker you can see hits you, you can use your **Reaction** to halve the damage (rounded down).')],
-  actions: [{ name: 'Use Uncanny Dodge', action: ActionClasses.Reaction }],
+  actions: [{ name: 'Use Uncanny Dodge', action: ActionClass.Reaction }],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
 
 export const SelectArcaneTricksterCantrip = CharacterOptions.selectAbilityOption('rogue/select-arcane-trickster-cantrip', {
@@ -185,7 +189,9 @@ export const MageHandLegerdemain = Traits.defineTrait('rogue/mage-hand-legerdema
               '**Mage Hand Legerdemain:** you can cast it as a Bonus Action and make the hand Invisible, control it as a Bonus Action, and make Dexterity (Sleight of Hand) checks through it.'
             ),
           ]),
-          actions: Patches.concatenate([{ name: 'Cast Mage Hand (Legerdemain)', action: ActionClasses.BonusAction }]),
+          actions: Patches.concatenate([
+            { name: 'Cast Mage Hand (Legerdemain)', action: ActionClass.Action, costs: [{ cost: 1, resource: ActionEconomy.BonusActions }] },
+          ]),
         })
       )
     ),
@@ -263,13 +269,14 @@ export const PsionicPower = Abilities.defineAbility('rogue/psionic-power', {
       name: 'Psi-Bolstered Knack',
       description:
         'When you fail an ability check using a skill or tool you are proficient with, roll a die and add it to the check. The die is only spent if the check then succeeds.',
-      action: ActionClasses.Free,
+      action: ActionClass.Free,
     },
     {
       name: 'Psychic Whispers',
       description:
         'As a Magic action, choose up to a number of creatures you can see equal to your Proficiency Bonus and roll a die. For that many hours, you and they can speak telepathically within 1 mile.',
-      action: ActionClasses.Action,
+      action: ActionClass.Action,
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
     },
   ],
 })
@@ -297,8 +304,8 @@ export const PsychicBlades = Abilities.defineAbility('rogue/psychic-blades', {
     ),
   ],
   actions: [
-    { name: 'Attack with a Psychic Blade', action: ActionClasses.Action },
-    { name: 'Attack with a Second Blade', action: ActionClasses.BonusAction },
+    { name: 'Attack with a Psychic Blade', action: ActionClass.Action, costs: [{ cost: 1, resource: ActionEconomy.Actions }] },
+    { name: 'Attack with a Second Blade', action: ActionClass.Action, costs: [{ cost: 1, resource: ActionEconomy.BonusActions }] },
   ],
 })
 
@@ -324,5 +331,6 @@ export const FastHands = Abilities.defineAbility('rogue/fast-hands', {
       'As a **Bonus Action**, you can make a Dexterity (Sleight of Hand) check to pick a lock, disarm a trap, or pick a pocket, or take the Utilize action or the Magic action to use a magic item.'
     ),
   ],
-  actions: [{ name: 'Use Fast Hands', action: ActionClasses.BonusAction }],
+  actions: [{ name: 'Use Fast Hands', action: ActionClass.Action }],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
 })

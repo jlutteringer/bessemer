@@ -26,7 +26,8 @@ import {
   TrainedReligion,
   TrainedSociety,
 } from '@simulacrum/ruleset-pf2e/skill'
-import { TwoActions } from '@simulacrum/ruleset-pf2e/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-pf2e/action-economy'
 import { Darkvision, ElfHeritage, LowLightVision } from '@simulacrum/ruleset-pf2e/ancestry/ancestry-common'
 import { Diehard } from '@simulacrum/ruleset-pf2e/feat/general-feat'
 import { AdditionalLore, CharmingLiar, ImpressivePerformance, LieToMe, Multilingual } from '@simulacrum/ruleset-pf2e/feat/skill-feat'
@@ -586,9 +587,10 @@ export const DivineWingsAction = Abilities.defineAbility('ancestry/nephilim/divi
       name: 'Divine Wings',
       description:
         '**Frequency** once per day\n\nWith effort, you can call forth magical wings from your back, similar in appearance to those of your extraplanar forebear, whether they be elegantly feathered wings or ominous bat wings. These wings remain for 10 minutes. You gain a [fly Speed](content:playing-the-game/fly-speed) equal to your [Speed](characteristic:speed) while you’ve manifested your wings.',
-      action: TwoActions,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 2, resource: ActionEconomy.Actions }],
 })
 
 export const AllVersatileHeritageEntities = [

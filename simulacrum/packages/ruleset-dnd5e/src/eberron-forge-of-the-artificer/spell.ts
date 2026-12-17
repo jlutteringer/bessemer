@@ -1,5 +1,6 @@
 import { Abilities, CharacterEffects } from '@simulacrum/ruleset'
-import * as ActionClasses from '@simulacrum/ruleset-dnd5e/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-dnd5e/action-economy'
 import { Conjuration, Rank2 } from '@simulacrum/ruleset-dnd5e/tag/spell'
 
 export const HomunculusServant = Abilities.defineAbility('spell/homunculus-servant', {
@@ -11,5 +12,6 @@ export const HomunculusServant = Abilities.defineAbility('spell/homunculus-serva
     ),
   ],
   tags: [Rank2, Conjuration],
-  actions: [{ name: 'Cast Homunculus Servant', action: ActionClasses.Action }],
+  actions: [{ name: 'Cast Homunculus Servant', action: ActionClass.Action }],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })

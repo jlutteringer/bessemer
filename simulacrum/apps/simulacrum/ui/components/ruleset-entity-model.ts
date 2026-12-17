@@ -1,15 +1,25 @@
 import { CharacterSheet } from '@simulacrum/common/engine/character/character'
-import { ActionEffects, Characteristics, Damage, CharacterEffects, Loadout, ResourcePools, Rulesets } from '@simulacrum/common/engine/engine'
+import {
+  Abilities,
+  ActionEffects,
+  Characteristics,
+  Damage,
+  CharacterEffects,
+  Loadout,
+  ResourcePools,
+  Rulesets,
+} from '@simulacrum/common/engine/engine'
+import { CreatureAction } from '@simulacrum/common/engine/creature'
 import { Trait } from '@simulacrum/common/engine/trait'
 import { Ruleset } from '@simulacrum/common/engine/ruleset'
 import { Ability, AbilityAction } from '@simulacrum/common/engine/ability'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { Area, AreaShape, TargetSelection } from '@simulacrum/ruleset/targeting'
 import { TagReference } from '@simulacrum/ruleset/tag'
 import { Duration } from '@simulacrum/ruleset/duration'
 import { ActionAmount, ActionEffect, ActionEffectType } from '@simulacrum/ruleset/action-effect'
 import { ActionTest, ActionTestType } from '@simulacrum/ruleset/action-test'
 import { Characteristic } from '@simulacrum/ruleset/characteristic'
-import { ActionClassReference } from '@simulacrum/ruleset/action-class'
 import { CharacterEffectSource, CharacterEffectSourceType } from '@simulacrum/common/engine/character-effect'
 import { ActionEffectValue } from '@simulacrum/common/engine/action-effect'
 import { CooldownRate } from '@simulacrum/common/engine/resource-pool'
@@ -38,8 +48,34 @@ export const getPassiveEffects = (trait: Trait, ruleset: Ruleset): Array<RichTex
   return [...loadoutSlots, ...CharacterEffects.filter(trait.effects, CharacterEffects.Descriptive).map((it) => it.description)]
 }
 
-export const getActionClassLabel = (actionClass: ActionClassReference, ruleset: Ruleset): string => {
-  return Rulesets.getEntityById(actionClass, ruleset).name
+/** What the action spends, each cost as a quantity of a resource pool, after its class unless that is a plain action. The ability's own uses are labelled with the ability. */
+export const getActionLabel = (
+  action: Pick<CreatureAction, 'action' | 'costs' | 'ability'>,
+  ruleset: Ruleset,
+  evaluate: EvaluateExpression | null
+): string => {
+  const ownPool = Objects.isNil(action.ability) ? null : Abilities.getAbilityById(action.ability, ruleset).resource?.id
+  const costs = action.costs.flatMap(({ cost, resource }) => {
+    if (Objects.isNil(resource) || resource === ownPool) {
+      return []
+    }
+
+    const name = ResourcePools.getResourcePoolById(resource, ruleset).name
+    const value = Maths.isNumber(cost) ? cost : evaluate?.(cost) ?? null
+    const unit = value === 1 && name.endsWith('s') ? name.slice(0, -1) : name
+    return [Objects.isNil(value) ? unit : `${value} ${unit}`]
+  })
+
+  const name = ActionClassNames[action.action]
+  return (action.action === ActionClass.Action && costs.length > 0 ? costs : [name, ...costs]).join(' · ')
+}
+
+const ActionClassNames: Record<ActionClass, string> = {
+  [ActionClass.Action]: 'Action',
+  [ActionClass.Free]: 'Free Action',
+  [ActionClass.Interrupt]: 'Interrupt',
+  [ActionClass.Reaction]: 'Reaction',
+  [ActionClass.Activity]: 'Activity',
 }
 
 const RecoveryPeriods: Record<GameTimeUnit, string> = {
@@ -65,7 +101,10 @@ const getRecoveryLabels = (refresh: Array<CooldownRate>, evaluate: EvaluateExpre
 
 export const getAbilityResourceLabels = (ability: Ability, sheet: CharacterSheet, evaluate: EvaluateExpression, ruleset: Ruleset): Array<string> => {
   const costs = Arrays.dedupeBy(
-    ability.actions.flatMap((it) => it.costs).map((it) => ({ cost: it.cost, reference: it.resource ?? ability.resource?.id })),
+    ability.actions
+      .flatMap((it) => it.costs)
+      .map((it) => ({ cost: it.cost, reference: it.resource ?? ability.resource?.id }))
+      .filter((it) => Objects.isNil(it.reference) || it.reference === ability.resource?.id || Objects.isPresent(sheet.resources[it.reference])),
     (it) => it.reference
   )
 

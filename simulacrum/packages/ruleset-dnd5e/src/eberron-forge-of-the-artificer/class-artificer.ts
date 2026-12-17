@@ -1,5 +1,6 @@
 import { Abilities, Tags, Attributes, CharacterOptions, CharacterEffects, Loadout, Traits } from '@simulacrum/ruleset'
-import * as ActionClasses from '@simulacrum/ruleset-dnd5e/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-dnd5e/action-economy'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { NumericExpressions } from '@bessemer/cornerstone/expression'
 import { Patches } from '@bessemer/cornerstone'
@@ -159,8 +160,8 @@ export const TinkersMagic = Abilities.defineAbility('artificer/tinkers-magic', {
     ),
   ],
   resource: { size: IntelligenceModifierUses, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1 }],
-  actions: [{ name: "Use Tinker's Magic", action: ActionClasses.Action }],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
+  actions: [{ name: "Use Tinker's Magic", action: ActionClass.Action }],
 })
 
 export const Level2 = Traits.defineTrait('artificer/level-2', {
@@ -278,7 +279,8 @@ export const ExperimentalElixir = Abilities.defineAbility('artificer/experimenta
       "When you finish a Long Rest holding Alchemist's Supplies, you produce **two elixirs** (three at Artificer level 5), rolling a d6 for each one's effect. Any left over vanish on your next Long Rest. A creature can drink an elixir, or give it to a creature within 5 feet, as a Bonus Action.\n\n**1 Healing:** regain 2d8 + your Intelligence modifier Hit Points. **2 Swiftness:** +10 feet Speed for 1 hour. **3 Resilience:** +1 AC for 10 minutes. **4 Boldness:** add 1d4 to attack rolls and saving throws for 1 minute. **5 Flight:** a 10-foot Fly Speed for 10 minutes. **6** choose another effect.\n\nAs a Magic action while holding Alchemist's Supplies, you can expend a spell slot to create another elixir, choosing its effect instead of rolling."
     ),
   ],
-  actions: [{ name: 'Create an Elixir', action: ActionClasses.Action }],
+  actions: [{ name: 'Create an Elixir', action: ActionClass.Action }],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const ArmorerToolsOfTheTrade = Traits.defineTrait('artificer/armorer-tools-of-the-trade', {
@@ -325,10 +327,10 @@ export const Dreadnaught = Abilities.defineAbility('artificer/armor-model/dreadn
     ),
   ],
   resource: { size: IntelligenceModifierUses, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1 }],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
-    { name: 'Attack with Force Demolisher', action: ActionClasses.Action, costs: [] },
-    { name: 'Use Giant Stature', action: ActionClasses.BonusAction },
+    { name: 'Attack with Force Demolisher', action: ActionClass.Action, costs: [{ cost: 1, resource: ActionEconomy.Actions }] },
+    { name: 'Use Giant Stature', action: ActionClass.Action },
   ],
 })
 
@@ -345,8 +347,8 @@ export const Guardian = Abilities.defineAbility('artificer/armor-model/guardian'
     ),
   ],
   actions: [
-    { name: 'Attack with Thunder Pulse', action: ActionClasses.Action },
-    { name: 'Use Defensive Field', action: ActionClasses.BonusAction },
+    { name: 'Attack with Thunder Pulse', action: ActionClass.Action, costs: [{ cost: 1, resource: ActionEconomy.Actions }] },
+    { name: 'Use Defensive Field', action: ActionClass.Action, costs: [{ cost: 1, resource: ActionEconomy.BonusActions }] },
   ],
 })
 
@@ -362,7 +364,8 @@ export const Infiltrator = Abilities.defineAbility('artificer/armor-model/infilt
       '**Powered Steps:** your Speed increases by 5 feet. **Dampening Field:** you have Advantage on Dexterity (Stealth) checks, which cancels out any Disadvantage the armor imposes.'
     ),
   ],
-  actions: [{ name: 'Attack with Lightning Launcher', action: ActionClasses.Action }],
+  actions: [{ name: 'Attack with Lightning Launcher', action: ActionClass.Action }],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Armorer = Traits.defineTrait('artificer/armorer', {
@@ -387,7 +390,8 @@ export const ArcaneArmor = Abilities.defineAbility('artificer/arcane-armor', {
       "As a **Magic action** with Smith's Tools in hand, you turn a suit of armor you're wearing into Arcane Armor until you don another suit or die. While wearing it, you ignore its Strength requirement, can don or doff it as a Utilize action (it can't be removed against your will), and can use it as your Spellcasting Focus."
     ),
   ],
-  actions: [{ name: 'Create Arcane Armor', action: ActionClasses.Action }],
+  actions: [{ name: 'Create Arcane Armor', action: ActionClass.Action }],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const ArtilleristToolsOfTheTrade = Traits.defineTrait('artificer/artillerist-tools-of-the-trade', {
@@ -442,10 +446,10 @@ export const EldritchCannon = Abilities.defineAbility('artificer/eldritch-cannon
     ),
   ],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1 }],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
-    { name: 'Create Eldritch Cannon', action: ActionClasses.Action },
-    { name: 'Activate Cannon', action: ActionClasses.BonusAction, costs: [] },
+    { name: 'Create Eldritch Cannon', action: ActionClass.Action },
+    { name: 'Activate Cannon', action: ActionClass.Action, costs: [{ cost: 1, resource: ActionEconomy.BonusActions }] },
   ],
 })
 
@@ -514,8 +518,8 @@ export const SteelDefender = Abilities.defineAbility('artificer/steel-defender',
     ),
   ],
   actions: [
-    { name: 'Command Steel Defender', action: ActionClasses.BonusAction },
-    { name: 'Restore Steel Defender', action: ActionClasses.Action },
+    { name: 'Command Steel Defender', action: ActionClass.Action, costs: [{ cost: 1, resource: ActionEconomy.BonusActions }] },
+    { name: 'Restore Steel Defender', action: ActionClass.Action, costs: [{ cost: 1, resource: ActionEconomy.Actions }] },
   ],
 })
 
@@ -580,8 +584,8 @@ export const IlluminatedCartography = Abilities.defineAbility('artificer/illumin
     ),
   ],
   resource: { size: IntelligenceModifierUses, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1 }],
-  actions: [{ name: 'Cast Faerie Fire', action: ActionClasses.Action }],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
+  actions: [{ name: 'Cast Faerie Fire', action: ActionClass.Action }],
 })
 
 export const PortalJump = Abilities.defineAbility('artificer/portal-jump', {
@@ -592,5 +596,5 @@ export const PortalJump = Abilities.defineAbility('artificer/portal-jump', {
       "On your turn, you can spend movement equal to half your Speed to teleport to an unoccupied space you can see within 10 feet of you, or within 5 feet of a creature within 30 feet of you that's holding one of your Adventurer's Atlas maps. You can't do this if your Speed is 0."
     ),
   ],
-  actions: [{ name: 'Use Portal Jump', action: ActionClasses.Free }],
+  actions: [{ name: 'Use Portal Jump', action: ActionClass.Free }],
 })

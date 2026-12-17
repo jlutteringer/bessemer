@@ -42,7 +42,7 @@ export const DragonBreathSection = Content.defineSection('races/dragon-breath', 
   content: {
     name: 'Dragon Breath',
     description:
-      '**Dragonborn Racial Power**\n\n_As you open your mouth with a roar, the deadly power of your draconic kin blasts forth to engulf your foes._\n\n**Encounter** ✦ **Acid, Cold, Fire, Lightning,** or **Poison**\n\n**[Minor Action](action-class:minor-action)** · **Close** blast 3\n\n**Targets:** All creatures in area\n\n**Attack:** Strength + 2 vs. [Reflex](characteristic:reflex), Constitution + 2 vs. Reflex, or Dexterity + 2 vs. Reflex\n\n**Hit:** 1d6 + Constitution modifier damage.\n\nIncrease to +4 bonus and 2d6 + Constitution modifier damage at 11th level, and to +6 bonus and 3d6 + Constitution modifier damage at 21st level.\n\n**Special:** When you create your character, choose Strength, Constitution, or Dexterity as the ability score you use when making attack rolls with this power. You also choose the power’s damage type: acid, cold, fire, lightning, or poison. These two choices remain throughout your character’s life and do not change the power’s other effects.',
+      '**Dragonborn Racial Power**\n\n_As you open your mouth with a roar, the deadly power of your draconic kin blasts forth to engulf your foes._\n\n**Encounter** ✦ **Acid, Cold, Fire, Lightning,** or **Poison**\n\n**[Minor Action](resource-pool:minor-action)** · **Close** blast 3\n\n**Targets:** All creatures in area\n\n**Attack:** Strength + 2 vs. [Reflex](characteristic:reflex), Constitution + 2 vs. Reflex, or Dexterity + 2 vs. Reflex\n\n**Hit:** 1d6 + Constitution modifier damage.\n\nIncrease to +4 bonus and 2d6 + Constitution modifier damage at 11th level, and to +6 bonus and 3d6 + Constitution modifier damage at 21st level.\n\n**Special:** When you create your character, choose Strength, Constitution, or Dexterity as the ability score you use when making attack rolls with this power. You also choose the power’s damage type: acid, cold, fire, lightning, or poison. These two choices remain throughout your character’s life and do not change the power’s other effects.',
   },
 })
 
@@ -139,7 +139,7 @@ export const FeyStepSection = Content.defineSection('races/fey-step', {
   content: {
     name: 'Fey Step',
     description:
-      '**Eladrin Racial Power**\n\n_With a step, you vanish from one place and appear in another._\n\n**Encounter** ✦ **Teleportation**\n\n**[Move Action](action-class:move-action)** · **Personal**\n\n**Effect:** Teleport up to 5 squares (see “[Teleportation](content:combat/teleportation),” page 286).',
+      '**Eladrin Racial Power**\n\n_With a step, you vanish from one place and appear in another._\n\n**Encounter** ✦ **Teleportation**\n\n**[Move Action](resource-pool:move-action)** · **Personal**\n\n**Effect:** Teleport up to 5 squares (see “[Teleportation](content:combat/teleportation),” page 286).',
   },
 })
 
@@ -193,7 +193,7 @@ export const ElvenAccuracySection = Content.defineSection('races/elven-accuracy'
   content: {
     name: 'Elven Accuracy',
     description:
-      '**Elf Racial Power**\n\n_With an instant of focus, you take careful aim at your foe and strike with the legendary accuracy of the elves._\n\n**Encounter**\n\n**[Free Action](action-class:free-action)** · **Personal**\n\n**Effect:** Reroll an attack roll. Use the second roll, even if it’s lower.',
+      '**Elf Racial Power**\n\n_With an instant of focus, you take careful aim at your foe and strike with the legendary accuracy of the elves._\n\n**Encounter**\n\n**[Free Action](content:combat/free-action)** · **Personal**\n\n**Effect:** Reroll an attack roll. Use the second roll, even if it’s lower.',
   },
 })
 
@@ -292,7 +292,7 @@ export const SecondChanceSection = Content.defineSection('races/second-chance', 
   content: {
     name: 'Second Chance',
     description:
-      '**Racial Power**\n\n_Luck and small size combine to work in your favor as you dodge your enemy’s attack._\n\n**Encounter**\n\n**[Immediate Interrupt](action-class:immediate-interrupt)** · **Personal**\n\n**Effect:** When an attack hits you, force an enemy to roll the attack again. The enemy uses the second roll, even if it’s lower.',
+      '**Racial Power**\n\n_Luck and small size combine to work in your favor as you dodge your enemy’s attack._\n\n**Encounter**\n\n**[Immediate Interrupt](content:combat/immediate-interrupt)** · **Personal**\n\n**Effect:** When an attack hits you, force an enemy to roll the attack again. The enemy uses the second roll, even if it’s lower.',
   },
 })
 
@@ -393,7 +393,7 @@ export const InfernalWrathSection = Content.defineSection('races/infernal-wrath'
   content: {
     name: 'Infernal Wrath',
     description:
-      '**Tiefling Racial Power**\n\n_You call upon your furious nature to improve your odds of harming your foe._\n\n**Encounter**\n\n**[Minor Action](action-class:minor-action)** · **Personal**\n\n**Effect:** You can channel your fury to gain a +1 power bonus to your next attack roll against an enemy that hit you since your last turn. If your attack hits and deals damage, add your [Charisma modifier](characteristic:charisma-modifier) as extra damage.',
+      '**Tiefling Racial Power**\n\n_You call upon your furious nature to improve your odds of harming your foe._\n\n**Encounter**\n\n**[Minor Action](resource-pool:minor-action)** · **Personal**\n\n**Effect:** You can channel your fury to gain a +1 power bonus to your next attack roll against an enemy that hit you since your last turn. If your attack hits and deals damage, add your [Charisma modifier](characteristic:charisma-modifier) as extra damage.',
   },
 })
 

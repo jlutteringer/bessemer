@@ -1,5 +1,6 @@
 import { Abilities, CharacterEffects, CharacterValues } from '@simulacrum/ruleset'
-import * as ActionClasses from '@simulacrum/ruleset-dnd5e/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-dnd5e/action-economy'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 
 export const Dodge = Abilities.defineAbility('common/dodge', {
@@ -11,9 +12,10 @@ export const Dodge = Abilities.defineAbility('common/dodge', {
   ],
   actions: [
     {
-      action: ActionClasses.Action,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Disengage = Abilities.defineAbility('common/disengage', {
@@ -21,9 +23,10 @@ export const Disengage = Abilities.defineAbility('common/disengage', {
   effects: [CharacterEffects.descriptive("You move carefully: your movement doesn't provoke Opportunity Attacks for the rest of the current turn.")],
   actions: [
     {
-      action: ActionClasses.Action,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Dash = Abilities.defineAbility('common/dash', {
@@ -35,9 +38,10 @@ export const Dash = Abilities.defineAbility('common/dash', {
   ],
   actions: [
     {
-      action: ActionClasses.Action,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 // TODO need a way to indicate only useable during a rest...
@@ -49,10 +53,10 @@ export const HealingSurge = Abilities.defineAbility('common/healing-surge', {
     ),
   ],
   resource: { size: CharacterValues.Level, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1 }],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     {
-      action: ActionClasses.Action,
+      action: ActionClass.Action,
     },
   ],
 })

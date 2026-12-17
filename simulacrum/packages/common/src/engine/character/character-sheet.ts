@@ -1,3 +1,4 @@
+import * as Creatures from '@simulacrum/common/engine/creature'
 import { CharacterEffect, CharacterEffectSourceType } from '@simulacrum/common/engine/character-effect'
 import { CharacterProgression } from '@simulacrum/common/engine/engine'
 import { CharacterProgress } from '@simulacrum/common/engine/character/character-progression'
@@ -67,10 +68,19 @@ export const buildCharacterState = (character: CharacterRecord, progress: Charac
       const characterState = Objects.isNil(previous) ? buildInitialCharacterState(character, progress, ruleset) : { ...previous }
 
       const evaluator = Expressions.createEvaluator(buildExpressionContext(characterState, ruleset))
-      characterState.characteristics = evaluateCharacteristics(characterState, evaluator, ruleset)
+      characterState.characteristics = Characteristics.evaluateCharacteristics(
+        Characteristics.getCharacteristics(ruleset),
+        characterState.initialValues,
+        getAllEffects(characterState, ruleset),
+        evaluator
+      )
       characterState.abilities = evaluateCharacterAbilities(characterState, evaluator, ruleset)
       characterState.loadout = evaluateLoadout(characterState, ruleset)
       characterState.resources = evaluateResourcePools(characterState, evaluator, ruleset)
+      characterState.effects = getAllEffects(characterState, ruleset)
+      characterState.actions = characterState.abilities
+        .filter((it) => isUsable(it, characterState))
+        .flatMap((it) => it.ability.actions.map((action) => ({ ...action, ability: it.ability.id })))
       return characterState
     },
     (first, second) => {
@@ -94,6 +104,9 @@ const buildInitialCharacterState = (character: CharacterRecord, progress: Charac
     ...character,
     ...progress,
     characteristics: buildInitialCharacteristics(character, ruleset),
+    tags: [],
+    actions: [],
+    effects: [],
     abilities: [],
     loadout: [],
     resources: {},
@@ -109,22 +122,9 @@ const buildInitialCharacteristics = (character: CharacterRecord, ruleset: Rulese
   )
 }
 
-const evaluateCharacteristics = (
-  character: CharacterSheet,
-  evaluator: ExpressionEvaluator,
-  ruleset: Ruleset
-): Record<CharacteristicReference, CharacteristicValue> => {
-  const effects = getAllEffects(character, ruleset)
-  return Object.fromEntries(
-    Characteristics.getCharacteristics(ruleset).map((characteristic) => [
-      characteristic.id,
-      Characteristics.evaluateCharacteristic(characteristic, character.initialValues, effects, evaluator),
-    ])
-  )
-}
-
 const evaluateCharacterAbilities = (character: CharacterSheet, evaluator: ExpressionEvaluator, ruleset: Ruleset): Array<AbilityState> => {
   const effects = getProgressionEffects(character, ruleset)
+  const context = buildExpressionContext(character, ruleset)
   const gainAbilityEffects = CharacterEffects.filter(effects, CharacterEffects.GainAbility)
   const modifyActionEffects = CharacterEffects.filter(getAllEffects(character, ruleset), CharacterEffects.ModifyActionEffect)
   const universalAbilities = Abilities.getAbilities(ruleset)
@@ -142,7 +142,7 @@ const evaluateCharacterAbilities = (character: CharacterSheet, evaluator: Expres
       Modifier<Ability>
     >
     const modified = Abilities.evaluateModifiers(ability, modifiers, evaluator)
-    return { ability: ActionEffects.evaluateAbility(modified, modifyActionEffects, character, evaluator, ruleset), loadout }
+    return { ability: ActionEffects.evaluateAbility(modified, modifyActionEffects, character, context, evaluator, ruleset), loadout }
   })
 }
 
@@ -180,16 +180,11 @@ const evaluateResourcePools = (
 }
 
 export const buildExpressionContext = (character: CharacterSheet, ruleset: Ruleset): ExpressionContext => {
-  const characterAttributes = Characteristics.getCharacteristics(ruleset)
-  const attributeVariables = characterAttributes.map((it) =>
-    Expressions.buildVariable(it.variable, Characteristics.getCharacteristicValue(character, it).value)
-  )
-
   const variables: UnknownRecord = {
+    ...Creatures.buildCreatureContext(character, ruleset).variables,
     ...Expressions.buildVariable(CharacterValues.Level, character.level),
     ...Expressions.buildVariable(CharacterValues.Traits, ProgressionTables.getValues(character.traits)),
     ...Expressions.buildVariable(CharacterValues.Abilities, getUsableAbilities(character)),
-    ...Objects.deepMergeAll(attributeVariables),
   }
 
   return { variables }

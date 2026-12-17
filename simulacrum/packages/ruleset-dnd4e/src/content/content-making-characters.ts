@@ -378,7 +378,7 @@ export const ActionsAndCombatSection = Content.defineSection('making-characters/
   content: {
     name: 'Actions and Combat',
     description:
-      'Combat encounters are played out in rounds. Each round represents about 6 seconds in the game world, regardless of how long it takes to play out the round. Combat starts with [initiative](characteristic:initiative) checks to determine the order of play for the entire battle. There are four types of actions you can take in any round: [standard actions](action-class:standard-action), [move actions](action-class:move-action), [minor actions](action-class:minor-action), and [free actions](action-class:free-action). See [Chapter 9](content:combat) for complete rules on combat.',
+      'Combat encounters are played out in rounds. Each round represents about 6 seconds in the game world, regardless of how long it takes to play out the round. Combat starts with [initiative](characteristic:initiative) checks to determine the order of play for the entire battle. There are four types of actions you can take in any round: [standard actions](resource-pool:standard-action), [move actions](resource-pool:move-action), [minor actions](resource-pool:minor-action), and [free actions](content:combat/free-action). See [Chapter 9](content:combat) for complete rules on combat.',
   },
 })
 

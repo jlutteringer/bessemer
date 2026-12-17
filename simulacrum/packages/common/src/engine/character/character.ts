@@ -6,7 +6,7 @@ import { CharacterProgress } from '@simulacrum/common/engine/character/character
 import { ProgressionTable } from '@simulacrum/ruleset/progression-table'
 import { AbilityReference, AbilityState } from '@simulacrum/common/engine/ability'
 import { LoadoutSlot } from '@simulacrum/common/engine/loadout'
-import { CharacteristicReference, CharacteristicValue } from '@simulacrum/common/engine/characteristic'
+import { CreatureSheet } from '@simulacrum/common/engine/creature'
 import { ResourcePoolReference, ResourcePoolValue } from '@simulacrum/common/engine/resource-pool'
 import { EvaluateExpression, ExpressionContext, Expressions } from '@bessemer/cornerstone/expression'
 import { Abilities, Characteristics, CharacterEffects, ProgressionTables, Traits } from '@simulacrum/common/engine/engine'
@@ -30,15 +30,16 @@ export type CharacterRecord = {
   selectedAbilities: Array<AbilityReference>
 }
 
-export type CharacterSheet = CharacterRecord & {
-  characteristics: Record<CharacteristicReference, CharacteristicValue>
-  traits: ProgressionTable<TraitReference>
-  choices: ProgressionTable<CharacterChoice>
-  conditionalEffects: ProgressionTable<CharacterEffect>
-  abilities: Array<AbilityState>
-  loadout: Array<LoadoutSlot>
-  resources: Record<ResourcePoolReference, ResourcePoolValue>
-}
+/** A creature whose stats come from its progression. */
+export type CharacterSheet = CharacterRecord &
+  CreatureSheet & {
+    traits: ProgressionTable<TraitReference>
+    choices: ProgressionTable<CharacterChoice>
+    conditionalEffects: ProgressionTable<CharacterEffect>
+    abilities: Array<AbilityState>
+    loadout: Array<LoadoutSlot>
+    resources: Record<ResourcePoolReference, ResourcePoolValue>
+  }
 
 export const selectOption = (character: CharacterRecord, selection: CharacterSelection, ruleset: Ruleset): CharacterSheet => {
   const characterDefinition = buildCharacterDefinition(character, ruleset)

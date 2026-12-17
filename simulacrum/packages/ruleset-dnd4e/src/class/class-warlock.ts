@@ -1,7 +1,8 @@
 import { Abilities, Tags, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
-import * as ActionClasses from '@simulacrum/ruleset-dnd4e/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-dnd4e/action-economy'
 import { AttackPower, AtWillPower, Class, ClassFeature, Feat, PowerLevel1 } from '@simulacrum/ruleset-dnd4e/tag'
 import { Charisma, Constitution, HealingSurges, HitPoints, Intelligence, Reflex, Will } from '@simulacrum/ruleset-dnd4e/characteristic'
 import * as Armor from '@simulacrum/ruleset-dnd4e/armor'
@@ -76,7 +77,8 @@ export const EldritchBlast = Abilities.defineAbility('warlock/power/eldritch-bla
       "**Warlock (All) Attack 1**\n\n**At-Will** ✦ Arcane, Implement\n\n**Standard Action** · Ranged 10\n\n**Target:** One creature\n\n**Attack:** Charisma or Constitution vs. Reflex\n\n**Hit:** 1d10 + Charisma or Constitution modifier damage.\n\nIncrease damage to 2d10 + Charisma or Constitution modifier at 21st level.\n\n**Special:** At 1st level, you determine whether you use Charisma or Constitution to attack with this power. Once you make that choice, you can't change it later.\n\nThis power counts as a ranged basic attack. When a power allows you to make a ranged basic attack, you can use this power."
     ),
   ],
-  actions: [{ name: 'Eldritch Blast', action: ActionClasses.StandardAction }],
+  actions: [{ name: 'Eldritch Blast', action: ActionClass.Action }],
+  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
 })
 
 export const Warlock = Traits.defineTrait('warlock', {
@@ -143,7 +145,8 @@ export const DireRadiance = Abilities.defineAbility('warlock/power/dire-radiance
       '**Warlock (Star) Attack 1**\n\n**At-Will** ✦ Arcane, Fear, Implement, Radiant\n\n**Standard Action** · Ranged 10\n\n**Target:** One creature\n\n**Attack:** Constitution vs. Fortitude\n\n**Hit:** 1d6 + Constitution modifier radiant damage. If the target moves nearer to you on its next turn, it takes an extra 1d6 + Constitution modifier damage.\n\nIncrease damage and extra damage to 2d6 + Constitution modifier at 21st level.'
     ),
   ],
-  actions: [{ name: 'Dire Radiance', action: ActionClasses.StandardAction }],
+  actions: [{ name: 'Dire Radiance', action: ActionClass.Action }],
+  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
 })
 
 export const Eyebite = Abilities.defineAbility('warlock/power/eyebite', {
@@ -158,7 +161,8 @@ export const Eyebite = Abilities.defineAbility('warlock/power/eyebite', {
       '**Warlock (Fey) Attack 1**\n\n**At-Will** ✦ Arcane, Charm, Implement, Psychic\n\n**Standard Action** · Ranged 10\n\n**Target:** One creature\n\n**Attack:** Charisma vs. Will\n\n**Hit:** 1d6 + Charisma modifier psychic damage, and you are invisible to the target until the start of your next turn.\n\nIncrease damage to 2d6 + Charisma modifier at 21st level.'
     ),
   ],
-  actions: [{ name: 'Eyebite', action: ActionClasses.StandardAction }],
+  actions: [{ name: 'Eyebite', action: ActionClass.Action }],
+  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
 })
 
 export const HellishRebuke = Abilities.defineAbility('warlock/power/hellish-rebuke', {
@@ -173,7 +177,8 @@ export const HellishRebuke = Abilities.defineAbility('warlock/power/hellish-rebu
       '**Warlock (Infernal) Attack 1**\n\n**At-Will** ✦ Arcane, Fire, Implement\n\n**Standard Action** · Ranged 10\n\n**Target:** One creature\n\n**Attack:** Constitution vs. Reflex\n\n**Hit:** 1d6 + Constitution modifier fire damage. If you take damage before the end of your next turn, the target takes an extra 1d6 + Constitution modifier fire damage.\n\nIncrease damage and extra damage to 2d6 + Constitution modifier at 21st level.'
     ),
   ],
-  actions: [{ name: 'Hellish Rebuke', action: ActionClasses.StandardAction }],
+  actions: [{ name: 'Hellish Rebuke', action: ActionClass.Action }],
+  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
 })
 
 export const MistyStep = Traits.defineTrait('warlock/pact-boon/misty-step', {

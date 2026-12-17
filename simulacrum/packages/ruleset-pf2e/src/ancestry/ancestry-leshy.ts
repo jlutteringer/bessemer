@@ -26,7 +26,8 @@ import {
   StrengthAncestryBoost,
 } from '@simulacrum/ruleset-pf2e/attribute-boost'
 import { TrainedNature, TrainedStealth } from '@simulacrum/ruleset-pf2e/skill'
-import { Reaction, SingleAction, TwoActions } from '@simulacrum/ruleset-pf2e/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-pf2e/action-economy'
 import { Darkvision, LeshyHeritage, LowLightVision } from '@simulacrum/ruleset-pf2e/ancestry/ancestry-common'
 import { AdditionalLore, CatFall, SteadyBalance } from '@simulacrum/ruleset-pf2e/feat/skill-feat'
 
@@ -253,9 +254,10 @@ export const LeshySuperstitionAction = Abilities.defineAbility('ancestry/leshy/l
       name: 'Leshy Superstition',
       description:
         '**Trigger** You attempt a saving throw against a spell or magical effect, but haven’t rolled yet\n\nYou notice spirits that inhabit objects, learning which bring good fortune and which are unlucky. You focus on the power of a lucky object, granting you a +1 circumstance bonus to your saving throw against the triggering effect.',
-      action: Reaction,
+      action: ActionClass.Reaction,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
 
 export const Anchor = Abilities.defineAbility('ancestry/leshy/anchoring-roots/anchor', {
@@ -263,7 +265,8 @@ export const Anchor = Abilities.defineAbility('ancestry/leshy/anchoring-roots/an
   description:
     '**Requirements** You’re on a solid surface; **Effect** You send your roots into or across the ground, making it harder for you to stumble. Until you move, you gain a +2 circumstance bonus to your [Fortitude](characteristic:fortitude) or [Reflex](characteristic:reflex) DC against attempts to [Reposition](content:skills/reposition), [Shove](content:skills/shove), or [Trip](content:skills/trip) you (or a +4 circumstance bonus if you’re a [root leshy](trait:heritage/root-leshy)). This bonus also applies to saving throws against spells or effects that attempt to move you or knock you [prone](content:conditions/prone). If an effect forces you to move, you move only half the normal distance, as some of the effort goes to tearing loose the roots.',
   prerequisites: [Traits.traitPrerequisite(AnchoringRoots)],
-  actions: [{ name: 'Anchor', action: SingleAction }],
+  actions: [{ name: 'Anchor', action: ActionClass.Action }],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const LeshyGlideAction = Abilities.defineAbility('ancestry/leshy/leshy-glide/action', {
@@ -275,9 +278,10 @@ export const LeshyGlideAction = Abilities.defineAbility('ancestry/leshy/leshy-gl
       name: 'Leshy Glide',
       description:
         '**Prerequisites** [Leaf Leshy](trait:heritage/leaf-leshy) heritage or [Cat Fall](trait:feat/cat-fall)\n\nUsing your own leaves, you can control your descent. You glide slowly toward the ground, 5 feet down and up to 25 feet forward through the air. As long as you spend at least 1 action gliding each round and have not yet reached the ground, you remain in the air at the end of your turn.',
-      action: SingleAction,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const RitualReversionAction = Abilities.defineAbility('ancestry/leshy/ritual-reversion/action', {
@@ -289,9 +293,10 @@ export const RitualReversionAction = Abilities.defineAbility('ancestry/leshy/rit
       name: 'Ritual Reversion',
       description:
         'You can temporarily revert to a less conspicuous form without diminishing your senses. You take the form of an ordinary specimen of the type of plant or fungus that most closely resembles you, reverting to your body’s appearance just before your spirit joined with it. This otherwise has the effects of [one with plants](ability:spell/one-with-plants), except that your size remains [Small](content:playing-the-game/size-space-and-reach).',
-      action: TwoActions,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 2, resource: ActionEconomy.Actions }],
 })
 
 export const BarkAndTendril = Traits.defineTrait('ancestry/leshy/bark-and-tendril', {

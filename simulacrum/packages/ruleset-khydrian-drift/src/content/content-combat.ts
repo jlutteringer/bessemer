@@ -1,7 +1,7 @@
 import { Content } from '@simulacrum/ruleset'
 import * as ConditionTags from '@simulacrum/ruleset-khydrian-drift/condition'
 import * as DamageTypeEntities from '@simulacrum/ruleset-khydrian-drift/damage-type'
-import * as ActionClasses from '@simulacrum/ruleset-khydrian-drift/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-khydrian-drift/action-economy'
 
 export const Combat = Content.defineSection('combat', {
   content: {
@@ -48,7 +48,7 @@ export const Turn = Content.defineSection('combat/turn', {
   parent: OrderOfCombat,
   content: {
     name: 'Turn',
-    description: `On a turn, a creature can move a distance up to its [movement speed](characteristic:movement-speed), take one [major action](action-class:major-action), take one [minor action](action-class:minor-action), and take any number of [free actions](action-class:free-action).
+    description: `On a turn, a creature can move a distance up to its [movement speed](characteristic:movement-speed), take one [major action](resource-pool:major-action), take one [minor action](resource-pool:minor-action), and take any number of [free actions](content:combat/free-action).
 
 It decides whether to move first or take its action first. Its speed, sometimes called walking speed, is noted in its statistics.
 
@@ -58,13 +58,29 @@ At the end of its turn, as long as it is able to take actions, a creature always
   },
 })
 
-export const MajorAction = Content.linkEntity(Turn, ActionClasses.MajorAction)
+export const MajorAction = Content.linkEntity(Turn, ActionEconomy.MajorActions)
 
-export const MinorAction = Content.linkEntity(Turn, ActionClasses.MinorAction)
+export const MinorAction = Content.linkEntity(Turn, ActionEconomy.MinorActions)
 
-export const FreeAction = Content.linkEntity(Turn, ActionClasses.FreeAction)
+export const FreeAction = Content.defineSection('combat/free-action', {
+  parent: Turn,
+  content: {
+    name: 'Free Action',
+    description: `Free actions take so little time or effort that you can take any number of them on your turn, as long as you are able to take actions. They cover the flourishes that need neither your action nor your move. For example, you can communicate however you are able, through brief utterances and gestures, as you take your turn.
 
-export const ReactionAction = Content.linkEntity(Turn, ActionClasses.Reaction)
+Some abilities can also be used as a Free Action, when the ability states that you can do so. The GM may limit free actions that would be unreasonable to repeat many times in a single turn.`,
+  },
+})
+
+export const ReactionAction = Content.defineSection('combat/reaction', {
+  parent: Turn,
+  content: {
+    name: 'Reaction',
+    description: `Certain abilities and situations allow you to take a special action called a Reaction. A Reaction is an instant response to a trigger of some kind, which can occur on your turn or on someone else’s turn. The Opportunity Attack is the most common type of Reaction.
+
+When you take a Reaction, you can’t take another one until the start of your next turn. If the Reaction interrupts another creature’s turn, that creature can continue its turn right after the Reaction.`,
+  },
+})
 
 export const SustainPhase = Content.defineSection('combat/sustain-phase', {
   parent: Turn,

@@ -5,7 +5,6 @@ import { RichTextJson, RichTextJsonSchema } from '@bessemer/cornerstone/rich-tex
 import { Brand } from '@bessemer/cornerstone/brand'
 
 export const RulesetEntityType = {
-  ActionClass: 'action-class',
   TraitTag: 'trait-tag',
   AbilityTag: 'ability-tag',
   ActionTag: 'action-tag',

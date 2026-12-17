@@ -25,7 +25,8 @@ import {
   WisdomAncestryBoost,
 } from '@simulacrum/ruleset-pf2e/attribute-boost'
 import { TrainedArcana, TrainedNature } from '@simulacrum/ruleset-pf2e/skill'
-import { SingleAction } from '@simulacrum/ruleset-pf2e/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-pf2e/action-economy'
 import { Darkvision, ElfHeritage, LowLightVision } from '@simulacrum/ruleset-pf2e/ancestry/ancestry-common'
 import { AiuvarinHeritage } from '@simulacrum/ruleset-pf2e/ancestry/versatile-heritage'
 import { AdditionalLore } from '@simulacrum/ruleset-pf2e/feat/skill-feat'
@@ -258,9 +259,10 @@ export const ElfStepAction = Abilities.defineAbility('ancestry/elf/elf-step/acti
     {
       name: 'Elf Step',
       description: 'You move in a graceful dance, and even your steps are broad. You [Step](content:playing-the-game/step) 5 feet twice.',
-      action: SingleAction,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const AllElfEntities = [

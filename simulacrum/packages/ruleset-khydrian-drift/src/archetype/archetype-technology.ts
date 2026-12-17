@@ -4,7 +4,8 @@ import { AreaShape } from '@simulacrum/ruleset/targeting'
 import { Burning, Primed, Stunned } from '@simulacrum/ruleset-khydrian-drift/condition'
 import { Mechanical } from '@simulacrum/ruleset-khydrian-drift/creature-type'
 import { Acid, Electric, Fire } from '@simulacrum/ruleset-khydrian-drift/damage-type'
-import * as ActionClasses from '@simulacrum/ruleset-khydrian-drift/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-khydrian-drift/action-economy'
 import { Allied, Primary } from '@simulacrum/ruleset-khydrian-drift/tag'
 import { GeneralLoadoutSlot, LargeTechHardpoint, MediumTechHardpoint, SmallTechHardpoint } from '@simulacrum/ruleset-khydrian-drift/loadout'
 import { Omnitool } from '@simulacrum/ruleset-khydrian-drift/tech-hardpoint'
@@ -55,8 +56,11 @@ export const LivingBomb = Abilities.defineAbility('technology/living-bomb', {
   prerequisites: [Traits.traitPrerequisite(FutureWarfare), Abilities.abilityPrerequisite(Omnitool)],
   actions: [
     {
-      action: ActionClasses.MajorAction,
-      costs: [{ cost: StaminaCost.Medium, resource: Stamina }],
+      action: ActionClass.Action,
+      costs: [
+        { cost: 1, resource: ActionEconomy.MajorActions },
+        { cost: StaminaCost.Medium, resource: Stamina },
+      ],
       targeting: { target: { range: RangeBand.Medium, count: 1 } },
       potency: IntelligencePotency,
       test: {
@@ -67,7 +71,7 @@ export const LivingBomb = Abilities.defineAbility('technology/living-bomb', {
     },
     {
       name: 'Detonation',
-      action: ActionClasses.FreeAction,
+      action: ActionClass.Free,
       annotation: 'When Living Bomb ends on a Primed creature',
       targeting: { area: { range: 0, count: 1, area: { type: AreaShape.Sphere, radius: 3 } } },
       potency: IntelligencePotency,
@@ -90,8 +94,11 @@ export const AcidSplash = Abilities.defineAbility('technology/acid-splash', {
   prerequisites: [Traits.traitPrerequisite(FutureWarfare), Abilities.abilityPrerequisite(Omnitool)],
   actions: [
     {
-      action: ActionClasses.MajorAction,
-      costs: [{ cost: StaminaCost.Medium, resource: Stamina }],
+      action: ActionClass.Action,
+      costs: [
+        { cost: 1, resource: ActionEconomy.MajorActions },
+        { cost: StaminaCost.Medium, resource: Stamina },
+      ],
       targeting: { target: { range: RangeBand.Medium, count: 1 } },
       potency: IntelligencePotency,
       test: {
@@ -112,8 +119,11 @@ export const Cauterize = Abilities.defineAbility('technology/cauterize', {
   prerequisites: [Traits.traitPrerequisite(FutureWarfare), Abilities.abilityPrerequisite(Omnitool)],
   actions: [
     {
-      action: ActionClasses.MinorAction,
-      costs: [{ cost: StaminaCost.Medium, resource: Stamina }],
+      action: ActionClass.Action,
+      costs: [
+        { cost: 1, resource: ActionEconomy.MinorActions },
+        { cost: StaminaCost.Medium, resource: Stamina },
+      ],
       targeting: { target: { range: RangeBand.Touch, count: 1, filter: { tags: [Allied] } } },
       effects: [
         ActionEffects.damage(RandomExpressions.dice(2, 6), Fire),
@@ -129,8 +139,11 @@ export const Combustion = Abilities.defineAbility('technology/combustion', {
   prerequisites: [Traits.traitPrerequisite(FutureWarfare), Abilities.abilityPrerequisite(Omnitool)],
   actions: [
     {
-      action: ActionClasses.MinorAction,
-      costs: [{ cost: StaminaCost.Medium, resource: Stamina }],
+      action: ActionClass.Action,
+      costs: [
+        { cost: 1, resource: ActionEconomy.MinorActions },
+        { cost: StaminaCost.Medium, resource: Stamina },
+      ],
       targeting: { target: { range: RangeBand.Medium, count: 1, filter: { tags: [Primed, Burning] } } },
       effects: [
         ActionEffects.descriptive(
@@ -147,8 +160,11 @@ export const GoutOfFlame = Abilities.defineAbility('technology/gout-of-flame', {
   prerequisites: [Traits.traitPrerequisite(FutureWarfare), Abilities.abilityPrerequisite(Omnitool)],
   actions: [
     {
-      action: ActionClasses.MajorAction,
-      costs: [{ cost: StaminaCost.Medium, resource: Stamina }],
+      action: ActionClass.Action,
+      costs: [
+        { cost: 1, resource: ActionEconomy.MajorActions },
+        { cost: StaminaCost.Medium, resource: Stamina },
+      ],
       targeting: { area: { range: 0, count: 1, area: { type: AreaShape.Cone, length: 3 } } },
       potency: IntelligencePotency,
       test: {
@@ -167,8 +183,11 @@ export const Overload = Abilities.defineAbility('technology/overload', {
   prerequisites: [Traits.traitPrerequisite(FutureWarfare), Abilities.abilityPrerequisite(Omnitool)],
   actions: [
     {
-      action: ActionClasses.MajorAction,
-      costs: [{ cost: StaminaCost.Medium, resource: Stamina }],
+      action: ActionClass.Action,
+      costs: [
+        { cost: 1, resource: ActionEconomy.MajorActions },
+        { cost: StaminaCost.Medium, resource: Stamina },
+      ],
       targeting: { target: { range: RangeBand.Medium, count: 1 } },
       potency: IntelligencePotency,
       test: {
@@ -179,8 +198,11 @@ export const Overload = Abilities.defineAbility('technology/overload', {
     },
     {
       name: 'Mechanical Overload',
-      action: ActionClasses.MajorAction,
-      costs: [{ cost: StaminaCost.Medium, resource: Stamina }],
+      action: ActionClass.Action,
+      costs: [
+        { cost: 1, resource: ActionEconomy.MajorActions },
+        { cost: StaminaCost.Medium, resource: Stamina },
+      ],
       targeting: { target: { range: RangeBand.Medium, count: 1, filter: { tags: [Mechanical] } } },
       potency: IntelligencePotency,
       test: {
@@ -199,8 +221,11 @@ export const ChainLightning = Abilities.defineAbility('technology/chain-lightnin
   actions: [
     {
       description: 'The lightning strikes the first target, then arcs to up to three other creatures near it.',
-      action: ActionClasses.MajorAction,
-      costs: [{ cost: StaminaCost.VeryHigh, resource: Stamina }],
+      action: ActionClass.Action,
+      costs: [
+        { cost: 1, resource: ActionEconomy.MajorActions },
+        { cost: StaminaCost.VeryHigh, resource: Stamina },
+      ],
       targeting: {
         first: { range: RangeBand.Long, count: 1 },
         arc: { from: 'first', range: RangeBand.Medium, count: 3 },
@@ -222,8 +247,11 @@ export const Incinerate = Abilities.defineAbility('technology/incinerate', {
   prerequisites: [Traits.traitPrerequisite(FutureWarfare), Abilities.abilityPrerequisite(Omnitool)],
   actions: [
     {
-      action: ActionClasses.MajorAction,
-      costs: [{ cost: StaminaCost.Medium, resource: Stamina }],
+      action: ActionClass.Action,
+      costs: [
+        { cost: 1, resource: ActionEconomy.MajorActions },
+        { cost: StaminaCost.Medium, resource: Stamina },
+      ],
       targeting: { target: { range: RangeBand.Medium, count: 1 } },
       potency: IntelligencePotency,
       test: {
@@ -280,8 +308,11 @@ export const ScorchingRay = Abilities.defineAbility('technology/scorching-ray', 
   actions: [
     {
       description: 'You fire three rays. They can strike the same target or different ones, and you make a separate attack for each ray.',
-      action: ActionClasses.MajorAction,
-      costs: [{ cost: StaminaCost.High, resource: Stamina }],
+      action: ActionClass.Action,
+      costs: [
+        { cost: 1, resource: ActionEconomy.MajorActions },
+        { cost: StaminaCost.High, resource: Stamina },
+      ],
       targeting: { target: { range: RangeBand.Long, count: 3 } },
       potency: IntelligencePotency,
       test: {
@@ -299,8 +330,11 @@ export const LightningRail = Abilities.defineAbility('technology/lightning-rail'
   prerequisites: [Traits.traitPrerequisite(FutureWarfare), Abilities.abilityPrerequisite(Omnitool)],
   actions: [
     {
-      action: ActionClasses.MajorAction,
-      costs: [{ cost: StaminaCost.High, resource: Stamina }],
+      action: ActionClass.Action,
+      costs: [
+        { cost: 1, resource: ActionEconomy.MajorActions },
+        { cost: StaminaCost.High, resource: Stamina },
+      ],
       targeting: { area: { range: 0, count: 1, area: { type: AreaShape.Line, length: 20, width: 1 } } },
       potency: IntelligencePotency,
       test: {

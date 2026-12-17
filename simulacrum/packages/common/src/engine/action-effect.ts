@@ -4,13 +4,13 @@ import { AbilityAction } from '@simulacrum/ruleset/ability'
 import { Duration } from '@simulacrum/ruleset/duration'
 import { ModifyActionEffectCharacterEffect } from '@simulacrum/ruleset/character-effect'
 import { Arrays, Objects } from '@bessemer/cornerstone'
-import { Ability, AbilityValue } from '@simulacrum/common/engine/ability'
+import { Ability, AbilityValue, ActionValue } from '@simulacrum/common/engine/ability'
 import * as Attributes from '@simulacrum/common/engine/attribute'
 import { Attribute, AttributeValue, Modifier } from '@simulacrum/common/engine/attribute'
 import * as Tags from '@simulacrum/common/engine/tag'
-import { CharacterSheet } from '@simulacrum/common/engine/character/character'
+import { CreatureSheet } from '@simulacrum/common/engine/creature'
 import { Ruleset } from '@simulacrum/common/engine/ruleset'
-import { Abilities, CharacterEffects, Characteristics, Characters, Damage, Rulesets } from '@simulacrum/common/engine/engine'
+import { Abilities, CharacterEffects, Characteristics, Damage, Rulesets } from '@simulacrum/common/engine/engine'
 import { Expression, ExpressionBuilders, ExpressionContext, Expressions, RandomExpressions } from '@bessemer/cornerstone/expression'
 import { ExpressionEvaluator } from '@bessemer/cornerstone/expression/expression-evaluator'
 
@@ -28,16 +28,17 @@ const getAmount = (effect: ActionEffect): ActionAmount | null => {
   return effect.type === ActionEffectType.Healing ? effect.healing : getDamage(effect)
 }
 
-export const matchesFilter = (filter: ActionEffectFilter, effect: ActionEffect, ability: Ability): boolean => {
+/** ability is null for a creature's own actions, which no ability filter matches. */
+export const matchesFilter = (filter: ActionEffectFilter, effect: ActionEffect, ability: Ability | null): boolean => {
   if (!filter.effectTypes.includes(effect.type)) {
     return false
   }
 
-  if (!Arrays.isEmpty(filter.abilities) && !filter.abilities.includes(ability.id)) {
+  if (!Arrays.isEmpty(filter.abilities) && (Objects.isNil(ability) || !filter.abilities.includes(ability.id))) {
     return false
   }
 
-  if (!Tags.matchesFilter(filter.abilityTags, ability.tags)) {
+  if (!Tags.matchesFilter(filter.abilityTags, ability?.tags ?? [])) {
     return false
   }
 
@@ -74,8 +75,8 @@ export const StrongestActionEffectExpression = ExpressionBuilders.expression({
   },
 })
 
-const getPotency = (action: AbilityAction, character: CharacterSheet, ruleset: Ruleset): number => {
-  return Objects.isNil(action.potency) ? 0 : Characteristics.getCharacteristicValue(character, Rulesets.getEntityById(action.potency, ruleset)).value
+const getPotency = (action: AbilityAction, creature: CreatureSheet, ruleset: Ruleset): number => {
+  return Objects.isNil(action.potency) ? 0 : Characteristics.getCharacteristicValue(creature, Rulesets.getEntityById(action.potency, ruleset)).value
 }
 
 const buildAttribute = (effect: ActionEffect): Attribute<ActionEffect> => {
@@ -98,28 +99,42 @@ export const evaluateActionEffect = (
   })
 }
 
+/** Evaluates actions against the creature using them; ability is the one they belong to, null for a creature's own actions. */
+export const evaluateActions = (
+  actions: Array<AbilityAction>,
+  ability: Ability | null,
+  effects: Array<ModifyActionEffectCharacterEffect>,
+  creature: CreatureSheet,
+  context: ExpressionContext,
+  evaluator: ExpressionEvaluator,
+  ruleset: Ruleset
+): Array<ActionValue> => {
+  return actions.map((action) => {
+    const potency = getPotency(action, creature, ruleset)
+    const optimizer = Expressions.createEvaluator(Damage.buildPotencyContext(context, potency), [StrongestActionEffectExpression])
+    return Abilities.mapAction(
+      action,
+      (effect) => {
+        const modifiers = effects.filter((it) => matchesFilter(it.filter, effect, ability)).map(CharacterEffects.sourceModifier)
+        return evaluateActionEffect(effect, modifiers, evaluator, optimizer)
+      },
+      () => potency
+    )
+  })
+}
+
 export const evaluateAbility = (
   ability: AttributeValue<Ability>,
   effects: Array<ModifyActionEffectCharacterEffect>,
-  character: CharacterSheet,
+  creature: CreatureSheet,
+  context: ExpressionContext,
   evaluator: ExpressionEvaluator,
   ruleset: Ruleset
 ): AbilityValue => {
-  const context = Characters.buildExpressionContext(character, ruleset)
-  const potencies = new Map(ability.value.actions.map((action) => [action, getPotency(action, character, ruleset)]))
-  const optimizers = new Map(
-    ability.value.actions.map((action) => [
-      action,
-      Expressions.createEvaluator(Damage.buildPotencyContext(context, potencies.get(action)!), [StrongestActionEffectExpression]),
-    ])
-  )
-
-  return Abilities.mapActionEffects(
-    ability,
-    (effect, action) => {
-      const modifiers = effects.filter((it) => matchesFilter(it.filter, effect, ability.value)).map(CharacterEffects.sourceModifier)
-      return evaluateActionEffect(effect, modifiers, evaluator, optimizers.get(action)!)
-    },
-    (action) => potencies.get(action)!
-  )
+  return {
+    ...ability.value,
+    actions: evaluateActions(ability.value.actions, ability.value, effects, creature, context, evaluator, ruleset),
+    activeModifiers: ability.activeModifiers,
+    inactiveModifiers: ability.inactiveModifiers,
+  }
 }

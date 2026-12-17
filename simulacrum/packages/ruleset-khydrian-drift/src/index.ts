@@ -54,7 +54,7 @@ import { CombatContent } from '@simulacrum/ruleset-khydrian-drift/content/conten
 import { AllConditions } from '@simulacrum/ruleset-khydrian-drift/condition'
 import { AllDamageTypes } from '@simulacrum/ruleset-khydrian-drift/damage-type'
 import { AllCreatureTypes } from '@simulacrum/ruleset-khydrian-drift/creature-type'
-import { AllActionClasses } from '@simulacrum/ruleset-khydrian-drift/action-class'
+import { AllActionPools } from '@simulacrum/ruleset-khydrian-drift/action-economy'
 import {
   SelectAttributeIncrease,
   SelectClassOption,
@@ -147,7 +147,7 @@ export const KhydrianDrift: Ruleset = {
     ActionSurge,
     TacticPoints,
     Stamina,
-    ...AllActionClasses,
+    ...AllActionPools,
     ...AllConditions,
     ...AllDamageTypes,
     ...AllCreatureTypes,

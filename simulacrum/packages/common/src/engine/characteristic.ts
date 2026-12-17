@@ -1,12 +1,15 @@
 export * from '@simulacrum/ruleset/characteristic'
-import { Characteristic, CharacteristicGroup } from '@simulacrum/ruleset/characteristic'
+import { Characteristic, CharacteristicGroup, CharacteristicReference } from '@simulacrum/ruleset/characteristic'
+import { Expressions } from '@bessemer/cornerstone/expression'
+import { UnknownRecord } from 'type-fest'
 import { Ruleset } from '@simulacrum/common/engine/ruleset'
 import * as Rulesets from '@simulacrum/common/engine/ruleset'
 import { RulesetEntities } from '@simulacrum/ruleset'
 import { Attribute, AttributeValue, Modifier } from '@simulacrum/common/engine/attribute'
 import { Attributes, CharacterEffects } from '@simulacrum/common/engine/engine'
 import { CharacterEffect } from '@simulacrum/common/engine/character-effect'
-import { CharacterInitialValues, CharacterSheet } from '@simulacrum/common/engine/character/character'
+import { CharacterInitialValues } from '@simulacrum/common/engine/character/character'
+import { CreatureSheet } from '@simulacrum/common/engine/creature'
 import { ExpressionEvaluator } from '@bessemer/cornerstone/expression/expression-evaluator'
 import { Assertions, Maths, ObjectPaths, Objects } from '@bessemer/cornerstone'
 
@@ -56,8 +59,24 @@ export const evaluateCharacteristic = (
   return { ...characteristic, ...attributeValue }
 }
 
-export const getCharacteristicValue = (character: CharacterSheet, characteristic: Characteristic): CharacteristicValue => {
-  const value = character.characteristics[characteristic.id]
-  Assertions.assertPresent(value, () => `Character has no value for characteristic [${characteristic.id}]`)
+export const evaluateCharacteristics = (
+  characteristics: Array<Characteristic>,
+  initialValues: CharacterInitialValues,
+  effects: Array<CharacterEffect>,
+  evaluator: ExpressionEvaluator
+): Record<CharacteristicReference, CharacteristicValue> => {
+  return Object.fromEntries(characteristics.map((it) => [it.id, evaluateCharacteristic(it, initialValues, effects, evaluator)]))
+}
+
+export const getCharacteristicValue = (creature: Pick<CreatureSheet, 'characteristics'>, characteristic: Characteristic): CharacteristicValue => {
+  const value = creature.characteristics[characteristic.id]
+  Assertions.assertPresent(value, () => `Creature has no value for characteristic [${characteristic.id}]`)
   return value
+}
+
+/** One expression variable per characteristic, holding its current value. */
+export const getCharacteristicVariables = (creature: Pick<CreatureSheet, 'characteristics'>, ruleset: Ruleset): UnknownRecord => {
+  return Objects.deepMergeAll(
+    getCharacteristics(ruleset).map((it) => Expressions.buildVariable(it.variable, creature.characteristics[it.id]?.value ?? 0))
+  )
 }

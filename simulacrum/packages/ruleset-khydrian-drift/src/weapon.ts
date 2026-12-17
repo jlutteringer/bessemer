@@ -1,7 +1,8 @@
 import { Abilities, ActionEffects, Tags } from '@simulacrum/ruleset'
 import { NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
 import { Potency } from '@simulacrum/ruleset/damage'
-import * as ActionClasses from '@simulacrum/ruleset-khydrian-drift/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-khydrian-drift/action-economy'
 import { WeaponLoadout } from '@simulacrum/ruleset-khydrian-drift/loadout'
 import { Ballistic, Physical } from '@simulacrum/ruleset-khydrian-drift/damage-type'
 import {
@@ -37,7 +38,7 @@ export const Handgun = Abilities.defineAbility('weapon/handgun', {
   actions: [
     {
       name: 'Attack with Handgun',
-      action: ActionClasses.MajorAction,
+      action: ActionClass.Action,
       targeting: { target: { range: RangeBand.Medium, count: 1 } },
       potency: AgilityPotency,
       test: {
@@ -47,6 +48,7 @@ export const Handgun = Abilities.defineAbility('weapon/handgun', {
       },
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
 })
 
 export const Dagger = Abilities.defineAbility('weapon/dagger', {
@@ -56,7 +58,7 @@ export const Dagger = Abilities.defineAbility('weapon/dagger', {
   actions: [
     {
       name: 'Attack with Dagger',
-      action: ActionClasses.MajorAction,
+      action: ActionClass.Action,
       targeting: { target: { range: RangeBand.Touch, count: 1 } },
       potency: BrawnPotency,
       test: {
@@ -66,6 +68,7 @@ export const Dagger = Abilities.defineAbility('weapon/dagger', {
       },
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
 })
 
 export const SubmachineGun = Abilities.defineAbility('weapon/submachine-gun', {
@@ -75,7 +78,7 @@ export const SubmachineGun = Abilities.defineAbility('weapon/submachine-gun', {
   actions: [
     {
       name: 'Attack with Submachine Gun',
-      action: ActionClasses.MajorAction,
+      action: ActionClass.Action,
       targeting: { target: { range: RangeBand.Medium, count: 1 } },
       potency: AgilityPotency,
       test: {
@@ -85,6 +88,7 @@ export const SubmachineGun = Abilities.defineAbility('weapon/submachine-gun', {
       },
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
 })
 
 export const HandCannon = Abilities.defineAbility('weapon/hand-cannon', {
@@ -94,7 +98,7 @@ export const HandCannon = Abilities.defineAbility('weapon/hand-cannon', {
   actions: [
     {
       name: 'Attack with Hand Cannon',
-      action: ActionClasses.MajorAction,
+      action: ActionClass.Action,
       targeting: { target: { range: RangeBand.Short, count: 1 } },
       potency: AgilityPotency,
       test: {
@@ -104,6 +108,7 @@ export const HandCannon = Abilities.defineAbility('weapon/hand-cannon', {
       },
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
 })
 
 export const Carbine = Abilities.defineAbility('weapon/carbine', {
@@ -113,7 +118,7 @@ export const Carbine = Abilities.defineAbility('weapon/carbine', {
   actions: [
     {
       name: 'Attack with Carbine',
-      action: ActionClasses.MajorAction,
+      action: ActionClass.Action,
       targeting: { target: { range: RangeBand.Long, count: 1 } },
       potency: AgilityPotency,
       test: {
@@ -123,6 +128,7 @@ export const Carbine = Abilities.defineAbility('weapon/carbine', {
       },
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
 })
 
 export const Shotgun = Abilities.defineAbility('weapon/shotgun', {
@@ -132,7 +138,7 @@ export const Shotgun = Abilities.defineAbility('weapon/shotgun', {
   actions: [
     {
       name: 'Attack with Shotgun',
-      action: ActionClasses.MajorAction,
+      action: ActionClass.Action,
       targeting: { target: { range: RangeBand.Short, count: 1 } },
       potency: AgilityPotency,
       test: {
@@ -142,6 +148,7 @@ export const Shotgun = Abilities.defineAbility('weapon/shotgun', {
       },
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
 })
 
 export const SniperRifle = Abilities.defineAbility('weapon/sniper-rifle', {
@@ -152,7 +159,7 @@ export const SniperRifle = Abilities.defineAbility('weapon/sniper-rifle', {
     {
       name: 'Attack with Sniper Rifle',
       description: 'You have disadvantage when attacking targets within Medium range.',
-      action: ActionClasses.MajorAction,
+      action: ActionClass.Action,
       targeting: { target: { range: RangeBand.Extreme, count: 1 } },
       potency: AgilityPotency,
       test: {
@@ -162,6 +169,7 @@ export const SniperRifle = Abilities.defineAbility('weapon/sniper-rifle', {
       },
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
 })
 
 export const Bow = Abilities.defineAbility('weapon/bow', {
@@ -171,7 +179,7 @@ export const Bow = Abilities.defineAbility('weapon/bow', {
   actions: [
     {
       name: 'Attack with Bow',
-      action: ActionClasses.MajorAction,
+      action: ActionClass.Action,
       targeting: { target: { range: RangeBand.Long, count: 1 } },
       potency: AgilityPotency,
       test: {
@@ -181,6 +189,7 @@ export const Bow = Abilities.defineAbility('weapon/bow', {
       },
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
 })
 
 export const WeaponTags = [Weapon, OneHanded, TwoHanded, DualWield]

@@ -1,7 +1,8 @@
 import { Abilities, Attributes, CharacterEffects, Traits } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
 import { ResourcePool } from '@simulacrum/ruleset/resource-pool'
-import * as ActionClasses from '@simulacrum/ruleset-pf2e/action-class'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-pf2e/action-economy'
 import { ClassFeat, Feat, FeatLevel1, FeatLevel2, FeatLevel4, FeatLevel6, FeatLevel8, FeatLevel10, WizardFeat } from '@simulacrum/ruleset-pf2e/tag'
 import { ExpertDeception, TrainedArcana } from '@simulacrum/ruleset-pf2e/skill'
 import { FocusPoints } from '@simulacrum/ruleset-pf2e/spellcasting'
@@ -54,9 +55,10 @@ export const EnergyAblationAction = Abilities.defineAbility('feat/energy-ablatio
       name: 'Energy Ablation',
       description:
         'As you direct destructive energy at a foe, you can divert some of its power into a protective barrier that shields you from harm. If your next action is to [Cast a Spell](content:spells/cast-a-spell) that deals at least one type of energy damage (acid, cold, electricity, fire, force, sonic, vitality, or void), you gain resistance to an energy damage type of your choice equal to the spell’s rank. The resistance lasts until the end of your next turn. You get the resistance regardless of whether or not your spell dealt damage.',
-      action: ActionClasses.SingleAction,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const NonlethalSpell = Traits.defineTrait('feat/nonlethal-spell', {
@@ -77,9 +79,10 @@ export const NonlethalSpellAction = Abilities.defineAbility('feat/nonlethal-spel
       name: 'Nonlethal Spell',
       description:
         "You can alter offensive spells to be less deadly. If your next action is to [Cast a Spell](content:spells/cast-a-spell) that deals damage and doesn't have the death or void trait, that spell gains the [nonlethal](content:traits/nonlethal) trait.",
-      action: ActionClasses.SingleAction,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const BespellStrikes = Traits.defineTrait('feat/bespell-strikes', {
@@ -100,7 +103,7 @@ export const BespellStrikesAction = Abilities.defineAbility('feat/bespell-strike
       name: 'Bespell Strikes',
       description:
         '**Frequency** once per turn\n\n**Requirements** Your most recent action was to cast a non-cantrip spell\n\nYou siphon spell energy into one weapon you’re wielding, or into one of your unarmed attacks, such as a fist. Until the end of your turn, the weapon or unarmed attack deals an extra 1d6 force damage and gains the associated trait (see below) if it didn’t have it already. If the spell dealt a different type of damage, the [Strike](content:playing-the-game/strike) deals this type of damage instead (or one type of your choice if the spell could deal multiple types of damage).\n\n**Oracle**: Your strike gains the [divine](content:traits/divine) trait.\n\n**Sorcerer:** Your strike gains the trait of your bloodline’s magical tradition.\n\n**Wizard**: Your strike gains the [arcane](content:traits/arcane) trait.',
-      action: ActionClasses.FreeAction,
+      action: ActionClass.Free,
     },
   ],
 })
@@ -124,9 +127,10 @@ export const CallWizardlyToolsAction = Abilities.defineAbility('feat/call-wizard
       name: 'Call Wizardly Tools',
       description:
         '**Prerequisites** [arcane bond](trait:wizard)\n\nYou’re mystically connected to your wizardly tools, ensuring you can always find them when you’ve misplaced them. You teleport your bonded item or spellbook to you. It arrives in your hand if you have a free hand or at your feet if you don’t. The item must be within 1 mile and have 1 Bulk or less.',
-      action: ActionClasses.SingleAction,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const LinkedFocus = Traits.defineTrait('feat/linked-focus', {
@@ -156,9 +160,10 @@ export const SpellProtectionArrayAction = Abilities.defineAbility('feat/spell-pr
       name: 'Spell Protection Array',
       description:
         'You inscribe a circle of arcane runes that dampen enemies’ magic. You create a glowing magic circle in a 5-foot burst within 30 feet. Creatures in the circle gain a +1 status bonus to saving throws against magic. The circle lasts until the end of your next turn, and you can [Sustain](content:playing-the-game/sustain) it, to a maximum duration of 1 minute.',
-      action: ActionClasses.SingleAction,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const ConvincingIllusion = Traits.defineTrait('feat/convincing-illusion', {
@@ -180,9 +185,10 @@ export const ConvincingIllusionAction = Abilities.defineAbility('feat/convincing
       name: 'Convincing Illusion',
       description:
         '**Prerequisites** Expert in [Deception](characteristic:skill/deception)\n\n**Trigger** A creature succeeded, but didn’t critically succeed, at a [Perception](characteristic:perception) check or [Will save](characteristic:will) to disbelieve an illusion from a spell that you cast\n\n**Requirements** You are within 30 feet of the observer and the illusion\n\nYou use your deceptive skills to make your illusions seem even more real. Attempt a Deception check against the target’s Perception DC. If you succeed, the target fails to disbelieve the illusion.',
-      action: ActionClasses.Reaction,
+      action: ActionClass.Reaction,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
 
 export const ExplosiveArrival = Traits.defineTrait('feat/explosive-arrival', {
@@ -203,7 +209,7 @@ export const ExplosiveArrivalAction = Abilities.defineAbility('feat/explosive-ar
       name: 'Explosive Arrival',
       description:
         'Your summoned creature appears in a detonation of arcane runes. If your next action is to [Cast a Spell](content:spells/cast-a-spell) with the summon trait, all creatures in a 10-foot emanation around the creature you summoned take 1d4 fire damage per spell rank. If the creature summoned has the acid, cold, electricity, sonic, or spirit trait, you can deal damage of that type instead.',
-      action: ActionClasses.FreeAction,
+      action: ActionClass.Free,
     },
   ],
 })
@@ -263,9 +269,10 @@ export const BondConservationAction = Abilities.defineAbility('feat/bond-conserv
       name: 'Bond Conservation',
       description:
         '**Prerequisites** [arcane bond](trait:wizard/arcane-bond)\n\n**Requirements** The last action you used was to [Cast a Spell](content:spells/cast-a-spell) enabled by [Drain Bonded Item](ability:wizard/drain-bonded-item)\n\nBy efficiently and carefully manipulating the arcane energies unleashed by your bonded item, you can conserve just enough power to cast another spell, though this second spell is slightly weaker. You gain an extra use of Drain Bonded Item. You can use it to cast a spell 2 or more ranks lower than the previous spell, and must use it before the end of your next turn or you lose it.',
-      action: ActionClasses.SingleAction,
+      action: ActionClass.Action,
     },
   ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const FormRetention = Traits.defineTrait('feat/form-retention', {

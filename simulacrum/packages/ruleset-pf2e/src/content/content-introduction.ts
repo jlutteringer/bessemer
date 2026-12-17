@@ -1,5 +1,5 @@
 import { Content } from '@simulacrum/ruleset'
-import * as ActionClasses from '@simulacrum/ruleset-pf2e/action-class'
+import * as ActionEconomy from '@simulacrum/ruleset-pf2e/action-economy'
 import * as Characteristic from '@simulacrum/ruleset-pf2e/characteristic'
 
 export const IntroductionSection = Content.defineSection('introduction', {
@@ -550,19 +550,7 @@ export const ActivitiesSection = Content.defineSection('introduction/activities'
   },
 })
 
-export const SingleActionSection = Content.linkEntity(UnderstandingActionsSection, ActionClasses.SingleAction)
-
-export const TwoActionsSection = Content.linkEntity(UnderstandingActionsSection, ActionClasses.TwoActions)
-
-export const ThreeActionsSection = Content.linkEntity(UnderstandingActionsSection, ActionClasses.ThreeActions)
-
-export const VariableActionsSection = Content.linkEntity(UnderstandingActionsSection, ActionClasses.VariableActions)
-
-export const FreeActionSection = Content.linkEntity(UnderstandingActionsSection, ActionClasses.FreeAction)
-
-export const ReactionSection = Content.linkEntity(UnderstandingActionsSection, ActionClasses.Reaction)
-
-export const ActivitySection = Content.linkEntity(UnderstandingActionsSection, ActionClasses.Activity)
+export const ActionsSection = Content.linkEntity(UnderstandingActionsSection, ActionEconomy.Actions)
 
 export const ReadingRulesSection = Content.defineSection('introduction/reading-rules', {
   parent: FormatOfRulesSection,
@@ -1057,13 +1045,7 @@ export const IntroductionContent = [
   ReactionsSection,
   FreeActionsSection,
   ActivitiesSection,
-  SingleActionSection,
-  TwoActionsSection,
-  ThreeActionsSection,
-  VariableActionsSection,
-  FreeActionSection,
-  ReactionSection,
-  ActivitySection,
+  ActionsSection,
   ReadingRulesSection,
   CharacterCreationSection,
   Step1CreateAConceptSection,
