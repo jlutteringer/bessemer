@@ -1,4 +1,4 @@
-import { Abilities, Tags, Attributes, CharacterOptions, CharacterEffects, Traits, CharacterValues } from '@simulacrum/ruleset'
+import { Abilities, Tags, Attributes, CharacterOptions, CharacterEffects, Traits, CharacterValues, Actions } from '@simulacrum/ruleset'
 import * as SavingThrowProficiencies from '@simulacrum/ruleset-dnd5e/tag/saving-throw-proficiency'
 import { Class } from '@simulacrum/ruleset-dnd5e/tag'
 import { SelectFightingStyle } from '@simulacrum/ruleset-dnd5e/tag/fighting-style'
@@ -82,12 +82,7 @@ export const SecondWind = Abilities.defineAbility('fighter/second-wind', {
     ],
   },
   costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
-  actions: [
-    {
-      name: 'Use Second Wind',
-      action: ActionClass.Action,
-    },
-  ],
+  actions: [Actions.action({ name: 'Use Second Wind', class: ActionClass.Action })],
 })
 
 export const TacticalMind = Traits.defineTrait('fighter/tactical-mind', {
@@ -100,12 +95,12 @@ export const TacticalMind = Traits.defineTrait('fighter/tactical-mind', {
       Attributes.modifier(
         Patches.patch<AbilityPatchProps>({
           actions: Patches.concatenate([
-            {
+            Actions.action({
               name: 'Tactical Mind',
               description: "When you fail an ability check, roll **1d10** and add it to the check. If it still fails, the use isn't expended.",
-              action: ActionClass.Free,
+              class: ActionClass.Free,
               costs: [{ cost: 1 }],
-            },
+            }),
           ]),
         })
       )
@@ -141,11 +136,7 @@ export const ActionSurge = Abilities.defineAbility('fighter/action-surge', {
     ],
   },
   costs: [{ cost: 1 }],
-  actions: [
-    {
-      action: ActionClass.Free,
-    },
-  ],
+  actions: [Actions.action({ class: ActionClass.Free })],
 })
 
 export const FighterSubclass = Tags.defineTraitTag('fighter/subclass', { name: 'Fighter Subclass' })

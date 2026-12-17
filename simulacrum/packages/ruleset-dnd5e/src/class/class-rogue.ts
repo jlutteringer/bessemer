@@ -1,4 +1,4 @@
-import { Abilities, Tags, Attributes, CharacterEffects, RulesetEntities, Traits } from '@simulacrum/ruleset'
+import { Abilities, Tags, Attributes, CharacterEffects, RulesetEntities, Traits, Actions } from '@simulacrum/ruleset'
 import * as SavingThrowProficiencies from '@simulacrum/ruleset-dnd5e/tag/saving-throw-proficiency'
 import { Class, Wizard } from '@simulacrum/ruleset-dnd5e/tag'
 import * as SkillProficiencies from '@simulacrum/ruleset-dnd5e/tag/skill-proficiency'
@@ -93,7 +93,7 @@ export const CunningAction = Abilities.defineAbility('rogue/cunning-action', {
   name: 'Cunning Action',
   prerequisites: [Traits.traitPrerequisite(Level2)],
   effects: [CharacterEffects.descriptive('On your turn, you can take the **Dash**, **Disengage**, or **Hide** action as a Bonus Action.')],
-  actions: [{ name: 'Use Cunning Action', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Use Cunning Action', class: ActionClass.Action })],
   costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
 })
 
@@ -121,7 +121,7 @@ export const SteadyAim = Abilities.defineAbility('rogue/steady-aim', {
       "As a **Bonus Action**, if you haven't moved this turn, you give yourself Advantage on your next attack roll this turn. Your Speed is then 0 until the end of the turn."
     ),
   ],
-  actions: [{ name: 'Use Steady Aim', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Use Steady Aim', class: ActionClass.Action })],
   costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
 })
 
@@ -157,7 +157,7 @@ export const UncannyDodge = Abilities.defineAbility('rogue/uncanny-dodge', {
   name: 'Uncanny Dodge',
   prerequisites: [Traits.traitPrerequisite(Level5)],
   effects: [CharacterEffects.descriptive('When an attacker you can see hits you, you can use your **Reaction** to halve the damage (rounded down).')],
-  actions: [{ name: 'Use Uncanny Dodge', action: ActionClass.Reaction }],
+  actions: [Actions.action({ name: 'Use Uncanny Dodge', class: ActionClass.Reaction })],
   costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
 
@@ -190,7 +190,11 @@ export const MageHandLegerdemain = Traits.defineTrait('rogue/mage-hand-legerdema
             ),
           ]),
           actions: Patches.concatenate([
-            { name: 'Cast Mage Hand (Legerdemain)', action: ActionClass.Action, costs: [{ cost: 1, resource: ActionEconomy.BonusActions }] },
+            Actions.action({
+              name: 'Cast Mage Hand (Legerdemain)',
+              class: ActionClass.Action,
+              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+            }),
           ]),
         })
       )
@@ -265,19 +269,19 @@ export const PsionicPower = Abilities.defineAbility('rogue/psionic-power', {
   },
   costs: [{ cost: 1 }],
   actions: [
-    {
+    Actions.action({
       name: 'Psi-Bolstered Knack',
       description:
         'When you fail an ability check using a skill or tool you are proficient with, roll a die and add it to the check. The die is only spent if the check then succeeds.',
-      action: ActionClass.Free,
-    },
-    {
+      class: ActionClass.Free,
+    }),
+    Actions.action({
       name: 'Psychic Whispers',
       description:
         'As a Magic action, choose up to a number of creatures you can see equal to your Proficiency Bonus and roll a die. For that many hours, you and they can speak telepathically within 1 mile.',
-      action: ActionClass.Action,
+      class: ActionClass.Action,
       costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
-    },
+    }),
   ],
 })
 
@@ -304,8 +308,8 @@ export const PsychicBlades = Abilities.defineAbility('rogue/psychic-blades', {
     ),
   ],
   actions: [
-    { name: 'Attack with a Psychic Blade', action: ActionClass.Action, costs: [{ cost: 1, resource: ActionEconomy.Actions }] },
-    { name: 'Attack with a Second Blade', action: ActionClass.Action, costs: [{ cost: 1, resource: ActionEconomy.BonusActions }] },
+    Actions.action({ name: 'Attack with a Psychic Blade', class: ActionClass.Action, costs: [{ cost: 1, resource: ActionEconomy.Actions }] }),
+    Actions.action({ name: 'Attack with a Second Blade', class: ActionClass.Action, costs: [{ cost: 1, resource: ActionEconomy.BonusActions }] }),
   ],
 })
 
@@ -331,6 +335,6 @@ export const FastHands = Abilities.defineAbility('rogue/fast-hands', {
       'As a **Bonus Action**, you can make a Dexterity (Sleight of Hand) check to pick a lock, disarm a trap, or pick a pocket, or take the Utilize action or the Magic action to use a magic item.'
     ),
   ],
-  actions: [{ name: 'Use Fast Hands', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Use Fast Hands', class: ActionClass.Action })],
   costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
 })

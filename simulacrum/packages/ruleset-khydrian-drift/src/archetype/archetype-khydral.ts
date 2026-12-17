@@ -1,4 +1,4 @@
-import { Abilities, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { Abilities, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import * as ActionEconomy from '@simulacrum/ruleset-khydrian-drift/action-economy'
 import { Primary } from '@simulacrum/ruleset-khydrian-drift/tag'
@@ -35,16 +35,16 @@ export const Fly = Abilities.defineAbility('khydral/fly', {
   loadout: GeneralLoadoutSlot,
   prerequisites: [Traits.traitPrerequisite(KhydralInitiate)],
   actions: [
-    {
+    Actions.action({
       description:
         'For 10 rounds, the target gains a [flight speed](characteristic:flight-speed) equal to its [movement speed](characteristic:movement-speed). If the target is still airborne when the effect ends, it falls.',
-      action: ActionClass.Action,
+      class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.MajorActions },
         { cost: StaminaCost.Medium, resource: Stamina },
       ],
-      targeting: { target: { range: RangeBand.Touch, count: 1 } },
-    },
+      targeting: Actions.select({ range: RangeBand.Touch }),
+    }),
   ],
 })
 
@@ -60,17 +60,17 @@ export const TimeDilation = Abilities.defineAbility('khydral/time-dilation', {
   loadout: GeneralLoadoutSlot,
   prerequisites: [Traits.traitPrerequisite(KhydralAdept)],
   actions: [
-    {
+    Actions.action({
       name: 'Time Dilation',
       description:
         "Choose a friendly creature you can see within 12 squares. For 10 rounds, the target has a pool of Deferred Damage, which starts empty. Whenever the target takes damage, that damage is added to the pool instead.\n\nDuring your Sustain Phase, the target takes damage equal to half the damage in the pool (rounded up), and that amount is removed from the pool. When the effect ends, the target immediately takes all damage remaining in the pool. Damage taken from the pool can't be deferred.",
-      action: ActionClass.Action,
+      class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.MajorActions },
         { cost: StaminaCost.High, resource: Stamina },
       ],
-      targeting: { target: { range: RangeBand.Long, count: 1 } },
-    },
+      targeting: Actions.select({ range: RangeBand.Long }),
+    }),
   ],
 })
 
@@ -86,16 +86,16 @@ export const Rewind = Abilities.defineAbility('khydral/rewind', {
   loadout: GeneralLoadoutSlot,
   prerequisites: [Traits.traitPrerequisite(KhydralMastery)],
   actions: [
-    {
+    Actions.action({
       name: 'Rewind',
       description:
         'When a target you can see within 12 squares is hit by an effect, you can take a Reaction to rewind that effect on the target, undoing it.',
-      action: ActionClass.Reaction,
+      class: ActionClass.Reaction,
       costs: [
         { cost: 1, resource: ActionEconomy.Reactions },
         { cost: StaminaCost.High, resource: Stamina },
       ],
-      targeting: { target: { range: RangeBand.Long, count: 1 } },
-    },
+      targeting: Actions.select({ range: RangeBand.Long }),
+    }),
   ],
 })

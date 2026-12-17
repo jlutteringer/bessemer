@@ -1,4 +1,4 @@
-import { Abilities, Traits } from '@simulacrum/ruleset'
+import { Abilities, Traits, Actions } from '@simulacrum/ruleset'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import * as ActionEconomy from '@simulacrum/ruleset-pf2e/action-economy'
 import { ClassFeat, Feat, FeatLevel1, FeatLevel10, FeatLevel2, FeatLevel4, FeatLevel6, FeatLevel8, RogueFeat } from '@simulacrum/ruleset-pf2e/tag'
@@ -20,12 +20,12 @@ export const NimbleDodgeAction = Abilities.defineAbility('feat/nimble-dodge/acti
   universal: true,
   prerequisites: [Traits.traitPrerequisite(NimbleDodge)],
   actions: [
-    {
+    Actions.action({
       name: 'Nimble Dodge',
       description:
         '**Trigger** A creature targets you with an attack and you can see the attacker\n\n**Requirements** You are not [encumbered](content:conditions/encumbered)\n\nYou deftly dodge out of the way, gaining a +2 circumstance bonus to [AC](characteristic:armor-class) against the triggering attack.',
-      action: ActionClass.Reaction,
-    },
+      class: ActionClass.Reaction,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
@@ -54,12 +54,12 @@ export const PlantEvidenceAction = Abilities.defineAbility('feat/plant-evidence/
   universal: true,
   prerequisites: [Traits.traitPrerequisite(PlantEvidence)],
   actions: [
-    {
+    Actions.action({
       name: 'Plant Evidence',
       description:
         '**Prerequisites** [Pickpocket](trait:feat/pickpocket)\n\nYou can put a single item you’re holding of light or negligible Bulk onto a person without them noticing by succeeding at a [Thievery](characteristic:skill/thievery) check against their [Perception](characteristic:perception) DC. If you have the ruffian racket, you can do this as a free action when you successfully [Shove](content:skills/shove) a target.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -94,12 +94,12 @@ export const TwinFeintAction = Abilities.defineAbility('feat/twin-feint/action',
   universal: true,
   prerequisites: [Traits.traitPrerequisite(TwinFeint)],
   actions: [
-    {
+    Actions.action({
       name: 'Twin Feint',
       description:
         '**Requirements** You are wielding two melee weapons, each in a different hand\n\nYou use an attack with one weapon to distract your foe from a second attack coming at a different angle. Make one [Strike](content:playing-the-game/strike) with each of your two melee weapons, both against the same target. The target is automatically [off-guard](content:conditions/off-guard) against the second attack. Apply your multiple attack penalty to the Strikes normally.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
 })
@@ -119,12 +119,12 @@ export const YoureNextAction = Abilities.defineAbility('feat/youre-next/action',
   universal: true,
   prerequisites: [Traits.traitPrerequisite(YoureNext)],
   actions: [
-    {
+    Actions.action({
       name: "You're Next",
       description:
         '**Prerequisites** Trained in [Intimidation](characteristic:skill/intimidation)\n\n**Trigger** You reduce an enemy to 0 [Hit Points](characteristic:hit-points)\n\nAfter downing a foe, you menace another. Attempt to [Demoralize](content:skills/demoralize) a creature within 60 feet, with a +2 circumstance bonus. If you have legendary proficiency in Intimidation, you can use this as a free action with the same trigger.',
-      action: ActionClass.Reaction,
-    },
+      class: ActionClass.Reaction,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
@@ -153,12 +153,12 @@ export const CleverGambitAction = Abilities.defineAbility('feat/clever-gambit/ac
   universal: true,
   prerequisites: [Traits.traitPrerequisite(CleverGambit)],
   actions: [
-    {
+    Actions.action({
       name: 'Clever Gambit',
       description:
         '**Prerequisites** mastermind racket\n\n**Trigger** Your [Strike](content:playing-the-game/strike) critically hits and deals damage to a creature you’ve identified with [Recall Knowledge](content:skills/recall-knowledge)\n\nYour battle tactics are aided by assessing your foe’s capabilities and range. You [Step](content:playing-the-game/step) or [Stride](content:playing-the-game/stride); this movement doesn’t trigger reactions from the triggering creature.',
-      action: ActionClass.Reaction,
-    },
+      class: ActionClass.Reaction,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
@@ -212,12 +212,12 @@ export const UnderhandedAssaultAction = Abilities.defineAbility('feat/underhande
   universal: true,
   prerequisites: [Traits.traitPrerequisite(UnderhandedAssault)],
   actions: [
-    {
+    Actions.action({
       name: 'Underhanded Assault',
       description:
         '**Prerequisites** Trained in [Stealth](characteristic:skill/stealth)\n\nYou capitalize on the distraction provided by an ally. You [Sneak](content:skills/sneak) up to a foe adjacent to one of your allies. You can roll against the foe you’re Sneaking up on, even if it’s currently observing you, as though you were hidden. You take a –2 penalty on your Stealth check. If your Stealth check against the chosen foe succeeds, you can make a melee [Strike](content:playing-the-game/strike) against that foe at the end of your Sneak.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
 })
@@ -244,12 +244,12 @@ export const HeadStompAction = Abilities.defineAbility('feat/head-stomp/action',
   universal: true,
   prerequisites: [Traits.traitPrerequisite(HeadStomp)],
   actions: [
-    {
+    Actions.action({
       name: 'Head Stomp',
       description:
         'Make an unarmed melee [Strike](content:playing-the-game/strike) against a [prone](content:conditions/prone) target. If it hits, until the end of your next turn the target is [stupefied](content:conditions/stupefied) 1 (or stupefied 2 on a critical hit) and [off-guard](content:conditions/off-guard).',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -268,12 +268,12 @@ export const MugAction = Abilities.defineAbility('feat/mug/action', {
   universal: true,
   prerequisites: [Traits.traitPrerequisite(Mug)],
   actions: [
-    {
+    Actions.action({
       name: 'Mug',
       description:
         'You make a quick attack and rob your foe in the process. Make a melee [Strike](content:playing-the-game/strike) against an adjacent enemy. If you hit and deal sneak attack damage, you can also attempt to [Steal](content:skills/steal) from the target, even if the target is in combat.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
 })
@@ -292,12 +292,12 @@ export const PoisonWeaponAction = Abilities.defineAbility('feat/poison-weapon/ac
   universal: true,
   prerequisites: [Traits.traitPrerequisite(PoisonWeapon)],
   actions: [
-    {
+    Actions.action({
       name: 'Poison Weapon',
       description:
         '**Requirements** You are wielding a weapon.\n\nYou apply a contact poison or injury poison to the required weapon; if you have a free hand, you can [Interact](content:playing-the-game/interact) to draw a poison as part of this action. This poison can be one of the simple injury poisons you can create due to this feat (see Special), or another contact or injury poison you’ve acquired (such as those in GM Core).\n\n**Special** During your daily preparations, you can prepare a number of simple injury poisons equal to your level. These follow the rules for injury poisons (GM Core, page 248), except that they deal 1d4 poison damage with no saving throw. Only you can apply these poisons properly, and they expire the next time you prepare.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -316,12 +316,12 @@ export const PredictableAction = Abilities.defineAbility('feat/predictable/actio
   universal: true,
   prerequisites: [Traits.traitPrerequisite(Predictable)],
   actions: [
-    {
+    Actions.action({
       name: 'Predictable!',
       description:
         "By observing an opponent, you can get a sense of their next move and prepare to counter or resist it. Choose one target and attempt a [Perception](characteristic:perception) check to [Sense Motive](content:playing-the-game/sense-motive) against the foe’s [Deception](characteristic:skill/deception) DC or a hard DC of the foe’s level, whichever is higher.\n\n**Critical Success** You precisely discern the target's strategy, gaining a +2 circumstance bonus to [AC](characteristic:armor-class) against the creature until the start of your next turn and a +2 circumstance bonus to your next saving throw against the creature before the start of your next turn.\n\n**Success** You deduce the gist of the target's strategy; as critical success, except the circumstance bonus is only +1.\n\n**Failure** You fail to discern the target's strategy and gain no benefit.\n\n**Critical Failure** You misinterpret the target's strategy and take a –1 circumstance penalty to AC against the creature until the start of your next turn, and a –1 circumstance penalty to your next saving throw against the creature before the start of your next turn.",
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -340,12 +340,12 @@ export const ReactivePursuitAction = Abilities.defineAbility('feat/reactive-purs
   universal: true,
   prerequisites: [Traits.traitPrerequisite(ReactivePursuit)],
   actions: [
-    {
+    Actions.action({
       name: 'Reactive Pursuit',
       description:
         '**Trigger** An adjacent foe moves away from you, and you can reach at least one space adjacent to the foe with a [Stride](content:playing-the-game/stride) action\n\nYou keep pace with a retreating foe. You Stride, but you must end your movement adjacent to the triggering enemy. Your move does not trigger reactions from the triggering enemy. You can use Reactive Pursuit to Burrow, [Climb](content:skills/climb), Fly, or [Swim](content:skills/swim) instead of Stride if you have the corresponding movement type.',
-      action: ActionClass.Reaction,
-    },
+      class: ActionClass.Reaction,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
@@ -364,12 +364,12 @@ export const SabotageAction = Abilities.defineAbility('feat/sabotage/action', {
   universal: true,
   prerequisites: [Traits.traitPrerequisite(Sabotage)],
   actions: [
-    {
+    Actions.action({
       name: 'Sabotage',
       description:
         '**Requirements** You have a free hand\n\nYou subtly damage others’ equipment. Choose one item that a creature within your reach wields or carries. The item must have moving parts that you could possibly sabotage (a shortbow could be sabotaged, but a longsword could not). Attempt a [Thievery](characteristic:skill/thievery) check against the [Reflex](characteristic:reflex) DC of the creature. Damage dealt by Sabotage can’t take the item below its Broken Threshold.\n\n**Critical Success** You deal damage equal to four times your Thievery proficiency bonus.\n\n**Success** You deal damage equal to double your Thievery proficiency bonus.\n\n**Critical Failure** Temporarily immune to your Sabotage for 1 day.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -388,12 +388,12 @@ export const ScoundrelsSurpriseAction = Abilities.defineAbility('feat/scoundrels
   universal: true,
   prerequisites: [Traits.traitPrerequisite(ScoundrelsSurprise)],
   actions: [
-    {
+    Actions.action({
       name: "Scoundrel's Surprise",
       description:
         'You drop your disguise at the right moment and surprise your target. After you [Impersonate](content:skills/impersonate) someone else using a disguise kit, you can remove your disguise with a dramatic gesture. Any creatures that previously failed to see through your disguise are [off-guard](content:conditions/off-guard) against the next attack you make before the end of your turn.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -429,12 +429,12 @@ export const AnalyzeWeaknessAction = Abilities.defineAbility('feat/analyze-weakn
   universal: true,
   prerequisites: [Traits.traitPrerequisite(AnalyzeWeakness)],
   actions: [
-    {
+    Actions.action({
       name: 'Analyze Weakness',
       description:
         '**Prerequisites** sneak attack 2d6\n\n**Requirements** You have identified a creature with [Recall Knowledge](content:skills/recall-knowledge)\n\nYour knowledge of a creature’s physiology helps you attack with pinpoint accuracy. You carefully study a creature that you’ve identified to scope out particularly weak points in its positioning or physical form. The next time you deal sneak attack damage to the chosen creature with a [Strike](content:playing-the-game/strike) before the end of your turn, add an additional 2d6 precision damage.\n\nAt 11th level, the additional damage becomes 3d6, and at 17th level it becomes 4d6.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -487,12 +487,12 @@ export const ShoveDownAction = Abilities.defineAbility('feat/shove-down/action',
   universal: true,
   prerequisites: [Traits.traitPrerequisite(ShoveDown)],
   actions: [
-    {
+    Actions.action({
       name: 'Shove Down',
       description:
         '**Prerequisites** Trained in [Athletics](characteristic:skill/athletics)\n\n**Requirements** Your last action was a successful [Shove](content:skills/shove)\n\nYou leverage your weight to topple foes that you move. You attempt to [Trip](content:skills/trip) the target, even if the target is no longer in your reach.',
-      action: ActionClass.Free,
-    },
+      class: ActionClass.Free,
+    }),
   ],
 })
 
@@ -518,12 +518,12 @@ export const TwistTheKnifeAction = Abilities.defineAbility('feat/twist-the-knife
   universal: true,
   prerequisites: [Traits.traitPrerequisite(TwistTheKnife)],
   actions: [
-    {
+    Actions.action({
       name: 'Twist The Knife',
       description:
         '**Requirements** Your last action was a melee [Strike](content:playing-the-game/strike) that dealt sneak attack damage to an [off-guard](content:conditions/off-guard) target\n\nAfter stabbing your opponent in a weak spot, you tear the wound open. You deal persistent bleed damage to the target equal to your number of sneak attack damage dice.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -543,12 +543,12 @@ export const WatchYourBackAction = Abilities.defineAbility('feat/watch-your-back
   universal: true,
   prerequisites: [Traits.traitPrerequisite(WatchYourBack)],
   actions: [
-    {
+    Actions.action({
       name: 'Watch Your Back',
       description:
         '**Prerequisites** Trained in [Intimidation](characteristic:skill/intimidation)\n\nYou menace the target, stoking their fears and drawing their attention. Attempt an Intimidation check against the [Will DC](characteristic:will) of a target within 30 feet. If you succeed, for 1 minute, that target gains a +2 status bonus to [Perception](characteristic:perception) checks against you, but it takes a –2 status penalty to Will saves against fear effects.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -567,12 +567,12 @@ export const BullseyeAction = Abilities.defineAbility('feat/bullseye/action', {
   universal: true,
   prerequisites: [Traits.traitPrerequisite(Bullseye)],
   actions: [
-    {
+    Actions.action({
       name: 'Bullseye',
       description:
         'You carefully take aim to avoid your foe’s concealment and cover. On your next [Strike](content:playing-the-game/strike) with a thrown weapon before the end of your turn, you gain a +1 circumstance bonus to your attack roll and ignore your target’s concealed condition, as well as the target’s lesser cover or standard cover; if the target had greater cover, they instead have only standard cover against the Strike.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -591,12 +591,12 @@ export const DelayTrapAction = Abilities.defineAbility('feat/delay-trap/action',
   universal: true,
   prerequisites: [Traits.traitPrerequisite(DelayTrap)],
   actions: [
-    {
+    Actions.action({
       name: 'Delay Trap',
       description:
         "**Trigger** A trap within your reach is triggered\n\nYou try to jam the workings of a trap to delay its effects. Attempt a [Thievery](characteristic:skill/thievery) check to [Disable a Device](content:skills/disable-a-device) on the trap with the following results instead of the normal ones for the action.\n\n**Critical Success** You either prevent the trap from being triggered or delay the activation until the start or end of your next turn.\n\n**Success** As above, but the GM chooses whichever is worse for you.\n\n**Failure** No effect.\n\n**Critical Failure** You're [off-guard](content:conditions/off-guard) until the start of your next turn.",
-      action: ActionClass.Reaction,
-    },
+      class: ActionClass.Reaction,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
@@ -641,12 +641,12 @@ export const OpportuneBackstabAction = Abilities.defineAbility('feat/opportune-b
   universal: true,
   prerequisites: [Traits.traitPrerequisite(OpportuneBackstab)],
   actions: [
-    {
+    Actions.action({
       name: 'Opportune Backstab',
       description:
         '**Trigger** A creature within your melee reach is hit by a melee attack from one of your allies\n\nWhen your enemy is hit by your ally, you capitalize upon the distraction. Make a [Strike](content:playing-the-game/strike) against the triggering creature.',
-      action: ActionClass.Reaction,
-    },
+      class: ActionClass.Reaction,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
@@ -673,12 +673,12 @@ export const RicochetStanceRogueAction = Abilities.defineAbility('feat/ricochet-
   universal: true,
   prerequisites: [Traits.traitPrerequisite(RicochetStanceRogue)],
   actions: [
-    {
+    Actions.action({
       name: 'Ricochet Stance',
       description:
         'You adopt a stance to rebound your thrown weapons toward you. While you are in this stance, any thrown weapons you use as part of a ranged [Strike](content:playing-the-game/strike) to deal bludgeoning or slashing damage immediately return to your hand, enabling you to use them for additional Strikes. You must be within the weapon’s listed range increment and have a hand free to catch the weapon. If you make a ranged Strike with a thrown weapon outside of its listed range increment, it instead flies back toward you a number of feet equal to its listed range increment and then falls to the ground.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -697,12 +697,12 @@ export const SidestepAction = Abilities.defineAbility('feat/sidestep/action', {
   universal: true,
   prerequisites: [Traits.traitPrerequisite(Sidestep)],
   actions: [
-    {
+    Actions.action({
       name: 'Sidestep',
       description:
         "**Trigger** The attack roll for a [Strike](content:playing-the-game/strike) targeting you fails or critically fails\n\nYou deftly step aside and gently redirect an attack. You redirect the triggering attack to a creature of your choice that is adjacent to you and within the attack's reach or maximum range. The attacker rerolls the Strike’s attack roll against the new target.",
-      action: ActionClass.Reaction,
-    },
+      class: ActionClass.Reaction,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
@@ -729,12 +729,12 @@ export const SwipeSouvenirAction = Abilities.defineAbility('feat/swipe-souvenir/
   universal: true,
   prerequisites: [Traits.traitPrerequisite(SwipeSouvenir)],
   actions: [
-    {
+    Actions.action({
       name: 'Swipe Souvenir',
       description:
         '**Requirements** You’re [grabbed](content:conditions/grabbed) or [restrained](content:conditions/restrained) by a creature\n\nWhen you wriggle free from an enemy’s grasp, you take something of theirs with you. You attempt to [Escape](content:playing-the-game/escape) from being grabbed or restrained by a creature. If you succeed, you can also attempt to [Steal](content:skills/steal) from the creature, even if the creature is in combat.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
 })
@@ -754,12 +754,12 @@ export const TacticalEntryAction = Abilities.defineAbility('feat/tactical-entry/
   universal: true,
   prerequisites: [Traits.traitPrerequisite(TacticalEntry)],
   actions: [
-    {
+    Actions.action({
       name: 'Tactical Entry',
       description:
         '**Prerequisites** Master in [Stealth](characteristic:skill/stealth)\n\n**Requirements** You rolled Stealth for initiative in this encounter, and neither you nor any enemies have acted yet\n\nYou [Stride](content:playing-the-game/stride). This movement doesn’t trigger any reactions.',
-      action: ActionClass.Free,
-    },
+      class: ActionClass.Free,
+    }),
   ],
 })
 

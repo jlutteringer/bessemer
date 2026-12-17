@@ -1,4 +1,4 @@
-import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions } from '@bessemer/cornerstone/expression'
 import {
@@ -278,12 +278,12 @@ export const OrcFerocityAction = Abilities.defineAbility('ancestry/orc/orc-feroc
   description: '*Orc*',
   prerequisites: [Traits.traitPrerequisite(OrcFerocity)],
   actions: [
-    {
+    Actions.action({
       name: 'Orc Ferocity',
       description:
         '**Frequency** once per day\n\n**Trigger** You would be reduced to 0 [Hit Points](characteristic:hit-points) but not immediately killed\n\nFierceness in battle runs through your blood, and you refuse to fall from your injuries no matter how terrible they may be. You avoid being knocked out and remain at 1 Hit Point, and your [wounded](content:conditions/wounded) condition increases by 1.',
-      action: ActionClass.Reaction,
-    },
+      class: ActionClass.Reaction,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
@@ -293,12 +293,12 @@ export const OrcSuperstitionAction = Abilities.defineAbility('ancestry/orc/orc-s
   description: '*Concentrate, Orc*',
   prerequisites: [Traits.traitPrerequisite(OrcSuperstition)],
   actions: [
-    {
+    Actions.action({
       name: 'Orc Superstition',
       description:
         '**Trigger** You attempt a saving throw against a spell or magical effect, and have not yet rolled\n\nYou defend yourself against magic by relying on techniques derived from orc cultural superstitions. You gain a +1 circumstance bonus to your saving throw against the triggering spell or magical effect.',
-      action: ActionClass.Reaction,
-    },
+      class: ActionClass.Reaction,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })

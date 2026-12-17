@@ -1,5 +1,5 @@
 import { TestHarness } from '@simulacrum/test/test-harness'
-import { Abilities, Attributes, ResourcePools, CharacterOptions, Characters } from '@simulacrum/common/engine/engine'
+import { Abilities, Actions, Attributes, ResourcePools, CharacterOptions, Characters } from '@simulacrum/common/engine/engine'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { ResourcePool } from '@simulacrum/common/engine/resource-pool'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
@@ -10,7 +10,11 @@ import { SuperiorityDice } from '@simulacrum/ruleset-dnd5e/tag/maneuver'
 import { Expressions } from '@bessemer/cornerstone/expression'
 import { Patches } from '@bessemer/cornerstone'
 
-const Pool = ResourcePools.defineResourcePool('test-pool', { name: 'Test Pool', size: 2, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] })
+const Pool = ResourcePools.defineResourcePool('test-pool', {
+  name: 'Test Pool',
+  size: 2,
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
+})
 
 test('modifiers patch a resource pool in order', () => {
   const evaluator = Expressions.createEvaluator(Expressions.defaultContext())
@@ -71,11 +75,11 @@ test('actions inherit the ability costs unless they set their own', () => {
     resource: Pool,
     costs: [{ cost: 1 }],
     actions: [
-      { name: 'Inherits', action: ActionClass.Action },
-      { name: 'Overrides', action: ActionClass.Action, costs: [{ cost: 2 }, { cost: 1, resource: SuperiorityDice }] },
+      Actions.action({ name: 'Inherits', class: ActionClass.Action }),
+      Actions.action({ name: 'Overrides', class: ActionClass.Action, costs: [{ cost: 2 }, { cost: 1, resource: SuperiorityDice }] }),
     ],
   })
 
   expect(ability.actions[0]!.costs).toEqual([{ cost: 1 }])
-  expect(ability.actions[1]!.costs).toEqual([{ cost: 2 }, { cost: 1, resource: SuperiorityDice.id }])
+  expect(ability.actions[1]!.costs).toEqual([{ cost: 2 }, { cost: 1, resource: SuperiorityDice }])
 })

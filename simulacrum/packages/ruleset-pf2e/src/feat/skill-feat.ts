@@ -1,4 +1,4 @@
-import { Abilities, CharacterOptions, CharacterValues, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { Abilities, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { Expressions } from '@bessemer/cornerstone/expression'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import * as ActionEconomy from '@simulacrum/ruleset-pf2e/action-economy'
@@ -202,12 +202,12 @@ export const BattleMedicineAction = Abilities.defineAbility('feat/battle-medicin
   description: '*General, Healing, Manipulate, Skill*',
   prerequisites: [Traits.traitPrerequisite(BattleMedicine)],
   actions: [
-    {
+    Actions.action({
       name: 'Battle Medicine',
       description:
         "**Prerequisites** Trained in [Medicine](characteristic:skill/medicine)\n\n**Requirements** You're holding or wearing a healer's toolkit.\n\nYou can patch up wounds, even in combat. Attempt a [Medicine](characteristic:skill/medicine) check with the same DC as for [Treat Wounds](content:skills/treat-wounds) and restore the corresponding amount of HP; this doesn't remove the [wounded](content:conditions/wounded) condition. As with Treat Wounds, you can attempt checks against higher DCs if you have the minimum proficiency rank. The target is then immune to your Battle Medicine for 1 day. This does not make them immune to, or otherwise count as, Treat Wounds.",
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -474,12 +474,12 @@ export const NoCauseForAlarmAction = Abilities.defineAbility('feat/no-cause-for-
   description: '*Auditory, Concentrate, Emotion, General, Linguistic, Mental, Skill*',
   prerequisites: [Traits.traitPrerequisite(NoCauseForAlarm)],
   actions: [
-    {
+    Actions.action({
       name: 'No Cause for Alarm',
       description:
         "**Prerequisites** Trained in [Diplomacy](characteristic:skill/diplomacy)\n\nYou attempt to reduce panic. Attempt a [Diplomacy](characteristic:skill/diplomacy) check, comparing it to the [Will DC](characteristic:will) of creatures in a 10-foot emanation around you who are [frightened](content:conditions/frightened). Each of them is temporarily immune for 1 hour.\n\n**Critical Success** Reduce the creature's frightened value by 2.\n\n**Success** Reduce the creature's frightened value by 1.",
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 3, resource: ActionEconomy.Actions }],
 })
@@ -584,12 +584,12 @@ export const RecognizeSpellAction = Abilities.defineAbility('feat/recognize-spel
   description: '*General, Secret, Skill*',
   prerequisites: [Traits.traitPrerequisite(RecognizeSpell)],
   actions: [
-    {
+    Actions.action({
       name: 'Recognize Spell',
       description:
         "**Prerequisites** Trained in [Arcana](characteristic:skill/arcana), Trained in [Nature](characteristic:skill/nature), Trained in [Occultism](characteristic:skill/occultism), or Trained in [Religion](characteristic:skill/religion)\n\n**Trigger** A creature within line of sight casts a spell that you don’t have prepared or in your spell repertoire, or a trap or similar object casts such a spell. You must be aware of the casting.\n\nIf you are trained in the appropriate skill for the spell's tradition and it's a common spell of 2nd rank or lower, you automatically identify it (you still roll to attempt to get a critical success, but can't get a worse result than success). The highest rank of spell you automatically identify increases to 4 if you're an expert, 6 if you're a master, and 10 if you're legendary. The GM rolls a secret [Arcana](characteristic:skill/arcana), [Nature](characteristic:skill/nature), [Occultism](characteristic:skill/occultism), or [Religion](characteristic:skill/religion) check, whichever corresponds to the tradition of the spell being cast. If you're not trained in the skill, you can't get a result better than failure.\n\n**Critical Success** You correctly recognize the spell and gain a +1 circumstance bonus to your saving throw or your [AC](characteristic:armor-class) against it.\n\n**Success** You correctly recognize the spell.\n\n**Failure** You fail to recognize the spell.\n\n**Critical Failure** You misidentify the spell as another spell entirely, of the GM’s choice.",
-      action: ActionClass.Reaction,
-    },
+      class: ActionClass.Reaction,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
@@ -750,12 +750,12 @@ export const TrickMagicItemAction = Abilities.defineAbility('feat/trick-magic-it
   description: '*General, Manipulate, Skill*',
   prerequisites: [Traits.traitPrerequisite(TrickMagicItem)],
   actions: [
-    {
+    Actions.action({
       name: 'Trick Magic Item',
       description:
         "**Prerequisites** Trained in [Arcana](characteristic:skill/arcana), Trained in [Nature](characteristic:skill/nature), Trained in [Occultism](characteristic:skill/occultism), or Trained in [Religion](characteristic:skill/religion)\n\nYou examine a magic item you normally couldn't use in an effort to fool it and activate it temporarily. For example, this might allow a fighter to cast a spell from a wand or allow a wizard to cast a spell that's not on the arcane list using a scroll. You must know what activating the item does, or you can't attempt to trick it.\n\nAttempt a check using the skill matching the item's magic tradition, or matching a tradition that has the spell on its list, if you're trying to cast a spell from the item. The relevant skills are [Arcana](characteristic:skill/arcana) for arcane, [Nature](characteristic:skill/nature) for primal, [Occultism](characteristic:skill/occultism) for occult, [Religion](characteristic:skill/religion) for divine, or any of the four for an item that has the [magical](content:traits/magical) trait and not a tradition trait. The GM determines the DC based on the item's level (possibly adjusted depending on the item or situation).\n\nIf you activate a magic item that requires a [spell attack modifier](characteristic:spell-attack) or [spell DC](characteristic:spell-dc) and you don't have proficiency in the relevant statistic, use your level as your proficiency bonus and the highest of your Intelligence, Wisdom, or Charisma modifiers. If you're a master in the appropriate skill for the item's tradition, you instead use the trained proficiency bonus; if you're legendary, you instead use the expert proficiency bonus.\n\n**Success** For the rest of the current turn, you can spend actions to activate the item as if you could normally use it.\n\n**Failure** You can’t use the item or try to trick it again this turn, but you can try again on subsequent turns.\n\n**Critical Failure** You can’t use the item, and you can’t try to trick it again until your next daily preparations.",
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -1084,12 +1084,12 @@ export const KipUpAction = Abilities.defineAbility('feat/kip-up/action', {
   description: '*General, Skill*',
   prerequisites: [Traits.traitPrerequisite(KipUp)],
   actions: [
-    {
+    Actions.action({
       name: 'Kip Up',
       description:
         "**Prerequisites** Master in [Acrobatics](characteristic:skill/acrobatics)\n\nYou [stand](content:playing-the-game/stand) up. This movement doesn't trigger reactions.",
-      action: ActionClass.Free,
-    },
+      class: ActionClass.Free,
+    }),
   ],
 })
 

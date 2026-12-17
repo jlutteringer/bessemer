@@ -1,4 +1,4 @@
-import { Tags, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { Tags, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { AbilityPatchProps } from '@simulacrum/ruleset/ability'
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
@@ -72,7 +72,7 @@ export const ImprovedFamiliarAttunement = Traits.defineTrait('wizard/arcane-thes
       Attributes.modifier(
         Patches.patch<AbilityPatchProps>({
           name: 'Drain Familiar',
-          actions: Patches.set([{ name: 'Drain Familiar', action: ActionClass.Free }]),
+          actions: Patches.set([Actions.action({ name: 'Drain Familiar', class: ActionClass.Free })]),
         })
       )
     ),

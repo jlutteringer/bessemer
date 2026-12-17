@@ -12,8 +12,9 @@ import * as Content from '@simulacrum/ruleset/content'
 import * as ActionClasses from '@simulacrum/ruleset/action-class'
 import * as RulesetEntities from '@simulacrum/ruleset/ruleset-entity'
 import * as CharacterValues from '@simulacrum/ruleset/character-value'
-import * as ActionTests from '@simulacrum/ruleset/action-test'
-import * as ActionEffects from '@simulacrum/ruleset/action-effect'
+import * as Actions from '@simulacrum/ruleset/action'
+import * as ActionDurations from '@simulacrum/ruleset/action-duration'
+import * as Creatures from '@simulacrum/ruleset/creature'
 import * as Damage from '@simulacrum/ruleset/damage'
 
 export {
@@ -31,7 +32,8 @@ export {
   ActionClasses,
   RulesetEntities,
   CharacterValues,
-  ActionTests,
-  ActionEffects,
+  Actions,
+  ActionDurations,
+  Creatures,
   Damage,
 }

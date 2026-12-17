@@ -1,4 +1,4 @@
-import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
@@ -49,7 +49,7 @@ export const HuntersQuarryPower = Abilities.defineAbility('ranger/power/hunters-
       "**Ranger Class Feature**\n\n**At-Will**\n\n**Minor Action**\n\nOnce per turn as a minor action, you can designate the enemy nearest to you as your quarry.\n\nOnce per round, you deal extra damage to your quarry. The extra damage is based on your level. If you can make multiple attacks in a round, you decide which attack to apply the extra damage to after all the attacks are rolled.\n\nThe hunter's quarry effect remains active until the end of the encounter, until the quarry is defeated, or until you designate a different target as your quarry.\n\nYou can designate one enemy as your quarry at a time.\n\n| Level | Hunter's Quarry Extra Damage |\n|---|---|\n| 1st–10th | +1d6 |\n| 11th–20th | +2d6 |\n| 21st–30th | +3d6 |"
     ),
   ],
-  actions: [{ name: "Hunter's Quarry", action: ActionClass.Action }],
+  actions: [Actions.action({ name: "Hunter's Quarry", class: ActionClass.Action })],
   costs: [{ cost: 1, resource: ActionEconomy.MinorActions }],
 })
 

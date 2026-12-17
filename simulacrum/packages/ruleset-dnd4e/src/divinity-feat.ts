@@ -1,4 +1,4 @@
-import { Abilities, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { Abilities, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { Expressions } from '@bessemer/cornerstone/expression'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import * as ActionEconomy from '@simulacrum/ruleset-dnd4e/action-economy'
@@ -33,14 +33,14 @@ export const ArmorOfBahamutPower = Abilities.defineAbility('feat/power/armor-of-
     ),
   ],
   actions: [
-    {
+    Actions.action({
       name: 'Channel Divinity: Armor of Bahamut',
-      action: ActionClass.Interrupt,
+      class: ActionClass.Interrupt,
       costs: [
         { cost: 1, resource: ActionEconomy.ImmediateActions },
         { cost: 1, resource: ChannelDivinity },
       ],
-    },
+    }),
   ],
 })
 
@@ -67,14 +67,14 @@ export const AvandrasRescuePower = Abilities.defineAbility('feat/power/avandras-
     ),
   ],
   actions: [
-    {
+    Actions.action({
       name: "Channel Divinity: Avandra's Rescue",
-      action: ActionClass.Action,
+      class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.MoveActions },
         { cost: 1, resource: ChannelDivinity },
       ],
-    },
+    }),
   ],
 })
 
@@ -101,14 +101,14 @@ export const CorellonsGracePower = Abilities.defineAbility('feat/power/corellons
     ),
   ],
   actions: [
-    {
+    Actions.action({
       name: "Channel Divinity: Corellon's Grace",
-      action: ActionClass.Interrupt,
+      class: ActionClass.Interrupt,
       costs: [
         { cost: 1, resource: ActionEconomy.ImmediateActions },
         { cost: 1, resource: ChannelDivinity },
       ],
-    },
+    }),
   ],
 })
 
@@ -135,14 +135,14 @@ export const HarmonyOfErathisPower = Abilities.defineAbility('feat/power/harmony
     ),
   ],
   actions: [
-    {
+    Actions.action({
       name: 'Channel Divinity: Harmony of Erathis',
-      action: ActionClass.Action,
+      class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.MinorActions },
         { cost: 1, resource: ChannelDivinity },
       ],
-    },
+    }),
   ],
 })
 
@@ -169,14 +169,14 @@ export const IounsPoisePower = Abilities.defineAbility('feat/power/iouns-poise',
     ),
   ],
   actions: [
-    {
+    Actions.action({
       name: "Channel Divinity: Ioun's Poise",
-      action: ActionClass.Action,
+      class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.MinorActions },
         { cost: 1, resource: ChannelDivinity },
       ],
-    },
+    }),
   ],
 })
 
@@ -202,7 +202,7 @@ export const KordsFavorPower = Abilities.defineAbility('feat/power/kords-favor',
       "**Channel Divinity Feat Power**\n\n**Encounter** ✦ Divine, Healing\n\n**Free Action** · Ranged 5\n\n**Trigger:** You or an ally within range scores a critical hit with a melee attack\n\n**Effect:** You or the ally can spend a healing surge.\n\n**Special:** You must take the Kord's Favor feat to use this power."
     ),
   ],
-  actions: [{ name: "Channel Divinity: Kord's Favor", action: ActionClass.Free, costs: [{ cost: 1, resource: ChannelDivinity }] }],
+  actions: [Actions.action({ name: "Channel Divinity: Kord's Favor", class: ActionClass.Free, costs: [{ cost: 1, resource: ChannelDivinity }] })],
 })
 
 export const MelorasTide = Traits.defineTrait('feat/meloras-tide', {
@@ -228,14 +228,14 @@ export const MelorasTidePower = Abilities.defineAbility('feat/power/meloras-tide
     ),
   ],
   actions: [
-    {
+    Actions.action({
       name: "Channel Divinity: Melora's Tide",
-      action: ActionClass.Action,
+      class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.MinorActions },
         { cost: 1, resource: ChannelDivinity },
       ],
-    },
+    }),
   ],
 })
 
@@ -262,14 +262,14 @@ export const MoradinsResolvePower = Abilities.defineAbility('feat/power/moradins
     ),
   ],
   actions: [
-    {
+    Actions.action({
       name: "Channel Divinity: Moradin's Resolve",
-      action: ActionClass.Action,
+      class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.MinorActions },
         { cost: 1, resource: ChannelDivinity },
       ],
-    },
+    }),
   ],
 })
 
@@ -296,14 +296,14 @@ export const PelorsRadiancePower = Abilities.defineAbility('feat/power/pelors-ra
     ),
   ],
   actions: [
-    {
+    Actions.action({
       name: "Channel Divinity: Pelor's Radiance",
-      action: ActionClass.Action,
+      class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.StandardActions },
         { cost: 1, resource: ChannelDivinity },
       ],
-    },
+    }),
   ],
 })
 
@@ -329,7 +329,9 @@ export const RavenQueensBlessingPower = Abilities.defineAbility('feat/power/rave
       "**Channel Divinity Feat Power**\n\n**Encounter** ✦ Divine, Healing\n\n**Free Action** · Ranged 10\n\n**Trigger:** Your attack drops an enemy within range to 0 hit points or fewer\n\n**Effect:** You or an ally within 5 squares of the enemy can spend a healing surge.\n\n**Special:** You must take the Raven Queen's Blessing feat to use this power."
     ),
   ],
-  actions: [{ name: "Channel Divinity: Raven Queen's Blessing", action: ActionClass.Free, costs: [{ cost: 1, resource: ChannelDivinity }] }],
+  actions: [
+    Actions.action({ name: "Channel Divinity: Raven Queen's Blessing", class: ActionClass.Free, costs: [{ cost: 1, resource: ChannelDivinity }] }),
+  ],
 })
 
 export const SehaninesReversal = Traits.defineTrait('feat/sehanines-reversal', {
@@ -354,7 +356,9 @@ export const SehaninesReversalPower = Abilities.defineAbility('feat/power/sehani
       "**Channel Divinity Feat Power**\n\n**Encounter** ✦ Divine\n\n**No Action** · Ranged 5\n\n**Trigger:** You roll a natural 20 on a saving throw\n\n**Effect:** Choose an enemy within range; that creature gains the condition you just saved against.\n\n**Special:** You must take the Sehanine's Reversal feat to use this power."
     ),
   ],
-  actions: [{ name: "Channel Divinity: Sehanine's Reversal", action: ActionClass.Free, costs: [{ cost: 1, resource: ChannelDivinity }] }],
+  actions: [
+    Actions.action({ name: "Channel Divinity: Sehanine's Reversal", class: ActionClass.Free, costs: [{ cost: 1, resource: ChannelDivinity }] }),
+  ],
 })
 
 export const AllDivinityFeats = [

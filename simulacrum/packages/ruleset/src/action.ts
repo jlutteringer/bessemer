@@ -1,19 +1,28 @@
 import { Characteristic, CharacteristicReference } from '@simulacrum/ruleset/characteristic'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { Area, Range } from '@simulacrum/ruleset/targeting'
+import { Ruleset } from '@simulacrum/ruleset/ruleset'
+import * as Descriptions from '@simulacrum/ruleset/describe'
 import { ActionTag, TestTag, ConditionTag, CreatureTag, TagFilterProps, ZoneTag } from '@simulacrum/ruleset/tag'
 import { DamageType, Potency } from '@simulacrum/ruleset/damage'
 import { AbilityEffect } from '@simulacrum/ruleset/character-effect'
 import { ResourceCostProps, ResourcePool, ResourcePoolDefinition } from '@simulacrum/ruleset/resource-pool'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { Expression, ExpressionBuilders, ExpressionResult, Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
-import * as ActionDurations from './action-durations'
-import { ActionDuration, ActionDurationProps, DurationTag } from './action-durations'
+import * as ActionDurations from '@simulacrum/ruleset/action-duration'
+import { ActionDuration, ActionDurationProps, DurationTag } from '@simulacrum/ruleset/action-duration'
 import { Assertions, Eithers, Maths, Objects, Patches, Strings } from '@bessemer/cornerstone'
-import { Attributes, CharacterEffects } from '@simulacrum/ruleset'
+import * as Attributes from '@simulacrum/ruleset/attribute'
+import * as CharacterEffects from '@simulacrum/ruleset/character-effect'
+import * as Tags from '@simulacrum/ruleset/tag'
+import { CreatureRecord } from '@simulacrum/ruleset/creature'
+import { AbilityReference } from '@simulacrum/ruleset/ability'
+import { AbilityTag, AbilityTagReference, ConditionTagReference, TagFilter } from '@simulacrum/ruleset/tag'
+import { DamageTypeReference } from '@simulacrum/ruleset/damage'
+import { Patch } from '@bessemer/cornerstone/patch'
+import { RichTextJson } from '@bessemer/cornerstone/rich-text'
+import * as Tiptap from '@bessemer/core/tiptap'
 import { RequireAtLeastOne, ValueOf } from 'type-fest'
-import { CreatureRecord as MainCreatureRecord, CreatureRecordProps as MainCreatureRecordProps } from '@simulacrum/common/engine/creature'
-import { Creatures } from '@simulacrum/common/engine/engine'
 
 /** Who a selection can pick, relative to the creature it is measured from (its from, default you). */
 export const ActionRelation = {
@@ -153,11 +162,6 @@ export type ActionChoice = {
 export type ActionChoiceOptionProps = { label?: string; effects: Array<ActionEffect> }
 
 export type ActionChoiceOption = { label: string | null; effects: Array<ActionEffect> }
-
-/** The main model's CreatureRecord, with scratch actions. Remove these and use the main types once scratch's action model is merged. */
-export type CreatureRecordProps = Omit<MainCreatureRecordProps, 'actions'> & { actions?: Array<Action> }
-
-export type CreatureRecord = Omit<MainCreatureRecord, 'actions'> & { actions: Array<Action> }
 
 export type ActionConjureProps = ActionTargetingBaseProps & {
   creature: CreatureRecord
@@ -301,7 +305,7 @@ export type ActionTrigger = {
 
 export type ResolutionProps = {
   potency?: Characteristic
-  targeting: ActionTargeting | Array<ActionTargeting>
+  targeting?: ActionTargeting | Array<ActionTargeting>
 }
 
 export type Resolution = {
@@ -311,6 +315,10 @@ export type Resolution = {
 
 export type ActionBaseProps = {
   name?: string
+  /** Rules text shown with the action, for what isn't modelled. */
+  description?: string
+  /** A short note shown beside its class and costs. */
+  annotation?: string
   class: ActionClass
   tags?: Array<ActionTag>
   costs?: Array<ResourceCostProps>
@@ -318,9 +326,22 @@ export type ActionBaseProps = {
 
 export type ActionBase = {
   name: string | null
+  description: RichTextJson | null
+  annotation: string | null
   class: ActionClass
   tags: Array<ActionTag>
   costs: Array<ResourceCostProps>
+}
+
+const actionBase = (props: ActionBaseProps): ActionBase => {
+  return {
+    name: props.name ?? null,
+    description: Objects.isNil(props.description) ? null : Tiptap.markdownToJson(props.description),
+    annotation: props.annotation ?? null,
+    class: props.class,
+    tags: props.tags ?? [],
+    costs: props.costs ?? [],
+  }
 }
 
 export type CompositeActionProps = ActionBaseProps &
@@ -429,6 +450,19 @@ export type ActionOverrides = {
 
 export type ActionOutcome = string
 
+/** A test result beyond success and failure that a ruleset adds (PF2e's critical success): its label, and the result it is from the defender's side. */
+export type ActionOutcomeDefinition = { outcome: ActionOutcome; label: string; opposite: ActionOutcome }
+
+/** The action as text, from its header down. */
+export const describe = (action: Action, ruleset: Ruleset): string => {
+  return Descriptions.describeAction(action, ruleset.vocabulary)
+}
+
+/** The action as text below its header: its requirement, then its trigger, targets and effects. */
+export const describeBody = (action: Action, ruleset: Ruleset): string => {
+  return Descriptions.describeActionBody(action, ruleset.vocabulary)
+}
+
 export type ActionOutcomeEffects = {
   success: Array<ActionEffect>
   failure: Array<ActionEffect>
@@ -472,6 +506,8 @@ export type ActionDamage = {
   type: typeof ActionEffectType.Damage
   amount: Expression<number>
   damageType: Expression<DamageType> | null
+  /** Added to the potency this damage is rolled with; set by character effects (KD's +1 potency for fire). */
+  potency: Expression<number>
 }
 
 export type ActionGainResource = {
@@ -497,6 +533,8 @@ export type ActionMove = {
 export type ActionCondition = ConditionBody & {
   type: typeof ActionEffectType.Condition
   condition: ConditionTag | string
+  /** Rounds added to its duration; set by character effects (KD's Burning lasting longer). */
+  extension: Expression<number>
 }
 
 /** A defined condition applied by reference: the body lives in the definition, the use site only sets its duration. */
@@ -607,7 +645,7 @@ const creatureCriteria = (props: CreatureCriteriaProps): CreatureCriteria => {
 const resolution = (props: ResolutionProps): Resolution => {
   return {
     potency: props.potency ?? null,
-    targeting: Array.isArray(props.targeting) ? props.targeting : [props.targeting],
+    targeting: Objects.isNil(props.targeting) ? [] : Array.isArray(props.targeting) ? props.targeting : [props.targeting],
   }
 }
 
@@ -627,10 +665,7 @@ export const action = (props: CompositeActionProps): CompositeAction => {
   return {
     type: ActionType.Composite,
     ...resolution(props),
-    name: props.name ?? null,
-    class: props.class,
-    tags: props.tags ?? [],
-    costs: props.costs ?? [],
+    ...actionBase(props),
     trigger: Objects.isNil(props.trigger) ? null : resolveTrigger(props.trigger),
     requirement: props.requirement ?? null,
   }
@@ -665,11 +700,9 @@ export const test = (props: {
 
 export const attack = (props: AttackActionProps): AttackAction => {
   return {
-    type: ActionType.Attack,
     ...props,
-    name: props.name ?? null,
-    tags: props.tags ?? [],
-    costs: props.costs ?? [],
+    ...actionBase(props),
+    type: ActionType.Attack,
     defenderRolls: props.defenderRolls ?? false,
     potency: props.potency ?? null,
     ...outcomes(props),
@@ -729,10 +762,6 @@ export const zone = (props: ActionZoneProps): ActionZone => {
   }
 }
 
-export const creature = (props: CreatureRecordProps): CreatureRecord => {
-  return { ...Creatures.buildCreatureRecord({ ...props, actions: [] }), actions: props.actions ?? [] }
-}
-
 export const conjure = (props: ActionConjureProps): ActionConjure => {
   return {
     type: ActionEffectType.Conjure,
@@ -748,6 +777,7 @@ export const damage = (amount: Expression<number>, damageType?: Expression<Damag
     type: ActionEffectType.Damage,
     amount,
     damageType: damageType ?? null,
+    potency: 0,
   }
 }
 
@@ -829,6 +859,7 @@ export const condition = <T extends ConditionIdentity>(
     effects: effects ?? [],
     ongoingEffects: ongoingEffects ?? [],
     endEffects: endEffects ?? [],
+    extension: 0,
   }
   return inline as T extends ConditionDefinitionReference ? ActionConditionReference : ActionCondition
 }
@@ -907,7 +938,7 @@ const matchesCondition = (instance: ConditionInstance, id: string): boolean => {
   return instance.tags.includes(id) || (isConditionDefinition(instance.condition) && instance.condition.id === id)
 }
 
-const ConditionsExpression = ExpressionBuilders.expression({
+export const ConditionsExpression = ExpressionBuilders.expression({
   expressionKey: 'Creature.Conditions',
   builder: (creature: ActionRole) => {
     return { creature }
@@ -921,7 +952,7 @@ export const conditions = ConditionsExpression.builder
 
 export type CreatureInstance = { id: string }
 
-const CreaturesWithinExpression = ExpressionBuilders.expression({
+export const CreaturesWithinExpression = ExpressionBuilders.expression({
   expressionKey: 'Creature.Within',
   builder: (creature: ActionRole, range: Range) => {
     return { creature, range }
@@ -933,7 +964,7 @@ const CreaturesWithinExpression = ExpressionBuilders.expression({
 
 export const creaturesWithin = CreaturesWithinExpression.builder
 
-const IsRelationExpression = ExpressionBuilders.expression({
+export const IsRelationExpression = ExpressionBuilders.expression({
   expressionKey: 'Creature.IsRelation',
   builder: (creature: Expression<CreatureInstance>, relation: ActionRelation) => {
     return { creature, relation }
@@ -945,7 +976,7 @@ const IsRelationExpression = ExpressionBuilders.expression({
 
 export const isRelation = IsRelationExpression.builder
 
-const HasTagExpression = ExpressionBuilders.expression({
+export const HasTagExpression = ExpressionBuilders.expression({
   expressionKey: 'Creature.HasTag',
   builder: (tag: CreatureTag, creature: ActionRole = ActionRole.Target) => {
     return { creature, tag: tag.id }
@@ -957,7 +988,7 @@ const HasTagExpression = ExpressionBuilders.expression({
 
 export const hasTag = HasTagExpression.builder
 
-const HasConditionExpression = ExpressionBuilders.expression({
+export const HasConditionExpression = ExpressionBuilders.expression({
   expressionKey: 'Creature.HasCondition',
   builder: (condition: ConditionMatch, creature: ActionRole = ActionRole.Target) => {
     return {
@@ -975,7 +1006,7 @@ const HasConditionExpression = ExpressionBuilders.expression({
 
 export const hasCondition = HasConditionExpression.builder
 
-const IsConditionExpression = ExpressionBuilders.expression({
+export const IsConditionExpression = ExpressionBuilders.expression({
   expressionKey: 'Condition.Is',
   builder: (instance: Expression<ConditionInstance>, condition: ConditionMatch) => {
     return {
@@ -988,7 +1019,7 @@ const IsConditionExpression = ExpressionBuilders.expression({
 
 export const isCondition = IsConditionExpression.builder
 
-const ConditionDamageExpression = ExpressionBuilders.expression({
+export const ConditionDamageExpression = ExpressionBuilders.expression({
   expressionKey: 'Condition.Damage',
   builder: (instance: Expression<ConditionInstance>) => {
     return { instance }
@@ -1003,7 +1034,7 @@ const ConditionDamageExpression = ExpressionBuilders.expression({
 
 export const conditionDamage = ConditionDamageExpression.builder
 
-const TotalExpression = ExpressionBuilders.expression({
+export const TotalExpression = ExpressionBuilders.expression({
   expressionKey: 'Roll.Total',
   builder: (rolls: Expression<Array<number>>) => {
     return { rolls }
@@ -1018,7 +1049,7 @@ const TotalExpression = ExpressionBuilders.expression({
 
 export const total = TotalExpression.builder
 
-const OngoingDamageExpression = ExpressionBuilders.expression({
+export const OngoingDamageExpression = ExpressionBuilders.expression({
   expressionKey: 'Creature.OngoingDamage',
   builder: (condition: ConditionMatch, creature: ActionRole = ActionRole.Target) => {
     return {
@@ -1042,7 +1073,7 @@ export const descriptive = (description: string): ActionDescriptive => {
 
 // Helpers
 
-const AmountExpression = ExpressionBuilders.expression({
+export const AmountExpression = ExpressionBuilders.expression({
   expressionKey: 'Roll.Amount',
   builder: (amount: ActionAmountProps) => {
     return {
@@ -1096,13 +1127,60 @@ export const bonus = (characteristic: Characteristic, amount: Expression<number>
   return CharacterEffects.modifyCharacteristic(characteristic, Attributes.modifier(Patches.sum(amount)))
 }
 
+/** Which effects a character effect modifies: by effect type, the ability they belong to, damage type or condition. */
+export type ActionEffectFilter = {
+  effectTypes: Array<ActionEffectType>
+  abilities: Array<AbilityReference>
+  abilityTags: TagFilter<AbilityTagReference>
+  damageTypes: Array<DamageTypeReference>
+  conditions: Array<ConditionTagReference>
+}
+
+export type ActionEffectFilterProps = {
+  abilities?: Array<{ id: AbilityReference }>
+  abilityTags?: TagFilterProps<AbilityTag>
+}
+
+const effectFilter = (
+  effectTypes: Array<ActionEffectType>,
+  props: ActionEffectFilterProps & { damageTypes?: Array<DamageType>; conditions?: Array<ConditionTag> }
+): ActionEffectFilter => {
+  return {
+    effectTypes,
+    abilities: (props.abilities ?? []).map((it) => it.id),
+    abilityTags: Tags.filter(props.abilityTags ?? []),
+    damageTypes: (props.damageTypes ?? []).map((it) => it.id),
+    conditions: (props.conditions ?? []).map((it) => it.id),
+  }
+}
+
+export const damageFilter = (props: ActionEffectFilterProps & { damageTypes?: Array<DamageType> }): ActionEffectFilter => {
+  return effectFilter([ActionEffectType.Damage], props)
+}
+
+export const conditionFilter = (props: ActionEffectFilterProps & { conditions?: Array<ConditionTag> }): ActionEffectFilter => {
+  return effectFilter([ActionEffectType.Condition], props)
+}
+
+export const addDamage = (bonus: Expression<number>): Patch<ActionDamage> => {
+  return Patches.patch<ActionDamage>({ amount: Patches.sum(bonus) })
+}
+
+export const increasePotency = (amount: Expression<number>): Patch<ActionDamage> => {
+  return Patches.patch<ActionDamage>({ potency: Patches.sum(amount) })
+}
+
+export const extendDuration = (rounds: Expression<number>): Patch<ActionCondition> => {
+  return Patches.patch<ActionCondition>({ extension: Patches.sum(rounds) })
+}
+
 export const PerDay: ResourcePool = { size: 1, refresh: [{ period: GameTimeUnit.Day, amount: RelativeAmount.All }] }
 export const PerEncounter: ResourcePool = { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] }
 
 export const Decisions = [
   'Builders apply defaults: each takes props with optional fields and returns complete data, with absent values as null, false or []. Meaningful absences stay null (count, from, range, area) and are interpreted where they are used, not filled in. Actions are built with action(...); a condition resolves its own actions.',
   "Actions and triggers share a Resolution (potency plus targeting). An action is something you choose to do: it always has an action type, and can have a trigger (a reaction), a requirement and a name. A trigger is something that happens on its own: it has a trigger event and no action type. Any trigger can carry its own requirement, checked when the event fires. Uses per day or encounter come from the ability's resource pool.",
-  "Targeting is select(...), zone(...) or conjure(...), or an ordered list of them resolved in order. select picks creatures (from, range, area, count, targets, filter) and applies its effects to each, once. zone places a lasting area (name, from, range, area, required duration) whose effects concern the creatures inside it: immediateEffects apply once to each of them when it is placed, ongoingEffects apply while it lasts, and endEffects apply once to each of them when it ends. In ongoingEffects, a condition with no duration lasts while a creature is inside (it applies on entering and ends on leaving); every other effect recurs against each creature inside, and the ruleset decides when (in KD, during the Sustain Phase of whoever created the zone; in PF2e, at the start of each affected creature's turn). A zone's actions (Sustain) are available while it lasts. A select nested in a zone's effects is measured from the zone instead (Bigby's hand attacking an adjacent creature). conjure places a creature (creature({ name, characteristics: { [HitPoints.id]: 50 }, actions, effects }), the shape of the main model's CreatureRecord) in an unoccupied space for a required duration; onCreate effects happen as it appears, with the conjured creature as the current target and ActionRole.Bearer, and its duration's actions (Sustain) can command it. It can be targeted later as TargetType.Conjuration (Dispel Magic).",
+  "Targeting is select(...), zone(...) or conjure(...), or an ordered list of them resolved in order. select picks creatures (from, range, area, count, targets, filter) and applies its effects to each, once. zone places a lasting area (name, from, range, area, required duration) whose effects concern the creatures inside it: immediateEffects apply once to each of them when it is placed, ongoingEffects apply while it lasts, and endEffects apply once to each of them when it ends. In ongoingEffects, a condition with no duration lasts while a creature is inside (it applies on entering and ends on leaving); every other effect recurs against each creature inside, and the ruleset decides when (in KD, during the Sustain Phase of whoever created the zone; in PF2e, at the start of each affected creature's turn). A zone's actions (Sustain) are available while it lasts. A select nested in a zone's effects is measured from the zone instead (Bigby's hand attacking an adjacent creature). conjure places a creature (creature({ name, characteristics: { [HitPoints.id]: 50 }, actions, effects }), a CreatureRecord) in an unoccupied space for a required duration; onCreate effects happen as it appears, with the conjured creature as the current target and ActionRole.Bearer, and its duration's actions (Sustain) can command it. It can be targeted later as TargetType.Conjuration (Dispel Magic).",
   "targets: [ActionRelation.Origin | Ally | Enemy] says who a selection can be, relative to the creature it is measured from (its from, default you), so Origin is that creature and [Ally, Enemy] means everyone but it. A selection measured from a place is relative to the place's owner; trigger parties are relative to you. Default: [Ally, Enemy], anyone but the origin, which is how rules text reads 'one creature'; include Origin explicitly for 'you or one creature' (Sanctuary). filter is for tags that are true of a creature on its own (Undead, Primed). There are no ally or enemy tags. types: [TargetType.Creature | Object | Zone | Conjuration] says what kinds of thing a selection can pick (default [Creature]); targets only constrain the creatures, so [Creature, Object] with [Enemy] is 'one enemy or object'. A zone or conjuration selection picks existing ones (Dispel Magic); inside, the current target is the zone or conjuration, ActionRole.Creator is its creator, and destroy() destroys it and ends all its effects.",
   'count says how many creatures you choose. With no count, a select with a area takes every qualifying creature in it, and one with only a range takes 1. count: N means you choose up to N of the candidates (with or without a area). count: AnyNumber means you choose any number of them. range: UnlimitedRange means any distance ("one ally you can see"); range: TouchRange means within reach (touch spells, which are not a fixed distance); a missing range is not unlimited, see from.',
   'A selection picks distinct creatures unless repeats: true. previous: Exclude skips creatures this action already selected (Split Shot); previous: Only picks among them (Come and Get It).',
@@ -1134,6 +1212,6 @@ export const Gaps = [
   'Durations: whether rests and daily preparations move from GameTimeUnit into ruleset tags, 4e aftereffects (on a successful save only), and test modifiers (advantage on a duration test) are open.',
   "Targets that are not creatures (Dispel Magic's zone, Grease's object) have no selection filter.",
   'TODO: perception filters on targets ("each enemy in burst you can see", Come and Get It) are not modelled.',
-  "costs: [{ cost, resource }] are everything using an action spends, as in the main model: its action economy (2 Actions, 1 Bonus Action, 1 Standard Action, all resource pools defined by the ruleset) as well as resources like a Focus Point; a cost with no resource spends the ability's own pool. class is only when and how the action can be used (on your turn, free, reaction, immediate interrupt, activity), never what it spends. An ability's costs are the default for its actions and an action's own costs replace them, so lists are explicit: a per-encounter standard-action power is resource: PerEncounter plus costs: [{ cost: 1, resource: StandardActions }, { cost: 1 }]; a resource alone is never spent. setCost(resource, amount) sets what the triggering action spends from one pool; amount can use ActionCost, its current cost there, so a reduction with a floor is max([1, sum([ActionCost, -1])]) (Quickened Casting). Text costs (expend a heal spell, a material component) and DCs from tables (Battle Medicine, Recognize Spell) are stand-ins.",
-  "Placeholders: 4e and PF2e examples borrow KD's Weapon, conditions and damage types, plus scratch-local tags and damage types.",
+  "costs: [{ cost, resource }] are everything using an action spends: its action economy (2 Actions, 1 Bonus Action, 1 Standard Action, all resource pools defined by the ruleset) as well as resources like a Focus Point; a cost with no resource spends the ability's own pool. class is only when and how the action can be used (on your turn, free, reaction, immediate interrupt, activity), never what it spends. An ability's costs are the default for its actions and an action's own costs replace them, so lists are explicit: a per-encounter standard-action power is resource: PerEncounter plus costs: [{ cost: 1, resource: StandardActions }, { cost: 1 }]; a resource alone is never spent. setCost(resource, amount) sets what the triggering action spends from one pool; amount can use ActionCost, its current cost there, so a reduction with a floor is max([1, sum([ActionCost, -1])]) (Quickened Casting). Text costs (expend a heal spell, a material component) and DCs from tables (Battle Medicine, Recognize Spell) are stand-ins.",
+  "Placeholders: 4e and PF2e examples borrow KD's Weapon, conditions and damage types, plus test-local placeholder tags and damage types (packages/ruleset/test/fixtures).",
 ]

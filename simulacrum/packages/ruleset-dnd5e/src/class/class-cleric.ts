@@ -1,4 +1,4 @@
-import { Abilities, Tags, Attributes, CharacterEffects, ResourcePools, Traits } from '@simulacrum/ruleset'
+import { Abilities, Tags, Attributes, CharacterEffects, ResourcePools, Traits, Actions } from '@simulacrum/ruleset'
 import * as SavingThrowProficiencies from '@simulacrum/ruleset-dnd5e/tag/saving-throw-proficiency'
 import { Class, Cleric } from '@simulacrum/ruleset-dnd5e/tag'
 import * as SkillProficiencies from '@simulacrum/ruleset-dnd5e/tag/skill-proficiency'
@@ -115,14 +115,14 @@ export const DivineSpark = Abilities.defineAbility('cleric/divine-spark', {
     ),
   ],
   actions: [
-    {
+    Actions.action({
       name: 'Use Divine Spark',
-      action: ActionClass.Action,
+      class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.Actions },
         { cost: 1, resource: ChannelDivinityPool },
       ],
-    },
+    }),
   ],
 })
 
@@ -135,14 +135,14 @@ export const TurnUndead = Abilities.defineAbility('cleric/turn-undead', {
     ),
   ],
   actions: [
-    {
+    Actions.action({
       name: 'Use Turn Undead',
-      action: ActionClass.Action,
+      class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.Actions },
         { cost: 1, resource: ChannelDivinityPool },
       ],
-    },
+    }),
   ],
 })
 
@@ -243,14 +243,14 @@ export const PreserveLife = Abilities.defineAbility('cleric/preserve-life', {
     ),
   ],
   actions: [
-    {
+    Actions.action({
       name: 'Use Preserve Life',
-      action: ActionClass.Action,
+      class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.Actions },
         { cost: 1, resource: ChannelDivinityPool },
       ],
-    },
+    }),
   ],
 })
 
@@ -287,14 +287,14 @@ export const RadianceOfTheDawn = Abilities.defineAbility('cleric/radiance-of-the
     ),
   ],
   actions: [
-    {
+    Actions.action({
       name: 'Use Radiance of the Dawn',
-      action: ActionClass.Action,
+      class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.Actions },
         { cost: 1, resource: ChannelDivinityPool },
       ],
-    },
+    }),
   ],
 })
 
@@ -308,12 +308,7 @@ export const WardingFlare = Abilities.defineAbility('cleric/warding-flare', {
   ],
   resource: { size: WisdomModifierUses, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.Reactions }, { cost: 1 }],
-  actions: [
-    {
-      name: 'Use Warding Flare',
-      action: ActionClass.Reaction,
-    },
-  ],
+  actions: [Actions.action({ name: 'Use Warding Flare', class: ActionClass.Reaction })],
 })
 
 export const TrickeryDomainSpells = Traits.defineTrait('cleric/trickery-domain-spells', {
@@ -348,7 +343,7 @@ export const BlessingOfTheTrickster = Abilities.defineAbility('cleric/blessing-o
       'As a **Magic action**, you can choose yourself or a willing creature within 30 feet of you to have **Advantage on Dexterity (Stealth) checks**. The blessing lasts until you finish a Long Rest or you use this feature again.'
     ),
   ],
-  actions: [{ name: 'Use Blessing of the Trickster', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Use Blessing of the Trickster', class: ActionClass.Action })],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
@@ -364,14 +359,14 @@ export const InvokeDuplicity = Abilities.defineAbility('cleric/invoke-duplicity'
     ),
   ],
   actions: [
-    {
+    Actions.action({
       name: 'Use Invoke Duplicity',
-      action: ActionClass.Action,
+      class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.BonusActions },
         { cost: 1, resource: ChannelDivinityPool },
       ],
-    },
+    }),
   ],
 })
 
@@ -408,15 +403,15 @@ export const GuidedStrike = Abilities.defineAbility('cleric/guided-strike', {
     ),
   ],
   actions: [
-    { name: 'Guide Your Own Strike', action: ActionClass.Free, costs: [{ cost: 1, resource: ChannelDivinityPool }] },
-    {
+    Actions.action({ name: 'Guide Your Own Strike', class: ActionClass.Free, costs: [{ cost: 1, resource: ChannelDivinityPool }] }),
+    Actions.action({
       name: "Guide an Ally's Strike",
-      action: ActionClass.Reaction,
+      class: ActionClass.Reaction,
       costs: [
         { cost: 1, resource: ActionEconomy.Reactions },
         { cost: 1, resource: ChannelDivinityPool },
       ],
-    },
+    }),
   ],
 })
 
@@ -436,10 +431,5 @@ export const WarPriest = Abilities.defineAbility('cleric/war-priest', {
     ],
   },
   costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
-  actions: [
-    {
-      name: 'Use War Priest',
-      action: ActionClass.Action,
-    },
-  ],
+  actions: [Actions.action({ name: 'Use War Priest', class: ActionClass.Action })],
 })

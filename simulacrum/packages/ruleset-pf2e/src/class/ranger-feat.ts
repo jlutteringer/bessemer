@@ -1,4 +1,4 @@
-import { Abilities, Attributes, CharacterOptions, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { Abilities, Attributes, CharacterOptions, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { ResourcePool } from '@simulacrum/ruleset/resource-pool'
 import { Patches } from '@bessemer/cornerstone'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
@@ -70,12 +70,12 @@ export const CrossbowAceAction = Abilities.defineAbility('feat/crossbow-ace/acti
   description: '*Ranger*',
   prerequisites: [Traits.traitPrerequisite(CrossbowAce)],
   actions: [
-    {
+    Actions.action({
       name: 'Crossbow Ace',
       description:
         '**Requirements** You are wielding a crossbow with reload 1 or higher\n\nYour deep understanding of the crossbow allows you to reload efficiently while moving yourself out of the line of return fire. Either [Create a Diversion](content:skills/create-a-diversion) or [Take Cover](content:playing-the-game/take-cover), then [Interact](content:playing-the-game/interact) to reload. As normal, you must meet the requirements to Take Cover; you must be [prone](content:conditions/prone), benefiting from cover, or near a feature that allows you to Take Cover',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -93,12 +93,12 @@ export const HuntedShotAction = Abilities.defineAbility('feat/hunted-shot/action
   description: '*Flourish, Ranger*',
   prerequisites: [Traits.traitPrerequisite(HuntedShot)],
   actions: [
-    {
+    Actions.action({
       name: 'Hunted Shot',
       description:
         '**Requirements** You are wielding a ranged weapon with reload 0\n\nYou take two quick shots against the one you hunt. Make two Strikes against your prey with the required weapon. If both hit the same creature, combine their damage for the purpose of resistances and weaknesses. Apply your multiple attack penalty to each [Strike](content:playing-the-game/strike) normally',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -152,12 +152,12 @@ export const TwinTakedownAction = Abilities.defineAbility('feat/twin-takedown/ac
   description: '*Flourish, Ranger*',
   prerequisites: [Traits.traitPrerequisite(TwinTakedown)],
   actions: [
-    {
+    Actions.action({
       name: 'Twin Takedown',
       description:
         '**Requirements** You are wielding two melee weapons, each in a different hand\n\nYou swiftly attack your hunted prey with each of your weapons, potentially combining their damage into a single devastating attack. Make two Strikes against your hunted prey, one with each of the required weapons. If both hit the same hunted prey, combine their damage for the purpose of its resistances and weaknesses. Apply your multiple attack penalty to each [Strike](content:playing-the-game/strike) normally.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -191,12 +191,12 @@ export const HuntersAimAction = Abilities.defineAbility('feat/hunters-aim/action
   description: '*Concentrate, Ranger*',
   prerequisites: [Traits.traitPrerequisite(HuntersAim)],
   actions: [
-    {
+    Actions.action({
       name: "Hunter's Aim",
       description:
         'When you focus on aiming, your attack becomes particularly accurate. Make a ranged weapon [Strike](content:playing-the-game/strike) against your hunted prey. On this Strike, you gain a +2 circumstance bonus to the attack roll and ignore your prey’s concealed condition and any lesser cover.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
 })
@@ -223,12 +223,12 @@ export const QuickDrawAction = Abilities.defineAbility('feat/quick-draw/action',
   description: '*Gunslinger, Ranger, Rogue*',
   prerequisites: [Traits.traitPrerequisite(QuickDraw)],
   actions: [
-    {
+    Actions.action({
       name: 'Quick Draw',
       description:
         'You draw your weapon and attack with the same motion. You [Interact](content:playing-the-game/interact) to draw a weapon, then [Strike](content:playing-the-game/strike) with that weapon.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -267,12 +267,12 @@ export const DisruptPreyAction = Abilities.defineAbility('feat/disrupt-prey/acti
   description: '*Ranger*',
   prerequisites: [Traits.traitPrerequisite(DisruptPrey)],
   actions: [
-    {
+    Actions.action({
       name: 'Disrupt Prey',
       description:
         '**Trigger** Your hunted prey is within your reach, and it uses a manipulate action, uses a move action, or leaves a square during a move action it’s using\n\nMake a melee [Strike](content:playing-the-game/strike) against your prey. If the attack is a critical hit, you [disrupt](content:playing-the-game/disrupting-actions) the triggering action.',
-      action: ActionClass.Reaction,
-    },
+      class: ActionClass.Reaction,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
@@ -306,12 +306,12 @@ export const RunningReloadAction = Abilities.defineAbility('feat/running-reload/
   description: '*Gunslinger, Ranger*',
   prerequisites: [Traits.traitPrerequisite(RunningReload)],
   actions: [
-    {
+    Actions.action({
       name: 'Running Reload',
       description:
         'You can reload your weapon on the move. You [Stride](content:playing-the-game/stride), [Step](content:playing-the-game/step), or [Sneak](content:skills/sneak), then [Interact](content:playing-the-game/interact) to reload.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -329,12 +329,12 @@ export const ScoutsWarningAction = Abilities.defineAbility('feat/scouts-warning/
   description: '*Ranger, Rogue*',
   prerequisites: [Traits.traitPrerequisite(ScoutsWarning)],
   actions: [
-    {
+    Actions.action({
       name: "Scout's Warning",
       description:
         "**Trigger** You are about to roll a [Perception](characteristic:perception) or [Survival](characteristic:skill/survival) check for initiative\n\nYou visually or audibly warn your allies of danger, granting them each a +1 circumstance bonus to their initiative rolls, or a +2 circumstance bonus if you're using the Scout exploration activity. Depending on whether you use gestures or call out, this action gains either the [visual](content:traits/visual) or the [auditory](content:traits/auditory) trait, respectively.",
-      action: ActionClass.Free,
-    },
+      class: ActionClass.Free,
+    }),
   ],
 })
 
@@ -351,12 +351,12 @@ export const AdditionalRecollectionAction = Abilities.defineAbility('feat/additi
   description: '*Ranger*',
   prerequisites: [Traits.traitPrerequisite(AdditionalRecollection)],
   actions: [
-    {
+    Actions.action({
       name: 'Additional Recollection',
       description:
         '**Trigger** You succeed or critically succeed at a check to [Recall Knowledge](content:skills/recall-knowledge) on your hunted prey\n\nYou scan the battlefield quickly, remembering critical details about multiple opponents you face. You immediately attempt a check to Recall Knowledge about a different creature you can perceive.',
-      action: ActionClass.Free,
-    },
+      class: ActionClass.Free,
+    }),
   ],
 })
 
@@ -395,12 +395,12 @@ export const SkirmishStrikeAction = Abilities.defineAbility('feat/skirmish-strik
   description: '*Flourish, Ranger, Rogue*',
   prerequisites: [Traits.traitPrerequisite(SkirmishStrike)],
   actions: [
-    {
+    Actions.action({
       name: 'Skirmish Strike',
       description:
         'Your feet and weapon move in tandem. Either [Step](content:playing-the-game/step) and then [Strike](content:playing-the-game/strike), or Strike and then Step.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -435,12 +435,12 @@ export const DeadlyAimAction = Abilities.defineAbility('feat/deadly-aim/action',
   description: '*Flourish, Ranger*',
   prerequisites: [Traits.traitPrerequisite(DeadlyAim)],
   actions: [
-    {
+    Actions.action({
       name: 'Deadly Aim',
       description:
         '**Prerequisites** weapon specialization\n\nYou aim for your prey’s weak spots, making your shot more challenging but dealing more damage if you hit. Make a ranged [Strike](content:playing-the-game/strike) against your hunted prey at a –2 penalty. You gain a +4 circumstance bonus to damage on that Strike. This bonus increases to +6 at 11th level and +8 at 15th level.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -475,12 +475,12 @@ export const WardensBoonAction = Abilities.defineAbility('feat/wardens-boon/acti
   description: '*Ranger*',
   prerequisites: [Traits.traitPrerequisite(WardensBoon)],
   actions: [
-    {
+    Actions.action({
       name: "Warden's Boon",
       description:
         'You point out vulnerabilities present in your hunted prey, granting the benefits listed in Hunt Prey and your hunter’s edge to an ally until the end of their next turn. Depending on whether you call out or use gestures, this action gains either the auditory or visual trait.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -538,12 +538,12 @@ export const PenetratingShotAction = Abilities.defineAbility('feat/penetrating-s
   description: '*Ranger*',
   prerequisites: [Traits.traitPrerequisite(PenetratingShot)],
   actions: [
-    {
+    Actions.action({
       name: 'Penetrating Shot',
       description:
         '**Requirements** You are wielding a ranged weapon\n\nYou shoot clear through an intervening creature to hit your prey. Choose a target that is giving lesser cover to your hunted prey. Make a single ranged [Strike](content:playing-the-game/strike) with the required weapon against the chosen target and your hunted prey. This attack ignores any lesser cover the chosen target provides your hunted prey. Roll damage only once, and apply it to each creature you hit. A Penetrating Shot counts as two attacks for your multiple attack penalty',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
 })

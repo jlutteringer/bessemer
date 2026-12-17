@@ -1,4 +1,4 @@
-import { Abilities, ActionEffects, CharacterEffects, RulesetEntities, Tags, Traits } from '@simulacrum/ruleset'
+import { Abilities, CharacterEffects, RulesetEntities, Tags, Traits, Actions, ActionDurations } from '@simulacrum/ruleset'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import * as ActionEconomy from '@simulacrum/ruleset-khydrian-drift/action-economy'
 import { Expressions } from '@bessemer/cornerstone/expression'
@@ -22,16 +22,16 @@ export const BackInTheFight = Abilities.defineAbility('combat/back-in-the-fight'
   loadout: GeneralLoadoutSlot,
   prerequisites: [Traits.traitPrerequisite(BasicCombatTraining)],
   actions: [
-    {
+    Actions.action({
       name: 'Back in the Fight',
       description: 'Choose a creature adjacent to you. The target can end any [conditions](content:combat/conditions) affecting it.',
-      action: ActionClass.Action,
+      class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.MajorActions },
         { cost: StaminaCost.Medium, resource: Stamina },
       ],
-      targeting: { target: { range: RangeBand.Touch, count: 1 } },
-    },
+      targeting: Actions.select({ range: RangeBand.Touch }),
+    }),
   ],
 })
 
@@ -40,16 +40,16 @@ export const Blackjack = Abilities.defineAbility('combat/blackjack', {
   loadout: GeneralLoadoutSlot,
   prerequisites: [Traits.traitPrerequisite(BasicCombatTraining)],
   actions: [
-    {
+    Actions.action({
       name: 'Blackjack',
       description: 'Make a melee weapon attack against the Fortitude of a creature. On a hit, the target is stunned for 2 rounds.',
-      action: ActionClass.Action,
+      class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.MajorActions },
         { cost: StaminaCost.Medium, resource: Stamina },
       ],
-      targeting: { target: { range: RangeBand.Touch, count: 1 } },
-    },
+      targeting: Actions.select({ range: RangeBand.Touch }),
+    }),
   ],
 })
 
@@ -58,16 +58,16 @@ export const Tumble = Abilities.defineAbility('combat/tumble', {
   loadout: GeneralLoadoutSlot,
   prerequisites: [Traits.traitPrerequisite(BasicCombatTraining)],
   actions: [
-    {
+    Actions.action({
       name: 'Tumble',
       description:
         "For the rest of your turn, your movement doesn't provoke Opportunity Attacks, and you can move through enemies' spaces as if they were allies.",
-      action: ActionClass.Action,
+      class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.MinorActions },
         { cost: StaminaCost.Low, resource: Stamina },
       ],
-    },
+    }),
   ],
 })
 
@@ -76,15 +76,15 @@ export const ActionSurge = Abilities.defineAbility('combat/action-surge', {
   loadout: GeneralLoadoutSlot,
   prerequisites: [Traits.traitPrerequisite(BasicCombatTraining)],
   actions: [
-    {
+    Actions.action({
       name: 'Action Surge',
       description: 'You can take one additional Major Action this turn.',
-      action: ActionClass.Action,
+      class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.MinorActions },
         { cost: StaminaCost.High, resource: Stamina },
       ],
-    },
+    }),
   ],
 })
 
@@ -93,20 +93,29 @@ export const ExploitWeakness = Abilities.defineAbility('combat/exploit-weakness'
   loadout: GeneralLoadoutSlot,
   prerequisites: [Traits.traitPrerequisite(BasicCombatTraining)],
   actions: [
-    {
-      action: ActionClass.Action,
+    Actions.action({
+      class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.MajorActions },
         { cost: StaminaCost.Medium, resource: Stamina },
       ],
-      targeting: { target: { range: RangeBand.Touch, count: 1 } },
       potency: AgilityPotency,
-      test: {
-        offense: AgilityAttackRating,
-        defense: FortitudeDefense,
-        success: [ActionEffects.condition(Primed, { duration: { rounds: 1 } }), ActionEffects.condition(Vulnerable, { duration: { rounds: 1 } })],
-      },
-    },
+      targeting: Actions.select({
+        range: RangeBand.Touch,
+        effects: [
+          Actions.test({
+            offense: AgilityAttackRating,
+            defense: FortitudeDefense,
+            outcomes: {
+              success: [
+                Actions.condition(Primed, { duration: ActionDurations.rounds(1) }),
+                Actions.condition(Vulnerable, { duration: ActionDurations.rounds(1) }),
+              ],
+            },
+          }),
+        ],
+      }),
+    }),
   ],
 })
 

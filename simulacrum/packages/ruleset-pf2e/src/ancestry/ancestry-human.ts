@@ -1,4 +1,4 @@
-import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions } from '@bessemer/cornerstone/expression'
 import {
@@ -224,12 +224,12 @@ export const IncredibleImprovisationAction = Abilities.defineAbility('ancestry/h
   description: '*Human*',
   prerequisites: [Traits.traitPrerequisite(IncredibleImprovisation)],
   actions: [
-    {
+    Actions.action({
       name: 'Incredible Improvisation',
       description:
         '**Frequency** once per day\n\n**Trigger** You attempt a check using a skill you’re untrained in\n\nA stroke of brilliance gives you a major advantage with a skill despite your inexperience. Gain a +4 circumstance bonus to the triggering skill check.',
-      action: ActionClass.Free,
-    },
+      class: ActionClass.Free,
+    }),
   ],
 })
 

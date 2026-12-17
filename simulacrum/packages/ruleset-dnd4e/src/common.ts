@@ -1,4 +1,4 @@
-import { Abilities, CharacterEffects, ResourcePools } from '@simulacrum/ruleset'
+import { Abilities, CharacterEffects, ResourcePools, Actions } from '@simulacrum/ruleset'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import * as ActionEconomy from '@simulacrum/ruleset-dnd4e/action-economy'
@@ -15,7 +15,7 @@ export const MeleeBasicAttack = Abilities.defineAbility('common/melee-basic-atta
       '**Basic Attack**\n\n**At-Will** ✦ Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 1[W] + Strength modifier damage.\n\nIncrease damage to 2[W] + Strength modifier at 21st level.\n\n**Special:** You can use an unarmed attack as a weapon to make a melee basic attack.'
     ),
   ],
-  actions: [{ name: 'Melee Basic Attack', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Melee Basic Attack', class: ActionClass.Action })],
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
 })
 
@@ -28,7 +28,7 @@ export const RangedBasicAttack = Abilities.defineAbility('common/ranged-basic-at
       '**Basic Attack**\n\n**At-Will** ✦ Weapon\n\n**Standard Action** · Ranged weapon\n\n**Target:** One creature\n\n**Attack:** Dexterity vs. AC\n\n**Hit:** 1[W] + Dexterity modifier damage.\n\nIncrease damage to 2[W] + Dexterity modifier at 21st level.\n\n**Special:** Weapons with the heavy thrown property (see [page 216](content:equipment/weapon-properties)) use Strength instead of Dexterity for attack rolls and damage rolls.\n\n**Special:** Warlocks can use *[eldritch blast](ability:warlock/power/eldritch-blast)* as a ranged basic attack, and wizards can use *[magic missile](ability:wizard/power/magic-missile)* as a ranged basic attack.'
     ),
   ],
-  actions: [{ name: 'Ranged Basic Attack', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Ranged Basic Attack', class: ActionClass.Action })],
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
 })
 
@@ -41,7 +41,7 @@ export const SecondWind = Abilities.defineAbility('common/second-wind', {
       '**Second Wind**\n\n**Encounter** ✦ Healing\n\n**Standard Action** · Personal\n\n**Effect:** You spend a healing surge and regain hit points equal to your surge value. You gain a +2 bonus to all defenses until the start of your next turn.'
     ),
   ],
-  actions: [{ name: 'Second Wind', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Second Wind', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })

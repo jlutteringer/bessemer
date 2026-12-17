@@ -1,4 +1,4 @@
-import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions } from '@bessemer/cornerstone/expression'
 import {
@@ -227,12 +227,12 @@ export const GoblinScuttleAction = Abilities.defineAbility('ancestry/goblin/gobl
   description: '*Goblin*',
   prerequisites: [Traits.traitPrerequisite(GoblinScuttle)],
   actions: [
-    {
+    Actions.action({
       name: 'Goblin Scuttle',
       description:
         "**Trigger** An ally ends a move action adjacent to you\n\nYou take advantage of your ally's movement to adjust your position. You [Step](content:playing-the-game/step).",
-      action: ActionClass.Reaction,
-    },
+      class: ActionClass.Reaction,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
@@ -242,12 +242,12 @@ export const GoblinSongAction = Abilities.defineAbility('ancestry/goblin/goblin-
   description: '*Goblin*',
   prerequisites: [Traits.traitPrerequisite(GoblinSong)],
   actions: [
-    {
+    Actions.action({
       name: 'Goblin Song',
       description:
         'You sing annoying goblin songs, distracting your foes with silly and repetitive lyrics. Attempt a [Performance](characteristic:skill/performance) check against the [Will DC](characteristic:will) of a single enemy within 30 feet. This has all the usual traits and restrictions of a [Performance](characteristic:skill/performance) check to sing.\n\nYou can affect up to two targets within range if you have expert proficiency in Performance, four if you have master proficiency, and eight if you have legendary proficiency.\n\n**Critical Success** The target takes a –1 status penalty to [Perception](characteristic:perception) checks and Will saves for 1 minute.\n\n**Success** The target takes a –1 status penalty to Perception checks and Will saves for 1 round.\n\n**Critical Failure** The target is temporarily immune to attempts to use Goblin Song for 1 hour.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -257,12 +257,12 @@ export const KneecapAction = Abilities.defineAbility('ancestry/goblin/kneecap/ac
   description: '*Goblin*',
   prerequisites: [Traits.traitPrerequisite(Kneecap)],
   actions: [
-    {
+    Actions.action({
       name: 'Kneecap',
       description:
         "You deliver a punishing blow to an enemy's knee, shin, or other vulnerable anatomy within your reach. Make a melee [Strike](content:playing-the-game/strike) with a melee weapons or melee unarmed attack. This attack doesn't deal damage. On a hit, the target takes a –10-foot status penalty to its [Speed](characteristic:speed) (or a –15-foot status penalty on a critical hit). The penalty lasts for 1 round. This penalty applies only if the target has a land Speed and depends on legs or other targetable appendages to use its land Speed. As with all penalties to Speed, this can't reduce a creature's Speed below 5 feet.",
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -297,12 +297,12 @@ export const ClingAction = Abilities.defineAbility('ancestry/goblin/cling/action
   description: '*Goblin*',
   prerequisites: [Traits.traitPrerequisite(Cling)],
   actions: [
-    {
+    Actions.action({
       name: 'Cling',
       description:
         "**Requirements** Your last action was a successful [Strike](content:playing-the-game/strike) and you have a free hand\n\nYou hang onto a foe to harry them into submission. If your target moves while you're hanging onto it, you can choose to move with the target. The target is released if you choose not to move with it, at the start of your next turn, or if the target [Escapes](content:playing-the-game/escape). Attempts to Escape from a Cling are made against your [Acrobatics](characteristic:skill/acrobatics) DC and follow the rules on page 416, but they end the Cling instead of the conditions normally ended by the Escape action.\n\n**Special** You can use this action without a free hand if your preceding Strike was made with your jaws or a similar unarmed attack you could use to hang on. The GM determines which unarmed attacks apply. Hanging on in this way prevents you from using that unarmed attack.",
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })

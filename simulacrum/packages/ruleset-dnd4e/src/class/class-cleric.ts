@@ -1,4 +1,4 @@
-import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
@@ -32,7 +32,7 @@ export const DivineFortune = Abilities.defineAbility('cleric/feature/divine-fort
       '**Cleric Feature**\n\n**Encounter** ✦ Divine\n\n**Free Action** · Personal\n\n**Effect:** You gain a +1 bonus to your next attack roll or saving throw before the end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Channel Divinity: Divine Fortune', action: ActionClass.Free, costs: [{ cost: 1, resource: ChannelDivinity }] }],
+  actions: [Actions.action({ name: 'Channel Divinity: Divine Fortune', class: ActionClass.Free, costs: [{ cost: 1, resource: ChannelDivinity }] })],
 })
 
 export const TurnUndead = Abilities.defineAbility('cleric/feature/turn-undead', {
@@ -46,14 +46,14 @@ export const TurnUndead = Abilities.defineAbility('cleric/feature/turn-undead', 
     ),
   ],
   actions: [
-    {
+    Actions.action({
       name: 'Channel Divinity: Turn Undead',
-      action: ActionClass.Action,
+      class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.StandardActions },
         { cost: 1, resource: ChannelDivinity },
       ],
-    },
+    }),
   ],
 })
 
@@ -83,7 +83,7 @@ export const HealingWord = Abilities.defineAbility('cleric/feature/healing-word'
       '**Cleric Feature**\n\n**Encounter (Special)** ✦ Divine, Healing\n\n**Special:** You can use this power twice per encounter, but only once per round. At 16th level, you can use this power three times per encounter.\n\n**Minor Action** · Close burst 5 (10 at 11th level, 15 at 21st level)\n\n**Target:** You or one ally\n\n**Effect:** The target can spend a healing surge and regain an additional 1d6 hit points.\n\nIncrease the amount of additional hit points regained to 2d6 at 6th level, 3d6 at 11th level, 4d6 at 16th level, 5d6 at 21st level, and 6d6 at 26th level.'
     ),
   ],
-  actions: [{ name: 'Healing Word', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Healing Word', class: ActionClass.Action })],
   resource: { size: 2, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
 })

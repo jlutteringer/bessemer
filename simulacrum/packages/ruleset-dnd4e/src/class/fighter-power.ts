@@ -1,4 +1,4 @@
-import { Abilities, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { Abilities, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import * as ActionEconomy from '@simulacrum/ruleset-dnd4e/action-economy'
@@ -34,7 +34,7 @@ export const Cleave = Abilities.defineAbility('fighter/power/cleave', {
       '**Fighter Attack 1**\n\n**At-Will** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 1[W] + Strength modifier damage, and an enemy adjacent to you takes damage equal to your Strength modifier.\n\nIncrease damage to 2[W] + Strength modifier at 21st level.'
     ),
   ],
-  actions: [{ name: 'Cleave', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Cleave', class: ActionClass.Action })],
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
 })
 
@@ -49,7 +49,7 @@ export const ReapingStrike = Abilities.defineAbility('fighter/power/reaping-stri
       "**Fighter Attack 1**\n\n**At-Will** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 1[W] + Strength modifier damage.\n\nIncrease damage to 2[W] + Strength modifier at 21st level.\n\n**Miss:** Half Strength modifier damage. If you're wielding a two-handed weapon, you deal damage equal to your Strength modifier."
     ),
   ],
-  actions: [{ name: 'Reaping Strike', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Reaping Strike', class: ActionClass.Action })],
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
 })
 
@@ -64,7 +64,7 @@ export const SureStrike = Abilities.defineAbility('fighter/power/sure-strike', {
       '**Fighter Attack 1**\n\n**At-Will** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength + 2 vs. AC\n\n**Hit:** 1[W] damage.\n\nIncrease damage to 2[W] at 21st level.'
     ),
   ],
-  actions: [{ name: 'Sure Strike', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Sure Strike', class: ActionClass.Action })],
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
 })
 
@@ -79,7 +79,7 @@ export const TideOfIron = Abilities.defineAbility('fighter/power/tide-of-iron', 
       '**Fighter Attack 1**\n\n**At-Will** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Requirement:** You must be using a shield.\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 1[W] + Strength modifier damage, and you push the target 1 square if it is your size, smaller than you, or one size category larger. You can shift into the space that the target occupied.\n\nIncrease damage to 2[W] + Strength modifier at 21st level.'
     ),
   ],
-  actions: [{ name: 'Tide of Iron', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Tide of Iron', class: ActionClass.Action })],
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
 })
 
@@ -95,7 +95,7 @@ export const CoveringAttack = Abilities.defineAbility('fighter/power/covering-at
       '**Fighter Attack 1**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage, and an ally adjacent to the target can shift 2 squares.'
     ),
   ],
-  actions: [{ name: 'Covering Attack', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Covering Attack', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -111,7 +111,7 @@ export const PassingAttack = Abilities.defineAbility('fighter/power/passing-atta
       '**Fighter Attack 1**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Primary Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 1[W] + Strength modifier damage, and you can shift 1 square. Make a secondary attack.\n\n**Secondary Target:** One creature other than the primary target\n\n**Secondary Attack:** Strength + 2 vs. AC\n\n**Hit:** 1[W] + Strength modifier damage.'
     ),
   ],
-  actions: [{ name: 'Passing Attack', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Passing Attack', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -128,7 +128,7 @@ export const SpinningSweep = Abilities.defineAbility('fighter/power/spinning-swe
       '**Fighter Attack 1**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 1[W] + Strength modifier damage, and you knock the target prone.'
     ),
   ],
-  actions: [{ name: 'Spinning Sweep', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Spinning Sweep', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -145,7 +145,7 @@ export const SteelSerpentStrike = Abilities.defineAbility('fighter/power/steel-s
       '**Fighter Attack 1**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage, and the target is slowed and cannot shift until end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Steel Serpent Strike', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Steel Serpent Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -161,7 +161,7 @@ export const BruteStrike = Abilities.defineAbility('fighter/power/brute-strike',
       '**Fighter Attack 1**\n\n**Daily** ✦ Martial, Reliable, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 3[W] + Strength modifier damage.'
     ),
   ],
-  actions: [{ name: 'Brute Strike', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Brute Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -177,7 +177,7 @@ export const ComebackStrike = Abilities.defineAbility('fighter/power/comeback-st
       '**Fighter Attack 1**\n\n**Daily** ✦ Healing, Martial, Reliable, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage, and you can spend a healing surge.'
     ),
   ],
-  actions: [{ name: 'Comeback Strike', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Comeback Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -193,7 +193,7 @@ export const VillainsMenace = Abilities.defineAbility('fighter/power/villains-me
       '**Fighter Attack 1**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage, and you gain a +2 power bonus to attack rolls and a +4 power bonus to damage rolls against the target until the end of the encounter.\n\n**Miss:** Gain a +1 power bonus to attack rolls and a +2 power bonus to damage rolls against the target until the end of the encounter.'
     ),
   ],
-  actions: [{ name: "Villain's Menace", action: ActionClass.Action }],
+  actions: [Actions.action({ name: "Villain's Menace", class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -209,7 +209,7 @@ export const BoundlessEndurance = Abilities.defineAbility('fighter/power/boundle
       '**Fighter Utility 2**\n\n**Daily** ✦ Healing, Martial, Stance\n\n**Minor Action** · Personal\n\n**Effect:** You gain regeneration 2 + your Constitution modifier when you are bloodied.'
     ),
   ],
-  actions: [{ name: 'Boundless Endurance', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Boundless Endurance', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
 })
@@ -225,7 +225,7 @@ export const GetOverHere = Abilities.defineAbility('fighter/power/get-over-here'
       '**Fighter Utility 2**\n\n**Encounter** ✦ Martial\n\n**Move Action** · Melee 1\n\n**Target:** One willing adjacent ally\n\n**Effect:** You slide the target 2 squares to a square that is adjacent to you.'
     ),
   ],
-  actions: [{ name: 'Get Over Here', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Get Over Here', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.MoveActions }, { cost: 1 }],
 })
@@ -241,7 +241,7 @@ export const NoOpening = Abilities.defineAbility('fighter/power/no-opening', {
       '**Fighter Utility 2**\n\n**Encounter** ✦ Martial\n\n**Immediate Interrupt** · Personal\n\n**Trigger:** An enemy attacks you and has combat advantage against you\n\n**Effect:** Cancel the combat advantage you were about to grant to the attack.'
     ),
   ],
-  actions: [{ name: 'No Opening', action: ActionClass.Interrupt }],
+  actions: [Actions.action({ name: 'No Opening', class: ActionClass.Interrupt })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
 })
@@ -257,7 +257,7 @@ export const Unstoppable = Abilities.defineAbility('fighter/power/unstoppable', 
       '**Fighter Utility 2**\n\n**Daily** ✦ Healing, Martial\n\n**Minor Action** · Personal\n\n**Effect:** You gain temporary hit points equal to 2d6 + your Constitution modifier.'
     ),
   ],
-  actions: [{ name: 'Unstoppable', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Unstoppable', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
 })
@@ -273,7 +273,7 @@ export const ArmorPiercingThrust = Abilities.defineAbility('fighter/power/armor-
       "**Fighter Attack 3**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. Reflex\n\n**Weapon:** If you're wielding a light blade or a spear, you gain a bonus to the attack roll equal to your Dexterity modifier.\n\n**Hit:** 1[W] + Strength modifier damage.\n\n**Weapon:** If you're wielding a light blade or a spear, you gain a bonus to the damage roll equal to your Dexterity modifier."
     ),
   ],
-  actions: [{ name: 'Armor-Piercing Thrust', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Armor-Piercing Thrust', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -289,7 +289,7 @@ export const CrushingBlow = Abilities.defineAbility('fighter/power/crushing-blow
       "**Fighter Attack 3**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage.\n\n**Weapon:** If you're wielding an axe, a hammer, or a mace, you gain a bonus to the damage roll equal to your Constitution modifier."
     ),
   ],
-  actions: [{ name: 'Crushing Blow', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Crushing Blow', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -305,7 +305,7 @@ export const DanceOfSteel = Abilities.defineAbility('fighter/power/dance-of-stee
       "**Fighter Attack 3**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage.\n\n**Weapon:** If you're wielding a polearm or a heavy blade, the target is slowed until the end of your next turn."
     ),
   ],
-  actions: [{ name: 'Dance of Steel', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Dance of Steel', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -321,7 +321,7 @@ export const PreciseStrike = Abilities.defineAbility('fighter/power/precise-stri
       '**Fighter Attack 3**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength + 4 vs. AC\n\n**Hit:** 1[W] + Strength modifier damage.'
     ),
   ],
-  actions: [{ name: 'Precise Strike', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Precise Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -337,7 +337,7 @@ export const RainOfBlows = Abilities.defineAbility('fighter/power/rain-of-blows'
       "**Fighter Attack 3**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Primary Target:** One creature\n\n**Attack:** Strength vs. AC, two attacks\n\n**Hit:** 1[W] + Strength modifier damage.\n\n**Weapon:** If you're wielding a light blade, a spear, or a flail and have Dexterity 15 or higher, make a secondary attack.\n\n**Secondary Target:** The same or a different target\n\n**Secondary Attack:** Strength vs. AC\n\n**Hit:** 1[W] + Strength modifier damage."
     ),
   ],
-  actions: [{ name: 'Rain of Blows', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Rain of Blows', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -353,7 +353,7 @@ export const SweepingBlow = Abilities.defineAbility('fighter/power/sweeping-blow
       "**Fighter Attack 3**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Close burst 1\n\n**Target:** Each enemy in burst you can see\n\n**Attack:** Strength vs. AC\n\n**Weapon:** If you're wielding an axe, a flail, a heavy blade, or a pick, you gain a bonus to the attack roll equal to one-half your Strength modifier.\n\n**Hit:** 1[W] + Strength modifier damage."
     ),
   ],
-  actions: [{ name: 'Sweeping Blow', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Sweeping Blow', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -369,7 +369,7 @@ export const CrackTheShell = Abilities.defineAbility('fighter/power/crack-the-sh
       '**Fighter Attack 5**\n\n**Daily** ✦ Martial, Reliable, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage, and the target takes ongoing 5 damage and a –2 penalty to AC (save ends both).'
     ),
   ],
-  actions: [{ name: 'Crack the Shell', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Crack the Shell', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -385,7 +385,7 @@ export const DizzyingBlow = Abilities.defineAbility('fighter/power/dizzying-blow
       '**Fighter Attack 5**\n\n**Daily** ✦ Martial, Reliable, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 3[W] + Strength modifier damage, and the target is immobilized (save ends).'
     ),
   ],
-  actions: [{ name: 'Dizzying Blow', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Dizzying Blow', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -401,7 +401,7 @@ export const RainOfSteel = Abilities.defineAbility('fighter/power/rain-of-steel'
       '**Fighter Attack 5**\n\n**Daily** ✦ Martial, Stance, Weapon\n\n**Minor Action** · Personal\n\n**Effect:** Any enemy that starts its turn adjacent to you takes 1[W] damage, as long as you are able to make opportunity attacks.'
     ),
   ],
-  actions: [{ name: 'Rain of Steel', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Rain of Steel', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
 })
@@ -417,7 +417,7 @@ export const BattleAwareness = Abilities.defineAbility('fighter/power/battle-awa
       '**Fighter Utility 6**\n\n**Daily** ✦ Martial\n\n**No Action** · Personal\n\n**Effect:** You gain a +10 bonus to your initiative check. Use this power after rolling your initiative.'
     ),
   ],
-  actions: [{ name: 'Battle Awareness', action: ActionClass.Free }],
+  actions: [Actions.action({ name: 'Battle Awareness', class: ActionClass.Free })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -433,7 +433,7 @@ export const DefensiveTraining = Abilities.defineAbility('fighter/power/defensiv
       '**Fighter Utility 6**\n\n**Daily** ✦ Martial, Stance\n\n**Minor Action** · Personal\n\n**Effect:** Gain a +2 power bonus to your Fortitude, Reflex, or Will defense.'
     ),
   ],
-  actions: [{ name: 'Defensive Training', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Defensive Training', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
 })
@@ -449,7 +449,7 @@ export const Unbreakable = Abilities.defineAbility('fighter/power/unbreakable', 
       '**Fighter Utility 6**\n\n**Encounter** ✦ Martial\n\n**Immediate Reaction** · Personal\n\n**Trigger:** You are hit by an attack\n\n**Effect:** Reduce the damage from the attack by 5 + your Constitution modifier.'
     ),
   ],
-  actions: [{ name: 'Unbreakable', action: ActionClass.Reaction }],
+  actions: [Actions.action({ name: 'Unbreakable', class: ActionClass.Reaction })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
 })
@@ -465,7 +465,7 @@ export const ComeAndGetIt = Abilities.defineAbility('fighter/power/come-and-get-
       "**Fighter Attack 7**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Close burst 3\n\n**Target:** Each enemy in burst you can see\n\n**Effect:** Each target must shift 2 and end adjacent to you, if possible. A target that can't end adjacent to you doesn't move. You can then attack any targets that are adjacent to you (close burst 1).\n\n**Attack:** Strength vs. AC\n\n**Hit:** 1[W] + Strength modifier damage."
     ),
   ],
-  actions: [{ name: 'Come and Get It', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Come and Get It', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -482,7 +482,7 @@ export const GriffonsWrath = Abilities.defineAbility('fighter/power/griffons-wra
       '**Fighter Attack 7**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage, and the target takes a –2 penalty to AC until the end of your next turn.'
     ),
   ],
-  actions: [{ name: "Griffon's Wrath", action: ActionClass.Action }],
+  actions: [Actions.action({ name: "Griffon's Wrath", class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -499,7 +499,7 @@ export const IronBulwark = Abilities.defineAbility('fighter/power/iron-bulwark',
       "**Fighter Attack 7**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage.\n\n**Effect:** You gain a +1 power bonus to AC (or a +2 bonus if you're using a shield) until the end of your next turn."
     ),
   ],
-  actions: [{ name: 'Iron Bulwark', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Iron Bulwark', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -515,7 +515,7 @@ export const RecklessStrike = Abilities.defineAbility('fighter/power/reckless-st
       '**Fighter Attack 7**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength –2 vs. AC\n\n**Hit:** 3[W] + Strength modifier damage.'
     ),
   ],
-  actions: [{ name: 'Reckless Strike', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Reckless Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -531,7 +531,7 @@ export const SuddenSurge = Abilities.defineAbility('fighter/power/sudden-surge',
       '**Fighter Attack 7**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage.\n\n**Effect:** Move a number of squares equal to your Dexterity modifier (minimum 1).'
     ),
   ],
-  actions: [{ name: 'Sudden Surge', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Sudden Surge', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -547,7 +547,7 @@ export const ShiftTheBattlefield = Abilities.defineAbility('fighter/power/shift-
       '**Fighter Attack 9**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Close burst 1\n\n**Target:** Each enemy in burst you can see\n\n**Attack:** Strength vs. AC\n\n**Hit:** 2[W] + Strength modifier damage, and you slide the target 1 square.\n\n**Miss:** Half damage.'
     ),
   ],
-  actions: [{ name: 'Shift the Battlefield', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Shift the Battlefield', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -563,7 +563,7 @@ export const ThicketOfBlades = Abilities.defineAbility('fighter/power/thicket-of
       '**Fighter Attack 9**\n\n**Daily** ✦ Martial, Reliable, Weapon\n\n**Standard Action** · Close burst 1\n\n**Target:** Each enemy in burst you can see\n\n**Attack:** Strength vs. AC\n\n**Hit:** 3[W] + Strength modifier damage, and the target is slowed (save ends).'
     ),
   ],
-  actions: [{ name: 'Thicket of Blades', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Thicket of Blades', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -579,7 +579,7 @@ export const VictoriousSurge = Abilities.defineAbility('fighter/power/victorious
       '**Fighter Attack 9**\n\n**Daily** ✦ Healing, Martial, Reliable, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 3[W] + Strength modifier damage, and you regain hit points as if you had spent a healing surge.'
     ),
   ],
-  actions: [{ name: 'Victorious Surge', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Victorious Surge', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -595,7 +595,7 @@ export const IntoTheFray = Abilities.defineAbility('fighter/power/into-the-fray'
       '**Fighter Utility 10**\n\n**Encounter** ✦ Martial\n\n**Minor Action** · Personal\n\n**Effect:** You can move 3 squares, as long as you can end your move adjacent to an enemy.'
     ),
   ],
-  actions: [{ name: 'Into the Fray', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Into the Fray', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
 })
@@ -611,7 +611,7 @@ export const LastDitchEvasion = Abilities.defineAbility('fighter/power/last-ditc
       '**Fighter Utility 10**\n\n**Daily** ✦ Martial\n\n**Immediate Interrupt** · Personal\n\n**Trigger:** You are hit by an attack\n\n**Effect:** You take no damage from the attack that just hit you. However, you are stunned and take a –2 penalty to all defenses until the end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Last Ditch Evasion', action: ActionClass.Interrupt }],
+  actions: [Actions.action({ name: 'Last Ditch Evasion', class: ActionClass.Interrupt })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
 })
@@ -627,7 +627,7 @@ export const StalwartGuard = Abilities.defineAbility('fighter/power/stalwart-gua
       "**Fighter Utility 10**\n\n**Daily** ✦ Martial\n\n**Minor Action** · Close burst 1\n\n**Target:** Each ally in burst\n\n**Effect:** The targets gain a +1 shield bonus to AC until the end of the encounter. If you are using a shield, increase the bonus to +2 and apply it to your allies' Reflex defense as well."
     ),
   ],
-  actions: [{ name: 'Stalwart Guard', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Stalwart Guard', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
 })

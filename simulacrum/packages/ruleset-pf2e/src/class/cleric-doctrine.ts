@@ -1,4 +1,4 @@
-import { Abilities, Tags, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { Abilities, Tags, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions } from '@bessemer/cornerstone/expression'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
@@ -75,7 +75,7 @@ export const HealingFontHeal = Abilities.defineAbility('cleric/healing-font/heal
   resource: { size: 4, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
   universal: false,
-  actions: [{ name: 'Heal', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Heal', class: ActionClass.Action })],
 })
 
 export const HarmfulFontHarm = Abilities.defineAbility('cleric/harmful-font/harm', {
@@ -85,7 +85,7 @@ export const HarmfulFontHarm = Abilities.defineAbility('cleric/harmful-font/harm
   resource: { size: 4, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
   universal: false,
-  actions: [{ name: 'Harm', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Harm', class: ActionClass.Action })],
 })
 
 export const HealingFont = Traits.defineTrait('cleric/divine-font/healing-font', {

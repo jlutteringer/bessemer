@@ -1,4 +1,4 @@
-import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
@@ -131,12 +131,12 @@ export const DebilitatingStrikeAction = Abilities.defineAbility('rogue/debilitat
   description: '*Rogue*',
   prerequisites: [Traits.traitPrerequisite(DebilitatingStrike)],
   actions: [
-    {
+    Actions.action({
       name: 'Debilitating Strike',
       description:
         '**Trigger** Your [Strike](content:playing-the-game/strike) hits an [off-guard](content:conditions/off-guard) creature and deals damage.\n\nYou apply one of the following debilitations, which lasts until the end of your next turn.\n\n- **Debilitation** The target takes a –10-foot status penalty to its Speeds.\n\n- **Debilitation** The target becomes [enfeebled 1](content:conditions/enfeebled).',
-      action: ActionClass.Free,
-    },
+      class: ActionClass.Free,
+    }),
   ],
 })
 

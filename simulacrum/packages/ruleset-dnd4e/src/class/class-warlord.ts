@@ -1,4 +1,4 @@
-import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
@@ -60,7 +60,7 @@ export const InspiringWord = Abilities.defineAbility('warlord/power/inspiring-wo
       '**Warlord Feature**\n\n**Encounter (Special)** ✦ Martial, Healing\n\n**Special:** You can use this power twice per encounter, but only once per round. At 16th level, you can use *inspiring word* three times per encounter.\n\n**Minor Action** · Close burst 5 (10 at 11th level, 15 at 21st level)\n\n**Target:** You or one ally in burst\n\n**Effect:** The target can spend a healing surge and regain an additional 1d6 hit points.\n\nThe amount of additional hit points regained is 2d6 at 6th level, 3d6 at 11th level, 4d6 at 16th level, 5d6 at 21st level, and 6d6 at 26th level.'
     ),
   ],
-  actions: [{ name: 'Inspiring Word', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Inspiring Word', class: ActionClass.Action })],
   resource: { size: 2, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
 })

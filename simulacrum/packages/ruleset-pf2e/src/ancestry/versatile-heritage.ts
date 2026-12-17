@@ -1,4 +1,4 @@
-import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, RulesetEntities, Traits } from '@simulacrum/ruleset'
+import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, RulesetEntities, Traits, Actions } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions } from '@bessemer/cornerstone/expression'
 import {
@@ -583,12 +583,12 @@ export const DivineWingsAction = Abilities.defineAbility('ancestry/nephilim/divi
   description: '*Divine, Morph, Nephilim*',
   prerequisites: [Traits.traitPrerequisite(DivineWings)],
   actions: [
-    {
+    Actions.action({
       name: 'Divine Wings',
       description:
         '**Frequency** once per day\n\nWith effort, you can call forth magical wings from your back, similar in appearance to those of your extraplanar forebear, whether they be elegantly feathered wings or ominous bat wings. These wings remain for 10 minutes. You gain a [fly Speed](content:playing-the-game/fly-speed) equal to your [Speed](characteristic:speed) while you’ve manifested your wings.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
 })

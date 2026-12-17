@@ -66,7 +66,7 @@ import { AllAttributeIncreases, AttributeIncrease } from '@simulacrum/ruleset-kh
 export const KhydrianDrift: Ruleset = {
   id: 'khydrian-drift' as RulesetReference,
   name: 'Khydrian Drift',
-  distanceUnit: { singular: 'square', plural: 'squares' },
+  vocabulary: { distanceUnit: { singular: 'square', plural: 'squares' }, outcomes: [] },
   entities: [
     SelectClassOption,
     SelectTraitOption,

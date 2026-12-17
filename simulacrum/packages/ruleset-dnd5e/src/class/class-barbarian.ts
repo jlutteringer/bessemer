@@ -1,4 +1,4 @@
-import { Abilities, Tags, Attributes, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { Abilities, Tags, Attributes, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import * as SavingThrowProficiencies from '@simulacrum/ruleset-dnd5e/tag/saving-throw-proficiency'
 import { Class } from '@simulacrum/ruleset-dnd5e/tag'
 import * as SkillProficiencies from '@simulacrum/ruleset-dnd5e/tag/skill-proficiency'
@@ -86,7 +86,7 @@ export const Rage = Abilities.defineAbility('barbarian/rage', {
     ],
   },
   costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
-  actions: [{ name: 'Enter Rage', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Enter Rage', class: ActionClass.Action })],
 })
 
 export const DangerSense = Traits.defineTrait('barbarian/danger-sense', {
@@ -113,7 +113,7 @@ export const RecklessAttack = Abilities.defineAbility('barbarian/reckless-attack
       'When you make your first attack roll on your turn, you can choose to attack recklessly. Until the start of your next turn, you have **Advantage on attack rolls using Strength**, but attack rolls against you also have Advantage.'
     ),
   ],
-  actions: [{ name: 'Attack Recklessly', action: ActionClass.Free }],
+  actions: [Actions.action({ name: 'Attack Recklessly', class: ActionClass.Free })],
 })
 
 export const BarbarianSubclass = Tags.defineTraitTag('barbarian/subclass', { name: 'Barbarian Subclass' })
@@ -219,12 +219,7 @@ export const WarriorOfTheGods = Abilities.defineAbility('barbarian/warrior-of-th
     refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
   costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
-  actions: [
-    {
-      name: 'Use Warrior of the Gods',
-      action: ActionClass.Action,
-    },
-  ],
+  actions: [Actions.action({ name: 'Use Warrior of the Gods', class: ActionClass.Action })],
 })
 
 export const Level4 = Traits.defineTrait('barbarian/level-4', {

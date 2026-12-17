@@ -1,4 +1,4 @@
-import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions } from '@bessemer/cornerstone/expression'
 import {
@@ -208,12 +208,12 @@ export const RazzleDazzleAction = Abilities.defineAbility('ancestry/gnome/razzle
   description: '*Gnome*',
   prerequisites: [Traits.traitPrerequisite(RazzleDazzle)],
   actions: [
-    {
+    Actions.action({
       name: 'Razzle-Dazzle',
       description:
         "**Frequency** once per hour\n\n**Trigger** You blind or dazzle a creature\n\nYou've spent considerable time practicing the manipulation of light, weaponizing your blade's reflection or bolstering the luminosity of magical displays to unconventional heights. Extend the duration of the [blinded](content:conditions/blinded) or [dazzled](content:conditions/dazzled) condition you give the target by 1 round.",
-      action: ActionClass.Free,
-    },
+      class: ActionClass.Free,
+    }),
   ],
 })
 
@@ -222,12 +222,12 @@ export const EnergizedFontAction = Abilities.defineAbility('ancestry/gnome/energ
   description: '*Gnome*',
   prerequisites: [Traits.traitPrerequisite(EnergizedFont)],
   actions: [
-    {
+    Actions.action({
       name: 'Energized Font',
       description:
         '**Frequency** once per day\n\n**Prerequisites** focus pool, at least one innate spell from a gnome heritage or ancestry feat that shares a tradition with at least one of your focus spells\n\nYou can focus your mind more quickly thanks to the magic that flows within you. You regain 1 Focus Point, up to your usual maximum.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -237,12 +237,12 @@ export const ProjectPersonaAction = Abilities.defineAbility('ancestry/gnome/proj
   description: '*Concentrate, Gnome, Illusion, Primal, Visual*',
   prerequisites: [Traits.traitPrerequisite(ProjectPersona)],
   actions: [
-    {
+    Actions.action({
       name: 'Project Persona',
       description:
         "Where others etch their armor to serve as a conduit for their imaginations, your vivid mind and bold personality allow you to project a more fitting persona over your lackluster armor. You change the shape and appearance of your armor to appear as ordinary or fine clothes of your imagining. The armor's statistics don't change. This effect lasts as long as you remain conscious and are wearing the armor. A creature can disbelieve the illusion by [Seeking](content:playing-the-game/seek) or touching your armor. The DC equals your [Will DC](characteristic:will).",
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -284,12 +284,12 @@ export const LifeLeapAction = Abilities.defineAbility('ancestry/gnome/life-leap/
   description: '*Gnome, Move, Teleportation*',
   prerequisites: [Traits.traitPrerequisite(LifeLeap)],
   actions: [
-    {
+    Actions.action({
       name: 'Life Leap',
       description:
         "**Requirements** You must be adjacent to a living creature\n\nYou phase through a space that a living creature occupies in a flash, spontaneously appearing on the opposite side of it in a vibrant display of colorful light. You move from your current location to another location that's still adjacent to the same living creature, but on the opposite side or corner of the creature's space. To determine whether a position is valid, use the same rules as for flanking: a line through the center of the two spaces must pass through opposite sides or corners of the creature's space.\n\nYou pass through the creature's life force, appearing in the selected location; this doesn't trigger reactions based on movement. You must be able to see your destination, and you can't move farther than your [Speed](characteristic:speed) would allow.",
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })

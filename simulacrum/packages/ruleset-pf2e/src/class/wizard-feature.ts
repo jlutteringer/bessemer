@@ -1,4 +1,4 @@
-import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions } from '@bessemer/cornerstone/expression'
@@ -196,7 +196,7 @@ export const DrainBondedItem = Abilities.defineAbility('wizard/drain-bonded-item
   prerequisites: [Traits.traitPrerequisite(ArcaneBond)],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
-  actions: [{ name: 'Drain Bonded Item', action: ActionClass.Free }],
+  actions: [Actions.action({ name: 'Drain Bonded Item', class: ActionClass.Free })],
 })
 
 export const WizardFeats = Traits.defineTrait('wizard/wizard-feats', {

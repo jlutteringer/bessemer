@@ -1,4 +1,4 @@
-import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions } from '@bessemer/cornerstone/expression'
 import {
@@ -256,11 +256,11 @@ export const ElfStepAction = Abilities.defineAbility('ancestry/elf/elf-step/acti
   description: '*Elf*',
   prerequisites: [Traits.traitPrerequisite(ElfStep)],
   actions: [
-    {
+    Actions.action({
       name: 'Elf Step',
       description: 'You move in a graceful dance, and even your steps are broad. You [Step](content:playing-the-game/step) 5 feet twice.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })

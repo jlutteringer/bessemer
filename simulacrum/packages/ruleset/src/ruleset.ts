@@ -1,3 +1,4 @@
+import { ActionOutcomeDefinition } from '@simulacrum/ruleset/action'
 import { Trait } from '@simulacrum/ruleset/trait'
 import { AbilityTag, ActionTag, TestTag, ConditionTag, CreatureTag, TraitTag, ZoneTag } from '@simulacrum/ruleset/tag'
 import { ResourcePoolDefinition } from '@simulacrum/ruleset/resource-pool'
@@ -42,7 +43,13 @@ export type AbstractRuleset = {
   content: Array<ContentSection>
 }
 
-export type Ruleset = { id: RulesetReference; distanceUnit: DistanceUnit } & AbstractRuleset
+/** How a ruleset words things: its distance unit, and any test outcomes beyond success and failure (PF2e's critical success and failure). */
+export type RulesetVocabulary = {
+  distanceUnit: DistanceUnit
+  outcomes: Array<ActionOutcomeDefinition>
+}
+
+export type Ruleset = { id: RulesetReference; vocabulary: RulesetVocabulary } & AbstractRuleset
 
 export type RulesetExtension = { id: RulesetExtensionReference } & AbstractRuleset & {
     ruleset: RulesetReference

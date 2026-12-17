@@ -13,7 +13,7 @@ import {
   isConditionDefinition,
   resolveTrigger,
   toReference,
-} from './action-model'
+} from '@simulacrum/ruleset/action'
 import { ValueOf } from 'type-fest'
 
 export const ActionDurationType = {

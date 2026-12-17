@@ -2,22 +2,14 @@ import * as Creatures from '@simulacrum/common/engine/creature'
 import { CharacterEffect, CharacterEffectSourceType } from '@simulacrum/common/engine/character-effect'
 import { CharacterProgression } from '@simulacrum/common/engine/engine'
 import { CharacterProgress } from '@simulacrum/common/engine/character/character-progression'
-import { Ability, AbilityReference, AbilityState } from '@simulacrum/common/engine/ability'
+import { Ability, AbilityReference, AbilityState, AbilityValue } from '@simulacrum/common/engine/ability'
 import { Modifier } from '@simulacrum/common/engine/attribute'
 import { LoadoutSlot } from '@simulacrum/common/engine/loadout'
 import { CharacteristicReference, CharacteristicValue } from '@simulacrum/common/engine/characteristic'
 import { ResourcePool, ResourcePoolReference, ResourcePoolValue } from '@simulacrum/common/engine/resource-pool'
 import { ExpressionContext, Expressions } from '@bessemer/cornerstone/expression'
 import { ExpressionEvaluator } from '@bessemer/cornerstone/expression/expression-evaluator'
-import {
-  Abilities,
-  ActionEffects,
-  Characteristics,
-  CharacterEffects,
-  ProgressionTables,
-  ResourcePools,
-  Traits,
-} from '@simulacrum/common/engine/engine'
+import { Abilities, Actions, Characteristics, CharacterEffects, ProgressionTables, ResourcePools, Traits } from '@simulacrum/common/engine/engine'
 import { Arrays, Misc, Objects } from '@bessemer/cornerstone'
 import { Ruleset } from '@simulacrum/common/engine/ruleset'
 import { UnknownRecord } from 'type-fest'
@@ -124,7 +116,6 @@ const buildInitialCharacteristics = (character: CharacterRecord, ruleset: Rulese
 
 const evaluateCharacterAbilities = (character: CharacterSheet, evaluator: ExpressionEvaluator, ruleset: Ruleset): Array<AbilityState> => {
   const effects = getProgressionEffects(character, ruleset)
-  const context = buildExpressionContext(character, ruleset)
   const gainAbilityEffects = CharacterEffects.filter(effects, CharacterEffects.GainAbility)
   const modifyActionEffects = CharacterEffects.filter(getAllEffects(character, ruleset), CharacterEffects.ModifyActionEffect)
   const universalAbilities = Abilities.getAbilities(ruleset)
@@ -142,7 +133,13 @@ const evaluateCharacterAbilities = (character: CharacterSheet, evaluator: Expres
       Modifier<Ability>
     >
     const modified = Abilities.evaluateModifiers(ability, modifiers, evaluator)
-    return { ability: ActionEffects.evaluateAbility(modified, modifyActionEffects, character, context, evaluator, ruleset), loadout }
+    const value: AbilityValue = {
+      ...modified.value,
+      actions: Actions.evaluateActions(modified.value.actions, modified.value, modifyActionEffects, evaluator),
+      activeModifiers: modified.activeModifiers,
+      inactiveModifiers: modified.inactiveModifiers,
+    }
+    return { ability: value, loadout }
   })
 }
 

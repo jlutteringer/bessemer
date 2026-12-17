@@ -1,4 +1,4 @@
-import { Abilities, Tags, Attributes, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { Abilities, Tags, Attributes, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import * as SavingThrowProficiencies from '@simulacrum/ruleset-dnd5e/tag/saving-throw-proficiency'
 import { Bard, Class } from '@simulacrum/ruleset-dnd5e/tag'
 import * as SkillProficiencies from '@simulacrum/ruleset-dnd5e/tag/skill-proficiency'
@@ -95,7 +95,7 @@ export const BardicInspiration = Abilities.defineAbility('bard/bardic-inspiratio
   ],
   resource: { size: CharismaModifierUses, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
-  actions: [{ name: 'Use Bardic Inspiration', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Use Bardic Inspiration', class: ActionClass.Action })],
 })
 
 export const Spellcasting = Abilities.defineAbility('bard/spellcasting', {
@@ -185,14 +185,14 @@ export const MantleOfInspiration = Abilities.defineAbility('bard/mantle-of-inspi
     ),
   ],
   actions: [
-    {
+    Actions.action({
       name: 'Use Mantle of Inspiration',
-      action: ActionClass.Action,
+      class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.BonusActions },
         { cost: 1, resource: BardicInspiration.resource },
       ],
-    },
+    }),
   ],
 })
 
@@ -222,14 +222,14 @@ export const CuttingWords = Abilities.defineAbility('bard/cutting-words', {
     ),
   ],
   actions: [
-    {
+    Actions.action({
       name: 'Use Cutting Words',
-      action: ActionClass.Reaction,
+      class: ActionClass.Reaction,
       costs: [
         { cost: 1, resource: ActionEconomy.Reactions },
         { cost: 1, resource: BardicInspiration.resource },
       ],
-    },
+    }),
   ],
 })
 

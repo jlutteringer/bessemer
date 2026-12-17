@@ -9,7 +9,7 @@ import * as ResourcePools from '@simulacrum/common/engine/resource-pool'
 import * as ProgressionTables from '@simulacrum/common/engine/progression-table'
 import * as Rulesets from '@simulacrum/common/engine/ruleset'
 import * as Damage from '@simulacrum/common/engine/damage'
-import * as ActionEffects from '@simulacrum/common/engine/action-effect'
+import * as Actions from '@simulacrum/common/engine/action'
 import * as Characters from '@simulacrum/common/engine/character/character'
 import * as Creatures from '@simulacrum/common/engine/creature'
 import * as CharacterOptions from '@simulacrum/common/engine/character/character-option'
@@ -27,7 +27,7 @@ export {
   ProgressionTables,
   Rulesets,
   Damage,
-  ActionEffects,
+  Actions,
   Characters,
   Creatures,
   CharacterOptions,

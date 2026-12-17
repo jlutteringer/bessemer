@@ -10,15 +10,9 @@ import * as CharacterValues from '@simulacrum/ruleset/character-value'
 import { Patch, Patchable } from '@bessemer/cornerstone/patch'
 import * as Tags from '@simulacrum/ruleset/tag'
 import { AbilityTag, AbilityTagReference, TagFilter, TagFilterProps } from '@simulacrum/ruleset/tag'
-import * as Targetings from '@simulacrum/ruleset/targeting'
-import { Targeting, TargetingProps } from '@simulacrum/ruleset/targeting'
-import * as ActionTests from '@simulacrum/ruleset/action-test'
-import { ActionEffect } from '@simulacrum/ruleset/action-effect'
-import { Valued } from '@simulacrum/ruleset/attribute'
-import * as Attributes from '@simulacrum/ruleset/attribute'
-import { ActionTest, ActionTestProps } from '@simulacrum/ruleset/action-test'
-import { ActionClass } from '@simulacrum/ruleset/action-class'
-import { Characteristic, CharacteristicReference } from '@simulacrum/ruleset/characteristic'
+import { Action, TriggeredAction } from '@simulacrum/ruleset/action'
+import { Ruleset } from '@simulacrum/ruleset/ruleset'
+import * as Descriptions from '@simulacrum/ruleset/describe'
 import { LoadoutType, LoadoutTypeReference } from '@simulacrum/ruleset/loadout'
 
 export type AbilityReference = RulesetEntityReference<typeof RulesetEntityType.Ability>
@@ -30,29 +24,21 @@ export interface Ability extends RulesetEntity {
   prerequisites: Array<Expression<boolean>>
   effects: Array<AbilityEffect>
   actions: Array<AbilityAction>
+  triggers: Array<TriggeredAction>
   resource: ResourcePoolDefinition | null
   universal: boolean
   loadout: LoadoutTypeReference | null
 }
 
-export interface AbilityAction {
-  name: string | null
-  description: RichTextJson | null
-
-  action: ActionClass
-  annotation: string | null
-  costs: Array<ResourceCost>
-  potency: CharacteristicReference | null
-  targeting: Targeting
-  test: ActionTest | null
-  effects: Array<Valued<ActionEffect>>
-}
+/** An action an ability gives: the action model's Action, with the ability's costs when it has none of its own. */
+export type AbilityAction = Action
 
 export type AbilityProps = RulesetEntityProps & {
   tags?: Array<AbilityTag>
   prerequisites?: Array<Expression<boolean>>
   effects?: Array<AbilityEffect>
-  actions?: Array<AbilityActionProps>
+  actions?: Array<Action>
+  triggers?: Array<TriggeredAction>
 
   resource?: ResourcePool
   costs?: Array<ResourceCostProps>
@@ -61,35 +47,9 @@ export type AbilityProps = RulesetEntityProps & {
   loadout?: LoadoutType
 }
 
-export type AbilityActionProps = {
-  name?: string
-  description?: string
-  action: ActionClass
-  annotation?: string
-
-  costs?: Array<ResourceCostProps>
-  potency?: Characteristic
-  targeting?: TargetingProps
-  test?: ActionTestProps
-  effects?: Array<ActionEffect>
-}
-
-const resolveCost = ({ cost, resource }: ResourceCostProps): ResourceCost => {
-  return Objects.isNil(resource) ? { cost } : { cost, resource: resource.id }
-}
-
-const resolveAction = (props: AbilityActionProps, defaultCosts: Array<ResourceCost>): AbilityAction => {
-  return {
-    name: props.name ?? null,
-    description: Objects.isNil(props.description) ? null : Tiptap.markdownToJson(props.description),
-    action: props.action,
-    annotation: props.annotation ?? null,
-    costs: Objects.isNil(props.costs) ? defaultCosts : props.costs.map(resolveCost),
-    potency: props.potency?.id ?? null,
-    targeting: Targetings.resolve(props.targeting ?? {}),
-    test: Objects.isNil(props.test) ? null : ActionTests.resolve(props.test),
-    effects: (props.effects ?? []).map(Attributes.valued),
-  }
+/** An action's costs are explicit: one with none of its own takes the ability's. */
+const resolveAction = (action: Action, defaultCosts: Array<ResourceCostProps>): AbilityAction => {
+  return action.costs.length === 0 ? { ...action, costs: defaultCosts } : action
 }
 
 type DefinedAbility<P extends AbilityProps> = Ability & (P extends { resource: ResourcePool } ? { resource: ResourcePoolDefinition } : {})
@@ -97,7 +57,7 @@ type DefinedAbility<P extends AbilityProps> = Ability & (P extends { resource: R
 export const defineAbility = <P extends AbilityProps>(reference: string, props: P): DefinedAbility<P> => {
   const resource = Objects.isNil(props.resource) ? null : ResourcePools.defineResourcePool(reference, { name: props.name, ...props.resource })
 
-  const costs = (props.costs ?? []).map(resolveCost)
+  const costs = props.costs ?? []
 
   return {
     id: buildReference(RulesetEntityType.Ability, reference),
@@ -107,10 +67,16 @@ export const defineAbility = <P extends AbilityProps>(reference: string, props: 
     prerequisites: props.prerequisites ?? [],
     effects: props.effects ?? [],
     actions: (props.actions ?? []).map((it) => resolveAction(it, costs)),
+    triggers: props.triggers ?? [],
     resource,
     universal: props.universal ?? true,
     loadout: props.loadout?.id ?? null,
   } as DefinedAbility<P>
+}
+
+/** The ability as text: its triggers, its actions, then the conditions they refer to. */
+export const describe = (ability: Ability, ruleset: Ruleset): string => {
+  return Descriptions.describeAbility(ability, ruleset.vocabulary)
 }
 
 export const abilityPrerequisite = (ability: Ability): Expression<boolean> => {
@@ -131,7 +97,7 @@ export const resolvePatch = (patch: Patch<AbilityPatchProps>): Patch<Ability> =>
   const { actions, ...properties } = patch.patch
   return Patches.patch<Ability>({
     ...properties,
-    ...(Objects.isPresent(actions) ? { actions: mapListPatch<AbilityActionProps, AbilityAction>(actions, (it) => resolveAction(it, [])) } : {}),
+    ...(Objects.isPresent(actions) ? { actions: mapListPatch<Action, AbilityAction>(actions, (it) => resolveAction(it, [])) } : {}),
   })
 }
 

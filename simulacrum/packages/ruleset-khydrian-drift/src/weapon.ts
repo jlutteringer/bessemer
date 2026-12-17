@@ -1,4 +1,4 @@
-import { Abilities, ActionEffects, Tags } from '@simulacrum/ruleset'
+import { Abilities, Tags, Actions } from '@simulacrum/ruleset'
 import { NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
 import { Potency } from '@simulacrum/ruleset/damage'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
@@ -36,17 +36,21 @@ export const Handgun = Abilities.defineAbility('weapon/handgun', {
   tags: [Weapon, OneHanded],
   loadout: WeaponLoadout,
   actions: [
-    {
+    Actions.action({
       name: 'Attack with Handgun',
-      action: ActionClass.Action,
-      targeting: { target: { range: RangeBand.Medium, count: 1 } },
+      class: ActionClass.Action,
       potency: AgilityPotency,
-      test: {
-        offense: AgilityAttackRating,
-        defense: ArmorClass,
-        success: [ActionEffects.damage(NumericExpressions.sum([RandomExpressions.dice(1, 4), Potency]), Ballistic)],
-      },
-    },
+      targeting: Actions.select({
+        range: RangeBand.Medium,
+        effects: [
+          Actions.test({
+            offense: AgilityAttackRating,
+            defense: ArmorClass,
+            outcomes: { success: [Actions.damage(NumericExpressions.sum([RandomExpressions.dice(1, 4), Potency]), Ballistic)] },
+          }),
+        ],
+      }),
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
 })
@@ -56,17 +60,21 @@ export const Dagger = Abilities.defineAbility('weapon/dagger', {
   tags: [Weapon, DualWield],
   loadout: WeaponLoadout,
   actions: [
-    {
+    Actions.action({
       name: 'Attack with Dagger',
-      action: ActionClass.Action,
-      targeting: { target: { range: RangeBand.Touch, count: 1 } },
+      class: ActionClass.Action,
       potency: BrawnPotency,
-      test: {
-        offense: BrawnAttackRating,
-        defense: ArmorClass,
-        success: [ActionEffects.damage(NumericExpressions.sum([RandomExpressions.dice(1, 6), Potency]), Physical)],
-      },
-    },
+      targeting: Actions.select({
+        range: RangeBand.Touch,
+        effects: [
+          Actions.test({
+            offense: BrawnAttackRating,
+            defense: ArmorClass,
+            outcomes: { success: [Actions.damage(NumericExpressions.sum([RandomExpressions.dice(1, 6), Potency]), Physical)] },
+          }),
+        ],
+      }),
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
 })
@@ -76,17 +84,21 @@ export const SubmachineGun = Abilities.defineAbility('weapon/submachine-gun', {
   tags: [Weapon, OneHanded],
   loadout: WeaponLoadout,
   actions: [
-    {
+    Actions.action({
       name: 'Attack with Submachine Gun',
-      action: ActionClass.Action,
-      targeting: { target: { range: RangeBand.Medium, count: 1 } },
+      class: ActionClass.Action,
       potency: AgilityPotency,
-      test: {
-        offense: AgilityAttackRating,
-        defense: ArmorClass,
-        success: [ActionEffects.damage(NumericExpressions.sum([RandomExpressions.dice(1, 6), Potency]), Ballistic)],
-      },
-    },
+      targeting: Actions.select({
+        range: RangeBand.Medium,
+        effects: [
+          Actions.test({
+            offense: AgilityAttackRating,
+            defense: ArmorClass,
+            outcomes: { success: [Actions.damage(NumericExpressions.sum([RandomExpressions.dice(1, 6), Potency]), Ballistic)] },
+          }),
+        ],
+      }),
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
 })
@@ -96,17 +108,21 @@ export const HandCannon = Abilities.defineAbility('weapon/hand-cannon', {
   tags: [Weapon, OneHanded],
   loadout: WeaponLoadout,
   actions: [
-    {
+    Actions.action({
       name: 'Attack with Hand Cannon',
-      action: ActionClass.Action,
-      targeting: { target: { range: RangeBand.Short, count: 1 } },
+      class: ActionClass.Action,
       potency: AgilityPotency,
-      test: {
-        offense: AgilityAttackRating,
-        defense: ArmorClass,
-        success: [ActionEffects.damage(NumericExpressions.sum([RandomExpressions.dice(1, 8), Potency]), Ballistic)],
-      },
-    },
+      targeting: Actions.select({
+        range: RangeBand.Short,
+        effects: [
+          Actions.test({
+            offense: AgilityAttackRating,
+            defense: ArmorClass,
+            outcomes: { success: [Actions.damage(NumericExpressions.sum([RandomExpressions.dice(1, 8), Potency]), Ballistic)] },
+          }),
+        ],
+      }),
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
 })
@@ -116,17 +132,21 @@ export const Carbine = Abilities.defineAbility('weapon/carbine', {
   tags: [Weapon, TwoHanded],
   loadout: WeaponLoadout,
   actions: [
-    {
+    Actions.action({
       name: 'Attack with Carbine',
-      action: ActionClass.Action,
-      targeting: { target: { range: RangeBand.Long, count: 1 } },
+      class: ActionClass.Action,
       potency: AgilityPotency,
-      test: {
-        offense: AgilityAttackRating,
-        defense: ArmorClass,
-        success: [ActionEffects.damage(NumericExpressions.sum([RandomExpressions.dice(1, 10), Potency]), Ballistic)],
-      },
-    },
+      targeting: Actions.select({
+        range: RangeBand.Long,
+        effects: [
+          Actions.test({
+            offense: AgilityAttackRating,
+            defense: ArmorClass,
+            outcomes: { success: [Actions.damage(NumericExpressions.sum([RandomExpressions.dice(1, 10), Potency]), Ballistic)] },
+          }),
+        ],
+      }),
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
 })
@@ -136,17 +156,21 @@ export const Shotgun = Abilities.defineAbility('weapon/shotgun', {
   tags: [Weapon, TwoHanded],
   loadout: WeaponLoadout,
   actions: [
-    {
+    Actions.action({
       name: 'Attack with Shotgun',
-      action: ActionClass.Action,
-      targeting: { target: { range: RangeBand.Short, count: 1 } },
+      class: ActionClass.Action,
       potency: AgilityPotency,
-      test: {
-        offense: AgilityAttackRating,
-        defense: ArmorClass,
-        success: [ActionEffects.damage(NumericExpressions.sum([RandomExpressions.dice(2, 6), Potency]), Ballistic)],
-      },
-    },
+      targeting: Actions.select({
+        range: RangeBand.Short,
+        effects: [
+          Actions.test({
+            offense: AgilityAttackRating,
+            defense: ArmorClass,
+            outcomes: { success: [Actions.damage(NumericExpressions.sum([RandomExpressions.dice(2, 6), Potency]), Ballistic)] },
+          }),
+        ],
+      }),
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
 })
@@ -156,18 +180,22 @@ export const SniperRifle = Abilities.defineAbility('weapon/sniper-rifle', {
   tags: [Weapon, TwoHanded],
   loadout: WeaponLoadout,
   actions: [
-    {
+    Actions.action({
       name: 'Attack with Sniper Rifle',
       description: 'You have disadvantage when attacking targets within Medium range.',
-      action: ActionClass.Action,
-      targeting: { target: { range: RangeBand.Extreme, count: 1 } },
+      class: ActionClass.Action,
       potency: AgilityPotency,
-      test: {
-        offense: AgilityAttackRating,
-        defense: ArmorClass,
-        success: [ActionEffects.damage(NumericExpressions.sum([RandomExpressions.dice(1, 12), Potency]), Ballistic)],
-      },
-    },
+      targeting: Actions.select({
+        range: RangeBand.Extreme,
+        effects: [
+          Actions.test({
+            offense: AgilityAttackRating,
+            defense: ArmorClass,
+            outcomes: { success: [Actions.damage(NumericExpressions.sum([RandomExpressions.dice(1, 12), Potency]), Ballistic)] },
+          }),
+        ],
+      }),
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
 })
@@ -177,17 +205,21 @@ export const Bow = Abilities.defineAbility('weapon/bow', {
   tags: [Weapon, TwoHanded],
   loadout: WeaponLoadout,
   actions: [
-    {
+    Actions.action({
       name: 'Attack with Bow',
-      action: ActionClass.Action,
-      targeting: { target: { range: RangeBand.Long, count: 1 } },
+      class: ActionClass.Action,
       potency: AgilityPotency,
-      test: {
-        offense: AgilityAttackRating,
-        defense: ArmorClass,
-        success: [ActionEffects.damage(NumericExpressions.sum([RandomExpressions.dice(1, 8), Potency]), Physical)],
-      },
-    },
+      targeting: Actions.select({
+        range: RangeBand.Long,
+        effects: [
+          Actions.test({
+            offense: AgilityAttackRating,
+            defense: ArmorClass,
+            outcomes: { success: [Actions.damage(NumericExpressions.sum([RandomExpressions.dice(1, 8), Potency]), Physical)] },
+          }),
+        ],
+      }),
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
 })

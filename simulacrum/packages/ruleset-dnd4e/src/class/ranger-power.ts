@@ -1,4 +1,4 @@
-import { Abilities, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { Abilities, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import * as ActionEconomy from '@simulacrum/ruleset-dnd4e/action-economy'
@@ -33,7 +33,7 @@ export const CarefulAttack = Abilities.defineAbility('ranger/power/careful-attac
       '**Ranger Attack 1**\n\n**At-Will** ✦ Martial, Weapon\n\n**Standard Action** · Melee or Ranged weapon\n\n**Requirement:** You must be wielding two melee weapons or a ranged weapon.\n\n**Target:** One creature\n\n**Attack:** Strength + 2 vs. AC (melee) or Dexterity + 2 vs. AC (ranged).\n\n**Hit:** 1[W] damage (melee) or 1[W] damage (ranged).\n\nIncrease damage to 2[W] (melee) or 2[W] (ranged) at 21st level.'
     ),
   ],
-  actions: [{ name: 'Careful Attack', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Careful Attack', class: ActionClass.Action })],
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
 })
 
@@ -48,7 +48,7 @@ export const HitAndRun = Abilities.defineAbility('ranger/power/hit-and-run', {
       '**Ranger Attack 1**\n\n**At-Will** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC\n\n**Hit:** 1[W] + Strength modifier damage\n\nIncrease damage to 2[W] + Strength modifier at 21st level.\n\n**Effect:** If you move in the same turn after this attack, leaving the first square adjacent to the target does not provoke an opportunity attack from the target.'
     ),
   ],
-  actions: [{ name: 'Hit and Run', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Hit and Run', class: ActionClass.Action })],
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
 })
 
@@ -63,7 +63,7 @@ export const NimbleStrike = Abilities.defineAbility('ranger/power/nimble-strike'
       '**Ranger Attack 1**\n\n**At-Will** ✦ Martial, Weapon\n\n**Standard Action** · Ranged weapon\n\n**Target:** One creature\n\n**Special:** Shift 1 square before or after you attack\n\n**Attack:** Dexterity vs. AC\n\n**Hit:** 1[W] + Dexterity modifier damage.\n\nIncrease damage to 2[W] + Dexterity modifier at 21st level.'
     ),
   ],
-  actions: [{ name: 'Nimble Strike', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Nimble Strike', class: ActionClass.Action })],
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
 })
 
@@ -78,7 +78,7 @@ export const TwinStrike = Abilities.defineAbility('ranger/power/twin-strike', {
       '**Ranger Attack 1**\n\n**At-Will** ✦ Martial, Weapon\n\n**Standard Action** · Melee or Ranged weapon\n\n**Requirement:** You must be wielding two melee weapons or a ranged weapon.\n\n**Targets:** One or two creatures\n\n**Attack:** Strength vs. AC (melee; main weapon and off-hand weapon) or Dexterity vs. AC (ranged), two attacks\n\n**Hit:** 1[W] damage per attack.\n\nIncrease damage to 2[W] at 21st level.'
     ),
   ],
-  actions: [{ name: 'Twin Strike', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Twin Strike', class: ActionClass.Action })],
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
 })
 
@@ -93,7 +93,7 @@ export const DireWolverineStrike = Abilities.defineAbility('ranger/power/dire-wo
       '**Ranger Attack 1**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Close burst 1\n\n**Requirement:** You must be wielding two melee weapons.\n\n**Target:** Each enemy in burst you can see\n\n**Attack:** Strength vs. AC\n\n**Hit:** 1[W] + Strength modifier damage.'
     ),
   ],
-  actions: [{ name: 'Dire Wolverine Strike', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Dire Wolverine Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -109,7 +109,7 @@ export const EvasiveStrike = Abilities.defineAbility('ranger/power/evasive-strik
       '**Ranger Attack 1**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee or Ranged weapon\n\n**Target:** One creature\n\n**Special:** You can shift a number of squares equal to 1 + your Wisdom modifier either before or after the attack.\n\n**Attack:** Strength vs. AC (melee) or Dexterity vs. AC (ranged)\n\n**Hit:** 2[W] + Strength modifier damage (melee) or 2[W] + Dexterity modifier damage (ranged).'
     ),
   ],
-  actions: [{ name: 'Evasive Strike', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Evasive Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -126,7 +126,7 @@ export const FoxsCunning = Abilities.defineAbility('ranger/power/foxs-cunning', 
       '**Ranger Attack 1**\n\n**Encounter** ✦ Martial, Weapon\n\n**Immediate Reaction** · Melee or Ranged weapon\n\n**Trigger:** An enemy makes a melee attack against you\n\n**Attack:** You can shift 1 square, then make a basic attack against the enemy.\n\n**Special:** Gain a power bonus to your basic attack roll equal to your Wisdom modifier.'
     ),
   ],
-  actions: [{ name: "Fox's Cunning", action: ActionClass.Reaction }],
+  actions: [Actions.action({ name: "Fox's Cunning", class: ActionClass.Reaction })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
 })
@@ -142,7 +142,7 @@ export const TwoFangedStrike = Abilities.defineAbility('ranger/power/two-fanged-
       '**Ranger Attack 1**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee or Ranged weapon\n\n**Requirement:** You must be wielding two melee weapons or a ranged weapon.\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC (melee; main weapon and off-hand weapon) or Dexterity vs. AC (ranged), two attacks\n\n**Hit:** 1[W] + Strength modifier damage (melee) or 1[W] + Dexterity modifier damage (ranged) per attack. If both attacks hit, you deal extra damage equal to your Wisdom modifier.'
     ),
   ],
-  actions: [{ name: 'Two-Fanged Strike', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Two-Fanged Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -158,7 +158,7 @@ export const HuntersBearTrap = Abilities.defineAbility('ranger/power/hunters-bea
       '**Ranger Attack 1**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Melee or Ranged weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC (melee) or Dexterity vs. AC (ranged)\n\n**Hit:** 2[W] + Strength modifier damage (melee) or 2[W] + Dexterity modifier damage (ranged), and the target is slowed and takes ongoing 5 damage (save ends both).\n\n**Miss:** Half damage, no ongoing damage, and the target is slowed until the end of your next turn.'
     ),
   ],
-  actions: [{ name: "Hunter's Bear Trap", action: ActionClass.Action }],
+  actions: [Actions.action({ name: "Hunter's Bear Trap", class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -174,7 +174,7 @@ export const JawsOfTheWolf = Abilities.defineAbility('ranger/power/jaws-of-the-w
       '**Ranger Attack 1**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Requirement:** You must be wielding two melee weapons.\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC (main weapon and off-hand weapon), two attacks\n\n**Hit:** 2[W] + Strength modifier damage per attack.\n\n**Miss:** Half damage per attack.'
     ),
   ],
-  actions: [{ name: 'Jaws of the Wolf', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Jaws of the Wolf', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -190,7 +190,7 @@ export const SplitTheTree = Abilities.defineAbility('ranger/power/split-the-tree
       '**Ranger Attack 1**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Ranged weapon\n\n**Targets:** Two creatures within 3 squares of each other\n\n**Attack:** Dexterity vs. AC. Make two attack rolls, take the higher result, and apply it to both targets.\n\n**Hit:** 2[W] + Dexterity modifier damage.'
     ),
   ],
-  actions: [{ name: 'Split the Tree', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Split the Tree', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -207,7 +207,7 @@ export const SuddenStrike = Abilities.defineAbility('ranger/power/sudden-strike'
       '**Ranger Attack 1**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Requirement:** You must be wielding two melee weapons.\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC (off-hand weapon)\n\n**Hit:** 1[W] damage (off-hand weapon).\n\n**Effect:** You shift 1 square and make a secondary attack against the target.\n\n**Secondary Attack:** Strength vs. AC (main weapon)\n\n**Hit:** 2[W] + Strength modifier damage (main weapon), and the target is weakened until the end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Sudden Strike', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Sudden Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -223,7 +223,7 @@ export const CrucialAdvice = Abilities.defineAbility('ranger/power/crucial-advic
       "**Ranger Utility 2**\n\n**Encounter** ✦ Martial\n\n**Immediate Reaction** · Ranged 5\n\n**Trigger:** An ally within range that you can see or hear makes a skill check using a skill in which you're trained\n\n**Effect:** Grant the ally the ability to reroll the skill check, with a power bonus equal to your Wisdom modifier."
     ),
   ],
-  actions: [{ name: 'Crucial Advice', action: ActionClass.Reaction }],
+  actions: [Actions.action({ name: 'Crucial Advice', class: ActionClass.Reaction })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
 })
@@ -239,7 +239,7 @@ export const UnbalancingParry = Abilities.defineAbility('ranger/power/unbalancin
       '**Ranger Utility 2**\n\n**Encounter** ✦ Martial, Weapon\n\n**Immediate Reaction** · Melee 1\n\n**Trigger:** An enemy misses you with a melee attack\n\n**Effect:** Slide the enemy into a square adjacent to you and gain combat advantage against it until the end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Unbalancing Parry', action: ActionClass.Reaction }],
+  actions: [Actions.action({ name: 'Unbalancing Parry', class: ActionClass.Reaction })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
 })
@@ -255,7 +255,7 @@ export const YieldGround = Abilities.defineAbility('ranger/power/yield-ground', 
       '**Ranger Utility 2**\n\n**Encounter** ✦ Martial\n\n**Immediate Reaction** · Personal\n\n**Trigger:** An enemy damages you with a melee attack\n\n**Effect:** You can shift a number of squares equal to your Wisdom modifier. Gain a +2 power bonus to all defenses until the end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Yield Ground', action: ActionClass.Reaction }],
+  actions: [Actions.action({ name: 'Yield Ground', class: ActionClass.Reaction })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
 })
@@ -271,7 +271,7 @@ export const CutAndRun = Abilities.defineAbility('ranger/power/cut-and-run', {
       '**Ranger Attack 3**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee or Ranged weapon\n\n**Requirement:** You must be wielding two melee weapons or a ranged weapon.\n\n**Target:** One or two creatures\n\n**Attack:** Strength vs. AC (melee; main weapon and off-hand weapon) or Dexterity vs. AC (ranged), two attacks\n\n**Special:** After the first or the second attack, you can shift a number of squares equal to 1 + your Wisdom modifier.\n\n**Hit:** 1[W] + Strength modifier damage (melee) or 1[W] + Dexterity modifier damage (ranged) per attack.'
     ),
   ],
-  actions: [{ name: 'Cut and Run', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Cut and Run', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -287,7 +287,7 @@ export const DisruptiveStrike = Abilities.defineAbility('ranger/power/disruptive
       '**Ranger Attack 3**\n\n**Encounter** ✦ Martial, Weapon\n\n**Immediate Interrupt** · Melee or Ranged weapon\n\n**Trigger:** You or an ally is attacked by a creature\n\n**Target:** The attacking creature\n\n**Attack:** Strength vs. AC (melee) or Dexterity vs. AC (ranged)\n\n**Hit:** 1[W] + Strength modifier damage (melee) or 1[W] + Dexterity modifier damage (ranged). The target takes a penalty to its attack roll for the triggering attack equal to 3 + your Wisdom modifier.'
     ),
   ],
-  actions: [{ name: 'Disruptive Strike', action: ActionClass.Interrupt }],
+  actions: [Actions.action({ name: 'Disruptive Strike', class: ActionClass.Interrupt })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
 })
@@ -303,7 +303,7 @@ export const ShadowWaspStrike = Abilities.defineAbility('ranger/power/shadow-was
       '**Ranger Attack 3**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee or Ranged weapon\n\n**Target:** One creature that is your quarry\n\n**Attack:** Strength vs. AC (melee) or Dexterity vs. AC (ranged)\n\n**Hit:** 2[W] + Strength modifier damage (melee) or 2[W] + Dexterity modifier damage (ranged).'
     ),
   ],
-  actions: [{ name: 'Shadow Wasp Strike', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Shadow Wasp Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -319,7 +319,7 @@ export const ThundertuskBoarStrike = Abilities.defineAbility('ranger/power/thund
       '**Ranger Attack 3**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee or Ranged weapon\n\n**Requirement:** You must be wielding two melee weapons or a ranged weapon.\n\n**Targets:** One or two creatures\n\n**Attack:** Strength vs. AC (melee; main weapon and off-hand weapon) or Dexterity vs. AC (ranged), two attacks\n\n**Hit:** 1[W] + Strength modifier damage (melee) or 1[W] + Dexterity modifier damage (ranged) per attack. With each hit, you push the target 1 square. If both attacks hit the same target, you push the target a number of squares equal to 1 + your Wisdom modifier.'
     ),
   ],
-  actions: [{ name: 'Thundertusk Boar Strike', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Thundertusk Boar Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -335,7 +335,7 @@ export const ExcruciatingShot = Abilities.defineAbility('ranger/power/excruciati
       '**Ranger Attack 5**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Ranged weapon\n\n**Target:** One creature\n\n**Attack:** Dexterity vs. AC\n\n**Hit:** 3[W] + Dexterity modifier damage, and the target is weakened (save ends).\n\n**Miss:** Half damage, and the target is not weakened.'
     ),
   ],
-  actions: [{ name: 'Excruciating Shot', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Excruciating Shot', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -352,7 +352,7 @@ export const FrenziedSkirmish = Abilities.defineAbility('ranger/power/frenzied-s
       '**Ranger Attack 5**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Requirement:** You must be wielding two melee weapons.\n\n**Targets:** One or two creatures\n\n**Attack:** Strength vs. AC (main weapon and off-hand weapon), two attacks\n\n**Special:** Before or after these attacks, you can move your speed without provoking opportunity attacks.\n\n**Hit:** 1[W] + Strength modifier damage per attack. If an attack hits, the target is dazed until the end of your next turn. If both attacks hit the same target, it is dazed and slowed until the end of your next turn.'
     ),
   ],
-  actions: [{ name: 'Frenzied Skirmish', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Frenzied Skirmish', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -368,7 +368,7 @@ export const SplinteringShot = Abilities.defineAbility('ranger/power/splintering
       '**Ranger Attack 5**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Ranged weapon\n\n**Target:** One creature\n\n**Attack:** Dexterity vs. AC\n\n**Hit:** 3[W] + Dexterity modifier damage, and the target takes a –2 penalty to attack rolls until the end of the encounter.\n\n**Miss:** Half damage, and the target takes a –1 penalty to attack rolls until the end of the encounter.'
     ),
   ],
-  actions: [{ name: 'Splintering Shot', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Splintering Shot', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -384,7 +384,7 @@ export const TwoWolfPounce = Abilities.defineAbility('ranger/power/two-wolf-poun
       '**Ranger Attack 5**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Requirement:** You must be wielding two melee weapons.\n\n**Special:** You can shift 2 squares before making this attack.\n\n**Primary Target:** One creature\n\n**Attack:** Strength vs. AC, two attacks (main weapon and off-hand weapon)\n\n**Hit:** 2[W] + Strength modifier damage (main weapon) and 1[W] + Strength modifier damage (off-hand weapon).\n\n**Effect:** After attacking the primary target, you can shift 2 squares and make a secondary attack.\n\n**Secondary Target:** One creature other than the primary target\n\n**Secondary Attack:** Strength vs. AC (off-hand weapon)\n\n**Hit:** 2[W] damage (off-hand weapon).'
     ),
   ],
-  actions: [{ name: 'Two-Wolf Pounce', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Two-Wolf Pounce', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -400,7 +400,7 @@ export const EvadeAmbush = Abilities.defineAbility('ranger/power/evade-ambush', 
       '**Ranger Utility 6**\n\n**Daily** ✦ Martial\n\n**No Action** · Ranged sight\n\n**Effect:** At the start of a surprise round in which any allies are surprised, use this power to allow a number of allies equal to your Wisdom modifier to avoid being surprised.'
     ),
   ],
-  actions: [{ name: 'Evade Ambush', action: ActionClass.Free }],
+  actions: [Actions.action({ name: 'Evade Ambush', class: ActionClass.Free })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1 }],
 })
@@ -416,7 +416,7 @@ export const SkilledCompanion = Abilities.defineAbility('ranger/power/skilled-co
       '**Ranger Utility 6**\n\n**Daily** ✦ Martial\n\n**Minor Action** · Ranged 10\n\n**Target:** One ally\n\n**Effect:** Any ally within 10 squares of you who attempts an untrained check with a skill in which you are trained gains a power bonus to checks with a single skill of your choice equal to your Wisdom modifier. The ally must be able to see or hear you to gain this bonus. The benefit lasts until the end of the encounter or for 5 minutes.'
     ),
   ],
-  actions: [{ name: 'Skilled Companion', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Skilled Companion', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
 })
@@ -432,7 +432,7 @@ export const WeaveThroughTheFray = Abilities.defineAbility('ranger/power/weave-t
       '**Ranger Utility 6**\n\n**Encounter** ✦ Martial\n\n**Immediate Interrupt** · Personal\n\n**Trigger:** An enemy moves adjacent to you\n\n**Effect:** You can shift a number of squares equal to your Wisdom modifier.'
     ),
   ],
-  actions: [{ name: 'Weave through the Fray', action: ActionClass.Interrupt }],
+  actions: [Actions.action({ name: 'Weave through the Fray', class: ActionClass.Interrupt })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
 })
@@ -448,7 +448,7 @@ export const ClawsOfTheGriffon = Abilities.defineAbility('ranger/power/claws-of-
       '**Ranger Attack 7**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee weapon\n\n**Requirement:** You must be wielding two melee weapons.\n\n**Target:** One or two creatures\n\n**Attack:** Strength vs. AC (main weapon and off-hand weapon), two attacks\n\n**Hit:** 2[W] + Strength modifier damage (main weapon) and 1[W] + Strength modifier damage (off-hand weapon).'
     ),
   ],
-  actions: [{ name: 'Claws of the Griffon', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Claws of the Griffon', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -464,7 +464,7 @@ export const HawksTalon = Abilities.defineAbility('ranger/power/hawks-talon', {
       '**Ranger Attack 7**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Melee or Ranged weapon\n\n**Target:** One creature\n\n**Attack:** Strength vs. AC (melee) or Dexterity vs. AC (ranged). Gain a power bonus to this attack equal to your Wisdom modifier. Ignore any penalties from cover or concealment (but not superior cover or total concealment).\n\n**Hit:** 2[W] + Strength modifier damage (melee) or 2[W] + Dexterity modifier damage (ranged).'
     ),
   ],
-  actions: [{ name: "Hawk's Talon", action: ActionClass.Action }],
+  actions: [Actions.action({ name: "Hawk's Talon", class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -480,7 +480,7 @@ export const SpikesOfTheManticore = Abilities.defineAbility('ranger/power/spikes
       '**Ranger Attack 7**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Ranged weapon\n\n**Target:** One or two creatures\n\n**Attack:** Dexterity vs. AC, one attack per target\n\n**Hit:** 2[W] + Dexterity modifier damage (first shot) and 1[W] + Dexterity modifier damage (second shot).'
     ),
   ],
-  actions: [{ name: 'Spikes of the Manticore', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Spikes of the Manticore', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -496,7 +496,7 @@ export const SweepingWhirlwind = Abilities.defineAbility('ranger/power/sweeping-
       '**Ranger Attack 7**\n\n**Encounter** ✦ Martial, Weapon\n\n**Standard Action** · Close burst 1\n\n**Requirement:** You must be wielding two melee weapons.\n\n**Target:** Each enemy in burst\n\n**Attack:** Strength vs. AC\n\n**Hit:** 1[W] + Strength modifier damage, and you push the target a number of squares equal to your Wisdom modifier and it is knocked prone.'
     ),
   ],
-  actions: [{ name: 'Sweeping Whirlwind', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Sweeping Whirlwind', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -512,7 +512,7 @@ export const AttacksOnTheRun = Abilities.defineAbility('ranger/power/attacks-on-
       '**Ranger Attack 9**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Melee or Ranged weapon\n\n**Target:** One or two creatures\n\n**Attack:** You can move your speed. At any point during your move, you can make two Strength vs. AC attacks with a melee weapon or two Dexterity vs. AC attacks with a ranged weapon.\n\n**Hit:** 3[W] + Strength modifier damage (melee) or 3[W] + Dexterity modifier damage (ranged) per attack.\n\n**Miss:** Half damage per attack.'
     ),
   ],
-  actions: [{ name: 'Attacks on the Run', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Attacks on the Run', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -529,7 +529,7 @@ export const CloseQuartersShot = Abilities.defineAbility('ranger/power/close-qua
       '**Ranger Attack 9**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Ranged 1\n\n**Target:** One adjacent enemy\n\n**Attack:** Dexterity vs. AC. This attack does not provoke opportunity attacks.\n\n**Hit:** 4[W] + Dexterity modifier damage.\n\n**Miss:** Half damage.'
     ),
   ],
-  actions: [{ name: 'Close Quarters Shot', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Close Quarters Shot', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -545,7 +545,7 @@ export const SprayOfArrows = Abilities.defineAbility('ranger/power/spray-of-arro
       '**Ranger Attack 9**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Close blast 3\n\n**Requirement:** You must be wielding a ranged weapon.\n\n**Target:** Each enemy in blast you can see\n\n**Attack:** Dexterity vs. AC\n\n**Hit:** 2[W] + Dexterity modifier damage.\n\n**Miss:** Half damage.'
     ),
   ],
-  actions: [{ name: 'Spray of Arrows', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Spray of Arrows', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -561,7 +561,7 @@ export const SwirlingLeavesOfSteel = Abilities.defineAbility('ranger/power/swirl
       '**Ranger Attack 9**\n\n**Daily** ✦ Martial, Weapon\n\n**Standard Action** · Close burst 1\n\n**Requirement:** You must be wielding two melee weapons.\n\n**Target:** Each enemy in burst you can see\n\n**Attack:** Strength vs. AC, one attack per target\n\n**Hit:** 2[W] + Strength modifier damage.\n\n**Miss:** Half damage.'
     ),
   ],
-  actions: [{ name: 'Swirling Leaves of Steel', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Swirling Leaves of Steel', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
 })
@@ -577,7 +577,7 @@ export const ExpeditiousStride = Abilities.defineAbility('ranger/power/expeditio
       '**Ranger Utility 10**\n\n**Encounter** ✦ Martial\n\n**Minor Action** · Personal\n\n**Effect:** Until the end of your next turn, your speed increases by 4, and when you shift, you can shift 1 additional square.'
     ),
   ],
-  actions: [{ name: 'Expeditious Stride', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Expeditious Stride', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
 })
@@ -593,7 +593,7 @@ export const OpenTheRange = Abilities.defineAbility('ranger/power/open-the-range
       "**Ranger Utility 10**\n\n**Daily** ✦ Martial\n\n**Immediate Interrupt** · Personal\n\n**Trigger:** An enemy moves adjacent to you\n\n**Effect:** You can shift 1 square and then move a number of squares equal to 1 + your Wisdom modifier. You can't end your move adjacent to the triggering enemy."
     ),
   ],
-  actions: [{ name: 'Open the Range', action: ActionClass.Interrupt }],
+  actions: [Actions.action({ name: 'Open the Range', class: ActionClass.Interrupt })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
 })
@@ -609,7 +609,7 @@ export const UndauntedStride = Abilities.defineAbility('ranger/power/undaunted-s
       '**Ranger Utility 10**\n\n**Daily** ✦ Martial, Stance\n\n**Minor Action** · Personal\n\n**Effect:** Your movement is not hindered by difficult terrain.'
     ),
   ],
-  actions: [{ name: 'Undaunted Stride', action: ActionClass.Action }],
+  actions: [Actions.action({ name: 'Undaunted Stride', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
 })

@@ -49,7 +49,13 @@ import { TraitsContent } from '@simulacrum/ruleset-pf2e/content/content-traits'
 export const Pf2e: Ruleset = {
   id: 'pf2e' as RulesetReference,
   name: 'Pathfinder 2e',
-  distanceUnit: { singular: 'foot', plural: 'feet' },
+  vocabulary: {
+    distanceUnit: { singular: 'foot', plural: 'feet' },
+    outcomes: [
+      { outcome: 'criticalSuccess', label: 'Critical Success', opposite: 'criticalFailure' },
+      { outcome: 'criticalFailure', label: 'Critical Failure', opposite: 'criticalSuccess' },
+    ],
+  },
   entities: [
     ...AllCharacteristics,
     ...AllCharacteristicGroups,

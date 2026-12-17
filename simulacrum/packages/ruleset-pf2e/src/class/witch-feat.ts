@@ -1,4 +1,4 @@
-import { Abilities, Attributes, CharacterOptions, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { Abilities, Attributes, CharacterOptions, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
 import { ResourcePool } from '@simulacrum/ruleset/resource-pool'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
@@ -60,12 +60,12 @@ export const CounterspellAction = Abilities.defineAbility('feat/counterspell/act
   description: '*Witch, Wizard*',
   prerequisites: [Traits.traitPrerequisite(Counterspell)],
   actions: [
-    {
+    Actions.action({
       name: 'Counterspell',
       description:
         "**Trigger** A creature Casts a Spell that you have prepared\n\nWhen a foe Casts a Spell and you can see its manifestations, you can use your magic to disrupt it. You expend a prepared spell to counter the triggering creature's casting of that same spell. You lose your spell slot as if you had cast the triggering spell. You then attempt to [counteract](content:playing-the-game/counteracting) the triggering spell.\n\n**Special** This feat has the trait corresponding to the tradition of spells you cast (arcane, divine, primal, or occult).",
-      action: ActionClass.Reaction,
-    },
+      class: ActionClass.Reaction,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
@@ -126,12 +126,12 @@ export const ConcealSpellAction = Abilities.defineAbility('feat/conceal-spell/ac
   description: '*Animist, Concentrate, Necromancer, Spellshape, Witch, Wizard*',
   prerequisites: [Traits.traitPrerequisite(ConcealSpell)],
   actions: [
-    {
+    Actions.action({
       name: 'Conceal Spell',
       description:
         "Through sheer mental effort, you can simplify the incantations and gestures needed to spellcast, leaving them barely noticeable. If the next action you use is to [Cast a Spell](content:spells/cast-a-spell), the spell gains the [subtle](content:traits/subtle) trait, hiding the shining runes, sparks of magic, and other manifestations that would usually give away your spellcasting. The trait hides only the spell's spellcasting actions and manifestations, not its effects, so an observer might still see a ray streak out from you or see you vanish into thin air.",
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -166,12 +166,12 @@ export const SympatheticStrikeAction = Abilities.defineAbility('feat/sympathetic
   description: '*Witch*',
   prerequisites: [Traits.traitPrerequisite(SympatheticStrike)],
   actions: [
-    {
+    Actions.action({
       name: 'Sympathetic Strike',
       description:
         "**Frequency** once per round\n\n**Prerequisites** [Witch's Armaments](trait:feat/witchs-armaments)\n\nYou collect your patron’s magic into one of your witch armaments, causing them to shine with runes, light, or another signifier of your patron. Make an unarmed [Strike](content:playing-the-game/strike) with one with your witch’s armaments. If you hit, you establish a sympathetic link with the target, making it easier for your patron to affect them. Until the beginning of your next turn, the target takes a –1 circumstance penalty to its saves against your hexes, or a –2 penalty if the triggering Strike was a critical hit.",
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })

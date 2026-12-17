@@ -1,42 +1,18 @@
-import { AbilityAction, AbilityReference, ActionValue } from '@simulacrum/common/engine/ability'
+import { AbilityReference } from '@simulacrum/common/engine/ability'
+import { Action } from '@simulacrum/common/engine/action'
+import { CreatureRecord } from '@simulacrum/ruleset/creature'
 import { CharacterEffect } from '@simulacrum/common/engine/character-effect'
 import { CharacteristicReference, CharacteristicValue } from '@simulacrum/common/engine/characteristic'
-import { ActionEffects, CharacterEffects, Characteristics } from '@simulacrum/common/engine/engine'
+import { Actions, CharacterEffects, Characteristics } from '@simulacrum/common/engine/engine'
 import { Ruleset } from '@simulacrum/common/engine/ruleset'
-import { CreatureTag, CreatureTagReference } from '@simulacrum/ruleset/tag'
-import { Expression, ExpressionContext, Expressions } from '@bessemer/cornerstone/expression'
+import { CreatureTagReference } from '@simulacrum/ruleset/tag'
+import { ExpressionContext, Expressions } from '@bessemer/cornerstone/expression'
 import { Misc, Objects } from '@bessemer/cornerstone'
 
-/** A creature given by its stats rather than by choices: a conjuration, companion or monster. */
-export type CreatureRecord = {
-  name: string
-  tags: Array<CreatureTagReference>
-  /** Values that replace a characteristic's own base value (Hit Points, level). Unset characteristics keep the ruleset's. */
-  characteristics: Record<CharacteristicReference, Expression<number>>
-  actions: Array<AbilityAction>
-  effects: Array<CharacterEffect>
-}
-
-export type CreatureRecordProps = {
-  name: string
-  tags?: Array<CreatureTag>
-  characteristics?: Record<CharacteristicReference, Expression<number>>
-  actions?: Array<AbilityAction>
-  effects?: Array<CharacterEffect>
-}
-
-export const buildCreatureRecord = (props: CreatureRecordProps): CreatureRecord => {
-  return {
-    name: props.name,
-    tags: (props.tags ?? []).map((it) => it.id),
-    characteristics: props.characteristics ?? {},
-    actions: props.actions ?? [],
-    effects: props.effects ?? [],
-  }
-}
+export * from '@simulacrum/ruleset/creature'
 
 /** An action as the creature can use it: evaluated, and the ability it comes from (null for a creature's own actions). */
-export type CreatureAction = ActionValue & { ability: AbilityReference | null }
+export type CreatureAction = Action & { ability: AbilityReference | null }
 
 /** Everything resolved about a creature. A character sheet is one of these plus its progression. */
 export type CreatureSheet = {
@@ -67,7 +43,7 @@ export const buildCreatureSheet = (creature: CreatureRecord, ruleset: Ruleset): 
       const context = buildCreatureContext(sheet, ruleset)
       const evaluator = Expressions.createEvaluator(context)
       sheet.characteristics = Characteristics.evaluateCharacteristics(characteristics, {}, creature.effects, evaluator)
-      sheet.actions = ActionEffects.evaluateActions(creature.actions, null, modifyActionEffects, sheet, context, evaluator, ruleset).map((it) => ({
+      sheet.actions = Actions.evaluateActions(creature.actions, null, modifyActionEffects, evaluator).map((it) => ({
         ...it,
         ability: null,
       }))

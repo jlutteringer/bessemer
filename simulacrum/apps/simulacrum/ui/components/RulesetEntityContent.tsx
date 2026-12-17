@@ -2,22 +2,19 @@
 
 import * as React from 'react'
 import { useContext } from 'react'
-import { Box, Divider, IconButton, Stack, Typography } from '@mui/material'
-import { Bolt, Casino, HourglassBottom, InfoOutlined, TrackChanges } from '@mui/icons-material'
+import { Box, Divider, Stack, Typography } from '@mui/material'
+import { Bolt } from '@mui/icons-material'
 import { Arrays, Objects } from '@bessemer/cornerstone'
-import { RulesetEntity, RulesetEntityReference, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
-import { Ability, AbilityAction, AbilityValue, ActionValue } from '@simulacrum/common/engine/ability'
+import { RulesetEntity, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
+import { Ability, AbilityAction, AbilityValue } from '@simulacrum/common/engine/ability'
 import { CreatureAction } from '@simulacrum/common/engine/creature'
 import { Trait } from '@simulacrum/common/engine/trait'
 import { RichTextJson } from '@bessemer/cornerstone/rich-text'
 import { Characteristic } from '@simulacrum/ruleset/characteristic'
-import { Abilities, Characteristics, Damage, CharacterEffects, Rulesets } from '@simulacrum/common/engine/engine'
+import { Abilities, Characteristics, CharacterEffects, Rulesets } from '@simulacrum/common/engine/engine'
 import { PatchType } from '@bessemer/cornerstone/patch'
-import { EvaluateExpression, ExpressionContext, Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
-import { RuleLinkTrigger, SimulacrumRichText } from '@simulacrum/ui/components/SimulacrumRichText'
-import { RulesetEntityPopover } from '@simulacrum/ui/components/RulesetEntityPopover'
-import { ActionAmount, ActionEffect, ActionEffectType } from '@simulacrum/ruleset/action-effect'
-import { StackedPopover } from '@simulacrum/ui/components/StackedPopover'
+import { EvaluateExpression, Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
+import { SimulacrumRichText } from '@simulacrum/ui/components/SimulacrumRichText'
 import { AttributeBreakdown } from '@simulacrum/ui/components/AttributeBreakdown'
 import { ExpressionFormat } from '@simulacrum/ui/components/ExpressionFormat'
 import { useRuleset } from '@simulacrum/ui/ruleset/use-ruleset'
@@ -25,18 +22,10 @@ import { CharacterSheetContext } from '@simulacrum/ui/character/character-sheet-
 import {
   getAbilityResourceLabels,
   getActionLabel,
-  getDurationLabel,
-  getPassiveEffects,
-  getRangeLabel,
-  getTargetDescription,
-  TargetDescription,
-  hasDescribedActions,
-  getTestLabel,
-  getDamageLabel,
-  getActionEffectBreakdown,
+  getActionRules,
   getEffectSourceEntity,
-  ActionEffectBreakdown,
-  getOriginLabel,
+  getPassiveEffects,
+  hasDescribedActions,
 } from '@simulacrum/ui/components/ruleset-entity-model'
 
 export const RulesetEntityContent = ({ entity }: { entity: RulesetEntity }) => {
@@ -184,10 +173,7 @@ const AbilityContent = ({ ability: entity }: { ability: Ability }) => {
                 variant="body2"
               />
             )}
-            <ActionEffects
-              action={it}
-              evaluate={evaluate}
-            />
+            <ActionRules action={it} />
           </React.Fragment>
         ))
       )}
@@ -215,202 +201,26 @@ const AbilityActions = ({ ability, evaluate }: { ability: AbilityValue; evaluate
               variant="body2"
             />
           )}
-          <ActionEffects
-            action={action}
-            evaluate={evaluate}
-          />
+          <ActionRules action={action} />
         </Box>
       ))}
     </Stack>
   )
 }
 
-const ActionEffects = ({ action, evaluate }: { action: ActionValue; evaluate: EvaluateExpression | null }) => {
+const ActionRules = ({ action }: { action: AbilityAction }) => {
   const ruleset = useRuleset()
-  const characterContext = useContext(CharacterSheetContext)
-  const expressionContext = characterContext?.expressionContext ?? null
-  const testContext =
-    Objects.isNil(characterContext) || Objects.isNil(action.potencyValue)
-      ? expressionContext
-      : Damage.buildPotencyContext(characterContext.expressionContext, action.potencyValue)
-
-  const outcomes = [
-    { label: 'Effect', values: action.effects, context: expressionContext },
-    { label: 'Success', values: action.test?.success ?? [], context: testContext },
-    { label: 'Failure', values: action.test?.failure ?? [], context: testContext },
-  ].filter((it) => !Arrays.isEmpty(it.values))
-
-  return (
-    <>
-      {outcomes.map((outcome) => (
-        <Box
-          key={outcome.label}
-          sx={{ '&:not(:first-of-type)': { mt: 1 } }}
-        >
-          <Typography
-            variant="caption"
-            component="p"
-          >
-            {outcome.label}
-          </Typography>
-          <Stack spacing={0.75}>
-            {outcome.values.map((value, index) => {
-              const effect = value.value
-              const duration = 'duration' in effect ? effect.duration : null
-              const durationLabel = Objects.isNil(duration) ? null : getDurationLabel(duration, evaluate)
-              const breakdown = getActionEffectBreakdown(value, ruleset, evaluate)
-
-              return (
-                <Box
-                  key={index}
-                  sx={{ display: 'flow-root' }}
-                >
-                  {Objects.isPresent(durationLabel) && (
-                    <Box sx={{ float: 'left', mr: 1, whiteSpace: 'nowrap' }}>
-                      <ActionDetail icon={HourglassBottom}>{durationLabel}</ActionDetail>
-                    </Box>
-                  )}
-                  <ActionEffectText
-                    effect={effect}
-                    context={outcome.context}
-                    breakdown={breakdown}
-                  />
-                </Box>
-              )
-            })}
-          </Stack>
-        </Box>
-      ))}
-    </>
-  )
-}
-
-const ActionEffectText = ({
-  effect,
-  context,
-  breakdown,
-}: {
-  effect: ActionEffect
-  context: ExpressionContext | null
-  breakdown: ActionEffectBreakdown | null
-}) => {
-  if (effect.type === ActionEffectType.Descriptive) {
-    return (
-      <SimulacrumRichText
-        text={effect.description}
-        variant="body2"
-      />
-    )
-  }
-
-  if (effect.type === ActionEffectType.Healing) {
-    return (
-      <Typography variant="body2">
-        The target heals{' '}
-        <ActionAmountValue
-          amount={effect.healing}
-          context={context}
-          breakdown={breakdown}
-        />
-        .
-      </Typography>
-    )
-  }
-
-  const damage = Objects.isNil(effect.damage) ? null : (
-    <>
-      <ActionAmountValue
-        amount={effect.damage}
-        context={context}
-        breakdown={breakdown}
-      >
-        {' '}
-        <RulesetEntityLink reference={effect.damage.type} />
-      </ActionAmountValue>{' '}
-      damage.
-    </>
-  )
-
-  if (effect.type === ActionEffectType.Damage) {
-    return <Typography variant="body2">The target takes {damage}</Typography>
-  }
-
-  return (
-    <Typography variant="body2">
-      The target is <RulesetEntityLink reference={effect.condition} />
-      {Objects.isNil(damage) ? '.' : <>, taking {damage}</>}
-    </Typography>
-  )
-}
-
-const ActionAmountValue = ({
-  amount,
-  context,
-  breakdown,
-  children,
-}: {
-  amount: ActionAmount
-  context: ExpressionContext | null
-  breakdown: ActionEffectBreakdown | null
-  children?: React.ReactNode
-}) => {
-  return (
-    <>
-      <Box
-        component="span"
-        sx={{ bgcolor: 'action.hover', borderRadius: 1, px: 0.75, py: 0.25, whiteSpace: 'nowrap' }}
-      >
-        {getDamageLabel(amount, context)}
-        {children}
-      </Box>
-      {Objects.isPresent(breakdown) && (
-        <Box
-          component="span"
-          sx={{ ml: 0.25, display: 'inline-flex', alignItems: 'center', height: '1.5em', verticalAlign: 'top', position: 'relative', top: '-0.08em' }}
-        >
-          <ActionEffectModifiers breakdown={breakdown} />
-        </Box>
-      )}
-    </>
-  )
-}
-
-const RulesetEntityLink = ({ reference }: { reference: RulesetEntityReference }) => {
-  const ruleset = useRuleset()
-  const entity = Rulesets.getEntityById(reference, ruleset)
-  return (
-    <RulesetEntityPopover
-      entity={entity}
-      trigger={<RuleLinkTrigger>{entity.name}</RuleLinkTrigger>}
+  const rules = getActionRules(action, ruleset)
+  return Objects.isNil(rules) ? null : (
+    <SimulacrumRichText
+      text={rules}
+      variant="body2"
     />
-  )
-}
-
-const ActionEffectModifiers = ({ breakdown }: { breakdown: ActionEffectBreakdown }) => {
-  return (
-    <StackedPopover
-      title="Modifiers"
-      trigger={
-        <IconButton
-          size="small"
-          aria-label="Show modifiers"
-          sx={{ p: 0 }}
-        >
-          <InfoOutlined fontSize="inherit" />
-        </IconButton>
-      }
-    >
-      <AttributeBreakdown
-        base={breakdown.base}
-        modifiers={breakdown.modifiers}
-      />
-    </StackedPopover>
   )
 }
 
 const ActionDetails = ({ action, evaluate }: { action: AbilityAction & Pick<CreatureAction, 'ability'>; evaluate: EvaluateExpression | null }) => {
   const ruleset = useRuleset()
-  const characterContext = useContext(CharacterSheetContext)
 
   return (
     <Stack
@@ -421,49 +231,7 @@ const ActionDetails = ({ action, evaluate }: { action: AbilityAction & Pick<Crea
         {getActionLabel(action, ruleset, evaluate)}
         {Objects.isPresent(action.annotation) && ` · ${action.annotation}`}
       </ActionDetail>
-      {Object.entries(action.targeting).map(([key, selection]) => {
-        const rangeLabel = getRangeLabel(selection, ruleset, evaluate)
-        const originLabel = Objects.isNil(selection.from) ? null : getOriginLabel(selection.from, Object.keys(action.targeting))
-
-        return (
-          <ActionDetail
-            key={key}
-            icon={TrackChanges}
-          >
-            <TargetLabel description={getTargetDescription(selection, ruleset, evaluate)} />
-            {Objects.isPresent(rangeLabel) && ` · ${rangeLabel}`}
-            {Objects.isPresent(rangeLabel) && Objects.isPresent(originLabel) && ` from ${originLabel}`}
-          </ActionDetail>
-        )
-      })}
-      {Objects.isPresent(action.test) && (
-        <ActionDetail icon={Casino}>{getTestLabel(action.test, ruleset, characterContext?.character ?? null)}</ActionDetail>
-      )}
     </Stack>
-  )
-}
-
-const TargetLabel = ({ description }: { description: TargetDescription }) => {
-  if (description.type === 'area') {
-    return <>{description.label}</>
-  }
-
-  return (
-    <>
-      {Objects.isPresent(description.amount) && `${description.amount} `}
-      {description.qualifiers.map((group, groupIndex) => (
-        <React.Fragment key={groupIndex}>
-          {groupIndex > 0 && ', '}
-          {group.map((it, index) => (
-            <React.Fragment key={it}>
-              {index > 0 && ' or '}
-              <RulesetEntityLink reference={it} />
-            </React.Fragment>
-          ))}
-        </React.Fragment>
-      ))}
-      {Arrays.isEmpty(description.qualifiers) ? description.noun : ` ${description.noun}`}
-    </>
   )
 }
 

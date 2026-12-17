@@ -9,7 +9,7 @@ import { RichTextJson } from '@bessemer/cornerstone/rich-text'
 import * as Tiptap from '@bessemer/core/tiptap'
 import { LoadoutType, LoadoutTypeReference } from '@simulacrum/ruleset/loadout'
 import { Expression } from '@bessemer/cornerstone/expression'
-import { ActionEffect, ActionEffectFilter } from '@simulacrum/ruleset/action-effect'
+import { ActionEffect, ActionEffectFilter } from '@simulacrum/ruleset/action'
 import { ValueOf } from 'type-fest'
 
 export const CharacterEffectTypeEnum = {
@@ -224,13 +224,10 @@ export const gainLoadoutSlot = (loadoutType: LoadoutType): GainLoadoutSlotEffect
   }
 }
 
-export const modifyActionEffect = <E extends ActionEffect>(
-  filter: ActionEffectFilter<E>,
-  modifier: Modifier<E>
-): ModifyActionEffectCharacterEffect => {
+export const modifyActionEffect = <E extends ActionEffect>(filter: ActionEffectFilter, modifier: Modifier<E>): ModifyActionEffectCharacterEffect => {
   return {
     type: CharacterEffectTypeEnum.ModifyActionEffect,
-    filter: filter as ActionEffectFilter,
+    filter,
     modifier: modifier as Modifier<ActionEffect>,
   }
 }

@@ -1,22 +1,6 @@
 export * from '@simulacrum/ruleset/damage'
 import { Potency } from '@simulacrum/ruleset/damage'
-import { ActionAmount } from '@simulacrum/ruleset/action-effect'
-import { Maths } from '@bessemer/cornerstone'
-import { Expression, ExpressionContext, Expressions } from '@bessemer/cornerstone/expression'
-
-export const buildDamageContext = (damage: ActionAmount, context: ExpressionContext): ExpressionContext => {
-  const potency = context.variables[Potency.name]
-  if (!Maths.isNumber(potency)) {
-    return context
-  }
-
-  const bonus = Expressions.evaluate(damage.potency, context)
-  return { variables: { ...context.variables, ...Expressions.buildVariable(Potency, potency + bonus) } }
-}
-
-export const evaluateDamage = (damage: ActionAmount, context: ExpressionContext): Expression<number> => {
-  return Expressions.partial(damage.amount, buildDamageContext(damage, context))
-}
+import { ExpressionContext, Expressions } from '@bessemer/cornerstone/expression'
 
 export const buildPotencyContext = (context: ExpressionContext, potency: number): ExpressionContext => {
   return { variables: { ...context.variables, ...Expressions.buildVariable(Potency, potency) } }

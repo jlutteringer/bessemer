@@ -1,4 +1,4 @@
-import { Abilities, Attributes, CharacterEffects, Traits } from '@simulacrum/ruleset'
+import { Abilities, Attributes, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions } from '@bessemer/cornerstone/expression'
 import { ResourcePool } from '@simulacrum/ruleset/resource-pool'
@@ -136,12 +136,12 @@ export const WidenSpellAction = Abilities.defineAbility('feat/widen-spell/action
   description: '*Druid, Manipulate, Oracle, Sorcerer, Spellshape, Witch, Wizard*',
   prerequisites: [Traits.traitPrerequisite(WidenSpell)],
   actions: [
-    {
+    Actions.action({
       name: 'Widen Spell',
       description:
         'You manipulate the energy of your spell, causing it to spread out and affect a wider area. If the next action you use is to [Cast a Spell](content:spells/cast-a-spell) that has an area of a burst, cone, or line and does not have a duration, increase the area of that spell. Add 5 feet to the radius of a burst that normally has a radius of at least 10 feet (a burst with a smaller radius is not affected). Add 5 feet to the length of a cone or line that is normally 15 feet long or smaller, and add 10 feet to the length of a larger cone or line.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -210,12 +210,12 @@ export const FormControlAction = Abilities.defineAbility('feat/form-control/acti
   description: '*Druid, Manipulate, Spellshape*',
   prerequisites: [Traits.traitPrerequisite(FormControl)],
   actions: [
-    {
+    Actions.action({
       name: 'Form Control',
       description:
         '**Prerequisites** [Untamed Form](trait:feat/untamed-form)\n\nWith additional care and effort, you can take on an alternate shape for a longer period of time. If your next action is to cast untamed form, the spell’s rank is 2 lower than normal (minimum 1st rank), but you can remain transformed for up to 1 hour or the listed duration (whichever is longer). You can still Dismiss untamed form as normal.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -252,12 +252,12 @@ export const SnowdriftSpellAction = Abilities.defineAbility('feat/snowdrift-spel
   description: '*Cold, Druid, Manipulate, Spellshape*',
   prerequisites: [Traits.traitPrerequisite(SnowdriftSpell)],
   actions: [
-    {
+    Actions.action({
       name: 'Snowdrift Spell',
       description:
         '**Prerequisites** storm order\n\nThe howling wind and precipitation of your magic turn to thick snow. If your next action is to [Cast a Spell](content:spells/cast-a-spell) that has the air, water, or cold trait, and that does not have the fire trait, select one creature affected by the spell on the ground. Each square on the ground under or adjacent to the creature fills with ankle-deep snow. Those squares are difficult terrain until the beginning of your next turn. A creature can [Interact](content:playing-the-game/interact) to clear a square of snow, and the snow in a square melts if that square is exposed to a fire effect.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -275,12 +275,12 @@ export const CurrentSpellAction = Abilities.defineAbility('feat/current-spell/ac
   description: '*Concentrate, Druid, Spellshape*',
   prerequisites: [Traits.traitPrerequisite(CurrentSpell)],
   actions: [
-    {
+    Actions.action({
       name: 'Current Spell',
       description:
         'As you use your magic to manipulate air or water, you spin off some of its currents to form a barrier around you. If your next action is to [Cast a Spell](content:spells/cast-a-spell) with the air or water trait, until the start of your next turn, you gain a +1 circumstance bonus to [AC](characteristic:armor-class) or a +2 circumstance bonus against ranged attacks. This effect has the air or water trait, or both, depending on the traits of the spell you cast. You also gain a +1 circumstance bonus to all saves against effects with the air trait, water trait, or both until the start of your next turn, depending on the spell’s traits.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -317,12 +317,12 @@ export const InstinctiveSupportAction = Abilities.defineAbility('feat/instinctiv
   description: '*Druid*',
   prerequisites: [Traits.traitPrerequisite(InstinctiveSupport)],
   actions: [
-    {
+    Actions.action({
       name: 'Instinctive Support',
       description:
         '**Prerequisites** [Animal Companion](trait:feat/animal-companion)\n\n**Trigger** You Cast a non-cantrip spell that targets only your animal companion\n\nWhen you support your animal companion, your companion supports you in turn. After your spell takes place, your companion gains its actions for the turn, as if you Commanded it, and one of the actions must be Support. If the companion has used any other actions already, it can’t Support you, as normal.',
-      action: ActionClass.Free,
-    },
+      class: ActionClass.Free,
+    }),
   ],
 })
 
@@ -340,12 +340,12 @@ export const StormRetributionAction = Abilities.defineAbility('feat/storm-retrib
   description: '*Druid*',
   prerequisites: [Traits.traitPrerequisite(StormRetribution)],
   actions: [
-    {
+    Actions.action({
       name: 'Storm Retribution',
       description:
         '**Prerequisites** storm order; [_tempest surge_](ability:spell/tempest-surge) order spell\n\n**Trigger** An opponent adjacent to you critically hits you with a melee weapon or melee unarmed attack\n\n**Requirements** You have at least 1 available Focus Point\n\nYou lash out, directing a burst of storming fury toward a creature that has harmed you. You cast [_tempest surge_](ability:spell/tempest-surge) on the triggering opponent and push that creature, moving it 5 feet away from you if it fails its [Reflex](characteristic:reflex) save, or 10 feet if it critically fails. This movement is forced movement.',
-      action: ActionClass.Reaction,
-    },
+      class: ActionClass.Reaction,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
@@ -364,12 +364,12 @@ export const DeimaticDisplayAction = Abilities.defineAbility('feat/deimatic-disp
   description: '*Druid*',
   prerequisites: [Traits.traitPrerequisite(DeimaticDisplay)],
   actions: [
-    {
+    Actions.action({
       name: 'Deimatic Display',
       description:
         "**Prerequisites** Trained in [Intimidation](characteristic:skill/intimidation)\n\nImitating animal threat displays, you make yourself appear larger and more imposing. Attempt an Intimidation check to [Demoralize](content:skills/demoralize) each enemy within 30 feet. This attempt has the [visual](content:traits/visual) trait, loses the auditory trait, and you don't take a penalty if the creature doesn't understand your language. Roll your check only once and compare it to the [Will DC](characteristic:will) of each target. You gain a +2 circumstance bonus to the check against animal, fungus, and plant creatures and take a –2 circumstance penalty against other creatures. Each target is then temporarily immune for 1 minute.",
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -405,12 +405,12 @@ export const FloralRestorationAction = Abilities.defineAbility('feat/floral-rest
   description: '*Druid, Healing, Vitality*',
   prerequisites: [Traits.traitPrerequisite(FloralRestoration)],
   actions: [
-    {
+    Actions.action({
       name: 'Floral Restoration',
       description:
         '**Frequency** once per day\n\n**Prerequisites** leaf order\n\nYou request that nearby plants share their vitality with you to replenish your body and magic. You regain 1 Focus Point and 4d8 [Hit Points](characteristic:hit-points).\n\nYou must be in a location of at least 15 feet by 15 feet of healthy plant life, though this can be grass, lichen, seaweed, or any other form of naturally occurring flora. Using Floral Restoration on a given section of nature does not harm it, but it prevents that section of nature from giving its vitality to another use of Floral Restoration for 24 hours.\n\nAt 9th level, and every 2 levels thereafter, increase the healing by 1d8.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -437,12 +437,12 @@ export const RaiseMenhirAction = Abilities.defineAbility('feat/raise-menhir/acti
   description: '*Druid*',
   prerequisites: [Traits.traitPrerequisite(RaiseMenhir)],
   actions: [
-    {
+    Actions.action({
       name: 'Raise Menhir',
       description:
         '**Frequency** once per hour\n\nYou raise a druidic monument, such as a standing stone or warding tree, from the ground, creating a powerful primal ward that blocks other types of magic. The monument appears in an unoccupied square on the ground within 30 feet, making that square difficult terrain. Choose arcane, divine, or occult; all creatures within 15 feet of the monument gain a +2 status bonus to their saving throws against effects with that trait. The monument lasts for 1 round before crumbling back into the earth or wilting away into nothingness, but you can [Sustain](content:playing-the-game/sustain) the monument for up to 1 minute.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
 })
@@ -490,12 +490,12 @@ export const HealingTransformationAction = Abilities.defineAbility('feat/healing
   description: '*Druid, Spellshape*',
   prerequisites: [Traits.traitPrerequisite(HealingTransformation)],
   actions: [
-    {
+    Actions.action({
       name: 'Healing Transformation',
       description:
         'You can take advantage of shapechanging magic to close wounds and patch injuries. If your next action is to cast a noncantrip polymorph spell that targets only one creature, your polymorph spell also restores 1d6 [Hit Points](characteristic:hit-points) per spell rank to that creature. This is a healing effect.',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -513,12 +513,12 @@ export const OverwhelmingEnergyAction = Abilities.defineAbility('feat/overwhelmi
   description: '*Druid, Manipulate, Sorcerer, Spellshape, Wizard*',
   prerequisites: [Traits.traitPrerequisite(OverwhelmingEnergy)],
   actions: [
-    {
+    Actions.action({
       name: 'Overwhelming Energy',
       description:
         "With a complex gesture, you call upon the primal power of your spell to overcome enemies' resistances. If the next action you use is to [Cast a Spell](content:spells/cast-a-spell), the spell ignores an amount the target's resistance to energy damage equal to your level. This applies to all damage the spell deals, including [persistent damage](content:conditions/persistent-damage) and damage caused by an ongoing effect of the spell, such as the wall created by _wall of fire_. A creature's immunities are unaffected.",
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
@@ -575,12 +575,12 @@ export const ThunderclapSpellAction = Abilities.defineAbility('feat/thunderclap-
   description: '*Druid, Sonic, Spellshape*',
   prerequisites: [Traits.traitPrerequisite(ThunderclapSpell)],
   actions: [
-    {
+    Actions.action({
       name: 'Thunderclap Spell',
       description:
         '**Prerequisites** storm order\n\nYour lightning splits the air, generating a booming shock wave. If your next action is to [Cast a Spell](content:spells/cast-a-spell) that has the electricity trait or deals electricity damage, has no duration, and requires creatures to attempt a saving throw, the force of the spell’s lightning creates a thunderclap, in addition to its other effects. Each creature that failed its [Reflex](characteristic:reflex) save against the spell is [deafened](content:conditions/deafened) for 1 round, and those who critically failed are also knocked [prone](content:conditions/prone).',
-      action: ActionClass.Action,
-    },
+      class: ActionClass.Action,
+    }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })

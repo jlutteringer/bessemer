@@ -1,4 +1,5 @@
-import { Abilities, ActionEffects, Attributes, CharacterEffects } from '@simulacrum/ruleset'
+import { Abilities, Attributes, CharacterEffects, Actions, ActionDurations } from '@simulacrum/ruleset'
+import { VitalityPoints } from '@simulacrum/ruleset-khydrian-drift/resource-pool'
 import { Patches } from '@bessemer/cornerstone'
 import { AreaShape } from '@simulacrum/ruleset/targeting'
 import { Blinded, Burning, Deafened, Primed } from '@simulacrum/ruleset-khydrian-drift/condition'
@@ -26,50 +27,72 @@ export const GrenadeBandolier = Abilities.defineAbility('hardpoint/grenade-bando
   resource: { size: 3, refresh: [{ period: GameTimeUnit.Day, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.MajorActions }, { cost: 1 }],
   actions: [
-    {
+    Actions.action({
       name: 'Impact Grenade',
-      action: ActionClass.Action,
-      targeting: { area: { range: RangeBand.Medium, area: { type: AreaShape.Sphere, radius: 2 }, count: 1 } },
+      class: ActionClass.Action,
       potency: AgilityPotency,
-      test: {
-        offense: AgilityAttackRating,
-        defense: ReflexDefense,
-        success: [ActionEffects.damage(DamageBand.Medium, Physical)],
-        failure: [ActionEffects.damage(NumericExpressions.multiply([DamageBand.Medium, 0.5]), Physical)],
-      },
-    },
-    {
-      name: 'Flashbang',
-      action: ActionClass.Action,
-      targeting: { area: { range: RangeBand.Medium, area: { type: AreaShape.Sphere, radius: 2 }, count: 1 } },
-      test: {
-        offense: AgilityAttackRating,
-        defense: FortitudeDefense,
-        success: [
-          ActionEffects.condition(Blinded, { duration: { rounds: 1 } }),
-          ActionEffects.condition(Deafened, { duration: { rounds: 1 } }),
-          ActionEffects.condition(Primed, { duration: { rounds: 1 } }),
+      targeting: Actions.select({
+        range: RangeBand.Medium,
+        area: { type: AreaShape.Sphere, radius: 2 },
+        effects: [
+          Actions.test({
+            offense: AgilityAttackRating,
+            defense: ReflexDefense,
+            outcomes: {
+              success: [Actions.damage(DamageBand.Medium, Physical)],
+              failure: [Actions.damage(NumericExpressions.multiply([DamageBand.Medium, 0.5]), Physical)],
+            },
+          }),
         ],
-      },
-    },
-    {
+      }),
+    }),
+    Actions.action({
+      name: 'Flashbang',
+      class: ActionClass.Action,
+      targeting: Actions.select({
+        range: RangeBand.Medium,
+        area: { type: AreaShape.Sphere, radius: 2 },
+        effects: [
+          Actions.test({
+            offense: AgilityAttackRating,
+            defense: FortitudeDefense,
+            outcomes: {
+              success: [
+                Actions.condition(Blinded, { duration: ActionDurations.rounds(1) }),
+                Actions.condition(Deafened, { duration: ActionDurations.rounds(1) }),
+                Actions.condition(Primed, { duration: ActionDurations.rounds(1) }),
+              ],
+            },
+          }),
+        ],
+      }),
+    }),
+    Actions.action({
       name: 'Smoke Grenade',
-      action: ActionClass.Action,
-      targeting: { area: { range: RangeBand.Medium, area: { type: AreaShape.Sphere, radius: 3 }, count: 1 } },
-      effects: [ActionEffects.descriptive('A cloud of thick smoke fills the area.', { duration: { rounds: 3 } })],
-    },
-    {
+      description: 'A cloud of thick smoke fills the area.',
+      class: ActionClass.Action,
+      targeting: Actions.zone({
+        name: 'Smoke',
+        range: RangeBand.Medium,
+        area: { type: AreaShape.Sphere, radius: 3 },
+        duration: ActionDurations.rounds(3),
+      }),
+    }),
+    Actions.action({
       name: 'Gas Grenade',
-      action: ActionClass.Action,
-      targeting: { area: { range: RangeBand.Medium, area: { type: AreaShape.Sphere, radius: 2 }, count: 1 } },
+      description: 'A cloud of toxic gas fills the area.',
+      class: ActionClass.Action,
       potency: AgilityPotency,
-      test: {
-        offense: AgilityAttackRating,
-        defense: FortitudeDefense,
-        success: [ActionEffects.damage(DamageBand.Low, Acid)],
-      },
-      effects: [ActionEffects.descriptive('A cloud of toxic gas fills the area.', { duration: { rounds: 3 } })],
-    },
+      targeting: Actions.zone({
+        name: 'Toxic Cloud',
+        range: RangeBand.Medium,
+        area: { type: AreaShape.Sphere, radius: 2 },
+        duration: ActionDurations.rounds(3),
+        immediateEffects: [
+          Actions.test({ offense: AgilityAttackRating, defense: FortitudeDefense, outcomes: { success: [Actions.damage(DamageBand.Low, Acid)] } }),
+        ],
+      }),
+    }),
   ],
 })
 
@@ -79,12 +102,11 @@ export const Medkit = Abilities.defineAbility('hardpoint/medkit', {
   resource: { size: 3, refresh: [{ period: GameTimeUnit.Day, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.MajorActions }, { cost: 1 }],
   actions: [
-    {
-      action: ActionClass.Action,
-      targeting: { target: { range: RangeBand.Touch, count: 1 } },
+    Actions.action({
+      class: ActionClass.Action,
       potency: IntelligencePotency,
-      effects: [ActionEffects.healing(DamageBand.Low)],
-    },
+      targeting: Actions.select({ range: Actions.TouchRange, effects: [Actions.gainResource(VitalityPoints, DamageBand.Low)] }),
+    }),
   ],
 })
 
@@ -161,16 +183,22 @@ export const Flamethrower = Abilities.defineAbility('hardpoint/flamethrower', {
   resource: { size: 3, refresh: [{ period: GameTimeUnit.Day, amount: RelativeAmount.All }] },
   costs: [{ cost: 1, resource: ActionEconomy.MajorActions }, { cost: 1 }],
   actions: [
-    {
-      action: ActionClass.Action,
-      targeting: { area: { range: 0, count: 1, area: { type: AreaShape.Cone, length: 3 } } },
+    Actions.action({
+      class: ActionClass.Action,
       potency: AgilityPotency,
-      test: {
-        offense: AgilityAttackRating,
-        defense: ReflexDefense,
-        success: [ActionEffects.condition(Burning, { duration: { rounds: 2 }, damage: { amount: DamageBand.Low, type: Fire } })],
-      },
-    },
+      targeting: Actions.select({
+        area: { type: AreaShape.Cone, length: 3 },
+        effects: [
+          Actions.test({
+            offense: AgilityAttackRating,
+            defense: ReflexDefense,
+            outcomes: {
+              success: [Actions.condition(Burning, { duration: ActionDurations.rounds(2), ongoingEffects: [Actions.damage(DamageBand.Low, Fire)] })],
+            },
+          }),
+        ],
+      }),
+    }),
   ],
 })
 
