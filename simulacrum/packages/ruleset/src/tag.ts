@@ -9,6 +9,7 @@ export type TagEntityType =
   | typeof RulesetEntityType.ZoneTag
   | typeof RulesetEntityType.CreatureTag
   | typeof RulesetEntityType.ConditionTag
+  | typeof RulesetEntityType.TestTag
 
 export type TagReference<T extends TagEntityType = TagEntityType> = RulesetEntityReference<T>
 
@@ -33,6 +34,10 @@ export type CreatureTagReference = TagReference<typeof RulesetEntityType.Creatur
 
 export type ConditionTag = Tag<typeof RulesetEntityType.ConditionTag>
 export type ConditionTagReference = TagReference<typeof RulesetEntityType.ConditionTag>
+
+/** A kind of test (skill check, saving throw, attack roll), defined by the ruleset. */
+export type TestTag = Tag<typeof RulesetEntityType.TestTag>
+export type TestTagReference = TagReference<typeof RulesetEntityType.TestTag>
 
 const defineTag = <T extends TagEntityType>(type: T, reference: string, props: RulesetEntityProps): Tag<T> => {
   return {
@@ -64,6 +69,10 @@ export const defineCreatureTag = (reference: string, props: RulesetEntityProps):
 
 export const defineConditionTag = (reference: string, props: RulesetEntityProps): ConditionTag => {
   return defineTag(RulesetEntityType.ConditionTag, reference, props)
+}
+
+export const defineTestTag = (reference: string, props: RulesetEntityProps): TestTag => {
+  return defineTag(RulesetEntityType.TestTag, reference, props)
 }
 
 export type TagFilter<R extends TagReference = TagReference> = Array<Array<R>>

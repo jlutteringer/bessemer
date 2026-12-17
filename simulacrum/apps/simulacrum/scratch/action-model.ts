@@ -1,7 +1,7 @@
 import { Characteristic } from '@simulacrum/ruleset/characteristic'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { Area, Range } from '@simulacrum/ruleset/targeting'
-import { ActionTag, ConditionTag, CreatureTag, TagFilterProps, ZoneTag } from '@simulacrum/ruleset/tag'
+import { ActionTag, TestTag, ConditionTag, CreatureTag, TagFilterProps, ZoneTag } from '@simulacrum/ruleset/tag'
 import { DamageType, Potency } from '@simulacrum/ruleset/damage'
 import { AbilityEffect } from '@simulacrum/ruleset/character-effect'
 import { ResourceCostProps, ResourcePool, ResourcePoolDefinition } from '@simulacrum/ruleset/resource-pool'
@@ -11,7 +11,7 @@ import * as ActionDurations from './action-durations'
 import { ActionDuration, ActionDurationProps, DurationTag } from './action-durations'
 import { Assertions, Eithers, Maths, Objects, Patches, Strings } from '@bessemer/cornerstone'
 import { Attributes, CharacterEffects } from '@simulacrum/ruleset'
-import { ValueOf } from 'type-fest'
+import { RequireAtLeastOne, ValueOf } from 'type-fest'
 
 /** Who a selection can pick, relative to the creature it is measured from (its from, default you). */
 export const ActionRelation = {
@@ -24,8 +24,22 @@ export const ActionRelation = {
 } as const
 export type ActionRelation = ValueOf<typeof ActionRelation>
 
+/** What kind of thing a selection can pick. Relations only constrain creatures. */
+export const TargetType = {
+  Creature: 'Creature',
+  Object: 'Object',
+  Zone: 'Zone',
+  Conjuration: 'Conjuration',
+} as const
+export type TargetType = ValueOf<typeof TargetType>
+
 export const AnyNumber = 'AnyNumber'
 export const UnlimitedRange = 'UnlimitedRange'
+
+export type ActionRange = Range | typeof UnlimitedRange
+
+/** Gates an action or trigger: an Expression<boolean> to check, or text while it can't be modelled yet. */
+export type ActionRequirement = Expression<boolean> | string
 
 /** A creature (or place) by the role it plays where it is referenced. */
 export const ActionRole = {
@@ -39,29 +53,29 @@ export const ActionRole = {
   Object: 'Object',
   /** Inside a condition or zone: the creature the condition is on, or the zone itself. Fixed however deeply effects nest. */
   Bearer: 'Bearer',
+  /** The creature that created the current zone or conjuration. */
+  Creator: 'Creator',
 } as const
 export type ActionRole = ValueOf<typeof ActionRole>
 
 export type ActionTargetingBaseProps = {
   from?: ActionRole
-  range?: Range | typeof UnlimitedRange
+  range?: ActionRange
   area?: Area
 }
 
 export type ActionTargetingBase = {
   from: ActionRole | null
-  range: Range | typeof UnlimitedRange | null
+  range: ActionRange | null
   area: Area | null
 }
 
 export type CreatureCriteriaProps = {
-  range?: Range | typeof UnlimitedRange
   targets?: Array<ActionRelation>
   filter?: Array<CreatureTag | ConditionTag>
 }
 
 export type CreatureCriteria = {
-  range: Range | typeof UnlimitedRange | null
   targets: Array<ActionRelation>
   filter: Array<CreatureTag | ConditionTag>
 }
@@ -77,6 +91,7 @@ export type PreviousTargets = ValueOf<typeof PreviousTargets>
 
 export type ActionSelectionProps = ActionTargetingBaseProps &
   CreatureCriteriaProps & {
+    types?: Array<TargetType>
     effects?: Array<ActionEffect>
     count?: Expression<number> | typeof AnyNumber
     previous?: PreviousTargets
@@ -86,6 +101,7 @@ export type ActionSelectionProps = ActionTargetingBaseProps &
 export type ActionSelection = ActionTargetingBase &
   CreatureCriteria & {
     type: typeof ActionEffectType.Select
+    types: Array<TargetType>
     effects: Array<ActionEffect>
     count: Expression<number> | typeof AnyNumber | null
     previous: PreviousTargets | null
@@ -127,8 +143,12 @@ export type ActionChoice = {
   type: typeof ActionEffectType.Choose
   by: ActionRole | null
   optional: boolean
-  options: Array<{ label: string | null; effects: Array<ActionEffect> }>
+  options: Array<ActionChoiceOption>
 }
+
+export type ActionChoiceOptionProps = { label?: string; effects: Array<ActionEffect> }
+
+export type ActionChoiceOption = { label: string | null; effects: Array<ActionEffect> }
 
 export type ActionTargeting = ActionSelection | ActionZone | ActionChoice
 
@@ -155,14 +175,15 @@ export const TriggerEvent = {
   MissedByAttack: 'MissedByAttack',
   /** The subject takes damage. */
   TakesDamage: 'TakesDamage',
-  /** The subject fails a check. */
-  FailsCheck: 'FailsCheck',
+  /** The subject fails a test (a check, save or attack roll; narrow it with tests). */
+  FailsTest: 'FailsTest',
 } as const
 export type TriggerEvent = ValueOf<typeof TriggerEvent>
 
 export const ActionEffectType = {
   Test: 'Test',
-  UseAction: 'UseAction',
+  UseAttack: 'UseAttack',
+  WithAttack: 'WithAttack',
   Select: 'Select',
   Zone: 'Zone',
   Damage: 'Damage',
@@ -170,6 +191,7 @@ export const ActionEffectType = {
   LoseResource: 'LoseResource',
   Move: 'Move',
   Condition: 'Condition',
+  ConditionReference: 'ConditionReference',
   Choose: 'Choose',
   When: 'When',
   Modify: 'Modify',
@@ -177,6 +199,7 @@ export const ActionEffectType = {
   Reroll: 'Reroll',
   Cancel: 'Cancel',
   End: 'End',
+  Destroy: 'Destroy',
   Stacks: 'Stacks',
   TestDuration: 'TestDuration',
   Refund: 'Refund',
@@ -214,12 +237,14 @@ export const MovementType = {
 } as const
 export type MovementType = ValueOf<typeof MovementType>
 
-type AtLeastOne<T> = { [K in keyof T]-?: Required<Pick<T, K>> & Partial<T> }[keyof T]
-
 /** Criteria must narrow something: list the relations to mean any creature. */
-export type TriggerPartyProps = ActionRole | AtLeastOne<CreatureCriteriaProps>
+export type TriggerCriteriaProps = CreatureCriteriaProps & { range?: ActionRange }
 
-export type TriggerParty = ActionRole | CreatureCriteria
+export type TriggerCriteria = CreatureCriteria & { range: ActionRange | null }
+
+export type TriggerPartyProps = ActionRole | RequireAtLeastOne<TriggerCriteriaProps>
+
+export type TriggerParty = ActionRole | TriggerCriteria
 
 /** Matches actions by their tags. */
 export type ActionFilterProps = {
@@ -231,7 +256,11 @@ export type ActionTriggerProps = {
   subject?: TriggerPartyProps
   object?: TriggerPartyProps
   source?: ActionFilterProps
-  requirement?: Expression<boolean> | string
+  /** For test events: which kinds of test fire it. Empty means any. */
+  tests?: Array<TestTag>
+  /** For damage and attack events: which damage types fire it. Empty means any. */
+  damageTypes?: Array<DamageType>
+  requirement?: ActionRequirement
 }
 
 export type ActionTrigger = {
@@ -239,7 +268,9 @@ export type ActionTrigger = {
   subject: TriggerParty | null
   object: TriggerParty | null
   source: ActionFilterProps | null
-  requirement: Expression<boolean> | string | null
+  tests: Array<TestTag>
+  damageTypes: Array<DamageType>
+  requirement: ActionRequirement | null
 }
 
 export type ResolutionProps = {
@@ -266,51 +297,51 @@ export type ActionBase = {
   costs: Array<ResourceCostProps>
 }
 
-export type FullActionProps = ActionBaseProps &
+export type CompositeActionProps = ActionBaseProps &
   ResolutionProps & {
     trigger?: ActionTriggerProps
-    requirement?: Expression<boolean> | string
+    requirement?: ActionRequirement
   }
 
 export const ActionType = {
   /** Built with action(...): any targeting and effects. */
-  Full: 'Full',
-  /** Built with basic(...): a stored single-target attack that deals dice + potency damage on a hit. */
-  Basic: 'Basic',
+  Composite: 'Composite',
+  /** Built with attack(...): a stored single-target test that deals dice + potency damage on a success. Not necessarily an attack in the ruleset's sense (a basic save spell is one). */
+  Attack: 'Attack',
 } as const
 export type ActionType = ValueOf<typeof ActionType>
 
-export type FullAction = ActionBase &
+export type CompositeAction = ActionBase &
   Resolution & {
-    type: typeof ActionType.Full
+    type: typeof ActionType.Composite
     trigger: ActionTrigger | null
-    requirement: Expression<boolean> | string | null
+    requirement: ActionRequirement | null
   }
 
-export type BasicActionProps = ActionBaseProps &
+export type AttackActionProps = ActionBaseProps &
   ActionOutcomesProps & {
     range: Range
     offense: Characteristic
     defense: Characteristic
+    defenderRolls?: boolean
     dice: Expression<number>
     damageType: DamageType
-    potency: Characteristic
+    potency?: Characteristic
     effects?: Array<ActionEffect>
   }
 
-export type BasicAction = ActionBase &
+export type AttackAction = ActionBase &
+  TestBody &
   ActionOutcomes & {
-    type: typeof ActionType.Basic
+    type: typeof ActionType.Attack
     range: Range
-    offense: Characteristic
-    defense: Characteristic
     dice: Expression<number>
     damageType: DamageType
-    potency: Characteristic
+    potency: Characteristic | null
     effects: Array<ActionEffect>
   }
 
-export type Action = FullAction | BasicAction
+export type Action = CompositeAction | AttackAction
 
 export type TriggeredActionProps = ResolutionProps & ActionTriggerProps
 
@@ -339,18 +370,24 @@ export type ConditionDefinitionProps = ConditionProps & {
   tags?: Array<ConditionTag>
 }
 
+export type ConditionBody = AbilityBase & {
+  duration: ActionDuration | null
+  stacks: Expression<number> | null
+  effects: Array<AbilityEffect>
+  ongoingEffects: Array<ActionEffect>
+  endEffects: Array<ActionEffect>
+}
+
 export type ConditionDefinition = ConditionDefinitionReference &
-  AbilityBase & {
+  ConditionBody & {
     name: string
     tags: Array<ConditionTag>
-    duration: ActionDuration | null
-    stacks: Expression<number> | null
-    effects: Array<AbilityEffect>
-    ongoingEffects: Array<ActionEffect>
-    endEffects: Array<ActionEffect>
   }
 
 export type ConditionIdentity = ConditionTag | string | ConditionDefinitionReference
+
+/** A condition that can be referred to after it's applied: a tag, or a definition. Inline conditions can't be. */
+export type ConditionMatch = ConditionTag | ConditionDefinitionReference
 
 export type ActionOverrides = {
   offense?: Characteristic
@@ -376,46 +413,140 @@ export type ActionOutcomesProps = { outcomes?: Partial<ActionOutcomeEffects> }
 
 export type ActionOutcomes = { outcomes: ActionOutcomeEffects }
 
-export type ActionTest = {
-  type: typeof ActionEffectType.Test
+/** Your offense against a defense. With defenderRolls, the defender rolls its defense against your offense (a saving throw). */
+export type TestBody = {
   offense: Characteristic
   defense: Characteristic
   defenderRolls: boolean
-  roll: Expression<number> | null
-} & ActionOutcomes
+}
+
+export type ActionTest = TestBody &
+  ActionOutcomes & {
+    type: typeof ActionEffectType.Test
+    roll: Expression<number> | null
+    against: ActionRole | null
+  }
+
+export type ActionUseAttack = ActionOutcomes & {
+  type: typeof ActionEffectType.UseAttack
+  filter: ActionFilterProps
+  by: ActionRole | null
+  overrides: ActionOverrides
+}
+
+export type ActionWithAttack = {
+  type: typeof ActionEffectType.WithAttack
+  filter: ActionFilterProps
+  effects: Array<ActionEffect>
+  /** The chosen attack is used up, as if it had been performed (Channel Smite expending its spell). */
+  expend: boolean
+}
+
+export type ActionDamage = {
+  type: typeof ActionEffectType.Damage
+  amount: Expression<number>
+  damageType: Expression<DamageType> | null
+}
+
+export type ActionGainResource = {
+  type: typeof ActionEffectType.GainResource
+  resource: ResourcePoolDefinition
+  amount: Expression<number>
+}
+
+export type ActionLoseResource = {
+  type: typeof ActionEffectType.LoseResource
+  resource: ResourcePoolDefinition
+  amount: Expression<number>
+}
+
+export type ActionMove = {
+  type: typeof ActionEffectType.Move
+  movement: MovementType
+  distance: Expression<number> | null
+  destination: MoveDestination | null
+}
+
+/** A condition tag or an inline condition, carrying its own body. */
+export type ActionCondition = ConditionBody & {
+  type: typeof ActionEffectType.Condition
+  condition: ConditionTag | string
+}
+
+/** A defined condition applied by reference: the body lives in the definition, the use site only sets its duration. */
+export type ActionConditionReference = {
+  type: typeof ActionEffectType.ConditionReference
+  condition: ConditionDefinitionReference
+  duration: ActionDuration | null
+}
+
+export type ActionWhen = {
+  type: typeof ActionEffectType.When
+  predicate: Expression<boolean>
+  effects: Array<ActionEffect>
+  otherwise: Array<ActionEffect>
+}
+
+export type ActionModify = {
+  type: typeof ActionEffectType.Modify
+  what: ModifyTarget
+  amount: Expression<number>
+}
+
+export type ActionRedirect = { type: typeof ActionEffectType.Redirect }
+
+export type ActionReroll = { type: typeof ActionEffectType.Reroll }
+
+export type ActionCancel = { type: typeof ActionEffectType.Cancel }
+
+export type ActionRefund = { type: typeof ActionEffectType.Refund }
+
+export type ActionEnd = {
+  type: typeof ActionEffectType.End
+  condition: ConditionMatch | null
+}
+
+export type ActionDestroy = { type: typeof ActionEffectType.Destroy }
+
+export type ActionStacks = {
+  type: typeof ActionEffectType.Stacks
+  amount: Expression<number>
+}
+
+export type ActionTestDuration = {
+  type: typeof ActionEffectType.TestDuration
+  tag: DurationTag
+}
+
+export type ActionDescriptive = {
+  type: typeof ActionEffectType.Descriptive
+  description: string
+}
 
 export type ActionEffect =
   | ActionTest
-  | ({
-      type: typeof ActionEffectType.UseAction
-      filter: ActionFilterProps
-      basic: boolean
-      by: ActionRole | null
-      overrides: ActionOverrides
-    } & ActionOutcomes)
+  | ActionUseAttack
+  | ActionWithAttack
   | ActionSelection
   | ActionZone
-  | { type: typeof ActionEffectType.Damage; amount: Expression<number>; damageType: DamageType | null }
-  | { type: typeof ActionEffectType.GainResource; resource: ResourcePoolDefinition; amount: Expression<number> }
-  | { type: typeof ActionEffectType.LoseResource; resource: ResourcePoolDefinition; amount: Expression<number> }
-  | { type: typeof ActionEffectType.Move; movement: MovementType; distance: Expression<number> | null; destination: MoveDestination | null }
-  | (AbilityBase & {
-      type: typeof ActionEffectType.Condition
-      condition: ConditionIdentity
-      duration: ActionDuration | null
-      stacks: Expression<number> | null
-      effects: Array<AbilityEffect>
-      ongoingEffects: Array<ActionEffect>
-      endEffects: Array<ActionEffect>
-    })
+  | ActionDamage
+  | ActionGainResource
+  | ActionLoseResource
+  | ActionMove
+  | ActionCondition
+  | ActionConditionReference
   | ActionChoice
-  | { type: typeof ActionEffectType.When; predicate: Expression<boolean>; effects: Array<ActionEffect>; otherwise: Array<ActionEffect> }
-  | { type: typeof ActionEffectType.Modify; what: ModifyTarget; amount: Expression<number> }
-  | { type: typeof ActionEffectType.Redirect | typeof ActionEffectType.Reroll | typeof ActionEffectType.Cancel | typeof ActionEffectType.Refund }
-  | { type: typeof ActionEffectType.End; condition: ConditionTag | ConditionDefinitionReference | null }
-  | { type: typeof ActionEffectType.Stacks; amount: Expression<number> }
-  | { type: typeof ActionEffectType.TestDuration; tag: DurationTag }
-  | { type: typeof ActionEffectType.Descriptive; description: string }
+  | ActionWhen
+  | ActionModify
+  | ActionRedirect
+  | ActionReroll
+  | ActionCancel
+  | ActionRefund
+  | ActionEnd
+  | ActionDestroy
+  | ActionStacks
+  | ActionTestDuration
+  | ActionDescriptive
 
 const outcomes = (props: ActionOutcomesProps): ActionOutcomes => {
   return {
@@ -428,12 +559,11 @@ const triggerParty = (props: TriggerPartyProps | undefined): TriggerParty | null
     return props ?? null
   }
 
-  return creatureCriteria(props)
+  return { range: props.range ?? null, ...creatureCriteria(props) }
 }
 
 const creatureCriteria = (props: CreatureCriteriaProps): CreatureCriteria => {
   return {
-    range: props.range ?? null,
     targets: props.targets ?? [ActionRelation.Ally, ActionRelation.Enemy],
     filter: props.filter ?? [],
   }
@@ -452,13 +582,15 @@ export const resolveTrigger = (props: ActionTriggerProps): ActionTrigger => {
     subject: triggerParty(props.subject),
     object: triggerParty(props.object),
     source: props.source ?? null,
+    tests: props.tests ?? [],
+    damageTypes: props.damageTypes ?? [],
     requirement: props.requirement ?? null,
   }
 }
 
-export const action = (props: FullActionProps): FullAction => {
+export const action = (props: CompositeActionProps): CompositeAction => {
   return {
-    type: ActionType.Full,
+    type: ActionType.Composite,
     ...resolution(props),
     name: props.name ?? null,
     class: props.class,
@@ -478,6 +610,7 @@ export const test = (props: {
   defense: Characteristic
   defenderRolls?: boolean
   roll?: Expression<number>
+  against?: ActionRole
   outcomes: Partial<ActionOutcomeEffects>
 }): ActionTest => {
   Assertions.assert(
@@ -490,36 +623,33 @@ export const test = (props: {
     defense: props.defense,
     defenderRolls: props.defenderRolls ?? false,
     roll: props.roll ?? null,
+    against: props.against ?? null,
     ...outcomes(props),
   }
 }
 
-export const basic = (props: BasicActionProps): BasicAction => {
+export const attack = (props: AttackActionProps): AttackAction => {
   return {
-    type: ActionType.Basic,
+    type: ActionType.Attack,
     ...props,
     name: props.name ?? null,
     tags: props.tags ?? [],
     costs: props.costs ?? [],
+    defenderRolls: props.defenderRolls ?? false,
+    potency: props.potency ?? null,
     ...outcomes(props),
     effects: props.effects ?? [],
   }
 }
 
-export const useAction = (filter: ActionFilterProps, props: { by?: ActionRole } & ActionOutcomesProps = {}): ActionEffect => {
-  return {
-    type: ActionEffectType.UseAction,
-    filter,
-    basic: false,
-    by: props.by ?? null,
-    overrides: {},
-    ...outcomes(props),
-  }
+/** Picks one of your attack actions without performing it, binding AttackDamage, AttackDamageDice and AttackDamageType for the effects. */
+export const withAttack = (filter: ActionFilterProps, effects: Array<ActionEffect>, props: { expend?: boolean } = {}): ActionWithAttack => {
+  return { type: ActionEffectType.WithAttack, filter, effects, expend: props.expend ?? false }
 }
 
-export const useBasic = (filter: ActionFilterProps, props: { by?: ActionRole } & ActionOverrides & ActionOutcomesProps = {}): ActionEffect => {
+export const useAttack = (filter: ActionFilterProps, props: { by?: ActionRole } & ActionOverrides & ActionOutcomesProps = {}): ActionUseAttack => {
   const { by, outcomes: outcomeProps, ...overrides } = props
-  return { type: ActionEffectType.UseAction, filter, basic: true, by: by ?? null, overrides, ...outcomes({ outcomes: outcomeProps }) }
+  return { type: ActionEffectType.UseAttack, filter, by: by ?? null, overrides, ...outcomes({ outcomes: outcomeProps }) }
 }
 
 const abilityBase = (props: AbilityBaseProps): AbilityBase => {
@@ -542,6 +672,7 @@ export const select = (props: ActionSelectionProps): ActionSelection => {
     type: ActionEffectType.Select,
     ...targetingBase(props),
     ...creatureCriteria(props),
+    types: props.types ?? [TargetType.Creature],
     effects: props.effects ?? [],
     count: props.count ?? null,
     previous: props.previous ?? null,
@@ -563,7 +694,7 @@ export const zone = (props: ActionZoneProps): ActionZone => {
   }
 }
 
-export const damage = (amount: Expression<number>, damageType?: DamageType): ActionEffect => {
+export const damage = (amount: Expression<number>, damageType?: Expression<DamageType>): ActionDamage => {
   return {
     type: ActionEffectType.Damage,
     amount,
@@ -572,12 +703,12 @@ export const damage = (amount: Expression<number>, damageType?: DamageType): Act
 }
 
 /** The current creature gains an amount of a resource pool: hit points (healing), temporary hit points, stamina. */
-export const gainResource = (resource: ResourcePoolDefinition, amount: Expression<number>): ActionEffect => {
+export const gainResource = (resource: ResourcePoolDefinition, amount: Expression<number>): ActionGainResource => {
   return { type: ActionEffectType.GainResource, resource, amount }
 }
 
 /** The current creature loses an amount of a resource pool directly. Not damage: no damage type, resistance or damage routing applies. */
-export const loseResource = (resource: ResourcePoolDefinition, amount: Expression<number>): ActionEffect => {
+export const loseResource = (resource: ResourcePoolDefinition, amount: Expression<number>): ActionLoseResource => {
   return { type: ActionEffectType.LoseResource, resource, amount }
 }
 
@@ -585,7 +716,7 @@ export const loseResource = (resource: ResourcePoolDefinition, amount: Expressio
 export type MoveDestination = { within: Expression<number>; of: ActionRole }
 
 /** distance is how far it can move (null for no limit); destination is where it must end up. */
-export const move = (movement: MovementType, distance: Expression<number> | null, props: { destination?: MoveDestination } = {}): ActionEffect => {
+export const move = (movement: MovementType, distance: Expression<number> | null, props: { destination?: MoveDestination } = {}): ActionMove => {
   return {
     type: ActionEffectType.Move,
     movement,
@@ -631,25 +762,29 @@ export const getConditionDefinition = (reference: ConditionDefinitionReference):
 export const condition = <T extends ConditionIdentity>(
   condition: T,
   props: T extends ConditionDefinitionReference ? { duration?: ActionDurationProps } : ConditionProps = {}
-): ActionEffect => {
-  const { duration, stacks, effects, ongoingEffects, endEffects, actions, triggers } = props as ConditionProps
-  return {
+): T extends ConditionDefinitionReference ? ActionConditionReference : ActionCondition => {
+  const duration = Objects.isNil(props.duration) ? null : ActionDurations.toDuration(props.duration)
+  if (isConditionDefinition(condition)) {
+    const reference: ActionConditionReference = { type: ActionEffectType.ConditionReference, condition: toReference(condition), duration }
+    return reference as T extends ConditionDefinitionReference ? ActionConditionReference : ActionCondition
+  }
+
+  const { stacks, effects, ongoingEffects, endEffects, actions, triggers } = props as ConditionProps
+  const inline: ActionCondition = {
     type: ActionEffectType.Condition,
-    condition: isConditionDefinition(condition) ? toReference(condition) : condition,
+    condition: condition as ConditionTag | string,
     actions: actions ?? [],
     triggers: triggers ?? [],
-    duration: Objects.isNil(duration) ? null : ActionDurations.toDuration(duration),
+    duration,
     stacks: stacks ?? null,
     effects: effects ?? [],
     ongoingEffects: ongoingEffects ?? [],
     endEffects: endEffects ?? [],
   }
+  return inline as T extends ConditionDefinitionReference ? ActionConditionReference : ActionCondition
 }
 
-export const choose = (
-  options: Array<{ label?: string; effects: Array<ActionEffect> }>,
-  props: { by?: ActionRole; optional?: boolean } = {}
-): ActionChoice => {
+export const choose = (options: Array<ActionChoiceOptionProps>, props: { by?: ActionRole; optional?: boolean } = {}): ActionChoice => {
   return {
     type: ActionEffectType.Choose,
     by: props.by ?? null,
@@ -658,7 +793,7 @@ export const choose = (
   }
 }
 
-export const when = (predicate: Expression<boolean>, effects: Array<ActionEffect>, props: { otherwise?: Array<ActionEffect> } = {}): ActionEffect => {
+export const when = (predicate: Expression<boolean>, effects: Array<ActionEffect>, props: { otherwise?: Array<ActionEffect> } = {}): ActionWhen => {
   return {
     type: ActionEffectType.When,
     predicate,
@@ -667,43 +802,48 @@ export const when = (predicate: Expression<boolean>, effects: Array<ActionEffect
   }
 }
 
-export const modify = (what: ModifyTarget, amount: Expression<number>): ActionEffect => {
+export const modify = (what: ModifyTarget, amount: Expression<number>): ActionModify => {
   return { type: ActionEffectType.Modify, what, amount }
 }
 
-export const redirect = (): ActionEffect => {
+export const redirect = (): ActionRedirect => {
   return { type: ActionEffectType.Redirect }
 }
 
-export const reroll = (): ActionEffect => {
+export const reroll = (): ActionReroll => {
   return { type: ActionEffectType.Reroll }
 }
 
-export const cancel = (): ActionEffect => {
+export const cancel = (): ActionCancel => {
   return { type: ActionEffectType.Cancel }
 }
 
-export const end = (condition?: ConditionTag | ConditionDefinitionReference): ActionEffect => {
+export const end = (condition?: ConditionMatch): ActionEnd => {
   return {
     type: ActionEffectType.End,
     condition: Objects.isNil(condition) ? null : isConditionDefinition(condition) ? toReference(condition) : condition,
   }
 }
+/** Destroys the current target, a zone or conjuration, ending all of its effects. */
+export const destroy = (): ActionDestroy => {
+  return { type: ActionEffectType.Destroy }
+}
+
 /** Changes the enclosing condition's stacks. */
-export const addStacks = (amount: Expression<number>): ActionEffect => {
+export const addStacks = (amount: Expression<number>): ActionStacks => {
   return { type: ActionEffectType.Stacks, amount }
 }
 
 /** The current creature makes the test that can end one of its effects with this duration tag (4e "make a saving throw"). */
-export const testDuration = (tag: DurationTag): ActionEffect => {
+export const testDuration = (tag: DurationTag): ActionTestDuration => {
   return { type: ActionEffectType.TestDuration, tag }
 }
 
-export const removeStacks = (amount: Expression<number>): ActionEffect => {
+export const removeStacks = (amount: Expression<number>): ActionStacks => {
   return addStacks(Maths.isNumber(amount) ? -amount : negative(amount))
 }
 
-export const refund = (): ActionEffect => {
+export const refund = (): ActionRefund => {
   return { type: ActionEffectType.Refund }
 }
 
@@ -765,7 +905,7 @@ export const hasTag = HasTagExpression.builder
 
 const HasConditionExpression = ExpressionBuilders.expression({
   expressionKey: 'Creature.HasCondition',
-  builder: (condition: ConditionTag | ConditionDefinitionReference, creature: ActionRole = ActionRole.Target) => {
+  builder: (condition: ConditionMatch, creature: ActionRole = ActionRole.Target) => {
     return {
       creature,
       condition: condition.id,
@@ -783,7 +923,7 @@ export const hasCondition = HasConditionExpression.builder
 
 const IsConditionExpression = ExpressionBuilders.expression({
   expressionKey: 'Condition.Is',
-  builder: (instance: Expression<ConditionInstance>, condition: ConditionTag | ConditionDefinitionReference) => {
+  builder: (instance: Expression<ConditionInstance>, condition: ConditionMatch) => {
     return {
       instance,
       condition: condition.id,
@@ -826,7 +966,7 @@ export const total = TotalExpression.builder
 
 const OngoingDamageExpression = ExpressionBuilders.expression({
   expressionKey: 'Creature.OngoingDamage',
-  builder: (condition: ConditionTag | ConditionDefinitionReference, creature: ActionRole = ActionRole.Target) => {
+  builder: (condition: ConditionMatch, creature: ActionRole = ActionRole.Target) => {
     return {
       creature,
       condition: condition.id,
@@ -842,7 +982,7 @@ const OngoingDamageExpression = ExpressionBuilders.expression({
 
 export const ongoingDamage = OngoingDamageExpression.builder
 
-export const descriptive = (description: string): ActionEffect => {
+export const descriptive = (description: string): ActionDescriptive => {
   return { type: ActionEffectType.Descriptive, description }
 }
 
@@ -865,8 +1005,17 @@ export const amount = (props: ActionAmountProps): Expression<number> => {
   return AmountExpression.builder(props)
 }
 
-/** The damage the enclosing test or basic attack deals on success. */
+/** The damage the enclosing test or performed attack action deals on success: the rolled result, so half(TestDamage) halves the same roll. */
+export const TestDamage: Expression<number> = Expressions.variable('test-damage')
+
+/** Inside withAttack: the chosen attack action's damage dice (4e's 1[W]). */
+export const AttackDamageDice: Expression<number> = Expressions.variable('attack-damage-dice')
+
+/** Inside withAttack: the chosen attack action's damage, its dice plus its potency. */
 export const AttackDamage: Expression<number> = Expressions.variable('attack-damage')
+
+/** Inside withAttack: the chosen attack action's damage type. */
+export const AttackDamageType: Expression<DamageType> = Expressions.variable('attack-damage-type')
 
 /** The ruleset's die for the enclosing test (a d20 in the d20 systems). */
 export const TestDie: Expression<number> = Expressions.variable('test-die')
@@ -897,16 +1046,16 @@ export const Decisions = [
   'Builders apply defaults: each takes props with optional fields and returns complete data, with absent values as null, false or []. Meaningful absences stay null (count, from, range, area) and are interpreted where they are used, not filled in. Actions are built with action(...); a condition resolves its own actions.',
   "Actions and triggers share a Resolution (potency plus targeting). An action is something you choose to do: it always has an action type, and can have a trigger (a reaction), a requirement and a name. A trigger is something that happens on its own: it has a trigger event and no action type. Any trigger can carry its own requirement, checked when the event fires. Uses per day or encounter come from the ability's resource pool.",
   "Targeting is select(...) or zone(...), or an ordered list of them resolved in order. select picks creatures (from, range, area, count, targets, filter) and applies its effects to each, once. zone places a lasting area (name, from, range, area, required duration) whose effects concern the creatures inside it: immediateEffects apply once to each of them when it is placed, ongoingEffects apply while it lasts, and endEffects apply once to each of them when it ends. In ongoingEffects, a condition with no duration lasts while a creature is inside (it applies on entering and ends on leaving); every other effect recurs against each creature inside, and the ruleset decides when (in KD, during the Sustain Phase of whoever created the zone; in PF2e, at the start of each affected creature's turn). A zone's actions (Sustain) are available while it lasts. A select nested in a zone's effects is measured from the zone instead (Bigby's hand attacking an adjacent creature).",
-  "targets: [ActionRelation.Origin | Ally | Enemy] says who a selection can be, relative to the creature it is measured from (its from, default you), so Origin is that creature and [Ally, Enemy] means everyone but it. A selection measured from a place is relative to the place's owner; trigger parties are relative to you. Default: [Ally, Enemy], anyone but the origin, which is how rules text reads 'one creature'; include Origin explicitly for 'you or one creature' (Sanctuary). filter is for tags that are true of a creature on its own (Undead, Primed). There are no ally or enemy tags.",
+  "targets: [ActionRelation.Origin | Ally | Enemy] says who a selection can be, relative to the creature it is measured from (its from, default you), so Origin is that creature and [Ally, Enemy] means everyone but it. A selection measured from a place is relative to the place's owner; trigger parties are relative to you. Default: [Ally, Enemy], anyone but the origin, which is how rules text reads 'one creature'; include Origin explicitly for 'you or one creature' (Sanctuary). filter is for tags that are true of a creature on its own (Undead, Primed). There are no ally or enemy tags. types: [TargetType.Creature | Object | Zone | Conjuration] says what kinds of thing a selection can pick (default [Creature]); targets only constrain the creatures, so [Creature, Object] with [Enemy] is 'one enemy or object'. A zone or conjuration selection picks existing ones (Dispel Magic); inside, the current target is the zone or conjuration, ActionRole.Creator is its creator, and destroy() destroys it and ends all its effects.",
   'count says how many creatures you choose. With no count, a select with a area takes every qualifying creature in it, and one with only a range takes 1. count: N means you choose up to N of the candidates (with or without a area). count: AnyNumber means you choose any number of them. range: UnlimitedRange means any distance ("one ally you can see"); a missing range is not unlimited, see from.',
   'A selection picks distinct creatures unless repeats: true. previous: Exclude skips creatures this action already selected (Split Shot); previous: Only picks among them (Come and Get It).',
   "Effects resolve in order. Ending something early with end() is the same as it running out: a condition's or zone's endEffects apply either way, so ending Burning on a Living Bomb target while it is still Primed sets off the detonation (Combustion relies on this).",
-  "Selections nest: select(selection) is an effect, measured from the current creature by default. There are no user-defined names, only built-ins in ActionRole: Self, Target (the current creature), Subject/Object in triggered actions, and Bearer (the creature or place a condition is on) in a condition's actions and triggers.",
+  "Selections nest: select(selection) is an effect, measured from the current creature by default. There are no user-defined names, only built-ins in ActionRole: Self, Target (the current creature), Subject/Object in triggered actions, Bearer (the creature or place a condition is on) in a condition's actions and triggers, and Creator (the creator of the current zone).",
   'from: ActionRole.X on its own selects that creature; with a range or area it is measured from that creature. A selection with neither range nor from takes the range of the action its effects use.',
-  "Tests have offense, defense and outcomes keyed by result, always from the actor's side. Every test has success and failure (KD and 4e call them hit and miss); a system can add its own keys (PF2e adds criticalSuccess and criticalFailure). The model has no built-in notion of criticals. defenderRolls: true means the target rolls its defense against your offense (a saving throw); the outcomes are still from your side.",
-  "A basic action (basic({...})) is a simple stored attack: name, action type, range, offense, defense, dice, damage type, potency. It targets one creature within range, makes its test, and on success (a hit) deals dice + potency damage. The test's own outcomes add to the result and effects always apply. Anything that targets differently, makes more than one test, or doesn't deal standard damage is a full action. Weapons are abilities with a basic action.",
-  'Tags live on actions (ActionTag), not abilities: one ability can hold actions that match differently (a melee strike and a thrown attack). Action filters (useBasic, useAction, trigger source) match action tags only, never a specific ability (each weapon is its own ability). Actions do not inherit ability tags.',
-  "useBasic(filter, { by?, ...overrides, outcomes? }) performs a basic action and can override its offense, defense, potency, range, dice (N rolls its dice N times), factor, attackBonus or damageBonus (added to its damage, as part of the same damage). useAction(filter, { by?, outcomes? }) performs any action, with no overrides. Both act against the current creature; with by: ActionRole.Target the current creature performs it and picks its own targets. ActionOutcomes add to the used action's own and apply to whoever it targeted.",
+  "Tests have offense, defense and outcomes keyed by result, always from the actor's side. Every test has success and failure (KD and 4e call them hit and miss); a system can add its own keys (PF2e adds criticalSuccess and criticalFailure). The model has no built-in notion of criticals. defenderRolls: true means the target rolls its defense against your offense (a saving throw); the outcomes are still from your side. against: ActionRole tests someone other than the current target (Dispel Magic's attack against the zone's creator).",
+  "An attack action (attack({...})) is a simple stored attack: name, action type, range, offense, defense, dice, damage type, potency. It targets one creature within range, makes its test, and on success (a hit) deals dice + potency damage. The test's own outcomes add to the result and effects always apply. Anything that targets differently, makes more than one test, or doesn't deal standard damage is a composite action (action({...})). Weapons are abilities with an attack action.",
+  'Tags live on actions (ActionTag), not abilities: one ability can hold actions that match differently (a melee strike and a thrown attack). Action filters (useAttack, withAttack, trigger source) match action tags only, never a specific ability (each weapon is its own ability). Actions do not inherit ability tags.',
+  "useAttack(filter, { by?, ...overrides, outcomes? }) performs an attack action and can override its offense, defense, potency, range, dice (N rolls its dice N times), factor, attackBonus or damageBonus (added to its damage, as part of the same damage). It acts against the current creature; with by: ActionRole.Target the current creature performs it and picks its own targets. ActionOutcomes add to the used action's own and apply to whoever it targeted. withAttack(filter, effects) picks one of your attack actions without performing it and binds AttackDamage (its dice plus potency), AttackDamageDice (its dice) and AttackDamageType for the effects (Rain of Steel's 1[W], Channel Smite adding the expended spell's damage). With expend: true the chosen attack is used up, as if performed. damage's type can be any Expression<DamageType>. An attack action can be a basic save (defenderRolls: true, Heal against undead) and needs no potency. Which creatures a damage type can harm (vitality only harms undead) is the ruleset's concern.",
   'Amounts are structured: amount({ dice, potencyMultiplier, bonus }) is an Expression<number> that may contain dice, so half and double damage are just NumericExpressions.multiply around it. potencyMultiplier is how many times the action\'s potency is added (the N in 2d6 + NP) (KD bands, 4e "+ ability modifier"). dice: N in overrides rolls the dice N times ([W] counting).',
   'Damage, gainResource, loseResource and move are the only amount effects. damage(amount, type) names no pool: the ruleset decides which pools pay for it (temporary hit points first, then hit points) after resistances. gainResource(pool, amount) and loseResource(pool, amount) change a pool directly: healing is gainResource(HitPoints), temporary hit points are their own pool whose rules (no stacking) belong to the ruleset, and losing hit points is not damage.',
   "A condition takes one of three forms: a condition tag (condition(Burning), defined by the ruleset), an inline condition (condition(Burning | 'Corroded', { duration, effects, ongoingEffects, endEffects, actions, triggers }), defined where it is used), or a definition (condition(LivingBomb), from defineCondition, referenced by id). Condition tags are their own entity type (ConditionTag), separate from creature tags (Undead), and only conditions give them. A definition has a name, the condition tags it gives, and its own behaviour; the use site can only set its duration. A definition can apply itself, which is how Living Bomb chains.",

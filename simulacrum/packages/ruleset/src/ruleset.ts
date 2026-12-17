@@ -1,5 +1,5 @@
 import { Trait } from '@simulacrum/ruleset/trait'
-import { AbilityTag, ActionTag, ConditionTag, CreatureTag, TraitTag, ZoneTag } from '@simulacrum/ruleset/tag'
+import { AbilityTag, ActionTag, TestTag, ConditionTag, CreatureTag, TraitTag, ZoneTag } from '@simulacrum/ruleset/tag'
 import { ResourcePoolDefinition } from '@simulacrum/ruleset/resource-pool'
 import { LoadoutType } from '@simulacrum/ruleset/loadout'
 import { ProgressionTable } from '@simulacrum/ruleset/progression-table'
@@ -22,6 +22,7 @@ export type RulesetEntityTypes = {
   [RulesetEntityType.ZoneTag]: ZoneTag
   [RulesetEntityType.CreatureTag]: CreatureTag
   [RulesetEntityType.ConditionTag]: ConditionTag
+  [RulesetEntityType.TestTag]: TestTag
   [RulesetEntityType.DamageType]: DamageType
   [RulesetEntityType.Trait]: Trait
   [RulesetEntityType.Ability]: Ability
