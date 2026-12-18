@@ -92,7 +92,7 @@ export type ModifyCharacteristicEffect = CharacterEffect & {
 }
 
 // The effects an ability can have
-export type AbilityEffect = DescriptiveEffect | ModifyCharacteristicEffect
+export type AbilityEffect = DescriptiveEffect | ModifyCharacteristicEffect | GainResourcePoolEffect
 
 export const GainAbility: CharacterEffectType<GainAbilityEffect> = { type: CharacterEffectTypeEnum.GainAbility }
 

@@ -1,3 +1,4 @@
+import { NumberOrInfinity } from '@bessemer/cornerstone/math'
 import { Characteristic, CharacteristicReference } from '@simulacrum/ruleset/characteristic'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { Area, Range } from '@simulacrum/ruleset/targeting'
@@ -6,7 +7,7 @@ import * as Descriptions from '@simulacrum/ruleset/describe'
 import { ActionTag, TestTag, ConditionTag, CreatureTag, TagFilterProps, ZoneTag } from '@simulacrum/ruleset/tag'
 import { DamageType, Potency } from '@simulacrum/ruleset/damage'
 import { AbilityEffect } from '@simulacrum/ruleset/character-effect'
-import { ResourceCostProps, ResourcePool, ResourcePoolDefinition } from '@simulacrum/ruleset/resource-pool'
+import { ResourceCostProps, ResourcePool, ResourcePoolDefinition, ResourcePoolReference } from '@simulacrum/ruleset/resource-pool'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { Expression, ExpressionBuilders, ExpressionResult, Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
 import * as ActionDurations from '@simulacrum/ruleset/action-duration'
@@ -23,6 +24,28 @@ import { Patch } from '@bessemer/cornerstone/patch'
 import { RichTextJson } from '@bessemer/cornerstone/rich-text'
 import * as Tiptap from '@bessemer/core/tiptap'
 import { RequireAtLeastOne, ValueOf } from 'type-fest'
+
+/*
+ * Action model rules that the types don't show:
+ *
+ * - Builders take optional props and return complete data. Meaningful absences (count, from, range, area) stay null and are read where used.
+ * - Targeting is select, zone or conjure, or an ordered list of them. Selections nest; one with neither range nor from takes the range of the
+ *   action its effects use. from alone selects that creature; with a range or area the selection is measured from it.
+ * - targets are relative to the selection's origin: the default [Ally, Enemy] is anyone but the origin; add Origin for "you or one creature".
+ *   filter holds creature tags.
+ * - count: none takes every creature in an area, or 1 with only a range; N is up to N; Maths.Infinity is any number. range: Maths.Infinity is
+ *   any distance, TouchRange is reach.
+ * - Tests are always from the actor's side; defenderRolls makes the target roll (a save). Rulesets add outcome keys (PF2e criticals).
+ * - Effects resolve in order. Ending something early (end, expire) fires its endEffects just as running out does. An effect's triggers never
+ *   respond to that effect's own effects.
+ * - Zones: immediateEffects apply once when placed, ongoingEffects on the ruleset's ongoing timing (a condition with no duration lasts while a
+ *   creature is inside), endEffects once when it ends.
+ * - A condition is a tag, an inline condition, or a definition (defineCondition, which can reapply itself). Referring by tag matches every
+ *   instance that gives it. There is no "ends" trigger event; use endEffects.
+ * - damage names no pool; the ruleset decides what pays for it. gainResource and loseResource change a pool directly (healing).
+ * - costs list everything an action spends, action economy included; an action's costs replace its ability's. class is only when it can be used.
+ * - Characteristics in an ability are evaluated on its owner; numbers inside a used action come from whoever performs it.
+ */
 
 /** Who a selection can pick, relative to the creature it is measured from (its from, default you). */
 export const ActionRelation = {
@@ -44,12 +67,10 @@ export const TargetType = {
 } as const
 export type TargetType = ValueOf<typeof TargetType>
 
-export const AnyNumber = 'AnyNumber'
-export const UnlimitedRange = 'UnlimitedRange'
 /** Within the user's reach: adjacent normally, farther with a reach weapon or a larger creature. Not a distance, so the engine resolves it against reach. */
 export const TouchRange = 'TouchRange'
 
-export type ActionRange = Range | typeof UnlimitedRange | typeof TouchRange
+export type ActionRange = Expression<NumberOrInfinity> | typeof TouchRange
 
 /** Gates an action or trigger: an Expression<boolean> to check, or text while it can't be modelled yet. */
 export type ActionRequirement = Expression<boolean> | string
@@ -106,7 +127,7 @@ export type ActionSelectionProps = ActionTargetingBaseProps &
   CreatureCriteriaProps & {
     types?: Array<TargetType>
     effects?: Array<ActionEffect>
-    count?: Expression<number> | typeof AnyNumber
+    count?: Expression<NumberOrInfinity>
     previous?: PreviousTargets
     repeats?: boolean
   }
@@ -116,7 +137,7 @@ export type ActionSelection = ActionTargetingBase &
     type: typeof ActionEffectType.Select
     types: Array<TargetType>
     effects: Array<ActionEffect>
-    count: Expression<number> | typeof AnyNumber | null
+    count: Expression<NumberOrInfinity> | null
     previous: PreviousTargets | null
     repeats: boolean
   }
@@ -231,6 +252,7 @@ export const ActionEffectType = {
   Reroll: 'Reroll',
   Cancel: 'Cancel',
   End: 'End',
+  Expire: 'Expire',
   Destroy: 'Destroy',
   Stacks: 'Stacks',
   TestDuration: 'TestDuration',
@@ -572,10 +594,27 @@ export type ActionCancel = { type: typeof ActionEffectType.Cancel }
 
 export type ActionRefund = { type: typeof ActionEffectType.Refund }
 
+export type ActionEndProps = {
+  filter?: Array<ConditionMatch>
+  count?: Expression<NumberOrInfinity>
+  optional?: boolean
+  by?: ActionRole
+}
+
 export type ActionEnd = {
   type: typeof ActionEffectType.End
-  condition: ConditionMatch | null
+  /** Which of the subject's conditions end; empty for any condition. */
+  filter: Array<ConditionMatch>
+  /** How many matches the subject chooses to end; null (or a required Infinity) ends every match. */
+  count: Expression<NumberOrInfinity> | null
+  /** The chooser can choose fewer, down to none. */
+  optional: boolean
+  /** Who chooses which conditions end; null is you. */
+  by: ActionRole | null
 }
+
+/** The enclosing condition or zone ends. */
+export type ActionExpire = { type: typeof ActionEffectType.Expire }
 
 export type ActionDestroy = { type: typeof ActionEffectType.Destroy }
 
@@ -616,6 +655,7 @@ export type ActionEffect =
   | ActionCancel
   | ActionRefund
   | ActionEnd
+  | ActionExpire
   | ActionDestroy
   | ActionStacks
   | ActionTestDuration
@@ -903,11 +943,18 @@ export const cancel = (): ActionCancel => {
   return { type: ActionEffectType.Cancel }
 }
 
-export const end = (condition?: ConditionMatch): ActionEnd => {
+export const end = (props: ActionEndProps = {}): ActionEnd => {
   return {
     type: ActionEffectType.End,
-    condition: Objects.isNil(condition) ? null : isConditionDefinition(condition) ? toReference(condition) : condition,
+    filter: (props.filter ?? []).map((it) => (isConditionDefinition(it) ? toReference(it) : it)),
+    count: props.count ?? null,
+    optional: props.optional ?? false,
+    by: props.by ?? null,
   }
+}
+
+export const expire = (): ActionExpire => {
+  return { type: ActionEffectType.Expire }
 }
 /** Destroys the current target, a zone or conjuration, ending all of its effects. */
 export const destroy = (): ActionDestroy => {
@@ -987,6 +1034,21 @@ export const HasTagExpression = ExpressionBuilders.expression({
 })
 
 export const hasTag = HasTagExpression.builder
+
+export const ResourceAmountExpression = ExpressionBuilders.expression({
+  expressionKey: 'Creature.ResourceAmount',
+  builder: (resource: ResourcePoolReference, creature: ActionRole = ActionRole.Target) => {
+    return { creature, resource }
+  },
+  resolver: (): ExpressionResult<number> => {
+    throw new Error("Needs the creature's resource pools")
+  },
+})
+
+/** What the creature has left in a resource pool. */
+export const resourceAmount = (resource: ResourcePoolDefinition, creature: ActionRole = ActionRole.Target): Expression<number> => {
+  return ResourceAmountExpression.builder(resource.id, creature) as Expression<number>
+}
 
 export const HasConditionExpression = ExpressionBuilders.expression({
   expressionKey: 'Creature.HasCondition',
@@ -1105,6 +1167,9 @@ export const AttackDamageType: Expression<DamageType> = Expressions.variable('at
 /** Inside setCost: the triggering action's current cost in that resource pool. */
 export const ActionCost: Expression<number> = Expressions.variable('action-cost')
 
+/** The damage a TakesDamage or HitByAttack trigger fired on. modify(Damage, negative(TriggeringDamage)) prevents it. */
+export const TriggeringDamage: Expression<number> = Expressions.variable('triggering-damage')
+
 /** The ruleset's die for the enclosing test (a d20 in the d20 systems). */
 export const TestDie: Expression<number> = Expressions.variable('test-die')
 
@@ -1176,42 +1241,3 @@ export const extendDuration = (rounds: Expression<number>): Patch<ActionConditio
 
 export const PerDay: ResourcePool = { size: 1, refresh: [{ period: GameTimeUnit.Day, amount: RelativeAmount.All }] }
 export const PerEncounter: ResourcePool = { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] }
-
-export const Decisions = [
-  'Builders apply defaults: each takes props with optional fields and returns complete data, with absent values as null, false or []. Meaningful absences stay null (count, from, range, area) and are interpreted where they are used, not filled in. Actions are built with action(...); a condition resolves its own actions.',
-  "Actions and triggers share a Resolution (potency plus targeting). An action is something you choose to do: it always has an action type, and can have a trigger (a reaction), a requirement and a name. A trigger is something that happens on its own: it has a trigger event and no action type. Any trigger can carry its own requirement, checked when the event fires. Uses per day or encounter come from the ability's resource pool.",
-  "Targeting is select(...), zone(...) or conjure(...), or an ordered list of them resolved in order. select picks creatures (from, range, area, count, targets, filter) and applies its effects to each, once. zone places a lasting area (name, from, range, area, required duration) whose effects concern the creatures inside it: immediateEffects apply once to each of them when it is placed, ongoingEffects apply while it lasts, and endEffects apply once to each of them when it ends. In ongoingEffects, a condition with no duration lasts while a creature is inside (it applies on entering and ends on leaving); every other effect recurs against each creature inside, and the ruleset decides when (in KD, during the Sustain Phase of whoever created the zone; in PF2e, at the start of each affected creature's turn). A zone's actions (Sustain) are available while it lasts. A select nested in a zone's effects is measured from the zone instead (Bigby's hand attacking an adjacent creature). conjure places a creature (creature({ name, characteristics: { [HitPoints.id]: 50 }, actions, effects }), a CreatureRecord) in an unoccupied space for a required duration; onCreate effects happen as it appears, with the conjured creature as the current target and ActionRole.Bearer, and its duration's actions (Sustain) can command it. It can be targeted later as TargetType.Conjuration (Dispel Magic).",
-  "targets: [ActionRelation.Origin | Ally | Enemy] says who a selection can be, relative to the creature it is measured from (its from, default you), so Origin is that creature and [Ally, Enemy] means everyone but it. A selection measured from a place is relative to the place's owner; trigger parties are relative to you. Default: [Ally, Enemy], anyone but the origin, which is how rules text reads 'one creature'; include Origin explicitly for 'you or one creature' (Sanctuary). filter is for tags that are true of a creature on its own (Undead, Primed). There are no ally or enemy tags. types: [TargetType.Creature | Object | Zone | Conjuration] says what kinds of thing a selection can pick (default [Creature]); targets only constrain the creatures, so [Creature, Object] with [Enemy] is 'one enemy or object'. A zone or conjuration selection picks existing ones (Dispel Magic); inside, the current target is the zone or conjuration, ActionRole.Creator is its creator, and destroy() destroys it and ends all its effects.",
-  'count says how many creatures you choose. With no count, a select with a area takes every qualifying creature in it, and one with only a range takes 1. count: N means you choose up to N of the candidates (with or without a area). count: AnyNumber means you choose any number of them. range: UnlimitedRange means any distance ("one ally you can see"); range: TouchRange means within reach (touch spells, which are not a fixed distance); a missing range is not unlimited, see from.',
-  'A selection picks distinct creatures unless repeats: true. previous: Exclude skips creatures this action already selected (Split Shot); previous: Only picks among them (Come and Get It).',
-  "Effects resolve in order. Ending something early with end() is the same as it running out: a condition's or zone's endEffects apply either way, so ending Burning on a Living Bomb target while it is still Primed sets off the detonation (Combustion relies on this).",
-  "Selections nest: select(selection) is an effect, measured from the current creature by default. There are no user-defined names, only built-ins in ActionRole: Self, Target (the current creature), Subject/Object in triggered actions, Bearer (the creature or place a condition is on) in a condition's actions and triggers, and Creator (the creator of the current zone).",
-  'from: ActionRole.X on its own selects that creature; with a range or area it is measured from that creature. A selection with neither range nor from takes the range of the action its effects use.',
-  "Tests have offense, defense and outcomes keyed by result, always from the actor's side. Every test has success and failure (KD and 4e call them hit and miss); a system can add its own keys (PF2e adds criticalSuccess and criticalFailure). The model has no built-in notion of criticals. defenderRolls: true means the target rolls its defense against your offense (a saving throw); the outcomes are still from your side. against: ActionRole tests someone other than the current target (Dispel Magic's attack against the zone's creator).",
-  "An attack action (attack({...})) is a simple stored attack: name, action type, range, offense, defense, dice, damage type, potency. It targets one creature within range, makes its test, and on success (a hit) deals dice + potency damage. The test's own outcomes add to the result and effects always apply. Anything that targets differently, makes more than one test, or doesn't deal standard damage is a composite action (action({...})). Weapons are abilities with an attack action.",
-  'Tags live on actions (ActionTag), not abilities: one ability can hold actions that match differently (a melee strike and a thrown attack). Action filters (useAttack, withAttack, trigger source) match action tags only, never a specific ability (each weapon is its own ability). Actions do not inherit ability tags.',
-  "useAttack(filter, { by?, ...overrides, outcomes? }) performs an attack action and can override its offense, defense, potency, range, dice (N rolls its dice N times), factor, attackBonus or damageBonus (added to its damage, as part of the same damage). It acts against the current creature; with by: ActionRole.Target the current creature performs it and picks its own targets. ActionOutcomes add to the used action's own and apply to whoever it targeted. withAttack(filter, effects) picks one of your attack actions without performing it and binds AttackDamage (its dice plus potency), AttackDamageDice (its dice) and AttackDamageType for the effects (Rain of Steel's 1[W], Channel Smite adding the expended spell's damage). With expend: true the chosen attack is used up, as if performed. damage's type can be any Expression<DamageType>. An attack action can be a basic save (defenderRolls: true, Heal against undead) and needs no potency. Which creatures a damage type can harm (vitality only harms undead) is the ruleset's concern.",
-  'Amounts are structured: amount({ dice, potencyMultiplier, bonus }) is an Expression<number> that may contain dice, so half and double damage are just NumericExpressions.multiply around it. potencyMultiplier is how many times the action\'s potency is added (the N in 2d6 + NP) (KD bands, 4e "+ ability modifier"). dice: N in overrides rolls the dice N times ([W] counting).',
-  'Damage, gainResource, loseResource and move are the only amount effects. damage(amount, type) names no pool: the ruleset decides which pools pay for it (temporary hit points first, then hit points) after resistances. gainResource(pool, amount) and loseResource(pool, amount) change a pool directly: healing is gainResource(HitPoints), temporary hit points are their own pool whose rules (no stacking) belong to the ruleset, and losing hit points is not damage.',
-  "A condition takes one of three forms: a condition tag (condition(Burning), defined by the ruleset), an inline condition (condition(Burning | 'Corroded', { duration, effects, ongoingEffects, endEffects, actions, triggers }), defined where it is used), or a definition (condition(LivingBomb), from defineCondition, referenced by id). Condition tags are their own entity type (ConditionTag), separate from creature tags (Undead), and only conditions give them. A definition has a name, the condition tags it gives, and its own behaviour; the use site can only set its duration. A definition can apply itself, which is how Living Bomb chains.",
-  'Referring to a condition: by condition tag matches every instance that gives it (end(Burning) also ends Living Bomb, firing its endEffects); by definition matches only that definition (end(LivingBomb), hasCondition(LivingBomb)). hasCondition checks condition tags and definitions; hasTag checks creature tags. ongoingDamage takes either. An inline condition with only a name cannot be referred to elsewhere; if something needs to, make it a definition. Stacking, and what ending one tag of a multi-tag definition does, are ruleset rules.',
-  "A condition's effects are passive character effects; ongoingEffects recur on the bearer on the ruleset's ongoing timing, as in a zone; endEffects apply to the bearer once when it ends (or is ended). There is no trigger event for a condition or zone ending: what happens when something ends goes in its endEffects. Damage over time is always ongoingEffects: [damage(...)]; the ruleset reads those damage effects for its stacking rules (4e and PF2e take the highest of each type, KD stacks each Burning), and ongoingDamage(tag) totals them across every instance of that condition on a creature (Combustion). When a stronger instance replaces a weaker one, the replaced instance's endEffects do not apply.",
-  "Abilities and conditions have both actions and triggers. A condition's actions (Sustain, Riposte's interrupt) are available while it lasts; its triggers (Sleep's failed save) fire on their own while it lasts. A passive aura is a trigger on the ability itself. Abilities and conditions share AbilityBase (actions and triggers); conditions add a duration. Zones have actions but no triggers: what recurs in a zone goes in its ongoingEffects.",
-  "A trigger is { event, subject?, object?, source? }. subject is who the event is about; object is the other party. subject defaults to the condition's creature on a condition, and to you otherwise.",
-  'A duration (ActionDurations) is one or more parts and ends when the first part ends; null is instantaneous. Parts: rounds(N, anchor?) (unanchored, the ruleset decides where rounds tick; an anchor { boundary: TurnStart | TurnEnd, of: Self | Bearer } pins it to a turn boundary, so rounds(1, { boundary: TurnEnd }) is "until the end of your next turn" and rounds(0, ...) is "this turn"), minutes/hours/days (clock time), until(GameTimeUnit) (the end of the encounter or a rest), unlimited(), while(condition) (as long as the bearer has it), endsOn(trigger, test?) (when the trigger fires, or when the bearer wins the test made then: "until it attacks", 5e repeated saves), and duration tags. When a trigger and the endsOn of a duration fire on the same event, the trigger resolves first (Quickened Casting reduces the cost of your next action, then ends).',
-  "The engine knows only time and structure. Ruleset mechanics (sustain, concentration, 4e save ends) are DurationTags, names only for now, used directly as a part ([Concentration, ActionDurations.minutes(1)]); variants are separate tags (Sustain Minor). Endings caused by the event itself go in endsOn (Sanctuary); endings caused by an effect use end() (Riposte after its riposte, Combustion). testDuration(tag) has the current creature make the tag's test early against one of its effects with that tag (Sacred Flame's saving throw).",
-  'A zone has tags (ZoneTag) for properties of the place itself, as opposed to its effects on creatures in it: Heavily Obscured, Difficult Terrain. They can affect creatures outside the zone (seeing through smoke). For now a zone tag is only a name; what it does (movement cost, sight) is still to be defined.',
-  'A select measured from a zone (nested in its effects, or ActionRole.Bearer in its actions) with no range or area selects every creature inside it. Conditions only ever go on creatures.',
-  'Event verbs change the triggering event or the enclosing condition: modify(ModifyTarget.Roll | Damage | Cost, amount), redirect, reroll, cancel, end, refund.',
-  'choose(options, { by, optional }) lets someone pick a branch; optional: true lets them pick none, which is how "can" is modelled (a single unlabeled option reads "X can: ..."). A choose can also be a targeting, so the decision comes before any targets are picked (White Raven Onslaught\'s optional slide). when(predicate, effects, { otherwise }) branches on an Expression<boolean>, usually hasTag(tag), which checks the current creature (Living Bomb\'s Primed check, Heal against undead); hasTag(tag, role) checks someone else. Anything else stays descriptive text.',
-  'Whose sheet: characteristics written in an ability are evaluated on the character who has the ability. Numbers inside a used action come from whoever performs it.',
-]
-
-export const Gaps = [
-  'Heightening tables (Summon Animal, Untamed Shift) stay as text.',
-  'Durations: whether rests and daily preparations move from GameTimeUnit into ruleset tags, 4e aftereffects (on a successful save only), and test modifiers (advantage on a duration test) are open.',
-  "Targets that are not creatures (Dispel Magic's zone, Grease's object) have no selection filter.",
-  'TODO: perception filters on targets ("each enemy in burst you can see", Come and Get It) are not modelled.',
-  "costs: [{ cost, resource }] are everything using an action spends: its action economy (2 Actions, 1 Bonus Action, 1 Standard Action, all resource pools defined by the ruleset) as well as resources like a Focus Point; a cost with no resource spends the ability's own pool. class is only when and how the action can be used (on your turn, free, reaction, immediate interrupt, activity), never what it spends. An ability's costs are the default for its actions and an action's own costs replace them, so lists are explicit: a per-encounter standard-action power is resource: PerEncounter plus costs: [{ cost: 1, resource: StandardActions }, { cost: 1 }]; a resource alone is never spent. setCost(resource, amount) sets what the triggering action spends from one pool; amount can use ActionCost, its current cost there, so a reduction with a floor is max([1, sum([ActionCost, -1])]) (Quickened Casting). Text costs (expend a heal spell, a material component) and DCs from tables (Battle Medicine, Recognize Spell) are stand-ins.",
-  "Placeholders: 4e and PF2e examples borrow KD's Weapon, conditions and damage types, plus test-local placeholder tags and damage types (packages/ruleset/test/fixtures).",
-]

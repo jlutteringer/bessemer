@@ -1,3 +1,4 @@
+import { NumberOrInfinity } from '@bessemer/cornerstone/math'
 import { RulesetVocabulary } from '@simulacrum/ruleset/ruleset'
 import { Ability } from '@simulacrum/ruleset/ability'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
@@ -18,6 +19,7 @@ import {
 import { ExpressionMapper } from '@bessemer/cornerstone/expression/expression-mapper'
 import { EqualsExpression, ListExpression, VariableExpression } from '@bessemer/cornerstone/expression/core-expression'
 import { PatchType } from '@bessemer/cornerstone/patch'
+import { RoundingMode } from '@bessemer/cornerstone/math'
 import { RichTextJson } from '@bessemer/cornerstone/rich-text'
 import {
   Action,
@@ -28,6 +30,7 @@ import {
   ActionCost,
   ActionEffect,
   ActionEffectType,
+  ActionEnd,
   ActionFilterProps,
   ActionOutcomeDefinition,
   ActionOutcomes,
@@ -41,7 +44,6 @@ import {
   ActionType,
   ActionZone,
   AmountExpression,
-  AnyNumber,
   AttackAction,
   AttackDamage,
   AttackDamageDice,
@@ -68,11 +70,12 @@ import {
   TestDie,
   TotalExpression,
   TouchRange,
+  ResourceAmountExpression,
   TriggeredAction,
+  TriggeringDamage,
   TriggerEvent,
   TriggerParty,
   TurnBoundary,
-  UnlimitedRange,
 } from '@simulacrum/ruleset/action'
 import { ActionDuration, ActionDurationPart, ActionDurationType } from '@simulacrum/ruleset/action-duration'
 
@@ -227,17 +230,30 @@ const isVariable = (expression: Expression<unknown>, variable: Expression<unknow
   return Objects.isPresent(variableName(expression)) && variableName(expression) === variableName(variable)
 }
 
-/** Whether the variable appears anywhere in the expression. */
-const mentions = (expression: unknown, variable: Expression<unknown>): boolean => {
+/** Whether any part of the expression matches. */
+const contains = (expression: unknown, matches: (it: Expression<unknown>) => boolean): boolean => {
   if (Array.isArray(expression)) {
-    return expression.some((it) => mentions(it, variable))
+    return expression.some((it) => contains(it, matches))
   }
 
   if (!Objects.isObject(expression)) {
     return false
   }
 
-  return isVariable(expression as Expression<unknown>, variable) || Object.values(expression).some((it) => mentions(it, variable))
+  return matches(expression as Expression<unknown>) || Object.values(expression).some((it) => contains(it, matches))
+}
+
+/** Whether the variable appears anywhere in the expression. */
+const mentions = (expression: unknown, variable: Expression<unknown>): boolean => {
+  return contains(expression, (it) => isVariable(it, variable))
+}
+
+/** An amount worked out from something else, read as "damage equal to X" rather than "X damage". */
+const isComputed = (amount: Expression<number>): boolean => {
+  return (
+    contains(amount, (it) => ExpressionBuilders.isType(it, OngoingDamageExpression) || ExpressionBuilders.isType(it, ResourceAmountExpression)) ||
+    [AttackDamage, AttackDamageDice, TriggeringDamage].some((it) => mentions(amount, it))
+  )
 }
 
 const SpecialVariables: Array<{ variable: Expression<unknown>; name: (scope: Scope | null) => string }> = [
@@ -245,6 +261,7 @@ const SpecialVariables: Array<{ variable: Expression<unknown>; name: (scope: Sco
   { variable: TestDamage, name: () => 'the same' },
   { variable: TestDie, name: () => 'the die' },
   { variable: ActionCost, name: () => 'its current cost' },
+  { variable: TriggeringDamage, name: () => 'the triggering damage' },
   { variable: ConditionStacks, name: () => 'stacks' },
   { variable: AttackDamage, name: (scope) => `the damage of ${scope?.attack ?? 'the attack'}` },
   { variable: AttackDamageDice, name: (scope) => `the damage dice of ${scope?.attack ?? 'the attack'}` },
@@ -269,12 +286,9 @@ Formatter.register(NumericExpressions.MaxExpression, ({ operands }, map) => `the
 
 Formatter.register(NumericExpressions.MinExpression, ({ operands }, map) => `the lowest of ${operands.map(map).join(', ')}`)
 
-Formatter.register(NumericExpressions.RoundExpression, ({ value }, map) => {
-  if (ExpressionBuilders.isType(value, NumericExpressions.MultiplyExpression) && value.operands.length === 2 && value.operands[1] === 0.5) {
-    return `one-half ${map(value.operands[0]!)}`
-  }
-
-  return map(value)
+Formatter.register(NumericExpressions.RoundExpression, ({ value, roundingMode }, map) => {
+  const halved = ExpressionBuilders.isType(value, NumericExpressions.MultiplyExpression) && value.operands.length === 2 && value.operands[1] === 0.5
+  return `${halved ? `one-half ${map(value.operands[0]!)}` : map(value)}${roundingMode === RoundingMode.Ceiling ? ', rounded up' : ''}`
 })
 
 Formatter.register(NumericExpressions.SumExpression, ({ operands }, map) => {
@@ -318,6 +332,12 @@ Formatter.register(AmountExpression, ({ dice, potencyMultiplier, bonus }, map, s
       ? `${map(potencyMultiplier)}P`
       : `${map(potencyMultiplier)} × ${scope.potency}`
   return Arrays.fromNilable([Objects.isNil(dice) ? null : map(dice), potency, Objects.isNil(bonus) ? null : map(bonus)]).join(' + ')
+})
+
+Formatter.register(ResourceAmountExpression, ({ creature, resource }, _, scope) => {
+  const name = checkedName(creature, scope)
+  const owner = name === scope?.subject.text ? (scope.subject.you ? 'your' : 'its') : `${name}'s`
+  return `${owner} ${referenceName(resource)}`
 })
 
 Formatter.register(TotalExpression, ({ rolls }, map) => `the total of ${map(rolls)}`)
@@ -388,13 +408,13 @@ const formatSigned = (value: Expression<number>, scope: Scope): string => {
   return Maths.isNumber(value) ? `${value < 0 ? '−' : '+'}${Math.abs(value)}` : `+${formatExpression(value, scope)}`
 }
 
-const formatDistance = (range: Expression<number>, scope: Scope): string => {
+const formatDistance = (range: Expression<NumberOrInfinity>, scope: Scope): string => {
   const { singular, plural } = scope.vocabulary.distanceUnit
   return `${formatExpression(range)} ${range === 1 ? singular : plural}`
 }
 
 const formatWithin = (range: ActionRange, scope: Scope, measuredFrom = ''): string => {
-  return range === UnlimitedRange
+  return Maths.isInfinity(range)
     ? ''
     : range === TouchRange
     ? ` within reach${measuredFrom}`
@@ -422,6 +442,16 @@ const quantity = (amount: Expression<number>, unit: string): string => {
   return `${formatExpression(amount)} ${amount === 1 ? unit : `${unit}s`}`
 }
 
+const resourceAmount = (amount: Expression<number>, name: string, scope: Scope): string => {
+  if (Maths.isNumber(amount)) {
+    return units(amount, name.toLowerCase())
+  }
+
+  return isComputed(amount)
+    ? `${name.toLowerCase()} equal to ${formatExpression(amount, scope)}`
+    : `${formatExpression(amount, scope)} ${name.toLowerCase()}`
+}
+
 const units = (count: number, name: string): string => {
   return `${count} ${count === 1 && name.endsWith('s') ? name.slice(0, -1) : name}`
 }
@@ -430,12 +460,20 @@ const units = (count: number, name: string): string => {
 // Passive effects
 
 const isPassive = (effect: CharacterEffect): effect is AbilityEffect => {
-  return effect.type === CharacterEffectTypeEnum.Descriptive || effect.type === CharacterEffectTypeEnum.ModifyCharacteristic
+  return (
+    effect.type === CharacterEffectTypeEnum.Descriptive ||
+    effect.type === CharacterEffectTypeEnum.ModifyCharacteristic ||
+    effect.type === CharacterEffectTypeEnum.GainResourcePool
+  )
 }
 
 const describePassive = (effect: AbilityEffect): string => {
   if (effect.type === CharacterEffectTypeEnum.Descriptive) {
     return toPlainText(effect.description)
+  }
+
+  if (effect.type === CharacterEffectTypeEnum.GainResourcePool) {
+    return `Has a ${referenceName(effect.resourcePool)} pool.`
   }
 
   const name = referenceName(effect.characteristic)
@@ -538,8 +576,11 @@ const describeSelection = (selection: ActionSelection, scope: Scope): string => 
     if (usesAttack(selection.effects)) {
       const count = selection.count ?? 1
       const noun = (plural: boolean) => selectionNoun(selection, plural, origin)
-      const chosen =
-        count === AnyNumber ? `any number of ${noun(true)}` : count === 1 ? `one ${noun(false)}` : `up to ${formatExpression(count)} ${noun(true)}`
+      const chosen = Maths.isInfinity(count)
+        ? `any number of ${noun(true)}`
+        : count === 1
+        ? `one ${noun(false)}`
+        : `up to ${formatExpression(count)} ${noun(true)}`
       return `${chosen} within range${tags}${repeats}`
     }
 
@@ -555,7 +596,7 @@ const describeSelection = (selection: ActionSelection, scope: Scope): string => 
       return `each ${only ? 'target' : selectionNoun(selection, false, origin)}${tags} in a ${size}${placed}`
     }
 
-    const chosen = selection.count === AnyNumber ? 'any number of' : `up to ${formatExpression(selection.count)}`
+    const chosen = Maths.isInfinity(selection.count) ? 'any number of' : `up to ${formatExpression(selection.count)}`
     return `${chosen} ${only ? 'the targets' : selectionNoun(selection, true, origin)}${tags}${only ? '' : ' of your choice'} in a ${size}${placed}`
   }
 
@@ -565,7 +606,7 @@ const describeSelection = (selection: ActionSelection, scope: Scope): string => 
     : selection.targets.length === 1 && selection.targets[0] === ActionRelation.Ally
     ? 'an'
     : 'one'
-  const amount = count === AnyNumber ? 'any number of' : count === 1 ? article : `up to ${formatExpression(count)}`
+  const amount = Maths.isInfinity(count) ? 'any number of' : count === 1 ? article : `up to ${formatExpression(count)}`
   const words = [
     only ? (count === 1 ? 'one of' : amount === 'any number of' ? amount : `${amount} of`) : amount,
     selection.previous === PreviousTargets.Exclude ? 'different' : '',
@@ -812,10 +853,7 @@ const describeEffect = (effect: ActionEffect, outer: Scope, depth: number, first
       const type = Objects.isPresent(damageType) && !ExpressionBuilders.isExpression(damageType) ? `${named(damageType)} ` : ''
       const ofType = Objects.isPresent(damageType) && ExpressionBuilders.isExpression(damageType) ? `, of ${formatExpression(damageType, scope)}` : ''
       const extra = scope.extraDamage && !mentions(effect.amount, TestDamage)
-      const computed =
-        ExpressionBuilders.isType(effect.amount, OngoingDamageExpression) ||
-        mentions(effect.amount, AttackDamage) ||
-        mentions(effect.amount, AttackDamageDice)
+      const computed = isComputed(effect.amount)
       const potency = effect.potency === 0 ? '' : ` (Potency ${formatSigned(effect.potency, scope)})`
       const amount = formatExpression(effect.amount, scope)
       return sentence(
@@ -825,9 +863,9 @@ const describeEffect = (effect: ActionEffect, outer: Scope, depth: number, first
       )
     }
     case ActionEffectType.GainResource:
-      return sentence(`${says(subject, 'gains', 'gain')} ${formatExpression(effect.amount, scope)} ${effect.resource.name.toLowerCase()}.`)
+      return sentence(`${says(subject, 'gains', 'gain')} ${resourceAmount(effect.amount, effect.resource.name, scope)}.`)
     case ActionEffectType.LoseResource:
-      return sentence(`${says(subject, 'loses', 'lose')} ${formatExpression(effect.amount, scope)} ${effect.resource.name.toLowerCase()}.`)
+      return sentence(`${says(subject, 'loses', 'lose')} ${resourceAmount(effect.amount, effect.resource.name, scope)}.`)
     case ActionEffectType.Move: {
       const mover = subject.you ? `You ${effect.movement.toLowerCase()}` : `${Strings.capitalize(effect.movement)} ${subject.text}`
       const yours = subject.you && Objects.isPresent(effect.distance) && Objects.isPresent(variableName(effect.distance)) ? 'your ' : ''
@@ -865,6 +903,11 @@ const describeEffect = (effect: ActionEffect, outer: Scope, depth: number, first
     }
     case ActionEffectType.Modify: {
       const what = effect.what === ModifyTarget.Roll ? 'roll' : 'damage'
+      const negated = ExpressionBuilders.isType(effect.amount, NumericExpressions.MultiplyExpression) ? effect.amount.operands : []
+      if (effect.what === ModifyTarget.Damage && negated.includes(-1) && negated.some((it) => isVariable(it, TriggeringDamage))) {
+        return sentence('The triggering damage is prevented.')
+      }
+
       return sentence(
         Maths.isNumber(effect.amount)
           ? `The triggering ${what} is ${effect.amount < 0 ? 'reduced' : 'increased'} by ${Math.abs(effect.amount)}.`
@@ -880,11 +923,9 @@ const describeEffect = (effect: ActionEffect, outer: Scope, depth: number, first
     case ActionEffectType.Cancel:
       return sentence('The triggering action has no effect.')
     case ActionEffectType.End:
-      return sentence(
-        Objects.isNil(effect.condition)
-          ? `${scope.condition ?? 'This effect'} ends.`
-          : `${possessive(subject)} ${conditionName(effect.condition)} ends.`
-      )
+      return sentence(describeEnd(effect, scope))
+    case ActionEffectType.Expire:
+      return sentence(`${scope.condition ?? 'This effect'} ends.`)
     case ActionEffectType.Destroy:
       return sentence(`${Strings.capitalize(subject.text)} is destroyed.`)
     case ActionEffectType.Stacks: {
@@ -900,6 +941,32 @@ const describeEffect = (effect: ActionEffect, outer: Scope, depth: number, first
     case ActionEffectType.Descriptive:
       return sentence(effect.description)
   }
+}
+
+/** "The target's Burning ends", or the subject choosing which of its conditions end. */
+const describeEnd = ({ filter, count, optional, by }: ActionEnd, scope: Scope): string => {
+  const subject = scope.subject
+  const names = filter.map(conditionName)
+  if (Objects.isNil(count) || (Maths.isInfinity(count) && !optional)) {
+    return names.length === 0
+      ? `All of ${possessive(subject).toLowerCase()} conditions end.`
+      : `${possessive(subject)} ${list(names, 'and')} ${names.length === 1 ? 'ends' : 'end'}.`
+  }
+
+  const chooser = Objects.isNil(by) ? You : by === ActionRole.Target ? subject : roleSubject(by, scope)
+  const own = chooser.text === subject.text
+  const noun = `${names.length === 0 ? '' : `${list(names)} `}${count === 1 ? 'condition' : 'conditions'}`
+  const amount = Maths.isInfinity(count)
+    ? 'any number of'
+    : count === 1
+    ? 'one'
+    : optional
+    ? `up to ${formatExpression(count, scope)}`
+    : formatExpression(count, scope)
+  const where = own ? `affecting ${subject.you ? 'you' : 'it'}` : `on ${subject.text}`
+  return optional
+    ? `${says(chooser, 'can end', 'can end')} ${amount} ${noun} ${where}.`
+    : `${says(chooser, 'ends', 'end')} ${amount} ${noun} of ${chooser.you ? 'your' : 'its'} choice ${where}.`
 }
 
 /** A selection nested in effects: "Against one creature within 5 squares:" and its effects below. */

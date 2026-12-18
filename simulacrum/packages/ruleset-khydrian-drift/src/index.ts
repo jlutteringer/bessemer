@@ -30,7 +30,7 @@ import {
   AllArmorProficiencies,
   ArmorProficiency,
 } from '@simulacrum/ruleset-khydrian-drift/archetype/archetype-combat'
-import { Stamina, TacticPoints } from '@simulacrum/ruleset-khydrian-drift/resource-pool'
+import { DeferredDamage, Stamina, TacticPoints, VitalityPoints } from '@simulacrum/ruleset-khydrian-drift/resource-pool'
 import {
   ArmorLoadout,
   CyberwareLoadout,
@@ -45,7 +45,7 @@ import * as Weapons from '@simulacrum/ruleset-khydrian-drift/weapon'
 import * as Cyberware from '@simulacrum/ruleset-khydrian-drift/cyberware'
 import * as Hardpoints from '@simulacrum/ruleset-khydrian-drift/tech-hardpoint'
 import { CharacterEffects } from '@simulacrum/ruleset'
-import { Allied, Class, Hostile, Primary } from '@simulacrum/ruleset-khydrian-drift/tag'
+import { Allied, Class, HeavilyObscured, Hostile, Primary } from '@simulacrum/ruleset-khydrian-drift/tag'
 import { AllCharacteristicGroups, AllCharacteristics } from '@simulacrum/ruleset-khydrian-drift/characteristic'
 import { AllSkillProficiencies, SkillProficiency } from '@simulacrum/ruleset-khydrian-drift/skill-proficiency'
 import { SkillsContent } from '@simulacrum/ruleset-khydrian-drift/content/content-skills'
@@ -78,6 +78,7 @@ export const KhydrianDrift: Ruleset = {
     Primary,
     Allied,
     Hostile,
+    HeavilyObscured,
     SkillProficiency,
     AttributeIncrease,
     ...Weapons.WeaponTags,
@@ -147,6 +148,8 @@ export const KhydrianDrift: Ruleset = {
     ActionSurge,
     TacticPoints,
     Stamina,
+    VitalityPoints,
+    DeferredDamage,
     ...AllActionPools,
     ...AllConditions,
     ...AllDamageTypes,

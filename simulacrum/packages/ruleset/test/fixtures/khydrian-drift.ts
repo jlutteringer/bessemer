@@ -50,7 +50,7 @@ export const LivingBomb = Actions.defineCondition('test/living-bomb', (self) => 
   ongoingEffects: [Actions.damage(Band.Low, Fire)],
   endEffects: [
     Actions.when(Actions.hasCondition(Primed), [
-      Actions.end(Primed),
+      Actions.end({ filter: [Primed] }),
       Actions.select({
         area: { type: AreaShape.Sphere, radius: 3 },
         targets: [ActionRelation.Ally, ActionRelation.Enemy],

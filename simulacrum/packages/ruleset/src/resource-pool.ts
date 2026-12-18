@@ -4,9 +4,12 @@ import { Uris, Objects } from '@bessemer/cornerstone'
 import * as Tiptap from '@bessemer/core/tiptap'
 import { RulesetEntity, RulesetEntityProps, RulesetEntityReference, RulesetEntitySchema, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
 import Zod from 'zod'
+import { NumberOrInfinity } from '@bessemer/cornerstone/math'
 
 export interface ResourcePool {
-  size: Expression<number>
+  size: Expression<NumberOrInfinity>
+  /** What the pool starts at; null starts it full. */
+  initial?: Expression<number> | null
   refresh: Array<CooldownRate>
 }
 
@@ -21,7 +24,8 @@ export type ResourcePoolProps = RulesetEntityProps & ResourcePool
 
 export const ResourcePoolDefinitionSchema = RulesetEntitySchema.extend({
   id: Zod.string().transform((it) => it as ResourcePoolReference),
-  size: Zod.custom<Expression<number>>(),
+  size: Zod.custom<Expression<NumberOrInfinity>>(),
+  initial: Zod.custom<Expression<number>>().nullable(),
   refresh: Zod.array(
     Zod.object({
       period: Zod.enum(GameTimeUnit),
@@ -50,6 +54,7 @@ export const defineResourcePool = (reference: string, props: ResourcePoolProps):
     name: props.name,
     description: Objects.isNil(props.description) ? null : Tiptap.markdownToJson(props.description),
     size: props.size,
+    initial: props.initial ?? null,
     refresh: props.refresh,
   })
 }

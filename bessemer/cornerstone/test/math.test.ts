@@ -124,3 +124,17 @@ test('Maths.greatestCommonFactor', () => {
   expect(Maths.greatestCommonFactor(0, 5)).toBe(5)
   expect(Maths.greatestCommonFactor(5, 0)).toBe(5)
 })
+
+test('Maths.isInfinity', () => {
+  expect(Maths.isInfinity(Maths.Infinity)).toBe(true)
+  expect(Maths.isInfinity(Infinity)).toBe(false)
+  expect(Maths.isInfinity('Infinity')).toBe(true)
+  expect(Maths.isInfinity(5)).toBe(false)
+  expect(Maths.isInfinity(null)).toBe(false)
+})
+
+test('Maths.toNumber', () => {
+  expect(Maths.toNumber(5)).toBe(5)
+  expect(Maths.toNumber(Maths.Infinity)).toBe(Infinity)
+  expect(JSON.parse(JSON.stringify({ count: Maths.Infinity })).count).toBe(Maths.Infinity)
+})

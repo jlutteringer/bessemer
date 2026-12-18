@@ -1,3 +1,18 @@
+import { Brand } from '@bessemer/cornerstone/brand'
+
+export type Infinity = 'Infinity' & Brand<'Infinity'>
+export const Infinity: Infinity = 'Infinity' as Infinity
+
+export type NumberOrInfinity = number | Infinity
+
+export const isInfinity = <T>(value: T | Infinity): value is Infinity => {
+  return value === Infinity
+}
+
+export const toNumber = (value: NumberOrInfinity): number => {
+  return isInfinity(value) ? Number.POSITIVE_INFINITY : value
+}
+
 export const isNumber = (value?: unknown): value is number => {
   if (value === null || value === undefined) {
     return false

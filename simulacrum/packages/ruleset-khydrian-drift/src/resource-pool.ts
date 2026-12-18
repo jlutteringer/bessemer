@@ -1,3 +1,4 @@
+import { Maths } from '@bessemer/cornerstone'
 import { ResourcePools } from '@simulacrum/ruleset'
 import { GameTimeUnit } from '@simulacrum/ruleset/types'
 import { Presence, StaminaPool, VitalityPool } from '@simulacrum/ruleset-khydrian-drift/characteristic'
@@ -18,6 +19,14 @@ export const TacticPoints = ResourcePools.defineResourcePool('tactic-points', {
 export const VitalityPoints = ResourcePools.defineResourcePool('vitality-points', {
   name: 'Vitality Points',
   size: VitalityPool.variable,
+  refresh: [],
+})
+
+export const DeferredDamage = ResourcePools.defineResourcePool('deferred-damage', {
+  name: 'Deferred Damage',
+  description: 'Damage held back by [Time Dilation](ability:khydral/time-dilation), to be taken later.',
+  size: Maths.Infinity,
+  initial: 0,
   refresh: [],
 })
 

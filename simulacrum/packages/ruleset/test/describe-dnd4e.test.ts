@@ -1,3 +1,4 @@
+import { Maths } from '@bessemer/cornerstone'
 import { ArmorClass, Prone, Unconscious } from './fixtures/khydrian-drift'
 import {
   Cold,
@@ -22,7 +23,6 @@ import { Abilities, ActionDurations, Actions, CharacterEffects } from '@simulacr
 import {
   ActionRelation,
   ActionRole,
-  AnyNumber,
   AttackDamageDice,
   ConditionStacks,
   ModifyTarget,
@@ -35,7 +35,6 @@ import {
   TestDie,
   TriggerEvent,
   TurnBoundary,
-  UnlimitedRange,
 } from '@simulacrum/ruleset/action'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { AreaShape } from '@simulacrum/ruleset/targeting'
@@ -237,7 +236,7 @@ test('Riposte Strike', () => {
                                 { tags: [Weapon, LightBlade] },
                                 { offense: Dnd4e.StrengthModifier, defense: Dnd4e.ArmorClass, potency: Dnd4e.StrengthModifier }
                               ),
-                              Actions.end(),
+                              Actions.expire(),
                             ],
                           }),
                         }),
@@ -308,7 +307,7 @@ test('Summons of Khirad', () => {
                                 defense: Dnd4e.Will,
                                 outcomes: {
                                   success: [Actions.move(MovementType.Teleport, null, { destination: { within: 3, of: ActionRole.Self } })],
-                                  failure: [Actions.end()],
+                                  failure: [Actions.expire()],
                                 },
                               }),
                             ],
@@ -407,7 +406,7 @@ test("Bigby's Icy Grasp", () => {
               class: ActionClass.Action,
               costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }],
               targeting: [
-                Actions.select({ from: ActionRole.Bearer, range: 1, filter: [Grabbed], effects: [Actions.end(Grabbed)] }),
+                Actions.select({ from: ActionRole.Bearer, range: 1, filter: [Grabbed], effects: [Actions.end({ filter: [Grabbed] })] }),
                 Actions.select({
                   from: ActionRole.Bearer,
                   range: 1,
@@ -669,7 +668,7 @@ test('Come and Get It', () => {
           Actions.select({
             from: ActionRole.Self,
             area: { type: AreaShape.Sphere, radius: 1 },
-            count: AnyNumber,
+            count: Maths.Infinity,
             previous: PreviousTargets.Only,
             effects: [
               Actions.useAttack({ tags: [Melee] }, { offense: Dnd4e.StrengthModifier, defense: Dnd4e.ArmorClass, potency: Dnd4e.StrengthModifier }),
@@ -833,7 +832,7 @@ test('Sleep', () => {
                     triggers: [
                       Actions.trigger({
                         event: TriggerEvent.FailsSave,
-                        targeting: Actions.select({ effects: [Actions.condition(Unconscious, { duration: SaveEnds }), Actions.end()] }),
+                        targeting: Actions.select({ effects: [Actions.condition(Unconscious, { duration: SaveEnds }), Actions.expire()] }),
                       }),
                     ],
                   }),
@@ -974,7 +973,7 @@ test('Sacred Flame', () => {
                   Actions.damage(Actions.amount({ dice: RandomExpressions.dice(1, 6), potencyMultiplier: 1 }), Radiant),
                   Actions.select({
                     from: ActionRole.Self,
-                    range: UnlimitedRange,
+                    range: Maths.Infinity,
                     targets: [ActionRelation.Ally],
                     effects: [
                       Actions.choose(

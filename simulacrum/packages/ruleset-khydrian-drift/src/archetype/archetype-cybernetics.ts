@@ -3,6 +3,10 @@ import { ActionClass } from '@simulacrum/ruleset/action-class'
 import * as ActionEconomy from '@simulacrum/ruleset-khydrian-drift/action-economy'
 import { CyberwareLoadout } from '@simulacrum/ruleset-khydrian-drift/loadout'
 import { Primary } from '@simulacrum/ruleset-khydrian-drift/tag'
+import { ActionRelation } from '@simulacrum/ruleset/action'
+import { AreaShape } from '@simulacrum/ruleset/targeting'
+import { Prone } from '@simulacrum/ruleset-khydrian-drift/condition'
+import { BrawnAttackRating, FortitudeDefense } from '@simulacrum/ruleset-khydrian-drift/characteristic'
 
 export const ModularCybernetics = Traits.defineTrait('cybernetics/modular-cybernetics', {
   name: 'Modular Cybernetics',
@@ -25,12 +29,19 @@ export const AnatomicalIntegration = Traits.defineTrait('cybernetics/anatomical-
 export const HardLanding = Abilities.defineAbility('cybernetics/hard-landing', {
   name: 'Hard Landing',
   prerequisites: [Traits.traitPrerequisite(AnatomicalIntegration)],
-  effects: [
-    CharacterEffects.descriptive(
-      'When you fall, you can take a Reaction to land without taking damage from a fall of 6 squares or less. If you fell at least 2 squares, make a Brawn attack against the Fortitude of each creature adjacent to where you land. On a hit, the creature is knocked prone.'
-    ),
+  effects: [CharacterEffects.descriptive('When you fall, you can use Hard Landing to land without taking damage from a fall of 6 squares or less.')],
+  actions: [
+    Actions.action({
+      name: 'Hard Landing',
+      class: ActionClass.Reaction,
+      requirement: 'You fell at least 2 squares.',
+      targeting: Actions.select({
+        area: { type: AreaShape.Sphere, radius: 1 },
+        targets: [ActionRelation.Ally, ActionRelation.Enemy],
+        effects: [Actions.test({ offense: BrawnAttackRating, defense: FortitudeDefense, outcomes: { success: [Actions.condition(Prone)] } })],
+      }),
+    }),
   ],
-  actions: [Actions.action({ name: 'Use Hard Landing', class: ActionClass.Reaction })],
   costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
 })
 

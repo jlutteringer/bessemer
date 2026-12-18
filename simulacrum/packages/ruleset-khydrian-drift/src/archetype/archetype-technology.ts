@@ -1,5 +1,6 @@
+import { Maths } from '@bessemer/cornerstone'
 import { Abilities, Attributes, CharacterEffects, Traits, Actions, ActionDurations } from '@simulacrum/ruleset'
-import { ActionRelation } from '@simulacrum/ruleset/action'
+import { ActionRelation, ActionRole, PreviousTargets } from '@simulacrum/ruleset/action'
 import { NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
 import { AreaShape } from '@simulacrum/ruleset/targeting'
 import { Burning, Primed, Stunned } from '@simulacrum/ruleset-khydrian-drift/condition'
@@ -51,6 +52,32 @@ export const WeaponsPlatform = Traits.defineTrait('technology/weapons-platform',
   effects: [CharacterEffects.gainLoadoutSlot(LargeTechHardpoint)],
 })
 
+export const LivingBombCondition = Actions.defineCondition('technology/living-bomb', (self) => ({
+  name: 'Living Bomb',
+  tags: [Burning],
+  duration: ActionDurations.rounds(2),
+  ongoingEffects: [Actions.damage(DamageBand.Low, Fire)],
+  endEffects: [
+    Actions.when(Actions.hasCondition(Primed), [
+      Actions.end({ filter: [Primed] }),
+      Actions.select({
+        area: { type: AreaShape.Sphere, radius: 3 },
+        targets: [ActionRelation.Ally, ActionRelation.Enemy],
+        effects: [
+          Actions.test({
+            offense: IntelligenceAttackRating,
+            defense: ReflexDefense,
+            outcomes: {
+              success: [Actions.damage(DamageBand.High, Fire), Actions.condition(self)],
+              failure: [Actions.damage(NumericExpressions.multiply([DamageBand.High, 0.5]), Fire)],
+            },
+          }),
+        ],
+      }),
+    ]),
+  ],
+}))
+
 export const LivingBomb = Abilities.defineAbility('technology/living-bomb', {
   name: 'Living Bomb',
   loadout: GeneralLoadoutSlot,
@@ -70,29 +97,7 @@ export const LivingBomb = Abilities.defineAbility('technology/living-bomb', {
             offense: IntelligenceAttackRating,
             defense: FortitudeDefense,
             outcomes: {
-              success: [Actions.condition(Burning, { duration: ActionDurations.rounds(2), ongoingEffects: [Actions.damage(DamageBand.Low, Fire)] })],
-            },
-          }),
-        ],
-      }),
-    }),
-    Actions.action({
-      name: 'Detonation',
-      class: ActionClass.Free,
-      annotation: 'When Living Bomb ends on a Primed creature',
-      potency: IntelligencePotency,
-      targeting: Actions.select({
-        area: { type: AreaShape.Sphere, radius: 3 },
-        effects: [
-          Actions.test({
-            offense: IntelligenceAttackRating,
-            defense: ReflexDefense,
-            outcomes: {
-              success: [
-                Actions.damage(DamageBand.High, Fire),
-                Actions.descriptive('The target is affected by *[Living Bomb](ability:technology/living-bomb)*.'),
-              ],
-              failure: [Actions.damage(NumericExpressions.multiply([DamageBand.High, 0.5]), Fire)],
+              success: [Actions.condition(LivingBombCondition)],
             },
           }),
         ],
@@ -146,10 +151,7 @@ export const Cauterize = Abilities.defineAbility('technology/cauterize', {
       targeting: Actions.select({
         range: RangeBand.Touch,
         filter: [Allied],
-        effects: [
-          Actions.damage(RandomExpressions.dice(2, 6), Fire),
-          Actions.descriptive('The target can end any number of [conditions](content:combat/conditions) affecting it.'),
-        ],
+        effects: [Actions.damage(RandomExpressions.dice(2, 6), Fire), Actions.end({ count: Maths.Infinity, optional: true, by: ActionRole.Target })],
       }),
     }),
   ],
@@ -169,11 +171,7 @@ export const Combustion = Abilities.defineAbility('technology/combustion', {
       targeting: Actions.select({
         range: RangeBand.Medium,
         filter: [Primed, Burning],
-        effects: [
-          Actions.descriptive(
-            'The target [Detonates](condition-tag:primed) and immediately takes the damage from each of its [Burning](condition-tag:burning) conditions. Then those conditions end.'
-          ),
-        ],
+        effects: [Actions.damage(Actions.ongoingDamage(Burning)), Actions.end({ filter: [Burning] }), Actions.end({ filter: [Primed] })],
       }),
     }),
   ],
@@ -260,7 +258,6 @@ export const ChainLightning = Abilities.defineAbility('technology/chain-lightnin
   prerequisites: [Traits.traitPrerequisite(FutureWarfare), Abilities.abilityPrerequisite(Omnitool)],
   actions: [
     Actions.action({
-      description: 'The lightning strikes the first target, then arcs to up to three other creatures near it.',
       class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.MajorActions },
@@ -281,6 +278,7 @@ export const ChainLightning = Abilities.defineAbility('technology/chain-lightnin
           Actions.select({
             range: RangeBand.Medium,
             count: 3,
+            previous: PreviousTargets.Exclude,
             targets: [ActionRelation.Ally, ActionRelation.Enemy],
             effects: [
               Actions.test({
@@ -365,7 +363,6 @@ export const ScorchingRay = Abilities.defineAbility('technology/scorching-ray', 
   prerequisites: [Traits.traitPrerequisite(TacticalPayloads), Abilities.abilityPrerequisite(Omnitool)],
   actions: [
     Actions.action({
-      description: 'You fire three rays. They can strike the same target or different ones, and you make a separate attack for each ray.',
       class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.MajorActions },
@@ -375,6 +372,7 @@ export const ScorchingRay = Abilities.defineAbility('technology/scorching-ray', 
       targeting: Actions.select({
         range: RangeBand.Long,
         count: 3,
+        repeats: true,
         effects: [
           Actions.test({ offense: IntelligenceAttackRating, defense: ArmorClass, outcomes: { success: [Actions.damage(DamageBand.Low, Fire)] } }),
         ],

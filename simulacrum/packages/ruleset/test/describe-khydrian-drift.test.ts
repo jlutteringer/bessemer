@@ -387,7 +387,7 @@ test('Combustion', () => {
         targeting: Actions.select({
           range: RangeBand.Medium,
           filter: [Primed, Burning],
-          effects: [Actions.damage(Actions.ongoingDamage(Burning), Fire), Actions.end(Burning), Actions.end(Primed)],
+          effects: [Actions.damage(Actions.ongoingDamage(Burning), Fire), Actions.end({ filter: [Burning] }), Actions.end({ filter: [Primed] })],
         }),
       }),
     ],

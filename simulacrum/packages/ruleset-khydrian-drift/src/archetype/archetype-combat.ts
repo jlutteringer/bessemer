@@ -1,3 +1,4 @@
+import { Maths } from '@bessemer/cornerstone'
 import { Abilities, CharacterEffects, RulesetEntities, Tags, Traits, Actions, ActionDurations } from '@simulacrum/ruleset'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import * as ActionEconomy from '@simulacrum/ruleset-khydrian-drift/action-economy'
@@ -6,7 +7,9 @@ import { Primary } from '@simulacrum/ruleset-khydrian-drift/tag'
 import { GeneralLoadoutSlot } from '@simulacrum/ruleset-khydrian-drift/loadout'
 import { Stamina } from '@simulacrum/ruleset-khydrian-drift/resource-pool'
 import { AgilityAttackRating, AgilityPotency, FortitudeDefense, StaminaCost, RangeBand } from '@simulacrum/ruleset-khydrian-drift/characteristic'
-import { Primed, Vulnerable } from '@simulacrum/ruleset-khydrian-drift/condition'
+import { Primed, Stunned, Vulnerable } from '@simulacrum/ruleset-khydrian-drift/condition'
+import { Melee } from '@simulacrum/ruleset-khydrian-drift/weapon'
+import { ActionRole, TurnBoundary } from '@simulacrum/ruleset/action'
 
 export const BasicCombatTraining = Traits.defineTrait('combat/basic-training', {
   name: 'Basic Combat Training',
@@ -24,13 +27,15 @@ export const BackInTheFight = Abilities.defineAbility('combat/back-in-the-fight'
   actions: [
     Actions.action({
       name: 'Back in the Fight',
-      description: 'Choose a creature adjacent to you. The target can end any [conditions](content:combat/conditions) affecting it.',
       class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.MajorActions },
         { cost: StaminaCost.Medium, resource: Stamina },
       ],
-      targeting: Actions.select({ range: RangeBand.Touch }),
+      targeting: Actions.select({
+        range: RangeBand.Touch,
+        effects: [Actions.end({ count: Maths.Infinity, optional: true, by: ActionRole.Target })],
+      }),
     }),
   ],
 })
@@ -42,13 +47,19 @@ export const Blackjack = Abilities.defineAbility('combat/blackjack', {
   actions: [
     Actions.action({
       name: 'Blackjack',
-      description: 'Make a melee weapon attack against the Fortitude of a creature. On a hit, the target is stunned for 2 rounds.',
       class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.MajorActions },
         { cost: StaminaCost.Medium, resource: Stamina },
       ],
-      targeting: Actions.select({ range: RangeBand.Touch }),
+      targeting: Actions.select({
+        effects: [
+          Actions.useAttack(
+            { tags: [Melee] },
+            { defense: FortitudeDefense, outcomes: { success: [Actions.condition(Stunned, { duration: ActionDurations.rounds(2) })] } }
+          ),
+        ],
+      }),
     }),
   ],
 })
@@ -60,13 +71,24 @@ export const Tumble = Abilities.defineAbility('combat/tumble', {
   actions: [
     Actions.action({
       name: 'Tumble',
-      description:
-        "For the rest of your turn, your movement doesn't provoke Opportunity Attacks, and you can move through enemies' spaces as if they were allies.",
       class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.MinorActions },
         { cost: StaminaCost.Low, resource: Stamina },
       ],
+      targeting: Actions.select({
+        from: ActionRole.Self,
+        effects: [
+          Actions.condition('Tumbling', {
+            duration: ActionDurations.rounds(0, { boundary: TurnBoundary.TurnEnd }),
+            effects: [
+              CharacterEffects.descriptive(
+                "Your movement doesn't provoke Opportunity Attacks, and you can move through enemies' spaces as if they were allies."
+              ),
+            ],
+          }),
+        ],
+      }),
     }),
   ],
 })
@@ -78,12 +100,12 @@ export const ActionSurge = Abilities.defineAbility('combat/action-surge', {
   actions: [
     Actions.action({
       name: 'Action Surge',
-      description: 'You can take one additional Major Action this turn.',
       class: ActionClass.Action,
       costs: [
         { cost: 1, resource: ActionEconomy.MinorActions },
         { cost: StaminaCost.High, resource: Stamina },
       ],
+      targeting: Actions.select({ from: ActionRole.Self, effects: [Actions.gainResource(ActionEconomy.MajorActions, 1)] }),
     }),
   ],
 })

@@ -3,7 +3,8 @@ export * from '@simulacrum/ruleset/resource-pool'
 import { ResourcePool, ResourcePoolDefinition, ResourcePoolReference } from '@simulacrum/ruleset/resource-pool'
 import { Valued } from '@simulacrum/ruleset/attribute'
 import { Expression, ExpressionBuilders, ExpressionResult, Expressions } from '@bessemer/cornerstone/expression'
-import { Eithers } from '@bessemer/cornerstone'
+import { Eithers, Maths } from '@bessemer/cornerstone'
+import { NumberOrInfinity } from '@bessemer/cornerstone/math'
 import * as Attributes from '@simulacrum/common/engine/attribute'
 import { Modifier, ModifierValue } from '@simulacrum/common/engine/attribute'
 import * as Rulesets from '@simulacrum/common/engine/ruleset'
@@ -25,9 +26,9 @@ export const LargestResourcePoolExpression = ExpressionBuilders.expression({
       return Eithers.right(ExpressionBuilders.copy(expression, { operands: pools.map(ExpressionBuilders.toExpression) }))
     }
 
-    return ExpressionBuilders.combine<number, ResourcePool>(
+    return ExpressionBuilders.combine<NumberOrInfinity, ResourcePool>(
       pools.map((it) => resolve(it.size)),
-      (sizes) => pools[sizes.reduce((best, it, index) => (it > sizes[best]! ? index : best), 0)]!,
+      (sizes) => pools[sizes.map(Maths.toNumber).reduce((best, it, index, all) => (it > all[best]! ? index : best), 0)]!,
       () => expression
     )
   },
@@ -47,7 +48,7 @@ export const evaluateResourcePool = (
     optimizer: evaluator.withDefinitions([LargestResourcePoolExpression]),
   })
 
-  return { ...resourcePool, ...value, value: evaluator.evaluate(value.size), activeModifiers, inactiveModifiers }
+  return { ...resourcePool, ...value, value: Maths.toNumber(evaluator.evaluate(value.size)), activeModifiers, inactiveModifiers }
 }
 
 export const buildInitialState = (

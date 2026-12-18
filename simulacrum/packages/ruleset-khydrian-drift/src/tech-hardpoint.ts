@@ -6,6 +6,8 @@ import { Blinded, Burning, Deafened, Primed } from '@simulacrum/ruleset-khydrian
 import { Acid, Fire, Physical } from '@simulacrum/ruleset-khydrian-drift/damage-type'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
+import { ActionRelation } from '@simulacrum/ruleset/action'
+import { HeavilyObscured } from '@simulacrum/ruleset-khydrian-drift/tag'
 import * as ActionEconomy from '@simulacrum/ruleset-khydrian-drift/action-economy'
 import { NumericExpressions } from '@bessemer/cornerstone/expression'
 import {
@@ -76,6 +78,7 @@ export const GrenadeBandolier = Abilities.defineAbility('hardpoint/grenade-bando
         range: RangeBand.Medium,
         area: { type: AreaShape.Sphere, radius: 3 },
         duration: ActionDurations.rounds(3),
+        tags: [HeavilyObscured],
       }),
     }),
     Actions.action({
@@ -105,7 +108,11 @@ export const Medkit = Abilities.defineAbility('hardpoint/medkit', {
     Actions.action({
       class: ActionClass.Action,
       potency: IntelligencePotency,
-      targeting: Actions.select({ range: Actions.TouchRange, effects: [Actions.gainResource(VitalityPoints, DamageBand.Low)] }),
+      targeting: Actions.select({
+        range: Actions.TouchRange,
+        targets: [ActionRelation.Origin, ActionRelation.Ally],
+        effects: [Actions.gainResource(VitalityPoints, DamageBand.Low)],
+      }),
     }),
   ],
 })
