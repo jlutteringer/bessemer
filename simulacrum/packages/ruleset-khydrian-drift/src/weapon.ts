@@ -1,5 +1,7 @@
 import { Abilities, Tags, Actions } from '@simulacrum/ruleset'
-import { RandomExpressions } from '@bessemer/cornerstone/expression'
+import { Expressions, RandomExpressions } from '@bessemer/cornerstone/expression'
+import { TestDie } from '@simulacrum/ruleset/action'
+import { Disadvantage } from '@simulacrum/ruleset-khydrian-drift/roll'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import * as ActionEconomy from '@simulacrum/ruleset-khydrian-drift/action-economy'
 import { WeaponLoadout } from '@simulacrum/ruleset-khydrian-drift/loadout'
@@ -161,10 +163,10 @@ export const SniperRifle = Abilities.defineAbility('weapon/sniper-rifle', {
   actions: [
     Actions.attack({
       name: 'Attack with Sniper Rifle',
-      description: 'You have disadvantage when attacking targets within Medium range.',
       tags: [Ranged],
       class: ActionClass.Action,
       range: RangeBand.Extreme,
+      roll: Expressions.conditional(Expressions.lessThanOrEqual(Actions.distance(), RangeBand.Medium), Disadvantage, TestDie),
       offense: AgilityAttackRating,
       defense: ArmorClass,
       dice: RandomExpressions.dice(1, 12),

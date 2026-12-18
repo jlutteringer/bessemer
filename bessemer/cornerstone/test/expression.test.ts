@@ -165,3 +165,29 @@ test('later definitions override earlier ones', () => {
 
   expect(Expressions.evaluate(RandomExpressions.dice(2, 6), Expressions.defaultContext(), [fixedDice])).toEqual(12)
 })
+
+test('conditional evaluates the branch the predicate picks', () => {
+  const expression = Expressions.conditional(Expressions.greaterThan(Expressions.variable('level'), 5), 'high', 'low')
+  expect(Expressions.evaluate(expression, { variables: { level: 8 } })).toEqual('high')
+  expect(Expressions.evaluate(expression, { variables: { level: 2 } })).toEqual('low')
+})
+
+test('conditional partially evaluates only the chosen branch', () => {
+  const expression = Expressions.conditional(Expressions.variable('flag'), Expressions.variable('known'), Expressions.variable('unknown'))
+  expect(Expressions.partial(expression, { variables: { flag: true, known: 3 } })).toEqual(3)
+  expect(Expressions.partial(expression, { variables: { known: 3 } })).toEqual(
+    Expressions.conditional(Expressions.variable('flag'), Expressions.variable('known'), Expressions.variable('unknown'))
+  )
+})
+
+test('descriptive evaluates as its expression', () => {
+  const expression = Expressions.descriptive('twice the level', NumericExpressions.multiply([Expressions.variable('level'), 2]))
+  expect(Expressions.evaluate(expression, { variables: { level: 3 } })).toEqual(6)
+})
+
+test('descriptive keeps its description through partial evaluation', () => {
+  const expression = Expressions.descriptive('the bonus', NumericExpressions.sum([Expressions.variable('bonus'), Expressions.variable('level')]))
+  expect(Expressions.partial(expression, { variables: { level: 3 } })).toEqual(
+    Expressions.descriptive('the bonus', NumericExpressions.sum([Expressions.variable('bonus'), 3]))
+  )
+})

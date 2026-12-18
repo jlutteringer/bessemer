@@ -1,5 +1,6 @@
 import { Ruleset, RulesetReference } from '@simulacrum/ruleset/ruleset'
-import { Actions, ActionDurations, Damage, Tags } from '@simulacrum/ruleset'
+import { Actions, ActionDurations, Damage, ResourcePools, Tags } from '@simulacrum/ruleset'
+import { Maths } from '@bessemer/cornerstone'
 import { ActionRelation, TestDamage } from '@simulacrum/ruleset/action'
 import { AreaShape } from '@simulacrum/ruleset/targeting'
 import { RandomExpressions } from '@bessemer/cornerstone/expression'
@@ -21,6 +22,13 @@ export const RangeBand = { Touch: 1, Short: 4, Medium: 8, Long: 12, Extreme: 24 
 
 export const MajorActions = economyPool('major-action', 'Major Actions')
 export const MinorActions = economyPool('minor-action', 'Minor Actions')
+
+export const DeferredDamage = ResourcePools.defineResourcePool('deferred-damage', {
+  name: 'Deferred Damage',
+  size: Maths.Infinity,
+  initial: 0,
+  refresh: [],
+})
 
 export const Acid = Damage.defineDamageType('acid', { name: 'Acid' })
 export const Electric = Damage.defineDamageType('electric', { name: 'Electric' })

@@ -17,7 +17,17 @@ import {
   RandomExpressions,
 } from '@bessemer/cornerstone/expression'
 import { ExpressionMapper } from '@bessemer/cornerstone/expression/expression-mapper'
-import { EqualsExpression, ListExpression, VariableExpression } from '@bessemer/cornerstone/expression/core-expression'
+import {
+  EqualsExpression,
+  GreaterThanExpression,
+  GreaterThanOrEqualExpression,
+  ConditionalExpression,
+  DescriptiveExpression,
+  LessThanExpression,
+  LessThanOrEqualExpression,
+  ListExpression,
+  VariableExpression,
+} from '@bessemer/cornerstone/expression/core-expression'
 import { PatchType } from '@bessemer/cornerstone/patch'
 import { RoundingMode } from '@bessemer/cornerstone/math'
 import { RichTextJson } from '@bessemer/cornerstone/rich-text'
@@ -55,6 +65,7 @@ import {
   ConditionsExpression,
   ConditionStacks,
   CreaturesWithinExpression,
+  DistanceExpression,
   getConditionDefinition,
   HasConditionExpression,
   HasTagExpression,
@@ -275,6 +286,8 @@ const formatExpression = (expression: Expression<unknown>, scope: Scope | null =
   return Formatter.map(expression, scope)
 }
 
+Formatter.register(DescriptiveExpression, ({ description }) => description)
+
 Formatter.register(VariableExpression, ({ name }, _, scope) => {
   const special = SpecialVariables.find((it) => variableName(it.variable) === name)
   return Objects.isPresent(special) ? special.name(scope) : referenceName(name)
@@ -333,6 +346,25 @@ Formatter.register(AmountExpression, ({ dice, potencyMultiplier, bonus }, map, s
       : `${map(potencyMultiplier)} × ${scope.potency}`
   return Arrays.fromNilable([Objects.isNil(dice) ? null : map(dice), potency, Objects.isNil(bonus) ? null : map(bonus)]).join(' + ')
 })
+
+Formatter.register(DistanceExpression, ({ creature }, _, scope) => `the distance to ${roleName(creature, scope)}`)
+
+/** "the target is within 8 squares": a comparison, read as a distance when its left side is one. */
+const registerComparison = (definition: typeof LessThanExpression, words: { distance: (distance: string) => string; value: string }): void => {
+  Formatter.register(definition, ({ left, right }, map, scope) => {
+    if (ExpressionBuilders.isType(left, DistanceExpression)) {
+      const range = Objects.isNil(scope) ? map(right) : formatDistance(right as Expression<number>, scope)
+      return `${roleName(left.creature, scope)} is ${words.distance(range)}`
+    }
+
+    return `${map(left)} is ${words.value} ${map(right)}`
+  })
+}
+
+registerComparison(LessThanExpression, { distance: (it) => `closer than ${it}`, value: 'less than' })
+registerComparison(LessThanOrEqualExpression, { distance: (it) => `within ${it}`, value: 'at most' })
+registerComparison(GreaterThanExpression, { distance: (it) => `farther than ${it}`, value: 'more than' })
+registerComparison(GreaterThanOrEqualExpression, { distance: (it) => `at least ${it} away`, value: 'at least' })
 
 Formatter.register(ResourceAmountExpression, ({ creature, resource }, _, scope) => {
   const name = checkedName(creature, scope)
@@ -715,6 +747,19 @@ const BaseOutcomes: Array<ActionOutcomeDefinition> = [
 ]
 
 const describeTestRoll = (roll: Expression<number>, scope: Scope): string => {
+  if (ExpressionBuilders.isType(roll, ConditionalExpression)) {
+    const otherwise = isVariable(roll.ifFalse, TestDie) ? '' : `, otherwise ${describeTestRoll(roll.ifFalse as Expression<number>, scope)}`
+    return `${describeTestRoll(roll.ifTrue as Expression<number>, scope)} if ${formatExpression(roll.predicate, scope)}${otherwise}`
+  }
+
+  if (isVariable(roll, TestDie)) {
+    return 'rolling normally'
+  }
+
+  if (ExpressionBuilders.isType(roll, DescriptiveExpression)) {
+    return `with ${roll.description}`
+  }
+
   const highest = ExpressionBuilders.isType(roll, NumericExpressions.MaxExpression)
   const lowest = ExpressionBuilders.isType(roll, NumericExpressions.MinExpression)
   const operands = highest || lowest ? roll.operands : []

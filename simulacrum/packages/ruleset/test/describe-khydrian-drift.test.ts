@@ -9,6 +9,7 @@ import {
   BrawnPotency,
   Burning,
   Deafened,
+  DeferredDamage,
   Electric,
   Fire,
   FortitudeDefense,
@@ -24,9 +25,20 @@ import {
   TestRuleset,
 } from './fixtures/khydrian-drift'
 import { HeavilyObscured, HitPoints, Living, Melee, Slowed, Weapon } from './fixtures/placeholders'
-import { RandomExpressions } from '@bessemer/cornerstone/expression'
-import { Abilities, ActionDurations, Actions } from '@simulacrum/ruleset'
-import { ActionRelation, PreviousTargets, TestDamage, TouchRange } from '@simulacrum/ruleset/action'
+import { Expressions, NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
+import { RoundingMode } from '@bessemer/cornerstone/math'
+import { Abilities, ActionDurations, Actions, CharacterEffects } from '@simulacrum/ruleset'
+import {
+  ActionRelation,
+  ActionRole,
+  ModifyTarget,
+  PreviousTargets,
+  TestDamage,
+  TestDie,
+  TouchRange,
+  TriggerEvent,
+  TriggeringDamage,
+} from '@simulacrum/ruleset/action'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { AreaShape } from '@simulacrum/ruleset/targeting'
 import * as ActionEconomy from './fixtures/khydrian-drift'
@@ -436,6 +448,98 @@ test('Split Shot', () => {
       '  The target is Prone.',
       'Then, **Target:** One different creature within 12 squares',
       '  The target is Slowed for 1 round.',
+    ].join('\n')
+  )
+})
+
+test('Time Dilation', () => {
+  const releasedDamage = NumericExpressions.round(Actions.half(Actions.resourceAmount(DeferredDamage, ActionRole.Bearer)), 0, RoundingMode.Ceiling)
+  const ability = Abilities.defineAbility('test/time-dilation', {
+    // For 10 rounds, a friendly creature within long range has a pool of Deferred Damage, which starts empty. Damage it takes goes into the pool
+    // instead. During your Sustain Phase it takes half the pool (rounded up), which leaves the pool. When the effect ends, it takes the rest.
+    name: 'Time Dilation',
+    actions: [
+      Actions.action({
+        class: ActionClass.Action,
+        targeting: Actions.select({
+          range: RangeBand.Long,
+          targets: [ActionRelation.Origin, ActionRelation.Ally],
+          effects: [
+            Actions.condition('Time Dilation', {
+              duration: ActionDurations.rounds(10),
+              effects: [CharacterEffects.gainResourcePool(DeferredDamage)],
+              triggers: [
+                Actions.trigger({
+                  event: TriggerEvent.TakesDamage,
+                  subject: ActionRole.Bearer,
+                  targeting: Actions.select({
+                    from: ActionRole.Bearer,
+                    effects: [
+                      Actions.modify(ModifyTarget.Damage, Actions.negative(TriggeringDamage)),
+                      Actions.gainResource(DeferredDamage, TriggeringDamage),
+                    ],
+                  }),
+                }),
+              ],
+              ongoingEffects: [Actions.damage(releasedDamage), Actions.loseResource(DeferredDamage, releasedDamage)],
+              endEffects: [Actions.damage(Actions.resourceAmount(DeferredDamage, ActionRole.Bearer))],
+            }),
+          ],
+        }),
+      }),
+    ],
+    costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
+  })
+
+  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+    [
+      '**1 Major Action**',
+      '**Target:** You or an ally within 12 squares',
+      '  The target is affected by Time Dilation for 10 rounds.',
+      '    Has a Deferred Damage pool.',
+      '    Ongoing:',
+      '      The affected creature takes damage equal to one-half its Deferred Damage, rounded up.',
+      '      The affected creature loses deferred damage equal to one-half its Deferred Damage, rounded up.',
+      '    When it ends:',
+      '      The affected creature takes damage equal to its Deferred Damage.',
+      '    **Trigger:** The affected creature takes damage',
+      '    The triggering damage is prevented.',
+      '    The affected creature gains deferred damage equal to the triggering damage.',
+    ].join('\n')
+  )
+})
+
+test('Sniper Rifle', () => {
+  const ability = Abilities.defineAbility('test/sniper-rifle', {
+    // Agility vs. AC against a creature within extreme range, with disadvantage against targets within medium range. Hit: 1d12 + agility potency
+    // physical damage.
+    name: 'Sniper Rifle',
+    actions: [
+      Actions.attack({
+        name: 'Attack with Sniper Rifle',
+        class: ActionClass.Action,
+        range: RangeBand.Extreme,
+        roll: Expressions.conditional(
+          Expressions.lessThanOrEqual(Actions.distance(), RangeBand.Medium),
+          Expressions.descriptive('disadvantage', NumericExpressions.min([TestDie, TestDie])),
+          TestDie
+        ),
+        offense: AgilityAttackRating,
+        defense: ArmorClass,
+        dice: RandomExpressions.dice(1, 12),
+        damageType: Physical,
+        potency: AgilityPotency,
+      }),
+    ],
+    costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
+  })
+
+  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+    [
+      '**Attack with Sniper Rifle** · 1 Major Action',
+      '**Target:** One creature within 24 squares',
+      '  **Attack:** Agility vs. Armor Class, with disadvantage if the target is within 8 squares',
+      '  **Success:** The target takes 1d12 + Agility Potency Physical damage.',
     ].join('\n')
   )
 })

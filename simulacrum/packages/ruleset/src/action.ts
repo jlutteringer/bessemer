@@ -393,6 +393,7 @@ export type AttackActionProps = ActionBaseProps &
     offense: Characteristic
     defense: Characteristic
     defenderRolls?: boolean
+    roll?: Expression<number>
     dice: Expression<number>
     damageType: DamageType
     potency?: Characteristic
@@ -404,6 +405,7 @@ export type AttackAction = ActionBase &
   ActionOutcomes & {
     type: typeof ActionType.Attack
     range: ActionRange
+    roll: Expression<number> | null
     dice: Expression<number>
     damageType: DamageType
     potency: Characteristic | null
@@ -744,6 +746,7 @@ export const attack = (props: AttackActionProps): AttackAction => {
     ...actionBase(props),
     type: ActionType.Attack,
     defenderRolls: props.defenderRolls ?? false,
+    roll: props.roll ?? null,
     potency: props.potency ?? null,
     ...outcomes(props),
     effects: props.effects ?? [],
@@ -1034,6 +1037,21 @@ export const HasTagExpression = ExpressionBuilders.expression({
 })
 
 export const hasTag = HasTagExpression.builder
+
+export const DistanceExpression = ExpressionBuilders.expression({
+  expressionKey: 'Creature.Distance',
+  builder: (creature: ActionRole = ActionRole.Target) => {
+    return { creature }
+  },
+  resolver: (): ExpressionResult<number> => {
+    throw new Error('Needs positions')
+  },
+})
+
+/** How far the creature is from you. */
+export const distance = (creature: ActionRole = ActionRole.Target): Expression<number> => {
+  return DistanceExpression.builder(creature) as Expression<number>
+}
 
 export const ResourceAmountExpression = ExpressionBuilders.expression({
   expressionKey: 'Creature.ResourceAmount',

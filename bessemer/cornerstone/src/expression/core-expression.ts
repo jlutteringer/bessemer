@@ -141,3 +141,29 @@ export const GreaterThanOrEqualExpression = ExpressionBuilders.expression({
   },
   evaluate: ({ left, right }) => left >= right,
 })
+
+export const ConditionalExpression = ExpressionBuilders.expression({
+  expressionKey: 'Conditional',
+  builder: (predicate: Expression<boolean>, ifTrue: Expression<unknown>, ifFalse: Expression<unknown>) => {
+    return { predicate, ifTrue, ifFalse }
+  },
+  resolver: (expression, resolve): ExpressionResult<unknown> => {
+    const predicate = resolve(expression.predicate)
+    if (Eithers.isLeft(predicate)) {
+      return resolve(predicate ? expression.ifTrue : expression.ifFalse)
+    }
+
+    return Eithers.right(ExpressionBuilders.copy(expression, { predicate: predicate.value }))
+  },
+})
+
+export const DescriptiveExpression = ExpressionBuilders.expression({
+  expressionKey: 'Descriptive',
+  builder: (description: string, expression: Expression<unknown>) => {
+    return { description, expression }
+  },
+  resolver: (expression, resolve): ExpressionResult<unknown> => {
+    const result = resolve(expression.expression)
+    return Eithers.isLeft(result) ? result : Eithers.right(ExpressionBuilders.copy(expression, { expression: result.value }))
+  },
+})

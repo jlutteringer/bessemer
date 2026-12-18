@@ -15,7 +15,9 @@ import {
 import { UnknownRecord } from 'type-fest'
 import {
   AndExpression,
+  ConditionalExpression,
   ContainsExpression,
+  DescriptiveExpression,
   EqualsExpression,
   GreaterThanExpression,
   GreaterThanOrEqualExpression,
@@ -165,6 +167,15 @@ export const greaterThan = GreaterThanExpression.builder
 
 export const greaterThanOrEqual = GreaterThanOrEqualExpression.builder
 
+/** Evaluates as the expression and reads as the description. */
+export const descriptive = <T>(description: string, expression: Expression<T>): Expression<T> => {
+  return DescriptiveExpression.builder(description, expression) as Expression<T>
+}
+
+export const conditional = <T>(predicate: Expression<boolean>, ifTrue: Expression<T>, ifFalse: Expression<T>): Expression<T> => {
+  return ConditionalExpression.builder(predicate, ifTrue, ifFalse) as Expression<T>
+}
+
 const DEFAULT_EXPRESSION_DEFINITIONS: ExpressionDefinitions = [
   ValueExpression,
   VariableExpression,
@@ -178,6 +189,8 @@ const DEFAULT_EXPRESSION_DEFINITIONS: ExpressionDefinitions = [
   LessThanOrEqualExpression,
   GreaterThanExpression,
   GreaterThanOrEqualExpression,
+  ConditionalExpression,
+  DescriptiveExpression,
   NumericExpressions.SumExpression,
   NumericExpressions.MultiplyExpression,
   NumericExpressions.BoundExpression,
