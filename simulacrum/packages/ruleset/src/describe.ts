@@ -6,6 +6,7 @@ import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { Area, AreaShape } from '@simulacrum/ruleset/targeting'
 import { GameTimeUnit } from '@simulacrum/ruleset/types'
 import { Potency } from '@simulacrum/ruleset/damage'
+import { Tag } from '@simulacrum/ruleset/tag'
 import {
   AbilityEffect,
   CharacterEffect,
@@ -161,6 +162,8 @@ type Scope = {
   vocabulary: RulesetVocabulary
   definitionOf: (reference: ConditionDefinitionReference) => ConditionDefinition
   nameOf: (reference: string) => string
+  /** The entity's name as a link, or as plain text when the ruleset doesn't have it. */
+  linkTo: (entity: { id: string; name: string }) => string
   subject: Subject
   /** Damage in a used attack's outcomes adds to the attack's own. */
   extraDamage: boolean
@@ -182,7 +185,11 @@ const rootScope = (ruleset: Ruleset, conditions: ConditionDefinitions): Scope =>
     return definition
   }
 
-  return { vocabulary: ruleset.vocabulary, definitionOf, nameOf: referenceName, subject: You, extraDamage: false }
+  const linkTo = ({ id, name }: { id: string; name: string }): string => {
+    return ruleset.entities.some((it) => it.id === id) ? `[${name}](${id})` : name
+  }
+
+  return { vocabulary: ruleset.vocabulary, definitionOf, nameOf: referenceName, linkTo, subject: You, extraDamage: false }
 }
 
 /** The scope with someone else as its subject. */
@@ -291,6 +298,19 @@ const conditionName = (condition: ConditionIdentity, scope: Scope): string => {
   return isConditionDefinition(condition) ? scope.definitionOf(condition).name : named(condition)
 }
 
+/** The condition's name, linked to its rules unless it's defined by the ability that applies it. */
+const conditionLink = (condition: ConditionIdentity, scope: Scope): string => {
+  return Strings.isString(condition) || isConditionDefinition(condition) ? conditionName(condition, scope) : scope.linkTo(condition)
+}
+
+const conditionReferenceLink = (reference: string, scope: Scope): string => {
+  return isDefinitionReference(reference) ? scope.nameOf(reference) : scope.linkTo({ id: reference, name: referenceName(reference) })
+}
+
+const isDefinitionReference = (reference: string): boolean => {
+  return reference.startsWith(`${RulesetEntityType.Condition}:`)
+}
+
 const list = (items: Array<string>, conjunction = 'or'): string => {
   return items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} ${conjunction} ${items.at(-1)}`
 }
@@ -300,9 +320,19 @@ const optional = <T>(value: T | null | undefined, text: (value: T) => string): s
   return Objects.isNil(value) ? '' : text(value)
 }
 
+/** A tag's name, linked when it is a condition. */
+const tagName = (tag: Tag, scope: Scope): string => {
+  return tag.id.startsWith(`${RulesetEntityType.ConditionTag}:`) ? scope.linkTo(tag) : tag.name
+}
+
 /** " that is Prone and Bloodied": empty without tags. */
-const thatIs = (tags: Array<{ name: string } | string>): string => {
-  return Arrays.isEmpty(tags) ? '' : ` that is ${list(tags.map(named), 'and')}`
+const thatIs = (tags: Array<Tag>, scope: Scope): string => {
+  return Arrays.isEmpty(tags)
+    ? ''
+    : ` that is ${list(
+        tags.map((it) => tagName(it, scope)),
+        'and'
+      )}`
 }
 
 /** A bare variable reads as something its owner has: "your Movement Speed". */
@@ -478,11 +508,12 @@ Formatter.register(ArrayExpressions.FilterExpression, ({ list, predicate }, map)
 
 Formatter.register(ConditionsExpression, ({ creature }, _, scope) => `the conditions on ${roleName(creature, scope)}`)
 
-Formatter.register(IsConditionExpression, ({ condition }, _, scope) => scope.nameOf(condition))
+Formatter.register(IsConditionExpression, ({ condition }, _, scope) => conditionReferenceLink(condition, scope))
 
 Formatter.register(
   OngoingDamageExpression,
-  ({ creature, condition }, _, scope) => `the total ongoing damage of ${checkedName(creature, scope)}'s ${scope.nameOf(condition)} conditions`
+  ({ creature, condition }, _, scope) =>
+    `the total ongoing damage of ${checkedName(creature, scope)}'s ${conditionReferenceLink(condition, scope)} conditions`
 )
 
 Formatter.register(ConditionDamageExpression, () => 'the damage')
@@ -506,9 +537,7 @@ Formatter.register(CreaturesWithinExpression, ({ creature, range }, map, scope) 
 
 Formatter.register(HasConditionExpression, ({ creature, condition }, _, scope) => {
   const name = checkedName(creature, scope)
-  return condition.startsWith(`${RulesetEntityType.Condition}:`)
-    ? `${name} is affected by ${scope.nameOf(condition)}`
-    : `${name} is ${scope.nameOf(condition)}`
+  return `${name} is ${isDefinitionReference(condition) ? 'affected by ' : ''}${conditionReferenceLink(condition, scope)}`
 })
 
 Formatter.register(HasTagExpression, ({ creature, tag }, _, scope) => `${checkedName(creature, scope)} is ${scope.nameOf(tag)}`)
@@ -718,7 +747,7 @@ const selectedType = (selection: ActionSelection): string | null => {
 
 const describeSelection = (selection: ActionSelection, scope: Scope): string => {
   const origin = originOf(selection.from, scope)
-  const tags = thatIs(selection.filter)
+  const tags = thatIs(selection.filter, scope)
   const repeats = selection.repeats ? ' (the same creature can be chosen more than once)' : ''
 
   const only = selection.previous === PreviousTargets.Only
@@ -794,7 +823,7 @@ const describeDurationPart = (part: ActionDurationPart, scope: Scope): string =>
     case ActionDurationType.Unlimited:
       return 'indefinitely'
     case ActionDurationType.While:
-      return `while it is ${isConditionDefinition(part.condition) ? 'affected by ' : ''}${conditionName(part.condition, scope)}`
+      return `while it is ${isConditionDefinition(part.condition) ? 'affected by ' : ''}${conditionLink(part.condition, scope)}`
     case ActionDurationType.Ends: {
       const when = describeTrigger(part.trigger, about(scope, scope.subject.you ? You : one('it')), true)
       if (Objects.isNil(part.test)) {
@@ -803,8 +832,8 @@ const describeDurationPart = (part: ActionDurationPart, scope: Scope): string =>
 
       const { offense, defense, defenderRolls } = part.test
       return defenderRolls
-        ? `until it succeeds on a ${named(defense)} save against your ${named(offense)}, made when ${when}`
-        : `until it beats your ${named(offense)} with its ${named(defense)}, made when ${when}`
+        ? `until it succeeds on a ${scope.linkTo(defense)} save against your ${named(offense)}, made when ${when}`
+        : `until it beats your ${named(offense)} with its ${scope.linkTo(defense)}, made when ${when}`
     }
     case ActionDurationType.Upkeep:
       return `until the end of your next turn, extended each time you use ${part.action.name ?? 'its upkeep action'}`
@@ -881,22 +910,22 @@ const describeAttack = (
     defense,
     attackBonus,
     roll,
-  }: { offense?: { name: string }; defense?: { name: string }; attackBonus?: Expression<number>; roll?: Expression<number> | null },
+  }: { offense?: { name: string }; defense?: { id: string; name: string }; attackBonus?: Expression<number>; roll?: Expression<number> | null },
   scope: Scope
 ): string => {
   const bonus = optional(attackBonus, (it) => `, with a bonus to the attack roll equal to ${formatExpression(it, scope)}`)
   const rolled = optional(roll, (it) => `, ${describeTestRoll(it, scope)}`)
-  return `${offense ? named(offense) : 'its usual attack'} vs. ${defense ? named(defense) : 'its usual defense'}${rolled}${bonus}`
+  return `${offense ? named(offense) : 'its usual attack'} vs. ${defense ? scope.linkTo(defense) : 'its usual defense'}${rolled}${bonus}`
 }
 
 /** The line for the roll itself: the attacker's attack, or the defender's save. */
 const describeTest = (
-  test: { offense: { name: string }; defense: { name: string }; defenderRolls: boolean; roll?: Expression<number> | null },
+  test: { offense: { name: string }; defense: { id: string; name: string }; defenderRolls: boolean; roll?: Expression<number> | null },
   scope: Scope,
   against: ActionRole | null = null
 ): Block => {
   return test.defenderRolls
-    ? block(`**${named(test.defense)} save** against your ${named(test.offense)}`)
+    ? block(`**${scope.linkTo(test.defense)} save** against your ${named(test.offense)}`)
     : block(`${describeAttack(test, scope)}${optional(against, (it) => ` of ${roleName(it, scope)}`)}`, [], 'Attack')
 }
 
@@ -1094,7 +1123,7 @@ const describeModify = ({ what, amount }: ActionModify, scope: Scope): string =>
 /** "The target's Burning ends", or the subject choosing which of its conditions end. */
 const describeEnd = ({ filter, count, optional, by }: ActionEnd, scope: Scope): string => {
   const subject = scope.subject
-  const names = filter.map((it) => conditionName(it, scope))
+  const names = filter.map((it) => conditionLink(it, scope))
   if (Objects.isNil(count) || (Maths.isInfinity(count) && !optional)) {
     return names.length === 0
       ? `All of ${possessive(subject).toLowerCase()} conditions end.`
@@ -1174,7 +1203,7 @@ const describeCondition = (effect: ActionCondition, scope: Scope): Block => {
   const { condition, stacks, extension } = effect
   const name = conditionName(condition, scope)
   const definition = isConditionDefinition(condition) ? scope.definitionOf(condition) : null
-  const affected = Strings.isString(condition) || Objects.isPresent(definition) ? `affected by ${name}` : name
+  const affected = Strings.isString(condition) || Objects.isPresent(definition) ? `affected by ${name}` : conditionLink(condition, scope)
   const duration = describeDuration(effect.duration ?? definition?.duration ?? null, scope)
   const extended = extension === 0 ? '' : `, extended by ${quantity(extension, 'round', scope)}`
   const ends = Objects.isNil(stacks) ? '' : ' It ends early if it has no stacks left.'
@@ -1239,9 +1268,9 @@ const describeZone = (zone: ActionZone, scope: Scope): Block => {
   const lasting = zone.ongoingEffects.filter(isLasting)
   const recurring = zone.ongoingEffects.filter((it) => !isLasting(it))
   return block(`Creates ${name} in ${describeArea(zone, scope)}${describeDuration(zone.duration, scope)}.`, [
-    ...(zone.tags.length === 0 ? [] : [block(`${name} is ${zone.tags.map(named).join(' and ')}.`)]),
+    ...(zone.tags.length === 0 ? [] : [block(`${name} is ${zone.tags.map(scope.linkTo).join(' and ')}.`)]),
     ...describeZoneEffects(zone.immediateEffects, `When it appears, against each creature in ${name}:`, name, scope),
-    ...(lasting.length === 0 ? [] : [block(`Creatures in ${name} are ${lasting.map((it) => conditionName(it.condition, scope)).join(' and ')}.`)]),
+    ...(lasting.length === 0 ? [] : [block(`Creatures in ${name} are ${lasting.map((it) => conditionLink(it.condition, scope)).join(' and ')}.`)]),
     ...describeZoneEffects(recurring, `Ongoing, against each creature in ${name}:`, name, scope),
     ...describeZoneEffects(zone.endEffects, `When it ends, against each creature in ${name}:`, name, scope),
     ...[...zone.actions, ...upkeepActions(zone.duration)].flatMap((it) => describeActionBlocks(it, inner)),
@@ -1288,7 +1317,7 @@ const describeParty = (party: TriggerParty | null, fallback: Subject, scope: Sco
   }
 
   const noun = party.targets.length === 3 ? 'creature' : relationNoun(party.targets, false, You)
-  return one(`${noun.startsWith('you') ? noun : withArticle(noun)}${thatIs(party.filter)}${formatWithin(party.range, scope)}`)
+  return one(`${noun.startsWith('you') ? noun : withArticle(noun)}${thatIs(party.filter, scope)}${formatWithin(party.range, scope)}`)
 }
 
 /** "an enemy within 1 square starts its turn": onCondition when the trigger belongs to a condition, so its subject defaults to the bearer. */
@@ -1459,7 +1488,7 @@ const describeActionBlocks = (action: Action, scope: Scope): Array<Block> => {
 // Condition definitions an ability refers to
 
 const describeDefinition = (definition: ConditionDefinition, scope: Scope): Block => {
-  const tags = definition.tags.length === 0 ? '' : ` (${definition.tags.map(named).join(', ')})`
+  const tags = definition.tags.length === 0 ? '' : ` (${definition.tags.map((it) => tagName(it, scope)).join(', ')})`
   return block(
     `**${definition.name}** · Condition${tags}${describeDuration(definition.duration, scope)}`,
     describeConditionBody(definition, definition.name, scope)

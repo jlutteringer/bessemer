@@ -24,6 +24,7 @@ import {
   RangeBand,
   ReflexDefense,
   TestRuleset,
+  Stunned,
 } from './fixtures/khydrian-drift'
 import { characteristic } from './fixtures/fixture'
 import { HeavilyObscured, HitPoints, Living, Melee, Slowed, Weapon } from './fixtures/placeholders'
@@ -597,5 +598,35 @@ test('Passive effects', () => {
     'Armor Class becomes the highest of Brawn Potency and Agility Potency',
     '+1 Potency for Fire damage',
     'Burning conditions last 1 round longer.',
+  ])
+})
+
+test('Conditions and defenses link to their rules', () => {
+  const ability = Abilities.defineAbility('test/links', {
+    name: 'Links',
+    actions: [
+      Actions.action({
+        effects: [
+          Actions.select({
+            range: 8,
+            filter: [Burning],
+            effects: [
+              Actions.test({
+                offense: AgilityAttackRating,
+                defense: ArmorClass,
+                outcomes: { success: [Actions.condition(Stunned, { duration: ActionDurations.rounds(1) })] },
+              }),
+            ],
+          }),
+        ],
+      }),
+    ],
+  })
+  const ruleset = { ...TestRuleset, entities: [ArmorClass, Stunned] }
+
+  expect(toLines(Actions.describeBody(ability.actions[0]!, ruleset))).toEqual([
+    '**Target:** One creature that is Burning within 8 squares',
+    '  **Attack:** Agility vs. [Armor Class](characteristic:armor-class)',
+    '  **Success:** The target is [Stunned](condition-tag:stunned) for 1 round.',
   ])
 })
