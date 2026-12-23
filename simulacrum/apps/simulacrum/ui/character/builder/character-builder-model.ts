@@ -16,6 +16,8 @@ import { Characteristic, CharacteristicGroup } from '@simulacrum/common/engine/c
 import { Ruleset } from '@simulacrum/common/engine/ruleset'
 import { Ability } from '@simulacrum/common/engine/ability'
 import { LoadoutTypeReference } from '@simulacrum/common/engine/loadout'
+import { getActiveEffects } from '@simulacrum/ui/components/ruleset-entity-model'
+import { EvaluateExpression } from '@bessemer/cornerstone/expression'
 import { Arrays, ObjectPaths, Objects } from '@bessemer/cornerstone'
 
 const DefaultInitialValue = 0
@@ -167,12 +169,14 @@ export const isTrait = (value: CharacterOptionValue): value is Trait => {
   return !('actions' in value)
 }
 
-export const getPassiveTraits = (sheet: CharacterSheet, ruleset: Ruleset): Array<Trait> => {
-  return Traits.getTraitsByIds(Arrays.dedupe(ProgressionTables.getValues(sheet.traits)), ruleset).filter(
-    (it) =>
-      !Arrays.isEmpty(CharacterEffects.filter(it.effects, CharacterEffects.Descriptive)) ||
-      !Arrays.isEmpty(CharacterEffects.filter(it.effects, CharacterEffects.ModifyActionEffect))
-  )
+export const getPassiveTraits = (sheet: CharacterSheet, evaluate: EvaluateExpression | null, ruleset: Ruleset): Array<Trait> => {
+  return Traits.getTraitsByIds(Arrays.dedupe(ProgressionTables.getValues(sheet.traits)), ruleset).filter((it) => {
+    const effects = Objects.isNil(evaluate) ? it.effects : getActiveEffects(it.effects, evaluate)
+    return (
+      !Arrays.isEmpty(CharacterEffects.filter(effects, CharacterEffects.Descriptive)) ||
+      !Arrays.isEmpty(CharacterEffects.filter(effects, CharacterEffects.ModifyActionEffect))
+    )
+  })
 }
 
 /**

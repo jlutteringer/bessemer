@@ -18,7 +18,7 @@ import { SimulacrumRichText } from '@simulacrum/ui/components/SimulacrumRichText
 import { AttributeBreakdown } from '@simulacrum/ui/components/AttributeBreakdown'
 import { ExpressionFormat } from '@simulacrum/ui/components/ExpressionFormat'
 import { useRuleset } from '@simulacrum/ui/ruleset/use-ruleset'
-import { CharacterSheetContext } from '@simulacrum/ui/character/character-sheet-context'
+import { CharacterSheetContext, useCharacterEvaluator } from '@simulacrum/ui/character/character-sheet-context'
 import {
   getAbilityResourceLabels,
   getActionLabel,
@@ -93,7 +93,8 @@ const ModifierOperators: Record<string, string> = {
 
 const TraitContent = ({ trait }: { trait: Trait }) => {
   const ruleset = useRuleset()
-  const passiveEffects = getPassiveEffects(trait.effects, ruleset)
+  const evaluate = useCharacterEvaluator()
+  const passiveEffects = getPassiveEffects(trait.effects, ruleset, evaluate)
   return (
     <>
       {Objects.isPresent(trait.description) && <SimulacrumRichText text={trait.description} />}
@@ -127,8 +128,8 @@ const AbilityContent = ({ ability: entity }: { ability: Ability }) => {
   const ability = Abilities.isValue(entity)
     ? entity
     : characterContext?.character.abilities.find((it) => it.ability.id === entity.id)?.ability ?? Abilities.buildDefaultValue(entity)
-  const evaluate = Objects.isNil(characterContext) ? null : Expressions.evaluator(characterContext.expressionContext)
-  const passiveEffects = getPassiveEffects(ability.effects, ruleset)
+  const evaluate = useCharacterEvaluator()
+  const passiveEffects = getPassiveEffects(ability.effects, ruleset, evaluate)
   const resourceLabels =
     Objects.isNil(characterContext) || Objects.isNil(evaluate) ? [] : getAbilityResourceLabels(ability, characterContext.character, evaluate, ruleset)
 

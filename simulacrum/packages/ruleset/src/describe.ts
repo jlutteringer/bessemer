@@ -1,6 +1,7 @@
 import { NumberOrInfinity } from '@bessemer/cornerstone/math'
 import { Ruleset, RulesetVocabulary } from '@simulacrum/ruleset/ruleset'
 import { Ability } from '@simulacrum/ruleset/ability'
+import * as CharacterValues from '@simulacrum/ruleset/character-value'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { Area, AreaShape } from '@simulacrum/ruleset/targeting'
 import { ResourceCostProps } from '@simulacrum/ruleset/resource-pool'
@@ -12,6 +13,7 @@ import {
   CharacterEffectTypeEnum,
   GainLoadoutSlotEffect,
   ModifyActionEffectCharacterEffect,
+  ModifyResourcePoolEffect,
 } from '@simulacrum/ruleset/character-effect'
 import { Modifier } from '@simulacrum/ruleset/attribute'
 import { Arrays, Maths, Objects, Patches, Strings } from '@bessemer/cornerstone'
@@ -26,6 +28,8 @@ import {
 } from '@bessemer/cornerstone/expression'
 import { ExpressionMapper } from '@bessemer/cornerstone/expression/expression-mapper'
 import {
+  AndExpression,
+  ContainsExpression,
   EqualsExpression,
   GreaterThanExpression,
   GreaterThanOrEqualExpression,
@@ -34,6 +38,8 @@ import {
   LessThanExpression,
   LessThanOrEqualExpression,
   ListExpression,
+  NotExpression,
+  OrExpression,
   VariableExpression,
 } from '@bessemer/cornerstone/expression/core-expression'
 import { PatchType } from '@bessemer/cornerstone/patch'
@@ -306,7 +312,6 @@ Formatter.register(VariableExpression, ({ name }, _, scope) => {
 
 Formatter.register(RandomExpressions.DiceExpression, ({ count, sides }, map) => `${map(count)}d${sides}`)
 
-/** "Agility (minimum 1)": the bound when one of two operands is a plain number. */
 const formatBounded = (operands: Array<Expression<number>>, map: (it: Expression<number>) => string, bound: string): string | null => {
   const limit = operands.find((it) => Maths.isNumber(it))
   const value = operands.find((it) => !Maths.isNumber(it))
@@ -392,6 +397,17 @@ registerComparison(LessThanExpression, { distance: (it) => `closer than ${it}`, 
 registerComparison(LessThanOrEqualExpression, { distance: (it) => `within ${it}`, value: 'at most' })
 registerComparison(GreaterThanExpression, { distance: (it) => `farther than ${it}`, value: 'more than' })
 registerComparison(GreaterThanOrEqualExpression, { distance: (it) => `at least ${it} away`, value: 'at least' })
+
+Formatter.register(AndExpression, ({ operands }, map) => operands.map(map).join(' and '))
+
+Formatter.register(OrExpression, ({ operands }, map) => operands.map(map).join(' or '))
+
+Formatter.register(NotExpression, ({ value }, map) => `not (${map(value)})`)
+
+Formatter.register(ContainsExpression, ({ collection, operands }, map) => {
+  const items = ExpressionBuilders.isType(operands, ListExpression) ? operands.items.map((it) => referenceName(`${it}`)) : [map(operands)]
+  return `${map(collection)} include ${list(items, 'and')}`
+})
 
 Formatter.register(ResourceAmountExpression, ({ creature, resource }, _, scope) => {
   const name = checkedName(creature, scope)
@@ -542,6 +558,15 @@ const describeModifierCondition = ({ condition }: Modifier<unknown>): string => 
   return Objects.isNil(condition) ? '' : ` while ${formatExpression(condition)}`
 }
 
+const addedTo = ({ patch }: Modifier<unknown>, field: string): Expression<number> | null => {
+  const fieldPatch = patch.type === PatchType.Patch ? (patch.patch as Record<string, unknown>)[field] : null
+  return Patches.isPatch(fieldPatch) &&
+    fieldPatch.type === PatchType.Apply &&
+    ExpressionBuilders.isType(fieldPatch.reducer, NumericExpressions.SumExpression)
+    ? (fieldPatch.value as Expression<number>)
+    : null
+}
+
 const describeCharacteristicPatch = ({ patch, combinability }: Modifier<unknown>, name: string): string => {
   if (patch.type === PatchType.Patch) {
     return `${name} is modified`
@@ -558,7 +583,6 @@ const describeCharacteristicPatch = ({ patch, combinability }: Modifier<unknown>
 
   const suffix = perStack ? ' per stack' : ''
   if (ExpressionBuilders.isType(patch.reducer, NumericExpressions.SumExpression)) {
-    // Bonuses of one class don't stack, which naming the class says: "+3 armor bonus to Armor Class"
     const kind = combinability.type === CombinabilityType.Singleton ? combinability.class : null
     if (!Maths.isNumber(scaled)) {
       const as = Objects.isNil(kind) ? '' : ` as ${/^[aeiou]/.test(kind) ? 'an' : 'a'} ${kind} bonus`
@@ -574,7 +598,6 @@ const describeCharacteristicPatch = ({ patch, combinability }: Modifier<unknown>
     : `${name} modified by ${formatExpression(scaled)}${suffix}`
 }
 
-/** "+1 Potency for Fire damage", "Burning conditions last 1 round longer." */
 const describeActionEffectModifier = ({ filter, modifier }: ModifyActionEffectCharacterEffect, nameOf: (reference: string) => string): string => {
   const tags = filter.abilityTags.map((group) => list(group.map(nameOf))).join(' ')
   const sources = [...(filter.abilities.length === 0 ? [] : [list(filter.abilities.map(nameOf))]), ...(tags === '' ? [] : [`${tags} abilities`])]
@@ -583,16 +606,9 @@ const describeActionEffectModifier = ({ filter, modifier }: ModifyActionEffectCh
   const isDamage = filter.effectTypes.includes(ActionEffectType.Damage)
   const subject = isDamage ? damage : [list(filter.conditions.map(nameOf)), 'conditions'].filter((it) => it !== '').join(' ')
 
-  const added = (field: string): Expression<number> | null => {
-    const patch = modifier.patch.type === PatchType.Patch ? (modifier.patch.patch as Record<string, unknown>)[field] : null
-    return Patches.isPatch(patch) && patch.type === PatchType.Apply && ExpressionBuilders.isType(patch.reducer, NumericExpressions.SumExpression)
-      ? (patch.value as Expression<number>)
-      : null
-  }
-
-  const amount = added('amount')
-  const potency = added('potency')
-  const extension = added('extension')
+  const amount = addedTo(modifier, 'amount')
+  const potency = addedTo(modifier, 'potency')
+  const extension = addedTo(modifier, 'extension')
   const changes = [
     ...(Objects.isNil(amount) ? [] : [`${formatSigned(amount)} ${subject}${from}`]),
     ...(Objects.isNil(potency) ? [] : [`${formatSigned(potency)} Potency for ${subject}${from}`]),
@@ -1524,15 +1540,36 @@ export const describeAction = (action: Action, vocabulary: RulesetVocabulary, co
   return render(describeActionLines(action, rootScope(vocabulary, conditions)))
 }
 
-/** A character effect as text, or null when it isn't a rule of its own (granting a trait, an ability or an option). */
-export const describeCharacterEffect = (effect: CharacterEffect, ruleset: Ruleset): string | null => {
-  // A name several entities share (KD's Brawn, its attack rating and its potency) says less than the reference
-  const nameOf = (reference: string): string => {
+const entityNamer = (ruleset: Ruleset): ((reference: string) => string) => {
+  return (reference) => {
     const name = ruleset.entities.find((it) => it.id === reference)?.name
     const scheme = reference.split(':')[0]
     const shared = ruleset.entities.filter((it) => it.name === name && it.id.split(':')[0] === scheme).length > 1
     return Objects.isNil(name) || shared ? referenceName(reference) : name
   }
+}
+
+export const describeEffectCondition = (condition: Expression<boolean>, ruleset: Ruleset): string => {
+  const nameOf = entityNamer(ruleset)
+  const possessions = (it: Expression<unknown>): Array<string> | null => {
+    return ExpressionBuilders.isType(it, ContainsExpression) &&
+      [CharacterValues.Traits, CharacterValues.Abilities].some((variable) => isVariable(it.collection, variable)) &&
+      ExpressionBuilders.isType(it.operands, ListExpression)
+      ? it.operands.items.map((item) => nameOf(`${item}`))
+      : null
+  }
+
+  const required = possessions(condition)
+  if (Objects.isPresent(required)) {
+    return `With ${list(required, 'and')}`
+  }
+
+  const excluded = ExpressionBuilders.isType(condition, NotExpression) ? possessions(condition.value) : null
+  return Objects.isPresent(excluded) ? `Without ${list(excluded, 'and')}` : `While ${formatExpression(condition)}`
+}
+
+export const describeCharacterEffect = (effect: CharacterEffect, ruleset: Ruleset): string | null => {
+  const nameOf = entityNamer(ruleset)
 
   if (isPassive(effect)) {
     return describePassive(effect, nameOf)
@@ -1543,6 +1580,11 @@ export const describeCharacterEffect = (effect: CharacterEffect, ruleset: Rulese
       return describeActionEffectModifier(effect as ModifyActionEffectCharacterEffect, nameOf)
     case CharacterEffectTypeEnum.GainLoadoutSlot:
       return `+1 ${nameOf((effect as GainLoadoutSlotEffect).loadoutType)} slot.`
+    case CharacterEffectTypeEnum.ModifyResourcePool: {
+      const { modifier, resourcePool } = effect as ModifyResourcePoolEffect
+      const size = addedTo(modifier, 'size')
+      return Objects.isNil(size) ? null : `${formatSigned(size)} ${nameOf(resourcePool)}${describeModifierCondition(modifier)}`
+    }
     default:
       return null
   }

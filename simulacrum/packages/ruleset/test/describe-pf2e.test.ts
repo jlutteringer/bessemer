@@ -41,8 +41,10 @@ import {
   VitalityTrait,
   Weapon,
 } from './fixtures/placeholders'
-import { NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
-import { Abilities, ActionDurations, Actions, CharacterEffects, Creatures } from '@simulacrum/ruleset'
+import { Patches } from '@bessemer/cornerstone'
+import { Expressions, NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
+import { Abilities, ActionDurations, Actions, Attributes, CharacterEffects, CharacterValues, Creatures } from '@simulacrum/ruleset'
+import { ResourcePoolDefinition } from '@simulacrum/ruleset/resource-pool'
 import {
   ActionCost,
   ActionEffect,
@@ -1403,4 +1405,29 @@ test('Summon Animal', () => {
       '  **Sustain** · 1 Action',
     ].join('\n')
   )
+})
+
+test('Conditional effects', () => {
+  const repertoire = Expressions.contains(CharacterValues.Traits, ['trait:bard/spell-repertoire'])
+  const conditions = [
+    Expressions.greaterThanOrEqual(CharacterValues.Level, 4),
+    Expressions.lessThan(CharacterValues.Level, 5),
+    repertoire,
+    Expressions.not(repertoire),
+    Expressions.and([Expressions.greaterThanOrEqual(CharacterValues.Level, 4), Expressions.not(repertoire)]),
+  ]
+
+  expect(conditions.map((it) => CharacterEffects.describeCondition(CharacterEffects.conditional(it, []), TestRuleset))).toEqual([
+    'While Level is at least 4',
+    'While Level is less than 5',
+    'With Spell Repertoire',
+    'Without Spell Repertoire',
+    'While Level is at least 4 and not (Traits include Spell Repertoire)',
+  ])
+
+  const focusPool = CharacterEffects.modifyResourcePool(
+    FocusPoints,
+    Attributes.modifier(Patches.patch<ResourcePoolDefinition>({ size: Patches.sum(1) }))
+  )
+  expect(CharacterEffects.describe(focusPool, TestRuleset)).toEqual('+1 Focus Points')
 })

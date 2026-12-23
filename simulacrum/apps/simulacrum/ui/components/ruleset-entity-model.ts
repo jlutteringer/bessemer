@@ -14,9 +14,34 @@ import * as Tiptap from '@bessemer/core/tiptap'
 import { EvaluateExpression } from '@bessemer/cornerstone/expression'
 import { Arrays, Assertions, Maths, Objects } from '@bessemer/cornerstone'
 
-/** The rules an entity's effects give, as rich text. Written descriptions keep their links. */
-export const getPassiveEffects = (effects: Array<CharacterEffect>, ruleset: Ruleset): Array<RichTextJson> => {
+const withLabel = (text: RichTextJson, label: string): RichTextJson => {
+  const lead = { type: 'text', text: `${label}: `, marks: [{ type: 'bold' }] }
+  const [first, ...rest] = text.content ?? []
+  return first?.type === 'paragraph'
+    ? { ...text, content: [{ ...first, content: [lead, ...(first.content ?? [])] }, ...rest] }
+    : { ...text, content: [{ type: 'paragraph', content: [lead] }, ...(text.content ?? [])] }
+}
+
+export const getActiveEffects = (effects: Array<CharacterEffect>, evaluate: EvaluateExpression): Array<CharacterEffect> => {
   return effects.flatMap((effect) => {
+    const [conditional] = CharacterEffects.filter([effect], CharacterEffects.Conditional)
+    if (Objects.isNil(conditional)) {
+      return [effect]
+    }
+
+    return evaluate(conditional.condition) ? getActiveEffects(conditional.effects, evaluate) : []
+  })
+}
+
+export const getPassiveEffects = (effects: Array<CharacterEffect>, ruleset: Ruleset, evaluate: EvaluateExpression | null): Array<RichTextJson> => {
+  const visible = Objects.isNil(evaluate) ? effects : getActiveEffects(effects, evaluate)
+  return visible.flatMap((effect) => {
+    const [conditional] = CharacterEffects.filter([effect], CharacterEffects.Conditional)
+    if (Objects.isPresent(conditional)) {
+      const label = CharacterEffects.describeCondition(conditional, ruleset)
+      return getPassiveEffects(conditional.effects, ruleset, evaluate).map((it) => withLabel(it, label))
+    }
+
     const [descriptive] = CharacterEffects.filter([effect], CharacterEffects.Descriptive)
     if (Objects.isPresent(descriptive)) {
       return [descriptive.description]
@@ -139,13 +164,13 @@ export const getEntityTexts = (entity: RulesetEntity, ruleset: Ruleset): Array<R
   const description = Objects.isPresent(entity.description) ? [entity.description] : []
 
   if (Rulesets.isEntityType(entity, RulesetEntityType.Trait)) {
-    return [...description, ...getPassiveEffects(entity.effects, ruleset)]
+    return [...description, ...getPassiveEffects(entity.effects, ruleset, null)]
   }
 
   if (Rulesets.isEntityType(entity, RulesetEntityType.Ability)) {
     return [
       ...description,
-      ...getPassiveEffects(entity.effects, ruleset),
+      ...getPassiveEffects(entity.effects, ruleset, null),
       ...entity.actions.flatMap((it) => Arrays.fromNilable([it.description, getActionRules(it, ruleset)])),
     ]
   }

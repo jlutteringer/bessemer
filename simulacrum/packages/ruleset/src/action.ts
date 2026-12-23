@@ -597,7 +597,6 @@ export type ActionRedirect = { type: typeof ActionEffectType.Redirect }
 
 export type ActionReroll = { type: typeof ActionEffectType.Reroll }
 
-/** The triggering action has no effect on the target; anyone else it affects is still affected. */
 export type ActionNegate = { type: typeof ActionEffectType.Negate }
 
 export type ActionRefund = { type: typeof ActionEffectType.Refund }

@@ -143,9 +143,12 @@ export type GainLoadoutSlotEffect = CharacterEffect & {
   loadoutType: LoadoutTypeReference
 }
 
-/** The effect as text, or null when it isn't a rule of its own (granting a trait, an ability or an option). */
 export const describe = (effect: CharacterEffect, ruleset: Ruleset): string | null => {
   return Descriptions.describeCharacterEffect(effect, ruleset)
+}
+
+export const describeCondition = (effect: ConditionalEffect, ruleset: Ruleset): string => {
+  return Descriptions.describeEffectCondition(effect.condition, ruleset)
 }
 
 export const descriptive = (description: string): DescriptiveEffect => {

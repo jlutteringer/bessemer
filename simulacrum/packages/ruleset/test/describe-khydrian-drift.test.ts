@@ -548,7 +548,6 @@ test('Sniper Rifle', () => {
 
 test('Passive effects', () => {
   const effects = [
-    // +3 Armor Class, not stacking with other armor.
     CharacterEffects.modifyCharacteristic(
       ArmorClass,
       Attributes.modifier(Patches.sum(3), { combinability: { type: CombinabilityType.Singleton, class: 'armor' } })
@@ -567,7 +566,6 @@ test('Passive effects', () => {
       ArmorClass,
       Attributes.modifier(Patches.set(NumericExpressions.max([BrawnPotency.variable, AgilityPotency.variable])))
     ),
-    // Potency increases by 1 for Fire damage, and Burning conditions last 1 round longer.
     CharacterEffects.modifyActionEffect(Actions.damageFilter({ damageTypes: [Fire] }), Attributes.modifier(Actions.increasePotency(1))),
     CharacterEffects.modifyActionEffect(Actions.conditionFilter({ conditions: [Burning] }), Attributes.modifier(Actions.extendDuration(1))),
   ]
