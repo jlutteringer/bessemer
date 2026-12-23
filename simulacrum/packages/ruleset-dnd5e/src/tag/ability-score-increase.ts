@@ -21,7 +21,6 @@ export type AbilityScore = {
 const defineAbilityScore = (key: string, name: string, characteristic: Characteristic): AbilityScore => {
   const plusTwo = Traits.defineTrait(`ability-score-increase/${key}-plus-two`, {
     name: `${name} +2`,
-    description: `Increase your ${name} score by 2.`,
     tags: [AbilityScoreIncrease],
     effects: [CharacterEffects.modifyCharacteristic(characteristic, Attributes.modifier(Patches.sum(2)))],
   })
@@ -29,7 +28,6 @@ const defineAbilityScore = (key: string, name: string, characteristic: Character
   // The +2 is chosen before the +1, so this keeps both from going to the same ability score
   const plusOne = Traits.defineTrait(`ability-score-increase/${key}-plus-one`, {
     name: `${name} +1`,
-    description: `Increase your ${name} score by 1.`,
     tags: [AbilityScoreIncrease],
     prerequisites: [Expressions.not(Traits.traitPrerequisite(plusTwo))],
     effects: [CharacterEffects.modifyCharacteristic(characteristic, Attributes.modifier(Patches.sum(1)))],
@@ -37,7 +35,6 @@ const defineAbilityScore = (key: string, name: string, characteristic: Character
 
   const featPlusOne = Traits.defineTrait(`ability-score-increase/feat/${key}-plus-one`, {
     name: `${name} +1`,
-    description: `Increase your ${name} score by 1.`,
     tags: [AbilityScoreIncrease],
     repeatable: true,
     prerequisites: [Expressions.lessThan(characteristic.variable, 20)],

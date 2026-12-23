@@ -98,12 +98,8 @@ const TraitContent = ({ trait }: { trait: Trait }) => {
   return (
     <>
       {Objects.isPresent(trait.description) && <SimulacrumRichText text={trait.description} />}
-      {!Arrays.isEmpty(passiveEffects) && (
-        <>
-          <Divider sx={{ my: 1 }} />
-          <PassiveEffects effects={passiveEffects} />
-        </>
-      )}
+      {Objects.isPresent(trait.description) && !Arrays.isEmpty(passiveEffects) && <Divider sx={{ my: 1 }} />}
+      {!Arrays.isEmpty(passiveEffects) && <PassiveEffects effects={passiveEffects} />}
     </>
   )
 }

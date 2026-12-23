@@ -10,126 +10,108 @@ export const Level10Boost = Tags.defineTraitTag('attribute/level-10-boost', { na
 
 export const StrengthAncestryBoost = Traits.defineTrait('ancestry-boost/strength', {
   name: 'Strength (Ancestry Boost)',
-  description: 'Your ancestry increases your Strength modifier by 1.',
   tags: [AncestryBoost],
   effects: [CharacterEffects.modifyCharacteristic(Strength, Attributes.modifier(Patches.sum(1)))],
 })
 
 export const DexterityAncestryBoost = Traits.defineTrait('ancestry-boost/dexterity', {
   name: 'Dexterity (Ancestry Boost)',
-  description: 'Your ancestry increases your Dexterity modifier by 1.',
   tags: [AncestryBoost],
   effects: [CharacterEffects.modifyCharacteristic(Dexterity, Attributes.modifier(Patches.sum(1)))],
 })
 
 export const ConstitutionAncestryBoost = Traits.defineTrait('ancestry-boost/constitution', {
   name: 'Constitution (Ancestry Boost)',
-  description: 'Your ancestry increases your Constitution modifier by 1.',
   tags: [AncestryBoost],
   effects: [CharacterEffects.modifyCharacteristic(Constitution, Attributes.modifier(Patches.sum(1)))],
 })
 
 export const IntelligenceAncestryBoost = Traits.defineTrait('ancestry-boost/intelligence', {
   name: 'Intelligence (Ancestry Boost)',
-  description: 'Your ancestry increases your Intelligence modifier by 1.',
   tags: [AncestryBoost],
   effects: [CharacterEffects.modifyCharacteristic(Intelligence, Attributes.modifier(Patches.sum(1)))],
 })
 
 export const WisdomAncestryBoost = Traits.defineTrait('ancestry-boost/wisdom', {
   name: 'Wisdom (Ancestry Boost)',
-  description: 'Your ancestry increases your Wisdom modifier by 1.',
   tags: [AncestryBoost],
   effects: [CharacterEffects.modifyCharacteristic(Wisdom, Attributes.modifier(Patches.sum(1)))],
 })
 
 export const CharismaAncestryBoost = Traits.defineTrait('ancestry-boost/charisma', {
   name: 'Charisma (Ancestry Boost)',
-  description: 'Your ancestry increases your Charisma modifier by 1.',
   tags: [AncestryBoost],
   effects: [CharacterEffects.modifyCharacteristic(Charisma, Attributes.modifier(Patches.sum(1)))],
 })
 
 export const StrengthBackgroundBoost = Traits.defineTrait('background-boost/strength', {
   name: 'Strength (Background Boost)',
-  description: 'Your background increases your Strength modifier by 1.',
   tags: [BackgroundBoost],
   effects: [CharacterEffects.modifyCharacteristic(Strength, Attributes.modifier(Patches.sum(1)))],
 })
 
 export const DexterityBackgroundBoost = Traits.defineTrait('background-boost/dexterity', {
   name: 'Dexterity (Background Boost)',
-  description: 'Your background increases your Dexterity modifier by 1.',
   tags: [BackgroundBoost],
   effects: [CharacterEffects.modifyCharacteristic(Dexterity, Attributes.modifier(Patches.sum(1)))],
 })
 
 export const ConstitutionBackgroundBoost = Traits.defineTrait('background-boost/constitution', {
   name: 'Constitution (Background Boost)',
-  description: 'Your background increases your Constitution modifier by 1.',
   tags: [BackgroundBoost],
   effects: [CharacterEffects.modifyCharacteristic(Constitution, Attributes.modifier(Patches.sum(1)))],
 })
 
 export const IntelligenceBackgroundBoost = Traits.defineTrait('background-boost/intelligence', {
   name: 'Intelligence (Background Boost)',
-  description: 'Your background increases your Intelligence modifier by 1.',
   tags: [BackgroundBoost],
   effects: [CharacterEffects.modifyCharacteristic(Intelligence, Attributes.modifier(Patches.sum(1)))],
 })
 
 export const WisdomBackgroundBoost = Traits.defineTrait('background-boost/wisdom', {
   name: 'Wisdom (Background Boost)',
-  description: 'Your background increases your Wisdom modifier by 1.',
   tags: [BackgroundBoost],
   effects: [CharacterEffects.modifyCharacteristic(Wisdom, Attributes.modifier(Patches.sum(1)))],
 })
 
 export const CharismaBackgroundBoost = Traits.defineTrait('background-boost/charisma', {
   name: 'Charisma (Background Boost)',
-  description: 'Your background increases your Charisma modifier by 1.',
   tags: [BackgroundBoost],
   effects: [CharacterEffects.modifyCharacteristic(Charisma, Attributes.modifier(Patches.sum(1)))],
 })
 
 export const StrengthLevel1Boost = Traits.defineTrait('level-1-boost/strength', {
   name: 'Strength (Level 1 Boost)',
-  description: 'Increase your Strength modifier by 1.',
   tags: [Level1Boost],
   effects: [CharacterEffects.modifyCharacteristic(Strength, Attributes.modifier(Patches.sum(1)))],
 })
 
 export const DexterityLevel1Boost = Traits.defineTrait('level-1-boost/dexterity', {
   name: 'Dexterity (Level 1 Boost)',
-  description: 'Increase your Dexterity modifier by 1.',
   tags: [Level1Boost],
   effects: [CharacterEffects.modifyCharacteristic(Dexterity, Attributes.modifier(Patches.sum(1)))],
 })
 
 export const ConstitutionLevel1Boost = Traits.defineTrait('level-1-boost/constitution', {
   name: 'Constitution (Level 1 Boost)',
-  description: 'Increase your Constitution modifier by 1.',
   tags: [Level1Boost],
   effects: [CharacterEffects.modifyCharacteristic(Constitution, Attributes.modifier(Patches.sum(1)))],
 })
 
 export const IntelligenceLevel1Boost = Traits.defineTrait('level-1-boost/intelligence', {
   name: 'Intelligence (Level 1 Boost)',
-  description: 'Increase your Intelligence modifier by 1.',
   tags: [Level1Boost],
   effects: [CharacterEffects.modifyCharacteristic(Intelligence, Attributes.modifier(Patches.sum(1)))],
 })
 
 export const WisdomLevel1Boost = Traits.defineTrait('level-1-boost/wisdom', {
   name: 'Wisdom (Level 1 Boost)',
-  description: 'Increase your Wisdom modifier by 1.',
   tags: [Level1Boost],
   effects: [CharacterEffects.modifyCharacteristic(Wisdom, Attributes.modifier(Patches.sum(1)))],
 })
 
 export const CharismaLevel1Boost = Traits.defineTrait('level-1-boost/charisma', {
   name: 'Charisma (Level 1 Boost)',
-  description: 'Increase your Charisma modifier by 1.',
   tags: [Level1Boost],
   effects: [CharacterEffects.modifyCharacteristic(Charisma, Attributes.modifier(Patches.sum(1)))],
 })

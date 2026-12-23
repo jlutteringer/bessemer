@@ -9,7 +9,6 @@ export const AttributeIncrease = Tags.defineTraitTag('attribute-increase', { nam
 const defineAttributeIncrease = (key: string, name: string, characteristic: Characteristic) => {
   return Traits.defineTrait(`attribute-increase/${key}`, {
     name: `${name} +1`,
-    description: `Increase your ${name} by 1.`,
     tags: [AttributeIncrease],
     repeatable: true,
     prerequisites: [Expressions.lessThan(characteristic.variable, ProficiencyBonus.variable)],
