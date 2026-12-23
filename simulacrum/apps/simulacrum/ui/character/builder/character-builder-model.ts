@@ -9,16 +9,17 @@ import {
   Traits,
   CharacterOptions,
   Characters,
+  Loadout,
 } from '@simulacrum/common/engine/engine'
 import { Trait, TraitReference } from '@simulacrum/common/engine/trait'
 import { ProgressionTable } from '@simulacrum/ruleset/progression-table'
 import { Characteristic, CharacteristicGroup } from '@simulacrum/common/engine/characteristic'
 import { Ruleset } from '@simulacrum/common/engine/ruleset'
 import { Ability } from '@simulacrum/common/engine/ability'
-import { LoadoutTypeReference } from '@simulacrum/common/engine/loadout'
+import { LoadoutType, LoadoutTypeReference } from '@simulacrum/common/engine/loadout'
 import { getActiveEffects } from '@simulacrum/ui/components/ruleset-entity-model'
 import { EvaluateExpression } from '@bessemer/cornerstone/expression'
-import { Arrays, ObjectPaths, Objects } from '@bessemer/cornerstone'
+import { Arrays, Maps, ObjectPaths, Objects } from '@bessemer/cornerstone'
 
 const DefaultInitialValue = 0
 
@@ -27,7 +28,6 @@ const DefaultInitialValue = 0
  * prerequisites aren't met at that point are left out.
  */
 export type CharacterOptionChoice = {
-  key: string
   level: number
   option: CharacterOption
   selection: CharacterOptionValue | null
@@ -95,41 +95,15 @@ const resizeSelections = (selections: ProgressionTable<CharacterSelection>, leve
 }
 
 /**
- * Fills `choice` with `value`, replacing the choice's current selection. Passing `null` clears the choice. Only this choice's selection
- * is touched, since the same option can be granted more than once at a level (e.g. three weapon masteries).
- */
-export const selectValue = (
-  character: CharacterRecord,
-  choice: CharacterOptionChoice,
-  value: CharacterOptionValue | null,
-  ruleset: Ruleset
-): CharacterRecord => {
-  const row = [...(character.selections[choice.level] ?? [])]
-  const newSelection = Objects.isNil(value) ? [] : [{ option: choice.option.id, selection: value.id }]
-  const existingIndex = Objects.isNil(choice.selection)
-    ? -1
-    : row.findIndex((it) => it.option === choice.option.id && it.selection === choice.selection!.id)
-
-  if (existingIndex === -1) {
-    row.push(...newSelection)
-  } else {
-    row.splice(existingIndex, 1, ...newSelection)
-  }
-
-  return Characters.normalizeCharacter({ ...character, selections: { ...character.selections, [choice.level]: row } }, ruleset)
-}
-
-/**
  * Fills a group of choices for the same option at the same level (e.g. the three weapon mastery choices) with `values`, replacing the
  * group's current selections. Values beyond the number of choices are ignored.
  */
-export const selectValuesForChoices = (
+export const selectChoiceValues = (
   character: CharacterRecord,
-  choices: Array<CharacterOptionChoice>,
+  { level, option, choices }: ChoiceGroup,
   values: Array<CharacterOptionValue>,
   ruleset: Ruleset
 ): CharacterRecord => {
-  const { level, option } = choices[0]!
   const row = [...(character.selections[level] ?? [])]
 
   choices.forEach((choice) => {
@@ -186,14 +160,77 @@ export const getValueCaption = (value: CharacterOptionValue, ruleset: Ruleset): 
   return value.tags.map((it) => Tags.getTagById(it, ruleset).name).join(' / ')
 }
 
-export const getCharacterOptionChoices = (sheet: CharacterSheet): Array<CharacterOptionChoice> => {
-  return ProgressionTables.getEntries(sheet.choices).map(([level, choice], index) => ({
-    key: `${level}-${choice.option.id}-${index}`,
+/** The choices for the same option at the same level, e.g. the three weapon masteries a Fighter picks at level 1. */
+export type ChoiceGroup = {
+  key: string
+  level: number
+  option: CharacterOption
+  choices: Array<CharacterOptionChoice>
+  selected: Array<CharacterOptionValue>
+  /** How many are still to be made, leaving out any that nothing qualifies for. */
+  remaining: number
+}
+
+export const getChoiceGroups = (sheet: CharacterSheet): Array<ChoiceGroup> => {
+  const choices = ProgressionTables.getEntries(sheet.choices).map(([level, choice]) => ({
     level,
     option: choice.option,
     selection: CharacterOptions.getSelectedValue(choice),
     values: choice.values,
   }))
+
+  return [...Maps.groupBy(choices, (it) => `${it.level}/${it.option.id}`).entries()].map(([key, group]) => ({
+    key,
+    level: group[0]!.level,
+    option: group[0]!.option,
+    choices: group,
+    selected: Arrays.fromNilable(group.map((it) => it.selection)),
+    remaining: group.filter((it) => Objects.isNil(it.selection) && !Arrays.isEmpty(it.values)).length,
+  }))
+}
+
+export const countRemaining = (groups: Array<{ remaining: number }>): number => {
+  return groups.reduce((total, it) => total + it.remaining, 0)
+}
+
+export type LoadoutGroup = {
+  type: LoadoutType
+  slots: number
+  abilities: Array<Ability>
+  selected: Array<Ability>
+  /** How many slots are open that the character has an ability for. */
+  remaining: number
+}
+
+export const getLoadoutGroups = (sheet: CharacterSheet, ruleset: Ruleset): Array<LoadoutGroup> => {
+  return Arrays.dedupe(sheet.loadout.map((it) => it.type)).map((type) => {
+    const slots = sheet.loadout.filter((it) => it.type === type)
+    const abilities = getLoadoutAbilities(sheet, type)
+    const selected = Arrays.fromNilable(slots.map((it) => it.ability)).map((it) => Abilities.getAbilityById(it, ruleset))
+    return {
+      type: Loadout.getLoadoutTypeById(type, ruleset),
+      slots: slots.length,
+      abilities,
+      selected,
+      remaining: Math.min(slots.length, abilities.length) - selected.length,
+    }
+  })
+}
+
+/** What choosing `trait` brings with it: the traits it grants, and the abilities it and they give that don't take a slot. */
+export const getGrants = (
+  trait: Trait,
+  level: number,
+  heldTraits: ProgressionTable<TraitReference>,
+  ruleset: Ruleset
+): Array<{ entity: Trait | Ability; level: number }> => {
+  const traits = getGrantedTraits(trait, heldTraits, ruleset)
+  const abilities = [{ trait, level }, ...traits].flatMap((granted) =>
+    CharacterEffects.filter(granted.trait.effects, CharacterEffects.GainAbility)
+      .filter((it) => Objects.isNil(it.loadout))
+      .map((it) => ({ entity: Abilities.getAbilityById(it.ability, ruleset), level: granted.level }))
+  )
+  return [...traits.map((it) => ({ entity: it.trait, level: it.level })), ...abilities]
 }
 
 /**
