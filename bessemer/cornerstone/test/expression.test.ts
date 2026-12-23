@@ -191,3 +191,10 @@ test('descriptive keeps its description through partial evaluation', () => {
     Expressions.descriptive('the bonus', NumericExpressions.sum([Expressions.variable('bonus'), 3]))
   )
 })
+
+test('mentions finds a variable however deeply it nests', () => {
+  const x = Expressions.variable<number>('x')
+  const expression = NumericExpressions.sum([1, NumericExpressions.multiply([x, 2])])
+  expect(Expressions.mentions(expression, x)).toBe(true)
+  expect(Expressions.mentions(expression, Expressions.variable('y'))).toBe(false)
+})

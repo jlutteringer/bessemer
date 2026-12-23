@@ -16,7 +16,6 @@ import {
   ModifyResourcePoolEffect,
 } from '@simulacrum/ruleset/character-effect'
 import { Modifier } from '@simulacrum/ruleset/attribute'
-import { contains, isVariable, mentions, variableName } from '@simulacrum/ruleset/expression-search'
 import { Arrays, Assertions, Maths, Objects, Patches, Strings } from '@bessemer/cornerstone'
 import { RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
 import { CombinabilityType } from '@bessemer/cornerstone/combinable'
@@ -258,8 +257,10 @@ const toPlainText = (node: RichTextJson): string => {
 /** An amount worked out from something else, read as "damage equal to X" rather than "X damage". */
 const isComputed = (amount: Expression<number>): boolean => {
   return (
-    contains(amount, (it) => ExpressionBuilders.isType(it, OngoingDamageExpression) || ExpressionBuilders.isType(it, ResourceAmountExpression)) ||
-    [AttackDamage, AttackDamageDice, TriggeringDamage].some((it) => mentions(amount, it))
+    Expressions.some(
+      amount,
+      (it) => ExpressionBuilders.isType(it, OngoingDamageExpression) || ExpressionBuilders.isType(it, ResourceAmountExpression)
+    ) || [AttackDamage, AttackDamageDice, TriggeringDamage].some((it) => Expressions.mentions(amount, it))
   )
 }
 
@@ -285,7 +286,7 @@ const formatExpression = (expression: Expression<unknown>, scope: Scope | null =
 Formatter.register(DescriptiveExpression, ({ description }) => description)
 
 Formatter.register(VariableExpression, ({ name }, _, scope) => {
-  const special = SpecialVariables.find((it) => variableName(it.variable) === name)
+  const special = SpecialVariables.find((it) => Expressions.getVariableName(it.variable) === name)
   return Objects.isPresent(special) ? special.name(scope) : referenceName(name)
 })
 
@@ -329,9 +330,10 @@ Formatter.register(NumericExpressions.MultiplyExpression, ({ operands }, map) =>
 
   const [amount, factor] = operands
   const plainVariable =
-    Objects.isPresent(variableName(amount!)) && ![TestDamage, AttackDamage, AttackDamageDice].some((it) => isVariable(amount!, it))
+    Objects.isPresent(Expressions.getVariableName(amount!)) &&
+    ![TestDamage, AttackDamage, AttackDamageDice].some((it) => Expressions.isVariable(amount!, it))
   if (operands.length === 2 && (factor === 0.5 || factor === 2) && !plainVariable) {
-    if (isVariable(amount!, TestDamage)) {
+    if (Expressions.isVariable(amount!, TestDamage)) {
       return factor === 0.5 ? 'half' : 'double'
     }
 
@@ -553,8 +555,9 @@ const describeCharacteristicPatch = ({ patch, combinability }: Modifier<unknown>
 
   const value = patch.value as Expression<number>
   const perStack =
-    ExpressionBuilders.isType(value, NumericExpressions.MultiplyExpression) && value.operands.some((it) => isVariable(it, ConditionStacks))
-  const factors = perStack ? value.operands.filter((it) => !isVariable(it, ConditionStacks)) : [value]
+    ExpressionBuilders.isType(value, NumericExpressions.MultiplyExpression) &&
+    value.operands.some((it) => Expressions.isVariable(it, ConditionStacks))
+  const factors = perStack ? value.operands.filter((it) => !Expressions.isVariable(it, ConditionStacks)) : [value]
   const scaled = factors.length === 1 ? factors[0]! : NumericExpressions.multiply(factors)
   if (patch.type === PatchType.Set) {
     return `${name} becomes ${formatExpression(scaled)}`
@@ -770,11 +773,13 @@ const BaseOutcomes: Array<ActionOutcomeDefinition> = [
 
 const describeTestRoll = (roll: Expression<number>, scope: Scope): string => {
   if (ExpressionBuilders.isType(roll, ConditionalExpression)) {
-    const otherwise = isVariable(roll.ifFalse, TestDie) ? '' : `, otherwise ${describeTestRoll(roll.ifFalse as Expression<number>, scope)}`
+    const otherwise = Expressions.isVariable(roll.ifFalse, TestDie)
+      ? ''
+      : `, otherwise ${describeTestRoll(roll.ifFalse as Expression<number>, scope)}`
     return `${describeTestRoll(roll.ifTrue as Expression<number>, scope)} if ${formatExpression(roll.predicate, scope)}${otherwise}`
   }
 
-  if (isVariable(roll, TestDie)) {
+  if (Expressions.isVariable(roll, TestDie)) {
     return 'rolling normally'
   }
 
@@ -785,7 +790,7 @@ const describeTestRoll = (roll: Expression<number>, scope: Scope): string => {
   const highest = ExpressionBuilders.isType(roll, NumericExpressions.MaxExpression)
   const lowest = ExpressionBuilders.isType(roll, NumericExpressions.MinExpression)
   const operands = highest || lowest ? roll.operands : []
-  if (operands.length > 0 && operands.every((it) => isVariable(it, TestDie))) {
+  if (operands.length > 0 && operands.every((it) => Expressions.isVariable(it, TestDie))) {
     const pair = operands.length === 2
     const kept = highest ? (pair ? 'higher' : 'highest') : pair ? 'lower' : 'lowest'
     return `rolling ${pair ? 'twice' : `${operands.length} times`} and using the ${kept}`
@@ -890,7 +895,8 @@ const describeEffect = (effect: ActionEffect, outer: Scope, depth: number, first
         ...(effect.by === ActionRole.Target ? { ...scope, subject: one('the creature it attacks') } : scope),
         extraDamage: true,
       }
-      const yours = Objects.isPresent(effect.by) && Objects.isPresent(damageBonus) && Objects.isPresent(variableName(damageBonus)) ? 'your ' : ''
+      const yours =
+        Objects.isPresent(effect.by) && Objects.isPresent(damageBonus) && Objects.isPresent(Expressions.getVariableName(damageBonus)) ? 'your ' : ''
       const overridden = [offense, defense, attackBonus, effect.overrides.roll].some(Objects.isPresent)
       return [
         line(
@@ -921,7 +927,7 @@ const describeEffect = (effect: ActionEffect, outer: Scope, depth: number, first
       const damageType = effect.damageType
       const type = Objects.isPresent(damageType) && !ExpressionBuilders.isExpression(damageType) ? `${named(damageType)} ` : ''
       const ofType = Objects.isPresent(damageType) && ExpressionBuilders.isExpression(damageType) ? `, of ${formatExpression(damageType, scope)}` : ''
-      const extra = scope.extraDamage && !mentions(effect.amount, TestDamage)
+      const extra = scope.extraDamage && !Expressions.mentions(effect.amount, TestDamage)
       const computed = isComputed(effect.amount)
       const potency = effect.potency === 0 ? '' : ` (Potency ${formatSigned(effect.potency, scope)})`
       const amount = formatExpression(effect.amount, scope)
@@ -937,7 +943,8 @@ const describeEffect = (effect: ActionEffect, outer: Scope, depth: number, first
       return sentence(`${says(subject, 'loses', 'lose')} ${resourceAmount(effect.amount, effect.resource.name, scope)}.`)
     case ActionEffectType.Move: {
       const mover = subject.you ? `You ${effect.movement.toLowerCase()}` : `${Strings.capitalize(effect.movement)} ${subject.text}`
-      const yours = subject.you && Objects.isPresent(effect.distance) && Objects.isPresent(variableName(effect.distance)) ? 'your ' : ''
+      const yours =
+        subject.you && Objects.isPresent(effect.distance) && Objects.isPresent(Expressions.getVariableName(effect.distance)) ? 'your ' : ''
       const distance = Objects.isNil(effect.distance) ? null : `${yours}${formatDistance(effect.distance, scope)}`
       const within = Objects.isNil(effect.destination)
         ? null
@@ -969,7 +976,7 @@ const describeEffect = (effect: ActionEffect, outer: Scope, depth: number, first
     case ActionEffectType.Modify: {
       const what = effect.what === ModifyTarget.Roll ? 'roll' : 'damage'
       const negated = ExpressionBuilders.isType(effect.amount, NumericExpressions.MultiplyExpression) ? effect.amount.operands : []
-      if (effect.what === ModifyTarget.Damage && negated.includes(-1) && negated.some((it) => isVariable(it, TriggeringDamage))) {
+      if (effect.what === ModifyTarget.Damage && negated.includes(-1) && negated.some((it) => Expressions.isVariable(it, TriggeringDamage))) {
         return sentence('The triggering damage is prevented.')
       }
 
@@ -1063,8 +1070,8 @@ const describeSetCost = (name: string, amount: Expression<number>, scope: Scope)
       return null
     }
 
-    const delta = it.operands.find((operand) => !isVariable(operand, ActionCost))
-    return it.operands.some((operand) => isVariable(operand, ActionCost)) && Maths.isNumber(delta) ? delta : null
+    const delta = it.operands.find((operand) => !Expressions.isVariable(operand, ActionCost))
+    return it.operands.some((operand) => Expressions.isVariable(operand, ActionCost)) && Maths.isNumber(delta) ? delta : null
   }
   const change = (delta: number) => {
     const [count, ...unit] = units(Math.abs(delta), name).split(' ')
@@ -1477,7 +1484,7 @@ export const describeEffectCondition = (condition: Expression<boolean>, ruleset:
   const nameOf = entityNamer(ruleset)
   const possessions = (it: Expression<unknown>): Array<string> | null => {
     return ExpressionBuilders.isType(it, ContainsExpression) &&
-      [CharacterValues.Traits, CharacterValues.Abilities].some((variable) => isVariable(it.collection, variable)) &&
+      [CharacterValues.Traits, CharacterValues.Abilities].some((variable) => Expressions.isVariable(it.collection, variable)) &&
       ExpressionBuilders.isType(it.operands, ListExpression)
       ? it.operands.items.map((item) => nameOf(`${item}`))
       : null

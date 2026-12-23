@@ -10,13 +10,13 @@ import {
   TestDamage,
 } from '@simulacrum/ruleset/action'
 import { Ruleset } from '@simulacrum/ruleset/ruleset'
-import { mentions } from '@simulacrum/ruleset/expression-search'
 import { ModifyActionEffectCharacterEffect } from '@simulacrum/ruleset/character-effect'
 import { Ability } from '@simulacrum/common/engine/ability'
 import * as Attributes from '@simulacrum/common/engine/attribute'
 import * as Rulesets from '@simulacrum/common/engine/ruleset'
 import * as Tags from '@simulacrum/common/engine/tag'
 import { CharacterEffects } from '@simulacrum/common/engine/engine'
+import { Expressions } from '@bessemer/cornerstone/expression'
 import { ExpressionEvaluator } from '@bessemer/cornerstone/expression/expression-evaluator'
 import { Arrays, Objects } from '@bessemer/cornerstone'
 
@@ -48,7 +48,7 @@ export const matchesFilter = (filter: ActionEffectFilter, effect: ActionEffect, 
   }
 
   // TestDamage is a roll that already has its modifiers
-  if (effect.type === ActionEffectType.Damage && mentions(effect.amount, TestDamage)) {
+  if (effect.type === ActionEffectType.Damage && Expressions.mentions(effect.amount, TestDamage)) {
     return false
   }
 

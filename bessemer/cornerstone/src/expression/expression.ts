@@ -30,6 +30,8 @@ import {
   ValueExpression,
   VariableExpression,
 } from '@bessemer/cornerstone/expression/core-expression'
+import * as ExpressionBuilders from '@bessemer/cornerstone/expression/expression-builder'
+import { Objects } from '@bessemer/cornerstone'
 import { ExpressionMapper } from '@bessemer/cornerstone/expression/expression-mapper'
 
 export const evaluate = <T>(expression: Expression<T>, context: ExpressionContext, definitions: ExpressionDefinitions = []): T => {
@@ -145,6 +147,33 @@ export const value = <T>(value: T): Expression<T> => {
 
 export const variable = <T>(name: string): ExpressionVariable<T> => {
   return VariableExpression.builder(name) as ExpressionVariable<T>
+}
+
+export const getVariableName = (expression: Expression<unknown>): string | null => {
+  return ExpressionBuilders.isType(expression, VariableExpression) ? expression.name : null
+}
+
+export const isVariable = (expression: Expression<unknown>, variable: Expression<unknown>): boolean => {
+  const name = getVariableName(expression)
+  return Objects.isPresent(name) && name === getVariableName(variable)
+}
+
+/** Whether the expression, or any expression nested in it, matches. */
+export const some = (expression: Expression<unknown>, matches: (it: Expression<unknown>) => boolean): boolean => {
+  if (Array.isArray(expression)) {
+    return expression.some((it) => some(it, matches))
+  }
+
+  if (!Objects.isObject(expression)) {
+    return false
+  }
+
+  return matches(expression) || Object.values(expression).some((it) => some(it, matches))
+}
+
+/** Whether the variable appears anywhere in the expression. */
+export const mentions = (expression: Expression<unknown>, variable: Expression<unknown>): boolean => {
+  return some(expression, (it) => isVariable(it, variable))
 }
 
 export const list = listBuilder
