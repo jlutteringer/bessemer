@@ -25,7 +25,13 @@ export {
    * @since 2.0.0
    */
   ArrayExpressions,
+  /**
+   * @since 2.0.0
+   */
   RandomExpressions,
+  /**
+   * @since 2.0.0
+   */
   ExpressionBuilders,
 }
 
