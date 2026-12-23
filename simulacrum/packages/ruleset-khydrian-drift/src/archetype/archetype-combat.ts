@@ -32,10 +32,12 @@ export const BackInTheFight = Abilities.defineAbility('combat/back-in-the-fight'
         { cost: 1, resource: ActionEconomy.MajorActions },
         { cost: StaminaCost.Medium, resource: Stamina },
       ],
-      targeting: Actions.select({
-        range: RangeBand.Touch,
-        effects: [Actions.end({ count: Maths.Infinity, optional: true, by: ActionRole.Target })],
-      }),
+      effects: [
+        Actions.select({
+          range: RangeBand.Touch,
+          effects: [Actions.end({ count: Maths.Infinity, optional: true, by: ActionRole.Target })],
+        }),
+      ],
     }),
   ],
 })
@@ -52,14 +54,17 @@ export const Blackjack = Abilities.defineAbility('combat/blackjack', {
         { cost: 1, resource: ActionEconomy.MajorActions },
         { cost: StaminaCost.Medium, resource: Stamina },
       ],
-      targeting: Actions.select({
-        effects: [
-          Actions.useAttack(
-            { tags: [Melee] },
-            { defense: FortitudeDefense, outcomes: { success: [Actions.condition(Stunned, { duration: ActionDurations.rounds(2) })] } }
-          ),
-        ],
-      }),
+      effects: [
+        Actions.select({
+          range: Actions.AttackRange,
+          effects: [
+            Actions.useAttack(
+              { tags: [Melee] },
+              { defense: FortitudeDefense, outcomes: { success: [Actions.condition(Stunned, { duration: ActionDurations.rounds(2) })] } }
+            ),
+          ],
+        }),
+      ],
     }),
   ],
 })
@@ -76,9 +81,8 @@ export const Tumble = Abilities.defineAbility('combat/tumble', {
         { cost: 1, resource: ActionEconomy.MinorActions },
         { cost: StaminaCost.Low, resource: Stamina },
       ],
-      targeting: Actions.select({
-        from: ActionRole.Self,
-        effects: [
+      effects: [
+        Actions.on(ActionRole.Self, [
           Actions.condition('Tumbling', {
             duration: ActionDurations.rounds(0, { boundary: TurnBoundary.TurnEnd }),
             effects: [
@@ -87,8 +91,8 @@ export const Tumble = Abilities.defineAbility('combat/tumble', {
               ),
             ],
           }),
-        ],
-      }),
+        ]),
+      ],
     }),
   ],
 })
@@ -105,7 +109,7 @@ export const ActionSurge = Abilities.defineAbility('combat/action-surge', {
         { cost: 1, resource: ActionEconomy.MinorActions },
         { cost: StaminaCost.High, resource: Stamina },
       ],
-      targeting: Actions.select({ from: ActionRole.Self, effects: [Actions.gainResource(ActionEconomy.MajorActions, 1)] }),
+      effects: [Actions.on(ActionRole.Self, [Actions.gainResource(ActionEconomy.MajorActions, 1)])],
     }),
   ],
 })
@@ -122,21 +126,23 @@ export const ExploitWeakness = Abilities.defineAbility('combat/exploit-weakness'
         { cost: StaminaCost.Medium, resource: Stamina },
       ],
       potency: AgilityPotency,
-      targeting: Actions.select({
-        range: RangeBand.Touch,
-        effects: [
-          Actions.test({
-            offense: AgilityAttackRating,
-            defense: FortitudeDefense,
-            outcomes: {
-              success: [
-                Actions.condition(Primed, { duration: ActionDurations.rounds(1) }),
-                Actions.condition(Vulnerable, { duration: ActionDurations.rounds(1) }),
-              ],
-            },
-          }),
-        ],
-      }),
+      effects: [
+        Actions.select({
+          range: RangeBand.Touch,
+          effects: [
+            Actions.test({
+              offense: AgilityAttackRating,
+              defense: FortitudeDefense,
+              outcomes: {
+                success: [
+                  Actions.condition(Primed, { duration: ActionDurations.rounds(1) }),
+                  Actions.condition(Vulnerable, { duration: ActionDurations.rounds(1) }),
+                ],
+              },
+            }),
+          ],
+        }),
+      ],
     }),
   ],
 })

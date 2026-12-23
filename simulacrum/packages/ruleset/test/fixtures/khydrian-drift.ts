@@ -77,12 +77,12 @@ export const LivingBomb = Actions.defineCondition('test/living-bomb', (self) => 
   ],
 }))
 
-/** A ruleset with only what describing needs: its vocabulary. */
+/** A ruleset with only what describing needs: its vocabulary and condition definitions. */
 export const TestRuleset: Ruleset = {
   id: 'test-khydrian-drift' as RulesetReference,
   name: 'Khydrian Drift',
   vocabulary: { distanceUnit: { singular: 'square', plural: 'squares' }, outcomes: [] },
-  entities: [],
+  entities: [LivingBomb],
   progressionTable: {},
   content: [],
 }

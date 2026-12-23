@@ -16,6 +16,7 @@ import { Assertions, Eithers, Maths, Objects, Patches, Strings } from '@bessemer
 import * as Attributes from '@simulacrum/ruleset/attribute'
 import * as CharacterEffects from '@simulacrum/ruleset/character-effect'
 import * as Tags from '@simulacrum/ruleset/tag'
+import { buildReference, RulesetEntity, RulesetEntityReference, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
 import { CreatureRecord } from '@simulacrum/ruleset/creature'
 import { AbilityReference } from '@simulacrum/ruleset/ability'
 import { AbilityTag, AbilityTagReference, ConditionTagReference, TagFilter } from '@simulacrum/ruleset/tag'
@@ -29,12 +30,12 @@ import { RequireAtLeastOne, ValueOf } from 'type-fest'
  * Action model rules that the types don't show:
  *
  * - Builders take optional props and return complete data. Meaningful absences (count, from, range, area) stay null and are read where used.
- * - Targeting is select, zone or conjure, or an ordered list of them. Selections nest; one with neither range nor from takes the range of the
- *   action its effects use. from alone selects that creature; with a range or area the selection is measured from it.
+ * - An action's effects apply to you, a condition's to the creature it is on, a zone's to each creature in it. select picks other creatures, on
+ *   names one by its role. Selections nest, each measured from its from (default the current creature).
  * - targets are relative to the selection's origin: the default [Ally, Enemy] is anyone but the origin; add Origin for "you or one creature".
  *   filter holds creature tags.
  * - count: none takes every creature in an area, or 1 with only a range; N is up to N; Maths.Infinity is any number. range: Maths.Infinity is
- *   any distance, TouchRange is reach.
+ *   any distance, TouchRange is reach, AttackRange is the range of the attack its effects use.
  * - Tests are always from the actor's side; defenderRolls makes the target roll (a save). Rulesets add outcome keys (PF2e criticals).
  * - Effects resolve in order. Ending something early (end, expire) fires its endEffects just as running out does. An effect's triggers never
  *   respond to that effect's own effects.
@@ -71,6 +72,11 @@ export type TargetType = ValueOf<typeof TargetType>
 export const TouchRange = 'TouchRange'
 
 export type ActionRange = Expression<NumberOrInfinity> | typeof TouchRange
+
+/** For a selection: the range of the attack its effects use. */
+export const AttackRange = 'AttackRange'
+
+export type SelectionRange = ActionRange | typeof AttackRange
 
 /** Gates an action or trigger: an Expression<boolean> to check, or text while it can't be modelled yet. */
 export type ActionRequirement = Expression<boolean> | string
@@ -123,8 +129,9 @@ export const PreviousTargets = {
 } as const
 export type PreviousTargets = ValueOf<typeof PreviousTargets>
 
-export type ActionSelectionProps = ActionTargetingBaseProps &
+export type ActionSelectionProps = RequireAtLeastOne<{ range: SelectionRange; area: Area }> &
   CreatureCriteriaProps & {
+    from?: ActionRole
     types?: Array<TargetType>
     effects?: Array<ActionEffect>
     count?: Expression<NumberOrInfinity>
@@ -132,15 +139,24 @@ export type ActionSelectionProps = ActionTargetingBaseProps &
     repeats?: boolean
   }
 
-export type ActionSelection = ActionTargetingBase &
-  CreatureCriteria & {
-    type: typeof ActionEffectType.Select
-    types: Array<TargetType>
-    effects: Array<ActionEffect>
-    count: Expression<NumberOrInfinity> | null
-    previous: PreviousTargets | null
-    repeats: boolean
-  }
+export type ActionSelection = CreatureCriteria & {
+  type: typeof ActionEffectType.Select
+  from: ActionRole | null
+  range: SelectionRange | null
+  area: Area | null
+  types: Array<TargetType>
+  effects: Array<ActionEffect>
+  count: Expression<NumberOrInfinity> | null
+  previous: PreviousTargets | null
+  repeats: boolean
+}
+
+/** Applies effects to a creature already known by its role, rather than picking one. */
+export type ActionOn = {
+  type: typeof ActionEffectType.On
+  role: ActionRole
+  effects: Array<ActionEffect>
+}
 
 export type AbilityBaseProps = {
   actions?: Array<Action>
@@ -199,8 +215,6 @@ export type ActionConjure = ActionTargetingBase & {
   onCreate: Array<ActionEffect>
 }
 
-export type ActionTargeting = ActionSelection | ActionZone | ActionConjure | ActionChoice
-
 /** What fires a trigger. The subject is who the event is about; the object is the other party. */
 export const TurnBoundary = {
   /** The subject starts its turn. */
@@ -236,6 +250,7 @@ export const ActionEffectType = {
   UseAttack: 'UseAttack',
   WithAttack: 'WithAttack',
   Select: 'Select',
+  On: 'On',
   Zone: 'Zone',
   Conjure: 'Conjure',
   Damage: 'Damage',
@@ -243,7 +258,6 @@ export const ActionEffectType = {
   LoseResource: 'LoseResource',
   Move: 'Move',
   Condition: 'Condition',
-  ConditionReference: 'ConditionReference',
   Choose: 'Choose',
   When: 'When',
   Modify: 'Modify',
@@ -327,12 +341,12 @@ export type ActionTrigger = {
 
 export type ResolutionProps = {
   potency?: Characteristic
-  targeting?: ActionTargeting | Array<ActionTargeting>
+  effects?: Array<ActionEffect>
 }
 
 export type Resolution = {
   potency: Characteristic | null
-  targeting: Array<ActionTargeting>
+  effects: Array<ActionEffect>
 }
 
 export type ActionBaseProps = {
@@ -373,7 +387,7 @@ export type CompositeActionProps = ActionBaseProps &
   }
 
 export const ActionType = {
-  /** Built with action(...): any targeting and effects. */
+  /** Built with action(...): any effects. */
   Composite: 'Composite',
   /** Built with attack(...): a stored single-target test that deals dice + potency damage on a success. Not necessarily an attack in the ruleset's sense (a basic save spell is one). */
   Attack: 'Attack',
@@ -434,7 +448,7 @@ export type ConditionProps = AbilityBaseProps & {
 }
 
 /** A condition defined once and applied by reference, so other content (and the condition itself) can refer to it. */
-export type ConditionDefinitionReference = { type: 'ConditionDefinition'; id: string }
+export type ConditionDefinitionReference = { type: 'ConditionDefinition'; id: RulesetEntityReference<typeof RulesetEntityType.Condition> }
 
 export type ConditionDefinitionProps = ConditionProps & {
   name: string
@@ -449,9 +463,9 @@ export type ConditionBody = AbilityBase & {
   endEffects: Array<ActionEffect>
 }
 
-export type ConditionDefinition = ConditionDefinitionReference &
+export type ConditionDefinition = RulesetEntity &
+  ConditionDefinitionReference &
   ConditionBody & {
-    name: string
     tags: Array<ConditionTag>
   }
 
@@ -482,12 +496,12 @@ export type ActionOutcomeDefinition = { outcome: ActionOutcome; label: string; o
 
 /** The action as text, from its header down. */
 export const describe = (action: Action, ruleset: Ruleset, conditions: ConditionDefinitions = {}): string => {
-  return Descriptions.describeAction(action, ruleset.vocabulary, conditions)
+  return Descriptions.describeAction(action, ruleset, conditions)
 }
 
 /** The action as text below its header: its requirement, then its trigger, targets and effects. */
 export const describeBody = (action: Action, ruleset: Ruleset, conditions: ConditionDefinitions = {}): string => {
-  return Descriptions.describeActionBody(action, ruleset.vocabulary, conditions)
+  return Descriptions.describeActionBody(action, ruleset, conditions)
 }
 
 export type ActionOutcomeEffects = {
@@ -556,20 +570,11 @@ export type ActionMove = {
   destination: MoveDestination | null
 }
 
-/** A condition tag or an inline condition, carrying its own body. */
+/** Applies a condition. One given by reference takes its body from the definition, and its duration too unless one is set here. */
 export type ActionCondition = ConditionBody & {
   type: typeof ActionEffectType.Condition
-  condition: ConditionTag | string
+  condition: ConditionIdentity
   /** Rounds added to its duration; set by character effects (KD's Burning lasting longer). */
-  extension: Expression<number>
-}
-
-/** A defined condition applied by reference: the body lives in the definition, the use site only sets its duration. */
-export type ActionConditionReference = {
-  type: typeof ActionEffectType.ConditionReference
-  condition: ConditionDefinitionReference
-  duration: ActionDuration | null
-  /** Rounds added to the duration; set by character effects. */
   extension: Expression<number>
 }
 
@@ -645,6 +650,7 @@ export type ActionEffect =
   | ActionUseAttack
   | ActionWithAttack
   | ActionSelection
+  | ActionOn
   | ActionZone
   | ActionConjure
   | ActionDamage
@@ -652,7 +658,6 @@ export type ActionEffect =
   | ActionLoseResource
   | ActionMove
   | ActionCondition
-  | ActionConditionReference
   | ActionChoice
   | ActionWhen
   | ActionModify
@@ -692,7 +697,7 @@ const creatureCriteria = (props: CreatureCriteriaProps): CreatureCriteria => {
 const resolution = (props: ResolutionProps): Resolution => {
   return {
     potency: props.potency ?? null,
-    targeting: Objects.isNil(props.targeting) ? [] : Array.isArray(props.targeting) ? props.targeting : [props.targeting],
+    effects: props.effects ?? [],
   }
 }
 
@@ -786,7 +791,9 @@ const targetingBase = (props: ActionTargetingBaseProps): ActionTargetingBase => 
 export const select = (props: ActionSelectionProps): ActionSelection => {
   return {
     type: ActionEffectType.Select,
-    ...targetingBase(props),
+    from: props.from ?? null,
+    range: props.range ?? null,
+    area: props.area ?? null,
     ...creatureCriteria(props),
     types: props.types ?? [TargetType.Creature],
     effects: props.effects ?? [],
@@ -794,6 +801,10 @@ export const select = (props: ActionSelectionProps): ActionSelection => {
     previous: props.previous ?? null,
     repeats: props.repeats ?? false,
   }
+}
+
+export const on = (role: ActionRole, effects: Array<ActionEffect>): ActionOn => {
+  return { type: ActionEffectType.On, role, effects }
 }
 
 export const zone = (props: ActionZoneProps): ActionZone => {
@@ -852,8 +863,6 @@ export const move = (movement: MovementType, distance: Expression<number> | null
   }
 }
 
-const ConditionDefinitions = new Map<string, ConditionDefinition>()
-
 export const isConditionDefinition = (value: unknown): value is ConditionDefinitionReference => {
   return Objects.isObject(value) && value['type'] === 'ConditionDefinition'
 }
@@ -862,59 +871,39 @@ export const toReference = ({ type, id }: ConditionDefinitionReference): Conditi
   return { type, id }
 }
 
-export const defineCondition = (reference: string, props: (self: ConditionDefinitionReference) => ConditionDefinitionProps): ConditionDefinition => {
-  const self: ConditionDefinitionReference = { type: 'ConditionDefinition', id: `condition-definition:${reference}` }
-  const resolved = props(self)
-  const definition: ConditionDefinition = {
-    ...self,
-    ...abilityBase(resolved),
-    name: resolved.name,
-    tags: resolved.tags ?? [],
-    duration: Objects.isNil(resolved.duration) ? null : ActionDurations.toDuration(resolved.duration),
-    stacks: resolved.stacks ?? null,
-    effects: resolved.effects ?? [],
-    ongoingEffects: resolved.ongoingEffects ?? [],
-    endEffects: resolved.endEffects ?? [],
+const conditionBody = (props: ConditionProps): ConditionBody => {
+  return {
+    ...abilityBase(props),
+    duration: Objects.isNil(props.duration) ? null : ActionDurations.toDuration(props.duration),
+    stacks: props.stacks ?? null,
+    effects: props.effects ?? [],
+    ongoingEffects: props.ongoingEffects ?? [],
+    endEffects: props.endEffects ?? [],
   }
-  ConditionDefinitions.set(definition.id, definition)
-  return definition
 }
 
-export const getConditionDefinition = (reference: ConditionDefinitionReference): ConditionDefinition => {
-  const definition = ConditionDefinitions.get(reference.id)
-  Assertions.assertPresent(definition, () => `Unknown condition definition: ${reference.id}`)
-  return definition
+export const defineCondition = (reference: string, props: (self: ConditionDefinitionReference) => ConditionDefinitionProps): ConditionDefinition => {
+  const self: ConditionDefinitionReference = { type: 'ConditionDefinition', id: buildReference(RulesetEntityType.Condition, reference) }
+  const resolved = props(self)
+  return {
+    ...self,
+    ...conditionBody(resolved),
+    name: resolved.name,
+    description: null,
+    tags: resolved.tags ?? [],
+  }
 }
 
 export const condition = <T extends ConditionIdentity>(
   condition: T,
   props: T extends ConditionDefinitionReference ? { duration?: ActionDurationProps } : ConditionProps = {}
-): T extends ConditionDefinitionReference ? ActionConditionReference : ActionCondition => {
-  const duration = Objects.isNil(props.duration) ? null : ActionDurations.toDuration(props.duration)
-  if (isConditionDefinition(condition)) {
-    const reference: ActionConditionReference = {
-      type: ActionEffectType.ConditionReference,
-      condition: toReference(condition),
-      duration,
-      extension: 0,
-    }
-    return reference as T extends ConditionDefinitionReference ? ActionConditionReference : ActionCondition
-  }
-
-  const { stacks, effects, ongoingEffects, endEffects, actions, triggers } = props as ConditionProps
-  const inline: ActionCondition = {
+): ActionCondition => {
+  return {
     type: ActionEffectType.Condition,
-    condition: condition as ConditionTag | string,
-    actions: actions ?? [],
-    triggers: triggers ?? [],
-    duration,
-    stacks: stacks ?? null,
-    effects: effects ?? [],
-    ongoingEffects: ongoingEffects ?? [],
-    endEffects: endEffects ?? [],
+    ...conditionBody(props),
+    condition: isConditionDefinition(condition) ? toReference(condition) : condition,
     extension: 0,
   }
-  return inline as T extends ConditionDefinitionReference ? ActionConditionReference : ActionCondition
 }
 
 export const choose = (options: Array<ActionChoiceOptionProps>, props: { by?: ActionRole; optional?: boolean } = {}): ActionChoice => {
@@ -1252,7 +1241,7 @@ export const damageFilter = (props: ActionEffectFilterProps & { damageTypes?: Ar
 }
 
 export const conditionFilter = (props: ActionEffectFilterProps & { conditions?: Array<ConditionTag> }): ActionEffectFilter => {
-  return effectFilter([ActionEffectType.Condition, ActionEffectType.ConditionReference], props)
+  return effectFilter([ActionEffectType.Condition], props)
 }
 
 export const addDamage = (bonus: Expression<number>): Patch<ActionDamage> => {

@@ -21,7 +21,7 @@ export const CounterPerformance = Abilities.defineAbility('spell/counter-perform
         { cost: 1, resource: ActionEconomy.Reactions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ area: { type: AreaShape.Sphere, radius: 60 } }),
+      effects: [Actions.select({ area: { type: AreaShape.Sphere, radius: 60 } })],
     }),
   ],
 })
@@ -41,7 +41,7 @@ export const HymnOfHealing = Abilities.defineAbility('spell/hymn-of-healing', {
         { cost: 2, resource: ActionEconomy.Actions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })
@@ -109,7 +109,7 @@ export const OdeToOuroboros = Abilities.defineAbility('spell/ode-to-ouroboros', 
         { cost: 1, resource: ActionEconomy.Reactions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 60 }),
+      effects: [Actions.select({ range: 60 })],
     }),
   ],
 })
@@ -129,7 +129,7 @@ export const SymphonyOfTheUnfetteredHeart = Abilities.defineAbility('spell/symph
         { cost: 2, resource: ActionEconomy.Actions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })

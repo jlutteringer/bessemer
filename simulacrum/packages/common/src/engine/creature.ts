@@ -46,11 +46,11 @@ export const buildCreatureSheet = (creature: CreatureRecord, ruleset: Ruleset): 
       const context = buildCreatureContext(sheet, ruleset)
       const evaluator = Expressions.createEvaluator(context)
       sheet.characteristics = Characteristics.evaluateCharacteristics(characteristics, {}, creature.effects, evaluator)
-      sheet.actions = Actions.evaluateActions(creature.actions, null, modifyActionEffects, evaluator).map((it) => ({
+      sheet.actions = Actions.evaluateActions(creature.actions, null, modifyActionEffects, evaluator, ruleset).map((it) => ({
         ...it,
         ability: null,
       }))
-      sheet.conditions = Actions.evaluateConditions(sheet.actions, null, modifyActionEffects, evaluator)
+      sheet.conditions = Actions.evaluateConditions(sheet.actions, null, modifyActionEffects, evaluator, ruleset)
       return sheet
     },
     (first, second) => Object.values(first.characteristics).every((it) => second.characteristics[it.id]?.value === it.value)

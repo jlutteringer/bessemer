@@ -19,7 +19,7 @@ export const BloodWard = Abilities.defineAbility('spell/blood-ward', {
         { cost: 1, resource: ActionEconomy.Actions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })
@@ -55,7 +55,7 @@ export const ElementalBetrayal = Abilities.defineAbility('spell/elemental-betray
         { cost: 1, resource: ActionEconomy.Actions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })
@@ -75,7 +75,7 @@ export const LifeBoost = Abilities.defineAbility('spell/life-boost', {
         { cost: 1, resource: ActionEconomy.Actions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })
@@ -95,7 +95,7 @@ export const NeedleOfVengeance = Abilities.defineAbility('spell/needle-of-vengea
         { cost: 1, resource: ActionEconomy.Actions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })
@@ -131,7 +131,7 @@ export const PhaseFamiliar = Abilities.defineAbility('spell/phase-familiar', {
         { cost: 1, resource: ActionEconomy.Reactions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 60 }),
+      effects: [Actions.select({ range: 60 })],
     }),
   ],
 })
@@ -151,7 +151,7 @@ export const VeilOfDreams = Abilities.defineAbility('spell/veil-of-dreams', {
         { cost: 1, resource: ActionEconomy.Actions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })
@@ -190,7 +190,7 @@ export const MaliciousShadow = Abilities.defineAbility('spell/malicious-shadow',
         { cost: 2, resource: ActionEconomy.Actions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })
@@ -210,7 +210,7 @@ export const PersonalBlizzard = Abilities.defineAbility('spell/personal-blizzard
         { cost: 1, resource: ActionEconomy.Actions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })
@@ -230,7 +230,7 @@ export const CurseOfDeath = Abilities.defineAbility('spell/curse-of-death', {
         { cost: 2, resource: ActionEconomy.Actions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })
@@ -250,7 +250,7 @@ export const RestorativeMoment = Abilities.defineAbility('spell/restorative-mome
         { cost: 2, resource: ActionEconomy.Actions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })

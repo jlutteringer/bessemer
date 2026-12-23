@@ -35,11 +35,13 @@ export const HardLanding = Abilities.defineAbility('cybernetics/hard-landing', {
       name: 'Hard Landing',
       class: ActionClass.Reaction,
       requirement: 'You fell at least 2 squares.',
-      targeting: Actions.select({
-        area: { type: AreaShape.Sphere, radius: 1 },
-        targets: [ActionRelation.Ally, ActionRelation.Enemy],
-        effects: [Actions.test({ offense: BrawnAttackRating, defense: FortitudeDefense, outcomes: { success: [Actions.condition(Prone)] } })],
-      }),
+      effects: [
+        Actions.select({
+          area: { type: AreaShape.Sphere, radius: 1 },
+          targets: [ActionRelation.Ally, ActionRelation.Enemy],
+          effects: [Actions.test({ offense: BrawnAttackRating, defense: FortitudeDefense, outcomes: { success: [Actions.condition(Prone)] } })],
+        }),
+      ],
     }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Reactions }],

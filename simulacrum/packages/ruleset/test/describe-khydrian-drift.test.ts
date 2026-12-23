@@ -54,22 +54,24 @@ test('Acid Splash', () => {
       Actions.action({
         class: ActionClass.Action,
         potency: AgilityPotency,
-        targeting: Actions.select({
-          range: RangeBand.Medium,
-          area: { type: AreaShape.Sphere, radius: 1 },
-          effects: [
-            Actions.test({
-              offense: AgilityAttackRating,
-              defense: ReflexDefense,
-              outcomes: {
-                success: [
-                  Actions.damage(Band.Low, Acid),
-                  Actions.condition('Corroded', { duration: ActionDurations.rounds(3), ongoingEffects: [Actions.damage(Band.Low, Acid)] }),
-                ],
-              },
-            }),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: RangeBand.Medium,
+            area: { type: AreaShape.Sphere, radius: 1 },
+            effects: [
+              Actions.test({
+                offense: AgilityAttackRating,
+                defense: ReflexDefense,
+                outcomes: {
+                  success: [
+                    Actions.damage(Band.Low, Acid),
+                    Actions.condition('Corroded', { duration: ActionDurations.rounds(3), ongoingEffects: [Actions.damage(Band.Low, Acid)] }),
+                  ],
+                },
+              }),
+            ],
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
@@ -127,17 +129,19 @@ test('Impact Grenade', () => {
       Actions.action({
         class: ActionClass.Action,
         potency: AgilityPotency,
-        targeting: Actions.select({
-          range: RangeBand.Medium,
-          area: { type: AreaShape.Sphere, radius: 2 },
-          effects: [
-            Actions.test({
-              offense: AgilityAttackRating,
-              defense: ReflexDefense,
-              outcomes: { success: [Actions.damage(Band.Medium, Physical)], failure: [Actions.damage(Actions.half(TestDamage), Physical)] },
-            }),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: RangeBand.Medium,
+            area: { type: AreaShape.Sphere, radius: 2 },
+            effects: [
+              Actions.test({
+                offense: AgilityAttackRating,
+                defense: ReflexDefense,
+                outcomes: { success: [Actions.damage(Band.Medium, Physical)], failure: [Actions.damage(Actions.half(TestDamage), Physical)] },
+              }),
+            ],
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
@@ -162,11 +166,13 @@ test('Medkit', () => {
       Actions.action({
         class: ActionClass.Action,
         potency: IntelligencePotency,
-        targeting: Actions.select({
-          range: TouchRange,
-          targets: [ActionRelation.Origin, ActionRelation.Ally],
-          effects: [Actions.gainResource(HitPoints, Band.Low)],
-        }),
+        effects: [
+          Actions.select({
+            range: TouchRange,
+            targets: [ActionRelation.Origin, ActionRelation.Ally],
+            effects: [Actions.gainResource(HitPoints, Band.Low)],
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
@@ -184,23 +190,25 @@ test('Flashbang', () => {
     actions: [
       Actions.action({
         class: ActionClass.Action,
-        targeting: Actions.select({
-          range: RangeBand.Medium,
-          area: { type: AreaShape.Sphere, radius: 2 },
-          effects: [
-            Actions.test({
-              offense: AgilityAttackRating,
-              defense: FortitudeDefense,
-              outcomes: {
-                success: [
-                  Actions.condition(Blinded, { duration: ActionDurations.rounds(1) }),
-                  Actions.condition(Deafened, { duration: ActionDurations.rounds(1) }),
-                  Actions.condition(Primed, { duration: ActionDurations.rounds(1) }),
-                ],
-              },
-            }),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: RangeBand.Medium,
+            area: { type: AreaShape.Sphere, radius: 2 },
+            effects: [
+              Actions.test({
+                offense: AgilityAttackRating,
+                defense: FortitudeDefense,
+                outcomes: {
+                  success: [
+                    Actions.condition(Blinded, { duration: ActionDurations.rounds(1) }),
+                    Actions.condition(Deafened, { duration: ActionDurations.rounds(1) }),
+                    Actions.condition(Primed, { duration: ActionDurations.rounds(1) }),
+                  ],
+                },
+              }),
+            ],
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
@@ -225,13 +233,15 @@ test('Smoke Grenade', () => {
     actions: [
       Actions.action({
         class: ActionClass.Action,
-        targeting: Actions.zone({
-          name: 'Smoke',
-          range: RangeBand.Medium,
-          area: { type: AreaShape.Sphere, radius: 3 },
-          duration: ActionDurations.rounds(3),
-          tags: [HeavilyObscured],
-        }),
+        effects: [
+          Actions.zone({
+            name: 'Smoke',
+            range: RangeBand.Medium,
+            area: { type: AreaShape.Sphere, radius: 3 },
+            duration: ActionDurations.rounds(3),
+            tags: [HeavilyObscured],
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
@@ -255,22 +265,24 @@ test('Gas Grenade', () => {
       Actions.action({
         class: ActionClass.Action,
         potency: AgilityPotency,
-        targeting: Actions.zone({
-          name: 'Toxic Cloud',
-          range: RangeBand.Medium,
-          area: { type: AreaShape.Sphere, radius: 2 },
-          duration: ActionDurations.rounds(3),
-          immediateEffects: [
-            Actions.test({ offense: AgilityAttackRating, defense: FortitudeDefense, outcomes: { success: [Actions.damage(Band.Low, Acid)] } }),
-          ],
-          ongoingEffects: [
-            Actions.test({
-              offense: AgilityAttackRating,
-              defense: FortitudeDefense,
-              outcomes: { success: [Actions.condition(Poisoned, { duration: ActionDurations.rounds(1) })] },
-            }),
-          ],
-        }),
+        effects: [
+          Actions.zone({
+            name: 'Toxic Cloud',
+            range: RangeBand.Medium,
+            area: { type: AreaShape.Sphere, radius: 2 },
+            duration: ActionDurations.rounds(3),
+            immediateEffects: [
+              Actions.test({ offense: AgilityAttackRating, defense: FortitudeDefense, outcomes: { success: [Actions.damage(Band.Low, Acid)] } }),
+            ],
+            ongoingEffects: [
+              Actions.test({
+                offense: AgilityAttackRating,
+                defense: FortitudeDefense,
+                outcomes: { success: [Actions.condition(Poisoned, { duration: ActionDurations.rounds(1) })] },
+              }),
+            ],
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
@@ -299,28 +311,30 @@ test('Chain Lightning', () => {
       Actions.action({
         class: ActionClass.Action,
         potency: IntelligencePotency,
-        targeting: Actions.select({
-          range: RangeBand.Long,
-          effects: [
-            Actions.test({
-              offense: IntelligenceAttackRating,
-              defense: ReflexDefense,
-              outcomes: { success: [Actions.damage(Band.High, Electric)], failure: [Actions.damage(Actions.half(TestDamage), Electric)] },
-            }),
-            Actions.select({
-              range: RangeBand.Medium,
-              count: 3,
-              targets: [ActionRelation.Ally, ActionRelation.Enemy],
-              effects: [
-                Actions.test({
-                  offense: IntelligenceAttackRating,
-                  defense: ReflexDefense,
-                  outcomes: { success: [Actions.damage(Band.High, Electric)], failure: [Actions.damage(Actions.half(TestDamage), Electric)] },
-                }),
-              ],
-            }),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: RangeBand.Long,
+            effects: [
+              Actions.test({
+                offense: IntelligenceAttackRating,
+                defense: ReflexDefense,
+                outcomes: { success: [Actions.damage(Band.High, Electric)], failure: [Actions.damage(Actions.half(TestDamage), Electric)] },
+              }),
+              Actions.select({
+                range: RangeBand.Medium,
+                count: 3,
+                targets: [ActionRelation.Ally, ActionRelation.Enemy],
+                effects: [
+                  Actions.test({
+                    offense: IntelligenceAttackRating,
+                    defense: ReflexDefense,
+                    outcomes: { success: [Actions.damage(Band.High, Electric)], failure: [Actions.damage(Actions.half(TestDamage), Electric)] },
+                  }),
+                ],
+              }),
+            ],
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
@@ -351,18 +365,20 @@ test('Living Bomb', () => {
       Actions.action({
         class: ActionClass.Action,
         potency: IntelligencePotency,
-        targeting: Actions.select({
-          range: RangeBand.Medium,
-          effects: [
-            Actions.test({
-              offense: IntelligenceAttackRating,
-              defense: FortitudeDefense,
-              outcomes: {
-                success: [Actions.condition(LivingBomb)],
-              },
-            }),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: RangeBand.Medium,
+            effects: [
+              Actions.test({
+                offense: IntelligenceAttackRating,
+                defense: FortitudeDefense,
+                outcomes: {
+                  success: [Actions.condition(LivingBomb)],
+                },
+              }),
+            ],
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
@@ -398,11 +414,13 @@ test('Combustion', () => {
     actions: [
       Actions.action({
         class: ActionClass.Action,
-        targeting: Actions.select({
-          range: RangeBand.Medium,
-          filter: [Primed, Burning],
-          effects: [Actions.damage(Actions.ongoingDamage(Burning), Fire), Actions.end({ filter: [Burning] }), Actions.end({ filter: [Primed] })],
-        }),
+        effects: [
+          Actions.select({
+            range: RangeBand.Medium,
+            filter: [Primed, Burning],
+            effects: [Actions.damage(Actions.ongoingDamage(Burning), Fire), Actions.end({ filter: [Burning] }), Actions.end({ filter: [Primed] })],
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 1, resource: ActionEconomy.MinorActions }],
@@ -427,7 +445,7 @@ test('Split Shot', () => {
       Actions.action({
         class: ActionClass.Action,
         potency: AgilityPotency,
-        targeting: [
+        effects: [
           Actions.select({ range: RangeBand.Long, effects: [Actions.damage(Band.Medium, Physical)] }),
           Actions.select({ range: RangeBand.Long, previous: PreviousTargets.Exclude, effects: [Actions.condition(Prone)] }),
           Actions.select({
@@ -463,31 +481,30 @@ test('Time Dilation', () => {
     actions: [
       Actions.action({
         class: ActionClass.Action,
-        targeting: Actions.select({
-          range: RangeBand.Long,
-          targets: [ActionRelation.Origin, ActionRelation.Ally],
-          effects: [
-            Actions.condition('Time Dilation', {
-              duration: ActionDurations.rounds(10),
-              effects: [CharacterEffects.gainResourcePool(DeferredDamage)],
-              triggers: [
-                Actions.trigger({
-                  event: TriggerEvent.TakesDamage,
-                  subject: ActionRole.Bearer,
-                  targeting: Actions.select({
-                    from: ActionRole.Bearer,
+        effects: [
+          Actions.select({
+            range: RangeBand.Long,
+            targets: [ActionRelation.Origin, ActionRelation.Ally],
+            effects: [
+              Actions.condition('Time Dilation', {
+                duration: ActionDurations.rounds(10),
+                effects: [CharacterEffects.gainResourcePool(DeferredDamage)],
+                triggers: [
+                  Actions.trigger({
+                    event: TriggerEvent.TakesDamage,
+                    subject: ActionRole.Bearer,
                     effects: [
                       Actions.modify(ModifyTarget.Damage, Actions.negative(TriggeringDamage)),
                       Actions.gainResource(DeferredDamage, TriggeringDamage),
                     ],
                   }),
-                }),
-              ],
-              ongoingEffects: [Actions.damage(releasedDamage), Actions.loseResource(DeferredDamage, releasedDamage)],
-              endEffects: [Actions.damage(Actions.resourceAmount(DeferredDamage, ActionRole.Bearer))],
-            }),
-          ],
-        }),
+                ],
+                ongoingEffects: [Actions.damage(releasedDamage), Actions.loseResource(DeferredDamage, releasedDamage)],
+                endEffects: [Actions.damage(Actions.resourceAmount(DeferredDamage, ActionRole.Bearer))],
+              }),
+            ],
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],

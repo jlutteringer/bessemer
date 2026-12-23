@@ -20,7 +20,7 @@ export const CharmingPush = Abilities.defineAbility('spell/charming-push', {
         { cost: 1, resource: ActionEconomy.Actions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })
@@ -56,7 +56,7 @@ export const ForceBolt = Abilities.defineAbility('spell/force-bolt', {
         { cost: 1, resource: ActionEconomy.Actions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })
@@ -76,7 +76,7 @@ export const FortifySummoning = Abilities.defineAbility('spell/fortify-summoning
         { cost: 1, resource: ActionEconomy.Actions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })
@@ -96,7 +96,7 @@ export const HandOfTheApprentice = Abilities.defineAbility('spell/hand-of-the-ap
         { cost: 1, resource: ActionEconomy.Actions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 500 }),
+      effects: [Actions.select({ range: 500 })],
     }),
   ],
 })
@@ -135,7 +135,7 @@ export const ScrambleBody = Abilities.defineAbility('spell/scramble-body', {
         { cost: 2, resource: ActionEconomy.Actions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })
@@ -269,7 +269,7 @@ export const SpiralOfHorrors = Abilities.defineAbility('spell/spiral-of-horrors'
         { cost: 2, resource: ActionEconomy.Actions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ area: { type: AreaShape.Sphere, radius: 30 } }),
+      effects: [Actions.select({ area: { type: AreaShape.Sphere, radius: 30 } })],
     }),
   ],
 })

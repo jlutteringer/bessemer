@@ -11,6 +11,7 @@ export const RulesetEntityType = {
   ZoneTag: 'zone-tag',
   CreatureTag: 'creature-tag',
   ConditionTag: 'condition-tag',
+  Condition: 'condition',
   TestTag: 'test-tag',
   DamageType: 'damage-type',
   Trait: 'trait',

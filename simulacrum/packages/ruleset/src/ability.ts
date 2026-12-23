@@ -77,7 +77,7 @@ export const defineAbility = <P extends AbilityProps>(reference: string, props: 
 /** The ability as text: its triggers, its actions, then the conditions they refer to. */
 /** conditions: a creature's evaluated condition definitions, used in place of the shared ones. */
 export const describe = (ability: Ability, ruleset: Ruleset, conditions: ConditionDefinitions = {}): string => {
-  return Descriptions.describeAbility(ability, ruleset.vocabulary, conditions)
+  return Descriptions.describeAbility(ability, ruleset, conditions)
 }
 
 export const abilityPrerequisite = (ability: Ability): Expression<boolean> => {

@@ -45,16 +45,18 @@ export const Fly = Abilities.defineAbility('khydral/fly', {
         { cost: 1, resource: ActionEconomy.MajorActions },
         { cost: StaminaCost.Medium, resource: Stamina },
       ],
-      targeting: Actions.select({
-        range: RangeBand.Touch,
-        effects: [
-          Actions.condition('Flying', {
-            duration: ActionDurations.rounds(10),
-            effects: [CharacterEffects.modifyCharacteristic(FlightSpeed, Attributes.modifier(Patches.set(MovementSpeed.variable)))],
-            endEffects: [Actions.descriptive('If it is still airborne, it falls.')],
-          }),
-        ],
-      }),
+      effects: [
+        Actions.select({
+          range: RangeBand.Touch,
+          effects: [
+            Actions.condition('Flying', {
+              duration: ActionDurations.rounds(10),
+              effects: [CharacterEffects.modifyCharacteristic(FlightSpeed, Attributes.modifier(Patches.set(MovementSpeed.variable)))],
+              endEffects: [Actions.descriptive('If it is still airborne, it falls.')],
+            }),
+          ],
+        }),
+      ],
     }),
   ],
 })
@@ -80,31 +82,30 @@ export const TimeDilation = Abilities.defineAbility('khydral/time-dilation', {
         { cost: 1, resource: ActionEconomy.MajorActions },
         { cost: StaminaCost.High, resource: Stamina },
       ],
-      targeting: Actions.select({
-        range: RangeBand.Long,
-        targets: [ActionRelation.Origin, ActionRelation.Ally],
-        effects: [
-          Actions.condition('Time Dilation', {
-            duration: ActionDurations.rounds(10),
-            effects: [CharacterEffects.gainResourcePool(DeferredDamage)],
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.TakesDamage,
-                subject: ActionRole.Bearer,
-                targeting: Actions.select({
-                  from: ActionRole.Bearer,
+      effects: [
+        Actions.select({
+          range: RangeBand.Long,
+          targets: [ActionRelation.Origin, ActionRelation.Ally],
+          effects: [
+            Actions.condition('Time Dilation', {
+              duration: ActionDurations.rounds(10),
+              effects: [CharacterEffects.gainResourcePool(DeferredDamage)],
+              triggers: [
+                Actions.trigger({
+                  event: TriggerEvent.TakesDamage,
+                  subject: ActionRole.Bearer,
                   effects: [
                     Actions.modify(ModifyTarget.Damage, Actions.negative(TriggeringDamage)),
                     Actions.gainResource(DeferredDamage, TriggeringDamage),
                   ],
                 }),
-              }),
-            ],
-            ongoingEffects: [Actions.damage(ReleasedDamage), Actions.loseResource(DeferredDamage, ReleasedDamage)],
-            endEffects: [Actions.damage(Actions.resourceAmount(DeferredDamage, ActionRole.Bearer))],
-          }),
-        ],
-      }),
+              ],
+              ongoingEffects: [Actions.damage(ReleasedDamage), Actions.loseResource(DeferredDamage, ReleasedDamage)],
+              endEffects: [Actions.damage(Actions.resourceAmount(DeferredDamage, ActionRole.Bearer))],
+            }),
+          ],
+        }),
+      ],
     }),
   ],
 })
@@ -133,7 +134,7 @@ export const Rewind = Abilities.defineAbility('khydral/rewind', {
         subject: { targets: [ActionRelation.Origin, ActionRelation.Ally, ActionRelation.Enemy], range: RangeBand.Long },
         requirement: 'You can see the creature.',
       },
-      targeting: Actions.select({ from: ActionRole.Subject, effects: [Actions.negate()] }),
+      effects: [Actions.on(ActionRole.Subject, [Actions.negate()])],
     }),
   ],
 })

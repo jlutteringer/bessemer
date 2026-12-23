@@ -146,7 +146,7 @@ export const getActionRules = (action: AbilityAction, ruleset: Ruleset, conditio
 export const hasDescribedActions = (ability: Ability): boolean => {
   return (
     ability.actions.length > 1 &&
-    ability.actions.some((it) => Objects.isPresent(it.description) || it.type === ActionType.Attack || !Arrays.isEmpty(it.targeting))
+    ability.actions.some((it) => Objects.isPresent(it.description) || it.type === ActionType.Attack || !Arrays.isEmpty(it.effects))
   )
 }
 

@@ -54,7 +54,7 @@ export const TempestSurge = Abilities.defineAbility('spell/tempest-surge', {
         { cost: 2, resource: ActionEconomy.Actions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })

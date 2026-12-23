@@ -18,7 +18,7 @@ export const AirBubble = Abilities.defineAbility('spell/air-bubble', {
       description:
         "**Trigger** A creature within range enters an environment where it can't breathe.\n\n**Range** 60 feet\n\n**Target** the triggering creature\n\n**Duration** 1 minute\n\nA bubble of pure air appears around the target's head, allowing it to breathe normally. The effect ends as soon as the target returns to an environment where it can breathe normally.",
       class: ActionClass.Reaction,
-      targeting: Actions.select({ range: 60 }),
+      effects: [Actions.select({ range: 60 })],
     }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
@@ -37,7 +37,7 @@ export const Alarm = Abilities.defineAbility('spell/alarm', {
       description:
         "**Cast** 10 minutes\n\n**Range** touch\n\n**Area** 20-foot burst\n\n**Duration** 8 hours\n\nYou ward an area to alert you when creatures enter without your permission. When you cast alarm, select a password. Whenever a Small or larger corporeal creature enters the spell's area without speaking the password, alarm sends your choice of a mental alert (in which case the spell gains the [mental](content:traits/mental) trait) or an audible alarm with the sound and volume of a hand bell (in which case the spell gains the [auditory](content:traits/auditory) trait). Either option automatically awakens you, and the bell allows each creature in the area to attempt a DC 15 [Perception](characteristic:perception) check to wake up. A creature aware of the alarm must succeed at a [Stealth](characteristic:skill/stealth) check against the spell's DC or trigger the spell when moving into the area.\n\n**Heightened (3rd)** You can specify a trigger for which types of creatures sound the alarm spell, as described in Setting Triggers on page 303.",
       class: ActionClass.Activity,
-      targeting: Actions.select({ area: { type: AreaShape.Sphere, radius: 20 } }),
+      effects: [Actions.select({ area: { type: AreaShape.Sphere, radius: 20 } })],
     }),
   ],
 })
@@ -55,7 +55,7 @@ export const AntHaul = Abilities.defineAbility('spell/ant-haul', {
       description:
         "**Range** touch\n\n**Target** 1 creature\n\n**Duration** 8 hours\n\nYou reinforce the target's musculoskeletal system to bear more weight. The target can carry 3 more Bulk than normal before becoming [encumbered](content:conditions/encumbered) and up to a maximum of 6 more Bulk.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -74,7 +74,7 @@ export const Bane = Abilities.defineAbility('spell/bane', {
       description:
         "**Area** 10-foot emanation\n\n**Defense** Will\n\n**Duration** 1 minute\n\nYou fill the minds of your enemies with doubt. Enemies in the area must succeed at a [Will save](characteristic:will) or take a –1 status penalty to attack rolls as long as they are in the area. Once per round on subsequent turns, you can [Sustain](content:playing-the-game/sustain) the spell to increase the emanation's radius by 10 feet and force enemies in the area that weren't yet affected to attempt another saving throw. _Bane_ can counteract [_bless_](ability:spell/bless).",
       class: ActionClass.Action,
-      targeting: Actions.select({ area: { type: AreaShape.Sphere, radius: 10 } }),
+      effects: [Actions.select({ area: { type: AreaShape.Sphere, radius: 10 } })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -93,7 +93,7 @@ export const Bless = Abilities.defineAbility('spell/bless', {
       description:
         "**Area** 15-foot emanation\n\n**Duration** 1 minute\n\nBlessings from beyond help your companions strike true. You and your allies gain a +1 status bonus to attack rolls while within the emanation. Once per round on subsequent turns, you can [Sustain](content:playing-the-game/sustain) the spell to increase the emanation's radius by 10 feet. _Bless_ can counteract [_bane_](ability:spell/bane).",
       class: ActionClass.Action,
-      targeting: Actions.select({ area: { type: AreaShape.Sphere, radius: 15 } }),
+      effects: [Actions.select({ area: { type: AreaShape.Sphere, radius: 15 } })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -112,7 +112,7 @@ export const BreatheFire = Abilities.defineAbility('spell/breathe-fire', {
       description:
         '**Area** 15-foot cone\n\n**Defense** [basic](content:playing-the-game/basic-saving-throws) [Reflex](characteristic:reflex)\n\nA gout of flame sprays from your mouth. You deal 2d6 fire damage to creatures in the area with a basic Reflex save.\n\n**Heightened (+1)** The damage increases by 2d6.',
       class: ActionClass.Action,
-      targeting: Actions.select({ area: { type: AreaShape.Cone, length: 15 } }),
+      effects: [Actions.select({ area: { type: AreaShape.Cone, length: 15 } })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -131,7 +131,7 @@ export const Charm = Abilities.defineAbility('spell/charm', {
       description:
         "**Range** 30 feet\n\n**Target** 1 creature\n\n**Defense** Will\n\n**Duration** 1 hour\n\nTo the target, your words are honey and your visage seems bathed in a dreamy haze. It must attempt a [Will save](characteristic:will), with a +4 circumstance bonus if you or your allies recently threatened it or used [hostile actions](content:spells/hostile-actions) against it.\n\nYou can Dismiss the spell. If you use hostile actions against the target, the spell ends. When the spell ends, the target doesn't necessarily realize it was charmed unless its friendship with you or the actions you convinced it to take clash with its expectations, meaning you could potentially convince the target to continue being your friend via mundane means.\n\n**Critical Success** The target is unaffected and aware you tried to charm it.\n\n**Success** The target is unaffected but thinks your spell was something harmless instead of _charm_, unless it [identifies the spell](content:spells/identifying-spells).\n\n**Failure** The target's attitude becomes [friendly](content:conditions/friendly) toward you. If it was friendly, it becomes [helpful](content:conditions/helpful). It can't use hostile actions against you.\n\n**Critical Failure** The target's attitude becomes helpful toward you, and it can't use hostile actions against you.\n\n**Heightened (4th)** The duration lasts until your next daily preparations.\n\n**Heightened (8th)** The duration lasts until your next daily preparations, and you can target up to 10 creatures.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -168,7 +168,7 @@ export const Command = Abilities.defineAbility('spell/command', {
       description:
         "**Range** 30 feet\n\n**Target** 1 creature\n\n**Defense** Will\n\n**Duration** until the end of the target's next turn\n\nYou shout a command that's hard to ignore. You can command the target to approach you, run away (as if it had the [fleeing](content:conditions/fleeing) condition), release what it's holding, drop [prone](content:conditions/prone), or stand in place. It can't [Delay](content:playing-the-game/delay) or take any reactions until it has obeyed your command. The effects depend on the target's [Will save](characteristic:will).\n\n**Success** The creature is unaffected.\n\n**Failure** The creature must spend the first action on its next turn to obey your command.\n\n**Critical Failure** The target must use all its actions on its next turn to obey your command.\n\n**Heightened (5th)** You can target up to 10 creatures.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -205,7 +205,7 @@ export const DetectPoison = Abilities.defineAbility('spell/detect-poison', {
       description:
         '**Range** 30 feet\n\n**Target** 1 object or creature\n\nYou detect whether a creature is venomous or poisonous, or if an object is poison or has been poisoned. You do not ascertain whether the target is poisonous in multiple ways, nor do you learn the type or types of poison. Certain substances, like lead and alcohol, are poisons and so mask other poisons.\n\n**Heightened (2nd)** You learn the number and types of poison.',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -224,7 +224,7 @@ export const DisguiseMagic = Abilities.defineAbility('spell/disguise-magic', {
       description:
         "**Cast** 1 minute\n\n**Range** 30 feet\n\n**Target** 1 item or spell effect\n\n**Duration** until your next daily preparations\n\nYou alter how an item's or spell's magical aura appears to effects like [_detect magic_](ability:spell/detect-magic). You can hide the auras entirely, have an item register as a common item of lower level, or make a spell register as a common spell of the same or lower rank. You can Dismiss the spell.\n\nA caster using _detect magic_ or [_read aura_](ability:spell/read-aura) of a higher rank than _disguise magic_ can attempt to disbelieve the illusion using the skill matching the tradition of the spell ([Arcana](characteristic:skill/arcana) for [arcane](content:traits/arcane), [Religion](characteristic:skill/religion) for [divine](content:traits/divine), [Occultism](characteristic:skill/occultism) for [occult](content:traits/occult), or [Nature](characteristic:skill/nature) for [primal](content:traits/primal)). Further attempts by the same caster get the same result as the initial check to disbelieve.\n\n**Heightened (2nd)** You can Cast this Spell on a creature, disguising all items and spell effects on it.",
       class: ActionClass.Activity,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })
@@ -242,7 +242,7 @@ export const DizzyingColors = Abilities.defineAbility('spell/dizzying-colors', {
       description:
         '**Area** 15-foot cone\n\n**Defense** Will\n\n**Duration** 1 or more rounds (see below)\n\nYou unleash a swirling multitude of colors that overwhelms creatures based on their [Will saves](characteristic:will).\n\n**Critical Success** The creature is unaffected.\n\n**Success** The creature is [dazzled](content:conditions/dazzled) for 1 round.\n\n**Failure** The creature is [stunned](content:conditions/stunned) 1, [blinded](content:conditions/blinded) for 1 round, and dazzled for 1 minute.\n\n**Critical Failure** The creature is stunned for 1 round and blinded for 1 minute.',
       class: ActionClass.Action,
-      targeting: Actions.select({ area: { type: AreaShape.Cone, length: 15 } }),
+      effects: [Actions.select({ area: { type: AreaShape.Cone, length: 15 } })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -261,7 +261,7 @@ export const Enfeeble = Abilities.defineAbility('spell/enfeeble', {
       description:
         "**Range** 30 feet\n\n**Target** 1 creature\n\n**Defense** [Fortitude](characteristic:fortitude)\n\n**Duration** varies\n\nYou sap the target's strength, depending on its Fortitude save.\n\n**Critical Success** The target is unaffected.\n\n**Success** The target is [enfeebled 1](content:conditions/enfeebled) until the start of your next turn.\n\n**Failure** The target is enfeebled 2 for 1 minute.\n\n**Critical Failure** The target is enfeebled 3 for 1 minute.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -280,7 +280,7 @@ export const Fear = Abilities.defineAbility('spell/fear', {
       description:
         '**Range** 30 feet\n\n**Target** 1 creature\n\n**Defense** Will\n\n**Duration** varies\n\nYou plant fear in the target; it must attempt a [Will save](characteristic:will).\n\n**Critical Success** The target is unaffected.\n\n**Success** The target is [frightened 1](content:conditions/frightened).\n\n**Failure** The target is frightened 2.\n\n**Critical Failure** The target is frightened 3 and [fleeing](content:conditions/fleeing) for 1 round.\n\n**Heightened (3rd)** You can target up to five creatures.',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -316,7 +316,7 @@ export const ForceBarrage = Abilities.defineAbility('spell/force-barrage', {
       description:
         '**Range** 120 feet\n\n**Target** 1 creature\n\nYou fire a shard of solidified magic toward a creature that you can see. It automatically hits and deals 1d4+1 force damage. For each additional action you use when Casting the Spell, increase the number of shards you shoot by one, to a maximum of three shards for 3 actions. You choose the target for each shard individually. If you shoot more than one shard at the same target, combine the damage before applying bonuses or penalties to damage, resistances, weaknesses, and so forth.\n\n**Heightened (+2)** You fire one additional shard with each action you spend.',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 120 }),
+      effects: [Actions.select({ range: 120 })],
     }),
   ],
 })
@@ -334,7 +334,7 @@ export const GentleLanding = Abilities.defineAbility('spell/gentle-landing', {
       description:
         "**Trigger** A creature within range is falling\n\n**Range** 60 feet\n\n**Target** 1 falling creature\n\n**Duration** 1 minute\n\nYou raise a magical updraft to arrest a fall. The target's fall slows to 60 feet per round, and the portion of the fall during the spell's duration doesn't count when calculating [falling damage](content:playing-the-game/falling). If the target reaches the ground while the spell is in effect, it takes no damage from the fall. The spell ends as soon as the target lands.",
       class: ActionClass.Reaction,
-      targeting: Actions.select({ range: 60 }),
+      effects: [Actions.select({ range: 60 })],
     }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
@@ -353,7 +353,7 @@ export const GoblinPox = Abilities.defineAbility('spell/goblin-pox', {
       description:
         "**Range** touch\n\n**Target** 1 creature\n\n**Defense** [Fortitude](characteristic:fortitude)\n\nYour touch afflicts the target with goblin pox, an irritating allergenic rash. The target must attempt a Fortitude save.\n\n**Critical Success** The target is unaffected.\n\n**Success** The target is [sickened 1](content:conditions/sickened).\n\n**Failure** The target is afflicted with goblin pox at stage 1.\n\n**Critical Failure** The target is afflicted with goblin pox at stage 2.\n\n**Goblin Pox** ([disease](content:traits/disease)) Level 1; Creatures that have the [goblin](content:traits/goblin) trait and goblin dogs are immune; **Stage 1** sickened 1 (1 round); **Stage 2** sickened 1 and [slowed 1](content:conditions/slowed) (1 round); **Stage 3** sickened 1 and the creature can't reduce its sickened value below 1 (1 day)",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -390,7 +390,7 @@ export const GrimTendrils = Abilities.defineAbility('spell/grim-tendrils', {
       description:
         '**Area** 30-foot line\n\n**Defense** [Fortitude](characteristic:fortitude)\n\nTendrils of darkness curl out from your fingertips and race through the air. You deal 2d4 void damage and 1 [persistent bleed damage](content:conditions/persistent-damage) to living creatures in the line. Each living creature in the line must attempt a Fortitude save.\n\n**Critical Success** The creature is unaffected.\n\n**Success** The creature takes half the void damage and no persistent bleed damage.\n\n**Failure** The creature takes full damage.\n\n**Critical Failure** The creature takes double void damage and double persistent bleed damage.\n\n**Heightened (+1)** The void damage increases by 2d4, and the persistent bleed damage increases by 1.',
       class: ActionClass.Action,
-      targeting: Actions.select({ area: { type: AreaShape.Line, length: 30, width: 5 } }),
+      effects: [Actions.select({ area: { type: AreaShape.Line, length: 30, width: 5 } })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -409,7 +409,7 @@ export const GustOfWind = Abilities.defineAbility('spell/gust-of-wind', {
       description:
         "**Area** 60-foot line\n\n**Defense** [Fortitude](characteristic:fortitude)\n\n**Duration** until the start of your next turn\n\nA violent wind issues forth from your palm, blowing from the point where you are when you Cast the Spell to the line's opposite end. The wind extinguishes small non-magical fires, disperses fog and mist, blows objects of light Bulk or less around, and pushes larger objects. Large or smaller creatures in the area must attempt a Fortitude save. Large or smaller creatures that later move into the gust must attempt the save on entering.\n\n**Critical Success** The creature is unaffected.\n\n**Success** The creature can't move against the wind.\n\n**Failure** The creature is knocked [prone](content:conditions/prone). If it was flying, it takes the effects of critical failure instead.\n\n**Critical Failure** The creature is pushed 30 feet in the wind's direction, knocked prone, and takes 2d6 bludgeoning damage.",
       class: ActionClass.Action,
-      targeting: Actions.select({ area: { type: AreaShape.Line, length: 60, width: 5 } }),
+      effects: [Actions.select({ area: { type: AreaShape.Line, length: 60, width: 5 } })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -461,7 +461,7 @@ export const HydraulicPush = Abilities.defineAbility('spell/hydraulic-push', {
       description:
         '**Range** 60 feet\n\n**Target** 1 creature or unattended object\n\n**Defense** [AC](characteristic:armor-class)\n\nYou call forth a powerful blast of pressurized water that bludgeons the target and knocks it back. Make a ranged [spell attack roll](characteristic:spell-attack).\n\n**Critical Success** The target takes 6d6 bludgeoning damage and is [knocked back](content:playing-the-game/forced-movement) 10 feet.\n\n**Success** The target takes 3d6 bludgeoning damage and is knocked back 5 feet.\n\n**Heightened (+1)** The bludgeoning damage increases by 2d6.',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 60 }),
+      effects: [Actions.select({ range: 60 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -479,7 +479,7 @@ export const IllOmen = Abilities.defineAbility('spell/ill-omen', {
       description:
         '**Range** 30 feet\n\n**Target** 1 creature\n\n**Defense** Will\n\n**Duration** 1 round\n\nThe target is struck with misfortune, which throws it off balance. The target must attempt a [Will save](characteristic:will).\n\n**Success** The target is unaffected.\n\n**Failure** The first time during the duration that the target attempts an attack roll or skill check, it must roll twice and use the worse result.\n\n**Critical Failure** Every time during the duration that the target attempts an attack roll or skill check, it must roll twice and use the worse result.',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -498,7 +498,7 @@ export const IllusoryDisguise = Abilities.defineAbility('spell/illusory-disguise
       description:
         '**Range** 30 feet\n\n**Target** 1 willing creature\n\n**Duration** 1 hour\n\nYou create an illusion that causes the target to appear as another creature of the same body shape, and with roughly similar height (within 6 inches) and weight (within 50 pounds). The disguise is typically good enough to hide their identity, but not to impersonate a specific individual. The spell changes their appearance and voice, but not mannerisms. You can change the appearance of its clothing and worn items, such as making its armor look like a dress. Held items are unaffected, and any worn item removed from the creature returns to its true appearance.\n\nCasting _illusory disguise_ counts as setting up a disguise for the [Impersonate](content:skills/impersonate) use of [Deception](characteristic:skill/deception); it ignores any circumstance penalties the target might take for disguising itself as a dissimilar creature, gives a +4 status bonus to Deception checks to prevent others from seeing through the disguise, and lets the target add its level to such Deception checks even if untrained. You can Dismiss this spell.\n\n**Heightened (3rd)** The target can appear as any creature of the same size, even a specific individual. You must have seen an individual to replicate its appearance, and must have heard its voice to replicate its voice.\n\n**Heightened (4th)** You can target up to 10 willing creatures. If you target multiple creatures, you can choose a different disguise for each target, but none can impersonate a specific individual. You can Dismiss each disguise individually or all collectively.\n\n**Heightened (7th)** As 4th, but you can choose disguises that impersonate specific individuals. You must have seen an individual to replicate its appearance, and must have heard its voice to replicate its voice.',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -517,7 +517,7 @@ export const IllusoryObject = Abilities.defineAbility('spell/illusory-object', {
       description:
         "**Range** 500 feet\n\n**Area** 20-foot burst\n\n**Duration** 10 minutes\n\nYou create an illusory visual image of a stationary object. The entire image must fit within the spell's area. The object appears to animate naturally, but it doesn't make sounds or generate smells. For example, water would appear to pour down an illusory waterfall, but it would be silent.\n\nAny creature that touches the image or uses the [Seek](content:playing-the-game/seek) action to examine it can attempt to disbelieve your illusion.\n\n**Heightened (2nd)** Your image makes appropriate sounds, generates normal smells, and feels right to the touch. The spell gains the [auditory](content:traits/auditory) and [olfactory](content:traits/olfactory) traits. The duration increases to 1 hour.\n\n**Heightened (5th)** As the 2nd-rank version, but the duration is unlimited.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 500, area: { type: AreaShape.Sphere, radius: 20 } }),
+      effects: [Actions.select({ range: 500, area: { type: AreaShape.Sphere, radius: 20 } })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -535,7 +535,7 @@ export const InfuseVitality = Abilities.defineAbility('spell/infuse-vitality', {
       description:
         "**Range** 30 feet\n\n**Target** 1 to 3 willing creatures\n\n**Duration** 1 minute\n\nYou empower attacks with vital energy. The number of targets is equal to the number of actions you spent casting this spell. Each target's [unarmed](content:traits/unarmed) and weapon Strikes deal an extra 1d4 vitality damage. (This damage typically [damages only undead](content:playing-the-game/step-2-damage-type).) If you have the [holy](content:traits/holy) trait, you can add that trait to this spell and to the Strikes affected by the spell.\n\n**Heightened (3rd)** The damage increases to 2d4 damage.\n\n**Heightened (5th)** The damage increases to 3d4 damage.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })
@@ -553,7 +553,7 @@ export const ItemFacade = Abilities.defineAbility('spell/item-facade', {
       description:
         "**Range** touch\n\n**Target** 1 object no more than 10 feet by 10 feet by 10 feet\n\n**Duration** 1 hour\n\nYou make the target object look and feel as though it were in much better or worse physical condition. When you Cast this Spell, decide whether you want to make the object look decrepit or perfect. An item made to look decrepit appears broken and shoddy. An intact item made to look better appears as though it's brand new and highly polished or well maintained. A [broken](content:conditions/broken) item appears to be intact and functional. Destroyed items can't be affected by this spell. A creature that Interacts with the item can attempt to disbelieve the illusion.\n\n**Heightened (2nd)** The duration is 24 hours.\n\n**Heightened (3rd)** The duration is unlimited.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -589,7 +589,7 @@ export const Lock = Abilities.defineAbility('spell/lock', {
       description:
         "**Range** touch\n\n**Target** 1 lock, or a door or container with a latch\n\n**Duration** until your next daily preparations\n\nThe target's latch mechanism clinks shut, held fast by unseen magical wards. When you magically lock a target, you set an [Athletics](characteristic:skill/athletics) and [Thievery](characteristic:skill/thievery) DC to open it equal to your [spell DC](characteristic:spell-dc) or the base lock DC with a +4 status bonus, whichever is higher. Any key or combination that once opened a lock affected by this spell does not do so for the duration of the spell, though the key or combination does grant a +4 circumstance bonus to checks to open the door.\n\nIf the target is opened, the spell ends. Assuming the target is not barred or locked in some additional way, you can unlock and open it with an [Interact](content:playing-the-game/interact) action during which you touch the target. This does not end the spell. You can Dismiss this spell at any time and from any distance.\n\n**Heightened (2nd)** The duration is unlimited, but you must expend 6 gp worth of precious metals as an additional cost.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -625,7 +625,7 @@ export const Mindlink = Abilities.defineAbility('spell/mindlink', {
       description:
         "**Range** touch\n\n**Target** 1 willing creature\n\nYou link your mind to the target's mind and mentally impart to that target an amount of information in an instant that could otherwise be communicated in 10 minutes.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -680,7 +680,7 @@ export const PetCache = Abilities.defineAbility('spell/pet-cache', {
       description:
         '**Range** touch\n\n**Target** 1 willing creature that is your companion\n\n**Duration** 8 hours\n\nYou open your cloak or create a gap with your hands, drawing the target into a pocket dimension just large enough for its basic comfort. No other creature can enter this extradimensional space, and the target can bring along objects only if they were designed to be worn by a creature of its kind. The space has enough air, food, and water to sustain the target for the duration.\n\nYou can Dismiss the spell. The spell also ends if you die or enter an extradimensional space. When the spell ends, the target reappears in the nearest unoccupied space (outside of any [extradimensional](content:traits/extradimensional) space you may have entered).',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Actions }],
@@ -717,7 +717,7 @@ export const PhantomPain = Abilities.defineAbility('spell/phantom-pain', {
       description:
         '**Range** 30 feet\n\n**Target** 1 creature\n\n**Defense** Will\n\n**Duration** 1 minute\n\nIllusory pain wracks the target, dealing 2d4 mental damage and 1d4 [persistent mental damage](content:conditions/persistent-damage) with a [Will save](characteristic:will).\n\n**Critical Success** The target is unaffected.\n\n**Success** The target takes full initial damage but no persistent damage, and the spell ends immediately.\n\n**Failure** The target takes full initial and persistent damage, and the target is [sickened 1](content:conditions/sickened). If the target recovers from being sickened, the persistent damage ends and the spell ends.\n\n**Critical Failure** As failure, but the target is sickened 2.\n\n**Heightened (+1)** The damage increases by 2d4 and the persistent damage by 1d4.',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -736,7 +736,7 @@ export const Protection = Abilities.defineAbility('spell/protection', {
       description:
         '**Range** touch\n\n**Target** 1 willing creature\n\n**Duration** 1 minute\n\nYou ward a creature against harm. The target gains a +1 status bonus to [Armor Class](characteristic:armor-class) and saving throws.\n\n**Heightened (3rd)** You can choose to have the benefits also affect all your allies in a 10-foot emanation around the target.',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -755,7 +755,7 @@ export const PummelingRubble = Abilities.defineAbility('spell/pummeling-rubble',
       description:
         '**Area** 15-foot cone\n\n**Defense** [Reflex](characteristic:reflex)\n\nA spray of heavy rocks flies through the air in front of you. The rubble deals 2d4 bludgeoning damage to each creature in the area. Each creature must attempt a Reflex save.\n\n**Critical Success** The creature is unaffected.\n\n**Success** The creature takes half damage.\n\n**Failure** The creature takes full damage and is [pushed](content:playing-the-game/forced-movement) 5 feet away from you.\n\n**Critical Failure** The creature takes double damage and is pushed 10 feet away from you.\n\n**Heightened (+1)** The damage increases by 2d4.',
       class: ActionClass.Action,
-      targeting: Actions.select({ area: { type: AreaShape.Cone, length: 15 } }),
+      effects: [Actions.select({ area: { type: AreaShape.Cone, length: 15 } })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -774,7 +774,7 @@ export const RunicBody = Abilities.defineAbility('spell/runic-body', {
       description:
         "**Range** touch\n\n**Target** 1 willing creature\n\n**Duration** 1 minute\n\nGlowing runes appear on the target's body. All its [unarmed](content:traits/unarmed) attacks become _+1 striking_ unarmed attacks, gaining a +1 item bonus to attack rolls and increasing the number of damage dice to two.\n\n**Heightened (6th)** The unarmed attacks are _+2 greater striking_.\n\n**Heightened (9th)** The unarmed attacks are _+3 major striking_.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -793,7 +793,7 @@ export const RunicWeapon = Abilities.defineAbility('spell/runic-weapon', {
       description:
         '**Range** touch\n\n**Target** 1 weapon that is unattended or wielded by a willing creature\n\n**Duration** 1 minute\n\nThe weapon glimmers with magic as temporary runes carve down its length. The target becomes a _+1 striking_ weapon, gaining a +1 item bonus to attack rolls and increasing the number of weapon damage dice to two.\n\n**Heightened (6th)** The weapon is _+2 greater striking_.\n\n**Heightened (9th)** The weapon is _+3 major striking_.',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -812,7 +812,7 @@ export const Sanctuary = Abilities.defineAbility('spell/sanctuary', {
       description:
         "**Range** touch\n\n**Target** 1 creature\n\n**Duration** 1 minute\n\nYou ward a creature with protective energy that deters attacks. Creatures attempting to attack the target must attempt a [Will save](characteristic:will) each time. If the target uses a [hostile action](content:spells/hostile-actions), the spell ends.\n\n**Critical Success** _Sanctuary_ ends.\n\n**Success** The creature can attempt its attack and any other attacks against the target this turn.\n\n**Failure** The creature can't attack the target and wastes the action. It can't attempt further attacks against the target this turn.\n\n**Critical Failure** The creature wastes the action and can't attempt to attack the target for the rest of sanctuary's duration.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -831,7 +831,7 @@ export const Sleep = Abilities.defineAbility('spell/sleep', {
       description:
         "**Range** 30 feet\n\n**Area** 5-foot burst\n\n**Defense** Will\n\nEach creature in the area becomes drowsy, possibly nodding off. A creature that falls [unconscious](content:conditions/unconscious) from this spell doesn't fall [prone](content:conditions/prone) or release what it's holding. This spell doesn't prevent creatures from waking up due to a successful [Perception](characteristic:perception) check, limiting its utility in combat.\n\n**Critical Success** The creature is unaffected.\n\n**Success** The creature takes a –1 status penalty to Perception checks for 1 round.\n\n**Failure** The creature falls unconscious. If it's still unconscious after 1 minute, it wakes up automatically.\n\n**Critical Failure** The creature falls unconscious. If it's still unconscious after 1 hour, it wakes up automatically.\n\n**Heightened (4th)** The creatures fall unconscious for 1 round on a failure or 1 minute on a critical failure. They fall [prone](content:conditions/prone) and release what they're holding, and they can't attempt Perception checks to wake up. When the duration ends, the creature is sleeping normally instead of automatically waking up.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30, area: { type: AreaShape.Sphere, radius: 5 } }),
+      effects: [Actions.select({ range: 30, area: { type: AreaShape.Sphere, radius: 5 } })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -849,7 +849,7 @@ export const Soothe = Abilities.defineAbility('spell/soothe', {
       description:
         "**Range** 30 feet\n\n**Target** 1 willing creature\n\n**Duration** 1 minute\n\nYou grace the target's mind, boosting its mental defenses and healing its wounds. The target regains 1d10+4 [Hit Points](characteristic:hit-points) when you Cast the Spell and gains a +2 status bonus to saves against [mental](content:traits/mental) effects for the duration.\n\n**Heightened (+1)** The amount of healing increases by 1d10+4.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -868,7 +868,7 @@ export const SpiderSting = Abilities.defineAbility('spell/spider-sting', {
       description:
         "**Range** touch\n\n**Target** 1 creature\n\n**Defense** [Fortitude](characteristic:fortitude)\n\nYou magically duplicate a spider's venomous sting. You deal 1d4 piercing damage to the touched creature and afflict it with spider venom. The target must attempt a Fortitude save.\n\n**Critical Success** The target is unaffected.\n\n**Success** The target takes 1d4 poison damage.\n\n**Failure** The target is afflicted with spider venom at stage 1.\n\n**Critical Failure** The target is afflicted with spider venom at stage 2. **Spider Venom** ([poison](content:traits/poison)) Level 1; **Maximum Duration** 4 rounds; **Stage 1** 1d4 poison damage and [enfeebled 1](content:conditions/enfeebled) (1 round); **Stage 2** 1d4 poison damage and enfeebled 2 (1 round)",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -887,7 +887,7 @@ export const SpiritLink = Abilities.defineAbility('spell/spirit-link', {
       description:
         "**Range** 30 feet\n\n**Target** 1 willing creature\n\n**Duration** 10 minutes\n\nYou form a spiritual link with another creature, taking in its pain. When you Cast this Spell and at the start of each of your turns, if the target is below maximum [Hit Points](characteristic:hit-points), it regains 2 Hit Points (or the difference between its current and maximum Hit Points, if that's lower). You lose as many Hit Points as the target regained.\n\nThis is a spiritual transfer, so no effects apply that would increase the Hit Points the target regains or decrease the Hit Points you lose. This transfer also ignores any temporary Hit Points you or the target have. Since this effect doesn't involve vitality or void energy, _spirit link_ works even if you or the target is [undead](content:traits/undead). While the duration persists, you gain no benefit from regeneration or fast healing. You can Dismiss this spell, and if you're ever at 0 Hit Points, _spirit link_ ends automatically.\n\n**Heightened (+1)** The number of Hit Points transferred each time increases by 2.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -1030,7 +1030,7 @@ export const Thunderstrike = Abilities.defineAbility('spell/thunderstrike', {
       description:
         '**Range** 120 feet\n\n**Target** 1 creature\n\n**Defense** [basic](content:playing-the-game/basic-saving-throws) [Reflex](characteristic:reflex)\n\nYou call down a tendril of lightning that cracks with thunder, dealing 1d12 electricity damage and 1d4 sonic damage to the target with a basic Reflex save. A target wearing metal armor or made of metal takes a –1 circumstance penalty to its save, and if damaged by the spell is [clumsy 1](content:conditions/clumsy) for 1 round.\n\n**Heightened (+1)** The damage increases by 1d12 electricity and 1d4 sonic.',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 120 }),
+      effects: [Actions.select({ range: 120 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],

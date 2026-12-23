@@ -36,7 +36,7 @@ export const BindUndead = Abilities.defineAbility('spell/bind-undead', {
       description:
         '**Range** 30 feet\n\n**Target** 1 mindless undead creature with a level no greater than bind undead ’s spell rank\n\n**Duration** 1 day\n\nWith a word of power, you seize control of the target. It gains the [minion](content:traits/minion) trait. If you or an ally uses any [hostile actions](content:spells/hostile-actions) against the target, the spell ends.',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -55,7 +55,7 @@ export const Blindness = Abilities.defineAbility('spell/blindness', {
       description:
         "**Range** 30 feet\n\n**Target** 1 creature\n\n**Defense** [Fortitude](characteristic:fortitude)\n\nYou blind the target. The effect is determined by the target's Fortitude save. The target then becomes temporarily immune for 1 minute.\n\n**Critical Success** The target is unaffected.\n\n**Success** The target is [blinded](content:conditions/blinded) until its next turn begins.\n\n**Failure** The target is blinded for 1 minute.\n\n**Critical Failure** The target is blinded permanently.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -74,7 +74,7 @@ export const ChillingDarkness = Abilities.defineAbility('spell/chilling-darkness
       description:
         "**Range** 120 feet\n\n**Target** 1 creature\n\n**Defense** [AC](characteristic:armor-class)\n\nYou shoot an utterly cold ray of darkness tinged with unholy energy. Make a ranged spell attack. The ray deals 5d6 cold damage. If the target has the [holy](content:traits/holy) trait, you deal an extra 5d6 spirit damage.\n\n**Critical Success** The target takes double damage.\n\n**Success** The target takes full damage.\n\nIf the ray passes through an area of magical light or targets a creature affected by magical [light](content:traits/light), _chilling darkness_ attempts to [counteract](content:playing-the-game/counteracting) the light. If you need to determine whether the ray passes through an area of light, draw a line between yourself and the spell's target.\n\n**Heightened (+1)** The cold damage increases by 2d6, and the spirit damage against holy creatures increases by 2d6.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 120 }),
+      effects: [Actions.select({ range: 120 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -126,7 +126,7 @@ export const CrisisOfFaith = Abilities.defineAbility('spell/crisis-of-faith', {
       description:
         "**Range** 30 feet\n\n**Target** 1 creature\n\n**Defense** Will\n\nYou assault the target's faith, riddling the creature with doubt and mental turmoil that deal 6d6 mental damage, or 6d8 mental damage if it can cast [divine](content:traits/divine) spells. The effects are determined by its [Will save](characteristic:will).\n\n**Critical Success** The target is unaffected.\n\n**Success** The target takes half damage.\n\n**Failure** The target takes full damage; if the target can cast divine spells, it's [stupefied 1](content:conditions/stupefied) for 1 round.\n\n**Critical Failure** The target takes double damage, is stupefied 1 for 1 round, and can't cast divine spells for 1 round.\n\nTo many deities, casting this spell on a follower of your own deity without significant cause is anathema.\n\n**Heightened (+1)** The damage increases by 2d6 (or by 2d8 if the target is a divine spellcaster).",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -162,7 +162,7 @@ export const Earthbind = Abilities.defineAbility('spell/earthbind', {
       description:
         "**Range** 120 feet\n\n**Target** 1 flying creature\n\n**Defense** [Fortitude](characteristic:fortitude)\n\n**Duration** varies\n\nUsing the weight of earth, you hamper a target's flight, with effects based on its Fortitude save. If the creature reaches the ground safely, it doesn't take [falling damage](content:playing-the-game/falling).\n\n**Critical Success** The target is unaffected.\n\n**Success** The target falls safely up to 120 feet.\n\n**Failure** The target falls safely up to 120 feet. If it hits the ground, it can't [Fly](content:playing-the-game/fly), [_levitate_](ability:spell/levitate), or otherwise leave the ground for 1 round.\n\n**Critical Failure** The target falls safely up to 120 feet. If it hits the ground, it can't Fly, _levitate_, or otherwise leave the ground for 1 minute.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 120 }),
+      effects: [Actions.select({ range: 120 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -199,7 +199,7 @@ export const FeetToFins = Abilities.defineAbility('spell/feet-to-fins', {
       description:
         "**Range** touch\n\n**Target** 1 willing creature\n\n**Duration** 10 minutes\n\nThe target's feet transform into fins, improving mobility in the water but reducing it on land. The target gains a swim [Speed](characteristic:speed) equal to its normal land Speed, but its land Speed becomes 5 feet.\n\n**Heightened (6th)** The spell lasts until your next daily preparations.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -218,7 +218,7 @@ export const Fireball = Abilities.defineAbility('spell/fireball', {
       description:
         '**Range** 500 feet\n\n**Area** 20-foot burst\n\n**Defense** [basic](content:playing-the-game/basic-saving-throws) [Reflex](characteristic:reflex)\n\nA roaring blast of fire detonates at a spot you designate, dealing 6d6 fire damage.\n\n**Heightened (+1)** The damage increases by 2d6.',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 500, area: { type: AreaShape.Sphere, radius: 20 } }),
+      effects: [Actions.select({ range: 500, area: { type: AreaShape.Sphere, radius: 20 } })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -237,7 +237,7 @@ export const GhostlyWeapon = Abilities.defineAbility('spell/ghostly-weapon', {
       description:
         "**Range** touch\n\n**Target** 1 weapon that is either unattended or wielded by you or a willing ally\n\n**Duration** 5 minutes\n\nThe target weapon becomes translucent and ghostly, and it can affect material and incorporeal creatures and objects. It gains the effects of the _ghost touch_ property rune, meaning it is [magical](content:traits/magical) if it wasn't already, is especially effective against incorporeal creatures, and can be wielded by a corporeal or incorporeal creature.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -256,7 +256,7 @@ export const Haste = Abilities.defineAbility('spell/haste', {
       description:
         '**Range** 30 feet\n\n**Target** 1 creature\n\n**Duration** 1 minute\n\nMagic empowers the target to act faster. It gains the [quickened](content:conditions/quickened) condition and can use the extra action each round for only [Strike](content:playing-the-game/strike) and [Stride](content:playing-the-game/stride) actions.\n\n**Heightened (7th)** You can target up to 6 creatures.',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -275,7 +275,7 @@ export const Heroism = Abilities.defineAbility('spell/heroism', {
       description:
         "**Range** touch\n\n**Target** 1 creature\n\n**Duration** 10 minutes\n\nYou unlock the target's inner heroism, granting it a +1 status bonus to attack rolls, [Perception](characteristic:perception) checks, saving throws, and skill checks.\n\n**Heightened (6th)** The status bonus increases to +2.\n\n**Heightened (9th)** The status bonus increases to +3.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -294,7 +294,7 @@ export const HolyLight = Abilities.defineAbility('spell/holy-light', {
       description:
         "**Range** 120 feet\n\n**Target** 1 creature\n\n**Defense** [AC](characteristic:armor-class)\n\nYou shine a blazing ray of light tinged with holy energy. Make a ranged spell attack. The ray deals 5d6 fire damage. If the target has the unholy trait, you deal an extra 5d6 spirit damage.\n\n**Critical Success** The target takes double damage.\n\n**Success** The target takes full damage.\n\nIf the light passes through an area of magical [darkness](content:traits/darkness) or targets a creature affected by magical darkness, _holy light_ attempts to [counteract](content:playing-the-game/counteracting) the darkness. If you need to determine whether the light passes through an area of darkness, draw a line between yourself and the spell's target.\n\n**Heightened (+1)** The fire damage increases by 2d6, and the spirit damage against unholy creatures increases by 2d6.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 120 }),
+      effects: [Actions.select({ range: 120 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -330,7 +330,7 @@ export const Hypnotize = Abilities.defineAbility('spell/hypnotize', {
       description:
         "**Range** 120 feet\n\n**Area** 10-foot burst\n\n**Defense** Will\n\n**Duration** sustained up to 1 minute\n\nYou create a cloud of mesmerizing patterns and colors that hovers in the air. Creatures are [dazzled](content:conditions/dazzled) while inside the cloud. In addition, a creature must attempt a [Will saving throw](characteristic:will) if it is inside the cloud when you cast it, when it enters the cloud, when it ends its turn within the cloud, or if it uses a [Seek](content:playing-the-game/seek) or [Interact](content:playing-the-game/interact) action on the cloud. A creature currently [fascinated](content:conditions/fascinated) by _hypnotize_ doesn't attempt new saves.\n\n**Success** The target is unaffected.\n\n**Failure** The target is fascinated by the cloud.\n\n**Critical Failure** The target is fascinated by the cloud. While it remains fascinated, it can't use reactions.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 120, area: { type: AreaShape.Sphere, radius: 10 } }),
+      effects: [Actions.select({ range: 120, area: { type: AreaShape.Sphere, radius: 10 } })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -367,7 +367,7 @@ export const Levitate = Abilities.defineAbility('spell/levitate', {
       description:
         '**Range** touch\n\n**Target** 1 unattended object or willing creature\n\n**Duration** 5 minutes\n\nYou defy gravity and levitate the target 5 feet off the ground. You can [Sustain](content:playing-the-game/sustain) the spell to move the target up or down 10 feet. A creature floating in the air from _levitate_ takes a –2 circumstance penalty to attack rolls. A floating creature can spend an [Interact](content:playing-the-game/interact) action to stabilize itself and negate this penalty for the remainder of its turn. If the target is adjacent to a fixed object or terrain of suitable stability, it can move across the surface by climbing (if the surface is vertical, like a wall) or crawling (if the surface is horizontal, such as a ceiling). The GM determines which surfaces can be climbed or crawled across.',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -386,7 +386,7 @@ export const LightningBolt = Abilities.defineAbility('spell/lightning-bolt', {
       description:
         '**Area** 120-foot line\n\n**Defense** [basic](content:playing-the-game/basic-saving-throws) [Reflex](characteristic:reflex)\n\nA bolt of lightning strikes outward from your hand, dealing 4d12 electricity damage with a basic Reflex save.\n\n**Heightened (+1)** The damage increases by 1d12.',
       class: ActionClass.Action,
-      targeting: Actions.select({ area: { type: AreaShape.Line, length: 120, width: 5 } }),
+      effects: [Actions.select({ area: { type: AreaShape.Line, length: 120, width: 5 } })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -405,7 +405,7 @@ export const Locate = Abilities.defineAbility('spell/locate', {
       description:
         "**Cast** 10 minutes\n\n**Range** 500 feet\n\n**Target** 1 specific object or type of object\n\n**Duration** sustained\n\nYou learn the direction to the target (if you picked a specific object, such as “my mother's sword”) or the nearest target (if you picked a type of object, such as “swords”). If the target is a specific object, you must have observed it directly with your own senses. If it's a type of object, you still need to have an accurate mental image of the type of object. If there's lead or running water between you and the target, this spell can't locate the object. This means you might find a type of object farther away if the nearest one is behind lead or running water.\n\n**Heightened (5th)** You can target a specific creature or ancestry instead of an object, but you must have met or seen up close the creature or ancestry you want to target.",
       class: ActionClass.Activity,
-      targeting: Actions.select({ range: 500 }),
+      effects: [Actions.select({ range: 500 })],
     }),
   ],
 })
@@ -422,7 +422,7 @@ export const MadMonkeys = Abilities.defineAbility('spell/mad-monkeys', {
       description:
         "**Range** 30 feet\n\n**Area** 5-foot burst\n\n**Duration** sustained up to 1 minute\n\nMagical monkey spirits fill the area as they pile and climb on top of one another. Because the monkeys are magical spirits, they can't be attacked or hurt. Casting calm or a similar effect over the monkeys makes them docile, causing them to cease making mischief for the duration of _mad monkeys_.\n\nChoose the kind of mischief your monkeys make when you Cast the Spell. They produce the effect listed for that mischief when you Cast the Spell and the first time each round when you [Sustain](content:playing-the-game/sustain) the spell. The first time each round when you Sustain the spell, you can move the area of the monkeys by 5 feet.\n\n- **Flagrant Burglary** The monkeys try to [Steal](content:skills/steal) any one item from one creature in the area. Use your [spell DC](characteristic:spell-dc) – 10 as the monkeys' [Thievery](characteristic:skill/thievery) modifier. Their attempt relies more on distraction than subtlety, so the victim knows what item the monkeys were trying to take and whether it was taken. Getting a stolen item from the monkeys— even for the caster—requires Stealing it from them or [Disarming](content:skills/disarm) them, using your spell DC. When the spell ends, any stolen items fall to the ground in any square of the spell's area you choose.\n- **Raucous Din** The monkeys screech loudly, potentially deafening creatures in the spell's area. Each creature in the spell's area must attempt a [Fortitude](characteristic:fortitude) save.\n\n**Critical Success** The creature is unaffected and is temporarily immune for 10 minutes.\n\n**Success** The creature is unaffected.\n\n**Failure** The creature is [deafened](content:conditions/deafened) for 1 round.\n\n**Critical Failure** The creature is deafened for 1 minute.\n- **Tumultuous Gymnastics** The monkeys jump and climb all over creatures in the spell's area, interfering with complex movements. Each creature in the spell's area must attempt a [Reflex](characteristic:reflex) save.\n\n**Critical Success** The creature is unaffected and is temporarily immune for 10 minutes.\n\n**Success** The creature is unaffected.\n\n**Failure** For 1 round, the creature must succeed at a DC 5 flat check whenever it attempts a [manipulate](content:traits/manipulate) action. If it fails this check, the action is disrupted.\n\n**Critical Failure** As failure, but the monkeys cling to the creature tenaciously, and the effect lasts until the spell ends, even if the creature leaves the spell's area.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30, area: { type: AreaShape.Sphere, radius: 5 } }),
+      effects: [Actions.select({ range: 30, area: { type: AreaShape.Sphere, radius: 5 } })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -441,7 +441,7 @@ export const MindReading = Abilities.defineAbility('spell/mind-reading', {
       description:
         "**Range** 30 feet\n\n**Target** 1 creature\n\n**Defense** Will\n\n**Duration** 1 round or sustained up to 1 minute\n\nWith a cursory mental touch, you attempt to read the target's mind. It must attempt a [Will save](characteristic:will). The target then becomes temporarily immune to your _mind reading_ for 1 hour.\n\n**Critical Success** The target perceives vague surface thoughts from you when you Cast the Spell.\n\n**Success** You find out whether the target's [Intelligence modifier](characteristic:intelligence) is higher than, equal to, or lower than yours.\n\n**Failure** You perceive vague surface thoughts from the target when you Cast the Spell, and you find out whether its Intelligence is higher than, equal to, or lower than yours.\n\n**Critical Failure** As failure, and for the duration of the spell, you can [Sustain](content:playing-the-game/sustain) the spell to detect the target's surface thoughts again. The target doesn't receive any additional saves.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -478,7 +478,7 @@ export const Paralyze = Abilities.defineAbility('spell/paralyze', {
       description:
         "**Range** 30 feet\n\n**Target** 1 creature\n\n**Defense** Will\n\n**Duration** varies\n\nYou block the target's motor impulses before they can leave its mind, freezing target in place. The target must attempt a [Will save](characteristic:will).\n\n**Critical Success** The target is unaffected.\n\n**Success** The target is [stunned 1](content:conditions/stunned).\n\n**Failure** The target is [paralyzed](content:conditions/paralyzed) for 1 round.\n\n**Critical Failure** The target is paralyzed for 4 rounds. At the end of each of its turns, it can attempt a new Will save to reduce the remaining duration by 1 round, or end it entirely on a critical success.\n\n**Heightened (7th)** You can target up to 10 creatures.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -497,7 +497,7 @@ export const RingOfTruth = Abilities.defineAbility('spell/ring-of-truth', {
       description:
         '**Range** 30 feet\n\n**Area** 20-foot burst\n\n**Defense** Will\n\n**Duration** 10 minutes\n\nYou designate an area in which lies are revealed. Creatures in the area also take a –2 status penalty to [Deception](characteristic:skill/deception) checks. Each time a creature in the area speaks a true statement, the soft ring of a bell sounds in the area. Creatures are aware of the magic; therefore, they can avoid answering questions to which they would normally respond with a lie, or they can be evasive as long as they remain within the boundaries of the truth. If a creature is in the area when the spell is cast or later enters the area, that creature attempts a [Will save](characteristic:will). It uses the results of this initial save if it leaves and reenters the area.\n\n**Critical Success** The target is so convincing that the bell rings even if they lie.\n\n**Success** If the target lies and succeeds at their Deception check against all targets, the bell still rings.\n\n**Failure** The bell accurately sees through their deception and will never ring if they lie.',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30, area: { type: AreaShape.Sphere, radius: 20 } }),
+      effects: [Actions.select({ range: 30, area: { type: AreaShape.Sphere, radius: 20 } })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -534,7 +534,7 @@ export const Slow = Abilities.defineAbility('spell/slow', {
       description:
         '**Range** 30 feet\n\n**Target** 1 creature\n\n**Defense** [Fortitude](characteristic:fortitude)\n\n**Duration** varies\n\nYou dilate the flow of time around the target, slowing its actions.\n\n**Critical Success** The target is unaffected.\n\n**Success** The target is [slowed 1](content:conditions/slowed) for 1 round.\n\n**Failure** The target is slowed 1 for 1 minute.\n\n**Critical Failure** The target is slowed 2 for 1 minute.\n\n**Heightened (6th)** You can target up to 10 creatures.',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -571,7 +571,7 @@ export const VampiricFeast = Abilities.defineAbility('spell/vampiric-feast', {
       description:
         '**Range** touch\n\n**Target** 1 living creature\n\n**Defense** [basic](content:playing-the-game/basic-saving-throws) [Fortitude](characteristic:fortitude)\n\nYour touch leeches the lifeblood out of a target to empower yourself. You deal 6d6 void damage to the target. You gain temporary [Hit Points](characteristic:hit-points) equal to half the void damage the target takes (after applying resistances and the like). You lose any remaining temporary Hit Points after 1 minute.\n\n**Heightened (+1)** The damage increases by 2d6.',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -590,7 +590,7 @@ export const VeilOfPrivacy = Abilities.defineAbility('spell/veil-of-privacy', {
       description:
         "**Cast** 10 minutes\n\n**Range** touch\n\n**Target** 1 creature or object\n\n**Duration** 8 hours\n\nYou erect protective wards that make the target difficult to detect via magic. _Veil of privacy_ attempts to [counteract](content:playing-the-game/counteracting) all [detection](content:traits/detection), [revelation](content:traits/revelation), and [scrying](content:traits/scrying) effects used against the target or the target's gear throughout the duration, counting cantrips as 1st-rank spells for this purpose. Successfully counteracting a spell that targets an area or multiple targets negates the effects for only _veil of privacy's_ target.",
       class: ActionClass.Activity,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
 })

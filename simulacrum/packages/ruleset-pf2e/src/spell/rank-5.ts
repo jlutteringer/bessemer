@@ -18,7 +18,7 @@ export const Banishment = Abilities.defineAbility('spell/banishment', {
       description:
         "**Range** 30 feet\n\n**Target** 1 creature that isn't on its home plane\n\n**Defense** Will\n\nYou send the target back to its home plane. The target must attempt a [Will save](characteristic:will). You can spend an extra action while Casting this Spell and add a cost to the spell to give the creature a –2 circumstance penalty to its save. The cost must be a specially gathered object that is anathema to the creature. This spell fails if you aren't on your home plane when you cast it.\n\n**Critical Success** The target resists being banished and you are [stunned 1](content:conditions/stunned).\n\n**Success** The target resists being banished.\n\n**Failure** The target is banished.\n\n**Critical Failure** The target is banished and can't return by any means to the plane it's banished from for 1 week.\n\n**Heightened (9th)** You can target up to 10 creatures. The extra cost affects targets to which it is anathema.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -36,7 +36,7 @@ export const BreathOfLife = Abilities.defineAbility('spell/breath-of-life', {
       description:
         "**Trigger** A living creature within range would die\n\n**Range** 60 feet\n\n**Target** the triggering creature\n\nYour blessing revives a creature at the moment of its death. You prevent the target from [dying](content:conditions/dying) and restore 5d8 [Hit Points](characteristic:hit-points) to the target. You can't use breath of life if the triggering effect was a [death](content:traits/death) effect or an effect that leaves no remains, such as _disintegrate_.\n\n**Heightened (+2)** The healing increases by 1d8.",
       class: ActionClass.Reaction,
-      targeting: Actions.select({ range: 60 }),
+      effects: [Actions.select({ range: 60 })],
     }),
   ],
   costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
@@ -72,7 +72,7 @@ export const DivineImmolation = Abilities.defineAbility('spell/divine-immolation
       description:
         '**Range** 120 feet\n\n**Area** 20-foot burst\n\n**Defense** [Reflex](characteristic:reflex)\n\nDivine flames scour creatures within the area. Creatures take 6d6 fire damage and 2d6 [persistent fire damage](content:conditions/persistent-damage). The divine power within the flames scorches the spirit as well; a creature takes spirit damage instead of fire damage from divine immolation if that would be more detrimental to the creature (as determined by the GM).\n\n**Critical Success** The creature is unaffected.\n\n**Success** The creature takes half damage and no persistent damage.\n\n**Failure** The creature takes full damage and persistent damage.\n\n**Critical Failure** The creature takes double damage and double persistent damage.\n\n**Heightened (+1)** The damage increases by 1d6 and persistent damage increases by 1d6.',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 120, area: { type: AreaShape.Sphere, radius: 20 } }),
+      effects: [Actions.select({ range: 120, area: { type: AreaShape.Sphere, radius: 20 } })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -90,7 +90,7 @@ export const DreamingPotential = Abilities.defineAbility('spell/dreaming-potenti
       description:
         "**Cast** 10 minutes\n\n**Range** touch\n\n**Target** 1 willing sleeping creature\n\n**Duration** 8 hours\n\nYou draw the target into a lucid dream where it can explore the endless possibilities of its own potential within the everchanging backdrop of its dreamscape. If it sleeps the full 8 hours uninterrupted, when it wakes, it counts as having spent a day of downtime [retraining](content:playing-the-game/retraining), though it can't use dreaming potential for any retraining that would require either an instructor or specialized knowledge it can't access within the dream.",
       class: ActionClass.Activity,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
 })
@@ -126,7 +126,7 @@ export const FalseVision = Abilities.defineAbility('spell/false-vision', {
       description:
         "**Cast** 10 minutes\n\n**Range** touch\n\n**Area** 100-foot burst\n\n**Duration** until your next daily preparations\n\nYou create a false image that fools any attempts to scry on an area. Any [scrying](content:traits/scrying) spell sees, hears, smells, and otherwise detects whatever you wish within the area, rather than what is actually in the area. You can [Sustain](content:playing-the-game/sustain) the spell each round to change the illusion as you desire, including playing out a complex scene. If the scrying spell is of a higher rank than _false vision_, the scryer can attempt a [Perception](characteristic:perception) check to disbelieve the illusion, though even if they're successful, they can't learn what's truly going on in the area.",
       class: ActionClass.Activity,
-      targeting: Actions.select({ area: { type: AreaShape.Sphere, radius: 100 } }),
+      effects: [Actions.select({ area: { type: AreaShape.Sphere, radius: 100 } })],
     }),
   ],
 })
@@ -144,7 +144,7 @@ export const Hallucination = Abilities.defineAbility('spell/hallucination', {
       description:
         "**Range** 30 feet\n\n**Target** 1 creature\n\n**Duration** 1 hour\n\nThe target consistently detects one thing as another, can't detect something that's there, or detects something that's not there, though it doesn't alter their beliefs. You choose which of these effects applies, and you determine the specifics of the hallucination. For example, you could make the target see all elves as humans, be unable to detect the presence of their brother, see their beloved good luck charm on their person even when it isn't, or see a tower in the center of town.\n\nThe target can attempt an initial [Will save](characteristic:will), with effects below. They also receive a Will save to disbelieve the hallucination every time they [Seek](content:playing-the-game/seek) or directly interact with the hallucination. For example, the target could attempt to disbelieve the hallucination each time they interacted with an elf, bumped into their brother accidentally, tried to check their charm, or studied the tower. The target can attempt to disbelieve with a large circumstance bonus in situations determined by the GM, such as if the target attempted to climb the nonexistent tower.\n\n**Critical Success** The creature is unaffected.\n\n**Success** The creature perceives what you chose until it disbelieves, but it knows what the hallucination is.\n\n**Failure** The creature perceives what you chose until it disbelieves.\n\n**Critical Failure** The creature perceives what you chose until it disbelieves, and it trusts its false senses, taking a –4 circumstance penalty to saves to disbelieve.\n\n**Heightened (6th)** Choose to either target up to 10 creatures or change the spell's duration to until your next daily preparations.\n\n**Heightened (8th)** Choose to either target any number of creatures or change the spell's duration to unlimited.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -180,7 +180,7 @@ export const IllusoryScene = Abilities.defineAbility('spell/illusory-scene', {
       description:
         "**Cast** 10 minutes\n\n**Range** 500 feet\n\n**Area** 30-foot burst\n\n**Duration** 1 hour\n\nYou craft an imaginary scene that includes up to 10 discrete creatures or objects of various sizes, all of which must be within the spell's area. These elements generate appropriate sounds and smells, and they feel right to the touch. Elements of an illusory scene are incapable of speech. Unlike with the illusory creature spell, creatures in your scene lack combat abilities and statistics. Your scene doesn't include changes to the environment around it, though you can place your scene within the illusory environment of a _mirage_ spell.\n\nWhen you create the scene, you can choose to have it be static or follow a program. Though a static scene is stationary, it includes basic natural movement. For example, wind blowing on an illusory piece of paper would rustle it. A program can be up to 1 minute long and repeats when finished. For instance, you could create a scene of two orcs fighting each other, and the fight would go the same way for each repetition. If you create a loop, the two fighters end up in the same place at the start of the scene and at the end of it, but you can smooth the program so it's hard to tell when the loop ends and begins. Anyone observing the scene for more than a few minutes almost always notices it looping. You're unable to alter the program after you create the illusion.\n\nAny creature that touches any part of the image or uses the [Seek](content:playing-the-game/seek) action to examine it can attempt to disbelieve your illusion. If they interact with a portion of the illusion, they disbelieve only that portion. They disbelieve the entire scene only on a critical success.\n\n**Heightened (6th)** Creatures or objects in your scene can speak. You must speak the specific lines for each actor when creating your program. The spell disguises your voice for each actor.\n\n**Heightened (8th)** As the 6th-rank version, and the duration is unlimited.",
       class: ActionClass.Activity,
-      targeting: Actions.select({ range: 500, area: { type: AreaShape.Sphere, radius: 30 } }),
+      effects: [Actions.select({ range: 500, area: { type: AreaShape.Sphere, radius: 30 } })],
     }),
   ],
 })
@@ -198,7 +198,7 @@ export const ImpalingSpike = Abilities.defineAbility('spell/impaling-spike', {
       description:
         "**Range** 30 feet\n\n**Target** 1 creature\n\n**Defense** [Reflex](characteristic:reflex)\n\n**Duration** 1 minute\n\nYou conjure a spike that thrusts up from the earth beneath a target creature, potentially impaling it. The spike is made of cold iron and deals 8d6 piercing damage. The target must attempt a Reflex save.\n\n**Critical Success** The target dodges the spike and is unaffected.\n\n**Success** The target is struck by the spike and takes half damage.\n\n**Failure** The target is impaled through a leg or another non-vital body part. The creature takes full damage and, if it's standing on solid ground, becomes [immobilized](content:conditions/immobilized). It can attempt to [Escape](content:playing-the-game/escape) (the DC is your [spell DC](characteristic:spell-dc)). While it remains impaled, it takes damage from any weakness to cold iron it has at the end of each of its turns.\n\n**Critical Failure** As failure, but the creature is impaled through a vital organ or its center of mass, taking double damage, and it is [off-guard](content:conditions/off-guard) as long as it's impaled.\n\n**Heightened (+1)** The damage increases by 2d6.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -217,7 +217,7 @@ export const InvokeSpirits = Abilities.defineAbility('spell/invoke-spirits', {
       description:
         "**Range** 120 feet\n\n**Area** 10-foot burst\n\n**Defense** Will\n\n**Duration** sustained up to 1 minute\n\nRagged apparitions of the dead rise to stalk the living. They deal 2d4 mental damage and 2d4 void damage to each living creature in the area, with a basic [Will save](characteristic:will). Additionally, creatures that critically fail the save are [frightened 2](content:conditions/frightened) and are [fleeing](content:conditions/fleeing) for 1 round.\n\nOn subsequent rounds, the first time you [Sustain](content:playing-the-game/sustain) the spell each round, you can move the area up to 30 feet within the range of the spell. Living creatures in the new area must attempt saves with the same effects as above, except that critically failing doesn't make them flee.\n\n**Heightened (+2)** The mental damage and void damage each increase by 1d4.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 120, area: { type: AreaShape.Sphere, radius: 10 } }),
+      effects: [Actions.select({ range: 120, area: { type: AreaShape.Sphere, radius: 10 } })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -254,7 +254,7 @@ export const MarinersCurse = Abilities.defineAbility('spell/mariners-curse', {
       description:
         "**Range** touch\n\n**Target** 1 creature\n\n**Defense** Will\n\nYou afflict the target with the curse of the roiling, unforgiving sea. The target must attempt a [Will save](characteristic:will).\n\n**Critical Success** The target is unaffected.\n\n**Success** The target becomes [sickened 1](content:conditions/sickened). Reducing its sickened condition to 0 ends the curse.\n\n**Failure** The target becomes sickened 1 and can't reduce its sickened condition below 1 while the curse remains. The curse can be lifted by 4th-rank [_cleanse affliction_](ability:spell/cleanse-affliction) or similar magic. Whenever the target is sickened and on the water at least a mile from shore, it is also [slowed 1](content:conditions/slowed).\n\n**Critical Failure** As failure, but the target becomes sickened 2.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -273,7 +273,7 @@ export const MindProbe = Abilities.defineAbility('spell/mind-probe', {
       description:
         "**Cast** 1 minute\n\n**Range** 30 feet\n\n**Target** 1 creature\n\n**Defense** Will\n\n**Duration** sustained up to 1 minute\n\nYou cast your thoughts through a creature's mind, sifting for information. You access the target's memories and knowledge unless it fends you off with a [Will save](characteristic:will).\n\n**Success** The target is unaffected.\n\n**Failure** Each round of the spell's duration, you can [Sustain](content:playing-the-game/sustain) the spell to ask a different question and attempt to uncover the answer. For each question, the target can attempt a [Deception](characteristic:skill/deception) check against your [spell DC](characteristic:spell-dc); if the target succeeds, you don't learn the answer, and on a critical success, the target gives you a false answer that you believe is truthful. Once you've asked the target a given question, asking it again, even with a separate casting of _mind probe_, produces the same result.\n\n**Critical Failure** As failure, and the target takes a –4 circumstance penalty to Deception checks against your questions",
       class: ActionClass.Activity,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })
@@ -290,7 +290,7 @@ export const MoonFrenzy = Abilities.defineAbility('spell/moon-frenzy', {
       description:
         "**Range** 30 feet\n\n**Target** up to 5 willing creatures\n\n**Duration** 1 minute\n\nA feral aspect overcomes the targets, filling them with strength and ferocity. Targets gain 5 temporary [Hit Points](characteristic:hit-points), a +10-foot status bonus to their Speeds, and weakness 5 to silver. They also grow vicious fangs and claws, which are [unarmed](content:traits/unarmed) attacks. The fangs deal 2d8 piercing damage; the claws deal 2d6 slashing damage and have the [agile](content:traits/agile) and [finesse](content:traits/finesse) traits. The targets use their highest weapon or unarmed attack proficiency with these attacks, and if they have weapon specialization or greater weapon specialization, they add this damage as well. On a critical hit with one of these unarmed attacks, the creature struck takes 1d4 [persistent bleed damage](content:conditions/persistent-damage).\n\nThe targets can't use [concentrate](content:traits/concentrate) actions unless those actions also have the rage trait, with the exception of [Seek](content:playing-the-game/seek). A creature can attempt to end the spell's effect on itself by using a single action, which has the rage trait, to attempt a [Will save](characteristic:will) against your [spell DC](characteristic:spell-dc); on a success, it ends the spell's effect on itself.\n\nIf a target is in the light of a full moon, it also grows by one size if it were Medium or smaller. This increases the [reach](content:traits/reach) of a Medium or Tiny creature by 5 feet.\n\n**Heightened (6th)** The temporary Hit Points increase to 10, the silver weakness to 10, and the damage dealt by the attacks to three dice.\n\n**Heightened (10th)** The temporary Hit Points increase to 20, the silver weakness to 20, and the damage dealt by the attacks to four dice.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30, count: 5 }),
+      effects: [Actions.select({ range: 30, count: 5 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -395,7 +395,7 @@ export const Slither = Abilities.defineAbility('spell/slither', {
       description:
         "**Range** 120 feet\n\n**Area** 20-foot burst\n\n**Defense** [Reflex](characteristic:reflex)\n\n**Duration** 1 minute\n\nA mass of snakes made of shadow rise up to capture creatures in the area. Each creature in the area when you Cast the Spell takes 3d6 piercing damage and 1d6 [persistent poison damage](content:conditions/persistent-damage) from a biting snake, and it's [grabbed](content:conditions/grabbed) or [restrained](content:conditions/restrained) depending on its Reflex save. A creature that ends its turn in the area must also attempt this save, even if it's already grabbed or restrained by the snakes. You can Dismiss the spell.\n\n**Success** The creature is unaffected.\n\n**Failure** The creature takes full damage and is grabbed by a snake. The snakes' [Escape](content:playing-the-game/escape) DC is equal to your [spell DC](characteristic:spell-dc). A creature can attack a snake to release the creature. A snake's [AC](characteristic:armor-class) is equal to your spell DC, and it's destroyed if it takes 12 or more damage at once. New snakes continually regrow as long as the spell lasts, so destroying snakes doesn't prevent slither from capturing more creatures.\n\n**Critical Failure** As failure, but the creature takes double damage and is restrained by a snake.\n\n**Heightened (+2)** The persistent poison damage increases by 1d6 and snake HP increases by 6.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 120, area: { type: AreaShape.Sphere, radius: 20 } }),
+      effects: [Actions.select({ range: 120, area: { type: AreaShape.Sphere, radius: 20 } })],
     }),
   ],
   costs: [{ cost: 3, resource: ActionEconomy.Actions }],
@@ -449,7 +449,7 @@ export const SubconsciousSuggestion = Abilities.defineAbility('spell/subconsciou
       description:
         "**Range** 30 feet\n\n**Target** 1 creature\n\n**Defense** Will\n\n**Duration** varies\n\nYou implant a subconscious suggestion deep within the target's mind for them to follow when a trigger you specify occurs (as described on page 303). You suggest a course of action to the target. Your directive must be phrased in such a way as to seem like a logical course of action to the target, and it can't be self-destructive or obviously against the target's self-interest. The target must attempt a [Will save](characteristic:will).\n\n**Critical Success** The target is unaffected and knows you tried to control it.\n\n**Success** The target is unaffected and thinks you were talking to them normally, not casting a spell on them.\n\n**Failure** The suggestion remains in the target's subconscious until the next time you prepare. If the trigger occurs before then, the target immediately follows your suggestion. The effect has a duration of 1 minute, or until the target has completed a finite suggestion or the suggestion becomes self-destructive or has other obvious negative effects.\n\n**Critical Failure** As failure, but the duration is 1 hour.\n\n**Heightened (9th)** You can target up to 10 creatures.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -570,7 +570,7 @@ export const SynapticPulse = Abilities.defineAbility('spell/synaptic-pulse', {
       description:
         '**Area** 30-foot emanation\n\n**Defense** Will\n\n**Duration** 1 round\n\nYou emit a pulsating mental blast that penetrates the minds of all enemies in the area. Each enemy in the area must attempt a [Will save](characteristic:will).\n\n**Critical Success** The creature is unaffected.\n\n**Success** The creature is [stunned 1](content:conditions/stunned).\n\n**Failure** The creature is stunned 2.\n\n**Critical Failure** The creature is stunned for 1 round.',
       class: ActionClass.Action,
-      targeting: Actions.select({ area: { type: AreaShape.Sphere, radius: 30 } }),
+      effects: [Actions.select({ area: { type: AreaShape.Sphere, radius: 30 } })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -589,7 +589,7 @@ export const TelekineticHaul = Abilities.defineAbility('spell/telekinetic-haul',
       description:
         '**Range** 120 feet\n\n**Target** 1 unattended object of up to 80 Bulk with no dimension longer than 20 feet\n\n**Duration** sustained up to 1 minute\n\nYou move the target up to 20 feet, potentially suspending it in midair. When you [Sustain](content:playing-the-game/sustain) the spell, you can do so again, or you can shift your telekinetic focus to a different eligible target within range, moving it instead.',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 120 }),
+      effects: [Actions.select({ range: 120 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -608,7 +608,7 @@ export const ToxicCloud = Abilities.defineAbility('spell/toxic-cloud', {
       description:
         '**Range** 120 feet\n\n**Area** 20-foot burst\n\n**Defense** [basic](content:playing-the-game/basic-saving-throws) [Fortitude](characteristic:fortitude)\n\n**Duration** 1 minute\n\nYou conjure a poisonous fog. This functions as [_mist_](ability:spell/mist), except the area moves 10 feet away from you each round. A breathing creature that starts its turn in the area takes 6d8 poison damage with a basic Fortitude save. You can Dismiss the spell.\n\n**Heightened (+1)** The damage increases by 1d8.',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 120, area: { type: AreaShape.Sphere, radius: 20 } }),
+      effects: [Actions.select({ range: 120, area: { type: AreaShape.Sphere, radius: 20 } })],
     }),
   ],
   costs: [{ cost: 3, resource: ActionEconomy.Actions }],
@@ -627,7 +627,7 @@ export const Truespeech = Abilities.defineAbility('spell/truespeech', {
       description:
         "**Range** touch\n\n**Target** 1 creature\n\n**Duration** 1 hour\n\nThe target can understand all words regardless of language and also speak the languages of other creatures. When in a mixed group of creatures, each time the target speaks, it can choose a creature and speak in a language that creature understands, even if the target doesn't know what language that is.\n\n**Heightened (7th)** The duration is 8 hours.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -699,7 +699,7 @@ export const WaveOfDespair = Abilities.defineAbility('spell/wave-of-despair', {
       description:
         "**Area** 30-foot cone\n\n**Defense** Will\n\n**Duration** 1 or more rounds\n\nYou inflict despair on creatures in the area. The effects for each creature are determined by its [Will save](characteristic:will).\n\n**Critical Success** The creature is unaffected.\n\n**Success** For 1 round, the creature can't use reactions and must attempt another save at the start of its turn; on a failure, it is [slowed 1](content:conditions/slowed) for that turn as it sobs uncontrollably.\n\n**Failure** As success, but the duration is 1 minute.\n\n**Critical Failure** As failure, and the creature is automatically slowed 1 for 1 minute.\n\n**Heightened (7th)** The area increases to a 60-foot cone.",
       class: ActionClass.Action,
-      targeting: Actions.select({ area: { type: AreaShape.Cone, length: 30 } }),
+      effects: [Actions.select({ area: { type: AreaShape.Cone, length: 30 } })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],

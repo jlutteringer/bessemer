@@ -118,25 +118,28 @@ test('Channel Smite', () => {
     actions: [
       Actions.action({
         class: ActionClass.Action,
-        targeting: Actions.select({
-          effects: [
-            Actions.withAttack(
-              { tags: [[HealSpell, HarmSpell]] },
-              [
-                Actions.useAttack(
-                  { tags: [Melee, Weapon] },
-                  {
-                    outcomes: {
-                      success: [Actions.damage(AttackDamage, AttackDamageType)],
-                      criticalSuccess: [Actions.damage(Actions.double(AttackDamage), AttackDamageType)],
-                    },
-                  }
-                ),
-              ],
-              { expend: true }
-            ),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: Actions.AttackRange,
+            effects: [
+              Actions.withAttack(
+                { tags: [[HealSpell, HarmSpell]] },
+                [
+                  Actions.useAttack(
+                    { tags: [Melee, Weapon] },
+                    {
+                      outcomes: {
+                        success: [Actions.damage(AttackDamage, AttackDamageType)],
+                        criticalSuccess: [Actions.damage(Actions.double(AttackDamage), AttackDamageType)],
+                      },
+                    }
+                  ),
+                ],
+                { expend: true }
+              ),
+            ],
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
@@ -164,17 +167,15 @@ test('Barreling Charge', () => {
       Actions.action({
         class: ActionClass.Action,
         tags: [Flourish],
-        targeting: [
+        effects: [
+          Actions.on(ActionRole.Self, [
+            Actions.move(MovementType.Stride, Pf2e.Speed.variable),
+            Actions.descriptive(
+              "During this Stride you can try to move through enemies' spaces. Roll one Athletics check and compare it to the Fortitude DC of each enemy whose space you try to enter: on a success you move through its space, on a failure your movement ends before you enter it."
+            ),
+          ]),
           Actions.select({
-            from: ActionRole.Self,
-            effects: [
-              Actions.move(MovementType.Stride, Pf2e.Speed.variable),
-              Actions.descriptive(
-                "During this Stride you can try to move through enemies' spaces. Roll one Athletics check and compare it to the Fortitude DC of each enemy whose space you try to enter: on a success you move through its space, on a failure your movement ends before you enter it."
-              ),
-            ],
-          }),
-          Actions.select({
+            range: Actions.AttackRange,
             targets: [ActionRelation.Enemy],
             effects: [Actions.choose([{ effects: [Actions.useAttack({ tags: [Melee, Weapon] })] }], { optional: true })],
           }),
@@ -208,7 +209,7 @@ test('Halfling Luck', () => {
         class: ActionClass.Free,
         tags: [Fortune],
         trigger: { event: TriggerEvent.FailsTest, tests: [SkillCheck, SavingThrow] },
-        targeting: Actions.select({ from: ActionRole.Self, effects: [Actions.reroll()] }),
+        effects: [Actions.on(ActionRole.Self, [Actions.reroll()])],
       }),
     ],
   })
@@ -237,14 +238,13 @@ test('Shield Block', () => {
           damageTypes: [Bludgeoning, Piercing, Slashing],
           requirement: 'Your shield is raised.',
         },
-        targeting: Actions.select({
-          from: ActionRole.Self,
-          effects: [
+        effects: [
+          Actions.on(ActionRole.Self, [
             Actions.descriptive(
               'Your shield prevents you from taking an amount of damage up to its Hardness. You and the shield each take any remaining damage, possibly breaking or destroying the shield.'
             ),
-          ],
-        }),
+          ]),
+        ],
       }),
     ],
     costs: [{ cost: 1, resource: Pf2eActionEconomy.Reactions }],
@@ -271,9 +271,8 @@ test('Quickened Casting', () => {
       Actions.action({
         class: ActionClass.Free,
         tags: [Concentrate, Metamagic],
-        targeting: Actions.select({
-          from: ActionRole.Self,
-          effects: [
+        effects: [
+          Actions.on(ActionRole.Self, [
             Actions.condition('Quickened Casting', {
               duration: ActionDurations.endsOn({ event: TriggerEvent.UsesAction }),
               triggers: [
@@ -281,15 +280,16 @@ test('Quickened Casting', () => {
                   event: TriggerEvent.UsesAction,
                   source: { tags: [[Cantrip, Spell]] },
                   requirement: 'If it is not a cantrip, it is at least 2 ranks lower than your highest-rank spell slot.',
-                  targeting: Actions.select({
-                    from: ActionRole.Self,
-                    effects: [Actions.setCost(Pf2eActionEconomy.Actions, NumericExpressions.max([1, NumericExpressions.sum([ActionCost, -1])]))],
-                  }),
+                  effects: [
+                    Actions.on(ActionRole.Self, [
+                      Actions.setCost(Pf2eActionEconomy.Actions, NumericExpressions.max([1, NumericExpressions.sum([ActionCost, -1])])),
+                    ]),
+                  ],
                 }),
               ],
             }),
-          ],
-        }),
+          ]),
+        ],
       }),
     ],
   })
@@ -320,22 +320,24 @@ test('Spiritual Guardian', () => {
       Actions.action({
         class: ActionClass.Action,
         tags: [Concentrate, Manipulate, Sanctified, SpiritTrait],
-        targeting: Actions.conjure({
-          creature: SpiritualGuardian,
-          range: 120,
-          duration: [
-            ActionDurations.minutes(1),
-            ActionDurations.upkeep(
-              Actions.action({
-                name: 'Sustain',
-                class: ActionClass.Action,
-                costs: [{ cost: 1, resource: Pf2eActionEconomy.Actions }],
-                targeting: Actions.select({ from: ActionRole.Bearer, effects: SpiritualGuardianCommand }),
-              })
-            ),
-          ],
-          onCreate: SpiritualGuardianCommand,
-        }),
+        effects: [
+          Actions.conjure({
+            creature: SpiritualGuardian,
+            range: 120,
+            duration: [
+              ActionDurations.minutes(1),
+              ActionDurations.upkeep(
+                Actions.action({
+                  name: 'Sustain',
+                  class: ActionClass.Action,
+                  costs: [{ cost: 1, resource: Pf2eActionEconomy.Actions }],
+                  effects: [Actions.on(ActionRole.Bearer, SpiritualGuardianCommand)],
+                })
+              ),
+            ],
+            onCreate: SpiritualGuardianCommand,
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
@@ -382,42 +384,43 @@ test('Floating Flame', () => {
       Actions.action({
         class: ActionClass.Action,
         tags: [Concentrate, FireTrait, Manipulate],
-        targeting: Actions.zone({
-          name: 'Floating Flame',
-          range: 30,
-          area: { type: AreaShape.Cube, size: 5 },
-          duration: [
-            ActionDurations.minutes(1),
-            ActionDurations.upkeep(
-              Actions.action({
-                name: 'Sustain',
-                class: ActionClass.Action,
-                costs: [{ cost: 1, resource: Pf2eActionEconomy.Actions }],
-                targeting: Actions.select({
-                  from: ActionRole.Bearer,
+        effects: [
+          Actions.zone({
+            name: 'Floating Flame',
+            range: 30,
+            area: { type: AreaShape.Cube, size: 5 },
+            duration: [
+              ActionDurations.minutes(1),
+              ActionDurations.upkeep(
+                Actions.action({
+                  name: 'Sustain',
+                  class: ActionClass.Action,
+                  costs: [{ cost: 1, resource: Pf2eActionEconomy.Actions }],
                   effects: [
-                    Actions.move(MovementType.Move, 10),
-                    Actions.descriptive(
-                      'Each creature whose space it shared during its flight takes the same damage with the same save; roll the damage once each time you Sustain. A creature can take damage from Floating Flame only once per round.'
-                    ),
+                    Actions.on(ActionRole.Bearer, [
+                      Actions.move(MovementType.Move, 10),
+                      Actions.descriptive(
+                        'Each creature whose space it shared during its flight takes the same damage with the same save; roll the damage once each time you Sustain. A creature can take damage from Floating Flame only once per round.'
+                      ),
+                    ]),
                   ],
-                }),
-              })
-            ),
-          ],
-          immediateEffects: [
-            Actions.test({
-              offense: Pf2e.SpellDC,
-              defense: Pf2e.Reflex,
-              defenderRolls: true,
-              outcomes: {
-                criticalSuccess: [Actions.damage(Actions.double(TestDamage), Fire)],
-                success: [Actions.damage(Actions.amount({ dice: RandomExpressions.dice(3, 6) }), Fire)],
-                failure: [Actions.damage(Actions.half(TestDamage), Fire)],
-              },
-            }),
-          ],
-        }),
+                })
+              ),
+            ],
+            immediateEffects: [
+              Actions.test({
+                offense: Pf2e.SpellDC,
+                defense: Pf2e.Reflex,
+                defenderRolls: true,
+                outcomes: {
+                  criticalSuccess: [Actions.damage(Actions.double(TestDamage), Fire)],
+                  success: [Actions.damage(Actions.amount({ dice: RandomExpressions.dice(3, 6) }), Fire)],
+                  failure: [Actions.damage(Actions.half(TestDamage), Fire)],
+                },
+              }),
+            ],
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
@@ -471,11 +474,13 @@ test('Heal', () => {
         class: ActionClass.Action,
         tags: [Healing, Manipulate, VitalityTrait],
         costs: [{ cost: 1, resource: Pf2eActionEconomy.Actions }],
-        targeting: Actions.select({
-          range: TouchRange,
-          filter: [Living],
-          effects: [Actions.gainResource(HitPoints, Actions.amount({ dice: RandomExpressions.dice(1, 8) }))],
-        }),
+        effects: [
+          Actions.select({
+            range: TouchRange,
+            filter: [Living],
+            effects: [Actions.gainResource(HitPoints, Actions.amount({ dice: RandomExpressions.dice(1, 8) }))],
+          }),
+        ],
       }),
       Actions.attack({
         name: '2 actions (damage)',
@@ -498,43 +503,47 @@ test('Heal', () => {
         class: ActionClass.Action,
         tags: [Healing, Manipulate, VitalityTrait, Concentrate],
         costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
-        targeting: Actions.select({
-          range: 30,
-          filter: [Living],
-          effects: [Actions.gainResource(HitPoints, Actions.amount({ dice: RandomExpressions.dice(1, 8), bonus: 8 }))],
-        }),
+        effects: [
+          Actions.select({
+            range: 30,
+            filter: [Living],
+            effects: [Actions.gainResource(HitPoints, Actions.amount({ dice: RandomExpressions.dice(1, 8), bonus: 8 }))],
+          }),
+        ],
       }),
       Actions.action({
         name: '3 actions',
         class: ActionClass.Action,
         tags: [Healing, Manipulate, VitalityTrait, Concentrate],
         costs: [{ cost: 3, resource: Pf2eActionEconomy.Actions }],
-        targeting: Actions.select({
-          from: ActionRole.Self,
-          area: { type: AreaShape.Sphere, radius: 30 },
-          effects: [
-            Actions.when(
-              Actions.hasTag(Undead),
-              [
-                Actions.test({
-                  offense: Pf2e.SpellDC,
-                  defense: Pf2e.Fortitude,
-                  defenderRolls: true,
-                  outcomes: {
-                    criticalSuccess: [Actions.damage(Actions.double(TestDamage), Vitality)],
-                    success: [Actions.damage(Actions.amount({ dice: RandomExpressions.dice(1, 8) }), Vitality)],
-                    failure: [Actions.damage(Actions.half(TestDamage), Vitality)],
-                  },
-                }),
-              ],
-              {
-                otherwise: [
-                  Actions.when(Actions.hasTag(Living), [Actions.gainResource(HitPoints, Actions.amount({ dice: RandomExpressions.dice(1, 8) }))]),
+        effects: [
+          Actions.select({
+            from: ActionRole.Self,
+            area: { type: AreaShape.Sphere, radius: 30 },
+            effects: [
+              Actions.when(
+                Actions.hasTag(Undead),
+                [
+                  Actions.test({
+                    offense: Pf2e.SpellDC,
+                    defense: Pf2e.Fortitude,
+                    defenderRolls: true,
+                    outcomes: {
+                      criticalSuccess: [Actions.damage(Actions.double(TestDamage), Vitality)],
+                      success: [Actions.damage(Actions.amount({ dice: RandomExpressions.dice(1, 8) }), Vitality)],
+                      failure: [Actions.damage(Actions.half(TestDamage), Vitality)],
+                    },
+                  }),
                 ],
-              }
-            ),
-          ],
-        }),
+                {
+                  otherwise: [
+                    Actions.when(Actions.hasTag(Living), [Actions.gainResource(HitPoints, Actions.amount({ dice: RandomExpressions.dice(1, 8) }))]),
+                  ],
+                }
+              ),
+            ],
+          }),
+        ],
       }),
     ],
   })
@@ -590,21 +599,23 @@ test('Blazing Bolt', () => {
         class: ActionClass.Action,
         tags: [AttackTrait, Concentrate, FireTrait, Manipulate],
         costs: [{ cost: count, resource: Pf2eActionEconomy.Actions }],
-        targeting: Actions.select({
-          range: 60,
-          count,
-          effects: [
-            Actions.test({
-              offense: Pf2e.SpellAttack,
-              defense: Pf2e.ArmorClass,
-              outcomes: {
-                criticalSuccess: [Actions.damage(Actions.double(TestDamage), Fire)],
-                success: [Actions.damage(Actions.amount({ dice: RandomExpressions.dice(count === 1 ? 2 : 4, 6) }), Fire)],
-              },
-            }),
-            Actions.descriptive("Each ray increases your multiple attack penalty, but not until after all of this spell's attack rolls."),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: 60,
+            count,
+            effects: [
+              Actions.test({
+                offense: Pf2e.SpellAttack,
+                defense: Pf2e.ArmorClass,
+                outcomes: {
+                  criticalSuccess: [Actions.damage(Actions.double(TestDamage), Fire)],
+                  success: [Actions.damage(Actions.amount({ dice: RandomExpressions.dice(count === 1 ? 2 : 4, 6) }), Fire)],
+                },
+              }),
+              Actions.descriptive("Each ray increases your multiple attack penalty, but not until after all of this spell's attack rolls."),
+            ],
+          }),
+        ],
       })
     ),
   })
@@ -646,19 +657,22 @@ test('Swipe', () => {
       Actions.action({
         class: ActionClass.Action,
         tags: [Flourish],
-        targeting: Actions.select({
-          count: 2,
-          targets: [ActionRelation.Enemy],
-          effects: [
-            Actions.descriptive(
-              "The targets must be adjacent to each other. Roll the attack once and compare it to each target's AC, and roll damage once for every target you hit."
-            ),
-            Actions.useAttack({ tags: [Melee, Weapon] }),
-            Actions.descriptive(
-              'Swipe counts as two attacks for your multiple attack penalty. With a sweep weapon, its modifier applies to all your Swipe attacks.'
-            ),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: Actions.AttackRange,
+            count: 2,
+            targets: [ActionRelation.Enemy],
+            effects: [
+              Actions.descriptive(
+                "The targets must be adjacent to each other. Roll the attack once and compare it to each target's AC, and roll damage once for every target you hit."
+              ),
+              Actions.useAttack({ tags: [Melee, Weapon] }),
+              Actions.descriptive(
+                'Swipe counts as two attacks for your multiple attack penalty. With a sweep weapon, its modifier applies to all your Swipe attacks.'
+              ),
+            ],
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
@@ -687,15 +701,18 @@ test('Double Slice', () => {
       Actions.action({
         class: ActionClass.Action,
         requirement: 'You are wielding two melee weapons, each in a different hand.',
-        targeting: Actions.select({
-          effects: [
-            Actions.useAttack({ tags: [Melee, Weapon] }),
-            Actions.useAttack({ tags: [Melee, Weapon] }),
-            Actions.descriptive(
-              'Use a different weapon for each Strike, both at your current multiple attack penalty; the second takes a –2 penalty unless its weapon is agile. If both hit, combine their damage (precision damage only once) and apply resistances and weaknesses once. This counts as two attacks for your multiple attack penalty.'
-            ),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: Actions.AttackRange,
+            effects: [
+              Actions.useAttack({ tags: [Melee, Weapon] }),
+              Actions.useAttack({ tags: [Melee, Weapon] }),
+              Actions.descriptive(
+                'Use a different weapon for each Strike, both at your current multiple attack penalty; the second takes a –2 penalty unless its weapon is agile. If both hit, combine their damage (precision damage only once) and apply resistances and weaknesses once. This counts as two attacks for your multiple attack penalty.'
+              ),
+            ],
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
@@ -728,14 +745,13 @@ test('Counterspell', () => {
           source: { tags: [Spell] },
           requirement: 'You have the triggering spell prepared and can see its manifestations.',
         },
-        targeting: Actions.select({
-          from: ActionRole.Self,
-          effects: [
+        effects: [
+          Actions.on(ActionRole.Self, [
             Actions.descriptive(
               'Expend your prepared copy of the triggering spell, losing the slot as if you had cast it. Then attempt to counteract the triggering spell; if you succeed, it has no effect.'
             ),
-          ],
-        }),
+          ]),
+        ],
       }),
     ],
     costs: [{ cost: 1, resource: Pf2eActionEconomy.Reactions }],
@@ -773,9 +789,8 @@ test('Recognize Spell', () => {
           source: { tags: [Spell] },
           requirement: "You are aware of the casting and don't have the spell prepared or in your repertoire.",
         },
-        targeting: Actions.select({
-          from: ActionRole.Self,
-          effects: [
+        effects: [
+          Actions.on(ActionRole.Self, [
             Actions.descriptive(
               "The GM rolls the check for the spell's tradition (Arcana, Nature, Occultism or Religion) in secret. Trained in it, a common spell of 2nd rank or lower (4th expert, 6th master, 10th legendary) can't do worse than success; untrained, it can't do better than failure."
             ),
@@ -791,8 +806,8 @@ test('Recognize Spell', () => {
                 criticalFailure: [Actions.descriptive("You misidentify the spell as another spell entirely, of the GM's choice.")],
               },
             }),
-          ],
-        }),
+          ]),
+        ],
       }),
     ],
     costs: [{ cost: 1, resource: Pf2eActionEconomy.Reactions }],
@@ -826,9 +841,8 @@ test('Lingering Composition', () => {
         class: ActionClass.Free,
         tags: [Concentrate, Spellshape],
         costs: [{ cost: 1, resource: FocusPoints }],
-        targeting: Actions.select({
-          from: ActionRole.Self,
-          effects: [
+        effects: [
+          Actions.on(ActionRole.Self, [
             Actions.condition('Lingering Composition', {
               duration: ActionDurations.endsOn({ event: TriggerEvent.UsesAction }),
               triggers: [
@@ -836,9 +850,8 @@ test('Lingering Composition', () => {
                   event: TriggerEvent.UsesAction,
                   source: { tags: [Cantrip, Composition] },
                   requirement: 'The composition has a duration of 1 round.',
-                  targeting: Actions.select({
-                    from: ActionRole.Self,
-                    effects: [
+                  effects: [
+                    Actions.on(ActionRole.Self, [
                       Actions.descriptive(
                         'The DC is usually a standard-difficulty DC of a level equal to the highest-level target of your composition.'
                       ),
@@ -853,13 +866,13 @@ test('Lingering Composition', () => {
                           ],
                         },
                       }),
-                    ],
-                  }),
+                    ]),
+                  ],
                 }),
               ],
             }),
-          ],
-        }),
+          ]),
+        ],
       }),
     ],
   })
@@ -891,24 +904,26 @@ test('Command', () => {
       Actions.action({
         class: ActionClass.Action,
         tags: [Auditory, Concentrate, Linguistic, Manipulate, Mental],
-        targeting: Actions.select({
-          range: 30,
-          effects: [
-            Actions.descriptive(
-              "Command the target to approach you, run away (as if fleeing), release what it's holding, drop prone, or stand in place. It can't Delay or take any reactions until it has obeyed."
-            ),
-            Actions.test({
-              offense: Pf2e.SpellDC,
-              defense: Pf2e.Will,
-              defenderRolls: true,
-              outcomes: {
-                failure: [Actions.descriptive('The target is unaffected.')],
-                success: [Actions.descriptive('The target must spend the first action on its next turn to obey your command.')],
-                criticalSuccess: [Actions.descriptive('The target must use all its actions on its next turn to obey your command.')],
-              },
-            }),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: 30,
+            effects: [
+              Actions.descriptive(
+                "Command the target to approach you, run away (as if fleeing), release what it's holding, drop prone, or stand in place. It can't Delay or take any reactions until it has obeyed."
+              ),
+              Actions.test({
+                offense: Pf2e.SpellDC,
+                defense: Pf2e.Will,
+                defenderRolls: true,
+                outcomes: {
+                  failure: [Actions.descriptive('The target is unaffected.')],
+                  success: [Actions.descriptive('The target must spend the first action on its next turn to obey your command.')],
+                  criticalSuccess: [Actions.descriptive('The target must use all its actions on its next turn to obey your command.')],
+                },
+              }),
+            ],
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
@@ -944,40 +959,44 @@ test('Grease', () => {
         name: 'Area',
         class: ActionClass.Action,
         tags: [Concentrate, Manipulate],
-        targeting: Actions.zone({
-          name: 'Grease',
-          range: 30,
-          area: { type: AreaShape.Cube, size: 10 },
-          duration: ActionDurations.minutes(1),
-          immediateEffects: [
-            Actions.descriptive('Any 4 contiguous 5-foot squares. A creature can use Acrobatics instead of its Reflex save.'),
-            Actions.test({
-              offense: Pf2e.SpellDC,
-              defenderRolls: true,
-              defense: Pf2e.Reflex,
-              outcomes: { success: [Actions.condition(Prone)] },
-            }),
-          ],
-          ongoingEffects: [
-            Actions.descriptive(
-              "A creature that uses an action to move onto the grease must attempt a Reflex save or an Acrobatics check to Balance. A creature that Steps or Crawls doesn't."
-            ),
-          ],
-        }),
+        effects: [
+          Actions.zone({
+            name: 'Grease',
+            range: 30,
+            area: { type: AreaShape.Cube, size: 10 },
+            duration: ActionDurations.minutes(1),
+            immediateEffects: [
+              Actions.descriptive('Any 4 contiguous 5-foot squares. A creature can use Acrobatics instead of its Reflex save.'),
+              Actions.test({
+                offense: Pf2e.SpellDC,
+                defenderRolls: true,
+                defense: Pf2e.Reflex,
+                outcomes: { success: [Actions.condition(Prone)] },
+              }),
+            ],
+            ongoingEffects: [
+              Actions.descriptive(
+                "A creature that uses an action to move onto the grease must attempt a Reflex save or an Acrobatics check to Balance. A creature that Steps or Crawls doesn't."
+              ),
+            ],
+          }),
+        ],
       }),
       Actions.action({
         name: 'Object',
         class: ActionClass.Action,
         tags: [Concentrate, Manipulate],
-        targeting: Actions.select({
-          range: 30,
-          types: [TargetType.Object],
-          effects: [
-            Actions.descriptive(
-              "It must be 1 Bulk or less, and lasts 1 minute. Unattended: anyone trying to pick it up must succeed at an Acrobatics check or Reflex save against your spell DC. Attended: the creature that has it attempts an Acrobatics check or Reflex save; on a failure it takes a –2 circumstance penalty to checks using the object, and on a critical failure it releases the object into an adjacent square of the GM's choice. Worn: the wearer gains a +2 circumstance bonus to Fortitude saves against being grappled."
-            ),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: 30,
+            types: [TargetType.Object],
+            effects: [
+              Actions.descriptive(
+                "It must be 1 Bulk or less, and lasts 1 minute. Unattended: anyone trying to pick it up must succeed at an Acrobatics check or Reflex save against your spell DC. Attended: the creature that has it attempts an Acrobatics check or Reflex save; on a failure it takes a –2 circumstance penalty to checks using the object, and on a critical failure it releases the object into an adjacent square of the GM's choice. Worn: the wearer gains a +2 circumstance bonus to Fortitude saves against being grappled."
+              ),
+            ],
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
@@ -1017,26 +1036,26 @@ test('Banishment', () => {
         tags: [Concentrate, Incapacitation, Manipulate],
         costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
         requirement: "The target isn't on its home plane, and you are on yours.",
-        targeting: Actions.select({
-          range: 30,
-          effects: [
-            Actions.test({
-              offense: Pf2e.SpellDC,
-              defense: Pf2e.Will,
-              defenderRolls: true,
-              outcomes: {
-                criticalFailure: [
-                  Actions.select({ from: ActionRole.Self, effects: [Actions.condition(Stunned, { duration: ActionDurations.rounds(1) })] }),
-                ],
-                failure: [Actions.descriptive('The target resists being banished.')],
-                success: [Actions.descriptive('The target is banished.')],
-                criticalSuccess: [
-                  Actions.descriptive("The target is banished and can't return by any means to the plane it's banished from for 1 week."),
-                ],
-              },
-            }),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: 30,
+            effects: [
+              Actions.test({
+                offense: Pf2e.SpellDC,
+                defense: Pf2e.Will,
+                defenderRolls: true,
+                outcomes: {
+                  criticalFailure: [Actions.on(ActionRole.Self, [Actions.condition(Stunned, { duration: ActionDurations.rounds(1) })])],
+                  failure: [Actions.descriptive('The target resists being banished.')],
+                  success: [Actions.descriptive('The target is banished.')],
+                  criticalSuccess: [
+                    Actions.descriptive("The target is banished and can't return by any means to the plane it's banished from for 1 week."),
+                  ],
+                },
+              }),
+            ],
+          }),
+        ],
       }),
       Actions.action({
         name: 'With anathema',
@@ -1044,27 +1063,27 @@ test('Banishment', () => {
         tags: [Concentrate, Incapacitation, Manipulate],
         costs: [{ cost: 3, resource: Pf2eActionEconomy.Actions }],
         requirement: "The target isn't on its home plane, and you are on yours. A specially gathered object that is anathema to the target.",
-        targeting: Actions.select({
-          range: 30,
-          effects: [
-            Actions.descriptive('The target takes a –2 circumstance penalty to its save.'),
-            Actions.test({
-              offense: Pf2e.SpellDC,
-              defense: Pf2e.Will,
-              defenderRolls: true,
-              outcomes: {
-                criticalFailure: [
-                  Actions.select({ from: ActionRole.Self, effects: [Actions.condition(Stunned, { duration: ActionDurations.rounds(1) })] }),
-                ],
-                failure: [Actions.descriptive('The target resists being banished.')],
-                success: [Actions.descriptive('The target is banished.')],
-                criticalSuccess: [
-                  Actions.descriptive("The target is banished and can't return by any means to the plane it's banished from for 1 week."),
-                ],
-              },
-            }),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: 30,
+            effects: [
+              Actions.descriptive('The target takes a –2 circumstance penalty to its save.'),
+              Actions.test({
+                offense: Pf2e.SpellDC,
+                defense: Pf2e.Will,
+                defenderRolls: true,
+                outcomes: {
+                  criticalFailure: [Actions.on(ActionRole.Self, [Actions.condition(Stunned, { duration: ActionDurations.rounds(1) })])],
+                  failure: [Actions.descriptive('The target resists being banished.')],
+                  success: [Actions.descriptive('The target is banished.')],
+                  criticalSuccess: [
+                    Actions.descriptive("The target is banished and can't return by any means to the plane it's banished from for 1 week."),
+                  ],
+                },
+              }),
+            ],
+          }),
+        ],
       }),
     ],
   })
@@ -1103,25 +1122,27 @@ test('Battle Medicine', () => {
         class: ActionClass.Action,
         tags: [Healing, Manipulate],
         requirement: "You're holding or wearing a healer's toolkit.",
-        targeting: Actions.select({
-          range: 5,
-          targets: [ActionRelation.Origin, ActionRelation.Ally],
-          effects: [
-            Actions.descriptive(
-              "The DC is Treat Wounds' (DC 15, or a higher DC with the proficiency for it, which adds HP). This doesn't remove the wounded condition."
-            ),
-            Actions.test({
-              offense: Pf2e.Medicine,
-              defense: Pf2e.ClassDC,
-              outcomes: {
-                criticalSuccess: [Actions.gainResource(HitPoints, Actions.amount({ dice: RandomExpressions.dice(4, 8) }))],
-                success: [Actions.gainResource(HitPoints, Actions.amount({ dice: RandomExpressions.dice(2, 8) }))],
-                criticalFailure: [Actions.damage(Actions.amount({ dice: RandomExpressions.dice(1, 8) }))],
-              },
-            }),
-            Actions.descriptive("The target is immune to your Battle Medicine for 1 day. This doesn't count as Treat Wounds."),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: 5,
+            targets: [ActionRelation.Origin, ActionRelation.Ally],
+            effects: [
+              Actions.descriptive(
+                "The DC is Treat Wounds' (DC 15, or a higher DC with the proficiency for it, which adds HP). This doesn't remove the wounded condition."
+              ),
+              Actions.test({
+                offense: Pf2e.Medicine,
+                defense: Pf2e.ClassDC,
+                outcomes: {
+                  criticalSuccess: [Actions.gainResource(HitPoints, Actions.amount({ dice: RandomExpressions.dice(4, 8) }))],
+                  success: [Actions.gainResource(HitPoints, Actions.amount({ dice: RandomExpressions.dice(2, 8) }))],
+                  criticalFailure: [Actions.damage(Actions.amount({ dice: RandomExpressions.dice(1, 8) }))],
+                },
+              }),
+              Actions.descriptive("The target is immune to your Battle Medicine for 1 day. This doesn't count as Treat Wounds."),
+            ],
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 1, resource: Pf2eActionEconomy.Actions }],
@@ -1156,9 +1177,8 @@ test('Blood Vendetta', () => {
         tags: [Curse],
         trigger: { event: TriggerEvent.TakesDamage, damageTypes: [Piercing, Slashing, Bleed], requirement: 'You can bleed.' },
         costs: [{ cost: 1, resource: Pf2eActionEconomy.Reactions }],
-        targeting: Actions.select({
-          from: ActionRole.Object,
-          effects: [
+        effects: [
+          Actions.on(ActionRole.Object, [
             Actions.test({
               offense: Pf2e.SpellDC,
               defense: Pf2e.Will,
@@ -1183,8 +1203,8 @@ test('Blood Vendetta', () => {
                 ],
               },
             }),
-          ],
-        }),
+          ]),
+        ],
       }),
     ],
   })
@@ -1225,35 +1245,35 @@ test('Spirit Link', () => {
       Actions.action({
         class: ActionClass.Action,
         tags: [Concentrate, Healing, Manipulate, SpiritTrait],
-        targeting: Actions.select({
-          range: 30,
-          effects: [
-            Actions.descriptive(
-              'The target must be willing. If it is below maximum Hit Points, it regains 2 Hit Points (or up to its maximum, if that is fewer), and you lose as many. Nothing increases what it regains or decreases what you lose, and temporary Hit Points are ignored.'
-            ),
-            Actions.condition('Spirit Link', {
-              duration: ActionDurations.minutes(10),
-              effects: [
-                CharacterEffects.descriptive(
-                  "It works even if you or the target is undead. While it lasts, you gain no benefit from regeneration or fast healing. You can Dismiss it, and it ends if you're ever at 0 Hit Points."
-                ),
-              ],
-              triggers: [
-                Actions.trigger({
-                  event: TriggerEvent.TurnStart,
-                  subject: ActionRole.Self,
-                  targeting: Actions.select({
+        effects: [
+          Actions.select({
+            range: 30,
+            effects: [
+              Actions.descriptive(
+                'The target must be willing. If it is below maximum Hit Points, it regains 2 Hit Points (or up to its maximum, if that is fewer), and you lose as many. Nothing increases what it regains or decreases what you lose, and temporary Hit Points are ignored.'
+              ),
+              Actions.condition('Spirit Link', {
+                duration: ActionDurations.minutes(10),
+                effects: [
+                  CharacterEffects.descriptive(
+                    "It works even if you or the target is undead. While it lasts, you gain no benefit from regeneration or fast healing. You can Dismiss it, and it ends if you're ever at 0 Hit Points."
+                  ),
+                ],
+                triggers: [
+                  Actions.trigger({
+                    event: TriggerEvent.TurnStart,
+                    subject: ActionRole.Self,
                     effects: [
                       Actions.descriptive(
                         'If the affected creature is below maximum Hit Points, it regains 2 Hit Points (or up to its maximum), and you lose as many.'
                       ),
                     ],
                   }),
-                }),
-              ],
-            }),
-          ],
-        }),
+                ],
+              }),
+            ],
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
@@ -1290,9 +1310,8 @@ test('Untamed Shift', () => {
           { cost: 1, resource: Pf2eActionEconomy.Actions },
           { cost: 1, resource: FocusPoints },
         ],
-        targeting: Actions.select({
-          from: ActionRole.Self,
-          effects: [
+        effects: [
+          Actions.on(ActionRole.Self, [
             Actions.descriptive('Choose one effect that matches an untamed order feat you have. It lasts 1 minute.'),
             Actions.choose([
               {
@@ -1307,8 +1326,8 @@ test('Untamed Shift', () => {
               { label: 'Elemental Shape', effects: [Actions.descriptive('You gain resistance 5 to critical hits and precision damage.')] },
               { label: 'Plant Shape', effects: [Actions.descriptive('Your reach increases to 10 feet (15 feet with a reach weapon).')] },
             ]),
-          ],
-        }),
+          ]),
+        ],
       }),
       Actions.action({
         class: ActionClass.Action,
@@ -1317,9 +1336,8 @@ test('Untamed Shift', () => {
           { cost: 2, resource: Pf2eActionEconomy.Actions },
           { cost: 1, resource: FocusPoints },
         ],
-        targeting: Actions.select({
-          from: ActionRole.Self,
-          effects: [
+        effects: [
+          Actions.on(ActionRole.Self, [
             Actions.descriptive('Choose one effect that matches an untamed order feat you have. It lasts 1 minute.'),
             Actions.choose([
               {
@@ -1335,8 +1353,8 @@ test('Untamed Shift', () => {
               { label: 'Plant Shape', effects: [Actions.descriptive('Your reach increases to 10 feet (15 feet with a reach weapon).')] },
               { label: 'Soaring Shape', effects: [Actions.descriptive('You grow wings and gain a fly Speed of 30 feet.')] },
             ]),
-          ],
-        }),
+          ]),
+        ],
       }),
     ],
   })
@@ -1374,24 +1392,26 @@ test('Summon Animal', () => {
       Actions.action({
         class: ActionClass.Action,
         tags: [Concentrate, Manipulate, Summon],
-        targeting: Actions.conjure({
-          creature: Creatures.buildCreatureRecord({
-            name: 'Summoned Animal',
-            tags: [Animal],
-            effects: [
-              CharacterEffects.descriptive(
-                'Any creature with the animal trait of level –1 (heightened: 1 at 2nd rank, 2 at 3rd, 3 at 4th, 5 at 5th, 7 at 6th, 9 at 7th, 11 at 8th, 13 at 9th, 15 at 10th). It fights for you.'
+        effects: [
+          Actions.conjure({
+            creature: Creatures.buildCreatureRecord({
+              name: 'Summoned Animal',
+              tags: [Animal],
+              effects: [
+                CharacterEffects.descriptive(
+                  'Any creature with the animal trait of level –1 (heightened: 1 at 2nd rank, 2 at 3rd, 3 at 4th, 5 at 5th, 7 at 6th, 9 at 7th, 11 at 8th, 13 at 9th, 15 at 10th). It fights for you.'
+                ),
+              ],
+            }),
+            range: 30,
+            duration: [
+              ActionDurations.minutes(1),
+              ActionDurations.upkeep(
+                Actions.action({ name: 'Sustain', class: ActionClass.Action, costs: [{ cost: 1, resource: Pf2eActionEconomy.Actions }], effects: [] })
               ),
             ],
           }),
-          range: 30,
-          duration: [
-            ActionDurations.minutes(1),
-            ActionDurations.upkeep(
-              Actions.action({ name: 'Sustain', class: ActionClass.Action, costs: [{ cost: 1, resource: Pf2eActionEconomy.Actions }], targeting: [] })
-            ),
-          ],
-        }),
+        ],
       }),
     ],
     costs: [{ cost: 3, resource: Pf2eActionEconomy.Actions }],

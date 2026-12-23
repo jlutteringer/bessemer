@@ -53,7 +53,7 @@ export const Confusion = Abilities.defineAbility('spell/confusion', {
       description:
         "**Range** 30 feet\n\n**Target** 1 creature\n\n**Defense** Will\n\n**Duration** 1 minute\n\nYou befuddle your target with strange impulses, causing it to act randomly. The effects are determined by the target's [Will save](characteristic:will). You can Dismiss the spell.\n\n**Critical Success** The target is unaffected.\n\n**Success** The target babbles incoherently and is [stunned 1](content:conditions/stunned).\n\n**Failure** The target is [confused](content:conditions/confused) for 1 minute. It can attempt a new save at the end of each of its turns to end the confusion.\n\n**Critical Failure** The target is confused for 1 minute, with no save to end early.\n\n**Heightened (8th)** You can target up to 10 creatures.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -89,7 +89,7 @@ export const DetectScrying = Abilities.defineAbility('spell/detect-scrying', {
       description:
         '**Area** 30-foot emanation\n\n**Duration** 1 hour\n\nBy reading trace auras, you detect the presence of [scrying](content:traits/scrying) effects in the area. If _detect scrying_ is higher rank than a scrying effect, you gain a glimpse of the scrying creature and learn its approximate distance and direction.\n\n**Heightened (6th)** The duration is until your next daily preparations.',
       class: ActionClass.Action,
-      targeting: Actions.select({ area: { type: AreaShape.Sphere, radius: 30 } }),
+      effects: [Actions.select({ area: { type: AreaShape.Sphere, radius: 30 } })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -142,7 +142,7 @@ export const DivineWrath = Abilities.defineAbility('spell/divine-wrath', {
       description:
         "**Range** 120 feet\n\n**Area** 20-foot burst\n\n**Defense** [Fortitude](characteristic:fortitude)\n\nYou channel the fury of divinity against your foes. You deal 4d10 spirit damage to enemies in the area, depending on their Fortitude save.\n\n**Critical Success** The creature is unaffected.\n\n**Success** The creature takes half damage.\n\n**Failure** The creature takes full damage and is [sickened](content:conditions/sickened) 1.\n\n**Critical Failure** The creature takes full damage and is sickened 2; while it's sickened, it's also [slowed](content:conditions/slowed) 1.\n\n**Heightened (+1)** The damage increases by 1d10.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 120, area: { type: AreaShape.Sphere, radius: 20 } }),
+      effects: [Actions.select({ range: 120, area: { type: AreaShape.Sphere, radius: 20 } })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -197,7 +197,7 @@ export const Fly = Abilities.defineAbility('spell/fly', {
       description:
         '**Range** touch\n\n**Target** 1 creature\n\n**Duration** 5 minutes\n\nThe target can soar through the air, gaining a fly [Speed](characteristic:speed) equal to its Speed or 20 feet, whichever is greater.\n\n**Heightened (7th)** The duration increases to 1 hour.',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -232,7 +232,7 @@ export const HydraulicTorrent = Abilities.defineAbility('spell/hydraulic-torrent
       description:
         '**Area** 60-foot line\n\n**Defense** [Fortitude](characteristic:fortitude)\n\nA swirling torrent of water manifests along a straight line, battering creatures and unattended objects in its path and possibly [pushing](content:playing-the-game/forced-movement) them away from you. The torrent deals 8d6 bludgeoning damage. Each creature in the area must attempt a basic Fortitude save; unattended objects automatically fail. Creatures and objects that fail are also knocked back 5 feet (10 feet on a critical failure).\n\n**Heightened (+1)** The damage increases by 2d6.',
       class: ActionClass.Action,
-      targeting: Actions.select({ area: { type: AreaShape.Line, length: 60, width: 5 } }),
+      effects: [Actions.select({ area: { type: AreaShape.Line, length: 60, width: 5 } })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -268,7 +268,7 @@ export const Mirage = Abilities.defineAbility('spell/mirage', {
       description:
         "**Cast** 10 minutes\n\n**Range** 500 feet\n\n**Area** 50-foot burst\n\n**Duration** until your next daily preparations\n\nYou create an illusion that causes natural terrain to look, sound, feel, and smell like a different kind of terrain. This doesn't disguise any structures or creatures in the area.\n\nAny creature that touches the illusion or uses the [Seek](content:playing-the-game/seek) action to examine it can attempt to disbelieve your illusion.\n\n**Heightened (5th)** Your image can also disguise structures or create illusory structures (but still doesn't disguise creatures).",
       class: ActionClass.Activity,
-      targeting: Actions.select({ range: 500, area: { type: AreaShape.Sphere, radius: 50 } }),
+      effects: [Actions.select({ range: 500, area: { type: AreaShape.Sphere, radius: 50 } })],
     }),
   ],
 })
@@ -286,7 +286,7 @@ export const MountainResilience = Abilities.defineAbility('spell/mountain-resili
       description:
         "**Range** touch\n\n**Target** 1 creature\n\n**Duration** 20 minutes\n\nThe target's skin hardens like the stone of a mountain face. It gains resistance 5 to physical damage, except adamantine. Each time the target is hit by a bludgeoning, piercing, or slashing attack, _mountain resilience's_ duration decreases by 1 minute.\n\n**Heightened (6th)** The resistance increases to 10.\n\n**Heightened (8th)** The resistance increases to 15.\n\n**Heightened (10th)** The resistance increases to 20.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -322,7 +322,7 @@ export const OutcastsCurse = Abilities.defineAbility('spell/outcasts-curse', {
       description:
         '**Range** touch\n\n**Target** 1 creature\n\n**Defense** Will\n\nYou afflict the target with a curse that makes its presence abrasive and off-putting. The target must attempt a [Will save](characteristic:will).\n\n**Critical Success** The target is unaffected.\n\n**Success** For 10 minutes, the target must roll twice and use the worse result whenever attempting a [Deception](characteristic:skill/deception), [Diplomacy](characteristic:skill/diplomacy), [Intimidation](characteristic:skill/intimidation), or [Performance](characteristic:skill/performance) check, and creatures they encounter have an initial attitude toward them of one step worse (for instance, [unfriendly](content:conditions/unfriendly) instead of [indifferent](content:conditions/indifferent)).\n\n**Failure** As success, but the effect is permanent.\n\n**Critical Failure** As failure, and creatures that the target encounters have an initial attitude toward them of two steps worse.',
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -341,7 +341,7 @@ export const PeacefulBubble = Abilities.defineAbility('spell/peaceful-bubble', {
       description:
         "**Cast** 10 minutes\n\n**Range** touch\n\n**Area** 100-foot burst\n\n**Duration** 24 hours\n\nAn opaque shell of drifting, iridescent runes covers the area, creating a bubble. You can choose to make the burst smaller, in 10-foot increments. The runes don't block travel, but those inside the bubble can't perceive those outside it and vice versa. [Detection](content:traits/detection) and [scrying](content:traits/scrying) effects are likewise blocked.\n\nCreatures sleeping within the bubble are immune to dreams sent by spells. Those sleeping 8 hours reduce their [doomed](content:conditions/doomed) condition by 2 instead of 1.",
       class: ActionClass.Activity,
-      targeting: Actions.select({ area: { type: AreaShape.Sphere, radius: 100 } }),
+      effects: [Actions.select({ area: { type: AreaShape.Sphere, radius: 100 } })],
     }),
   ],
 })
@@ -359,7 +359,7 @@ export const PlanarTether = Abilities.defineAbility('spell/planar-tether', {
       description:
         "**Range** 30 feet\n\n**Target** 1 creature\n\n**Defense** Will\n\n**Duration** varies\n\nYou stitch the target to its current plane. While the target is affected by _planar tether_, the spell attempts to [counteract](content:playing-the-game/counteracting) any [teleportation](content:traits/teleportation) effect that would move the target, or any effect that would transport it to a different plane. _Planar tether's_ duration is determined by the target's [Will save](characteristic:will).\n\n**Critical Success** The target is unaffected.\n\n**Success** The duration is 1 minute.\n\n**Failure** The duration is 10 minutes.\n\n**Critical Failure** The duration is 1 hour.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -394,7 +394,7 @@ export const RewriteMemory = Abilities.defineAbility('spell/rewrite-memory', {
       description:
         "**Range** 30 feet\n\n**Target** 1 creature\n\n**Defense** Will\n\n**Duration** unlimited\n\nYou alter the target's memories by erasing a memory, enhancing a memory's clarity, altering a memory, or adding a false memory. The target can attempt a [Will save](characteristic:will) to resist the spell.\n\n**Critical Success** The target is unaffected and realizes you tried to alter its memory.\n\n**Success** The target is unaffected but thinks your spell was something harmless instead of _rewrite memory_, unless it identifies the spell.\n\n**Failure** During the first 5 minutes of the spell's duration, you can [Sustain](content:playing-the-game/sustain) the spell to modify a memory once each round. When you do, you imagine up to 6 seconds of memory to modify, to a maximum of 5 continuous minutes of memory.\n\nAny memories you've altered remain changed as long as the spell is active. If the target moves out of range before the 5 minutes is up, you can't alter any further memories.\n\n**Heightened (6th)** You can Cast the Spell on a willing target to suppress all memory of a particular topic, detailed in 50 words or fewer. The effect is permanent, and it patches these omissions with an indistinct haze.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -431,7 +431,7 @@ export const Suggestion = Abilities.defineAbility('spell/suggestion', {
       description:
         "**Range** 30 feet\n\n**Target** 1 creature\n\n**Defense** Will\n\n**Duration** varies\n\nYour honeyed words are difficult for creatures to resist. You suggest a course of action to the target, which must be phrased in such a way as to seem like a logical course of action to the target and can't be self-destructive or obviously against the target's self-interest. The target must attempt a [Will save](characteristic:will).\n\n**Critical Success** The target is unaffected and knows you tried to control it using a spell.\n\n**Success** The target is unaffected.\n\n**Failure** The target immediately follows your suggestion. The spell has a duration of 1 minute, or until the target has completed a finite suggestion or the suggestion becomes self-destructive or has other obvious negative effects.\n\n**Critical Failure** As failure, but the base duration is 1 hour.\n\n**Heightened (8th)** You can target up to 10 creatures.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -450,7 +450,7 @@ export const TalkingCorpse = Abilities.defineAbility('spell/talking-corpse', {
       description:
         "**Cast** 10 minutes\n\n**Range** touch\n\n**Target** 1 corpse\n\n**Defense** Will\n\n**Duration** 10 minutes\n\nYou grant the target corpse a semblance of life, which it uses to speak the answers to three questions posed to it. This spell calls on the physical body's latent memories rather than summoning back the deceased's spirit, so the corpse must be mostly intact for the spell to function. The more damage the corpse has taken, the more inaccurate or patchwork its answers are, and it must have a throat and mouth to speak at all. If anyone has previously cast this spell on the corpse in the last week, the spell automatically fails. The corpse can attempt a [Will save](characteristic:will) to resist answering the questions using the statistics of the original creature at its time of death, with the following effects.\n\n**Critical Success** The target can lie or refuse to answer, and the target's spirit haunts you for 24 hours, bothering you and causing you to be unable to gain any rest for that time.\n\n**Success** The target can provide false information or refuse to answer your questions.\n\n**Failure** The target must answer truthfully, but its answers can be brief, cryptic, and repetitive. It can still mislead you or attempt to stall so that the spell's duration runs out before you can ask all your questions.\n\n**Critical Failure** As failure, but the target's answers are more direct and less repetitive, though still cryptic. It takes a –2 status penalty to [Deception](characteristic:skill/deception) checks to deceive or mislead you.",
       class: ActionClass.Activity,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
 })
@@ -504,7 +504,7 @@ export const UnfetteredMovement = Abilities.defineAbility('spell/unfettered-move
       description:
         "**Range** touch\n\n**Target** 1 creature touched\n\n**Duration** 10 minutes\n\nYou repel hindrances that would affect a creature. While under this spell's effect, the target ignores effects that would give them a circumstance penalty to [Speed](characteristic:speed). When they attempt to [Escape](content:playing-the-game/escape) an effect that has them [immobilized](content:conditions/immobilized), [grabbed](content:conditions/grabbed), or [restrained](content:conditions/restrained), they automatically succeed unless the effect is [magical](content:traits/magical) and of a higher rank than the _unfettered movement_ spell.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -523,7 +523,7 @@ export const VaporForm = Abilities.defineAbility('spell/vapor-form', {
       description:
         "**Range** touch\n\n**Target** 1 willing creature\n\n**Duration** 5 minutes\n\nThe target transforms into a vaporous state. In this state, the target is amorphous. It loses any item bonus to [AC](characteristic:armor-class) and all other effects and bonuses from armor, and it uses its proficiency modifier for unarmored defense. It gains resistance 8 to physical damage and is immune to precision damage. It can't cast spells, activate items, or use actions that have the attack or manipulate trait. It gains a fly [Speed](characteristic:speed) of 10 feet and can slip through tiny cracks. The target can Dismiss the spell.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 0 }),
+      effects: [Actions.select({ range: 0 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],
@@ -542,7 +542,7 @@ export const VisionOfDeath = Abilities.defineAbility('spell/vision-of-death', {
       description:
         "**Range** 120 feet\n\n**Target** 1 living creature\n\n**Defense** Will\n\nYou force the target to see a vision of its own death. It takes 8d6 mental damage with a [Will save](characteristic:will). If the target is reduced to 0 HP by this spell, its vision becomes reality and kills it instantly.\n\n**Critical Success** The target is unaffected.\n\n**Success** The target takes half damage and is [frightened 1](content:conditions/frightened).\n\n**Failure** The target takes full damage and is frightened 2.\n\n**Critical Failure** The target takes double damage, is frightened 4, and is [fleeing](content:conditions/fleeing) for as long as it's frightened.\n\n**Heightened (+1)** The damage increases by 2d6.",
       class: ActionClass.Action,
-      targeting: Actions.select({ range: 120 }),
+      effects: [Actions.select({ range: 120 })],
     }),
   ],
   costs: [{ cost: 2, resource: ActionEconomy.Actions }],

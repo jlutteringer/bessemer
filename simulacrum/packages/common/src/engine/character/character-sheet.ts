@@ -74,7 +74,7 @@ export const buildCharacterState = (character: CharacterRecord, progress: Charac
       const modifyActionEffects = CharacterEffects.filter(characterState.effects, CharacterEffects.ModifyActionEffect)
       characterState.actions = usable.flatMap((it) => it.ability.actions.map((action) => ({ ...action, ability: it.ability.id })))
       characterState.conditions = usable.reduce(
-        (found, it) => Actions.evaluateConditions(it.ability.actions, it.ability, modifyActionEffects, evaluator, found),
+        (found, it) => Actions.evaluateConditions(it.ability.actions, it.ability, modifyActionEffects, evaluator, ruleset, found),
         {}
       )
       return characterState
@@ -140,7 +140,7 @@ const evaluateCharacterAbilities = (character: CharacterSheet, evaluator: Expres
     const modified = Abilities.evaluateModifiers(ability, modifiers, evaluator)
     const value: AbilityValue = {
       ...modified.value,
-      actions: Actions.evaluateActions(modified.value.actions, modified.value, modifyActionEffects, evaluator),
+      actions: Actions.evaluateActions(modified.value.actions, modified.value, modifyActionEffects, evaluator, ruleset),
       activeModifiers: modified.activeModifiers,
       inactiveModifiers: modified.inactiveModifiers,
     }

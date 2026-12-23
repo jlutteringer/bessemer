@@ -51,11 +51,13 @@ test("Commander's Strike", () => {
     actions: [
       Actions.action({
         class: ActionClass.Action,
-        targeting: Actions.select({
-          range: 6,
-          targets: [ActionRelation.Ally],
-          effects: [Actions.useAttack({ tags: [Melee] }, { by: ActionRole.Target, damageBonus: Dnd4e.IntelligenceModifier.variable })],
-        }),
+        effects: [
+          Actions.select({
+            range: 6,
+            targets: [ActionRelation.Ally],
+            effects: [Actions.useAttack({ tags: [Melee] }, { by: ActionRole.Target, damageBonus: Dnd4e.IntelligenceModifier.variable })],
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }],
@@ -82,100 +84,104 @@ test('White Raven Onslaught', () => {
     actions: [
       Actions.action({
         class: ActionClass.Action,
-        targeting: Actions.select({
-          effects: [
-            Actions.useAttack(
-              { tags: [Weapon] },
-              {
-                offense: Dnd4e.StrengthModifier,
-                defense: Dnd4e.ArmorClass,
-                potency: Dnd4e.StrengthModifier,
-                dice: 3,
-                outcomes: {
-                  success: [
-                    Actions.choose(
-                      [
-                        {
-                          effects: [
-                            Actions.select({
-                              from: ActionRole.Self,
-                              range: 1,
-                              targets: [ActionRelation.Ally],
-                              effects: [Actions.move(MovementType.Slide, 1)],
-                            }),
-                          ],
-                        },
-                      ],
-                      { optional: true }
-                    ),
-                    Actions.select({
-                      from: ActionRole.Self,
-                      effects: [
+        effects: [
+          Actions.select({
+            range: Actions.AttackRange,
+            effects: [
+              Actions.useAttack(
+                { tags: [Weapon] },
+                {
+                  offense: Dnd4e.StrengthModifier,
+                  defense: Dnd4e.ArmorClass,
+                  potency: Dnd4e.StrengthModifier,
+                  dice: 3,
+                  outcomes: {
+                    success: [
+                      Actions.choose(
+                        [
+                          {
+                            effects: [
+                              Actions.select({
+                                from: ActionRole.Self,
+                                range: 1,
+                                targets: [ActionRelation.Ally],
+                                effects: [Actions.move(MovementType.Slide, 1)],
+                              }),
+                            ],
+                          },
+                        ],
+                        { optional: true }
+                      ),
+                      Actions.on(ActionRole.Self, [
                         Actions.condition('White Raven Onslaught', {
                           duration: ActionDurations.until(GameTimeUnit.Encounter),
                           triggers: [
                             Actions.trigger({
                               event: TriggerEvent.HitsWithAttack,
                               subject: { range: 10, targets: [ActionRelation.Origin, ActionRelation.Ally] },
-                              targeting: Actions.choose(
-                                [
-                                  {
-                                    effects: [
-                                      Actions.select({
-                                        from: ActionRole.Subject,
-                                        range: 1,
-                                        targets: [ActionRelation.Ally],
-                                        effects: [Actions.move(MovementType.Slide, 1)],
-                                      }),
-                                    ],
-                                  },
-                                ],
-                                { by: ActionRole.Subject, optional: true }
-                              ),
+                              effects: [
+                                Actions.choose(
+                                  [
+                                    {
+                                      effects: [
+                                        Actions.select({
+                                          from: ActionRole.Subject,
+                                          range: 1,
+                                          targets: [ActionRelation.Ally],
+                                          effects: [Actions.move(MovementType.Slide, 1)],
+                                        }),
+                                      ],
+                                    },
+                                  ],
+                                  { by: ActionRole.Subject, optional: true }
+                                ),
+                              ],
                             }),
                           ],
                         }),
-                      ],
-                    }),
-                  ],
-                  failure: [
-                    Actions.select({
-                      from: ActionRole.Self,
-                      range: 10,
-                      targets: [ActionRelation.Ally],
-                      effects: [
-                        Actions.condition('White Raven Onslaught', {
-                          duration: ActionDurations.until(GameTimeUnit.Encounter),
-                          triggers: [
-                            Actions.trigger({
-                              event: TriggerEvent.HitsWithAttack,
-                              subject: ActionRole.Bearer,
-                              targeting: Actions.choose(
-                                [
-                                  {
-                                    effects: [
-                                      Actions.select({
-                                        from: ActionRole.Subject,
-                                        range: 1,
-                                        targets: [ActionRelation.Ally],
-                                        effects: [Actions.move(MovementType.Slide, 1)],
-                                      }),
+                      ]),
+                    ],
+                    failure: [
+                      Actions.select({
+                        from: ActionRole.Self,
+                        range: 10,
+                        targets: [ActionRelation.Ally],
+                        effects: [
+                          Actions.condition('White Raven Onslaught', {
+                            duration: ActionDurations.until(GameTimeUnit.Encounter),
+                            triggers: [
+                              Actions.trigger({
+                                event: TriggerEvent.HitsWithAttack,
+                                subject: ActionRole.Bearer,
+                                effects: [
+                                  Actions.choose(
+                                    [
+                                      {
+                                        effects: [
+                                          Actions.select({
+                                            from: ActionRole.Subject,
+                                            range: 1,
+                                            targets: [ActionRelation.Ally],
+                                            effects: [Actions.move(MovementType.Slide, 1)],
+                                          }),
+                                        ],
+                                      },
                                     ],
-                                  },
+                                    { by: ActionRole.Subject, optional: true }
+                                  ),
                                 ],
-                                { by: ActionRole.Subject, optional: true }
-                              ),
-                            }),
-                          ],
-                        }),
-                      ],
-                    }),
-                  ],
-                },
-              }
-            ),
-          ],
-        }),
+                              }),
+                            ],
+                          }),
+                        ],
+                      }),
+                    ],
+                  },
+                }
+              ),
+            ],
+          }),
+        ],
       }),
     ],
   })
@@ -212,42 +218,44 @@ test('Riposte Strike', () => {
     actions: [
       Actions.action({
         class: ActionClass.Action,
-        targeting: Actions.select({
-          effects: [
-            Actions.useAttack(
-              { tags: [Weapon, LightBlade] },
-              {
-                offense: Dnd4e.DexterityModifier,
-                defense: Dnd4e.ArmorClass,
-                potency: Dnd4e.DexterityModifier,
-                outcomes: {
-                  success: [
-                    Actions.condition('Riposte', {
-                      duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart }),
-                      actions: [
-                        Actions.action({
-                          class: ActionClass.Interrupt,
-                          costs: [{ cost: 1, resource: Dnd4eActionEconomy.ImmediateActions }],
-                          trigger: { event: TriggerEvent.Attacks, object: ActionRole.Self },
-                          targeting: Actions.select({
-                            from: ActionRole.Subject,
+        effects: [
+          Actions.select({
+            range: Actions.AttackRange,
+            effects: [
+              Actions.useAttack(
+                { tags: [Weapon, LightBlade] },
+                {
+                  offense: Dnd4e.DexterityModifier,
+                  defense: Dnd4e.ArmorClass,
+                  potency: Dnd4e.DexterityModifier,
+                  outcomes: {
+                    success: [
+                      Actions.condition('Riposte', {
+                        duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart }),
+                        actions: [
+                          Actions.action({
+                            class: ActionClass.Interrupt,
+                            costs: [{ cost: 1, resource: Dnd4eActionEconomy.ImmediateActions }],
+                            trigger: { event: TriggerEvent.Attacks, object: ActionRole.Self },
                             effects: [
-                              Actions.useAttack(
-                                { tags: [Weapon, LightBlade] },
-                                { offense: Dnd4e.StrengthModifier, defense: Dnd4e.ArmorClass, potency: Dnd4e.StrengthModifier }
-                              ),
-                              Actions.expire(),
+                              Actions.on(ActionRole.Subject, [
+                                Actions.useAttack(
+                                  { tags: [Weapon, LightBlade] },
+                                  { offense: Dnd4e.StrengthModifier, defense: Dnd4e.ArmorClass, potency: Dnd4e.StrengthModifier }
+                                ),
+                                Actions.expire(),
+                              ]),
                             ],
                           }),
-                        }),
-                      ],
-                    }),
-                  ],
-                },
-              }
-            ),
-          ],
-        }),
+                        ],
+                      }),
+                    ],
+                  },
+                }
+              ),
+            ],
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }],
@@ -283,45 +291,47 @@ test('Summons of Khirad', () => {
       Actions.action({
         class: ActionClass.Action,
         potency: Dnd4e.ConstitutionModifier,
-        targeting: Actions.select({
-          range: 10,
-          effects: [
-            Actions.test({
-              offense: Dnd4e.ConstitutionModifier,
-              defense: Dnd4e.Will,
-              outcomes: {
-                success: [
-                  Actions.damage(Actions.amount({ dice: RandomExpressions.dice(2, 10), potencyMultiplier: 1 }), Psychic),
-                  Actions.move(MovementType.Teleport, null, { destination: { within: 3, of: ActionRole.Self } }),
-                  Actions.condition('Summons of Khirad', {
-                    duration: [
-                      ActionDurations.upkeep(
-                        Actions.action({
-                          name: 'Sustain',
-                          class: ActionClass.Action,
-                          costs: [{ cost: 1, resource: Dnd4eActionEconomy.MinorActions }],
-                          targeting: Actions.select({
+        effects: [
+          Actions.select({
+            range: 10,
+            effects: [
+              Actions.test({
+                offense: Dnd4e.ConstitutionModifier,
+                defense: Dnd4e.Will,
+                outcomes: {
+                  success: [
+                    Actions.damage(Actions.amount({ dice: RandomExpressions.dice(2, 10), potencyMultiplier: 1 }), Psychic),
+                    Actions.move(MovementType.Teleport, null, { destination: { within: 3, of: ActionRole.Self } }),
+                    Actions.condition('Summons of Khirad', {
+                      duration: [
+                        ActionDurations.upkeep(
+                          Actions.action({
+                            name: 'Sustain',
+                            class: ActionClass.Action,
+                            costs: [{ cost: 1, resource: Dnd4eActionEconomy.MinorActions }],
                             effects: [
-                              Actions.test({
-                                offense: Dnd4e.ConstitutionModifier,
-                                defense: Dnd4e.Will,
-                                outcomes: {
-                                  success: [Actions.move(MovementType.Teleport, null, { destination: { within: 3, of: ActionRole.Self } })],
-                                  failure: [Actions.expire()],
-                                },
-                              }),
+                              Actions.on(ActionRole.Bearer, [
+                                Actions.test({
+                                  offense: Dnd4e.ConstitutionModifier,
+                                  defense: Dnd4e.Will,
+                                  outcomes: {
+                                    success: [Actions.move(MovementType.Teleport, null, { destination: { within: 3, of: ActionRole.Self } })],
+                                    failure: [Actions.expire()],
+                                  },
+                                }),
+                              ]),
                             ],
-                          }),
-                        })
-                      ),
-                      ActionDurations.minutes(5),
-                    ],
-                  }),
-                ],
-              },
-            }),
-          ],
-        }),
+                          })
+                        ),
+                        ActionDurations.minutes(5),
+                      ],
+                    }),
+                  ],
+                },
+              }),
+            ],
+          }),
+        ],
       }),
     ],
   })
@@ -357,77 +367,81 @@ test("Bigby's Icy Grasp", () => {
       Actions.action({
         class: ActionClass.Action,
         potency: Dnd4e.IntelligenceModifier,
-        targeting: Actions.zone({
-          name: 'Icy Hand',
-          range: 20,
-          duration: [
-            ActionDurations.upkeep(
-              Actions.action({
-                name: 'Sustain',
-                class: ActionClass.Action,
-                costs: [{ cost: 1, resource: Dnd4eActionEconomy.MinorActions }],
-                targeting: Actions.select({
-                  from: ActionRole.Bearer,
-                  range: 1,
-                  filter: [Grabbed],
-                  effects: [Actions.damage(Actions.amount({ dice: RandomExpressions.dice(1, 8), potencyMultiplier: 1 }), Cold)],
-                }),
-              })
-            ),
-            ActionDurations.minutes(5),
-          ],
-          immediateEffects: [
-            Actions.select({
-              range: 1,
-              effects: [
-                Actions.test({
-                  offense: Dnd4e.IntelligenceModifier,
-                  defense: Dnd4e.Reflex,
-                  outcomes: {
-                    success: [
-                      Actions.damage(Actions.amount({ dice: RandomExpressions.dice(2, 8), potencyMultiplier: 1 }), Cold),
-                      Actions.condition(Grabbed, { duration: SustainMinor }),
-                      Actions.descriptive('If the target attempts to escape, the hand uses your Fortitude or Reflex defense.'),
-                    ],
-                  },
-                }),
-              ],
-            }),
-          ],
-          actions: [
-            Actions.action({
-              name: 'Move',
-              class: ActionClass.Action,
-              costs: [{ cost: 1, resource: Dnd4eActionEconomy.MoveActions }],
-              targeting: Actions.select({ from: ActionRole.Bearer, effects: [Actions.move(MovementType.Move, 6)] }),
-            }),
-            Actions.action({
-              name: 'Attack',
-              class: ActionClass.Action,
-              costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }],
-              targeting: [
-                Actions.select({ from: ActionRole.Bearer, range: 1, filter: [Grabbed], effects: [Actions.end({ filter: [Grabbed] })] }),
-                Actions.select({
-                  from: ActionRole.Bearer,
-                  range: 1,
+        effects: [
+          Actions.zone({
+            name: 'Icy Hand',
+            range: 20,
+            duration: [
+              ActionDurations.upkeep(
+                Actions.action({
+                  name: 'Sustain',
+                  class: ActionClass.Action,
+                  costs: [{ cost: 1, resource: Dnd4eActionEconomy.MinorActions }],
                   effects: [
-                    Actions.test({
-                      offense: Dnd4e.IntelligenceModifier,
-                      defense: Dnd4e.Reflex,
-                      outcomes: {
-                        success: [
-                          Actions.damage(Actions.amount({ dice: RandomExpressions.dice(2, 8), potencyMultiplier: 1 }), Cold),
-                          Actions.condition(Grabbed, { duration: SustainMinor }),
-                          Actions.descriptive('If the target attempts to escape, the hand uses your Fortitude or Reflex defense.'),
-                        ],
-                      },
+                    Actions.select({
+                      from: ActionRole.Bearer,
+                      range: 1,
+                      filter: [Grabbed],
+                      effects: [Actions.damage(Actions.amount({ dice: RandomExpressions.dice(1, 8), potencyMultiplier: 1 }), Cold)],
                     }),
                   ],
-                }),
-              ],
-            }),
-          ],
-        }),
+                })
+              ),
+              ActionDurations.minutes(5),
+            ],
+            immediateEffects: [
+              Actions.select({
+                range: 1,
+                effects: [
+                  Actions.test({
+                    offense: Dnd4e.IntelligenceModifier,
+                    defense: Dnd4e.Reflex,
+                    outcomes: {
+                      success: [
+                        Actions.damage(Actions.amount({ dice: RandomExpressions.dice(2, 8), potencyMultiplier: 1 }), Cold),
+                        Actions.condition(Grabbed, { duration: SustainMinor }),
+                        Actions.descriptive('If the target attempts to escape, the hand uses your Fortitude or Reflex defense.'),
+                      ],
+                    },
+                  }),
+                ],
+              }),
+            ],
+            actions: [
+              Actions.action({
+                name: 'Move',
+                class: ActionClass.Action,
+                costs: [{ cost: 1, resource: Dnd4eActionEconomy.MoveActions }],
+                effects: [Actions.on(ActionRole.Bearer, [Actions.move(MovementType.Move, 6)])],
+              }),
+              Actions.action({
+                name: 'Attack',
+                class: ActionClass.Action,
+                costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }],
+                effects: [
+                  Actions.select({ from: ActionRole.Bearer, range: 1, filter: [Grabbed], effects: [Actions.end({ filter: [Grabbed] })] }),
+                  Actions.select({
+                    from: ActionRole.Bearer,
+                    range: 1,
+                    effects: [
+                      Actions.test({
+                        offense: Dnd4e.IntelligenceModifier,
+                        defense: Dnd4e.Reflex,
+                        outcomes: {
+                          success: [
+                            Actions.damage(Actions.amount({ dice: RandomExpressions.dice(2, 8), potencyMultiplier: 1 }), Cold),
+                            Actions.condition(Grabbed, { duration: SustainMinor }),
+                            Actions.descriptive('If the target attempts to escape, the hand uses your Fortitude or Reflex defense.'),
+                          ],
+                        },
+                      }),
+                    ],
+                  }),
+                ],
+              }),
+            ],
+          }),
+        ],
       }),
     ],
   })
@@ -470,7 +484,7 @@ test("Martyr's Blessing", () => {
       Actions.action({
         class: ActionClass.Interrupt,
         trigger: { event: TriggerEvent.HitByAttack, subject: { range: 1, targets: [ActionRelation.Ally] }, source: { tags: [[Melee, Ranged]] } },
-        targeting: Actions.select({ from: ActionRole.Self, effects: [Actions.redirect()] }),
+        effects: [Actions.on(ActionRole.Self, [Actions.redirect()])],
       }),
     ],
   })
@@ -501,9 +515,8 @@ test('Disruptive Strike', () => {
           subject: { targets: [ActionRelation.Origin, ActionRelation.Ally, ActionRelation.Enemy] },
           object: { targets: [ActionRelation.Origin, ActionRelation.Ally] },
         },
-        targeting: Actions.select({
-          from: ActionRole.Subject,
-          effects: [
+        effects: [
+          Actions.on(ActionRole.Subject, [
             Actions.choose([
               {
                 label: 'Melee',
@@ -538,8 +551,8 @@ test('Disruptive Strike', () => {
                 ],
               },
             ]),
-          ],
-        }),
+          ]),
+        ],
       }),
     ],
   })
@@ -571,9 +584,8 @@ test('Attacks on the Run', () => {
     actions: [
       Actions.action({
         class: ActionClass.Action,
-        targeting: Actions.select({
-          from: ActionRole.Self,
-          effects: [
+        effects: [
+          Actions.on(ActionRole.Self, [
             Actions.choose([{ effects: [Actions.move(MovementType.Stride, Dnd4e.Speed.variable)] }], { optional: true }),
             Actions.descriptive('You can make the attacks at any point during the move.'),
             Actions.choose([
@@ -581,6 +593,7 @@ test('Attacks on the Run', () => {
                 label: 'Melee',
                 effects: [
                   Actions.select({
+                    range: Actions.AttackRange,
                     count: 2,
                     repeats: true,
                     effects: [
@@ -602,6 +615,7 @@ test('Attacks on the Run', () => {
                 label: 'Ranged',
                 effects: [
                   Actions.select({
+                    range: Actions.AttackRange,
                     count: 2,
                     repeats: true,
                     effects: [
@@ -620,8 +634,8 @@ test('Attacks on the Run', () => {
                 ],
               },
             ]),
-          ],
-        }),
+          ]),
+        ],
       }),
     ],
   })
@@ -658,7 +672,7 @@ test('Come and Get It', () => {
     actions: [
       Actions.action({
         class: ActionClass.Action,
-        targeting: [
+        effects: [
           Actions.select({
             from: ActionRole.Self,
             area: { type: AreaShape.Sphere, radius: 3 },
@@ -702,38 +716,41 @@ test('Split the Tree', () => {
     actions: [
       Actions.action({
         class: ActionClass.Action,
-        targeting: Actions.select({
-          count: 1,
-          effects: [
-            Actions.useAttack(
-              { tags: [Ranged] },
-              {
-                offense: Dnd4e.DexterityModifier,
-                defense: Dnd4e.ArmorClass,
-                potency: Dnd4e.DexterityModifier,
-                dice: 2,
-                roll: NumericExpressions.max([TestDie, TestDie]),
-              }
-            ),
-            Actions.select({
-              from: ActionRole.Target,
-              range: 3,
-              previous: PreviousTargets.Exclude,
-              effects: [
-                Actions.useAttack(
-                  { tags: [Ranged] },
-                  {
-                    offense: Dnd4e.DexterityModifier,
-                    defense: Dnd4e.ArmorClass,
-                    potency: Dnd4e.DexterityModifier,
-                    dice: 2,
-                    roll: NumericExpressions.max([TestDie, TestDie]),
-                  }
-                ),
-              ],
-            }),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: Actions.AttackRange,
+            count: 1,
+            effects: [
+              Actions.useAttack(
+                { tags: [Ranged] },
+                {
+                  offense: Dnd4e.DexterityModifier,
+                  defense: Dnd4e.ArmorClass,
+                  potency: Dnd4e.DexterityModifier,
+                  dice: 2,
+                  roll: NumericExpressions.max([TestDie, TestDie]),
+                }
+              ),
+              Actions.select({
+                from: ActionRole.Target,
+                range: 3,
+                previous: PreviousTargets.Exclude,
+                effects: [
+                  Actions.useAttack(
+                    { tags: [Ranged] },
+                    {
+                      offense: Dnd4e.DexterityModifier,
+                      defense: Dnd4e.ArmorClass,
+                      potency: Dnd4e.DexterityModifier,
+                      dice: 2,
+                      roll: NumericExpressions.max([TestDie, TestDie]),
+                    }
+                  ),
+                ],
+              }),
+            ],
+          }),
+        ],
       }),
     ],
   })
@@ -764,31 +781,34 @@ test('Trick Strike', () => {
     actions: [
       Actions.action({
         class: ActionClass.Action,
-        targeting: Actions.select({
-          effects: [
-            Actions.useAttack(
-              { tags: [Weapon, [LightBlade, Crossbow, Sling]] },
-              {
-                offense: Dnd4e.DexterityModifier,
-                defense: Dnd4e.ArmorClass,
-                potency: Dnd4e.DexterityModifier,
-                dice: 3,
-                outcomes: { success: [Actions.move(MovementType.Slide, 1)] },
-              }
-            ),
-            Actions.condition('Trick Strike', {
-              duration: ActionDurations.until(GameTimeUnit.Encounter),
-              triggers: [
-                Actions.trigger({
-                  event: TriggerEvent.HitByAttack,
-                  subject: ActionRole.Bearer,
-                  object: ActionRole.Self,
-                  targeting: Actions.select({ from: ActionRole.Bearer, effects: [Actions.move(MovementType.Slide, 1)] }),
-                }),
-              ],
-            }),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: Actions.AttackRange,
+            effects: [
+              Actions.useAttack(
+                { tags: [Weapon, [LightBlade, Crossbow, Sling]] },
+                {
+                  offense: Dnd4e.DexterityModifier,
+                  defense: Dnd4e.ArmorClass,
+                  potency: Dnd4e.DexterityModifier,
+                  dice: 3,
+                  outcomes: { success: [Actions.move(MovementType.Slide, 1)] },
+                }
+              ),
+              Actions.condition('Trick Strike', {
+                duration: ActionDurations.until(GameTimeUnit.Encounter),
+                triggers: [
+                  Actions.trigger({
+                    event: TriggerEvent.HitByAttack,
+                    subject: ActionRole.Bearer,
+                    object: ActionRole.Self,
+                    effects: [Actions.move(MovementType.Slide, 1)],
+                  }),
+                ],
+              }),
+            ],
+          }),
+        ],
       }),
     ],
   })
@@ -818,30 +838,32 @@ test('Sleep', () => {
     actions: [
       Actions.action({
         class: ActionClass.Action,
-        targeting: Actions.select({
-          range: 20,
-          area: { type: AreaShape.Sphere, radius: 2 },
-          effects: [
-            Actions.test({
-              offense: Dnd4e.IntelligenceModifier,
-              defense: Dnd4e.Will,
-              outcomes: {
-                success: [
-                  Actions.condition(Slowed, {
-                    duration: SaveEnds,
-                    triggers: [
-                      Actions.trigger({
-                        event: TriggerEvent.FailsSave,
-                        targeting: Actions.select({ effects: [Actions.condition(Unconscious, { duration: SaveEnds }), Actions.expire()] }),
-                      }),
-                    ],
-                  }),
-                ],
-                failure: [Actions.condition(Slowed, { duration: SaveEnds })],
-              },
-            }),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: 20,
+            area: { type: AreaShape.Sphere, radius: 2 },
+            effects: [
+              Actions.test({
+                offense: Dnd4e.IntelligenceModifier,
+                defense: Dnd4e.Will,
+                outcomes: {
+                  success: [
+                    Actions.condition(Slowed, {
+                      duration: SaveEnds,
+                      triggers: [
+                        Actions.trigger({
+                          event: TriggerEvent.FailsSave,
+                          effects: [Actions.condition(Unconscious, { duration: SaveEnds }), Actions.expire()],
+                        }),
+                      ],
+                    }),
+                  ],
+                  failure: [Actions.condition(Slowed, { duration: SaveEnds })],
+                },
+              }),
+            ],
+          }),
+        ],
       }),
     ],
   })
@@ -871,9 +893,8 @@ test('Mirror Image', () => {
     actions: [
       Actions.action({
         class: ActionClass.Action,
-        targeting: Actions.select({
-          from: ActionRole.Self,
-          effects: [
+        effects: [
+          Actions.on(ActionRole.Self, [
             Actions.condition('Mirror Image', {
               duration: ActionDurations.hours(1),
               stacks: 3,
@@ -881,12 +902,12 @@ test('Mirror Image', () => {
               triggers: [
                 Actions.trigger({
                   event: TriggerEvent.MissedByAttack,
-                  targeting: Actions.select({ effects: [Actions.removeStacks(1)] }),
+                  effects: [Actions.removeStacks(1)],
                 }),
               ],
             }),
-          ],
-        }),
+          ]),
+        ],
       }),
     ],
   })
@@ -914,27 +935,29 @@ test('Command', () => {
     actions: [
       Actions.action({
         class: ActionClass.Action,
-        targeting: Actions.select({
-          range: 10,
-          effects: [
-            Actions.test({
-              offense: Dnd4e.WisdomModifier,
-              defense: Dnd4e.Will,
-              outcomes: {
-                success: [
-                  Actions.condition(Dazed, { duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnEnd }) }),
-                  Actions.choose(
-                    [
-                      { label: 'Prone', effects: [Actions.condition(Prone)] },
-                      { label: 'Slide', effects: [Actions.move(MovementType.Slide, NumericExpressions.sum([3, Dnd4e.CharismaModifier.variable]))] },
-                    ],
-                    { optional: true }
-                  ),
-                ],
-              },
-            }),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: 10,
+            effects: [
+              Actions.test({
+                offense: Dnd4e.WisdomModifier,
+                defense: Dnd4e.Will,
+                outcomes: {
+                  success: [
+                    Actions.condition(Dazed, { duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnEnd }) }),
+                    Actions.choose(
+                      [
+                        { label: 'Prone', effects: [Actions.condition(Prone)] },
+                        { label: 'Slide', effects: [Actions.move(MovementType.Slide, NumericExpressions.sum([3, Dnd4e.CharismaModifier.variable]))] },
+                      ],
+                      { optional: true }
+                    ),
+                  ],
+                },
+              }),
+            ],
+          }),
+        ],
       }),
     ],
   })
@@ -962,42 +985,44 @@ test('Sacred Flame', () => {
       Actions.action({
         class: ActionClass.Action,
         potency: Dnd4e.WisdomModifier,
-        targeting: Actions.select({
-          range: 5,
-          effects: [
-            Actions.test({
-              offense: Dnd4e.WisdomModifier,
-              defense: Dnd4e.Reflex,
-              outcomes: {
-                success: [
-                  Actions.damage(Actions.amount({ dice: RandomExpressions.dice(1, 6), potencyMultiplier: 1 }), Radiant),
-                  Actions.select({
-                    from: ActionRole.Self,
-                    range: Maths.Infinity,
-                    targets: [ActionRelation.Ally],
-                    effects: [
-                      Actions.choose(
-                        [
-                          {
-                            label: 'Temporary hit points',
-                            effects: [
-                              Actions.gainResource(
-                                TemporaryHitPoints,
-                                Actions.amount({ bonus: NumericExpressions.sum([Dnd4e.CharismaModifier.variable, Dnd4e.HalfLevel]) })
-                              ),
-                            ],
-                          },
-                          { label: 'Saving throw', effects: [Actions.testDuration(SaveEnds)] },
-                        ],
-                        { by: ActionRole.Target }
-                      ),
-                    ],
-                  }),
-                ],
-              },
-            }),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: 5,
+            effects: [
+              Actions.test({
+                offense: Dnd4e.WisdomModifier,
+                defense: Dnd4e.Reflex,
+                outcomes: {
+                  success: [
+                    Actions.damage(Actions.amount({ dice: RandomExpressions.dice(1, 6), potencyMultiplier: 1 }), Radiant),
+                    Actions.select({
+                      from: ActionRole.Self,
+                      range: Maths.Infinity,
+                      targets: [ActionRelation.Ally],
+                      effects: [
+                        Actions.choose(
+                          [
+                            {
+                              label: 'Temporary hit points',
+                              effects: [
+                                Actions.gainResource(
+                                  TemporaryHitPoints,
+                                  Actions.amount({ bonus: NumericExpressions.sum([Dnd4e.CharismaModifier.variable, Dnd4e.HalfLevel]) })
+                                ),
+                              ],
+                            },
+                            { label: 'Saving throw', effects: [Actions.testDuration(SaveEnds)] },
+                          ],
+                          { by: ActionRole.Target }
+                        ),
+                      ],
+                    }),
+                  ],
+                },
+              }),
+            ],
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }],
@@ -1026,21 +1051,23 @@ test('Sanctuary', () => {
     actions: [
       Actions.action({
         class: ActionClass.Action,
-        targeting: Actions.select({
-          range: 10,
-          targets: [ActionRelation.Origin, ActionRelation.Ally, ActionRelation.Enemy],
-          effects: [
-            Actions.condition('Sanctuary', {
-              duration: [ActionDurations.rounds(1, { boundary: TurnBoundary.TurnEnd }), ActionDurations.endsOn({ event: TriggerEvent.Attacks })],
-              effects: [
-                Actions.bonus(Dnd4e.ArmorClass, 5),
-                Actions.bonus(Dnd4e.Fortitude, 5),
-                Actions.bonus(Dnd4e.Reflex, 5),
-                Actions.bonus(Dnd4e.Will, 5),
-              ],
-            }),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: 10,
+            targets: [ActionRelation.Origin, ActionRelation.Ally, ActionRelation.Enemy],
+            effects: [
+              Actions.condition('Sanctuary', {
+                duration: [ActionDurations.rounds(1, { boundary: TurnBoundary.TurnEnd }), ActionDurations.endsOn({ event: TriggerEvent.Attacks })],
+                effects: [
+                  Actions.bonus(Dnd4e.ArmorClass, 5),
+                  Actions.bonus(Dnd4e.Fortitude, 5),
+                  Actions.bonus(Dnd4e.Reflex, 5),
+                  Actions.bonus(Dnd4e.Will, 5),
+                ],
+              }),
+            ],
+          }),
+        ],
       }),
     ],
   })
@@ -1076,19 +1103,21 @@ test('One Stands Alone', () => {
           0,
         ]),
         potency: Dnd4e.CharismaModifier,
-        targeting: Actions.select({
-          from: ActionRole.Self,
-          area: { type: AreaShape.Sphere, radius: 1 },
-          targets: [ActionRelation.Enemy],
-          effects: [
-            Actions.test({
-              offense: Dnd4e.CharismaModifier,
-              defense: Dnd4e.Will,
-              outcomes: { success: [Actions.damage(Actions.amount({ dice: RandomExpressions.dice(2, 8), potencyMultiplier: 1 }), Radiant)] },
-            }),
-            Actions.condition(Weakened, { duration: SaveEnds }),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            from: ActionRole.Self,
+            area: { type: AreaShape.Sphere, radius: 1 },
+            targets: [ActionRelation.Enemy],
+            effects: [
+              Actions.test({
+                offense: Dnd4e.CharismaModifier,
+                defense: Dnd4e.Will,
+                outcomes: { success: [Actions.damage(Actions.amount({ dice: RandomExpressions.dice(2, 8), potencyMultiplier: 1 }), Radiant)] },
+              }),
+              Actions.condition(Weakened, { duration: SaveEnds }),
+            ],
+          }),
+        ],
       }),
     ],
   })
@@ -1112,21 +1141,24 @@ test('Valiant Strike', () => {
     actions: [
       Actions.action({
         class: ActionClass.Action,
-        targeting: Actions.select({
-          effects: [
-            Actions.useAttack(
-              { tags: [Melee] },
-              {
-                offense: Dnd4e.StrengthModifier,
-                defense: Dnd4e.ArmorClass,
-                potency: Dnd4e.StrengthModifier,
-                attackBonus: ArrayExpressions.length(
-                  ArrayExpressions.filter(Actions.creaturesWithin(ActionRole.Self, 1), (it) => Actions.isRelation(it, ActionRelation.Enemy))
-                ),
-              }
-            ),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: Actions.AttackRange,
+            effects: [
+              Actions.useAttack(
+                { tags: [Melee] },
+                {
+                  offense: Dnd4e.StrengthModifier,
+                  defense: Dnd4e.ArmorClass,
+                  potency: Dnd4e.StrengthModifier,
+                  attackBonus: ArrayExpressions.length(
+                    ArrayExpressions.filter(Actions.creaturesWithin(ActionRole.Self, 1), (it) => Actions.isRelation(it, ActionRelation.Enemy))
+                  ),
+                }
+              ),
+            ],
+          }),
+        ],
       }),
     ],
     costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }],
@@ -1153,9 +1185,8 @@ test('Rain of Steel', () => {
     actions: [
       Actions.action({
         class: ActionClass.Action,
-        targeting: Actions.select({
-          from: ActionRole.Self,
-          effects: [
+        effects: [
+          Actions.on(ActionRole.Self, [
             Actions.condition('Rain of Steel', {
               duration: ActionDurations.until(GameTimeUnit.Encounter),
               effects: [CharacterEffects.descriptive('This is a stance. It ends when you take another stance.')],
@@ -1164,15 +1195,12 @@ test('Rain of Steel', () => {
                   event: TriggerEvent.TurnStart,
                   subject: { range: 1, targets: [ActionRelation.Enemy] },
                   requirement: 'You are able to make opportunity attacks.',
-                  targeting: Actions.select({
-                    from: ActionRole.Subject,
-                    effects: [Actions.withAttack({ tags: [Melee, Weapon] }, [Actions.damage(AttackDamageDice)])],
-                  }),
+                  effects: [Actions.on(ActionRole.Subject, [Actions.withAttack({ tags: [Melee, Weapon] }, [Actions.damage(AttackDamageDice)])])],
                 }),
               ],
             }),
-          ],
-        }),
+          ]),
+        ],
       }),
     ],
   })
@@ -1198,18 +1226,20 @@ test('Dispel Magic', () => {
     actions: [
       Actions.action({
         class: ActionClass.Action,
-        targeting: Actions.select({
-          range: 10,
-          types: [TargetType.Conjuration, TargetType.Zone],
-          effects: [
-            Actions.test({
-              offense: Dnd4e.IntelligenceModifier,
-              defense: Dnd4e.Will,
-              against: ActionRole.Creator,
-              outcomes: { success: [Actions.destroy()] },
-            }),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: 10,
+            types: [TargetType.Conjuration, TargetType.Zone],
+            effects: [
+              Actions.test({
+                offense: Dnd4e.IntelligenceModifier,
+                defense: Dnd4e.Will,
+                against: ActionRole.Creator,
+                outcomes: { success: [Actions.destroy()] },
+              }),
+            ],
+          }),
+        ],
       }),
     ],
   })
@@ -1234,20 +1264,23 @@ test('Brute Strike', () => {
     actions: [
       Actions.action({
         class: ActionClass.Action,
-        targeting: Actions.select({
-          effects: [
-            Actions.useAttack(
-              { tags: [Melee, Weapon] },
-              {
-                offense: Dnd4e.StrengthModifier,
-                defense: Dnd4e.ArmorClass,
-                potency: Dnd4e.StrengthModifier,
-                dice: 3,
-                outcomes: { failure: [Actions.refund()] },
-              }
-            ),
-          ],
-        }),
+        effects: [
+          Actions.select({
+            range: Actions.AttackRange,
+            effects: [
+              Actions.useAttack(
+                { tags: [Melee, Weapon] },
+                {
+                  offense: Dnd4e.StrengthModifier,
+                  defense: Dnd4e.ArmorClass,
+                  potency: Dnd4e.StrengthModifier,
+                  dice: 3,
+                  outcomes: { failure: [Actions.refund()] },
+                }
+              ),
+            ],
+          }),
+        ],
       }),
     ],
   })

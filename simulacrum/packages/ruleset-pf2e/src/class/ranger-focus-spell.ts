@@ -54,7 +54,7 @@ export const MagicHide = Abilities.defineAbility('spell/magic-hide', {
         { cost: 1, resource: ActionEconomy.Actions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })
@@ -93,7 +93,7 @@ export const EnlargeCompanion = Abilities.defineAbility('spell/enlarge-companion
         { cost: 2, resource: ActionEconomy.Actions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })
@@ -129,7 +129,7 @@ export const SoothingMist = Abilities.defineAbility('spell/soothing-mist', {
         { cost: 2, resource: ActionEconomy.Actions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })
@@ -187,7 +187,7 @@ export const HuntersVision = Abilities.defineAbility('spell/hunters-vision', {
         { cost: 1, resource: ActionEconomy.Actions },
         { cost: 1, resource: FocusPoints },
       ],
-      targeting: Actions.select({ range: 30 }),
+      effects: [Actions.select({ range: 30 })],
     }),
   ],
 })

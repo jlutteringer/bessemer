@@ -1,4 +1,4 @@
-import { ActionOutcomeDefinition } from '@simulacrum/ruleset/action'
+import { ActionOutcomeDefinition, ConditionDefinition } from '@simulacrum/ruleset/action'
 import { Trait } from '@simulacrum/ruleset/trait'
 import { AbilityTag, ActionTag, TestTag, ConditionTag, CreatureTag, TraitTag, ZoneTag } from '@simulacrum/ruleset/tag'
 import { ResourcePoolDefinition } from '@simulacrum/ruleset/resource-pool'
@@ -21,6 +21,7 @@ export type RulesetEntityTypes = {
   [RulesetEntityType.ZoneTag]: ZoneTag
   [RulesetEntityType.CreatureTag]: CreatureTag
   [RulesetEntityType.ConditionTag]: ConditionTag
+  [RulesetEntityType.Condition]: ConditionDefinition
   [RulesetEntityType.TestTag]: TestTag
   [RulesetEntityType.DamageType]: DamageType
   [RulesetEntityType.Trait]: Trait

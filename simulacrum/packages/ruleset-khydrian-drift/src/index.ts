@@ -108,6 +108,7 @@ export const KhydrianDrift: Ruleset = {
     Technology.AreaDenial,
     Technology.Arsonist,
     Technology.Stormlord,
+    Technology.LivingBombCondition,
     Technology.LivingBomb,
     Technology.AcidSplash,
     Technology.Cauterize,

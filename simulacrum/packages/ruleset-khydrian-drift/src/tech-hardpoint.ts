@@ -33,68 +33,76 @@ export const GrenadeBandolier = Abilities.defineAbility('hardpoint/grenade-bando
       name: 'Impact Grenade',
       class: ActionClass.Action,
       potency: AgilityPotency,
-      targeting: Actions.select({
-        range: RangeBand.Medium,
-        area: { type: AreaShape.Sphere, radius: 2 },
-        effects: [
-          Actions.test({
-            offense: AgilityAttackRating,
-            defense: ReflexDefense,
-            outcomes: {
-              success: [Actions.damage(DamageBand.Medium, Physical)],
-              failure: [Actions.damage(NumericExpressions.multiply([DamageBand.Medium, 0.5]), Physical)],
-            },
-          }),
-        ],
-      }),
+      effects: [
+        Actions.select({
+          range: RangeBand.Medium,
+          area: { type: AreaShape.Sphere, radius: 2 },
+          effects: [
+            Actions.test({
+              offense: AgilityAttackRating,
+              defense: ReflexDefense,
+              outcomes: {
+                success: [Actions.damage(DamageBand.Medium, Physical)],
+                failure: [Actions.damage(NumericExpressions.multiply([DamageBand.Medium, 0.5]), Physical)],
+              },
+            }),
+          ],
+        }),
+      ],
     }),
     Actions.action({
       name: 'Flashbang',
       class: ActionClass.Action,
-      targeting: Actions.select({
-        range: RangeBand.Medium,
-        area: { type: AreaShape.Sphere, radius: 2 },
-        effects: [
-          Actions.test({
-            offense: AgilityAttackRating,
-            defense: FortitudeDefense,
-            outcomes: {
-              success: [
-                Actions.condition(Blinded, { duration: ActionDurations.rounds(1) }),
-                Actions.condition(Deafened, { duration: ActionDurations.rounds(1) }),
-                Actions.condition(Primed, { duration: ActionDurations.rounds(1) }),
-              ],
-            },
-          }),
-        ],
-      }),
+      effects: [
+        Actions.select({
+          range: RangeBand.Medium,
+          area: { type: AreaShape.Sphere, radius: 2 },
+          effects: [
+            Actions.test({
+              offense: AgilityAttackRating,
+              defense: FortitudeDefense,
+              outcomes: {
+                success: [
+                  Actions.condition(Blinded, { duration: ActionDurations.rounds(1) }),
+                  Actions.condition(Deafened, { duration: ActionDurations.rounds(1) }),
+                  Actions.condition(Primed, { duration: ActionDurations.rounds(1) }),
+                ],
+              },
+            }),
+          ],
+        }),
+      ],
     }),
     Actions.action({
       name: 'Smoke Grenade',
       description: 'A cloud of thick smoke fills the area.',
       class: ActionClass.Action,
-      targeting: Actions.zone({
-        name: 'Smoke',
-        range: RangeBand.Medium,
-        area: { type: AreaShape.Sphere, radius: 3 },
-        duration: ActionDurations.rounds(3),
-        tags: [HeavilyObscured],
-      }),
+      effects: [
+        Actions.zone({
+          name: 'Smoke',
+          range: RangeBand.Medium,
+          area: { type: AreaShape.Sphere, radius: 3 },
+          duration: ActionDurations.rounds(3),
+          tags: [HeavilyObscured],
+        }),
+      ],
     }),
     Actions.action({
       name: 'Gas Grenade',
       description: 'A cloud of toxic gas fills the area.',
       class: ActionClass.Action,
       potency: AgilityPotency,
-      targeting: Actions.zone({
-        name: 'Toxic Cloud',
-        range: RangeBand.Medium,
-        area: { type: AreaShape.Sphere, radius: 2 },
-        duration: ActionDurations.rounds(3),
-        immediateEffects: [
-          Actions.test({ offense: AgilityAttackRating, defense: FortitudeDefense, outcomes: { success: [Actions.damage(DamageBand.Low, Acid)] } }),
-        ],
-      }),
+      effects: [
+        Actions.zone({
+          name: 'Toxic Cloud',
+          range: RangeBand.Medium,
+          area: { type: AreaShape.Sphere, radius: 2 },
+          duration: ActionDurations.rounds(3),
+          immediateEffects: [
+            Actions.test({ offense: AgilityAttackRating, defense: FortitudeDefense, outcomes: { success: [Actions.damage(DamageBand.Low, Acid)] } }),
+          ],
+        }),
+      ],
     }),
   ],
 })
@@ -108,11 +116,13 @@ export const Medkit = Abilities.defineAbility('hardpoint/medkit', {
     Actions.action({
       class: ActionClass.Action,
       potency: IntelligencePotency,
-      targeting: Actions.select({
-        range: Actions.TouchRange,
-        targets: [ActionRelation.Origin, ActionRelation.Ally],
-        effects: [Actions.gainResource(VitalityPoints, DamageBand.Low)],
-      }),
+      effects: [
+        Actions.select({
+          range: Actions.TouchRange,
+          targets: [ActionRelation.Origin, ActionRelation.Ally],
+          effects: [Actions.gainResource(VitalityPoints, DamageBand.Low)],
+        }),
+      ],
     }),
   ],
 })
@@ -193,18 +203,22 @@ export const Flamethrower = Abilities.defineAbility('hardpoint/flamethrower', {
     Actions.action({
       class: ActionClass.Action,
       potency: AgilityPotency,
-      targeting: Actions.select({
-        area: { type: AreaShape.Cone, length: 3 },
-        effects: [
-          Actions.test({
-            offense: AgilityAttackRating,
-            defense: ReflexDefense,
-            outcomes: {
-              success: [Actions.condition(Burning, { duration: ActionDurations.rounds(2), ongoingEffects: [Actions.damage(DamageBand.Low, Fire)] })],
-            },
-          }),
-        ],
-      }),
+      effects: [
+        Actions.select({
+          area: { type: AreaShape.Cone, length: 3 },
+          effects: [
+            Actions.test({
+              offense: AgilityAttackRating,
+              defense: ReflexDefense,
+              outcomes: {
+                success: [
+                  Actions.condition(Burning, { duration: ActionDurations.rounds(2), ongoingEffects: [Actions.damage(DamageBand.Low, Fire)] }),
+                ],
+              },
+            }),
+          ],
+        }),
+      ],
     }),
   ],
 })

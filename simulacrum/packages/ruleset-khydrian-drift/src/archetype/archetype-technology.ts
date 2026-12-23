@@ -90,18 +90,20 @@ export const LivingBomb = Abilities.defineAbility('technology/living-bomb', {
         { cost: StaminaCost.Medium, resource: Stamina },
       ],
       potency: IntelligencePotency,
-      targeting: Actions.select({
-        range: RangeBand.Medium,
-        effects: [
-          Actions.test({
-            offense: IntelligenceAttackRating,
-            defense: FortitudeDefense,
-            outcomes: {
-              success: [Actions.condition(LivingBombCondition)],
-            },
-          }),
-        ],
-      }),
+      effects: [
+        Actions.select({
+          range: RangeBand.Medium,
+          effects: [
+            Actions.test({
+              offense: IntelligenceAttackRating,
+              defense: FortitudeDefense,
+              outcomes: {
+                success: [Actions.condition(LivingBombCondition)],
+              },
+            }),
+          ],
+        }),
+      ],
     }),
   ],
 })
@@ -118,21 +120,23 @@ export const AcidSplash = Abilities.defineAbility('technology/acid-splash', {
         { cost: StaminaCost.Medium, resource: Stamina },
       ],
       potency: IntelligencePotency,
-      targeting: Actions.select({
-        range: RangeBand.Medium,
-        effects: [
-          Actions.test({
-            offense: IntelligenceAttackRating,
-            defense: ReflexDefense,
-            outcomes: {
-              success: [
-                Actions.condition(Burning, { duration: ActionDurations.rounds(2), ongoingEffects: [Actions.damage(DamageBand.Low, Acid)] }),
-                Actions.condition(Primed, { duration: ActionDurations.rounds(2) }),
-              ],
-            },
-          }),
-        ],
-      }),
+      effects: [
+        Actions.select({
+          range: RangeBand.Medium,
+          effects: [
+            Actions.test({
+              offense: IntelligenceAttackRating,
+              defense: ReflexDefense,
+              outcomes: {
+                success: [
+                  Actions.condition(Burning, { duration: ActionDurations.rounds(2), ongoingEffects: [Actions.damage(DamageBand.Low, Acid)] }),
+                  Actions.condition(Primed, { duration: ActionDurations.rounds(2) }),
+                ],
+              },
+            }),
+          ],
+        }),
+      ],
     }),
   ],
 })
@@ -148,11 +152,16 @@ export const Cauterize = Abilities.defineAbility('technology/cauterize', {
         { cost: 1, resource: ActionEconomy.MinorActions },
         { cost: StaminaCost.Medium, resource: Stamina },
       ],
-      targeting: Actions.select({
-        range: RangeBand.Touch,
-        filter: [Allied],
-        effects: [Actions.damage(RandomExpressions.dice(2, 6), Fire), Actions.end({ count: Maths.Infinity, optional: true, by: ActionRole.Target })],
-      }),
+      effects: [
+        Actions.select({
+          range: RangeBand.Touch,
+          filter: [Allied],
+          effects: [
+            Actions.damage(RandomExpressions.dice(2, 6), Fire),
+            Actions.end({ count: Maths.Infinity, optional: true, by: ActionRole.Target }),
+          ],
+        }),
+      ],
     }),
   ],
 })
@@ -168,11 +177,13 @@ export const Combustion = Abilities.defineAbility('technology/combustion', {
         { cost: 1, resource: ActionEconomy.MinorActions },
         { cost: StaminaCost.Medium, resource: Stamina },
       ],
-      targeting: Actions.select({
-        range: RangeBand.Medium,
-        filter: [Primed, Burning],
-        effects: [Actions.damage(Actions.ongoingDamage(Burning)), Actions.end({ filter: [Burning] }), Actions.end({ filter: [Primed] })],
-      }),
+      effects: [
+        Actions.select({
+          range: RangeBand.Medium,
+          filter: [Primed, Burning],
+          effects: [Actions.damage(Actions.ongoingDamage(Burning)), Actions.end({ filter: [Burning] }), Actions.end({ filter: [Primed] })],
+        }),
+      ],
     }),
   ],
 })
@@ -189,19 +200,21 @@ export const GoutOfFlame = Abilities.defineAbility('technology/gout-of-flame', {
         { cost: StaminaCost.Medium, resource: Stamina },
       ],
       potency: IntelligencePotency,
-      targeting: Actions.select({
-        area: { type: AreaShape.Cone, length: 3 },
-        effects: [
-          Actions.test({
-            offense: IntelligenceAttackRating,
-            defense: ReflexDefense,
-            outcomes: {
-              success: [Actions.damage(DamageBand.Medium, Fire)],
-              failure: [Actions.damage(NumericExpressions.multiply([DamageBand.Medium, 0.5]), Fire)],
-            },
-          }),
-        ],
-      }),
+      effects: [
+        Actions.select({
+          area: { type: AreaShape.Cone, length: 3 },
+          effects: [
+            Actions.test({
+              offense: IntelligenceAttackRating,
+              defense: ReflexDefense,
+              outcomes: {
+                success: [Actions.damage(DamageBand.Medium, Fire)],
+                failure: [Actions.damage(NumericExpressions.multiply([DamageBand.Medium, 0.5]), Fire)],
+              },
+            }),
+          ],
+        }),
+      ],
     }),
   ],
 })
@@ -218,16 +231,18 @@ export const Overload = Abilities.defineAbility('technology/overload', {
         { cost: StaminaCost.Medium, resource: Stamina },
       ],
       potency: IntelligencePotency,
-      targeting: Actions.select({
-        range: RangeBand.Medium,
-        effects: [
-          Actions.test({
-            offense: IntelligenceAttackRating,
-            defense: FortitudeDefense,
-            outcomes: { success: [Actions.damage(DamageBand.Low, Electric), Actions.condition(Stunned, { duration: ActionDurations.rounds(1) })] },
-          }),
-        ],
-      }),
+      effects: [
+        Actions.select({
+          range: RangeBand.Medium,
+          effects: [
+            Actions.test({
+              offense: IntelligenceAttackRating,
+              defense: FortitudeDefense,
+              outcomes: { success: [Actions.damage(DamageBand.Low, Electric), Actions.condition(Stunned, { duration: ActionDurations.rounds(1) })] },
+            }),
+          ],
+        }),
+      ],
     }),
     Actions.action({
       name: 'Mechanical Overload',
@@ -237,17 +252,21 @@ export const Overload = Abilities.defineAbility('technology/overload', {
         { cost: StaminaCost.Medium, resource: Stamina },
       ],
       potency: IntelligencePotency,
-      targeting: Actions.select({
-        range: RangeBand.Medium,
-        filter: [Mechanical],
-        effects: [
-          Actions.test({
-            offense: IntelligenceAttackRating,
-            defense: FortitudeDefense,
-            outcomes: { success: [Actions.damage(DamageBand.Medium, Electric), Actions.condition(Stunned, { duration: ActionDurations.rounds(2) })] },
-          }),
-        ],
-      }),
+      effects: [
+        Actions.select({
+          range: RangeBand.Medium,
+          filter: [Mechanical],
+          effects: [
+            Actions.test({
+              offense: IntelligenceAttackRating,
+              defense: FortitudeDefense,
+              outcomes: {
+                success: [Actions.damage(DamageBand.Medium, Electric), Actions.condition(Stunned, { duration: ActionDurations.rounds(2) })],
+              },
+            }),
+          ],
+        }),
+      ],
     }),
   ],
 })
@@ -264,35 +283,37 @@ export const ChainLightning = Abilities.defineAbility('technology/chain-lightnin
         { cost: StaminaCost.VeryHigh, resource: Stamina },
       ],
       potency: IntelligencePotency,
-      targeting: Actions.select({
-        range: RangeBand.Long,
-        effects: [
-          Actions.test({
-            offense: IntelligenceAttackRating,
-            defense: ReflexDefense,
-            outcomes: {
-              success: [Actions.damage(DamageBand.High, Electric)],
-              failure: [Actions.damage(NumericExpressions.multiply([DamageBand.High, 0.5]), Electric)],
-            },
-          }),
-          Actions.select({
-            range: RangeBand.Medium,
-            count: 3,
-            previous: PreviousTargets.Exclude,
-            targets: [ActionRelation.Ally, ActionRelation.Enemy],
-            effects: [
-              Actions.test({
-                offense: IntelligenceAttackRating,
-                defense: ReflexDefense,
-                outcomes: {
-                  success: [Actions.damage(DamageBand.High, Electric)],
-                  failure: [Actions.damage(NumericExpressions.multiply([DamageBand.High, 0.5]), Electric)],
-                },
-              }),
-            ],
-          }),
-        ],
-      }),
+      effects: [
+        Actions.select({
+          range: RangeBand.Long,
+          effects: [
+            Actions.test({
+              offense: IntelligenceAttackRating,
+              defense: ReflexDefense,
+              outcomes: {
+                success: [Actions.damage(DamageBand.High, Electric)],
+                failure: [Actions.damage(NumericExpressions.multiply([DamageBand.High, 0.5]), Electric)],
+              },
+            }),
+            Actions.select({
+              range: RangeBand.Medium,
+              count: 3,
+              previous: PreviousTargets.Exclude,
+              targets: [ActionRelation.Ally, ActionRelation.Enemy],
+              effects: [
+                Actions.test({
+                  offense: IntelligenceAttackRating,
+                  defense: ReflexDefense,
+                  outcomes: {
+                    success: [Actions.damage(DamageBand.High, Electric)],
+                    failure: [Actions.damage(NumericExpressions.multiply([DamageBand.High, 0.5]), Electric)],
+                  },
+                }),
+              ],
+            }),
+          ],
+        }),
+      ],
     }),
   ],
 })
@@ -309,18 +330,22 @@ export const Incinerate = Abilities.defineAbility('technology/incinerate', {
         { cost: StaminaCost.Medium, resource: Stamina },
       ],
       potency: IntelligencePotency,
-      targeting: Actions.select({
-        range: RangeBand.Medium,
-        effects: [
-          Actions.test({
-            offense: IntelligenceAttackRating,
-            defense: ReflexDefense,
-            outcomes: {
-              success: [Actions.condition(Burning, { duration: ActionDurations.rounds(10), ongoingEffects: [Actions.damage(DamageBand.Low, Fire)] })],
-            },
-          }),
-        ],
-      }),
+      effects: [
+        Actions.select({
+          range: RangeBand.Medium,
+          effects: [
+            Actions.test({
+              offense: IntelligenceAttackRating,
+              defense: ReflexDefense,
+              outcomes: {
+                success: [
+                  Actions.condition(Burning, { duration: ActionDurations.rounds(10), ongoingEffects: [Actions.damage(DamageBand.Low, Fire)] }),
+                ],
+              },
+            }),
+          ],
+        }),
+      ],
     }),
   ],
 })
@@ -366,14 +391,16 @@ export const ScorchingRay = Abilities.defineAbility('technology/scorching-ray', 
         { cost: StaminaCost.High, resource: Stamina },
       ],
       potency: IntelligencePotency,
-      targeting: Actions.select({
-        range: RangeBand.Long,
-        count: 3,
-        repeats: true,
-        effects: [
-          Actions.test({ offense: IntelligenceAttackRating, defense: ArmorClass, outcomes: { success: [Actions.damage(DamageBand.Low, Fire)] } }),
-        ],
-      }),
+      effects: [
+        Actions.select({
+          range: RangeBand.Long,
+          count: 3,
+          repeats: true,
+          effects: [
+            Actions.test({ offense: IntelligenceAttackRating, defense: ArmorClass, outcomes: { success: [Actions.damage(DamageBand.Low, Fire)] } }),
+          ],
+        }),
+      ],
     }),
   ],
 })
@@ -390,19 +417,21 @@ export const LightningRail = Abilities.defineAbility('technology/lightning-rail'
         { cost: StaminaCost.High, resource: Stamina },
       ],
       potency: IntelligencePotency,
-      targeting: Actions.select({
-        area: { type: AreaShape.Line, length: 20, width: 1 },
-        effects: [
-          Actions.test({
-            offense: IntelligenceAttackRating,
-            defense: ReflexDefense,
-            outcomes: {
-              success: [Actions.damage(DamageBand.High, Electric)],
-              failure: [Actions.damage(NumericExpressions.multiply([DamageBand.High, 0.5]), Electric)],
-            },
-          }),
-        ],
-      }),
+      effects: [
+        Actions.select({
+          area: { type: AreaShape.Line, length: 20, width: 1 },
+          effects: [
+            Actions.test({
+              offense: IntelligenceAttackRating,
+              defense: ReflexDefense,
+              outcomes: {
+                success: [Actions.damage(DamageBand.High, Electric)],
+                failure: [Actions.damage(NumericExpressions.multiply([DamageBand.High, 0.5]), Electric)],
+              },
+            }),
+          ],
+        }),
+      ],
     }),
   ],
 })

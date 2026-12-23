@@ -1,39 +1,38 @@
 export * from '@simulacrum/ruleset/action'
 import {
   Action,
-  ActionConditionReference,
   ActionEffect,
   ActionEffectFilter,
   ActionEffectType,
   ConditionDefinitionReference,
   ConditionDefinitions,
-  getConditionDefinition,
+  isConditionDefinition,
 } from '@simulacrum/ruleset/action'
+import { Ruleset } from '@simulacrum/ruleset/ruleset'
 import { ModifyActionEffectCharacterEffect } from '@simulacrum/ruleset/character-effect'
 import { Ability } from '@simulacrum/common/engine/ability'
 import * as Attributes from '@simulacrum/common/engine/attribute'
+import * as Rulesets from '@simulacrum/common/engine/ruleset'
 import * as Tags from '@simulacrum/common/engine/tag'
 import { CharacterEffects } from '@simulacrum/common/engine/engine'
 import { ExpressionEvaluator } from '@bessemer/cornerstone/expression/expression-evaluator'
 import { Arrays, Objects } from '@bessemer/cornerstone'
 
-const ModifiableTypes = new Set<string>([ActionEffectType.Damage, ActionEffectType.Condition, ActionEffectType.ConditionReference])
+const ModifiableTypes = new Set<string>([ActionEffectType.Damage, ActionEffectType.Condition])
 
 /** The condition tags an effect gives: an inline condition's tag, or every tag of a referenced definition. */
-const conditionTags = (effect: ActionEffect): Array<string> => {
-  if (effect.type === ActionEffectType.Condition) {
-    return typeof effect.condition === 'string' ? [] : [effect.condition.id]
+const conditionTags = (effect: ActionEffect, ruleset: Ruleset): Array<string> => {
+  if (effect.type !== ActionEffectType.Condition || typeof effect.condition === 'string') {
+    return []
   }
 
-  if (effect.type === ActionEffectType.ConditionReference) {
-    return getConditionDefinition(effect.condition).tags.map((it) => it.id)
-  }
-
-  return []
+  return isConditionDefinition(effect.condition)
+    ? Rulesets.getEntityById(effect.condition.id, ruleset).tags.map((it) => it.id)
+    : [effect.condition.id]
 }
 
 /** ability is null for a creature's own actions, which no ability filter matches. */
-export const matchesFilter = (filter: ActionEffectFilter, effect: ActionEffect, ability: Ability | null): boolean => {
+export const matchesFilter = (filter: ActionEffectFilter, effect: ActionEffect, ability: Ability | null, ruleset: Ruleset): boolean => {
   if (!filter.effectTypes.includes(effect.type)) {
     return false
   }
@@ -54,7 +53,7 @@ export const matchesFilter = (filter: ActionEffectFilter, effect: ActionEffect, 
   }
 
   if (!Arrays.isEmpty(filter.conditions)) {
-    return conditionTags(effect).some((it) => filter.conditions.includes(it as (typeof filter.conditions)[number]))
+    return conditionTags(effect, ruleset).some((it) => filter.conditions.includes(it as (typeof filter.conditions)[number]))
   }
 
   return true
@@ -69,7 +68,8 @@ const modifyEffects = <T>(
   value: T,
   ability: Ability | null,
   modifiers: Array<ModifyActionEffectCharacterEffect>,
-  evaluator: ExpressionEvaluator
+  evaluator: ExpressionEvaluator,
+  ruleset: Ruleset
 ): T => {
   const visit = (value: unknown): unknown => {
     if (Array.isArray(value)) {
@@ -85,7 +85,7 @@ const modifyEffects = <T>(
       return mapped
     }
 
-    const matching = modifiers.filter((it) => matchesFilter(it.filter, mapped, ability)).map(CharacterEffects.sourceModifier)
+    const matching = modifiers.filter((it) => matchesFilter(it.filter, mapped, ability, ruleset)).map(CharacterEffects.sourceModifier)
     return Arrays.isEmpty(matching) ? mapped : Attributes.evaluateAttribute(Attributes.attribute<ActionEffect>(mapped), matching, evaluator).value
   }
 
@@ -96,13 +96,10 @@ export const evaluateActions = (
   actions: Array<Action>,
   ability: Ability | null,
   modifiers: Array<ModifyActionEffectCharacterEffect>,
-  evaluator: ExpressionEvaluator
+  evaluator: ExpressionEvaluator,
+  ruleset: Ruleset
 ): Array<Action> => {
-  return Arrays.isEmpty(modifiers) ? actions : modifyEffects(actions, ability, modifiers, evaluator)
-}
-
-const isConditionReference = (value: object): value is ActionConditionReference => {
-  return (value as { type?: unknown }).type === ActionEffectType.ConditionReference
+  return Arrays.isEmpty(modifiers) ? actions : modifyEffects(actions, ability, modifiers, evaluator, ruleset)
 }
 
 const referencedConditions = (value: unknown): Array<ConditionDefinitionReference> => {
@@ -114,8 +111,8 @@ const referencedConditions = (value: unknown): Array<ConditionDefinitionReferenc
     return []
   }
 
-  const own = isConditionReference(value) ? [value.condition] : []
-  return [...own, ...Object.values(value).flatMap(referencedConditions)]
+  const nested = Object.values(value).flatMap(referencedConditions)
+  return isConditionDefinition(value) ? [value, ...nested] : nested
 }
 
 /**
@@ -127,6 +124,7 @@ export const evaluateConditions = (
   ability: Ability | null,
   modifiers: Array<ModifyActionEffectCharacterEffect>,
   evaluator: ExpressionEvaluator,
+  ruleset: Ruleset,
   found: ConditionDefinitions = {}
 ): ConditionDefinitions => {
   referencedConditions(value).forEach((reference) => {
@@ -134,9 +132,9 @@ export const evaluateConditions = (
       return
     }
 
-    const evaluated = modifyEffects(getConditionDefinition(reference), ability, modifiers, evaluator)
+    const evaluated = modifyEffects(Rulesets.getEntityById(reference.id, ruleset), ability, modifiers, evaluator, ruleset)
     found[reference.id] = evaluated
-    evaluateConditions(evaluated, ability, modifiers, evaluator, found)
+    evaluateConditions(evaluated, ability, modifiers, evaluator, ruleset, found)
   })
 
   return found
