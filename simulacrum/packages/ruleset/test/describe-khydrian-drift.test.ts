@@ -87,8 +87,7 @@ test('Acid Splash', () => {
       '  **Attack:** Agility vs. Reflex',
       '  **Success:** Each target takes 1d6 + Agility Potency Acid damage.',
       '    Each target is affected by Corroded for 3 rounds.',
-      '      Ongoing:',
-      '        The affected creature takes 1d6 + Agility Potency Acid damage.',
+      '      **Ongoing:** The affected creature takes 1d6 + Agility Potency Acid damage.',
     ].join('\n')
   )
 })
@@ -394,16 +393,14 @@ test('Living Bomb', () => {
       '  **Attack:** Intelligence vs. Fortitude',
       '  **Success:** The target is affected by Living Bomb for 2 rounds.',
       '**Living Bomb** · Condition (Burning) for 2 rounds',
-      '  Ongoing:',
-      '    The affected creature takes 1d6 + Intelligence Potency Fire damage.',
-      '  When it ends:',
-      '    If the affected creature is Primed:',
-      "      The affected creature's Primed ends.",
-      '      Then, against each creature in a 3-square burst around the affected creature:',
-      '        **Attack:** Intelligence vs. Reflex',
-      '        **Success:** Each of them takes 3d6 + 3 × Intelligence Potency Fire damage.',
-      '          Each of them is affected by Living Bomb for 2 rounds.',
-      '        **Failure:** Each of them takes half Fire damage.',
+      '  **Ongoing:** The affected creature takes 1d6 + Intelligence Potency Fire damage.',
+      '  **When it ends:** If the affected creature is Primed:',
+      "    The affected creature's Primed ends.",
+      '    Then, against each creature in a 3-square burst around the affected creature:',
+      '      **Attack:** Intelligence vs. Reflex',
+      '      **Success:** Each of them takes 3d6 + 3 × Intelligence Potency Fire damage.',
+      '        Each of them is affected by Living Bomb for 2 rounds.',
+      '      **Failure:** Each of them takes half Fire damage.',
     ].join('\n')
   )
 })
@@ -517,12 +514,10 @@ test('Time Dilation', () => {
       '**1 Major Action**',
       '**Target:** You or an ally within 12 squares',
       '  The target is affected by Time Dilation for 10 rounds.',
-      '    Has a Deferred Damage pool.',
-      '    Ongoing:',
-      '      The affected creature takes damage equal to one-half its Deferred Damage, rounded up.',
+      '    It has a Deferred Damage pool.',
+      '    **Ongoing:** The affected creature takes damage equal to one-half its Deferred Damage, rounded up.',
       '      The affected creature loses deferred damage equal to one-half its Deferred Damage, rounded up.',
-      '    When it ends:',
-      '      The affected creature takes damage equal to its Deferred Damage.',
+      '    **When it ends:** The affected creature takes damage equal to its Deferred Damage.',
       '    **Trigger:** The affected creature takes damage',
       '    The triggering damage is prevented.',
       '    The affected creature gains deferred damage equal to the triggering damage.',
@@ -628,5 +623,26 @@ test('Conditions and defenses link to their rules', () => {
     '**Target:** One creature that is Burning within 8 squares',
     '  **Attack:** Agility vs. [Armor Class](characteristic:armor-class)',
     '  **Success:** The target is [Stunned](condition-tag:stunned) for 1 round.',
+  ])
+})
+
+test('A characteristic a condition sets belongs to the creature it is on', () => {
+  const flightSpeed = characteristic('flight-speed', 'Flight Speed', 'flightSpeed')
+  const movementSpeed = characteristic('movement-speed', 'Movement Speed', 'movementSpeed')
+  const flying = Actions.condition('Flying', {
+    duration: ActionDurations.rounds(10),
+    effects: [CharacterEffects.modifyCharacteristic(flightSpeed, Attributes.modifier(Patches.set(movementSpeed.variable)))],
+  })
+  const ability = Abilities.defineAbility('test/fly', {
+    name: 'Fly',
+    actions: [Actions.action({ effects: [Actions.select({ range: RangeBand.Touch, effects: [flying] })] }), Actions.action({ effects: [flying] })],
+  })
+
+  expect(ability.actions.flatMap((it) => toLines(Actions.describeBody(it, TestRuleset)))).toEqual([
+    '**Target:** One creature within 1 square',
+    '  The target is affected by Flying for 10 rounds.',
+    '    Its Flight Speed becomes its Movement Speed.',
+    'You are affected by Flying for 10 rounds.',
+    '  Your Flight Speed becomes your Movement Speed.',
   ])
 })

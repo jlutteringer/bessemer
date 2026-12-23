@@ -1,7 +1,7 @@
 'use client'
 
 import { ReactNode } from 'react'
-import { Link, List, Typography } from '@mui/material'
+import { Box, Link, Typography } from '@mui/material'
 import { RichTextJson } from '@bessemer/cornerstone/rich-text'
 import { Dictionary } from '@bessemer/cornerstone/types'
 import { Arrays, Objects, Results, Strings, Uris } from '@bessemer/cornerstone'
@@ -13,7 +13,7 @@ import { useRuleset } from '@simulacrum/ui/ruleset/use-ruleset'
 import { Rulesets } from '@simulacrum/common/engine/engine'
 import { RulesetEntityPopover } from '@simulacrum/ui/components/RulesetEntityPopover'
 
-export const SimulacrumRichText = ({ text, variant = 'body1' }: { text: RichTextJson; variant?: 'body1' | 'body2' }) => {
+export const SimulacrumRichText = ({ text, variant = 'body1' }: { text: RichTextJson; variant?: keyof typeof Handlers }) => {
   if (Arrays.isEmpty(text.content ?? [])) {
     return null
   }
@@ -21,7 +21,7 @@ export const SimulacrumRichText = ({ text, variant = 'body1' }: { text: RichText
   return (
     <MuiRichTextRenderer
       content={text}
-      handlers={variant === 'body2' ? Body2Handlers : RuleLinkHandlers}
+      handlers={Handlers[variant]}
     />
   )
 }
@@ -93,13 +93,35 @@ const Body2Paragraph: RichTextElement = (props) => (
   </Typography>
 )
 
-const Body2BulletList: RichTextElement = (props) => (
-  <List
-    disablePadding
-    sx={{ listStyleType: 'disc', pl: 2.5 }}
+const RulesParagraph: RichTextElement = (props) => (
+  <Typography
+    variant="body2"
+    sx={{ 'p + &, ul + &': { mt: 0.75 } }}
   >
     {props.children}
-  </List>
+  </Typography>
 )
 
-const Body2Handlers: Dictionary<RichTextElement> = { ...RuleLinkHandlers, paragraph: Body2Paragraph, bulletList: Body2BulletList }
+const RulesList: RichTextElement = (props) => (
+  <Box
+    component="ul"
+    sx={{ listStyle: 'none', m: 0, p: 0, 'li > &': { ml: 0.5, pl: 1.5, borderLeft: 2, borderColor: 'divider' } }}
+  >
+    {props.children}
+  </Box>
+)
+
+const RulesListItem: RichTextElement = (props) => (
+  <Box
+    component="li"
+    sx={{ mt: 0.75, '& > ul': { mt: 0.75 }, '& > ul > li:first-of-type': { mt: 0 } }}
+  >
+    {props.children}
+  </Box>
+)
+
+const Handlers = {
+  body1: RuleLinkHandlers,
+  body2: { ...RuleLinkHandlers, paragraph: Body2Paragraph },
+  rules: { ...RuleLinkHandlers, paragraph: RulesParagraph, bulletList: RulesList, listItem: RulesListItem },
+} satisfies Dictionary<Dictionary<RichTextElement>>

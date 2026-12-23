@@ -918,7 +918,7 @@ test('Mirror Image', () => {
       '**1 Minor Action**',
       '**Target:** Self',
       '  You are affected by Mirror Image (3 stacks) for 1 hour. It ends early if it has no stacks left.',
-      '    +2 Armor Class per stack',
+      '    +2 Armor Class per stack.',
       '    **Trigger:** An attack misses you',
       '    Remove 1 stack from Mirror Image.',
     ].join('\n')
@@ -1078,10 +1078,10 @@ test('Sanctuary', () => {
       '**1 Standard Action**',
       '**Target:** You or one creature within 10 squares',
       '  The target is affected by Sanctuary until the end of your next turn or until it attacks a creature.',
-      '    +5 Armor Class',
-      '    +5 Fortitude',
-      '    +5 Reflex',
-      '    +5 Will',
+      '    +5 Armor Class.',
+      '    +5 Fortitude.',
+      '    +5 Reflex.',
+      '    +5 Will.',
     ].join('\n')
   )
 })

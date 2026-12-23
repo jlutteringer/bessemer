@@ -1,7 +1,7 @@
 import { CharacterSheet } from '@simulacrum/common/engine/character/character'
-import { Abilities, Actions, CharacterEffects, ResourcePools, Rulesets } from '@simulacrum/common/engine/engine'
+import { Abilities, Actions, CharacterEffects, Rulesets } from '@simulacrum/common/engine/engine'
 import { Ruleset } from '@simulacrum/common/engine/ruleset'
-import { Ability, AbilityAction } from '@simulacrum/common/engine/ability'
+import { Ability } from '@simulacrum/common/engine/ability'
 import { CreatureAction } from '@simulacrum/common/engine/creature'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { ActionType } from '@simulacrum/ruleset/action'
@@ -11,7 +11,7 @@ import { RulesetEntity, RulesetEntityType } from '@simulacrum/ruleset/ruleset-en
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { RichTextJson } from '@bessemer/cornerstone/rich-text'
 import { EvaluateExpression } from '@bessemer/cornerstone/expression'
-import { Arrays, Assertions, Maths, Objects } from '@bessemer/cornerstone'
+import { Arrays, Maths, Objects } from '@bessemer/cornerstone'
 
 const withLabel = (text: RichTextJson, label: RichTextJson): RichTextJson => {
   const labelText = (label.content ?? []).flatMap((it) => it.content ?? [])
@@ -96,30 +96,18 @@ const getRecoveryLabels = (refresh: Array<CooldownRate>, evaluate: EvaluateExpre
   })
 }
 
-export const getAbilityResourceLabels = (ability: Ability, sheet: CharacterSheet, evaluate: EvaluateExpression, ruleset: Ruleset): Array<string> => {
-  const costs = Arrays.dedupeBy(
-    ability.actions
-      .flatMap((it) => it.costs)
-      .map((it) => ({ cost: it.cost, reference: it.resource?.id ?? ability.resource?.id }))
-      .filter((it) => Objects.isNil(it.reference) || it.reference === ability.resource?.id || Objects.isPresent(sheet.resources[it.reference])),
-    (it) => it.reference
+/** The ability's own limited uses. What it spends from other pools is on each action. */
+export const getAbilityUsesLabel = (ability: Ability, sheet: CharacterSheet, evaluate: EvaluateExpression): string | null => {
+  if (Objects.isNil(ability.resource)) {
+    return null
+  }
+
+  const resource = sheet.resources[ability.resource.id] ?? ability.resource
+  const cost = ability.actions.flatMap((it) => it.costs).find((it) => Objects.isNil(it.resource) || it.resource.id === resource.id)
+  const amount = Objects.isNil(cost) ? 1 : evaluate(cost.cost)
+  return [`Uses: ${evaluate(resource.size)}`, ...(amount === 1 ? [] : [`costs ${amount}`]), ...getRecoveryLabels(resource.refresh, evaluate)].join(
+    ' · '
   )
-
-  return costs.map(({ cost, reference }) => {
-    Assertions.assertPresent(reference, () => `Ability [${ability.id}] has a cost without a resource, but no resource of its own`)
-    const resource = sheet.resources[reference] ?? ResourcePools.getResourcePoolById(reference, ruleset)
-    const costValue = evaluate(cost)
-
-    if (resource.id !== ability.resource?.id) {
-      return `${resource.name}: ${costValue}`
-    }
-
-    return [
-      `Uses: ${evaluate(resource.size)}`,
-      ...(costValue === 1 ? [] : [`costs ${costValue}`]),
-      ...getRecoveryLabels(resource.refresh, evaluate),
-    ].join(' · ')
-  })
 }
 
 export const hasDescribedActions = (ability: Ability): boolean => {

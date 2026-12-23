@@ -20,7 +20,7 @@ import { ExpressionFormat } from '@simulacrum/ui/components/ExpressionFormat'
 import { useRuleset } from '@simulacrum/ui/ruleset/use-ruleset'
 import { CharacterSheetContext, useCharacterEvaluator } from '@simulacrum/ui/character/character-sheet-context'
 import {
-  getAbilityResourceLabels,
+  getAbilityUsesLabel,
   getActionLabel,
   getEffectSourceEntity,
   getPassiveEffects,
@@ -125,8 +125,8 @@ const AbilityContent = ({ ability: entity }: { ability: Ability }) => {
     : characterContext?.character.abilities.find((it) => it.ability.id === entity.id)?.ability ?? Abilities.buildDefaultValue(entity)
   const evaluate = useCharacterEvaluator()
   const passiveEffects = getPassiveEffects(ability.effects, ruleset, evaluate)
-  const resourceLabels =
-    Objects.isNil(characterContext) || Objects.isNil(evaluate) ? [] : getAbilityResourceLabels(ability, characterContext.character, evaluate, ruleset)
+  const usesLabel =
+    Objects.isNil(characterContext) || Objects.isNil(evaluate) ? null : getAbilityUsesLabel(ability, characterContext.character, evaluate)
 
   return (
     <>
@@ -144,12 +144,12 @@ const AbilityContent = ({ ability: entity }: { ability: Ability }) => {
           variant="body2"
         />
       ))}
-      {!Arrays.isEmpty(resourceLabels) && (
+      {Objects.isPresent(usesLabel) && (
         <Typography
           variant="caption"
           component="p"
         >
-          {resourceLabels.join(' · ')}
+          {usesLabel}
         </Typography>
       )}
       {hasDescribedActions(ability) ? (
@@ -212,7 +212,7 @@ const ActionRules = ({ action }: { action: AbilityAction }) => {
   return Objects.isNil(rules) ? null : (
     <SimulacrumRichText
       text={rules}
-      variant="body2"
+      variant="rules"
     />
   )
 }

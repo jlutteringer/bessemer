@@ -263,6 +263,16 @@ const fold = ([first, ...rest]: Array<Block>, label?: string): Block => {
   return Objects.isNil(first) ? block('', [], label) : block(body(first), [...first.children, ...rest], label)
 }
 
+/** Blocks after a bold label: the first continues its line, unless it has a label of its own. */
+const labelled = (label: string, blocks: Array<Block>): Array<Block> => {
+  const [first] = blocks
+  if (Objects.isNil(first)) {
+    return []
+  }
+
+  return [Objects.isPresent(first.label) ? block('', blocks, label) : fold(blocks, label)]
+}
+
 const body = (it: Block): string => {
   return `${it.lead ?? ''}${Objects.isNil(it.label) ? '' : `**${it.label}:** `}${it.text}`
 }
@@ -647,6 +657,27 @@ const describePassive = (effect: AbilityEffect, scope: Scope): string => {
 
   const change = describeCharacteristicPatch(effect.modifier, scope.nameOf(effect.characteristic), scope)
   return `${change}${describeModifierCondition(effect.modifier, scope)}`
+}
+
+/** describePassive as a sentence about the creature a condition or conjuration gives it to. */
+const describeLasting = (effect: AbilityEffect, owner: Subject, scope: Scope): string => {
+  if (effect.type === CharacterEffectTypeEnum.Descriptive) {
+    return describePassive(effect, scope)
+  }
+
+  if (effect.type === CharacterEffectTypeEnum.GainResourcePool) {
+    return `${owner.you ? 'You have' : 'It has'} a ${scope.nameOf(effect.resourcePool)} pool.`
+  }
+
+  const { patch } = effect.modifier
+  if (patch.type !== PatchType.Set) {
+    return `${describePassive(effect, scope)}.`
+  }
+
+  const value = patch.value as Expression<number>
+  const name = `${Strings.capitalize(its(owner))} ${scope.nameOf(effect.characteristic)}`
+  const becomes = words(isVariable(value) ? its(owner) : '', formatExpression(value, scope))
+  return `${name} becomes ${becomes}${describeModifierCondition(effect.modifier, scope)}.`
 }
 
 const describeModifierCondition = ({ condition }: Modifier<unknown>, scope: Scope): string => {
@@ -1222,9 +1253,9 @@ const describeConditionBody = (
 ): Array<Block> => {
   const inner: Scope = { ...scope, subject: bearer, condition: name, bearer: bearer.text }
   return [
-    ...condition.effects.filter(isPassive).map((it) => block(describePassive(it, scope))),
-    ...section('Ongoing:', describeEffects(condition.ongoingEffects, inner)),
-    ...section('When it ends:', describeEffects(condition.endEffects, inner)),
+    ...condition.effects.filter(isPassive).map((it) => block(describeLasting(it, bearer, scope))),
+    ...labelled('Ongoing', describeEffects(condition.ongoingEffects, inner)),
+    ...labelled('When it ends', describeEffects(condition.endEffects, inner)),
     ...condition.triggers.flatMap((it) => describeTriggered(it, inner)),
     ...[...condition.actions, ...upkeepActions(condition.duration)].flatMap((it) => describeActionBlocks(it, inner)),
   ]
@@ -1298,8 +1329,8 @@ const describeConjure = (conjuration: ActionConjure, scope: Scope): Block => {
   const inner: Scope = { ...scope, subject: one(name), bearer: name }
   return block(`Conjures ${name} in an unoccupied space${within}${describeDuration(conjuration.duration, scope)}.`, [
     ...(stats.length === 0 ? [] : [block(`${name} has ${stats.join(', ')}.`)]),
-    ...effects.filter(isPassive).map((it) => block(describePassive(it, scope))),
-    ...section('When it appears:', describeEffects(conjuration.onCreate, inner)),
+    ...effects.filter(isPassive).map((it) => block(describeLasting(it, inner.subject, scope))),
+    ...labelled('When it appears', describeEffects(conjuration.onCreate, inner)),
     ...[...actions, ...upkeepActions(conjuration.duration)].flatMap((it) => describeActionBlocks(it, inner)),
   ])
 }
