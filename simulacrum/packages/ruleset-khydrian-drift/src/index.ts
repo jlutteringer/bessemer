@@ -45,7 +45,7 @@ import * as Weapons from '@simulacrum/ruleset-khydrian-drift/weapon'
 import * as Cyberware from '@simulacrum/ruleset-khydrian-drift/cyberware'
 import * as Hardpoints from '@simulacrum/ruleset-khydrian-drift/tech-hardpoint'
 import { CharacterEffects } from '@simulacrum/ruleset'
-import { Allied, Class, HeavilyObscured, Hostile, Primary } from '@simulacrum/ruleset-khydrian-drift/tag'
+import { Class, HeavilyObscured, Hostile, Primary } from '@simulacrum/ruleset-khydrian-drift/tag'
 import { AllCharacteristicGroups, AllCharacteristics } from '@simulacrum/ruleset-khydrian-drift/characteristic'
 import { AllSkillProficiencies, SkillProficiency } from '@simulacrum/ruleset-khydrian-drift/skill-proficiency'
 import { SkillsContent } from '@simulacrum/ruleset-khydrian-drift/content/content-skills'
@@ -76,7 +76,6 @@ export const KhydrianDrift: Ruleset = {
     ...AllCharacteristicGroups,
     Class,
     Primary,
-    Allied,
     Hostile,
     HeavilyObscured,
     SkillProficiency,

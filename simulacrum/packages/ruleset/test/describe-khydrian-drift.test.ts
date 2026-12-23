@@ -24,6 +24,7 @@ import {
   ReflexDefense,
   TestRuleset,
 } from './fixtures/khydrian-drift'
+import { characteristic } from './fixtures/fixture'
 import { HeavilyObscured, HitPoints, Living, Melee, Slowed, Weapon } from './fixtures/placeholders'
 import { Expressions, NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
 import { RoundingMode } from '@bessemer/cornerstone/math'
@@ -574,7 +575,7 @@ test('Passive effects', () => {
       Attributes.modifier(Patches.sum(-1), { condition: Expressions.lessThan(BrawnPotency.variable, 1) })
     ),
     CharacterEffects.modifyCharacteristic(
-      HitPoints,
+      characteristic('hit-points', 'Hit Points', 'hitPoints'),
       Attributes.modifier(Patches.sum(NumericExpressions.multiply([NumericExpressions.sum([8, BrawnPotency.variable]), AgilityPotency.variable])))
     ),
     CharacterEffects.modifyCharacteristic(ArmorClass, Attributes.modifier(Patches.sum(NumericExpressions.max([AgilityPotency.variable, 1])))),

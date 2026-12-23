@@ -16,6 +16,7 @@ import {
   ModifyResourcePoolEffect,
 } from '@simulacrum/ruleset/character-effect'
 import { Modifier } from '@simulacrum/ruleset/attribute'
+import { contains, isVariable, mentions, variableName } from '@simulacrum/ruleset/expression-search'
 import { Arrays, Assertions, Maths, Objects, Patches, Strings } from '@bessemer/cornerstone'
 import { RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
 import { CombinabilityType } from '@bessemer/cornerstone/combinable'
@@ -95,7 +96,6 @@ import {
   TargetType,
   TestDamage,
   TestDie,
-  TotalExpression,
   TouchRange,
   ResourceAmountExpression,
   TriggeredAction,
@@ -255,32 +255,6 @@ const toPlainText = (node: RichTextJson): string => {
 // ---------------------------------------------------------------------------------------------------------------------
 // Expressions
 
-const variableName = (expression: Expression<unknown>): string | null => {
-  return ExpressionBuilders.isType(expression, VariableExpression) ? expression.name : null
-}
-
-const isVariable = (expression: Expression<unknown>, variable: Expression<unknown>): boolean => {
-  return Objects.isPresent(variableName(expression)) && variableName(expression) === variableName(variable)
-}
-
-/** Whether any part of the expression matches. */
-const contains = (expression: unknown, matches: (it: Expression<unknown>) => boolean): boolean => {
-  if (Array.isArray(expression)) {
-    return expression.some((it) => contains(it, matches))
-  }
-
-  if (!Objects.isObject(expression)) {
-    return false
-  }
-
-  return matches(expression as Expression<unknown>) || Object.values(expression).some((it) => contains(it, matches))
-}
-
-/** Whether the variable appears anywhere in the expression. */
-const mentions = (expression: unknown, variable: Expression<unknown>): boolean => {
-  return contains(expression, (it) => isVariable(it, variable))
-}
-
 /** An amount worked out from something else, read as "damage equal to X" rather than "X damage". */
 const isComputed = (amount: Expression<number>): boolean => {
   return (
@@ -419,8 +393,6 @@ Formatter.register(ResourceAmountExpression, ({ creature, resource }, _, scope) 
   const owner = name === scope?.subject.text ? (scope.subject.you ? 'your' : 'its') : `${name}'s`
   return `${owner} ${referenceName(resource)}`
 })
-
-Formatter.register(TotalExpression, ({ rolls }, map) => `the total of ${map(rolls)}`)
 
 Formatter.register(ArrayExpressions.MapExpression, ({ list, mapper }, map) => `${map(mapper.body)} of ${map(list)}`)
 

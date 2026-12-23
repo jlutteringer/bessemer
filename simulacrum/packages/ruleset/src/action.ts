@@ -215,7 +215,6 @@ export type ActionConjure = ActionTargetingBase & {
   onCreate: Array<ActionEffect>
 }
 
-/** What fires a trigger. The subject is who the event is about; the object is the other party. */
 export const TurnBoundary = {
   /** The subject starts its turn. */
   TurnStart: 'TurnStart',
@@ -224,6 +223,7 @@ export const TurnBoundary = {
 } as const
 export type TurnBoundary = ValueOf<typeof TurnBoundary>
 
+/** What fires a trigger. The subject is who the event is about; the object is the other party. */
 export const TriggerEvent = {
   ...TurnBoundary,
   /** The subject fails a saving throw against the enclosing condition. */
@@ -240,7 +240,7 @@ export const TriggerEvent = {
   TakesDamage: 'TakesDamage',
   /** The subject fails a test (a check, save or attack roll; narrow it with tests). */
   FailsTest: 'FailsTest',
-  /** The subject uses an action (narrow it with source). Fires when the action is declared, before its cost is paid, so modify(ModifyTarget.Cost) changes what it costs. */
+  /** The subject uses an action (narrow it with source). Fires when the action is declared, before its cost is paid, so setCost changes what it costs. */
   UsesAction: 'UsesAction',
 } as const
 export type TriggerEvent = ValueOf<typeof TriggerEvent>
@@ -1113,21 +1113,6 @@ export const ConditionDamageExpression = ExpressionBuilders.expression({
 
 export const conditionDamage = ConditionDamageExpression.builder
 
-export const TotalExpression = ExpressionBuilders.expression({
-  expressionKey: 'Roll.Total',
-  builder: (rolls: Expression<Array<number>>) => {
-    return { rolls }
-  },
-  resolver: (expression, resolve): ExpressionResult<number> => {
-    const rolls = resolve(expression.rolls)
-    return Eithers.isLeft(rolls)
-      ? resolve(NumericExpressions.sum(rolls))
-      : Eithers.right(ExpressionBuilders.copy(expression, { rolls: ExpressionBuilders.toExpression(rolls) }))
-  },
-})
-
-export const total = TotalExpression.builder
-
 export const OngoingDamageExpression = ExpressionBuilders.expression({
   expressionKey: 'Creature.OngoingDamage',
   builder: (condition: ConditionMatch, creature: ActionRole = ActionRole.Target) => {
@@ -1242,10 +1227,6 @@ export const damageFilter = (props: ActionEffectFilterProps & { damageTypes?: Ar
 
 export const conditionFilter = (props: ActionEffectFilterProps & { conditions?: Array<ConditionTag> }): ActionEffectFilter => {
   return effectFilter([ActionEffectType.Condition], props)
-}
-
-export const addDamage = (bonus: Expression<number>): Patch<ActionDamage> => {
-  return Patches.patch<ActionDamage>({ amount: Patches.sum(bonus) })
 }
 
 export const increasePotency = (amount: Expression<number>): Patch<ActionDamage> => {

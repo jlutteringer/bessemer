@@ -6,7 +6,7 @@ import { Blinded, Burning, Deafened, Primed } from '@simulacrum/ruleset-khydrian
 import { Acid, Fire, Physical } from '@simulacrum/ruleset-khydrian-drift/damage-type'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
-import { ActionRelation } from '@simulacrum/ruleset/action'
+import { ActionRelation, TestDamage } from '@simulacrum/ruleset/action'
 import { HeavilyObscured } from '@simulacrum/ruleset-khydrian-drift/tag'
 import * as ActionEconomy from '@simulacrum/ruleset-khydrian-drift/action-economy'
 import { NumericExpressions } from '@bessemer/cornerstone/expression'
@@ -43,7 +43,7 @@ export const GrenadeBandolier = Abilities.defineAbility('hardpoint/grenade-bando
               defense: ReflexDefense,
               outcomes: {
                 success: [Actions.damage(DamageBand.Medium, Physical)],
-                failure: [Actions.damage(NumericExpressions.multiply([DamageBand.Medium, 0.5]), Physical)],
+                failure: [Actions.damage(Actions.half(TestDamage), Physical)],
               },
             }),
           ],

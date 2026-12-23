@@ -7,8 +7,10 @@ import {
   ConditionDefinitionReference,
   ConditionDefinitions,
   isConditionDefinition,
+  TestDamage,
 } from '@simulacrum/ruleset/action'
 import { Ruleset } from '@simulacrum/ruleset/ruleset'
+import { mentions } from '@simulacrum/ruleset/expression-search'
 import { ModifyActionEffectCharacterEffect } from '@simulacrum/ruleset/character-effect'
 import { Ability } from '@simulacrum/common/engine/ability'
 import * as Attributes from '@simulacrum/common/engine/attribute'
@@ -18,7 +20,7 @@ import { CharacterEffects } from '@simulacrum/common/engine/engine'
 import { ExpressionEvaluator } from '@bessemer/cornerstone/expression/expression-evaluator'
 import { Arrays, Objects } from '@bessemer/cornerstone'
 
-const ModifiableTypes = new Set<string>([ActionEffectType.Damage, ActionEffectType.Condition])
+const ModifiableTypes = new Set<unknown>([ActionEffectType.Damage, ActionEffectType.Condition])
 
 /** The condition tags an effect gives: an inline condition's tag, or every tag of a referenced definition. */
 const conditionTags = (effect: ActionEffect, ruleset: Ruleset): Array<string> => {
@@ -45,6 +47,11 @@ export const matchesFilter = (filter: ActionEffectFilter, effect: ActionEffect, 
     return false
   }
 
+  // TestDamage is a roll that already has its modifiers
+  if (effect.type === ActionEffectType.Damage && mentions(effect.amount, TestDamage)) {
+    return false
+  }
+
   if (effect.type === ActionEffectType.Damage && !Arrays.isEmpty(filter.damageTypes)) {
     const damageType = effect.damageType as { id?: string } | null
     if (Objects.isNil(damageType?.id) || !filter.damageTypes.includes(damageType.id as (typeof filter.damageTypes)[number])) {
@@ -59,8 +66,8 @@ export const matchesFilter = (filter: ActionEffectFilter, effect: ActionEffect, 
   return true
 }
 
-const isModifiable = (value: Record<string, unknown>): value is ActionEffect => {
-  return typeof value['type'] === 'string' && ModifiableTypes.has(value['type'])
+const isModifiable = (value: { type?: unknown }): value is ActionEffect => {
+  return ModifiableTypes.has(value.type)
 }
 
 /** Applies the modifiers to every damage and condition effect in the value, however deeply it nests. */

@@ -1,14 +1,14 @@
 import { Maths } from '@bessemer/cornerstone'
 import { Abilities, Attributes, CharacterEffects, Traits, Actions, ActionDurations } from '@simulacrum/ruleset'
-import { ActionRelation, ActionRole, PreviousTargets } from '@simulacrum/ruleset/action'
-import { NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
+import { ActionRelation, ActionRole, PreviousTargets, TestDamage } from '@simulacrum/ruleset/action'
+import { RandomExpressions } from '@bessemer/cornerstone/expression'
 import { AreaShape } from '@simulacrum/ruleset/targeting'
 import { Burning, Primed, Stunned } from '@simulacrum/ruleset-khydrian-drift/condition'
 import { Mechanical } from '@simulacrum/ruleset-khydrian-drift/creature-type'
 import { Acid, Electric, Fire } from '@simulacrum/ruleset-khydrian-drift/damage-type'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import * as ActionEconomy from '@simulacrum/ruleset-khydrian-drift/action-economy'
-import { Allied, Primary } from '@simulacrum/ruleset-khydrian-drift/tag'
+import { Primary } from '@simulacrum/ruleset-khydrian-drift/tag'
 import { GeneralLoadoutSlot, LargeTechHardpoint, MediumTechHardpoint, SmallTechHardpoint } from '@simulacrum/ruleset-khydrian-drift/loadout'
 import { Omnitool } from '@simulacrum/ruleset-khydrian-drift/tech-hardpoint'
 import { Stamina } from '@simulacrum/ruleset-khydrian-drift/resource-pool'
@@ -69,7 +69,7 @@ export const LivingBombCondition = Actions.defineCondition('technology/living-bo
             defense: ReflexDefense,
             outcomes: {
               success: [Actions.damage(DamageBand.High, Fire), Actions.condition(self)],
-              failure: [Actions.damage(NumericExpressions.multiply([DamageBand.High, 0.5]), Fire)],
+              failure: [Actions.damage(Actions.half(TestDamage), Fire)],
             },
           }),
         ],
@@ -155,7 +155,7 @@ export const Cauterize = Abilities.defineAbility('technology/cauterize', {
       effects: [
         Actions.select({
           range: RangeBand.Touch,
-          filter: [Allied],
+          targets: [ActionRelation.Ally],
           effects: [
             Actions.damage(RandomExpressions.dice(2, 6), Fire),
             Actions.end({ count: Maths.Infinity, optional: true, by: ActionRole.Target }),
@@ -209,7 +209,7 @@ export const GoutOfFlame = Abilities.defineAbility('technology/gout-of-flame', {
               defense: ReflexDefense,
               outcomes: {
                 success: [Actions.damage(DamageBand.Medium, Fire)],
-                failure: [Actions.damage(NumericExpressions.multiply([DamageBand.Medium, 0.5]), Fire)],
+                failure: [Actions.damage(Actions.half(TestDamage), Fire)],
               },
             }),
           ],
@@ -292,7 +292,7 @@ export const ChainLightning = Abilities.defineAbility('technology/chain-lightnin
               defense: ReflexDefense,
               outcomes: {
                 success: [Actions.damage(DamageBand.High, Electric)],
-                failure: [Actions.damage(NumericExpressions.multiply([DamageBand.High, 0.5]), Electric)],
+                failure: [Actions.damage(Actions.half(TestDamage), Electric)],
               },
             }),
             Actions.select({
@@ -306,7 +306,7 @@ export const ChainLightning = Abilities.defineAbility('technology/chain-lightnin
                   defense: ReflexDefense,
                   outcomes: {
                     success: [Actions.damage(DamageBand.High, Electric)],
-                    failure: [Actions.damage(NumericExpressions.multiply([DamageBand.High, 0.5]), Electric)],
+                    failure: [Actions.damage(Actions.half(TestDamage), Electric)],
                   },
                 }),
               ],
@@ -426,7 +426,7 @@ export const LightningRail = Abilities.defineAbility('technology/lightning-rail'
               defense: ReflexDefense,
               outcomes: {
                 success: [Actions.damage(DamageBand.High, Electric)],
-                failure: [Actions.damage(NumericExpressions.multiply([DamageBand.High, 0.5]), Electric)],
+                failure: [Actions.damage(Actions.half(TestDamage), Electric)],
               },
             }),
           ],
