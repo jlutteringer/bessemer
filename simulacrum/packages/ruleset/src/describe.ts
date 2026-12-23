@@ -61,6 +61,7 @@ import {
   ConditionBody,
   ConditionDamageExpression,
   ConditionDefinition,
+  ConditionDefinitions,
   ConditionIdentity,
   ConditionsExpression,
   ConditionStacks,
@@ -126,6 +127,8 @@ const possessive = (subject: Subject): string => {
 
 type Scope = {
   vocabulary: RulesetVocabulary
+  /** A creature's evaluated condition definitions, used in place of the shared ones. */
+  conditions: ConditionDefinitions
   subject: Subject
   /** The subject is a place (a zone), so a selection with no range takes the creatures in it. */
   place: boolean
@@ -141,8 +144,8 @@ type Scope = {
   attack?: string
 }
 
-const rootScope = (vocabulary: RulesetVocabulary): Scope => {
-  return { vocabulary, subject: You, place: false, extraDamage: false }
+const rootScope = (vocabulary: RulesetVocabulary, conditions: ConditionDefinitions): Scope => {
+  return { vocabulary, conditions, subject: You, place: false, extraDamage: false }
 }
 
 const roleSubject = (role: ActionRole, scope: Scope | null): Subject => {
@@ -927,7 +930,12 @@ const describeEffect = (effect: ActionEffect, outer: Scope, depth: number, first
     }
     case ActionEffectType.ConditionReference: {
       const duration = effect.duration ?? getConditionDefinition(effect.condition).duration
-      return sentence(`${says(subject, 'is', 'are')} affected by ${conditionName(effect.condition)}${describeDuration(duration, scope)}.`)
+      return sentence(
+        `${says(subject, 'is', 'are')} affected by ${conditionName(effect.condition)}${describeDuration(duration, scope)}${describeExtension(
+          effect.extension,
+          scope
+        )}.`
+      )
     }
     case ActionEffectType.Condition:
       return describeCondition(effect, scope, depth)
@@ -1071,10 +1079,13 @@ const describeSetCost = (name: string, amount: Expression<number>, scope: Scope)
   return `The triggering action's ${name} cost becomes ${formatExpression(amount, scope)}.`
 }
 
+const describeExtension = (extension: Expression<number>, scope: Scope): string => {
+  return extension === 0 ? '' : `, extended by ${formatExpression(extension, scope)} ${extension === 1 ? 'round' : 'rounds'}`
+}
+
 const describeCondition = (effect: ActionCondition, scope: Scope, depth: number): Array<Line> => {
   const name = conditionName(effect.condition)
-  const extension =
-    effect.extension === 0 ? '' : `, extended by ${formatExpression(effect.extension, scope)} ${effect.extension === 1 ? 'round' : 'rounds'}`
+  const extension = describeExtension(effect.extension, scope)
   const ends = Objects.isNil(effect.stacks) ? '' : ' It ends early if it has no stacks left.'
   return [
     line(
@@ -1394,21 +1405,22 @@ type ReferencedDefinition = { definition: ConditionDefinition; potency: string |
 /** Every condition definition the value refers to, however deeply, with the potency in effect where it is applied. */
 const referencedDefinitions = (
   value: unknown,
+  conditions: ConditionDefinitions,
   potency: string | undefined = undefined,
   found: Map<string, ReferencedDefinition> = new Map()
 ): Map<string, ReferencedDefinition> => {
   if (isConditionDefinition(value)) {
     if (!found.has(value.id)) {
-      const definition = getConditionDefinition(value)
+      const definition = conditions[value.id] ?? getConditionDefinition(value)
       found.set(value.id, { definition, potency })
-      referencedDefinitions({ ...definition, type: undefined }, potency, found)
+      referencedDefinitions({ ...definition, type: undefined }, conditions, potency, found)
     }
   } else if (Array.isArray(value)) {
-    value.forEach((it) => referencedDefinitions(it, potency, found))
+    value.forEach((it) => referencedDefinitions(it, conditions, potency, found))
   } else if (Objects.isObject(value)) {
     const resolution = value as Partial<Resolution>
     const applied = Objects.isPresent(resolution.targeting) && Objects.isPresent(resolution.potency) ? referenceName(resolution.potency.id) : potency
-    Object.values(value).forEach((it) => referencedDefinitions(it, applied, found))
+    Object.values(value).forEach((it) => referencedDefinitions(it, conditions, applied, found))
   }
 
   return found
@@ -1418,19 +1430,21 @@ const referencedDefinitions = (
 // Entry points (public through Actions.describe, Actions.describeBody and Abilities.describe)
 
 /** The whole ability as text: its triggers, its actions, then the conditions they refer to. */
-export const describeAbility = (ability: Ability, vocabulary: RulesetVocabulary): string => {
-  const scope = rootScope(vocabulary)
+export const describeAbility = (ability: Ability, vocabulary: RulesetVocabulary, conditions: ConditionDefinitions): string => {
+  const scope = rootScope(vocabulary, conditions)
   const blocks = [
     ...ability.triggers.map((it) => describeTriggered(it, scope, 0)),
     ...ability.actions.map((it) => describeActionLines(it, scope)),
-    ...[...referencedDefinitions(ability).values()].map(({ definition, potency }) => describeDefinition(definition, { ...scope, potency })),
+    ...[...referencedDefinitions(ability, conditions).values()].map(({ definition, potency }) =>
+      describeDefinition(definition, { ...scope, potency })
+    ),
   ]
   return blocks.map(render).join('\n\n')
 }
 
 /** One action's rules below its header: its requirement, then its trigger, targets and effects. */
-export const describeActionBody = (action: Action, vocabulary: RulesetVocabulary): string => {
-  const scope = rootScope(vocabulary)
+export const describeActionBody = (action: Action, vocabulary: RulesetVocabulary, conditions: ConditionDefinitions): string => {
+  const scope = rootScope(vocabulary, conditions)
   const requirement =
     action.type === ActionType.Composite && Objects.isPresent(action.requirement)
       ? [line(0, describeRequirement(action.requirement, scope), 'Requirement')]
@@ -1439,6 +1453,6 @@ export const describeActionBody = (action: Action, vocabulary: RulesetVocabulary
 }
 
 /** One action as text, from its header down. */
-export const describeAction = (action: Action, vocabulary: RulesetVocabulary): string => {
-  return render(describeActionLines(action, rootScope(vocabulary)))
+export const describeAction = (action: Action, vocabulary: RulesetVocabulary, conditions: ConditionDefinitions): string => {
+  return render(describeActionLines(action, rootScope(vocabulary, conditions)))
 }

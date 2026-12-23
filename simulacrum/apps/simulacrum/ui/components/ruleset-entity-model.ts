@@ -5,7 +5,7 @@ import { Ruleset } from '@simulacrum/common/engine/ruleset'
 import { Ability, AbilityAction } from '@simulacrum/common/engine/ability'
 import { CreatureAction } from '@simulacrum/common/engine/creature'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
-import { ActionType } from '@simulacrum/ruleset/action'
+import { ActionType, ConditionDefinitions } from '@simulacrum/ruleset/action'
 import { CharacterEffectSource, CharacterEffectSourceType } from '@simulacrum/common/engine/character-effect'
 import { CooldownRate } from '@simulacrum/common/engine/resource-pool'
 import { RulesetEntity, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
@@ -109,8 +109,8 @@ const toRichText = (text: string): RichTextJson | null => {
 }
 
 /** An action's modelled rules (requirement, trigger, targets and effects) as rich text, or null when it has none. */
-export const getActionRules = (action: AbilityAction, ruleset: Ruleset): RichTextJson | null => {
-  return toRichText(Actions.describeBody(action, ruleset))
+export const getActionRules = (action: AbilityAction, ruleset: Ruleset, conditions: ConditionDefinitions = {}): RichTextJson | null => {
+  return toRichText(Actions.describeBody(action, ruleset, conditions))
 }
 
 export const hasDescribedActions = (ability: Ability): boolean => {

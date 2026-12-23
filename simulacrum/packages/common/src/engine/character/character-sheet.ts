@@ -70,9 +70,13 @@ export const buildCharacterState = (character: CharacterRecord, progress: Charac
       characterState.loadout = evaluateLoadout(characterState, ruleset)
       characterState.resources = evaluateResourcePools(characterState, evaluator, ruleset)
       characterState.effects = getAllEffects(characterState, ruleset)
-      characterState.actions = characterState.abilities
-        .filter((it) => isUsable(it, characterState))
-        .flatMap((it) => it.ability.actions.map((action) => ({ ...action, ability: it.ability.id })))
+      const usable = characterState.abilities.filter((it) => isUsable(it, characterState))
+      const modifyActionEffects = CharacterEffects.filter(characterState.effects, CharacterEffects.ModifyActionEffect)
+      characterState.actions = usable.flatMap((it) => it.ability.actions.map((action) => ({ ...action, ability: it.ability.id })))
+      characterState.conditions = usable.reduce(
+        (found, it) => Actions.evaluateConditions(it.ability.actions, it.ability, modifyActionEffects, evaluator, found),
+        {}
+      )
       return characterState
     },
     (first, second) => {
@@ -98,6 +102,7 @@ const buildInitialCharacterState = (character: CharacterRecord, progress: Charac
     characteristics: buildInitialCharacteristics(character, ruleset),
     tags: [],
     actions: [],
+    conditions: {},
     effects: [],
     abilities: [],
     loadout: [],

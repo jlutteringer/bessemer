@@ -455,6 +455,9 @@ export type ConditionDefinition = ConditionDefinitionReference &
     tags: Array<ConditionTag>
   }
 
+/** Condition definitions by id, as evaluated for one creature (its modifiers applied). */
+export type ConditionDefinitions = Record<string, ConditionDefinition>
+
 export type ConditionIdentity = ConditionTag | string | ConditionDefinitionReference
 
 /** A condition that can be referred to after it's applied: a tag, or a definition. Inline conditions can't be. */
@@ -478,13 +481,13 @@ export type ActionOutcome = string
 export type ActionOutcomeDefinition = { outcome: ActionOutcome; label: string; opposite: ActionOutcome }
 
 /** The action as text, from its header down. */
-export const describe = (action: Action, ruleset: Ruleset): string => {
-  return Descriptions.describeAction(action, ruleset.vocabulary)
+export const describe = (action: Action, ruleset: Ruleset, conditions: ConditionDefinitions = {}): string => {
+  return Descriptions.describeAction(action, ruleset.vocabulary, conditions)
 }
 
 /** The action as text below its header: its requirement, then its trigger, targets and effects. */
-export const describeBody = (action: Action, ruleset: Ruleset): string => {
-  return Descriptions.describeActionBody(action, ruleset.vocabulary)
+export const describeBody = (action: Action, ruleset: Ruleset, conditions: ConditionDefinitions = {}): string => {
+  return Descriptions.describeActionBody(action, ruleset.vocabulary, conditions)
 }
 
 export type ActionOutcomeEffects = {
@@ -566,6 +569,8 @@ export type ActionConditionReference = {
   type: typeof ActionEffectType.ConditionReference
   condition: ConditionDefinitionReference
   duration: ActionDuration | null
+  /** Rounds added to the duration; set by character effects. */
+  extension: Expression<number>
 }
 
 export type ActionWhen = {
@@ -887,7 +892,12 @@ export const condition = <T extends ConditionIdentity>(
 ): T extends ConditionDefinitionReference ? ActionConditionReference : ActionCondition => {
   const duration = Objects.isNil(props.duration) ? null : ActionDurations.toDuration(props.duration)
   if (isConditionDefinition(condition)) {
-    const reference: ActionConditionReference = { type: ActionEffectType.ConditionReference, condition: toReference(condition), duration }
+    const reference: ActionConditionReference = {
+      type: ActionEffectType.ConditionReference,
+      condition: toReference(condition),
+      duration,
+      extension: 0,
+    }
     return reference as T extends ConditionDefinitionReference ? ActionConditionReference : ActionCondition
   }
 
@@ -1242,7 +1252,7 @@ export const damageFilter = (props: ActionEffectFilterProps & { damageTypes?: Ar
 }
 
 export const conditionFilter = (props: ActionEffectFilterProps & { conditions?: Array<ConditionTag> }): ActionEffectFilter => {
-  return effectFilter([ActionEffectType.Condition], props)
+  return effectFilter([ActionEffectType.Condition, ActionEffectType.ConditionReference], props)
 }
 
 export const addDamage = (bonus: Expression<number>): Patch<ActionDamage> => {

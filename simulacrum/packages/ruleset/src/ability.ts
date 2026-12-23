@@ -10,7 +10,7 @@ import * as CharacterValues from '@simulacrum/ruleset/character-value'
 import { Patch, Patchable } from '@bessemer/cornerstone/patch'
 import * as Tags from '@simulacrum/ruleset/tag'
 import { AbilityTag, AbilityTagReference, TagFilter, TagFilterProps } from '@simulacrum/ruleset/tag'
-import { Action, TriggeredAction } from '@simulacrum/ruleset/action'
+import { Action, ConditionDefinitions, TriggeredAction } from '@simulacrum/ruleset/action'
 import { Ruleset } from '@simulacrum/ruleset/ruleset'
 import * as Descriptions from '@simulacrum/ruleset/describe'
 import { LoadoutType, LoadoutTypeReference } from '@simulacrum/ruleset/loadout'
@@ -75,8 +75,9 @@ export const defineAbility = <P extends AbilityProps>(reference: string, props: 
 }
 
 /** The ability as text: its triggers, its actions, then the conditions they refer to. */
-export const describe = (ability: Ability, ruleset: Ruleset): string => {
-  return Descriptions.describeAbility(ability, ruleset.vocabulary)
+/** conditions: a creature's evaluated condition definitions, used in place of the shared ones. */
+export const describe = (ability: Ability, ruleset: Ruleset, conditions: ConditionDefinitions = {}): string => {
+  return Descriptions.describeAbility(ability, ruleset.vocabulary, conditions)
 }
 
 export const abilityPrerequisite = (ability: Ability): Expression<boolean> => {

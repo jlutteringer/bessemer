@@ -1,5 +1,5 @@
 import { AbilityReference } from '@simulacrum/common/engine/ability'
-import { Action } from '@simulacrum/common/engine/action'
+import { Action, ConditionDefinitions } from '@simulacrum/common/engine/action'
 import { CreatureRecord } from '@simulacrum/ruleset/creature'
 import { CharacterEffect } from '@simulacrum/common/engine/character-effect'
 import { CharacteristicReference, CharacteristicValue } from '@simulacrum/common/engine/characteristic'
@@ -21,6 +21,8 @@ export type CreatureSheet = {
   characteristics: Record<CharacteristicReference, CharacteristicValue>
   actions: Array<CreatureAction>
   effects: Array<CharacterEffect>
+  /** The condition definitions its actions refer to, with its modifiers applied. */
+  conditions: ConditionDefinitions
 }
 
 export const buildCreatureSheet = (creature: CreatureRecord, ruleset: Ruleset): CreatureSheet => {
@@ -37,6 +39,7 @@ export const buildCreatureSheet = (creature: CreatureRecord, ruleset: Ruleset): 
             ...creature,
             characteristics: Object.fromEntries(characteristics.map((it) => [it.id, Characteristics.simpleValue(0, it, {})])),
             actions: [],
+            conditions: {},
           }
         : { ...previous }
 
@@ -47,6 +50,7 @@ export const buildCreatureSheet = (creature: CreatureRecord, ruleset: Ruleset): 
         ...it,
         ability: null,
       }))
+      sheet.conditions = Actions.evaluateConditions(sheet.actions, null, modifyActionEffects, evaluator)
       return sheet
     },
     (first, second) => Object.values(first.characteristics).every((it) => second.characteristics[it.id]?.value === it.value)

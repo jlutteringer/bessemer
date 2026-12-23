@@ -210,7 +210,8 @@ const AbilityActions = ({ ability, evaluate }: { ability: AbilityValue; evaluate
 
 const ActionRules = ({ action }: { action: AbilityAction }) => {
   const ruleset = useRuleset()
-  const rules = getActionRules(action, ruleset)
+  const characterContext = useContext(CharacterSheetContext)
+  const rules = getActionRules(action, ruleset, characterContext?.character.conditions)
   return Objects.isNil(rules) ? null : (
     <SimulacrumRichText
       text={rules}
