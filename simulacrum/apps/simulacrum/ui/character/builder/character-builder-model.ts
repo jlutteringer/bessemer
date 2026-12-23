@@ -169,7 +169,9 @@ export const isTrait = (value: CharacterOptionValue): value is Trait => {
 
 export const getPassiveTraits = (sheet: CharacterSheet, ruleset: Ruleset): Array<Trait> => {
   return Traits.getTraitsByIds(Arrays.dedupe(ProgressionTables.getValues(sheet.traits)), ruleset).filter(
-    (it) => !Arrays.isEmpty(CharacterEffects.filter(it.effects, CharacterEffects.Descriptive))
+    (it) =>
+      !Arrays.isEmpty(CharacterEffects.filter(it.effects, CharacterEffects.Descriptive)) ||
+      !Arrays.isEmpty(CharacterEffects.filter(it.effects, CharacterEffects.ModifyActionEffect))
   )
 }
 

@@ -332,8 +332,6 @@ export const Arsonist = Traits.defineTrait('technology/arsonist', {
   effects: [
     CharacterEffects.modifyActionEffect(Actions.damageFilter({ damageTypes: [Fire] }), Attributes.modifier(Actions.increasePotency(1))),
     CharacterEffects.modifyActionEffect(Actions.conditionFilter({ conditions: [Burning] }), Attributes.modifier(Actions.extendDuration(1))),
-    CharacterEffects.descriptive('Your [Potency](content:characters/potency) increases by 1 for [Fire](damage-type:fire) damage.'),
-    CharacterEffects.descriptive('[Burning](condition-tag:burning) conditions you apply last 1 round longer.'),
   ],
 })
 
@@ -343,7 +341,6 @@ export const Stormlord = Traits.defineTrait('technology/stormlord', {
   prerequisites: [Traits.traitPrerequisite(FutureWarfare)],
   effects: [
     CharacterEffects.modifyActionEffect(Actions.damageFilter({ damageTypes: [Electric] }), Attributes.modifier(Actions.increasePotency(1))),
-    CharacterEffects.descriptive('Your [Potency](content:characters/potency) increases by 1 for [Electric](damage-type:electric) damage.'),
     CharacterEffects.descriptive(
       'When you deal [Electric](damage-type:electric) damage in an area, you can choose any creatures in the area to be unaffected.'
     ),

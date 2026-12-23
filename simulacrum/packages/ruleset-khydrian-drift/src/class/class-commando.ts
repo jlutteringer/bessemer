@@ -51,10 +51,6 @@ export const Arsenal = Traits.defineTrait('commando/arsenal', {
     CharacterEffects.modifyCharacteristic(BrawnPotency, Attributes.modifier(Patches.set(ArsenalPotency))),
     CharacterEffects.modifyCharacteristic(AgilityPotency, Attributes.modifier(Patches.set(ArsenalPotency))),
     CharacterEffects.descriptive('Any weapon you have equipped is also considered wielded.'),
-    CharacterEffects.descriptive('You gain an additional Weapon slot.'),
-    CharacterEffects.descriptive(
-      'Your [Brawn](characteristic:brawn-attack-rating) and [Agility](characteristic:agility-attack-rating) attack ratings and [Brawn](characteristic:brawn-potency) and [Agility](characteristic:agility-potency) potencies all use whichever of your [Brawn](characteristic:brawn) and [Agility](characteristic:agility) is higher.'
-    ),
   ],
 })
 

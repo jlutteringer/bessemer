@@ -22,9 +22,7 @@ Possible fix: an optional `maximum` expression on characteristics (e.g. a `Stren
 
 Most KD abilities are now formalized with the action model. These still lean on text or have a known gap; work them one at a time.
 
-1. **Show modelled passive effects** (Cloak of the Magi, Arsonist, Stormlord, armor). The UI only shows `CharacterEffects.descriptive` passives, so ModifyCharacteristic and ModifyActionEffect need matching descriptives to be visible. Describe them from the model (e.g. "+3 Armor Class"), then drop the redundant descriptives.
-2. **Rewind semantics**. Modelled as: when a creature within 12 squares is hit by an attack, the triggering action has no effect on that creature. Confirm that "hit by an effect" is always an attack in KD, and that cancel should be per-target rather than the whole action.
-3. **Stub abilities with no rules**. Most hardpoints (Grid Integrated Visor, Infrared Visor, Plasteel Explosive, Dueling Brace, Rebreather, Cardio Module, Gravity Boots, Optical Sight, Extra Ammunition, Grenade Launcher, Grappling Hook Launcher, Jet Boots, EMP Launcher, Net Launcher, Aim Stabilizer, Eradu Strength Amplifier, Environmental Control Systems, Shield Generator, Javelin Missile System, Sentry Drone Package), the cyberware (Ocular Implants, Myomer Armature, Kinetic Limbs) and No Armor have no rules yet.
+1. **Stub abilities with no rules**. Most hardpoints (Grid Integrated Visor, Infrared Visor, Plasteel Explosive, Dueling Brace, Rebreather, Cardio Module, Gravity Boots, Optical Sight, Extra Ammunition, Grenade Launcher, Grappling Hook Launcher, Jet Boots, EMP Launcher, Net Launcher, Aim Stabilizer, Eradu Strength Amplifier, Environmental Control Systems, Shield Generator, Javelin Missile System, Sentry Drone Package), the cyberware (Ocular Implants, Myomer Armature, Kinetic Limbs) and No Armor have no rules yet.
 
 ## Action model gaps
 

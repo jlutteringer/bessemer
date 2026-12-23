@@ -11,7 +11,7 @@ import { CreatureAction } from '@simulacrum/common/engine/creature'
 import { Trait } from '@simulacrum/common/engine/trait'
 import { RichTextJson } from '@bessemer/cornerstone/rich-text'
 import { Characteristic } from '@simulacrum/ruleset/characteristic'
-import { Abilities, Characteristics, CharacterEffects, Rulesets } from '@simulacrum/common/engine/engine'
+import { Abilities, Characteristics, Rulesets } from '@simulacrum/common/engine/engine'
 import { PatchType } from '@bessemer/cornerstone/patch'
 import { EvaluateExpression, Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
 import { SimulacrumRichText } from '@simulacrum/ui/components/SimulacrumRichText'
@@ -93,7 +93,7 @@ const ModifierOperators: Record<string, string> = {
 
 const TraitContent = ({ trait }: { trait: Trait }) => {
   const ruleset = useRuleset()
-  const passiveEffects = getPassiveEffects(trait, ruleset)
+  const passiveEffects = getPassiveEffects(trait.effects, ruleset)
   return (
     <>
       {Objects.isPresent(trait.description) && <SimulacrumRichText text={trait.description} />}
@@ -128,6 +128,7 @@ const AbilityContent = ({ ability: entity }: { ability: Ability }) => {
     ? entity
     : characterContext?.character.abilities.find((it) => it.ability.id === entity.id)?.ability ?? Abilities.buildDefaultValue(entity)
   const evaluate = Objects.isNil(characterContext) ? null : Expressions.evaluator(characterContext.expressionContext)
+  const passiveEffects = getPassiveEffects(ability.effects, ruleset)
   const resourceLabels =
     Objects.isNil(characterContext) || Objects.isNil(evaluate) ? [] : getAbilityResourceLabels(ability, characterContext.character, evaluate, ruleset)
 
@@ -139,11 +140,11 @@ const AbilityContent = ({ ability: entity }: { ability: Ability }) => {
           variant="body2"
         />
       )}
-      {!Arrays.isEmpty(CharacterEffects.filter(ability.effects, CharacterEffects.Descriptive)) && <Typography variant="caption">Passive</Typography>}
-      {CharacterEffects.filter(ability.effects, CharacterEffects.Descriptive).map((it, index) => (
+      {!Arrays.isEmpty(passiveEffects) && <Typography variant="caption">Passive</Typography>}
+      {passiveEffects.map((it, index) => (
         <SimulacrumRichText
           key={index}
-          text={it.description}
+          text={it}
           variant="body2"
         />
       ))}

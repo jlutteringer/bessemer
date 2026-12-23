@@ -1,13 +1,21 @@
 import { NumberOrInfinity } from '@bessemer/cornerstone/math'
-import { RulesetVocabulary } from '@simulacrum/ruleset/ruleset'
+import { Ruleset, RulesetVocabulary } from '@simulacrum/ruleset/ruleset'
 import { Ability } from '@simulacrum/ruleset/ability'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { Area, AreaShape } from '@simulacrum/ruleset/targeting'
 import { ResourceCostProps } from '@simulacrum/ruleset/resource-pool'
 import { GameTimeUnit } from '@simulacrum/ruleset/types'
 import { Potency } from '@simulacrum/ruleset/damage'
-import { AbilityEffect, CharacterEffect, CharacterEffectTypeEnum } from '@simulacrum/ruleset/character-effect'
-import { Arrays, Maths, Objects, Strings } from '@bessemer/cornerstone'
+import {
+  AbilityEffect,
+  CharacterEffect,
+  CharacterEffectTypeEnum,
+  GainLoadoutSlotEffect,
+  ModifyActionEffectCharacterEffect,
+} from '@simulacrum/ruleset/character-effect'
+import { Modifier } from '@simulacrum/ruleset/attribute'
+import { Arrays, Maths, Objects, Patches, Strings } from '@bessemer/cornerstone'
+import { CombinabilityType } from '@bessemer/cornerstone/combinable'
 import {
   ArrayExpressions,
   Expression,
@@ -298,9 +306,22 @@ Formatter.register(VariableExpression, ({ name }, _, scope) => {
 
 Formatter.register(RandomExpressions.DiceExpression, ({ count, sides }, map) => `${map(count)}d${sides}`)
 
-Formatter.register(NumericExpressions.MaxExpression, ({ operands }, map) => `the highest of ${operands.map(map).join(', ')}`)
+/** "Agility (minimum 1)": the bound when one of two operands is a plain number. */
+const formatBounded = (operands: Array<Expression<number>>, map: (it: Expression<number>) => string, bound: string): string | null => {
+  const limit = operands.find((it) => Maths.isNumber(it))
+  const value = operands.find((it) => !Maths.isNumber(it))
+  return operands.length === 2 && Objects.isPresent(limit) && Objects.isPresent(value) ? `${map(value)} (${bound} ${map(limit)})` : null
+}
 
-Formatter.register(NumericExpressions.MinExpression, ({ operands }, map) => `the lowest of ${operands.map(map).join(', ')}`)
+Formatter.register(
+  NumericExpressions.MaxExpression,
+  ({ operands }, map) => formatBounded(operands, map, 'minimum') ?? `the highest of ${list(operands.map(map), 'and')}`
+)
+
+Formatter.register(
+  NumericExpressions.MinExpression,
+  ({ operands }, map) => formatBounded(operands, map, 'maximum') ?? `the lowest of ${list(operands.map(map), 'and')}`
+)
 
 Formatter.register(NumericExpressions.RoundExpression, ({ value, roundingMode }, map) => {
   const halved = ExpressionBuilders.isType(value, NumericExpressions.MultiplyExpression) && value.operands.length === 2 && value.operands[1] === 0.5
@@ -335,7 +356,10 @@ Formatter.register(NumericExpressions.MultiplyExpression, ({ operands }, map) =>
     return factor === 0.5 ? `half of ${inner}` : `2× ${inner}`
   }
 
-  return operands.map(map).join(' × ')
+  return operands
+    .map(map)
+    .map((it) => (it.includes(' + ') ? `(${it})` : it))
+    .join(' × ')
 })
 
 Formatter.register(AmountExpression, ({ dice, potencyMultiplier, bonus }, map, scope) => {
@@ -439,7 +463,7 @@ const formatNearby = (list: Expression<Array<unknown>>, plural: boolean, scope: 
   }
 }
 
-const formatSigned = (value: Expression<number>, scope: Scope): string => {
+const formatSigned = (value: Expression<number>, scope: Scope | null = null): string => {
   return Maths.isNumber(value) ? `${value < 0 ? '−' : '+'}${Math.abs(value)}` : `+${formatExpression(value, scope)}`
 }
 
@@ -502,17 +526,23 @@ const isPassive = (effect: CharacterEffect): effect is AbilityEffect => {
   )
 }
 
-const describePassive = (effect: AbilityEffect): string => {
+const describePassive = (effect: AbilityEffect, nameOf: (reference: string) => string = referenceName): string => {
   if (effect.type === CharacterEffectTypeEnum.Descriptive) {
     return toPlainText(effect.description)
   }
 
   if (effect.type === CharacterEffectTypeEnum.GainResourcePool) {
-    return `Has a ${referenceName(effect.resourcePool)} pool.`
+    return `Has a ${nameOf(effect.resourcePool)} pool.`
   }
 
-  const name = referenceName(effect.characteristic)
-  const patch = effect.modifier.patch
+  return `${describeCharacteristicPatch(effect.modifier, nameOf(effect.characteristic))}${describeModifierCondition(effect.modifier)}`
+}
+
+const describeModifierCondition = ({ condition }: Modifier<unknown>): string => {
+  return Objects.isNil(condition) ? '' : ` while ${formatExpression(condition)}`
+}
+
+const describeCharacteristicPatch = ({ patch, combinability }: Modifier<unknown>, name: string): string => {
   if (patch.type === PatchType.Patch) {
     return `${name} is modified`
   }
@@ -520,18 +550,55 @@ const describePassive = (effect: AbilityEffect): string => {
   const value = patch.value as Expression<number>
   const perStack =
     ExpressionBuilders.isType(value, NumericExpressions.MultiplyExpression) && value.operands.some((it) => isVariable(it, ConditionStacks))
-  const scaled = perStack ? NumericExpressions.multiply(value.operands.filter((it) => !isVariable(it, ConditionStacks))) : value
-  const formatted = formatExpression(scaled)
+  const factors = perStack ? value.operands.filter((it) => !isVariable(it, ConditionStacks)) : [value]
+  const scaled = factors.length === 1 ? factors[0]! : NumericExpressions.multiply(factors)
   if (patch.type === PatchType.Set) {
-    return `${name} becomes ${formatted}`
+    return `${name} becomes ${formatExpression(scaled)}`
   }
 
   const suffix = perStack ? ' per stack' : ''
-  return ExpressionBuilders.isType(patch.reducer, NumericExpressions.SumExpression)
-    ? `+${formatted} ${name}${suffix}`
-    : ExpressionBuilders.isType(patch.reducer, NumericExpressions.MultiplyExpression)
-    ? `${name} ×${formatted}${suffix}`
-    : `${name} modified by ${formatted}${suffix}`
+  if (ExpressionBuilders.isType(patch.reducer, NumericExpressions.SumExpression)) {
+    // Bonuses of one class don't stack, which naming the class says: "+3 armor bonus to Armor Class"
+    const kind = combinability.type === CombinabilityType.Singleton ? combinability.class : null
+    if (!Maths.isNumber(scaled)) {
+      const as = Objects.isNil(kind) ? '' : ` as ${/^[aeiou]/.test(kind) ? 'an' : 'a'} ${kind} bonus`
+      return `Adds ${formatExpression(scaled)} to ${name}${as}${suffix}`
+    }
+
+    const target = Objects.isNil(kind) ? name : `${kind} ${scaled < 0 ? 'penalty' : 'bonus'} to ${name}`
+    return `${formatSigned(scaled)} ${target}${suffix}`
+  }
+
+  return ExpressionBuilders.isType(patch.reducer, NumericExpressions.MultiplyExpression)
+    ? `${name} ×${formatExpression(scaled)}${suffix}`
+    : `${name} modified by ${formatExpression(scaled)}${suffix}`
+}
+
+/** "+1 Potency for Fire damage", "Burning conditions last 1 round longer." */
+const describeActionEffectModifier = ({ filter, modifier }: ModifyActionEffectCharacterEffect, nameOf: (reference: string) => string): string => {
+  const tags = filter.abilityTags.map((group) => list(group.map(nameOf))).join(' ')
+  const sources = [...(filter.abilities.length === 0 ? [] : [list(filter.abilities.map(nameOf))]), ...(tags === '' ? [] : [`${tags} abilities`])]
+  const from = `${sources.length === 0 ? '' : ` from ${sources.join(' and ')}`}${describeModifierCondition(modifier)}`
+  const damage = [list(filter.damageTypes.map(nameOf)), 'damage'].filter((it) => it !== '').join(' ')
+  const isDamage = filter.effectTypes.includes(ActionEffectType.Damage)
+  const subject = isDamage ? damage : [list(filter.conditions.map(nameOf)), 'conditions'].filter((it) => it !== '').join(' ')
+
+  const added = (field: string): Expression<number> | null => {
+    const patch = modifier.patch.type === PatchType.Patch ? (modifier.patch.patch as Record<string, unknown>)[field] : null
+    return Patches.isPatch(patch) && patch.type === PatchType.Apply && ExpressionBuilders.isType(patch.reducer, NumericExpressions.SumExpression)
+      ? (patch.value as Expression<number>)
+      : null
+  }
+
+  const amount = added('amount')
+  const potency = added('potency')
+  const extension = added('extension')
+  const changes = [
+    ...(Objects.isNil(amount) ? [] : [`${formatSigned(amount)} ${subject}${from}`]),
+    ...(Objects.isNil(potency) ? [] : [`${formatSigned(potency)} Potency for ${subject}${from}`]),
+    ...(Objects.isNil(extension) ? [] : [`${Strings.capitalize(subject)}${from} last ${quantity(extension, 'round')} longer.`]),
+  ]
+  return changes.length === 0 ? `${Strings.capitalize(subject)}${from} is modified` : changes.join('; ')
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -973,8 +1040,8 @@ const describeEffect = (effect: ActionEffect, outer: Scope, depth: number, first
       return sentence(`The triggering attack targets ${subject.text} instead.`)
     case ActionEffectType.Reroll:
       return sentence('Reroll the triggering roll and use the new result.')
-    case ActionEffectType.Cancel:
-      return sentence('The triggering action has no effect.')
+    case ActionEffectType.Negate:
+      return sentence(`The triggering action has no effect on ${subject.text}.`)
     case ActionEffectType.End:
       return sentence(describeEnd(effect, scope))
     case ActionEffectType.Expire:
@@ -1427,7 +1494,7 @@ const referencedDefinitions = (
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Entry points (public through Actions.describe, Actions.describeBody and Abilities.describe)
+// Entry points (public through Actions.describe, Actions.describeBody, Abilities.describe and CharacterEffects.describe)
 
 /** The whole ability as text: its triggers, its actions, then the conditions they refer to. */
 export const describeAbility = (ability: Ability, vocabulary: RulesetVocabulary, conditions: ConditionDefinitions): string => {
@@ -1455,4 +1522,28 @@ export const describeActionBody = (action: Action, vocabulary: RulesetVocabulary
 /** One action as text, from its header down. */
 export const describeAction = (action: Action, vocabulary: RulesetVocabulary, conditions: ConditionDefinitions): string => {
   return render(describeActionLines(action, rootScope(vocabulary, conditions)))
+}
+
+/** A character effect as text, or null when it isn't a rule of its own (granting a trait, an ability or an option). */
+export const describeCharacterEffect = (effect: CharacterEffect, ruleset: Ruleset): string | null => {
+  // A name several entities share (KD's Brawn, its attack rating and its potency) says less than the reference
+  const nameOf = (reference: string): string => {
+    const name = ruleset.entities.find((it) => it.id === reference)?.name
+    const scheme = reference.split(':')[0]
+    const shared = ruleset.entities.filter((it) => it.name === name && it.id.split(':')[0] === scheme).length > 1
+    return Objects.isNil(name) || shared ? referenceName(reference) : name
+  }
+
+  if (isPassive(effect)) {
+    return describePassive(effect, nameOf)
+  }
+
+  switch (effect.type) {
+    case CharacterEffectTypeEnum.ModifyActionEffect:
+      return describeActionEffectModifier(effect as ModifyActionEffectCharacterEffect, nameOf)
+    case CharacterEffectTypeEnum.GainLoadoutSlot:
+      return `+1 ${nameOf((effect as GainLoadoutSlotEffect).loadoutType)} slot.`
+    default:
+      return null
+  }
 }

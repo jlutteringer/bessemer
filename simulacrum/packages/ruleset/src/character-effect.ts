@@ -10,6 +10,8 @@ import * as Tiptap from '@bessemer/core/tiptap'
 import { LoadoutType, LoadoutTypeReference } from '@simulacrum/ruleset/loadout'
 import { Expression } from '@bessemer/cornerstone/expression'
 import { ActionEffect, ActionEffectFilter } from '@simulacrum/ruleset/action'
+import { Ruleset } from '@simulacrum/ruleset/ruleset'
+import * as Descriptions from '@simulacrum/ruleset/describe'
 import { ValueOf } from 'type-fest'
 
 export const CharacterEffectTypeEnum = {
@@ -139,6 +141,11 @@ export const GainLoadoutSlot: CharacterEffectType<GainLoadoutSlotEffect> = { typ
 export type GainLoadoutSlotEffect = CharacterEffect & {
   type: typeof CharacterEffectTypeEnum.GainLoadoutSlot
   loadoutType: LoadoutTypeReference
+}
+
+/** The effect as text, or null when it isn't a rule of its own (granting a trait, an ability or an option). */
+export const describe = (effect: CharacterEffect, ruleset: Ruleset): string | null => {
+  return Descriptions.describeCharacterEffect(effect, ruleset)
 }
 
 export const descriptive = (description: string): DescriptiveEffect => {

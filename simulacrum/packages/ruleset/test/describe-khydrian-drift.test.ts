@@ -27,7 +27,9 @@ import {
 import { HeavilyObscured, HitPoints, Living, Melee, Slowed, Weapon } from './fixtures/placeholders'
 import { Expressions, NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
 import { RoundingMode } from '@bessemer/cornerstone/math'
-import { Abilities, ActionDurations, Actions, CharacterEffects } from '@simulacrum/ruleset'
+import { Patches } from '@bessemer/cornerstone'
+import { CombinabilityType } from '@bessemer/cornerstone/combinable'
+import { Abilities, ActionDurations, Actions, Attributes, CharacterEffects } from '@simulacrum/ruleset'
 import {
   ActionRelation,
   ActionRole,
@@ -542,4 +544,42 @@ test('Sniper Rifle', () => {
       '  **Success:** The target takes 1d12 + Agility Potency Physical damage.',
     ].join('\n')
   )
+})
+
+test('Passive effects', () => {
+  const effects = [
+    // +3 Armor Class, not stacking with other armor.
+    CharacterEffects.modifyCharacteristic(
+      ArmorClass,
+      Attributes.modifier(Patches.sum(3), { combinability: { type: CombinabilityType.Singleton, class: 'armor' } })
+    ),
+    CharacterEffects.modifyCharacteristic(
+      ArmorClass,
+      Attributes.modifier(Patches.sum(-1), { condition: Expressions.lessThan(BrawnPotency.variable, 1) })
+    ),
+    CharacterEffects.modifyCharacteristic(
+      HitPoints,
+      Attributes.modifier(Patches.sum(NumericExpressions.multiply([NumericExpressions.sum([8, BrawnPotency.variable]), AgilityPotency.variable])))
+    ),
+    CharacterEffects.modifyCharacteristic(ArmorClass, Attributes.modifier(Patches.sum(NumericExpressions.max([AgilityPotency.variable, 1])))),
+    CharacterEffects.modifyCharacteristic(ArmorClass, Attributes.modifier(Patches.sum(NumericExpressions.min([AgilityPotency.variable, 5])))),
+    CharacterEffects.modifyCharacteristic(
+      ArmorClass,
+      Attributes.modifier(Patches.set(NumericExpressions.max([BrawnPotency.variable, AgilityPotency.variable])))
+    ),
+    // Potency increases by 1 for Fire damage, and Burning conditions last 1 round longer.
+    CharacterEffects.modifyActionEffect(Actions.damageFilter({ damageTypes: [Fire] }), Attributes.modifier(Actions.increasePotency(1))),
+    CharacterEffects.modifyActionEffect(Actions.conditionFilter({ conditions: [Burning] }), Attributes.modifier(Actions.extendDuration(1))),
+  ]
+
+  expect(effects.map((it) => CharacterEffects.describe(it, TestRuleset))).toEqual([
+    '+3 armor bonus to Armor Class',
+    '−1 Armor Class while Brawn Potency is less than 1',
+    'Adds (8 + Brawn Potency) × Agility Potency to Hit Points',
+    'Adds Agility Potency (minimum 1) to Armor Class',
+    'Adds Agility Potency (maximum 5) to Armor Class',
+    'Armor Class becomes the highest of Brawn Potency and Agility Potency',
+    '+1 Potency for Fire damage',
+    'Burning conditions last 1 round longer.',
+  ])
 })

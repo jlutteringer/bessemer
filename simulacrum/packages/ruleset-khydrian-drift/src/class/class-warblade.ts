@@ -54,7 +54,7 @@ export const IronWill = Traits.defineTrait('warblade/iron-will', {
   effects: [
     CharacterEffects.modifyCharacteristic(SoakRating, Attributes.modifier(Patches.sum(Willpower.variable))),
     CharacterEffects.descriptive(
-      'You may add your Willpower modifier to soak rating and substitute your Brawn modifier for Willpower when making basic melee attack rolls. This bonus does not apply to damage rolls.'
+      'You may substitute your Brawn modifier for Willpower when making basic melee attack rolls. This bonus does not apply to damage rolls.'
     ),
   ],
 })

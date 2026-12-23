@@ -1,12 +1,11 @@
 import { CharacterSheet } from '@simulacrum/common/engine/character/character'
-import { Abilities, Actions, CharacterEffects, Loadout, ResourcePools, Rulesets } from '@simulacrum/common/engine/engine'
-import { Trait } from '@simulacrum/common/engine/trait'
+import { Abilities, Actions, CharacterEffects, ResourcePools, Rulesets } from '@simulacrum/common/engine/engine'
 import { Ruleset } from '@simulacrum/common/engine/ruleset'
 import { Ability, AbilityAction } from '@simulacrum/common/engine/ability'
 import { CreatureAction } from '@simulacrum/common/engine/creature'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { ActionType, ConditionDefinitions } from '@simulacrum/ruleset/action'
-import { CharacterEffectSource, CharacterEffectSourceType } from '@simulacrum/common/engine/character-effect'
+import { CharacterEffect, CharacterEffectSource, CharacterEffectSourceType } from '@simulacrum/common/engine/character-effect'
 import { CooldownRate } from '@simulacrum/common/engine/resource-pool'
 import { RulesetEntity, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
@@ -15,11 +14,17 @@ import * as Tiptap from '@bessemer/core/tiptap'
 import { EvaluateExpression } from '@bessemer/cornerstone/expression'
 import { Arrays, Assertions, Maths, Objects } from '@bessemer/cornerstone'
 
-export const getPassiveEffects = (trait: Trait, ruleset: Ruleset): Array<RichTextJson> => {
-  const loadoutSlots = CharacterEffects.filter(trait.effects, CharacterEffects.GainLoadoutSlot).map((it) =>
-    Tiptap.markdownToJson(`+1 ${Loadout.getLoadoutTypeById(it.loadoutType, ruleset).name} slot.`)
-  )
-  return [...loadoutSlots, ...CharacterEffects.filter(trait.effects, CharacterEffects.Descriptive).map((it) => it.description)]
+/** The rules an entity's effects give, as rich text. Written descriptions keep their links. */
+export const getPassiveEffects = (effects: Array<CharacterEffect>, ruleset: Ruleset): Array<RichTextJson> => {
+  return effects.flatMap((effect) => {
+    const [descriptive] = CharacterEffects.filter([effect], CharacterEffects.Descriptive)
+    if (Objects.isPresent(descriptive)) {
+      return [descriptive.description]
+    }
+
+    const text = CharacterEffects.describe(effect, ruleset)
+    return Objects.isNil(text) ? [] : [Tiptap.markdownToJson(text)]
+  })
 }
 
 /** What the action spends, each cost as a quantity of a resource pool, after its class unless that is a plain action. The ability's own uses are labelled with the ability. */
@@ -134,13 +139,13 @@ export const getEntityTexts = (entity: RulesetEntity, ruleset: Ruleset): Array<R
   const description = Objects.isPresent(entity.description) ? [entity.description] : []
 
   if (Rulesets.isEntityType(entity, RulesetEntityType.Trait)) {
-    return [...description, ...getPassiveEffects(entity, ruleset)]
+    return [...description, ...getPassiveEffects(entity.effects, ruleset)]
   }
 
   if (Rulesets.isEntityType(entity, RulesetEntityType.Ability)) {
     return [
       ...description,
-      ...CharacterEffects.filter(entity.effects, CharacterEffects.Descriptive).map((it) => it.description),
+      ...getPassiveEffects(entity.effects, ruleset),
       ...entity.actions.flatMap((it) => Arrays.fromNilable([it.description, getActionRules(it, ruleset)])),
     ]
   }

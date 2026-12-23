@@ -43,6 +43,7 @@ import { CharacterDto } from '@simulacrum/common/character/character'
 import { createCharacter, updateCharacter } from '@simulacrum/application/character/character-actions'
 import { RulesetEntityPopover } from '@simulacrum/ui/components/RulesetEntityPopover'
 import { RulesetEntityContent, PassiveEffects } from '@simulacrum/ui/components/RulesetEntityContent'
+import { getPassiveEffects } from '@simulacrum/ui/components/ruleset-entity-model'
 import { CharacterSheetContext } from '@simulacrum/ui/character/character-sheet-context'
 import { RulesetContext, useRuleset } from '@simulacrum/ui/ruleset/use-ruleset'
 import { useFetchRuleset } from '@simulacrum/ui/ruleset/use-fetch-ruleset'
@@ -707,11 +708,12 @@ const AbilityCard = ({ ability }: { ability: Ability }) => {
 }
 
 const PassiveTraitCard = ({ trait }: { trait: Trait }) => {
+  const ruleset = useRuleset()
   return (
     <Card sx={{ height: '100%' }}>
       <CardContent>
         <Typography variant="h6">{trait.name}</Typography>
-        <PassiveEffects effects={CharacterEffects.filter(trait.effects, CharacterEffects.Descriptive).map((it) => it.description)} />
+        <PassiveEffects effects={getPassiveEffects(trait.effects, ruleset)} />
       </CardContent>
     </Card>
   )

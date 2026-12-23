@@ -67,7 +67,7 @@ export const ClothArmor = Abilities.defineAbility('armor/cloth', {
     'Jackets, mantles, woven robes, and padded vests don’t, by themselves, provide any significant protection. However, you can imbue them with protective magic. Cloth armor doesn’t slow you down or hinder your movement at all. All characters are proficient with cloth armor. Feyweave armor is woven with techniques perfected by the eladrin. Starweave armor is fashioned after patterns created in the divine dominions of the Astral Sea.',
   tags: [Armor],
   loadout: ArmorLoadout,
-  effects: [CharacterEffects.descriptive('**Light armor** · Armor bonus +0 · Check — · Speed —')],
+  effects: [CharacterEffects.descriptive('**Light armor** · Check — · Speed —')],
 })
 
 export const LeatherArmor = Abilities.defineAbility('armor/leather', {
@@ -78,7 +78,7 @@ export const LeatherArmor = Abilities.defineAbility('armor/leather', {
   loadout: ArmorLoadout,
   prerequisites: [Traits.traitPrerequisite(LeatherProficiency)],
   effects: [
-    CharacterEffects.descriptive('**Light armor** · Armor bonus +2 · Check — · Speed —'),
+    CharacterEffects.descriptive('**Light armor** · Check — · Speed —'),
     CharacterEffects.modifyCharacteristic(ArmorClass, Attributes.modifier(Patches.sum(2), { combinability: ArmorBonus })),
   ],
 })
@@ -91,7 +91,7 @@ export const HideArmor = Abilities.defineAbility('armor/hide', {
   loadout: ArmorLoadout,
   prerequisites: [Traits.traitPrerequisite(HideProficiency)],
   effects: [
-    CharacterEffects.descriptive('**Light armor** · Armor bonus +3 · Check –1 · Speed —'),
+    CharacterEffects.descriptive('**Light armor** · Check –1 · Speed —'),
     CharacterEffects.modifyCharacteristic(ArmorClass, Attributes.modifier(Patches.sum(3), { combinability: ArmorBonus })),
   ],
 })
@@ -106,7 +106,7 @@ export const Chainmail = Abilities.defineAbility('armor/chainmail', {
   loadout: ArmorLoadout,
   prerequisites: [Traits.traitPrerequisite(ChainmailProficiency)],
   effects: [
-    CharacterEffects.descriptive('**Heavy armor** · Armor bonus +6 · Check –1 · Speed –1'),
+    CharacterEffects.descriptive('**Heavy armor** · Check –1 · Speed –1'),
     CharacterEffects.modifyCharacteristic(ArmorClass, Attributes.modifier(Patches.set(NumericExpressions.sum([10, HalfLevel, 6])))),
   ],
 })
@@ -119,7 +119,7 @@ export const ScaleArmor = Abilities.defineAbility('armor/scale', {
   loadout: ArmorLoadout,
   prerequisites: [Traits.traitPrerequisite(ScaleProficiency)],
   effects: [
-    CharacterEffects.descriptive('**Heavy armor** · Armor bonus +7 · Check — · Speed –1'),
+    CharacterEffects.descriptive('**Heavy armor** · Check — · Speed –1'),
     CharacterEffects.modifyCharacteristic(ArmorClass, Attributes.modifier(Patches.set(NumericExpressions.sum([10, HalfLevel, 7])))),
   ],
 })
@@ -132,7 +132,7 @@ export const PlateArmor = Abilities.defineAbility('armor/plate', {
   loadout: ArmorLoadout,
   prerequisites: [Traits.traitPrerequisite(PlateProficiency)],
   effects: [
-    CharacterEffects.descriptive('**Heavy armor** · Armor bonus +8 · Check –2 · Speed –1'),
+    CharacterEffects.descriptive('**Heavy armor** · Check –2 · Speed –1'),
     CharacterEffects.modifyCharacteristic(ArmorClass, Attributes.modifier(Patches.set(NumericExpressions.sum([10, HalfLevel, 8])))),
   ],
 })
@@ -147,7 +147,7 @@ export const LightShield = Abilities.defineAbility('shield/light', {
   loadout: ShieldLoadout,
   prerequisites: [Traits.traitPrerequisite(LightShieldProficiency)],
   effects: [
-    CharacterEffects.descriptive('Shield bonus +1 to AC and Reflex · Check —'),
+    CharacterEffects.descriptive('Check —'),
     CharacterEffects.modifyCharacteristic(ArmorClass, Attributes.modifier(Patches.sum(1), { combinability: ShieldBonus })),
     CharacterEffects.modifyCharacteristic(Reflex, Attributes.modifier(Patches.sum(1), { combinability: ShieldBonus })),
   ],
@@ -161,7 +161,7 @@ export const HeavyShield = Abilities.defineAbility('shield/heavy', {
   loadout: ShieldLoadout,
   prerequisites: [Traits.traitPrerequisite(HeavyShieldProficiency)],
   effects: [
-    CharacterEffects.descriptive('Shield bonus +2 to AC and Reflex · Check –2'),
+    CharacterEffects.descriptive('Check –2'),
     CharacterEffects.modifyCharacteristic(ArmorClass, Attributes.modifier(Patches.sum(2), { combinability: ShieldBonus })),
     CharacterEffects.modifyCharacteristic(Reflex, Attributes.modifier(Patches.sum(2), { combinability: ShieldBonus })),
   ],

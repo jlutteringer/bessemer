@@ -250,7 +250,7 @@ export const ActionEffectType = {
   SetCost: 'SetCost',
   Redirect: 'Redirect',
   Reroll: 'Reroll',
-  Cancel: 'Cancel',
+  Negate: 'Negate',
   End: 'End',
   Expire: 'Expire',
   Destroy: 'Destroy',
@@ -597,7 +597,8 @@ export type ActionRedirect = { type: typeof ActionEffectType.Redirect }
 
 export type ActionReroll = { type: typeof ActionEffectType.Reroll }
 
-export type ActionCancel = { type: typeof ActionEffectType.Cancel }
+/** The triggering action has no effect on the target; anyone else it affects is still affected. */
+export type ActionNegate = { type: typeof ActionEffectType.Negate }
 
 export type ActionRefund = { type: typeof ActionEffectType.Refund }
 
@@ -659,7 +660,7 @@ export type ActionEffect =
   | ActionSetCost
   | ActionRedirect
   | ActionReroll
-  | ActionCancel
+  | ActionNegate
   | ActionRefund
   | ActionEnd
   | ActionExpire
@@ -952,8 +953,8 @@ export const reroll = (): ActionReroll => {
   return { type: ActionEffectType.Reroll }
 }
 
-export const cancel = (): ActionCancel => {
-  return { type: ActionEffectType.Cancel }
+export const negate = (): ActionNegate => {
+  return { type: ActionEffectType.Negate }
 }
 
 export const end = (props: ActionEndProps = {}): ActionEnd => {

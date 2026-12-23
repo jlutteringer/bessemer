@@ -31,7 +31,7 @@ export const CloakOfTheMagi = Abilities.defineAbility('khydral/cloak-of-the-magi
   name: 'Cloak of the Magi',
   loadout: GeneralLoadoutSlot,
   prerequisites: [Traits.traitPrerequisite(KhydralInitiate)],
-  effects: [...LightArmor.effects, CharacterEffects.descriptive('You gain the benefits of [Light Armor](ability:armor/light).')],
+  effects: LightArmor.effects,
 })
 
 export const Fly = Abilities.defineAbility('khydral/fly', {
@@ -131,8 +131,9 @@ export const Rewind = Abilities.defineAbility('khydral/rewind', {
       trigger: {
         event: TriggerEvent.HitByAttack,
         subject: { targets: [ActionRelation.Origin, ActionRelation.Ally, ActionRelation.Enemy], range: RangeBand.Long },
+        requirement: 'You can see the creature.',
       },
-      targeting: Actions.select({ from: ActionRole.Subject, effects: [Actions.cancel()] }),
+      targeting: Actions.select({ from: ActionRole.Subject, effects: [Actions.negate()] }),
     }),
   ],
 })
