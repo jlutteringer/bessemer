@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { ReactNode } from 'react'
 import { Box, Button, Container, Divider, Grid, IconButton, Link, Typography } from '@mui/material'
 import GoogleIcon from '@mui/icons-material/Android' // Google Play Placeholder
 import AppleIcon from '@mui/icons-material/Apple' // App Store Placeholder
@@ -45,7 +45,7 @@ export const Footer = () => {
         </Typography>
       </Box>
 
-      {/* Main Footer LoginContent */}
+      {/* Main Footer Content */}
       <Container maxWidth="lg">
         <Box
           sx={{
@@ -72,113 +72,22 @@ export const Footer = () => {
             justifyContent: 'space-between',
           }}
         >
-          {/* Support Links */}
-          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-            <Typography
-              variant="subtitle1"
-              color="white"
-              sx={{
-                fontWeight: 'bold',
-                mb: 1,
-              }}
-            >
-              SUPPORT
-            </Typography>
-            <Typography variant="body2">
-              <Link
-                href="#"
-                color="inherit"
-                sx={{
-                  display: 'block',
-                }}
-              >
-                Help Portal
-              </Link>
-              <Link
-                href="#"
-                color="inherit"
-                sx={{
-                  display: 'block',
-                }}
-              >
-                Support Forum
-              </Link>
-              <Link
-                href="#"
-                color="inherit"
-                sx={{
-                  display: 'block',
-                }}
-              >
-                Don't Sell or Share My Info
-              </Link>
-              <Link
-                href="#"
-                color="inherit"
-                sx={{
-                  display: 'block',
-                }}
-              >
-                Cookie Settings
-              </Link>
-            </Typography>
-          </Grid>
-
-          {/* About Links */}
-          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-            <Typography
-              variant="subtitle1"
-              color="white"
-              sx={{
-                fontWeight: 'bold',
-                mb: 1,
-              }}
-            >
-              ABOUT
-            </Typography>
-            <Typography variant="body2">
-              <Link
-                href="#"
-                color="inherit"
-                sx={{
-                  display: 'block',
-                }}
-              >
-                Contact Us
-              </Link>
-              <Link
-                href="#"
-                color="inherit"
-                sx={{
-                  display: 'block',
-                }}
-              >
-                Careers
-              </Link>
-              <Link
-                href="#"
-                color="inherit"
-                sx={{
-                  display: 'block',
-                }}
-              >
-                Simulacrum
-              </Link>
-            </Typography>
-          </Grid>
-
-          {/* Social Media Icons */}
-          <Grid size={{ xs: 12, sm: 12, md: 3 }}>
-            <Typography
-              variant="subtitle1"
-              color="white"
-              sx={{
-                fontWeight: 'bold',
-                mb: 1,
-              }}
-            >
-              FIND US ON SOCIAL MEDIA
-            </Typography>
+          <FooterColumn
+            title="SUPPORT"
+            sm={6}
+          >
+            <FooterLinks labels={['Help Portal', 'Support Forum', "Don't Sell or Share My Info", 'Cookie Settings']} />
+          </FooterColumn>
+          <FooterColumn
+            title="ABOUT"
+            sm={6}
+          >
+            <FooterLinks labels={['Contact Us', 'Careers', 'Simulacrum']} />
+          </FooterColumn>
+          <FooterColumn
+            title="FIND US ON SOCIAL MEDIA"
+            sm={12}
+          >
             <Box
               sx={{
                 display: 'flex',
@@ -201,20 +110,12 @@ export const Footer = () => {
                 <TwitterIcon />
               </IconButton>
             </Box>
-          </Grid>
+          </FooterColumn>
 
-          {/* App Download */}
-          <Grid size={{ xs: 12, sm: 12, md: 3 }}>
-            <Typography
-              variant="subtitle1"
-              color="white"
-              sx={{
-                fontWeight: 'bold',
-                mb: 1,
-              }}
-            >
-              DOWNLOAD THE SIMULACRUM APP
-            </Typography>
+          <FooterColumn
+            title="DOWNLOAD THE SIMULACRUM APP"
+            sm={12}
+          >
             <Box
               sx={{
                 display: 'flex',
@@ -237,7 +138,7 @@ export const Footer = () => {
                 App Store
               </Button>
             </Box>
-          </Grid>
+          </FooterColumn>
         </Grid>
 
         {/* Divider */}
@@ -289,5 +190,37 @@ export const Footer = () => {
         </Box>
       </Container>
     </Box>
+  )
+}
+
+const FooterColumn = ({ title, sm, children }: { title: string; sm: number; children: ReactNode }) => {
+  return (
+    <Grid size={{ xs: 12, sm, md: 3 }}>
+      <Typography
+        variant="subtitle1"
+        color="white"
+        sx={{ fontWeight: 'bold', mb: 1 }}
+      >
+        {title}
+      </Typography>
+      {children}
+    </Grid>
+  )
+}
+
+const FooterLinks = ({ labels }: { labels: Array<string> }) => {
+  return (
+    <Typography variant="body2">
+      {labels.map((label) => (
+        <Link
+          key={label}
+          href="#"
+          color="inherit"
+          sx={{ display: 'block' }}
+        >
+          {label}
+        </Link>
+      ))}
+    </Typography>
   )
 }

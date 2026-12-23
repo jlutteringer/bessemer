@@ -1,4 +1,3 @@
-import { Dnd5e } from '@simulacrum/ruleset-dnd5e'
 import { CharacterRecord } from '@simulacrum/common/engine/character/character'
 import { ProgressionTables } from '@simulacrum/common/engine/engine'
 import { ApplicationContext } from '@simulacrum/application'

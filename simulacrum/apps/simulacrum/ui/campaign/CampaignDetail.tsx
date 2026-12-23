@@ -13,11 +13,6 @@ import {
   CardContent,
   CardHeader,
   Chip,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogContentText,
-  DialogTitle,
   IconButton,
   InputAdornment,
   List,
@@ -34,16 +29,11 @@ import { CampaignDto } from '@simulacrum/common/campaign/campaign'
 import { CharacterSummaryDto } from '@simulacrum/common/character/character'
 import { StandardPageHeader } from '@simulacrum/ui/layout/StandardPageHeader'
 import { getRulesetLabel } from '@simulacrum/ui/ruleset/ruleset-label'
+import { getCharacterName } from '@simulacrum/ui/character/character-name'
+import { Confirmation, ConfirmDialog } from '@simulacrum/ui/components/ConfirmDialog'
 import { getUserName } from '@simulacrum/ui/user/user-name'
 import { addCharacter, deleteCampaign, removeCharacter, removeMember, resetInviteCode } from '@simulacrum/application/campaign/campaign-actions'
 import { Rulesets } from '@simulacrum/common'
-
-type PendingConfirmation = {
-  title: string
-  message: string
-  action: string
-  onConfirm: () => Promise<void>
-}
 
 export const CampaignDetail = ({
   campaign,
@@ -59,7 +49,7 @@ export const CampaignDetail = ({
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const [failed, setFailed] = useState(false)
-  const [confirmation, setConfirmation] = useState<PendingConfirmation | null>(null)
+  const [confirmation, setConfirmation] = useState<Confirmation | null>(null)
   const [selectedCharacterId, setSelectedCharacterId] = useState('')
   const isOwner = campaign.owner.id === currentUserId
 
@@ -78,12 +68,9 @@ export const CampaignDetail = ({
     })
   }
 
-  const confirm = () => {
-    const pending = confirmation
+  const confirm = ({ onConfirm }: Confirmation) => {
     setConfirmation(null)
-    if (pending !== null) {
-      run(pending.onConfirm)
-    }
+    run(onConfirm)
   }
 
   return (
@@ -256,7 +243,7 @@ export const CampaignDetail = ({
                   }
                 >
                   <ListItemText
-                    primary={character.name.trim() || 'Unnamed Character'}
+                    primary={getCharacterName(character)}
                     secondary={`Level ${character.level} · ${getUserName(character.owner)}`}
                   />
                 </ListItem>
@@ -287,7 +274,7 @@ export const CampaignDetail = ({
                       key={character.id}
                       value={character.id}
                     >
-                      {character.name.trim() || 'Unnamed Character'} · Level {character.level}
+                      {getCharacterName(character)} · Level {character.level}
                     </MenuItem>
                   ))}
                 </TextField>
@@ -309,24 +296,11 @@ export const CampaignDetail = ({
         </Card>
       </Stack>
 
-      <Dialog
-        open={confirmation !== null}
+      <ConfirmDialog
+        confirmation={confirmation}
+        onConfirm={confirm}
         onClose={() => setConfirmation(null)}
-      >
-        <DialogTitle>{confirmation?.title}</DialogTitle>
-        <DialogContent>
-          <DialogContentText>{confirmation?.message}</DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setConfirmation(null)}>Cancel</Button>
-          <Button
-            color="error"
-            onClick={confirm}
-          >
-            {confirmation?.action}
-          </Button>
-        </DialogActions>
-      </Dialog>
+      />
     </Box>
   )
 }

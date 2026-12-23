@@ -13,11 +13,7 @@ export const BottomBanner = () => {
   const [activeMenu, setActiveMenu] = useState<string | null>(null)
 
   const toggleMenu = (menu: string) => {
-    if (activeMenu === menu) {
-      setActiveMenu(null)
-    } else {
-      setActiveMenu(menu)
-    }
+    setActiveMenu(activeMenu === menu ? null : menu)
   }
 
   const closeMenu = () => {
@@ -28,8 +24,6 @@ export const BottomBanner = () => {
     closeMenu()
   }, [pathname])
 
-  const content = NavigationSections
-
   return (
     <Box
       // Narrow screens use the mobile menu instead
@@ -38,7 +32,7 @@ export const BottomBanner = () => {
     >
       <Container maxWidth="lg">
         <Stack direction="row">
-          {content.map((item) => (
+          {NavigationSections.map((item) => (
             <Box
               key={item.label}
               onMouseEnter={() => toggleMenu(item.label)}

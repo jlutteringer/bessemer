@@ -2,29 +2,14 @@
 
 import React, { useMemo, useState } from 'react'
 import Link from 'next/link'
-import {
-  Box,
-  Button,
-  Card,
-  CardActions,
-  CardContent,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogContentText,
-  DialogTitle,
-  Grid,
-  InputAdornment,
-  MenuItem,
-  Paper,
-  TextField,
-  Typography,
-} from '@mui/material'
+import { Box, Button, Card, CardActions, CardContent, Grid, InputAdornment, MenuItem, Paper, TextField, Typography } from '@mui/material'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutlined'
 import SearchIcon from '@mui/icons-material/Search'
-import { Arrays, Objects } from '@bessemer/cornerstone'
+import { Arrays } from '@bessemer/cornerstone'
 import { StandardPageHeader } from '@simulacrum/ui/layout/StandardPageHeader'
 import { ContentLabel } from '@bessemer/core/codex/component/ContentLabel'
+import { getCharacterName } from '@simulacrum/ui/character/character-name'
+import { Confirmation, ConfirmDialog } from '@simulacrum/ui/components/ConfirmDialog'
 import { getRulesetLabel } from '@simulacrum/ui/ruleset/ruleset-label'
 import { CharacterSummaryDto } from '@simulacrum/common/character/character'
 import { copyCharacter, deleteCharacter } from '@simulacrum/application/character/character-actions'
@@ -39,7 +24,7 @@ type SortOrder = ValueOf<typeof SortOrder>
 export const CharacterSection = ({ characters }: { characters: Array<CharacterSummaryDto> }) => {
   const [search, setSearch] = useState('')
   const [sortOrder, setSortOrder] = useState<SortOrder>(SortOrder.CreatedOldest)
-  const [characterToDelete, setCharacterToDelete] = useState<CharacterSummaryDto | null>(null)
+  const [confirmation, setConfirmation] = useState<Confirmation | null>(null)
 
   const visibleCharacters = useMemo(() => {
     const matching = characters.filter((it) => it.name.toLowerCase().includes(search.trim().toLowerCase()))
@@ -133,40 +118,30 @@ export const CharacterSection = ({ characters }: { characters: Array<CharacterSu
             >
               <CharacterCard
                 character={character}
-                onDelete={() => setCharacterToDelete(character)}
+                onDelete={() =>
+                  setConfirmation({
+                    title: 'Delete character?',
+                    message: `"${getCharacterName(character)}" will be permanently deleted.`,
+                    action: 'Delete',
+                    onConfirm: () => deleteCharacter(character.id),
+                  })
+                }
               />
             </Grid>
           ))}
         </Grid>
       )}
 
-      <Dialog
-        open={Objects.isPresent(characterToDelete)}
-        onClose={() => setCharacterToDelete(null)}
-      >
-        <DialogTitle>Delete character?</DialogTitle>
-        <DialogContent>
-          <DialogContentText>{characterToDelete && `"${getDisplayName(characterToDelete)}" will be permanently deleted.`}</DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setCharacterToDelete(null)}>Cancel</Button>
-          <Button
-            color="error"
-            onClick={async () => {
-              await deleteCharacter(characterToDelete!.id)
-              setCharacterToDelete(null)
-            }}
-          >
-            Delete
-          </Button>
-        </DialogActions>
-      </Dialog>
+      <ConfirmDialog
+        confirmation={confirmation}
+        onConfirm={async ({ onConfirm }) => {
+          await onConfirm()
+          setConfirmation(null)
+        }}
+        onClose={() => setConfirmation(null)}
+      />
     </div>
   )
-}
-
-const getDisplayName = (character: CharacterSummaryDto): string => {
-  return character.name.trim() || 'Unnamed Character'
 }
 
 const CharacterCard = ({ character, onDelete }: { character: CharacterSummaryDto; onDelete: () => void }) => {
@@ -177,7 +152,7 @@ const CharacterCard = ({ character, onDelete }: { character: CharacterSummaryDto
           variant="h6"
           noWrap
         >
-          {getDisplayName(character)}
+          {getCharacterName(character)}
         </Typography>
         <Typography
           variant="body2"

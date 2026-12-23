@@ -141,7 +141,7 @@ const renderValue = (value: unknown, map: (expression: Expression<unknown>) => R
   return String(value)
 }
 
-ExpressionRenderer.register(VariableExpression, ({ name }, map, context) => renderEntity(name, context))
+ExpressionRenderer.register(VariableExpression, ({ name }, _, context) => renderEntity(name, context))
 
 ExpressionRenderer.register(NumericExpressions.SumExpression, ({ operands }, map) => {
   return operands.map((it, index) => {

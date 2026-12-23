@@ -9,10 +9,10 @@ import { useSessionUser } from '@simulacrum/ui/auth/use-session'
 
 export const NavbarUserProfile = () => {
   const { user, isPending } = useSessionUser()
-  const [anchorEl, setAnchorEl] = useState(null)
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
   const open = Boolean(anchorEl)
 
-  const handleMenuOpen = (event: any) => {
+  const handleMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget)
   }
 
