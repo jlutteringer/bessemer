@@ -1,3 +1,4 @@
+import { toLines } from './fixtures/rich-text'
 import { ArmorClass, Fire, Prone, Stunned } from './fixtures/khydrian-drift'
 import { FocusPoints, TestRuleset } from './fixtures/pf2e'
 import {
@@ -145,7 +146,7 @@ test('Channel Smite', () => {
     costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**2 Actions**',
       '**Target:** One creature within range',
@@ -185,7 +186,7 @@ test('Barreling Charge', () => {
     costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**2 Actions**',
       '**Target:** Self',
@@ -214,7 +215,7 @@ test('Halfling Luck', () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**Free Action**',
       '**Trigger:** You fail a skill check or saving throw',
@@ -250,7 +251,7 @@ test('Shield Block', () => {
     costs: [{ cost: 1, resource: Pf2eActionEconomy.Reactions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**Reaction** · 1 Reaction',
       '**Trigger:** You are hit by an attack that deals bludgeoning, piercing or slashing damage · Requirement: Your shield is raised.',
@@ -294,7 +295,7 @@ test('Quickened Casting', () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**Free Action**',
       '**Target:** Self',
@@ -343,7 +344,7 @@ test('Spiritual Guardian', () => {
     costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**2 Actions**',
       'Conjures Spiritual Guardian in an unoccupied space within 120 feet until the end of your next turn, extended each time you use Sustain, for up to 1 minute.',
@@ -352,22 +353,22 @@ test('Spiritual Guardian', () => {
       '  When it appears:',
       '    Move Spiritual Guardian to a space within 120 feet of you.',
       '    You choose one:',
-      '      - **Attack:** Against one creature within 5 feet of Spiritual Guardian:',
-      '          **Attack:** Spell Attack vs. Armor Class',
-      '          **Success:** That creature takes 3d8 damage.',
-      '          **Critical Success:** That creature takes double damage.',
-      "          The damage type is the chosen weapon's (or spirit, if more detrimental). This attack uses and contributes to your multiple attack penalty.",
-      '      - **Protect:** The guardian protects a creature of your choice: each time it would take damage while the guardian is adjacent, the guardian takes the first 10 damage instead, until you command the guardian to attack or protect another creature.',
+      '      **Attack:** Against one creature within 5 feet of Spiritual Guardian:',
+      '        **Attack:** Spell Attack vs. Armor Class',
+      '        **Success:** That creature takes 3d8 damage.',
+      '        **Critical Success:** That creature takes double damage.',
+      "        The damage type is the chosen weapon's (or spirit, if more detrimental). This attack uses and contributes to your multiple attack penalty.",
+      '      **Protect:** The guardian protects a creature of your choice: each time it would take damage while the guardian is adjacent, the guardian takes the first 10 damage instead, until you command the guardian to attack or protect another creature.',
       '  **Sustain** · 1 Action',
       '  **Target:** Spiritual Guardian',
       '    Move Spiritual Guardian to a space within 120 feet of you.',
       '    You choose one:',
-      '      - **Attack:** Against one creature within 5 feet of Spiritual Guardian:',
-      '          **Attack:** Spell Attack vs. Armor Class',
-      '          **Success:** That creature takes 3d8 damage.',
-      '          **Critical Success:** That creature takes double damage.',
-      "          The damage type is the chosen weapon's (or spirit, if more detrimental). This attack uses and contributes to your multiple attack penalty.",
-      '      - **Protect:** The guardian protects a creature of your choice: each time it would take damage while the guardian is adjacent, the guardian takes the first 10 damage instead, until you command the guardian to attack or protect another creature.',
+      '      **Attack:** Against one creature within 5 feet of Spiritual Guardian:',
+      '        **Attack:** Spell Attack vs. Armor Class',
+      '        **Success:** That creature takes 3d8 damage.',
+      '        **Critical Success:** That creature takes double damage.',
+      "        The damage type is the chosen weapon's (or spirit, if more detrimental). This attack uses and contributes to your multiple attack penalty.",
+      '      **Protect:** The guardian protects a creature of your choice: each time it would take damage while the guardian is adjacent, the guardian takes the first 10 damage instead, until you command the guardian to attack or protect another creature.',
     ].join('\n')
   )
 })
@@ -426,7 +427,7 @@ test('Floating Flame', () => {
     costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**2 Actions**',
       'Creates Floating Flame in a 5-foot cube centered on a point within 30 feet until the end of your next turn, extended each time you use Sustain, for up to 1 minute.',
@@ -548,7 +549,7 @@ test('Heal', () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 action (damage)** · 1 Action',
       '**Target:** One creature within reach',
@@ -556,22 +557,18 @@ test('Heal', () => {
       '  **Success:** The target takes half Vitality damage.',
       '  **Failure:** The target takes 1d8 Vitality damage.',
       '  **Critical Failure:** The target takes double Vitality damage.',
-      '',
       '**1 action (healing)** · 1 Action',
       '**Target:** One creature that is Living within reach',
       '  The target gains 1d8 hit points.',
-      '',
       '**2 actions (damage)** · 2 Actions',
       '**Target:** One creature within 30 feet',
       '  **Fortitude save** against your Spell DC',
       '  **Success:** The target takes half Vitality damage.',
       '  **Failure:** The target takes 1d8 Vitality damage.',
       '  **Critical Failure:** The target takes double Vitality damage.',
-      '',
       '**2 actions (healing)** · 2 Actions',
       '**Target:** One creature that is Living within 30 feet',
       '  The target gains 1d8 + 8 hit points.',
-      '',
       '**3 actions** · 3 Actions',
       '**Target:** Each creature in a 30-foot burst around you',
       '  If a target is Undead:',
@@ -620,7 +617,7 @@ test('Blazing Bolt', () => {
     ),
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Action**',
       '**Target:** One creature within 60 feet',
@@ -628,14 +625,12 @@ test('Blazing Bolt', () => {
       '  **Success:** The target takes 2d6 Fire damage.',
       '  **Critical Success:** The target takes double Fire damage.',
       "  Each ray increases your multiple attack penalty, but not until after all of this spell's attack rolls.",
-      '',
       '**2 Actions**',
       '**Target:** Up to 2 creatures within 60 feet',
       '  **Attack:** Spell Attack vs. Armor Class',
       '  **Success:** Each target takes 4d6 Fire damage.',
       '  **Critical Success:** Each target takes double Fire damage.',
       "  Each ray increases your multiple attack penalty, but not until after all of this spell's attack rolls.",
-      '',
       '**3 Actions**',
       '**Target:** Up to 3 creatures within 60 feet',
       '  **Attack:** Spell Attack vs. Armor Class',
@@ -678,7 +673,7 @@ test('Swipe', () => {
     costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**2 Actions**',
       '**Target:** Up to 2 enemies within range',
@@ -718,7 +713,7 @@ test('Double Slice', () => {
     costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**2 Actions** · Requirement: You are wielding two melee weapons, each in a different hand.',
       '**Target:** One creature within range',
@@ -757,7 +752,7 @@ test('Counterspell', () => {
     costs: [{ cost: 1, resource: Pf2eActionEconomy.Reactions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**Reaction** · 1 Reaction',
       '**Trigger:** An enemy uses a Spell action · Requirement: You have the triggering spell prepared and can see its manifestations.',
@@ -813,7 +808,7 @@ test('Recognize Spell', () => {
     costs: [{ cost: 1, resource: Pf2eActionEconomy.Reactions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**Reaction** · 1 Reaction',
       "**Trigger:** A creature uses a Spell action · Requirement: You are aware of the casting and don't have the spell prepared or in your repertoire.",
@@ -877,7 +872,7 @@ test('Lingering Composition', () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**Free Action** · 1 Focus Point',
       '**Target:** Self',
@@ -929,7 +924,7 @@ test('Command', () => {
     costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**2 Actions**',
       '**Target:** One creature within 30 feet',
@@ -1002,7 +997,7 @@ test('Grease', () => {
     costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**Area** · 2 Actions',
       'Creates Grease in a 10-foot cube centered on a point within 30 feet for 1 minute.',
@@ -1012,7 +1007,6 @@ test('Grease', () => {
       '    **Failure:** Each of them is Prone.',
       '  Ongoing, against each creature in Grease:',
       "    A creature that uses an action to move onto the grease must attempt a Reflex save or an Acrobatics check to Balance. A creature that Steps or Crawls doesn't.",
-      '',
       '**Object** · 2 Actions',
       '**Target:** One object within 30 feet',
       "  It must be 1 Bulk or less, and lasts 1 minute. Unattended: anyone trying to pick it up must succeed at an Acrobatics check or Reflex save against your spell DC. Attended: the creature that has it attempts an Acrobatics check or Reflex save; on a failure it takes a –2 circumstance penalty to checks using the object, and on a critical failure it releases the object into an adjacent square of the GM's choice. Worn: the wearer gains a +2 circumstance bonus to Fortitude saves against being grappled.",
@@ -1088,7 +1082,7 @@ test('Banishment', () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       "**2 Actions** · Requirement: The target isn't on its home plane, and you are on yours.",
       '**Target:** One creature within 30 feet',
@@ -1097,7 +1091,6 @@ test('Banishment', () => {
       '  **Failure:** The target is banished.',
       '  **Critical Success:** You are Stunned for 1 round.',
       "  **Critical Failure:** The target is banished and can't return by any means to the plane it's banished from for 1 week.",
-      '',
       "**With anathema** · 3 Actions · Requirement: The target isn't on its home plane, and you are on yours. A specially gathered object that is anathema to the target.",
       '**Target:** One creature within 30 feet',
       '  The target takes a –2 circumstance penalty to its save.',
@@ -1148,7 +1141,7 @@ test('Battle Medicine', () => {
     costs: [{ cost: 1, resource: Pf2eActionEconomy.Actions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       "**1 Action** · Requirement: You're holding or wearing a healer's toolkit.",
       '**Target:** You or an ally within 5 feet',
@@ -1209,23 +1202,23 @@ test('Blood Vendetta', () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**Reaction** · 1 Reaction',
       '**Trigger:** You take piercing, slashing or bleed damage · Requirement: You can bleed.',
       '**Target:** The creature that dealt the damage',
       '  **Will save** against your Spell DC',
       '  **Success:** The creature that dealt the damage is Persistent Bleed.',
-      '      Ongoing:',
-      '        The affected creature takes half of 2d6 Bleed damage.',
+      '    Ongoing:',
+      '      The affected creature takes half of 2d6 Bleed damage.',
       '  **Failure:** The creature that dealt the damage is Persistent Bleed.',
-      '      Until the bleeding stops, the target has weakness 1 to piercing and slashing damage.',
-      '      Ongoing:',
-      '        The affected creature takes 2d6 Bleed damage.',
+      '    Until the bleeding stops, the target has weakness 1 to piercing and slashing damage.',
+      '    Ongoing:',
+      '      The affected creature takes 2d6 Bleed damage.',
       '  **Critical Failure:** The creature that dealt the damage is Persistent Bleed.',
-      '      Until the bleeding stops, the target has weakness 1 to piercing and slashing damage.',
-      '      Ongoing:',
-      '        The affected creature takes 2× 2d6 Bleed damage.',
+      '    Until the bleeding stops, the target has weakness 1 to piercing and slashing damage.',
+      '    Ongoing:',
+      '      The affected creature takes 2× 2d6 Bleed damage.',
     ].join('\n')
   )
 })
@@ -1279,7 +1272,7 @@ test('Spirit Link', () => {
     costs: [{ cost: 2, resource: Pf2eActionEconomy.Actions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**2 Actions**',
       '**Target:** One creature within 30 feet',
@@ -1359,26 +1352,25 @@ test('Untamed Shift', () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Action** · 1 Focus Point',
       '**Target:** Self',
       '  Choose one effect that matches an untamed order feat you have. It lasts 1 minute.',
       '  You choose one:',
-      '    - **Untamed Form:** Your hands become claws: an agile, finesse unarmed attack dealing 1d6 slashing damage. You can still hold and use items, but need a free hand to attack with one.',
-      '    - **Insect Shape:** Your mouth becomes jaws: an unarmed attack dealing 1d8 piercing damage.',
-      '    - **Elemental Shape:** You gain resistance 5 to critical hits and precision damage.',
-      '    - **Plant Shape:** Your reach increases to 10 feet (15 feet with a reach weapon).',
-      '',
+      '    **Untamed Form:** Your hands become claws: an agile, finesse unarmed attack dealing 1d6 slashing damage. You can still hold and use items, but need a free hand to attack with one.',
+      '    **Insect Shape:** Your mouth becomes jaws: an unarmed attack dealing 1d8 piercing damage.',
+      '    **Elemental Shape:** You gain resistance 5 to critical hits and precision damage.',
+      '    **Plant Shape:** Your reach increases to 10 feet (15 feet with a reach weapon).',
       '**2 Actions** · 1 Focus Point',
       '**Target:** Self',
       '  Choose one effect that matches an untamed order feat you have. It lasts 1 minute.',
       '  You choose one:',
-      '    - **Untamed Form:** Your hands become claws: an agile, finesse unarmed attack dealing 1d6 slashing damage. You can still hold and use items, but need a free hand to attack with one.',
-      '    - **Insect Shape:** Your mouth becomes jaws: an unarmed attack dealing 1d8 piercing damage.',
-      '    - **Elemental Shape:** You gain resistance 5 to critical hits and precision damage.',
-      '    - **Plant Shape:** Your reach increases to 10 feet (15 feet with a reach weapon).',
-      '    - **Soaring Shape:** You grow wings and gain a fly Speed of 30 feet.',
+      '    **Untamed Form:** Your hands become claws: an agile, finesse unarmed attack dealing 1d6 slashing damage. You can still hold and use items, but need a free hand to attack with one.',
+      '    **Insect Shape:** Your mouth becomes jaws: an unarmed attack dealing 1d8 piercing damage.',
+      '    **Elemental Shape:** You gain resistance 5 to critical hits and precision damage.',
+      '    **Plant Shape:** Your reach increases to 10 feet (15 feet with a reach weapon).',
+      '    **Soaring Shape:** You grow wings and gain a fly Speed of 30 feet.',
     ].join('\n')
   )
 })
@@ -1417,7 +1409,7 @@ test('Summon Animal', () => {
     costs: [{ cost: 3, resource: Pf2eActionEconomy.Actions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**3 Actions**',
       'Conjures Summoned Animal in an unoccupied space within 30 feet until the end of your next turn, extended each time you use Sustain, for up to 1 minute.',
@@ -1437,7 +1429,7 @@ test('Conditional effects', () => {
     Expressions.and([Expressions.greaterThanOrEqual(CharacterValues.Level, 4), Expressions.not(repertoire)]),
   ]
 
-  expect(conditions.map((it) => CharacterEffects.describeCondition(CharacterEffects.conditional(it, []), TestRuleset))).toEqual([
+  expect(conditions.flatMap((it) => toLines(CharacterEffects.describeCondition(CharacterEffects.conditional(it, []), TestRuleset)))).toEqual([
     'While Level is at least 4',
     'While Level is less than 5',
     'With Spell Repertoire',
@@ -1449,5 +1441,5 @@ test('Conditional effects', () => {
     FocusPoints,
     Attributes.modifier(Patches.patch<ResourcePoolDefinition>({ size: Patches.sum(1) }))
   )
-  expect(CharacterEffects.describe(focusPool, TestRuleset)).toEqual('+1 Focus Points')
+  expect(toLines(CharacterEffects.describe(focusPool, TestRuleset))).toEqual(['+1 Focus Points'])
 })

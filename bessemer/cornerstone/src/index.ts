@@ -54,6 +54,7 @@ import * as Content from '@bessemer/cornerstone/content'
 import * as Combinables from '@bessemer/cornerstone/combinable'
 import * as Properties from '@bessemer/cornerstone/property'
 import * as RichTexts from '@bessemer/cornerstone/rich-text'
+import * as Tiptap from '@bessemer/cornerstone/tiptap'
 import * as Retry from '@bessemer/cornerstone/retry'
 import * as Stores from '@bessemer/cornerstone/store'
 import * as Misc from '@bessemer/cornerstone/misc'
@@ -298,6 +299,10 @@ export {
    * @since 2.0.0
    */
   RichTexts,
+  /**
+   * @since 2.0.0
+   */
+  Tiptap,
   /**
    * @since 2.0.0
    */

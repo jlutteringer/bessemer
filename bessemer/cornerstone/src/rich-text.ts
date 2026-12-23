@@ -1,7 +1,6 @@
 import Zod, { ZodArray, ZodOptional } from 'zod'
 import { WeakBrand } from '@bessemer/cornerstone/brand'
 
-// These are to match TipTap types, but without us having to depend on the TipTap library
 export const RichTextJsonSchema = Zod.looseObject({
   type: Zod.string().optional(),
   attrs: Zod.record(Zod.string(), Zod.any()).optional(),

@@ -4,22 +4,22 @@ import { Ruleset } from '@simulacrum/common/engine/ruleset'
 import { Ability, AbilityAction } from '@simulacrum/common/engine/ability'
 import { CreatureAction } from '@simulacrum/common/engine/creature'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
-import { ActionType, ConditionDefinitions } from '@simulacrum/ruleset/action'
+import { ActionType } from '@simulacrum/ruleset/action'
 import { CharacterEffect, CharacterEffectSource, CharacterEffectSourceType } from '@simulacrum/common/engine/character-effect'
 import { CooldownRate } from '@simulacrum/common/engine/resource-pool'
 import { RulesetEntity, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { RichTextJson } from '@bessemer/cornerstone/rich-text'
-import * as Tiptap from '@bessemer/core/tiptap'
 import { EvaluateExpression } from '@bessemer/cornerstone/expression'
 import { Arrays, Assertions, Maths, Objects } from '@bessemer/cornerstone'
 
-const withLabel = (text: RichTextJson, label: string): RichTextJson => {
-  const lead = { type: 'text', text: `${label}: `, marks: [{ type: 'bold' }] }
+const withLabel = (text: RichTextJson, label: RichTextJson): RichTextJson => {
+  const labelText = (label.content ?? []).flatMap((it) => it.content ?? [])
+  const lead = [...labelText, { type: 'text', text: ': ' }].map((it) => ({ ...it, marks: [...(it.marks ?? []), { type: 'bold' }] }))
   const [first, ...rest] = text.content ?? []
   return first?.type === 'paragraph'
-    ? { ...text, content: [{ ...first, content: [lead, ...(first.content ?? [])] }, ...rest] }
-    : { ...text, content: [{ type: 'paragraph', content: [lead] }, ...(text.content ?? [])] }
+    ? { ...text, content: [{ ...first, content: [...lead, ...(first.content ?? [])] }, ...rest] }
+    : { ...text, content: [{ type: 'paragraph', content: lead }, ...(text.content ?? [])] }
 }
 
 export const getActiveEffects = (effects: Array<CharacterEffect>, evaluate: EvaluateExpression): Array<CharacterEffect> => {
@@ -42,13 +42,7 @@ export const getPassiveEffects = (effects: Array<CharacterEffect>, ruleset: Rule
       return getPassiveEffects(conditional.effects, ruleset, evaluate).map((it) => withLabel(it, label))
     }
 
-    const [descriptive] = CharacterEffects.filter([effect], CharacterEffects.Descriptive)
-    if (Objects.isPresent(descriptive)) {
-      return [descriptive.description]
-    }
-
-    const text = CharacterEffects.describe(effect, ruleset)
-    return Objects.isNil(text) ? [] : [Tiptap.markdownToJson(text)]
+    return Arrays.fromNilable([CharacterEffects.describe(effect, ruleset)])
   })
 }
 
@@ -128,21 +122,6 @@ export const getAbilityResourceLabels = (ability: Ability, sheet: CharacterSheet
   })
 }
 
-/** An action's described text as rich text: one paragraph per line, keeping its indentation. */
-const toRichText = (text: string): RichTextJson | null => {
-  const lines = text.split('\n').filter((it) => it.trim() !== '')
-  if (Arrays.isEmpty(lines)) {
-    return null
-  }
-
-  return Tiptap.markdownToJson(lines.map((it) => it.replace(/^( +)/, (indent) => '\u00a0'.repeat(indent.length))).join('\n\n'))
-}
-
-/** An action's modelled rules (requirement, trigger, targets and effects) as rich text, or null when it has none. */
-export const getActionRules = (action: AbilityAction, ruleset: Ruleset, conditions: ConditionDefinitions = {}): RichTextJson | null => {
-  return toRichText(Actions.describeBody(action, ruleset, conditions))
-}
-
 export const hasDescribedActions = (ability: Ability): boolean => {
   return (
     ability.actions.length > 1 &&
@@ -171,7 +150,7 @@ export const getEntityTexts = (entity: RulesetEntity, ruleset: Ruleset): Array<R
     return [
       ...description,
       ...getPassiveEffects(entity.effects, ruleset, null),
-      ...entity.actions.flatMap((it) => Arrays.fromNilable([it.description, getActionRules(it, ruleset)])),
+      ...entity.actions.flatMap((it) => Arrays.fromNilable([it.description, Actions.describeBody(it, ruleset)])),
     ]
   }
 

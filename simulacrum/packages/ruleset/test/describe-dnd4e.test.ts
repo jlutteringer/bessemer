@@ -1,3 +1,4 @@
+import { toLines } from './fixtures/rich-text'
 import { Maths } from '@bessemer/cornerstone'
 import { ArmorClass, Prone, Unconscious } from './fixtures/khydrian-drift'
 import {
@@ -63,7 +64,7 @@ test("Commander's Strike", () => {
     costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Standard Action**',
       '**Target:** An ally within 6 squares',
@@ -186,26 +187,26 @@ test('White Raven Onslaught', () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Standard Action**',
       '**Target:** One creature within range',
       '  You make a Weapon attack against the target.',
       '  **Attack:** Strength Modifier vs. Armor Class',
       '  **Success:** The target takes 3× ability damage dice + Strength Modifier damage. You can:',
-      '      Against an ally within 1 square:',
-      '        Slide that creature 1 square.',
+      '    Against an ally within 1 square:',
+      '      Slide that creature 1 square.',
       '    You are affected by White Raven Onslaught until the end of the encounter.',
       '      **Trigger:** You or an ally within 10 squares hits with an attack',
       '      The triggering creature can:',
       '        **Target:** An ally within 1 square of the triggering creature',
       '          Slide the target 1 square.',
       '  **Failure:** Against an ally within 10 squares:',
-      '      That creature is affected by White Raven Onslaught until the end of the encounter.',
-      '        **Trigger:** The affected creature hits with an attack',
-      '        The triggering creature can:',
-      '          **Target:** An ally within 1 square of the triggering creature',
-      '            Slide the target 1 square.',
+      '    That creature is affected by White Raven Onslaught until the end of the encounter.',
+      '      **Trigger:** The affected creature hits with an attack',
+      '      The triggering creature can:',
+      '        **Target:** An ally within 1 square of the triggering creature',
+      '          Slide the target 1 square.',
     ].join('\n')
   )
 })
@@ -261,20 +262,20 @@ test('Riposte Strike', () => {
     costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Standard Action**',
       '**Target:** One creature within range',
       '  You make a Weapon Light Blade attack against the target.',
       '  **Attack:** Dexterity Modifier vs. Armor Class',
       '  **Success:** The target takes ability damage dice + Dexterity Modifier damage. The target is affected by Riposte until the start of your next turn.',
-      '      **Interrupt** · 1 Immediate Action',
-      '      **Trigger:** The affected creature attacks you',
-      '      **Target:** The triggering creature',
-      '        You make a Weapon Light Blade attack against the triggering creature.',
-      '        **Attack:** Strength Modifier vs. Armor Class',
-      '        **Success:** The triggering creature takes ability damage dice + Strength Modifier damage.',
-      '        Riposte ends.',
+      '    **Interrupt** · 1 Immediate Action',
+      '    **Trigger:** The affected creature attacks you',
+      '    **Target:** The triggering creature',
+      '      You make a Weapon Light Blade attack against the triggering creature.',
+      '      **Attack:** Strength Modifier vs. Armor Class',
+      '      **Success:** The triggering creature takes ability damage dice + Strength Modifier damage.',
+      '      Riposte ends.',
     ].join('\n')
   )
 })
@@ -336,7 +337,7 @@ test('Summons of Khirad', () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Standard Action**',
       '**Target:** One creature within 10 squares',
@@ -446,7 +447,7 @@ test("Bigby's Icy Grasp", () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Standard Action**',
       'Creates Icy Hand in a point within 20 squares until the end of your next turn, extended each time you use Sustain, for up to 5 minutes.',
@@ -489,7 +490,7 @@ test("Martyr's Blessing", () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**Interrupt** · 1 Immediate Action',
       '**Trigger:** An ally within 1 square is hit by an attack with a Melee or Ranged action',
@@ -557,16 +558,16 @@ test('Disruptive Strike', () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**Interrupt** · 1 Immediate Action',
       '**Trigger:** A creature attacks you or an ally',
       '**Target:** The triggering creature',
       '  You choose one:',
-      '    - **Melee:** You make a Melee attack against the triggering creature.',
+      '    **Melee:** You make a Melee attack against the triggering creature.',
       '      **Attack:** Strength Modifier vs. Armor Class',
       '      **Success:** The triggering creature takes ability damage dice + Strength Modifier damage. The triggering roll is modified by −(3 + Wisdom Modifier).',
-      '    - **Ranged:** You make a Ranged attack against the triggering creature.',
+      '    **Ranged:** You make a Ranged attack against the triggering creature.',
       '      **Attack:** Dexterity Modifier vs. Armor Class',
       '      **Success:** The triggering creature takes ability damage dice + Dexterity Modifier damage. The triggering roll is modified by −(3 + Wisdom Modifier).',
     ].join('\n')
@@ -640,23 +641,23 @@ test('Attacks on the Run', () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Standard Action**',
       '**Target:** Self',
       '  You can stride your Speed squares.',
       '  You can make the attacks at any point during the move.',
       '  You choose one:',
-      '    - **Melee:** Against up to 2 creatures within range (the same creature can be chosen more than once):',
-      '        You make a Melee attack against each of them.',
-      '        **Attack:** Strength Modifier vs. Armor Class',
-      '        **Success:** Each of them takes 3× ability damage dice + Strength Modifier damage.',
-      '        **Failure:** Each of them takes half damage.',
-      '    - **Ranged:** Against up to 2 creatures within range (the same creature can be chosen more than once):',
-      '        You make a Ranged attack against each of them.',
-      '        **Attack:** Dexterity Modifier vs. Armor Class',
-      '        **Success:** Each of them takes 3× ability damage dice + Dexterity Modifier damage.',
-      '        **Failure:** Each of them takes half damage.',
+      '    **Melee:** Against up to 2 creatures within range (the same creature can be chosen more than once):',
+      '      You make a Melee attack against each of them.',
+      '      **Attack:** Strength Modifier vs. Armor Class',
+      '      **Success:** Each of them takes 3× ability damage dice + Strength Modifier damage.',
+      '      **Failure:** Each of them takes half damage.',
+      '    **Ranged:** Against up to 2 creatures within range (the same creature can be chosen more than once):',
+      '      You make a Ranged attack against each of them.',
+      '      **Attack:** Dexterity Modifier vs. Armor Class',
+      '      **Success:** Each of them takes 3× ability damage dice + Dexterity Modifier damage.',
+      '      **Failure:** Each of them takes half damage.',
     ].join('\n')
   )
 })
@@ -693,7 +694,7 @@ test('Come and Get It', () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Standard Action**',
       '**Target:** Each enemy in a 3-square burst around you',
@@ -755,7 +756,7 @@ test('Split the Tree', () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Standard Action**',
       '**Target:** One creature within range',
@@ -813,7 +814,7 @@ test('Trick Strike', () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Standard Action**',
       '**Target:** One creature within range',
@@ -868,15 +869,15 @@ test('Sleep', () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Standard Action**',
       '**Target:** Each creature in a 2-square burst within 20 squares',
       '  **Attack:** Intelligence Modifier vs. Will',
       '  **Success:** Each target is Slowed (save ends).',
-      '      **Trigger:** The affected creature fails a saving throw against Slowed',
-      '      The affected creature is Unconscious (save ends).',
-      '      Slowed ends.',
+      '    **Trigger:** The affected creature fails a saving throw against Slowed',
+      '    The affected creature is Unconscious (save ends).',
+      '    Slowed ends.',
       '  **Failure:** Each target is Slowed (save ends).',
     ].join('\n')
   )
@@ -912,7 +913,7 @@ test('Mirror Image', () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Minor Action**',
       '**Target:** Self',
@@ -962,15 +963,15 @@ test('Command', () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Standard Action**',
       '**Target:** One creature within 10 squares',
       '  **Attack:** Wisdom Modifier vs. Will',
       '  **Success:** The target is Dazed until the end of your next turn.',
       '    You can choose one:',
-      '      - **Prone:** The target is Prone.',
-      '      - **Slide:** Slide the target 3 + Charisma Modifier squares.',
+      '      **Prone:** The target is Prone.',
+      '      **Slide:** Slide the target 3 + Charisma Modifier squares.',
     ].join('\n')
   )
 })
@@ -1028,15 +1029,15 @@ test('Sacred Flame', () => {
     costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Standard Action**',
       '**Target:** One creature within 5 squares',
       '  **Attack:** Wisdom Modifier vs. Reflex',
       '  **Success:** The target takes 1d6 + Wisdom Modifier Radiant damage.',
       '    An ally chooses one:',
-      '      - **Temporary hit points:** It gains Charisma Modifier + one-half Level temporary hit points.',
-      '      - **Saving throw:** It makes a saving throw.',
+      '      **Temporary hit points:** It gains Charisma Modifier + one-half Level temporary hit points.',
+      '      **Saving throw:** It makes a saving throw.',
     ].join('\n')
   )
 })
@@ -1072,7 +1073,7 @@ test('Sanctuary', () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Standard Action**',
       '**Target:** You or one creature within 10 squares',
@@ -1122,7 +1123,7 @@ test('One Stands Alone', () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Standard Action** · Requirement: No ally is within 5 squares of you.',
       '**Target:** Each enemy in a 1-square burst around you',
@@ -1164,7 +1165,7 @@ test('Valiant Strike', () => {
     costs: [{ cost: 1, resource: Dnd4eActionEconomy.StandardActions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Standard Action**',
       '**Target:** One creature within range',
@@ -1205,7 +1206,7 @@ test('Rain of Steel', () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Minor Action**',
       '**Target:** Self',
@@ -1244,7 +1245,7 @@ test('Dispel Magic', () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Standard Action**',
       '**Target:** One conjuration or zone within 10 squares',
@@ -1285,7 +1286,7 @@ test('Brute Strike', () => {
     ],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Standard Action**',
       '**Target:** One creature within range',

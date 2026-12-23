@@ -985,13 +985,6 @@ __metadata:
   resolution: "@bessemer/core@workspace:bessemer/core"
   dependencies:
     "@bessemer/framework-next": "workspace:*"
-    "@tiptap/core": "npm:3.31.4"
-    "@tiptap/extension-table": "npm:3.31.4"
-    "@tiptap/html": "npm:3.31.4"
-    "@tiptap/markdown": "npm:3.31.4"
-    "@tiptap/pm": "npm:3.31.4"
-    "@tiptap/starter-kit": "npm:3.31.4"
-    happy-dom: "npm:20.14.5"
   languageName: unknown
   linkType: soft
 
@@ -1000,7 +993,14 @@ __metadata:
   resolution: "@bessemer/cornerstone@workspace:bessemer/cornerstone"
   dependencies:
     "@js-temporal/polyfill": "npm:0.5.1"
+    "@tiptap/core": "npm:3.31.4"
+    "@tiptap/extension-table": "npm:3.31.4"
+    "@tiptap/html": "npm:3.31.4"
+    "@tiptap/markdown": "npm:3.31.4"
+    "@tiptap/pm": "npm:3.31.4"
+    "@tiptap/starter-kit": "npm:3.31.4"
     expect-type: "npm:1.2.2"
+    happy-dom: "npm:20.14.5"
     immer: "npm:11.1.4"
     minimatch: "npm:10.0.1"
     type-fest: "npm:4.32.0"
@@ -2832,7 +2832,6 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@simulacrum/ruleset@workspace:simulacrum/packages/ruleset"
   dependencies:
-    "@bessemer/core": "workspace:*"
     "@bessemer/cornerstone": "workspace:*"
     type-fest: "npm:4.32.0"
     zod: "npm:4.4.3"

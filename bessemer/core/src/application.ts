@@ -1,9 +1,8 @@
 import { CodexOptions, CodexRuntime } from '@bessemer/core/codex'
 import { InternationalizationOptions } from '@bessemer/core/internationalization'
 import { BessemerModule, ClientContextType } from '@bessemer/framework'
-import { Arrays } from '@bessemer/cornerstone'
-import { Tiptap } from '@bessemer/core'
-import { TiptapExtension } from '@bessemer/core/tiptap'
+import { Arrays, Tiptap } from '@bessemer/cornerstone'
+import { TiptapExtension } from '@bessemer/cornerstone/tiptap'
 import {
   BessemerNextApplicationContext,
   BessemerNextApplicationModule,

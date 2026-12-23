@@ -11,12 +11,13 @@ import {
   AbilityEffect,
   CharacterEffect,
   CharacterEffectTypeEnum,
+  DescriptiveEffect,
   GainLoadoutSlotEffect,
   ModifyActionEffectCharacterEffect,
   ModifyResourcePoolEffect,
 } from '@simulacrum/ruleset/character-effect'
 import { Modifier } from '@simulacrum/ruleset/attribute'
-import { Arrays, Assertions, Maths, Objects, Patches, Strings } from '@bessemer/cornerstone'
+import { Arrays, Assertions, Maths, Objects, Patches, Strings, Tiptap } from '@bessemer/cornerstone'
 import { RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
 import { CombinabilityType } from '@bessemer/cornerstone/combinable'
 import {
@@ -142,6 +143,7 @@ const possessive = (subject: Subject): string => {
 type Scope = {
   vocabulary: RulesetVocabulary
   definitionOf: (reference: ConditionDefinitionReference) => ConditionDefinition
+  nameOf: (reference: string) => string
   subject: Subject
   /** Damage in a used attack's outcomes adds to the attack's own. */
   extraDamage: boolean
@@ -163,7 +165,7 @@ const rootScope = (ruleset: Ruleset, conditions: ConditionDefinitions): Scope =>
     return definition
   }
 
-  return { vocabulary: ruleset.vocabulary, definitionOf, subject: You, extraDamage: false }
+  return { vocabulary: ruleset.vocabulary, definitionOf, nameOf: referenceName, subject: You, extraDamage: false }
 }
 
 const roleSubject = (role: ActionRole, scope: Scope | null): Subject => {
@@ -193,31 +195,39 @@ const checkedName = (role: ActionRole, scope: Scope | null): string => {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Lines: built as data, rendered once at the end
+// Blocks: built as data, rendered once at the end
 
-type Line = {
-  depth: number
+/** A line of text and the blocks nested under it. */
+type Block = {
   /** Bold label before the text: Target, Trigger, Success. */
   label?: string
   /** Words before the label: "Then, " in "Then, **Target:** ...". */
   lead?: string
   text: string
+  children: Array<Block>
 }
 
-const line = (depth: number, text: string, label?: string): Line => {
-  return Objects.isNil(label) ? { depth, text } : { depth, text, label }
+const block = (text: string, children: Array<Block> = [], label?: string): Block => {
+  return Objects.isNil(label) ? { text, children } : { text, children, label }
 }
 
-const body = (it: Line): string => {
+const body = (it: Block): string => {
   return `${it.lead ?? ''}${Objects.isNil(it.label) ? '' : `**${it.label}:** `}${it.text}`
 }
 
-const render = (lines: Array<Line>): string => {
-  return lines.map((it) => `${'  '.repeat(it.depth)}${body(it)}`).join('\n')
+const renderBlock = (it: Block): Array<RichTextJson> => {
+  const text = Tiptap.markdownToJson(body(it)).content ?? []
+  return Arrays.isEmpty(it.children)
+    ? text
+    : [...text, { type: 'bulletList', content: it.children.map((child) => ({ type: 'listItem', content: renderBlock(child) })) }]
 }
 
-/** Joins a lead onto a line: before its label, or into its sentence ("Then, creates ..."). */
-const withLead = (it: Line, lead: string): Line => {
+const render = (blocks: Array<Block>): RichTextJson => {
+  return { type: 'doc', content: blocks.flatMap(renderBlock) }
+}
+
+/** Joins a lead onto a block: before its label, or into its sentence ("Then, creates ..."). */
+const withLead = (it: Block, lead: string): Block => {
   return Objects.isPresent(it.label) ? { ...it, lead } : { ...it, text: `${lead}${it.text.charAt(0).toLowerCase()}${it.text.slice(1)}` }
 }
 
@@ -230,6 +240,10 @@ const named = (entity: { name: string } | string): string => {
 
 const referenceName = (reference: string): string => {
   return Strings.titleCase((reference.split(/[:/]/).pop() ?? reference).replace(/-/g, ' '))
+}
+
+const nameIn = (scope: Scope | null, reference: string): string => {
+  return scope?.nameOf(reference) ?? referenceName(reference)
 }
 
 const conditionName = (condition: ConditionIdentity, scope: Scope): string => {
@@ -287,7 +301,7 @@ Formatter.register(DescriptiveExpression, ({ description }) => description)
 
 Formatter.register(VariableExpression, ({ name }, _, scope) => {
   const special = SpecialVariables.find((it) => Expressions.getVariableName(it.variable) === name)
-  return Objects.isPresent(special) ? special.name(scope) : referenceName(name)
+  return Objects.isPresent(special) ? special.name(scope) : nameIn(scope, name)
 })
 
 Formatter.register(RandomExpressions.DiceExpression, ({ count, sides }, map) => `${map(count)}d${sides}`)
@@ -383,17 +397,17 @@ Formatter.register(AndExpression, ({ operands }, map) => operands.map(map).join(
 
 Formatter.register(OrExpression, ({ operands }, map) => operands.map(map).join(' or '))
 
-Formatter.register(NotExpression, ({ value }, map) => `not (${map(value)})`)
+Formatter.register(NotExpression, ({ value }, map, scope) => `not (${map(value)})`)
 
-Formatter.register(ContainsExpression, ({ collection, operands }, map) => {
-  const items = ExpressionBuilders.isType(operands, ListExpression) ? operands.items.map((it) => referenceName(`${it}`)) : [map(operands)]
+Formatter.register(ContainsExpression, ({ collection, operands }, map, scope) => {
+  const items = ExpressionBuilders.isType(operands, ListExpression) ? operands.items.map((it) => nameIn(scope, `${it}`)) : [map(operands)]
   return `${map(collection)} include ${list(items, 'and')}`
 })
 
 Formatter.register(ResourceAmountExpression, ({ creature, resource }, _, scope) => {
   const name = checkedName(creature, scope)
   const owner = name === scope?.subject.text ? (scope.subject.you ? 'your' : 'its') : `${name}'s`
-  return `${owner} ${referenceName(resource)}`
+  return `${owner} ${nameIn(scope, resource)}`
 })
 
 Formatter.register(ArrayExpressions.MapExpression, ({ list, mapper }, map) => `${map(mapper.body)} of ${map(list)}`)
@@ -402,11 +416,11 @@ Formatter.register(ArrayExpressions.FilterExpression, ({ list, predicate }, map)
 
 Formatter.register(ConditionsExpression, ({ creature }, _, scope) => `the conditions on ${roleName(creature, scope)}`)
 
-Formatter.register(IsConditionExpression, ({ condition }) => referenceName(condition))
+Formatter.register(IsConditionExpression, ({ condition }, _, scope) => nameIn(scope, condition))
 
 Formatter.register(
   OngoingDamageExpression,
-  ({ creature, condition }, _, scope) => `the total ongoing damage of ${checkedName(creature, scope)}'s ${referenceName(condition)} conditions`
+  ({ creature, condition }, _, scope) => `the total ongoing damage of ${checkedName(creature, scope)}'s ${nameIn(scope, condition)} conditions`
 )
 
 Formatter.register(ConditionDamageExpression, () => 'the damage')
@@ -431,11 +445,11 @@ Formatter.register(CreaturesWithinExpression, ({ creature, range }, map, scope) 
 Formatter.register(HasConditionExpression, ({ creature, condition }, _, scope) => {
   const name = checkedName(creature, scope)
   return condition.startsWith(`${RulesetEntityType.Condition}:`)
-    ? `${name} is affected by ${referenceName(condition)}`
-    : `${name} is ${referenceName(condition)}`
+    ? `${name} is affected by ${nameIn(scope, condition)}`
+    : `${name} is ${nameIn(scope, condition)}`
 })
 
-Formatter.register(HasTagExpression, ({ creature, tag }, _, scope) => `${checkedName(creature, scope)} is ${referenceName(tag)}`)
+Formatter.register(HasTagExpression, ({ creature, tag }, _, scope) => `${checkedName(creature, scope)} is ${nameIn(scope, tag)}`)
 
 Formatter.register(IsRelationExpression, ({ relation }) => relation.toLowerCase())
 
@@ -494,8 +508,8 @@ const formatArea = (area: Area, scope: Scope): string => {
   }
 }
 
-const quantity = (amount: Expression<number>, unit: string): string => {
-  return `${formatExpression(amount)} ${amount === 1 ? unit : `${unit}s`}`
+const quantity = (amount: Expression<number>, unit: string, scope: Scope | null = null): string => {
+  return `${formatExpression(amount, scope)} ${amount === 1 ? unit : `${unit}s`}`
 }
 
 const resourceAmount = (amount: Expression<number>, name: string, scope: Scope): string => {
@@ -523,20 +537,23 @@ const isPassive = (effect: CharacterEffect): effect is AbilityEffect => {
   )
 }
 
-const describePassive = (effect: AbilityEffect, nameOf: (reference: string) => string = referenceName): string => {
+const describePassive = (effect: AbilityEffect, scope: Scope): string => {
   if (effect.type === CharacterEffectTypeEnum.Descriptive) {
     return toPlainText(effect.description)
   }
 
   if (effect.type === CharacterEffectTypeEnum.GainResourcePool) {
-    return `Has a ${nameOf(effect.resourcePool)} pool.`
+    return `Has a ${scope.nameOf(effect.resourcePool)} pool.`
   }
 
-  return `${describeCharacteristicPatch(effect.modifier, nameOf(effect.characteristic))}${describeModifierCondition(effect.modifier)}`
+  return `${describeCharacteristicPatch(effect.modifier, scope.nameOf(effect.characteristic), scope)}${describeModifierCondition(
+    effect.modifier,
+    scope
+  )}`
 }
 
-const describeModifierCondition = ({ condition }: Modifier<unknown>): string => {
-  return Objects.isNil(condition) ? '' : ` while ${formatExpression(condition)}`
+const describeModifierCondition = ({ condition }: Modifier<unknown>, scope: Scope): string => {
+  return Objects.isNil(condition) ? '' : ` while ${formatExpression(condition, scope)}`
 }
 
 const addedTo = ({ patch }: Modifier<unknown>, field: string): Expression<number> | null => {
@@ -548,7 +565,7 @@ const addedTo = ({ patch }: Modifier<unknown>, field: string): Expression<number
     : null
 }
 
-const describeCharacteristicPatch = ({ patch, combinability }: Modifier<unknown>, name: string): string => {
+const describeCharacteristicPatch = ({ patch, combinability }: Modifier<unknown>, name: string, scope: Scope): string => {
   if (patch.type === PatchType.Patch) {
     return `${name} is modified`
   }
@@ -560,7 +577,7 @@ const describeCharacteristicPatch = ({ patch, combinability }: Modifier<unknown>
   const factors = perStack ? value.operands.filter((it) => !Expressions.isVariable(it, ConditionStacks)) : [value]
   const scaled = factors.length === 1 ? factors[0]! : NumericExpressions.multiply(factors)
   if (patch.type === PatchType.Set) {
-    return `${name} becomes ${formatExpression(scaled)}`
+    return `${name} becomes ${formatExpression(scaled, scope)}`
   }
 
   const suffix = perStack ? ' per stack' : ''
@@ -568,22 +585,23 @@ const describeCharacteristicPatch = ({ patch, combinability }: Modifier<unknown>
     const kind = combinability.type === CombinabilityType.Singleton ? combinability.class : null
     if (!Maths.isNumber(scaled)) {
       const as = Objects.isNil(kind) ? '' : ` as ${/^[aeiou]/.test(kind) ? 'an' : 'a'} ${kind} bonus`
-      return `Adds ${formatExpression(scaled)} to ${name}${as}${suffix}`
+      return `Adds ${formatExpression(scaled, scope)} to ${name}${as}${suffix}`
     }
 
     const target = Objects.isNil(kind) ? name : `${kind} ${scaled < 0 ? 'penalty' : 'bonus'} to ${name}`
-    return `${formatSigned(scaled)} ${target}${suffix}`
+    return `${formatSigned(scaled, scope)} ${target}${suffix}`
   }
 
   return ExpressionBuilders.isType(patch.reducer, NumericExpressions.MultiplyExpression)
-    ? `${name} ×${formatExpression(scaled)}${suffix}`
-    : `${name} modified by ${formatExpression(scaled)}${suffix}`
+    ? `${name} ×${formatExpression(scaled, scope)}${suffix}`
+    : `${name} modified by ${formatExpression(scaled, scope)}${suffix}`
 }
 
-const describeActionEffectModifier = ({ filter, modifier }: ModifyActionEffectCharacterEffect, nameOf: (reference: string) => string): string => {
+const describeActionEffectModifier = ({ filter, modifier }: ModifyActionEffectCharacterEffect, scope: Scope): string => {
+  const { nameOf } = scope
   const tags = filter.abilityTags.map((group) => list(group.map(nameOf))).join(' ')
   const sources = [...(filter.abilities.length === 0 ? [] : [list(filter.abilities.map(nameOf))]), ...(tags === '' ? [] : [`${tags} abilities`])]
-  const from = `${sources.length === 0 ? '' : ` from ${sources.join(' and ')}`}${describeModifierCondition(modifier)}`
+  const from = `${sources.length === 0 ? '' : ` from ${sources.join(' and ')}`}${describeModifierCondition(modifier, scope)}`
   const damage = [list(filter.damageTypes.map(nameOf)), 'damage'].filter((it) => it !== '').join(' ')
   const isDamage = filter.effectTypes.includes(ActionEffectType.Damage)
   const subject = isDamage ? damage : [list(filter.conditions.map(nameOf)), 'conditions'].filter((it) => it !== '').join(' ')
@@ -592,9 +610,9 @@ const describeActionEffectModifier = ({ filter, modifier }: ModifyActionEffectCh
   const potency = addedTo(modifier, 'potency')
   const extension = addedTo(modifier, 'extension')
   const changes = [
-    ...(Objects.isNil(amount) ? [] : [`${formatSigned(amount)} ${subject}${from}`]),
-    ...(Objects.isNil(potency) ? [] : [`${formatSigned(potency)} Potency for ${subject}${from}`]),
-    ...(Objects.isNil(extension) ? [] : [`${Strings.capitalize(subject)}${from} last ${quantity(extension, 'round')} longer.`]),
+    ...(Objects.isNil(amount) ? [] : [`${formatSigned(amount, scope)} ${subject}${from}`]),
+    ...(Objects.isNil(potency) ? [] : [`${formatSigned(potency, scope)} Potency for ${subject}${from}`]),
+    ...(Objects.isNil(extension) ? [] : [`${Strings.capitalize(subject)}${from} last ${quantity(extension, 'round', scope)} longer.`]),
   ]
   return changes.length === 0 ? `${Strings.capitalize(subject)}${from} is modified` : changes.join('; ')
 }
@@ -813,39 +831,31 @@ const describeAttack = (
   return `${offense ? named(offense) : 'its usual attack'} vs. ${defense ? named(defense) : 'its usual defense'}${rolled}${bonus}`
 }
 
-/** An outcome's labelled line and the lines that continue it. */
-type Outcome = { label: string; lines: Array<Line> }
-
-/** One outcome per result with effects. With save, they read from the defender's side (its success is your failure). */
-const describeOutcomeGroups = ({ outcomes }: ActionOutcomes, scope: Scope, depth: number, save = false): Array<Outcome> => {
+/** One labelled block per result with effects. With save, they read from the defender's side (its success is your failure). */
+const describeOutcomes = ({ outcomes }: ActionOutcomes, scope: Scope, save = false): Array<Block> => {
   return [...BaseOutcomes, ...scope.vocabulary.outcomes].flatMap(({ outcome, label, opposite }) => {
     const effects = outcomes[save ? opposite : outcome] ?? []
     if (effects.length === 0) {
       return []
     }
 
-    const [first, ...rest] = describeEffects(effects, scope, depth + 1)
-    return [{ label, lines: [line(depth, body(first!), label), ...rest] }]
+    const [first, ...rest] = describeEffects(effects, scope)
+    return [block(body(first!), [...first!.children, ...rest], label)]
   })
 }
 
-const describeOutcomes = (outcomes: ActionOutcomes, scope: Scope, depth: number, save = false): Array<Line> => {
-  return describeOutcomeGroups(outcomes, scope, depth, save).flatMap((it) => it.lines)
-}
-
 /** Puts the attack's own damage at the front of its success outcome (failure, for a save), which comes first. */
-const withHit = (outcomes: Array<Outcome>, hit: string | null, depth: number, save = false): Array<Line> => {
+const withHit = (outcomes: Array<Block>, hit: string | null, save = false): Array<Block> => {
   if (Objects.isNil(hit)) {
-    return outcomes.flatMap((it) => it.lines)
+    return outcomes
   }
 
   const label = BaseOutcomes[save ? 1 : 0]!.label
   const existing = outcomes.find((it) => it.label === label)
-  const [first, ...continued] = existing?.lines ?? []
-  const merged: Outcome = { label, lines: [line(depth, Objects.isNil(first) ? hit : `${hit} ${first.text}`, label), ...continued] }
+  const merged = Objects.isNil(existing) ? block(hit, [], label) : { ...existing, text: `${hit} ${existing.text}` }
   const others = outcomes.filter((it) => it !== existing)
   const at = save ? others.findIndex((it) => it.label === BaseOutcomes[0]!.label) + 1 : 0
-  return [...others.slice(0, at), merged, ...others.slice(at)].flatMap((it) => it.lines)
+  return [...others.slice(0, at), merged, ...others.slice(at)]
 }
 
 const describeOverrideDamage = ({ dice, potency, factor }: ActionOverrides, scope: Scope): string | null => {
@@ -862,12 +872,12 @@ const describeOverrideDamage = ({ dice, potency, factor }: ActionOverrides, scop
 // ---------------------------------------------------------------------------------------------------------------------
 // Effects
 
-const describeEffects = (effects: Array<ActionEffect>, scope: Scope, depth: number): Array<Line> => {
-  return effects.flatMap((effect, index) => describeEffect(effect, scope, depth, index === 0))
+const describeEffects = (effects: Array<ActionEffect>, scope: Scope): Array<Block> => {
+  return effects.flatMap((effect, index) => describeEffect(effect, scope, index === 0))
 }
 
 /** first: the effect opens its block, so a nested selection reads "Against ..." rather than "Then, against ...". */
-const describeEffect = (effect: ActionEffect, outer: Scope, depth: number, first = false): Array<Line> => {
+const describeEffect = (effect: ActionEffect, outer: Scope, first = false): Array<Block> => {
   const resets: Array<ActionEffectType> = [
     ActionEffectType.Select,
     ActionEffectType.On,
@@ -876,16 +886,16 @@ const describeEffect = (effect: ActionEffect, outer: Scope, depth: number, first
     ActionEffectType.Condition,
   ]
   const scope = resets.includes(effect.type) ? { ...outer, extraDamage: false } : outer
-  const sentence = (text: string): Array<Line> => [line(depth, text)]
+  const sentence = (text: string): Array<Block> => [block(text)]
   const subject = scope.subject
 
   switch (effect.type) {
     case ActionEffectType.Test:
       return [
         effect.defenderRolls
-          ? line(depth, `**${named(effect.defense)} save** against your ${named(effect.offense)}`)
-          : line(depth, `${describeAttack(effect, scope)}${Objects.isNil(effect.against) ? '' : ` of ${roleName(effect.against, scope)}`}`, 'Attack'),
-        ...describeOutcomes(effect, scope, depth, effect.defenderRolls),
+          ? block(`**${named(effect.defense)} save** against your ${named(effect.offense)}`)
+          : block(`${describeAttack(effect, scope)}${Objects.isNil(effect.against) ? '' : ` of ${roleName(effect.against, scope)}`}`, [], 'Attack'),
+        ...describeOutcomes(effect, scope, effect.defenderRolls),
       ]
     case ActionEffectType.UseAttack: {
       const actor = Objects.isNil(effect.by) ? 'You make' : `${Strings.capitalize(roleName(effect.by, scope))} makes`
@@ -899,30 +909,29 @@ const describeEffect = (effect: ActionEffect, outer: Scope, depth: number, first
         Objects.isPresent(effect.by) && Objects.isPresent(damageBonus) && Objects.isPresent(Expressions.getVariableName(damageBonus)) ? 'your ' : ''
       const overridden = [offense, defense, attackBonus, effect.overrides.roll].some(Objects.isPresent)
       return [
-        line(
-          depth,
+        block(
           `${actor} a ${describeFilter(effect.filter, true)}${against}${
             Objects.isNil(range) ? '' : `, with a range of ${formatDistance(range, scope)}`
           }${Objects.isNil(damageBonus) ? '' : `, adding ${yours}${formatExpression(damageBonus, scope)} to its damage`}.`
         ),
-        ...(overridden ? [line(depth, describeAttack(effect.overrides, scope), 'Attack')] : []),
-        ...withHit(describeOutcomeGroups(effect, outcomeScope, depth), describeOverrideDamage(effect.overrides, outcomeScope), depth),
+        ...(overridden ? [block(describeAttack(effect.overrides, scope), [], 'Attack')] : []),
+        ...withHit(describeOutcomes(effect, outcomeScope), describeOverrideDamage(effect.overrides, outcomeScope)),
       ]
     }
     case ActionEffectType.WithAttack: {
       const attack = describeFilter(effect.filter, true)
       return effect.expend
-        ? [line(depth, `You expend a ${attack}.`), ...describeEffects(effect.effects, { ...scope, attack: `that ${attack}` }, depth)]
-        : describeEffects(effect.effects, { ...scope, attack: `your ${attack}` }, depth)
+        ? [block(`You expend a ${attack}.`), ...describeEffects(effect.effects, { ...scope, attack: `that ${attack}` })]
+        : describeEffects(effect.effects, { ...scope, attack: `your ${attack}` })
     }
     case ActionEffectType.Select:
-      return describeNestedSelection(effect, scope, depth, first)
+      return describeNestedSelection(effect, scope, first)
     case ActionEffectType.On:
-      return describeEffects(effect.effects, { ...scope, subject: roleSubject(effect.role, scope) }, depth)
+      return describeEffects(effect.effects, { ...scope, subject: roleSubject(effect.role, scope) })
     case ActionEffectType.Zone:
-      return describeZone(effect, scope, depth)
+      return describeZone(effect, scope)
     case ActionEffectType.Conjure:
-      return describeConjure(effect, scope, depth)
+      return describeConjure(effect, scope)
     case ActionEffectType.Damage: {
       const damageType = effect.damageType
       const type = Objects.isPresent(damageType) && !ExpressionBuilders.isExpression(damageType) ? `${named(damageType)} ` : ''
@@ -957,20 +966,19 @@ const describeEffect = (effect: ActionEffect, outer: Scope, depth: number, first
       return sentence(`${mover} ${where}.`)
     }
     case ActionEffectType.Condition:
-      return describeCondition(effect, scope, depth)
+      return describeCondition(effect, scope)
     case ActionEffectType.Choose:
-      return describeChoice(effect, scope, depth, (effects, at) => describeEffects(effects, scope, at))
+      return describeChoice(effect, scope, (effects) => describeEffects(effects, scope))
     case ActionEffectType.When: {
       const predicate = formatExpression(effect.predicate, { ...scope, subject: one(subject.indefinite) })
-      const inline = describeEffects(effect.effects, { ...scope, subject: one('it') }, depth + 1)
-      if (effect.otherwise.length === 0 && inline.length === 1) {
-        return [{ ...withLead(inline[0]!, `If ${predicate}, `), depth }]
+      const inline = describeEffects(effect.effects, { ...scope, subject: one('it') })
+      if (effect.otherwise.length === 0 && inline.length === 1 && Arrays.isEmpty(inline[0]!.children)) {
+        return [withLead(inline[0]!, `If ${predicate}, `)]
       }
 
       return [
-        line(depth, `If ${predicate}:`),
-        ...describeEffects(effect.effects, scope, depth + 1),
-        ...(effect.otherwise.length === 0 ? [] : [line(depth, 'Otherwise:'), ...describeEffects(effect.otherwise, scope, depth + 1)]),
+        block(`If ${predicate}:`, describeEffects(effect.effects, scope)),
+        ...(effect.otherwise.length === 0 ? [] : [block('Otherwise:', describeEffects(effect.otherwise, scope))]),
       ]
     }
     case ActionEffectType.Modify: {
@@ -1042,7 +1050,7 @@ const describeEnd = ({ filter, count, optional, by }: ActionEnd, scope: Scope): 
 }
 
 /** A selection nested in effects: "Against one creature within 5 squares:" and its effects below. */
-const describeNestedSelection = (selection: ActionSelection, scope: Scope, depth: number, first: boolean): Array<Line> => {
+const describeNestedSelection = (selection: ActionSelection, scope: Scope, first: boolean): Array<Block> => {
   const [choice] = selection.effects
   if (
     selection.effects.length === 1 &&
@@ -1052,14 +1060,16 @@ const describeNestedSelection = (selection: ActionSelection, scope: Scope, depth
     Objects.isNil(selection.area)
   ) {
     const chooser: Scope = { ...scope, subject: one(describeSelection(selection, scope)) }
-    return describeChoice(choice, chooser, depth, (effects, at) => describeEffects(effects, { ...scope, subject: one('it') }, at))
+    return describeChoice(choice, chooser, (effects) => describeEffects(effects, { ...scope, subject: one('it') }))
   }
 
   const subject =
     Objects.isNil(selection.count) && Objects.isNil(selection.area) ? one(`that ${selectedType(selection) ?? 'creature'}`) : one('each of them')
   return [
-    line(depth, `${first ? 'Against' : 'Then, against'} ${describeSelection(selection, scope)}:`),
-    ...describeEffects(selection.effects, { ...scope, subject }, depth + 1),
+    block(
+      `${first ? 'Against' : 'Then, against'} ${describeSelection(selection, scope)}:`,
+      describeEffects(selection.effects, { ...scope, subject })
+    ),
   ]
 }
 
@@ -1098,77 +1108,64 @@ const describeExtension = (extension: Expression<number>, scope: Scope): string 
   return extension === 0 ? '' : `, extended by ${formatExpression(extension, scope)} ${extension === 1 ? 'round' : 'rounds'}`
 }
 
-const describeCondition = (effect: ActionCondition, scope: Scope, depth: number): Array<Line> => {
+const describeCondition = (effect: ActionCondition, scope: Scope): Array<Block> => {
   const name = conditionName(effect.condition, scope)
   const affectedBy = Strings.isString(effect.condition) || isConditionDefinition(effect.condition)
   const duration = effect.duration ?? (isConditionDefinition(effect.condition) ? scope.definitionOf(effect.condition).duration : null)
   const extension = describeExtension(effect.extension, scope)
   const ends = Objects.isNil(effect.stacks) ? '' : ' It ends early if it has no stacks left.'
   return [
-    line(
-      depth,
+    block(
       `${says(scope.subject, 'is', 'are')} ${affectedBy ? `affected by ${name}` : name}${describeStacks(effect.stacks, scope)}${describeDuration(
         duration,
         scope
-      )}${extension}.${ends}`
+      )}${extension}.${ends}`,
+      describeConditionBody(effect, name, scope, scope.subject.you ? You : undefined)
     ),
-    ...describeConditionBody(effect, name, scope, depth, scope.subject.you ? You : undefined),
   ]
 }
 
 /** What a condition does while it lasts, with the creature it is on as the subject. */
-const describeConditionBody = (
-  body: ConditionBody,
-  name: string,
-  scope: Scope,
-  depth: number,
-  bearer: Subject = one('the affected creature')
-): Array<Line> => {
+const describeConditionBody = (body: ConditionBody, name: string, scope: Scope, bearer: Subject = one('the affected creature')): Array<Block> => {
   const inner: Scope = { ...scope, subject: bearer, condition: name, bearer: bearer.text }
   return [
-    ...body.effects.filter(isPassive).map((it) => line(depth + 1, describePassive(it))),
-    ...(body.ongoingEffects.length === 0 ? [] : [line(depth + 1, 'Ongoing:'), ...describeEffects(body.ongoingEffects, inner, depth + 2)]),
-    ...(body.endEffects.length === 0 ? [] : [line(depth + 1, 'When it ends:'), ...describeEffects(body.endEffects, inner, depth + 2)]),
-    ...body.triggers.flatMap((it) => describeTriggered(it, inner, depth + 1)),
-    ...[...body.actions, ...upkeepActions(body.duration)].flatMap((it) => describeActionLines(it, inner, depth + 1)),
+    ...body.effects.filter(isPassive).map((it) => block(describePassive(it, scope))),
+    ...(body.ongoingEffects.length === 0 ? [] : [block('Ongoing:', describeEffects(body.ongoingEffects, inner))]),
+    ...(body.endEffects.length === 0 ? [] : [block('When it ends:', describeEffects(body.endEffects, inner))]),
+    ...body.triggers.flatMap((it) => describeTriggered(it, inner)),
+    ...[...body.actions, ...upkeepActions(body.duration)].flatMap((it) => describeActionBlocks(it, inner)),
   ]
 }
 
-const describeChoice = (
-  choice: ActionChoice,
-  scope: Scope,
-  depth: number,
-  describeOption: (effects: Array<ActionEffect>, depth: number) => Array<Line>
-): Array<Line> => {
+const describeChoice = (choice: ActionChoice, scope: Scope, describeOption: (effects: Array<ActionEffect>) => Array<Block>): Array<Block> => {
   const chooser = Objects.isNil(choice.by)
     ? 'You'
     : Strings.capitalize(choice.by === ActionRole.Target ? scope.subject.text : roleName(choice.by, scope))
   if (choice.optional && choice.options.length === 1) {
-    const lines = describeOption(choice.options[0]!.effects, depth)
-    const only = lines.length === 1 && Objects.isNil(lines[0]!.label) ? lines[0]!.text : null
-    if (Objects.isPresent(only) && only.startsWith(`${chooser} `)) {
-      return [line(depth, `${chooser} can ${only.slice(chooser.length + 1)}`)]
+    const blocks = describeOption(choice.options[0]!.effects)
+    const [first] = blocks
+    if (blocks.length === 1 && Objects.isNil(first!.label) && Arrays.isEmpty(first!.children) && first!.text.startsWith(`${chooser} `)) {
+      return [block(`${chooser} can ${first!.text.slice(chooser.length + 1)}`)]
     }
 
-    return [line(depth, `${chooser} can:`), ...describeOption(choice.options[0]!.effects, depth + 1)]
+    return [block(`${chooser} can:`, blocks)]
   }
 
   const verb = choice.optional ? 'can choose' : Objects.isNil(choice.by) ? 'choose' : 'chooses'
   return [
-    line(depth, `${chooser} ${verb} one:`),
-    ...choice.options.flatMap((option) => {
-      const [first, ...rest] = describeOption(option.effects, depth + 2)
-      const label = Objects.isNil(option.label) ? '' : `**${option.label}:**`
-      if (Objects.isNil(first)) {
-        return [line(depth + 1, `- ${label}`)]
-      }
+    block(
+      `${chooser} ${verb} one:`,
+      choice.options.map(({ effects, label }) => {
+        const [first, ...rest] = describeOption(effects)
+        if (Objects.isNil(first)) {
+          return block('', [], label ?? undefined)
+        }
 
-      if (label !== '' && first.label === 'Target') {
-        return [line(depth + 1, `- ${label}`), first, ...rest]
-      }
-
-      return [line(depth + 1, `- ${label === '' ? '' : `${label} `}${body(first)}`), ...rest]
-    }),
+        return Objects.isPresent(label) && first.label === 'Target'
+          ? block('', [first, ...rest], label)
+          : block(body(first), [...first.children, ...rest], label ?? undefined)
+      })
+    ),
   ]
 }
 
@@ -1181,49 +1178,54 @@ const describeArea = (zone: ActionZone, scope: Scope): string => {
   return Objects.isNil(zone.area) ? `a point${within}` : `a ${formatArea(zone.area, scope)} centered on a point${within}`
 }
 
-const describeZone = (zone: ActionZone, scope: Scope, depth: number): Array<Line> => {
+const describeZone = (zone: ActionZone, scope: Scope): Array<Block> => {
   const name = zone.name ?? 'the zone'
   const inner: Scope = { ...scope, subject: one('a creature in it'), condition: name, bearer: name }
   const isLasting = (it: ActionEffect): it is ActionCondition => it.type === ActionEffectType.Condition && Objects.isNil(it.duration)
   const lasting = zone.ongoingEffects.filter(isLasting)
   const recurring = zone.ongoingEffects.filter((it) => !isLasting(it))
   return [
-    line(depth, `Creates ${name} in ${describeArea(zone, scope)}${describeDuration(zone.duration, scope)}.`),
-    ...(zone.tags.length === 0 ? [] : [line(depth + 1, `${name} is ${zone.tags.map(named).join(' and ')}.`)]),
-    ...describeZoneEffects(zone.immediateEffects, `When it appears, against each creature in ${name}:`, name, scope, depth),
-    ...(lasting.length === 0
-      ? []
-      : [line(depth + 1, `Creatures in ${name} are ${lasting.map((it) => conditionName(it.condition, scope)).join(' and ')}.`)]),
-    ...describeZoneEffects(recurring, `Ongoing, against each creature in ${name}:`, name, scope, depth),
-    ...describeZoneEffects(zone.endEffects, `When it ends, against each creature in ${name}:`, name, scope, depth),
-    ...[...zone.actions, ...upkeepActions(zone.duration)].flatMap((it) => describeActionLines(it, inner, depth + 1)),
+    block(`Creates ${name} in ${describeArea(zone, scope)}${describeDuration(zone.duration, scope)}.`, [
+      ...(zone.tags.length === 0 ? [] : [block(`${name} is ${zone.tags.map(named).join(' and ')}.`)]),
+      ...describeZoneEffects(zone.immediateEffects, `When it appears, against each creature in ${name}:`, name, scope),
+      ...(lasting.length === 0 ? [] : [block(`Creatures in ${name} are ${lasting.map((it) => conditionName(it.condition, scope)).join(' and ')}.`)]),
+      ...describeZoneEffects(recurring, `Ongoing, against each creature in ${name}:`, name, scope),
+      ...describeZoneEffects(zone.endEffects, `When it ends, against each creature in ${name}:`, name, scope),
+      ...[...zone.actions, ...upkeepActions(zone.duration)].flatMap((it) => describeActionBlocks(it, inner)),
+    ]),
   ]
 }
 
 /** A zone's effects on the creatures in it; a selection among them is measured from the zone. */
-const describeZoneEffects = (effects: Array<ActionEffect>, header: string, name: string, scope: Scope, depth: number): Array<Line> => {
+const describeZoneEffects = (effects: Array<ActionEffect>, header: string, name: string, scope: Scope): Array<Block> => {
+  const selections = effects.filter((it) => it.type === ActionEffectType.Select)
+  const direct = effects.filter((it) => it.type !== ActionEffectType.Select)
   return [
-    ...(effects.some((it) => it.type !== ActionEffectType.Select) ? [line(depth + 1, header)] : []),
-    ...effects.flatMap((it) =>
-      it.type === ActionEffectType.Select
-        ? describeEffect(it, { ...scope, subject: one(name) }, depth + 1)
-        : describeEffect(it, { ...scope, subject: one('each of them') }, depth + 2)
-    ),
+    ...(direct.length === 0
+      ? []
+      : [
+          block(
+            header,
+            direct.flatMap((it) => describeEffect(it, { ...scope, subject: one('each of them') }))
+          ),
+        ]),
+    ...selections.flatMap((it) => describeEffect(it, { ...scope, subject: one(name) })),
   ]
 }
 
-const describeConjure = (conjuration: ActionConjure, scope: Scope, depth: number): Array<Line> => {
+const describeConjure = (conjuration: ActionConjure, scope: Scope): Array<Block> => {
   const { name, characteristics, effects, actions } = conjuration.creature
   const origin = Objects.isNil(conjuration.from) ? scope.subject : roleSubject(conjuration.from, scope)
   const within = Objects.isNil(conjuration.range) ? '' : formatWithin(conjuration.range, scope, origin.you ? '' : ` of ${origin.text}`)
   const stats = Object.entries(characteristics).map(([reference, value]) => `${formatExpression(value, scope)} ${referenceName(reference)}`)
   const inner: Scope = { ...scope, subject: one(name), bearer: name }
   return [
-    line(depth, `Conjures ${name} in an unoccupied space${within}${describeDuration(conjuration.duration, scope)}.`),
-    ...(stats.length === 0 ? [] : [line(depth + 1, `${name} has ${stats.join(', ')}.`)]),
-    ...effects.filter(isPassive).map((it) => line(depth + 1, describePassive(it))),
-    ...(conjuration.onCreate.length === 0 ? [] : [line(depth + 1, 'When it appears:'), ...describeEffects(conjuration.onCreate, inner, depth + 2)]),
-    ...[...actions, ...upkeepActions(conjuration.duration)].flatMap((it) => describeActionLines(it, inner, depth + 1)),
+    block(`Conjures ${name} in an unoccupied space${within}${describeDuration(conjuration.duration, scope)}.`, [
+      ...(stats.length === 0 ? [] : [block(`${name} has ${stats.join(', ')}.`)]),
+      ...effects.filter(isPassive).map((it) => block(describePassive(it, scope))),
+      ...(conjuration.onCreate.length === 0 ? [] : [block('When it appears:', describeEffects(conjuration.onCreate, inner))]),
+      ...[...actions, ...upkeepActions(conjuration.duration)].flatMap((it) => describeActionBlocks(it, inner)),
+    ]),
   ]
 }
 
@@ -1284,9 +1286,9 @@ const describeRequirement = (requirement: ActionRequirement, scope: Scope): stri
   return Strings.isString(requirement) ? requirement : `${Strings.capitalize(formatExpression(requirement, scope))}.`
 }
 
-const describeTriggerLine = (trigger: ActionTrigger, scope: Scope, depth: number): Line => {
+const describeTriggerLine = (trigger: ActionTrigger, scope: Scope): Block => {
   const requirement = Objects.isNil(trigger.requirement) ? '' : ` · Requirement: ${describeRequirement(trigger.requirement, scope)}`
-  return line(depth, `${Strings.capitalize(describeTrigger(trigger, scope, Objects.isPresent(scope.condition)))}${requirement}`, 'Trigger')
+  return block(`${Strings.capitalize(describeTrigger(trigger, scope, Objects.isPresent(scope.condition)))}${requirement}`, [], 'Trigger')
 }
 
 /** The other party to a trigger, named for its event: the creature that dealt the damage, not the one it targeted. */
@@ -1301,8 +1303,8 @@ const withTriggerObject = (trigger: ActionTrigger, scope: Scope): Scope => {
   }
 }
 
-const describeTriggered = (triggered: TriggeredAction, scope: Scope, depth: number): Array<Line> => {
-  return [describeTriggerLine(triggered, scope, depth), ...describeResolution(triggered, withTriggerObject(triggered, scope), depth, true)]
+const describeTriggered = (triggered: TriggeredAction, scope: Scope): Array<Block> => {
+  return [describeTriggerLine(triggered, scope), ...describeResolution(triggered, withTriggerObject(triggered, scope), true)]
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -1329,41 +1331,49 @@ const describeHeader = (action: { name: string | null; class: ActionClass; costs
   return bold.length === 0 ? [`**${first}**`, ...rest].join(' · ') : [`**${bold.join(' · ')}**`, ...costs].join(' · ')
 }
 
-const describeAttackAction = (action: AttackAction, scope: Scope, depth: number): Array<Line> => {
+const describeAttackAction = (action: AttackAction, scope: Scope): Array<Block> => {
   const potency = Objects.isNil(action.potency) ? '' : ` + ${referenceName(action.potency.id)}`
   const damage = `The target takes ${formatExpression(action.dice)}${potency} ${named(action.damageType)} damage.`
   const target: Scope = { ...scope, subject: one('the target') }
   return [
-    line(depth, describeHeader(action)),
-    line(depth, `One creature${formatWithin(action.range, scope)}`, 'Target'),
-    action.defenderRolls
-      ? line(depth + 1, `**${named(action.defense)} save** against your ${named(action.offense)}`)
-      : line(depth + 1, describeAttack(action, scope), 'Attack'),
-    ...withHit(describeOutcomeGroups(action, target, depth + 1, action.defenderRolls), damage, depth + 1, action.defenderRolls),
-    ...describeEffects(action.effects, target, depth + 1),
+    block(describeHeader(action)),
+    block(
+      `One creature${formatWithin(action.range, scope)}`,
+      [
+        action.defenderRolls
+          ? block(`**${named(action.defense)} save** against your ${named(action.offense)}`)
+          : block(describeAttack(action, scope), [], 'Attack'),
+        ...withHit(describeOutcomes(action, target, action.defenderRolls), damage, action.defenderRolls),
+        ...describeEffects(action.effects, target),
+      ],
+      'Target'
+    ),
   ]
 }
 
 /** One of an action's own effects: a creature it picks or names gets a Target line. omitNamed leaves that out for a named one. */
-const describeStep = (step: ActionEffect, scope: Scope, depth: number, omitNamed: boolean): Array<Line> => {
+const describeStep = (step: ActionEffect, scope: Scope, omitNamed: boolean): Array<Block> => {
   switch (step.type) {
     case ActionEffectType.Choose:
-      return describeChoice(step, scope, depth, (effects, at) => describeSteps(effects, scope, at, omitNamed))
+      return describeChoice(step, scope, (effects) => describeSteps(effects, scope, omitNamed))
     case ActionEffectType.On: {
       const subject = roleSubject(step.role, scope)
-      const effects = (at: number) => describeEffects(step.effects, { ...scope, subject }, at)
-      return omitNamed ? effects(depth) : [line(depth, subject.you ? 'Self' : Strings.capitalize(subject.text), 'Target'), ...effects(depth + 1)]
+      const effects = describeEffects(step.effects, { ...scope, subject })
+      return omitNamed ? effects : [block(subject.you ? 'Self' : Strings.capitalize(subject.text), effects, 'Target')]
     }
     case ActionEffectType.Select: {
       const many = Objects.isNil(step.count) ? Objects.isPresent(step.area) : step.count !== 1
       const subject = many ? each('target') : one(`the ${selectedType(step) ?? 'target'}`)
       return [
-        line(depth, Strings.capitalize(describeSelection(step, scope)), 'Target'),
-        ...step.effects.flatMap((effect) => describeEffect(effect, { ...scope, subject }, depth + 1)),
+        block(
+          Strings.capitalize(describeSelection(step, scope)),
+          step.effects.flatMap((effect) => describeEffect(effect, { ...scope, subject })),
+          'Target'
+        ),
       ]
     }
     default:
-      return describeEffect(step, scope, depth)
+      return describeEffect(step, scope)
   }
 }
 
@@ -1376,9 +1386,9 @@ const StepTypes: Array<ActionEffectType> = [
 ]
 
 /** An action's own effects in order. Each new target, zone or choice after the first reads as "Then, ...". */
-const describeSteps = (effects: Array<ActionEffect>, scope: Scope, depth: number, omitNamed = false): Array<Line> => {
+const describeSteps = (effects: Array<ActionEffect>, scope: Scope, omitNamed = false): Array<Block> => {
   return effects.flatMap((step, index) => {
-    const [first, ...rest] = describeStep(step, scope, depth, omitNamed)
+    const [first, ...rest] = describeStep(step, scope, omitNamed)
     if (Objects.isNil(first)) {
       return []
     }
@@ -1387,32 +1397,34 @@ const describeSteps = (effects: Array<ActionEffect>, scope: Scope, depth: number
   })
 }
 
-const describeResolution = (resolution: Resolution, scope: Scope, depth: number, omitNamed = false): Array<Line> => {
+const describeResolution = (resolution: Resolution, scope: Scope, omitNamed = false): Array<Block> => {
   const inner = Objects.isNil(resolution.potency) ? scope : { ...scope, potency: referenceName(resolution.potency.id) }
-  return describeSteps(resolution.effects, inner, depth, omitNamed).filter((it) => body(it).trim() !== '')
+  return describeSteps(resolution.effects, inner, omitNamed).filter((it) => body(it).trim() !== '')
 }
 
-const describeActionLines = (action: Action, scope: Scope, depth = 0): Array<Line> => {
+const describeActionBlocks = (action: Action, scope: Scope): Array<Block> => {
   if (action.type === ActionType.Attack) {
-    return describeAttackAction(action, scope, depth)
+    return describeAttackAction(action, scope)
   }
 
   const requirement = Objects.isNil(action.requirement) ? '' : ` · Requirement: ${describeRequirement(action.requirement, scope)}`
   return [
-    line(depth, `${describeHeader(action)}${requirement}`),
-    ...(Objects.isNil(action.trigger) ? [] : [describeTriggerLine(action.trigger, scope, depth)]),
-    ...describeResolution(action, Objects.isNil(action.trigger) ? scope : withTriggerObject(action.trigger, scope), depth),
+    block(`${describeHeader(action)}${requirement}`),
+    ...(Objects.isNil(action.trigger) ? [] : [describeTriggerLine(action.trigger, scope)]),
+    ...describeResolution(action, Objects.isNil(action.trigger) ? scope : withTriggerObject(action.trigger, scope)),
   ]
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Condition definitions an ability refers to
 
-const describeDefinition = (definition: ConditionDefinition, scope: Scope): Array<Line> => {
+const describeDefinition = (definition: ConditionDefinition, scope: Scope): Array<Block> => {
   const tags = definition.tags.length === 0 ? '' : ` (${definition.tags.map(named).join(', ')})`
   return [
-    line(0, `**${definition.name}** · Condition${tags}${describeDuration(definition.duration, scope)}`),
-    ...describeConditionBody(definition, definition.name, scope, 0),
+    block(
+      `**${definition.name}** · Condition${tags}${describeDuration(definition.duration, scope)}`,
+      describeConditionBody(definition, definition.name, scope)
+    ),
   ]
 }
 
@@ -1445,76 +1457,92 @@ const referencedDefinitions = (
 // ---------------------------------------------------------------------------------------------------------------------
 // Entry points (public through Actions.describe, Actions.describeBody, Abilities.describe and CharacterEffects.describe)
 
-/** The whole ability as text: its triggers, its actions, then the conditions they refer to. */
-export const describeAbility = (ability: Ability, ruleset: Ruleset, conditions: ConditionDefinitions): string => {
+/** The whole ability: its triggers, its actions, then the conditions they refer to. */
+export const describeAbility = (ability: Ability, ruleset: Ruleset, conditions: ConditionDefinitions): RichTextJson => {
   const scope = rootScope(ruleset, conditions)
-  const blocks = [
-    ...ability.triggers.map((it) => describeTriggered(it, scope, 0)),
-    ...ability.actions.map((it) => describeActionLines(it, scope)),
-    ...[...referencedDefinitions(ability, scope).values()].map(({ definition, potency }) => describeDefinition(definition, { ...scope, potency })),
-  ]
-  return blocks.map(render).join('\n\n')
+  return render([
+    ...ability.triggers.flatMap((it) => describeTriggered(it, scope)),
+    ...ability.actions.flatMap((it) => describeActionBlocks(it, scope)),
+    ...[...referencedDefinitions(ability, scope).values()].flatMap(({ definition, potency }) =>
+      describeDefinition(definition, { ...scope, potency })
+    ),
+  ])
 }
 
 /** One action's rules below its header: its requirement, then its trigger, targets and effects. */
-export const describeActionBody = (action: Action, ruleset: Ruleset, conditions: ConditionDefinitions): string => {
+export const describeActionBody = (action: Action, ruleset: Ruleset, conditions: ConditionDefinitions): RichTextJson | null => {
   const scope = rootScope(ruleset, conditions)
   const requirement =
     action.type === ActionType.Composite && Objects.isPresent(action.requirement)
-      ? [line(0, describeRequirement(action.requirement, scope), 'Requirement')]
+      ? [block(describeRequirement(action.requirement, scope), [], 'Requirement')]
       : []
-  return render([...requirement, ...describeActionLines(action, scope).slice(1)])
+  const blocks = [...requirement, ...describeActionBlocks(action, scope).slice(1)]
+  return Arrays.isEmpty(blocks) ? null : render(blocks)
 }
 
-/** One action as text, from its header down. */
-export const describeAction = (action: Action, ruleset: Ruleset, conditions: ConditionDefinitions): string => {
-  return render(describeActionLines(action, rootScope(ruleset, conditions)))
+/** One action, from its header down. */
+export const describeAction = (action: Action, ruleset: Ruleset, conditions: ConditionDefinitions): RichTextJson => {
+  return render(describeActionBlocks(action, rootScope(ruleset, conditions)))
 }
 
-const entityNamer = (ruleset: Ruleset): ((reference: string) => string) => {
-  return (reference) => {
+/** A scope whose names link to their entities. */
+const linkedScope = (ruleset: Ruleset): Scope => {
+  const nameOf = (reference: string): string => {
     const name = ruleset.entities.find((it) => it.id === reference)?.name
+    if (Objects.isNil(name)) {
+      return referenceName(reference)
+    }
+
     const scheme = reference.split(':')[0]
     const shared = ruleset.entities.filter((it) => it.name === name && it.id.split(':')[0] === scheme).length > 1
-    return Objects.isNil(name) || shared ? referenceName(reference) : name
+    return `[${shared ? referenceName(reference) : name}](${reference})`
   }
+
+  return { ...rootScope(ruleset, {}), nameOf }
 }
 
-export const describeEffectCondition = (condition: Expression<boolean>, ruleset: Ruleset): string => {
-  const nameOf = entityNamer(ruleset)
+export const describeEffectCondition = (condition: Expression<boolean>, ruleset: Ruleset): RichTextJson => {
+  const scope = linkedScope(ruleset)
   const possessions = (it: Expression<unknown>): Array<string> | null => {
     return ExpressionBuilders.isType(it, ContainsExpression) &&
       [CharacterValues.Traits, CharacterValues.Abilities].some((variable) => Expressions.isVariable(it.collection, variable)) &&
       ExpressionBuilders.isType(it.operands, ListExpression)
-      ? it.operands.items.map((item) => nameOf(`${item}`))
+      ? it.operands.items.map((item) => scope.nameOf(`${item}`))
       : null
   }
 
   const required = possessions(condition)
   if (Objects.isPresent(required)) {
-    return `With ${list(required, 'and')}`
+    return Tiptap.markdownToJson(`With ${list(required, 'and')}`)
   }
 
   const excluded = ExpressionBuilders.isType(condition, NotExpression) ? possessions(condition.value) : null
-  return Objects.isPresent(excluded) ? `Without ${list(excluded, 'and')}` : `While ${formatExpression(condition)}`
+  return Tiptap.markdownToJson(Objects.isPresent(excluded) ? `Without ${list(excluded, 'and')}` : `While ${formatExpression(condition, scope)}`)
 }
 
-export const describeCharacterEffect = (effect: CharacterEffect, ruleset: Ruleset): string | null => {
-  const nameOf = entityNamer(ruleset)
+export const describeCharacterEffect = (effect: CharacterEffect, ruleset: Ruleset): RichTextJson | null => {
+  if (effect.type === CharacterEffectTypeEnum.Descriptive) {
+    return (effect as DescriptiveEffect).description
+  }
 
+  const text = characterEffectText(effect, linkedScope(ruleset))
+  return Objects.isNil(text) ? null : Tiptap.markdownToJson(text)
+}
+
+const characterEffectText = (effect: CharacterEffect, scope: Scope): string | null => {
   if (isPassive(effect)) {
-    return describePassive(effect, nameOf)
+    return describePassive(effect, scope)
   }
 
   switch (effect.type) {
     case CharacterEffectTypeEnum.ModifyActionEffect:
-      return describeActionEffectModifier(effect as ModifyActionEffectCharacterEffect, nameOf)
+      return describeActionEffectModifier(effect as ModifyActionEffectCharacterEffect, scope)
     case CharacterEffectTypeEnum.GainLoadoutSlot:
-      return `+1 ${nameOf((effect as GainLoadoutSlotEffect).loadoutType)} slot.`
+      return `+1 ${scope.nameOf((effect as GainLoadoutSlotEffect).loadoutType)} slot.`
     case CharacterEffectTypeEnum.ModifyResourcePool: {
       const { modifier, resourcePool } = effect as ModifyResourcePoolEffect
       const size = addedTo(modifier, 'size')
-      return Objects.isNil(size) ? null : `${formatSigned(size)} ${nameOf(resourcePool)}${describeModifierCondition(modifier)}`
+      return Objects.isNil(size) ? null : `${formatSigned(size, scope)} ${scope.nameOf(resourcePool)}${describeModifierCondition(modifier, scope)}`
     }
     default:
       return null

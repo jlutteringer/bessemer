@@ -1,7 +1,7 @@
 'use client'
 
 import { ReactNode } from 'react'
-import { Link, Typography } from '@mui/material'
+import { Link, List, Typography } from '@mui/material'
 import { RichTextJson } from '@bessemer/cornerstone/rich-text'
 import { Dictionary } from '@bessemer/cornerstone/types'
 import { Arrays, Objects, Results, Strings, Uris } from '@bessemer/cornerstone'
@@ -93,4 +93,13 @@ const Body2Paragraph: RichTextElement = (props) => (
   </Typography>
 )
 
-const Body2Handlers: Dictionary<RichTextElement> = { ...RuleLinkHandlers, paragraph: Body2Paragraph }
+const Body2BulletList: RichTextElement = (props) => (
+  <List
+    disablePadding
+    sx={{ listStyleType: 'disc', pl: 2.5 }}
+  >
+    {props.children}
+  </List>
+)
+
+const Body2Handlers: Dictionary<RichTextElement> = { ...RuleLinkHandlers, paragraph: Body2Paragraph, bulletList: Body2BulletList }

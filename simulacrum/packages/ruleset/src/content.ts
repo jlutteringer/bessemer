@@ -1,7 +1,6 @@
 import Zod from 'zod'
-import { Uris, Objects } from '@bessemer/cornerstone'
+import { Objects, Tiptap, Uris } from '@bessemer/cornerstone'
 import { RichTextJsonSchema } from '@bessemer/cornerstone/rich-text'
-import * as Tiptap from '@bessemer/core/tiptap'
 import { RulesetEntity, RulesetEntityProps, RulesetEntityReference, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
 
 export type ContentEntityReference = RulesetEntityReference<typeof RulesetEntityType.Content>

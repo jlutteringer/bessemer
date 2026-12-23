@@ -1,5 +1,4 @@
 import { RichText, RichTextJson, RichTextString } from '@bessemer/cornerstone/rich-text'
-import { CoreApplicationContext } from '@bessemer/core/application'
 import { Extension } from '@tiptap/core'
 import { StarterKit } from '@tiptap/starter-kit'
 import { TableKit } from '@tiptap/extension-table'
@@ -11,12 +10,12 @@ export type TiptapExtension = Extension
 
 export const DefaultExtensions: Array<TiptapExtension> = [StarterKit, TableKit]
 
-export const textToJson = (text: RichText, context?: CoreApplicationContext): RichTextJson => {
+export const textToJson = (text: RichText, extensions: Array<TiptapExtension> = DefaultExtensions): RichTextJson => {
   if (Objects.isObject(text)) {
     return text
   }
 
-  return generateJSON(text, Objects.isNil(context) ? DefaultExtensions : context.tiptapExtensions) as RichTextJson
+  return generateJSON(text, extensions) as RichTextJson
 }
 
 // Building a MarkdownManager is far more expensive than parsing with one, so each set of extensions shares a single manager
@@ -32,12 +31,12 @@ const getMarkdownManager = (extensions: Array<TiptapExtension>): MarkdownManager
   return manager
 }
 
-export const markdownToJson = (markdown: string, context?: CoreApplicationContext): RichTextJson => {
-  return getMarkdownManager(Objects.isNil(context) ? DefaultExtensions : context.tiptapExtensions).parse(markdown) as RichTextJson
+export const markdownToJson = (markdown: string, extensions: Array<TiptapExtension> = DefaultExtensions): RichTextJson => {
+  return getMarkdownManager(extensions).parse(markdown) as RichTextJson
 }
 
-export const jsonToString = (text: RichTextJson, context: CoreApplicationContext): RichTextString => {
-  let html = generateHTML(text, context.tiptapExtensions)
+export const jsonToString = (text: RichTextJson, extensions: Array<TiptapExtension> = DefaultExtensions): RichTextString => {
+  let html = generateHTML(text, extensions)
   html = Strings.removeStart(html, '<p>')
   html = Strings.removeEnd(html, '</p>')
   return html

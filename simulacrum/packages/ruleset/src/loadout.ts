@@ -1,6 +1,5 @@
 import Zod from 'zod'
-import { Uris, Objects } from '@bessemer/cornerstone'
-import * as Tiptap from '@bessemer/core/tiptap'
+import { Objects, Tiptap, Uris } from '@bessemer/cornerstone'
 import { RulesetEntity, RulesetEntityProps, RulesetEntityReference, RulesetEntitySchema, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
 
 export type LoadoutTypeReference = RulesetEntityReference<typeof RulesetEntityType.LoadoutType>

@@ -1,10 +1,9 @@
-import { Assertions, Objects } from '@bessemer/cornerstone'
+import { Assertions, Objects, Tiptap } from '@bessemer/cornerstone'
 import { CharacterEffect } from '@simulacrum/ruleset/character-effect'
 import * as Tags from '@simulacrum/ruleset/tag'
 import { TagFilter, TagFilterProps, TraitTag, TraitTagReference } from '@simulacrum/ruleset/tag'
 import * as CharacterValues from '@simulacrum/ruleset/character-value'
 import { buildReference, RulesetEntity, RulesetEntityProps, RulesetEntityReference, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
-import * as Tiptap from '@bessemer/core/tiptap'
 import { Expression, Expressions } from '@bessemer/cornerstone/expression'
 
 export type TraitReference = RulesetEntityReference<typeof RulesetEntityType.Trait>

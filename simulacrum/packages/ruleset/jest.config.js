@@ -9,5 +9,4 @@ export default {
     '^@bessemer/([^/]*)$': '<rootDir>/../../../bessemer/$1/src/index',
     '^@bessemer/([^/]*)/(.*)$': '<rootDir>/../../../bessemer/$1/src/$2',
   },
-  transformIgnorePatterns: ['/node_modules/(?!(lodash-es|marked)/.*)'],
 }

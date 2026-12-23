@@ -3,9 +3,8 @@ import * as ResourcePools from '@simulacrum/ruleset/resource-pool'
 import { ResourceCost, ResourceCostProps, ResourcePool, ResourcePoolDefinition } from '@simulacrum/ruleset/resource-pool'
 import { buildReference, RulesetEntity, RulesetEntityProps, RulesetEntityReference, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
 import { RichTextJson } from '@bessemer/cornerstone/rich-text'
-import * as Tiptap from '@bessemer/core/tiptap'
 import { Expression, Expressions } from '@bessemer/cornerstone/expression'
-import { Assertions, Objects, Patches } from '@bessemer/cornerstone'
+import { Assertions, Objects, Patches, Tiptap } from '@bessemer/cornerstone'
 import * as CharacterValues from '@simulacrum/ruleset/character-value'
 import { Patch, Patchable } from '@bessemer/cornerstone/patch'
 import * as Tags from '@simulacrum/ruleset/tag'
@@ -76,7 +75,7 @@ export const defineAbility = <P extends AbilityProps>(reference: string, props: 
 
 /** The ability as text: its triggers, its actions, then the conditions they refer to. */
 /** conditions: a creature's evaluated condition definitions, used in place of the shared ones. */
-export const describe = (ability: Ability, ruleset: Ruleset, conditions: ConditionDefinitions = {}): string => {
+export const describe = (ability: Ability, ruleset: Ruleset, conditions: ConditionDefinitions = {}): RichTextJson => {
   return Descriptions.describeAbility(ability, ruleset, conditions)
 }
 

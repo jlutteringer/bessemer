@@ -1,3 +1,4 @@
+import { toLines } from './fixtures/rich-text'
 import {
   Acid,
   AgilityAttackRating,
@@ -78,7 +79,7 @@ test('Acid Splash', () => {
     costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Major Action**',
       '**Target:** Each creature in a 1-square burst within 8 squares',
@@ -111,7 +112,7 @@ test('Dagger', () => {
     costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**Attack with Dagger** · 1 Major Action',
       '**Target:** One creature within reach',
@@ -148,7 +149,7 @@ test('Impact Grenade', () => {
     costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Major Action**',
       '**Target:** Each creature in a 2-square burst within 8 squares',
@@ -179,7 +180,7 @@ test('Medkit', () => {
     costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     ['**1 Major Action**', '**Target:** You or an ally within reach', '  The target gains 1d6 + Intelligence Potency hit points.'].join('\n')
   )
 })
@@ -215,7 +216,7 @@ test('Flashbang', () => {
     costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Major Action**',
       '**Target:** Each creature in a 2-square burst within 8 squares',
@@ -248,7 +249,7 @@ test('Smoke Grenade', () => {
     costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Major Action**',
       'Creates Smoke in a 3-square burst centered on a point within 8 squares for 3 rounds.',
@@ -289,7 +290,7 @@ test('Gas Grenade', () => {
     costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Major Action**',
       'Creates Toxic Cloud in a 2-square burst centered on a point within 8 squares for 3 rounds.',
@@ -341,7 +342,7 @@ test('Chain Lightning', () => {
     costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Major Action**',
       '**Target:** One creature within 12 squares',
@@ -385,13 +386,12 @@ test('Living Bomb', () => {
     costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Major Action**',
       '**Target:** One creature within 8 squares',
       '  **Attack:** Intelligence vs. Fortitude',
       '  **Success:** The target is affected by Living Bomb for 2 rounds.',
-      '',
       '**Living Bomb** · Condition (Burning) for 2 rounds',
       '  Ongoing:',
       '    The affected creature takes 1d6 + Intelligence Potency Fire damage.',
@@ -427,7 +427,7 @@ test('Combustion', () => {
     costs: [{ cost: 1, resource: ActionEconomy.MinorActions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Minor Action**',
       '**Target:** One creature that is Primed and Burning within 8 squares',
@@ -460,7 +460,7 @@ test('Split Shot', () => {
     costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Major Action**',
       '**Target:** One creature within 12 squares',
@@ -511,7 +511,7 @@ test('Time Dilation', () => {
     costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**1 Major Action**',
       '**Target:** You or an ally within 12 squares',
@@ -554,7 +554,7 @@ test('Sniper Rifle', () => {
     costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
   })
 
-  expect(Abilities.describe(ability, TestRuleset)).toEqual(
+  expect(toLines(Abilities.describe(ability, TestRuleset)).join('\n')).toEqual(
     [
       '**Attack with Sniper Rifle** · 1 Major Action',
       '**Target:** One creature within 24 squares',
@@ -588,7 +588,7 @@ test('Passive effects', () => {
     CharacterEffects.modifyActionEffect(Actions.conditionFilter({ conditions: [Burning] }), Attributes.modifier(Actions.extendDuration(1))),
   ]
 
-  expect(effects.map((it) => CharacterEffects.describe(it, TestRuleset))).toEqual([
+  expect(effects.flatMap((it) => toLines(CharacterEffects.describe(it, TestRuleset)))).toEqual([
     '+3 armor bonus to Armor Class',
     '−1 Armor Class while Brawn Potency is less than 1',
     'Adds (8 + Brawn Potency) × Agility Potency to Hit Points',

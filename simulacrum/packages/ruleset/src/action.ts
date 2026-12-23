@@ -12,7 +12,7 @@ import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { Expression, ExpressionBuilders, ExpressionResult, Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
 import * as ActionDurations from '@simulacrum/ruleset/action-duration'
 import { ActionDuration, ActionDurationProps, DurationTag } from '@simulacrum/ruleset/action-duration'
-import { Assertions, Eithers, Maths, Objects, Patches, Strings } from '@bessemer/cornerstone'
+import { Assertions, Eithers, Maths, Objects, Patches, Strings, Tiptap } from '@bessemer/cornerstone'
 import * as Attributes from '@simulacrum/ruleset/attribute'
 import * as CharacterEffects from '@simulacrum/ruleset/character-effect'
 import * as Tags from '@simulacrum/ruleset/tag'
@@ -23,7 +23,6 @@ import { AbilityTag, AbilityTagReference, ConditionTagReference, TagFilter } fro
 import { DamageTypeReference } from '@simulacrum/ruleset/damage'
 import { Patch } from '@bessemer/cornerstone/patch'
 import { RichTextJson } from '@bessemer/cornerstone/rich-text'
-import * as Tiptap from '@bessemer/core/tiptap'
 import { RequireAtLeastOne, ValueOf } from 'type-fest'
 
 /*
@@ -494,13 +493,13 @@ export type ActionOutcome = string
 /** A test result beyond success and failure that a ruleset adds (PF2e's critical success): its label, and the result it is from the defender's side. */
 export type ActionOutcomeDefinition = { outcome: ActionOutcome; label: string; opposite: ActionOutcome }
 
-/** The action as text, from its header down. */
-export const describe = (action: Action, ruleset: Ruleset, conditions: ConditionDefinitions = {}): string => {
+/** The action, from its header down. */
+export const describe = (action: Action, ruleset: Ruleset, conditions: ConditionDefinitions = {}): RichTextJson => {
   return Descriptions.describeAction(action, ruleset, conditions)
 }
 
-/** The action as text below its header: its requirement, then its trigger, targets and effects. */
-export const describeBody = (action: Action, ruleset: Ruleset, conditions: ConditionDefinitions = {}): string => {
+/** The action below its header: its requirement, then its trigger, targets and effects. Null when it has none. */
+export const describeBody = (action: Action, ruleset: Ruleset, conditions: ConditionDefinitions = {}): RichTextJson | null => {
   return Descriptions.describeActionBody(action, ruleset, conditions)
 }
 

@@ -11,7 +11,7 @@ import { CreatureAction } from '@simulacrum/common/engine/creature'
 import { Trait } from '@simulacrum/common/engine/trait'
 import { RichTextJson } from '@bessemer/cornerstone/rich-text'
 import { Characteristic } from '@simulacrum/ruleset/characteristic'
-import { Abilities, Characteristics, Rulesets } from '@simulacrum/common/engine/engine'
+import { Abilities, Actions, Characteristics, Rulesets } from '@simulacrum/common/engine/engine'
 import { PatchType } from '@bessemer/cornerstone/patch'
 import { EvaluateExpression, Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
 import { SimulacrumRichText } from '@simulacrum/ui/components/SimulacrumRichText'
@@ -22,7 +22,6 @@ import { CharacterSheetContext, useCharacterEvaluator } from '@simulacrum/ui/cha
 import {
   getAbilityResourceLabels,
   getActionLabel,
-  getActionRules,
   getEffectSourceEntity,
   getPassiveEffects,
   hasDescribedActions,
@@ -209,7 +208,7 @@ const AbilityActions = ({ ability, evaluate }: { ability: AbilityValue; evaluate
 const ActionRules = ({ action }: { action: AbilityAction }) => {
   const ruleset = useRuleset()
   const characterContext = useContext(CharacterSheetContext)
-  const rules = getActionRules(action, ruleset, characterContext?.character.conditions)
+  const rules = Actions.describeBody(action, ruleset, characterContext?.character.conditions)
   return Objects.isNil(rules) ? null : (
     <SimulacrumRichText
       text={rules}

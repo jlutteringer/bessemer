@@ -1,5 +1,4 @@
-import { Objects } from '@bessemer/cornerstone'
-import * as Tiptap from '@bessemer/core/tiptap'
+import { Objects, Tiptap } from '@bessemer/cornerstone'
 import { buildReference, RulesetEntity, RulesetEntityProps, RulesetEntityReference, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
 import { Expressions, ExpressionVariable } from '@bessemer/cornerstone/expression'
 

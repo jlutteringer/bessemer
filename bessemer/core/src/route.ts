@@ -1,7 +1,7 @@
 import { RouteErrorHandler } from '@bessemer/framework-next/route'
 import { CoreApplicationContext } from '@bessemer/core/application'
-import { ErrorEvents, Loggers, Objects } from '@bessemer/cornerstone'
-import { Codex, Tiptap } from '@bessemer/core/index'
+import { ErrorEvents, Loggers, Objects, Tiptap } from '@bessemer/cornerstone'
+import { Codex } from '@bessemer/core/index'
 import { NextRequest, NextResponse } from 'next/server'
 import { ContentKey } from '@bessemer/cornerstone/content'
 import { Throwable } from '@bessemer/cornerstone/types'
@@ -21,7 +21,7 @@ export const CoreRouteErrorHandler: RouteErrorHandler<CoreApplicationContext> = 
   if (Objects.isPresent(content)) {
     // FUTURE have a utility that combines these things
     // FUTURE how do we establish common property context for placeholder resolution?
-    let message = Tiptap.jsonToString(content.data, context)
+    let message = Tiptap.jsonToString(content.data, context.tiptapExtensions)
     // JOHN
     // message = Strings.replacePlaceholders(message, { ...errorEvent.attributes })
 

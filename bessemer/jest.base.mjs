@@ -10,5 +10,5 @@ export default {
   transform: {
     '^.+\\.(js|jsx|ts|tsx)$': ['babel-jest', { presets: ['next/babel'] }],
   },
-  transformIgnorePatterns: ['/node_modules/(?!lodash-es/.*)'],
+  transformIgnorePatterns: ['/node_modules/(?!(lodash-es|marked)/.*)'],
 }

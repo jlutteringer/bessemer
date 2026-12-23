@@ -1,7 +1,6 @@
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { EvaluateExpression, Expression } from '@bessemer/cornerstone/expression'
-import { Uris, Objects } from '@bessemer/cornerstone'
-import * as Tiptap from '@bessemer/core/tiptap'
+import { Objects, Tiptap, Uris } from '@bessemer/cornerstone'
 import { RulesetEntity, RulesetEntityProps, RulesetEntityReference, RulesetEntitySchema, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
 import Zod from 'zod'
 import { NumberOrInfinity } from '@bessemer/cornerstone/math'
