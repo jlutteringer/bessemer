@@ -1,6 +1,6 @@
 import { ReactNode, useMemo } from 'react'
 import { RichTextElement, RichTextElementProps, RichTextRenderer, RichTextRendererProps } from '@bessemer/react/component/RichTextRenderer'
-import { RichText } from '@bessemer/cornerstone/rich-text'
+import { RichText, RichTextNodeType } from '@bessemer/cornerstone/rich-text'
 import { Dictionary } from '@bessemer/cornerstone/types'
 import { Objects } from '@bessemer/cornerstone'
 import {
@@ -127,7 +127,7 @@ const codeBlock: RichTextElement = (props) => {
   )
 }
 
-const img: RichTextElement = (props) => {
+const image: RichTextElement = (props) => {
   const { src, alt, title } = props.content.attrs ?? {}
   return (
     <Box
@@ -156,7 +156,7 @@ const mention: RichTextElement = (props) => {
 const table: RichTextElement = (props) => {
   const rows = Array.isArray(props.children) ? props.children : [props.children]
   const firstRow = props.content.content?.[0]
-  const hasHeader = Objects.isPresent(firstRow) && (firstRow.content ?? []).every((cell) => cell.type === 'tableHeader')
+  const hasHeader = Objects.isPresent(firstRow) && (firstRow.content ?? []).every((cell) => cell.type === RichTextNodeType.TableHeader)
 
   return (
     <TableContainer
@@ -202,7 +202,7 @@ const defaultHandlers: Dictionary<RichTextElement> = {
   hardBreak: HardBreakTextElement,
   blockquote,
   codeBlock,
-  img,
+  image,
   mention,
   table,
   tableRow,

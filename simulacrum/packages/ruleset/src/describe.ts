@@ -46,7 +46,7 @@ import {
 } from '@bessemer/cornerstone/expression/core-expression'
 import { PatchType } from '@bessemer/cornerstone/patch'
 import { RoundingMode } from '@bessemer/cornerstone/math'
-import { RichText } from '@bessemer/cornerstone/rich-text'
+import { RichText, RichTextNodeType } from '@bessemer/cornerstone/rich-text'
 import {
   Action,
   ActionChoice,
@@ -281,11 +281,17 @@ const renderBlock = (it: Block): Array<RichText> => {
   const text = Tiptap.fromMarkdown(body(it)).content ?? []
   return Arrays.isEmpty(it.children)
     ? text
-    : [...text, { type: 'bulletList', content: it.children.map((child) => ({ type: 'listItem', content: renderBlock(child) })) }]
+    : [
+        ...text,
+        {
+          type: RichTextNodeType.BulletList,
+          content: it.children.map((child) => ({ type: RichTextNodeType.ListItem, content: renderBlock(child) })),
+        },
+      ]
 }
 
 const render = (blocks: Array<Block>): RichText => {
-  return { type: 'doc', content: blocks.flatMap(renderBlock) }
+  return { type: RichTextNodeType.Doc, content: blocks.flatMap(renderBlock) }
 }
 
 /** Joins a lead onto a block: before its label, or into its sentence ("Then, creates ..."). */
@@ -365,7 +371,7 @@ const toPlainText = (node: RichText): string => {
   }
 
   return (node.content ?? [])
-    .map((it) => (it.type === 'text' ? toPlainText(it) : `${toPlainText(it)} `))
+    .map((it) => (it.type === RichTextNodeType.Text ? toPlainText(it) : `${toPlainText(it)} `))
     .join('')
     .trim()
 }

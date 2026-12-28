@@ -9,17 +9,20 @@ import { CharacterEffect, CharacterEffectSource, CharacterEffectSourceType } fro
 import { CooldownRate } from '@simulacrum/common/engine/resource-pool'
 import { RulesetEntity, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
-import { RichText } from '@bessemer/cornerstone/rich-text'
+import { RichText, RichTextMarkType, RichTextNodeType } from '@bessemer/cornerstone/rich-text'
 import { EvaluateExpression } from '@bessemer/cornerstone/expression'
 import { Arrays, Maths, Objects } from '@bessemer/cornerstone'
 
 const withLabel = (text: RichText, label: RichText): RichText => {
   const labelText = (label.content ?? []).flatMap((it) => it.content ?? [])
-  const lead = [...labelText, { type: 'text', text: ': ' }].map((it) => ({ ...it, marks: [...(it.marks ?? []), { type: 'bold' }] }))
+  const lead = [...labelText, { type: RichTextNodeType.Text, text: ': ' }].map((it) => ({
+    ...it,
+    marks: [...(it.marks ?? []), { type: RichTextMarkType.Bold }],
+  }))
   const [first, ...rest] = text.content ?? []
-  return first?.type === 'paragraph'
+  return first?.type === RichTextNodeType.Paragraph
     ? { ...text, content: [{ ...first, content: [...lead, ...(first.content ?? [])] }, ...rest] }
-    : { ...text, content: [{ type: 'paragraph', content: lead }, ...(text.content ?? [])] }
+    : { ...text, content: [{ type: RichTextNodeType.Paragraph, content: lead }, ...(text.content ?? [])] }
 }
 
 export const getActiveEffects = (effects: Array<CharacterEffect>, evaluate: EvaluateExpression): Array<CharacterEffect> => {

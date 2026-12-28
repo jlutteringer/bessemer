@@ -1,5 +1,5 @@
 import { ReactNode } from 'react'
-import { RichText } from '@bessemer/cornerstone/rich-text'
+import { RichText, RichTextMarkType } from '@bessemer/cornerstone/rich-text'
 import { Arrays, Objects } from '@bessemer/cornerstone'
 import { Dictionary } from '@bessemer/cornerstone/types'
 
@@ -12,7 +12,14 @@ export type RichTextElementProps = {
 
 export type RichTextElement = (props: RichTextElementProps) => ReactNode
 
-const MarkOrder = ['link', 'code', 'bold', 'italic', 'underline', 'strike']
+const MarkOrder: Array<string> = [
+  RichTextMarkType.Link,
+  RichTextMarkType.Code,
+  RichTextMarkType.Bold,
+  RichTextMarkType.Italic,
+  RichTextMarkType.Underline,
+  RichTextMarkType.Strike,
+]
 
 const sortMarks = (content: RichText): RichText => {
   if (Objects.isNil(content.marks)) {

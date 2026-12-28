@@ -5,7 +5,7 @@ import { useMemo, useState } from 'react'
 import MiniSearch from 'minisearch'
 import { Autocomplete, Box, ListItemText, TextField, Typography } from '@mui/material'
 import { Objects, Strings } from '@bessemer/cornerstone'
-import { RichText } from '@bessemer/cornerstone/rich-text'
+import { RichText, RichTextNodeType } from '@bessemer/cornerstone/rich-text'
 import { ContentSection } from '@simulacrum/ruleset/content'
 import { RulesetEntityReference } from '@simulacrum/ruleset/ruleset-entity'
 import { useRuleset } from '@simulacrum/ui/ruleset/use-ruleset'
@@ -28,7 +28,7 @@ const toPlainText = (node: RichText): string => {
     return node.text
   }
 
-  return (node.content ?? []).map((it) => (it.type === 'text' ? toPlainText(it) : ` ${toPlainText(it)} `)).join('')
+  return (node.content ?? []).map((it) => (it.type === RichTextNodeType.Text ? toPlainText(it) : ` ${toPlainText(it)} `)).join('')
 }
 
 const getExcerpt = (text: string, terms: Array<string>): string | null => {

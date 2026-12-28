@@ -1,5 +1,5 @@
 import { HtmlString } from '@bessemer/cornerstone/html'
-import { RichText } from '@bessemer/cornerstone/rich-text'
+import { RichText, RichTextNodeType } from '@bessemer/cornerstone/rich-text'
 import { Extension } from '@tiptap/core'
 import { StarterKit } from '@tiptap/starter-kit'
 import { TableKit } from '@tiptap/extension-table'
@@ -35,7 +35,7 @@ export const fromMarkdown = (markdown: string, extensions: Array<TiptapExtension
 
 export const toHtml = (text: RichText, extensions: Array<TiptapExtension> = DefaultExtensions): HtmlString => {
   const html = generateHTML(text, extensions)
-  const isSingleParagraph = text.content?.length === 1 && text.content[0]!.type === 'paragraph'
+  const isSingleParagraph = text.content?.length === 1 && text.content[0]!.type === RichTextNodeType.Paragraph
   return isSingleParagraph ? Strings.removeEnd(Strings.removeStart(html, '<p>'), '</p>') : html
 }
 
