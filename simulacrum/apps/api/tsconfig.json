@@ -31,6 +31,8 @@
       "@bessemer/core/*": ["../../../bessemer/core/src/*"],
       "@bessemer/cornerstone": ["../../../bessemer/cornerstone/src"],
       "@bessemer/cornerstone/*": ["../../../bessemer/cornerstone/src/*"],
+      "@bessemer/framework": ["../../../bessemer/framework/src"],
+      "@bessemer/framework/*": ["../../../bessemer/framework/src/*"],
       "@bessemer/logger-pino": ["../../../bessemer/logger-pino/src"],
       "@bessemer/logger-pino/*": ["../../../bessemer/logger-pino/src/*"],
       "@bessemer/zotch": ["../../../bessemer/zotch/src"],

@@ -11,7 +11,7 @@ export namespace UserService {
   const UserInfoSchema = z.object({ email: z.string(), given_name: z.string(), family_name: z.string() })
 
   const fetchUserInfo = async (accessToken: string) => {
-    const response = await fetch(`${Config.COGNITO_DOMAIN}/oauth2/userInfo`, {
+    const response = await fetch(`${Config.get().COGNITO_DOMAIN}/oauth2/userInfo`, {
       headers: { Authorization: `Bearer ${accessToken}` },
     })
     if (!response.ok) {

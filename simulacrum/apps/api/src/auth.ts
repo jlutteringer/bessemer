@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from 'express'
 import { CognitoJwtVerifier } from 'aws-jwt-verify'
+import { Services } from '@bessemer/framework'
 import { Config } from '@simulacrum/api/config'
 
 export type Auth = {
@@ -15,11 +16,21 @@ declare global {
   }
 }
 
-const verifier = CognitoJwtVerifier.create({
-  userPoolId: Config.COGNITO_USER_POOL_ID,
-  clientId: Config.COGNITO_CLIENT_ID,
-  tokenUse: 'access',
-})
+export type TokenVerifier = {
+  verify: (token: string) => Promise<{ sub: string }>
+}
+
+export const TokenVerifier = Services.define<TokenVerifier>()('TokenVerifier')
+
+export const createTokenVerifier = (config: Config): TokenVerifier => {
+  const verifier = CognitoJwtVerifier.create({
+    userPoolId: config.COGNITO_USER_POOL_ID,
+    clientId: config.COGNITO_CLIENT_ID,
+    tokenUse: 'access',
+  })
+
+  return { verify: (token) => verifier.verify(token) }
+}
 
 export const requireAuth = async (request: Request, response: Response, next: NextFunction) => {
   const [scheme, token] = request.headers.authorization?.split(' ') ?? []
@@ -29,7 +40,7 @@ export const requireAuth = async (request: Request, response: Response, next: Ne
   }
 
   try {
-    const payload = await verifier.verify(token)
+    const payload = await TokenVerifier.get().verify(token)
     response.locals.auth = { sub: payload.sub, accessToken: token }
     next()
   } catch {

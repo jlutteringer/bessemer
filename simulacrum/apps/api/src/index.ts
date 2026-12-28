@@ -1,17 +1,21 @@
 import { Loggers } from '@bessemer/cornerstone'
+import { Services } from '@bessemer/framework'
 import { Config } from '@simulacrum/api/config'
-import { prisma } from '@simulacrum/api/db'
+import { ApiLayer } from '@simulacrum/api/layer'
 import { createApp } from '@simulacrum/api/app'
 
 const logger = Loggers.logger('Server')
 
-const server = createApp().listen(Config.PORT, () => {
-  logger.info(() => `Simulacrum API listening on http://localhost:${Config.PORT}`)
+Services.initialize(ApiLayer)
+
+const { PORT } = Config.get()
+const server = createApp().listen(PORT, () => {
+  logger.info(() => `Simulacrum API listening on http://localhost:${PORT}`)
 })
 
 const shutdown = () => {
   server.close(async () => {
-    await prisma.$disconnect()
+    await Services.dispose()
     process.exit(0)
   })
 }

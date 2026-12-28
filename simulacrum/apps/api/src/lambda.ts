@@ -1,6 +1,10 @@
 import serverless from 'serverless-http'
 import { createApp } from '@simulacrum/api/app'
-import { prisma } from '@simulacrum/api/db'
+import { Database } from '@simulacrum/api/db'
+import { ApiLayer } from '@simulacrum/api/layer'
+import { Services } from '@bessemer/framework'
+
+Services.initialize(ApiLayer)
 
 const app = serverless(createApp())
 
@@ -9,6 +13,6 @@ export const handler: typeof app = async (event, context) => {
   try {
     return await app(event, context)
   } finally {
-    await prisma.$disconnect()
+    await Database.get().$disconnect()
   }
 }

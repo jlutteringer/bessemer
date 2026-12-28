@@ -1,9 +1,6 @@
 import { existsSync } from 'node:fs'
 import { z } from 'zod'
-
-if (existsSync('.env')) {
-  process.loadEnvFile('.env')
-}
+import { Services } from '@bessemer/framework'
 
 const ConfigSchema = z.object({
   PORT: z.coerce.number().int().default(4001),
@@ -16,4 +13,12 @@ const ConfigSchema = z.object({
 
 export type Config = z.infer<typeof ConfigSchema>
 
-export const Config: Config = ConfigSchema.parse(process.env)
+export const Config = Services.define<Config>()('Config')
+
+export const loadConfig = (): Config => {
+  if (existsSync('.env')) {
+    process.loadEnvFile('.env')
+  }
+
+  return ConfigSchema.parse(process.env)
+}

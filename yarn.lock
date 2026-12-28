@@ -2762,6 +2762,7 @@ __metadata:
   resolution: "@simulacrum/api@workspace:simulacrum/apps/api"
   dependencies:
     "@bessemer/cornerstone": "workspace:*"
+    "@bessemer/framework": "workspace:*"
     "@bessemer/logger-pino": "workspace:*"
     "@prisma/adapter-pg": "npm:7.10.1"
     "@prisma/client": "npm:7.10.1"

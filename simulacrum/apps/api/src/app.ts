@@ -3,7 +3,7 @@ import compression from 'compression'
 import cors from 'cors'
 import { Loggers } from '@bessemer/cornerstone'
 import { PinoLogger } from '@bessemer/logger-pino'
-import { prisma } from '@simulacrum/api/db'
+import { Database } from '@simulacrum/api/db'
 import { UserRouter } from '@simulacrum/api/user/user-router'
 import { RulesetRouter } from '@simulacrum/api/ruleset/ruleset-router'
 import { CharacterRouter } from '@simulacrum/api/character/character-router'
@@ -26,7 +26,7 @@ export const createApp = () => {
   app.use(express.json())
 
   app.get('/health', async (_request, response) => {
-    await prisma.$queryRaw`SELECT 1`
+    await Database.get().$queryRaw`SELECT 1`
     response.json({ status: 'ok' })
   })
 
