@@ -18,6 +18,8 @@ const clientLayer = (url: string) =>
     Layers.of(Client, [], () => ({ url }))
   )
 
+afterEach(() => Services.dispose())
+
 test('services are built with their dependencies, whatever the order', () => {
   expect(Services.build(GreetingLayer).get(Shouter).shout()).toBe('HELLO')
 })
@@ -105,4 +107,56 @@ test('scopes have their own services', () => {
 
   second!.scope.initialize(layer('second'))
   expect([first, second].map((it) => it!.greeter.get().greet())).toEqual(['first', 'second'])
+})
+
+test('layers that share a layer can be merged', () => {
+  const construct = jest.fn(() => ({ url: 'a' }))
+  const shared = Layers.of(Client, [], construct)
+  const layer = Layers.merge(Layers.merge(shared, ClientGreeterLayer), shared)
+
+  expect(Services.build(layer).get(Greeter).greet()).toBe('hello from a')
+  expect(construct).toHaveBeenCalledTimes(1)
+})
+
+test('disposing a scope lets it be initialized again', async () => {
+  Services.initialize(clientLayer('a'))
+  await Services.dispose()
+  expect(() => Greeter.get()).toThrow('the Default service scope is not initialized')
+
+  Services.initialize(clientLayer('b'))
+  expect(Greeter.get().greet()).toBe('hello from b')
+})
+
+test('every service is disposed, even when one fails to', async () => {
+  const dispose = jest.fn()
+  const container = Services.build(
+    Layers.merge(
+      Layers.of(Client, [], () => ({ url: 'a' }), dispose),
+      Layers.of(
+        Greeter,
+        [Client],
+        () => ({ greet: () => 'hello' }),
+        () => {
+          throw new Error('stuck')
+        }
+      )
+    )
+  )
+
+  await expect(container.dispose()).rejects.toThrow('Unable to dispose every service')
+  expect(dispose).toHaveBeenCalledTimes(1)
+})
+
+test('services that were built are disposed when a later one fails to build', async () => {
+  const dispose = jest.fn()
+  const layer = Layers.merge(
+    Layers.of(Client, [], () => ({ url: 'a' }), dispose),
+    Layers.of(Greeter, [Client], (): { greet: () => string } => {
+      throw new Error('broken')
+    })
+  )
+
+  expect(() => Services.build(layer)).toThrow('broken')
+  await new Promise(setImmediate)
+  expect(dispose).toHaveBeenCalledTimes(1)
 })

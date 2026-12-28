@@ -35,7 +35,10 @@ export const merge = <const Layers extends ReadonlyArray<Layer<any, any>>>(
 ): Layer<ProvidesOf<Layers[number]>, Exclude<RequiresOf<Layers[number]>, ProvidesOf<Layers[number]>>> => {
   const entries = new Map<string, LayerEntry>()
   for (const [id, entry] of layers.flatMap((it) => Array.from(it.entries))) {
-    Assertions.assert(!entries.has(id), () => `Service: ${id} is provided by more than one layer, use Layers.override to replace it`)
+    Assertions.assert(
+      !entries.has(id) || entries.get(id) === entry,
+      () => `Service: ${id} is provided by more than one layer, use Layers.override to replace it`
+    )
     entries.set(id, entry)
   }
 

@@ -1,5 +1,5 @@
 import { createGlobalVariable } from '@bessemer/cornerstone/global-variable'
-import { Assertions, Async, Objects } from '@bessemer/cornerstone'
+import { Arrays, Assertions, Loggers, Objects } from '@bessemer/cornerstone'
 import { Layer } from '@bessemer/framework/layer'
 
 export type Service<Id extends string, T> = {
@@ -19,6 +19,13 @@ export type ServiceContainer = {
 export type ServiceScope = {
   define: <T>() => <const Id extends string>(id: Id) => Service<Id, T>
   initialize: <Provides extends string>(layer: Layer<Provides, never>) => void
+  dispose: () => Promise<void>
+}
+
+const logger = Loggers.logger('Services')
+
+const disposeInBackground = (dispose: () => Promise<void>): void => {
+  dispose().catch((error) => logger.error(() => 'Unable to dispose services', { error }))
 }
 
 export const build = <Provides extends string>(layer: Layer<Provides, never>): ServiceContainer => {
@@ -41,8 +48,28 @@ export const build = <Provides extends string>(layer: Layer<Provides, never>): S
     return value
   }
 
-  for (const id of layer.entries.keys()) {
-    resolve(id, [])
+  const dispose = async (): Promise<void> => {
+    const errors: Array<unknown> = []
+    for (const disposer of disposers.splice(0)) {
+      try {
+        await disposer()
+      } catch (error) {
+        errors.push(error)
+      }
+    }
+
+    if (!Arrays.isEmpty(errors)) {
+      throw new AggregateError(errors, 'Unable to dispose every service')
+    }
+  }
+
+  try {
+    for (const id of layer.entries.keys()) {
+      resolve(id, [])
+    }
+  } catch (error) {
+    disposeInBackground(dispose)
+    throw error
   }
 
   const find = <T>(service: Service<string, T>): T | null => {
@@ -56,11 +83,7 @@ export const build = <Provides extends string>(layer: Layer<Provides, never>): S
       Assertions.assert(Objects.isPresent(value), () => `Service not provided: ${service.id}`)
       return value!
     },
-    dispose: async () => {
-      for (const dispose of disposers.splice(0)) {
-        await dispose()
-      }
-    },
+    dispose,
   }
 }
 
@@ -96,11 +119,17 @@ export const scope = (name: string): ServiceScope => {
 
     GlobalContainer.setValue(build(layer))
     if (Objects.isPresent(existingContainer)) {
-      Async.execute(existingContainer.dispose)
+      disposeInBackground(existingContainer.dispose)
     }
   }
 
-  return { define, initialize }
+  const dispose = async (): Promise<void> => {
+    const container = GlobalContainer.getValue()
+    GlobalContainer.setValue(null)
+    await container?.dispose()
+  }
+
+  return { define, initialize, dispose }
 }
 
-export const { define, initialize } = scope('Default')
+export const { define, initialize, dispose } = scope('Default')
