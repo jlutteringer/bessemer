@@ -1,28 +1,15 @@
 import { CharacterRecord } from '@simulacrum/common/engine/character/character'
 import { ProgressionTables } from '@simulacrum/common/engine/engine'
 import { ApplicationContext } from '@simulacrum/application'
-import { Ulids } from '@bessemer/cornerstone'
 
 // TODO
 export const buildTestContext = (): ApplicationContext => {
   return {
     id: '',
-    global: {
-      cache: null!,
-      advisoryLockProvider: null!,
-      buildId: '123',
-      instanceId: Ulids.generate(),
-    },
-    tiptapExtensions: [],
-    route: {
-      errorHandler: null!,
-    },
     serverOnlyTest: () => 'asdasd',
     client: {
       correlationId: '123',
       tags: [],
-      environment: 'test',
-      runtime: { test: () => 'hello', codex: { renderers: [] } },
     },
   }
 }

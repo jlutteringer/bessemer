@@ -1,12 +1,13 @@
-import { BessemerClientModule } from '@bessemer/framework'
-import { BaseClientModule } from '@bessemer/framework/application/client'
+import { BessemerClientModule } from '@bessemer/core'
+import { CoreClientModule } from '@bessemer/core/application/client'
 import { BessemerNextApplicationContext, BessemerNextClientContext } from '@bessemer/framework-next/application'
 import { Objects } from '@bessemer/cornerstone'
+import { usePathname } from 'next/navigation'
 
 export const BessemerNextClientModule: BessemerClientModule<BessemerNextApplicationContext, BessemerNextClientContext> = {
-  useTags: BaseClientModule.useTags,
-  useInitializeClient: (initialClient): BessemerNextClientContext => {
-    const coreClient = BaseClientModule.useInitializeClient(initialClient)
-    return Objects.deepMerge(coreClient, initialClient, {})
+  useInitializeClient: (initialClient) => {
+    const baseClient = CoreClientModule.useInitializeClient(initialClient)
+    const pathname = usePathname()
+    return Objects.deepMerge(baseClient, initialClient, { pathname })
   },
 }

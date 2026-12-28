@@ -1,18 +1,12 @@
 import { RichText } from '@bessemer/cornerstone/rich-text'
 import { ContentData, ContentNormalizer, TextContent, TextContentType } from '@bessemer/cornerstone/content'
-import { CoreApplicationContext } from '@bessemer/core/application'
 import { Tiptap } from '@bessemer/cornerstone'
+import { TiptapExtension } from '@bessemer/cornerstone/tiptap'
 
-export const TextContentNormalizer: ContentNormalizer<CoreApplicationContext, TextContent> = {
+export const textContentNormalizer = (extensions: Array<TiptapExtension>): ContentNormalizer<TextContent> => ({
   type: TextContentType,
-  normalize: async (initialData, context: CoreApplicationContext) => {
+  normalize: async (initialData) => {
     const data = initialData as Array<ContentData<typeof TextContentType, RichText>>
-    const normalizedData = data.map((it) => {
-      const json = Tiptap.textToJson(it.data, context.tiptapExtensions)
-      const normalizedData: TextContent = { ...it, data: json }
-      return normalizedData
-    })
-
-    return normalizedData
+    return data.map((it) => ({ ...it, data: Tiptap.textToJson(it.data, extensions) }))
   },
-}
+})

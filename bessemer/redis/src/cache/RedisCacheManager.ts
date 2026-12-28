@@ -1,8 +1,7 @@
 import { CacheName } from '@bessemer/cornerstone/cache'
-import { CacheManager, LocalCacheManager } from '@bessemer/framework/cache/cache-manager'
-import { RedisApplicationContext } from '@bessemer/redis/application'
-import { GlobalContextType } from '@bessemer/framework'
-import { Redis } from '@bessemer/redis'
+import { CacheManager, LocalCacheManager } from '@bessemer/core/cache/cache-manager'
+import { CacheStore } from '@bessemer/core/cache/CacheStore'
+import { RedisClient } from '@bessemer/redis/redis'
 import { Loggers, ResourceKeys } from '@bessemer/cornerstone'
 import { CacheDetail, CacheEvictRequest, CacheSummary, CacheWriteRequest } from '@bessemer/client/cache/types'
 
@@ -24,19 +23,21 @@ export type RedisCacheMutation = {} & (
 
 const logger = Loggers.logger('RedisCacheManager')
 
-export class RedisCacheManager implements CacheManager<RedisApplicationContext> {
+export class RedisCacheManager implements CacheManager {
   private readonly localCacheManager: LocalCacheManager
+  private readonly subscriber: RedisClient
+  private readonly channel: string
 
-  constructor() {
-    this.localCacheManager = new LocalCacheManager()
-  }
+  constructor(store: CacheStore, private readonly client: RedisClient, buildId: string) {
+    logger.info(() => 'Initializing RedisCacheManager')
 
-  initialize = (context: GlobalContextType<RedisApplicationContext>) => {
-    logger.info(() => `Initializing RedisCacheManager at ${context.global.redis?.connectionUrl}`)
+    this.localCacheManager = new LocalCacheManager(store)
+    this.channel = ResourceKeys.namespaceKey('RedisCacheManager', ResourceKeys.createNamespace(buildId))
 
-    const client = Redis.getClient(context.global.redis)
+    // A subscribed connection can't run other commands, so it needs its own
+    this.subscriber = client.duplicate()
 
-    client.subscribe(this.getChannel(context), (err, count) => {
+    this.subscriber.subscribe(this.channel, (err, count) => {
       // FUTURE how to handle?
       if (err) {
         // Just like other commands, subscribe() can fail for some reasons,
@@ -45,8 +46,8 @@ export class RedisCacheManager implements CacheManager<RedisApplicationContext> 
       }
     })
 
-    client.on('message', async (channel, message) => {
-      if (channel !== this.getChannel(context)) {
+    this.subscriber.on('message', async (channel, message) => {
+      if (channel !== this.channel) {
         return
       }
 
@@ -61,27 +62,25 @@ export class RedisCacheManager implements CacheManager<RedisApplicationContext> 
     })
   }
 
-  writeValues = async (request: CacheWriteRequest, context: GlobalContextType<RedisApplicationContext>): Promise<void> => {
-    const client = Redis.getClient(context.global.redis)
+  writeValues = async (request: CacheWriteRequest): Promise<void> => {
     const message = { type: RedisCacheMutationType.Write, request }
-    client.publish(this.getChannel(context), JSON.stringify(message))
+    this.client.publish(this.channel, JSON.stringify(message))
   }
 
-  evictValues = async (request: CacheEvictRequest, context: GlobalContextType<RedisApplicationContext>): Promise<void> => {
-    const client = Redis.getClient(context.global.redis)
+  evictValues = async (request: CacheEvictRequest): Promise<void> => {
     const message = { type: RedisCacheMutationType.Evict, request }
-    client.publish(this.getChannel(context), JSON.stringify(message))
+    this.client.publish(this.channel, JSON.stringify(message))
   }
 
-  private getChannel = (context: GlobalContextType<RedisApplicationContext>): string => {
-    return ResourceKeys.namespaceKey('RedisCacheManager', ResourceKeys.createNamespace(context.global.buildId))
+  dispose = (): void => {
+    this.subscriber.disconnect()
   }
 
-  getCaches = async (context: GlobalContextType<RedisApplicationContext>): Promise<Array<CacheSummary>> => {
+  getCaches = async (): Promise<Array<CacheSummary>> => {
     return this.localCacheManager.getCaches()
   }
 
-  getCacheDetails = async (name: CacheName, context: GlobalContextType<RedisApplicationContext>): Promise<CacheDetail | null> => {
+  getCacheDetails = async (name: CacheName): Promise<CacheDetail | null> => {
     return this.localCacheManager.getCacheDetails(name)
   }
 }

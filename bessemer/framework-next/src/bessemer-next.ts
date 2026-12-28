@@ -1,7 +1,7 @@
 import { ServerContext } from '@bessemer/react/server-context'
-import { Bessemer, BessemerApplicationContext, BessemerOptions } from '@bessemer/framework'
+import { Bessemer, BessemerApplicationContext, BessemerOptions } from '@bessemer/core'
 import { RscRuntimes, ServerContexts } from '@bessemer/react'
-import { BessemerInstance } from '@bessemer/framework/bessemer'
+import { BessemerInstance } from '@bessemer/core/bessemer'
 import { Tag } from '@bessemer/cornerstone/tag'
 import { Assertions } from '@bessemer/cornerstone'
 

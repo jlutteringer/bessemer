@@ -1,22 +1,20 @@
 import { AbstractCacheProvider, CacheEntry, CacheProps, CacheProviderRegistry, CacheProviderType, CacheSector } from '@bessemer/cornerstone/cache'
 import { Assertions, Entries, Loggers, Objects, ResourceKeys } from '@bessemer/cornerstone'
-import { RedisApplicationContext } from '@bessemer/redis/application'
 import { RedisKeyValueStore } from '@bessemer/redis/store/RedisKeyValueStore'
 import { ResourceKey } from '@bessemer/cornerstone/resource-key'
 import { RecordEntry } from '@bessemer/cornerstone/entry'
-import { GlobalContextType } from '@bessemer/framework'
-import { Redis } from '@bessemer/redis'
+import { RedisClient } from '@bessemer/redis/redis'
 
 const logger = Loggers.logger('RedisCacheProvider')
 
 export namespace RedisCacheProvider {
   export const Type: CacheProviderType = 'RedisCacheProvider'
 
-  export const register = (): CacheProviderRegistry<RedisApplicationContext> => {
+  export const register = (client: RedisClient, buildId: string): CacheProviderRegistry => {
     return {
       type: Type,
-      construct: (props: CacheProps, context: GlobalContextType<RedisApplicationContext>) => {
-        return new RedisCacheProviderImpl(props, context)
+      construct: (props: CacheProps) => {
+        return new RedisCacheProviderImpl(client, buildId, props)
       },
     }
   }
@@ -25,17 +23,14 @@ export namespace RedisCacheProvider {
 export class RedisCacheProviderImpl<T> extends AbstractCacheProvider<T> {
   private store: RedisKeyValueStore<CacheEntry<T>>
 
-  constructor(private readonly props: CacheProps, context: GlobalContextType<RedisApplicationContext>) {
+  constructor(client: RedisClient, buildId: string, private readonly props: CacheProps) {
     super()
 
     Assertions.assertNil(props.maxSize, () => 'RedisCacheProvider does not support the maxSize property.')
     Assertions.assertPresent(props.timeToLive, () => 'RedisCacheProvider requires the timeToLive property to be set.')
 
-    this.store = new RedisKeyValueStore(Redis.getClient(context.global.redis), {
-      namespace: ResourceKeys.createCompositeNamespace(
-        ResourceKeys.createNamespace(context.global.buildId),
-        ResourceKeys.createNamespace(RedisCacheProvider.Type)
-      ),
+    this.store = new RedisKeyValueStore(client, {
+      namespace: ResourceKeys.createCompositeNamespace(ResourceKeys.createNamespace(buildId), ResourceKeys.createNamespace(RedisCacheProvider.Type)),
       timeToLive: props.timeToLive,
     })
   }

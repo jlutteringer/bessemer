@@ -25,6 +25,7 @@
     "@bessemer/core": "workspace:*",
     "@bessemer/cornerstone": "workspace:*",
     "@bessemer/framework": "workspace:*",
+    "@bessemer/framework-next": "workspace:*",
     "@bessemer/mui": "workspace:*"
   }
 }

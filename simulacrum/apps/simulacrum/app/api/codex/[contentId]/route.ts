@@ -1,1 +1,1 @@
-export * from '@bessemer/core/api/codex/[contentId]/route'
+export * from '@bessemer/framework-next/api/codex/[contentId]/route'

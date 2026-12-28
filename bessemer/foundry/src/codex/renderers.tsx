@@ -1,4 +1,4 @@
-import { CodexRenderer } from '@bessemer/core/codex'
+import { CodexRenderer } from '@bessemer/framework-next/codex/renderers'
 import { ContentDisplayTypes, TextContent, TextContentType } from '@bessemer/cornerstone/content'
 import { MuiRichTextRenderer } from '@bessemer/mui/component/MuiRichTextRenderer'
 import { MuiRichLabelRenderer } from '@bessemer/mui/component/MuiRichLabelRenderer'

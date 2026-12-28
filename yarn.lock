@@ -984,7 +984,11 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@bessemer/core@workspace:bessemer/core"
   dependencies:
-    "@bessemer/framework-next": "workspace:*"
+    "@bessemer/client": "workspace:*"
+    "@bessemer/cornerstone": "workspace:*"
+    "@bessemer/framework": "workspace:*"
+    "@bessemer/react": "workspace:*"
+    lru-cache: "npm:11.0.2"
   languageName: unknown
   linkType: soft
 
@@ -1016,6 +1020,7 @@ __metadata:
     "@bessemer/core": "workspace:*"
     "@bessemer/cornerstone": "workspace:*"
     "@bessemer/framework": "workspace:*"
+    "@bessemer/framework-next": "workspace:*"
     "@bessemer/mui": "workspace:*"
   languageName: unknown
   linkType: soft
@@ -1024,6 +1029,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@bessemer/framework-next@workspace:bessemer/framework-next"
   dependencies:
+    "@bessemer/client": "workspace:*"
+    "@bessemer/core": "workspace:*"
     "@bessemer/framework": "workspace:*"
     "@bessemer/react": "workspace:*"
     next: "npm:16.3.7"
@@ -1034,9 +1041,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@bessemer/framework@workspace:bessemer/framework"
   dependencies:
-    "@bessemer/client": "workspace:*"
     "@bessemer/cornerstone": "workspace:*"
-    lru-cache: "npm:11.0.2"
   languageName: unknown
   linkType: soft
 
@@ -1097,6 +1102,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@bessemer/redis@workspace:bessemer/redis"
   dependencies:
+    "@bessemer/core": "workspace:*"
     "@bessemer/framework": "workspace:*"
     ioredis: "npm:5.4.2"
   languageName: unknown

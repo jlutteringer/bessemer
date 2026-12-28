@@ -22,6 +22,10 @@
     "clean": "rm -rf dist && rm -rf .turbo"
   },
   "dependencies": {
-    "@bessemer/framework-next": "workspace:*"
+    "@bessemer/client": "workspace:*",
+    "@bessemer/cornerstone": "workspace:*",
+    "@bessemer/framework": "workspace:*",
+    "@bessemer/react": "workspace:*",
+    "lru-cache": "11.0.2"
   }
 }

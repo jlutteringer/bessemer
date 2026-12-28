@@ -1,6 +1,5 @@
 import { Reference } from '@bessemer/cornerstone/reference'
 import { WeakBrand } from '@bessemer/cornerstone/brand'
-import { AbstractApplicationContext } from '@bessemer/cornerstone/context'
 import { Arrays, Maps, Objects, Tags, Ulids } from '@bessemer/cornerstone'
 import { RichTextJson } from '@bessemer/cornerstone/rich-text'
 import { Tag } from '@bessemer/cornerstone/tag'
@@ -50,28 +49,21 @@ export namespace ContentDisplayTypes {
 export const TextContentType: ContentType<RichTextJson> = 'Text'
 export type TextContent = ContentData<typeof TextContentType>
 
-export interface ContentProvider<ContextType extends AbstractApplicationContext = AbstractApplicationContext> {
-  fetchContentByIds: (references: Array<ContentReference>, context: ContextType) => Promise<Array<ContentData>>
+export interface ContentProvider {
+  fetchContentByIds: (references: Array<ContentReference>) => Promise<Array<ContentData>>
 
-  fetchContentByKeys: (keys: Array<ContentKey>, tags: Array<Tag>, context: ContextType) => Promise<Array<ContentData>>
+  fetchContentByKeys: (keys: Array<ContentKey>, tags: Array<Tag>) => Promise<Array<ContentData>>
 
-  fetchContentBySectors: (sectors: Array<ContentSector>, tags: Array<Tag>, context: ContextType) => Promise<Array<ContentData>>
+  fetchContentBySectors: (sectors: Array<ContentSector>, tags: Array<Tag>) => Promise<Array<ContentData>>
 }
 
-export type ContentNormalizer<
-  ApplicationContext extends AbstractApplicationContext = AbstractApplicationContext,
-  Type extends ContentData = ContentData
-> = {
+export type ContentNormalizer<Type extends ContentData = ContentData> = {
   type: Type['type']
-  normalize: (data: Array<ContentData>, context: ApplicationContext) => Promise<Array<Type>>
+  normalize: (data: Array<ContentData>) => Promise<Array<Type>>
 }
 
 // TODO might be more efficient to put the normalizers in a map at some point
-export const normalizeContent = async <ApplicationContext extends AbstractApplicationContext>(
-  content: Array<ContentData>,
-  normalizers: Array<ContentNormalizer<ApplicationContext>>,
-  context: ApplicationContext
-): Promise<Array<ContentData>> => {
+export const normalizeContent = async (content: Array<ContentData>, normalizers: Array<ContentNormalizer>): Promise<Array<ContentData>> => {
   const groupedContent = Maps.groupBy(content, (it) => it.type)
   const normalizedGroupedContent = [...groupedContent.entries()].map(async ([type, values]) => {
     const normalizer = normalizers.find((it) => it.type === type)
@@ -79,7 +71,7 @@ export const normalizeContent = async <ApplicationContext extends AbstractApplic
       return values
     }
 
-    return await normalizer.normalize(values, context)
+    return await normalizer.normalize(values)
   })
 
   const normalizedContent = (await Promise.all(normalizedGroupedContent)).flatMap((it) => it)
@@ -106,16 +98,13 @@ export const staticData = <Type extends ContentType = ContentType, Data = Conten
   }
 }
 
-export const staticProvider = <ApplicationContext extends AbstractApplicationContext>(
-  content: Array<StaticContentData>,
-  normalizers?: Array<ContentNormalizer<ApplicationContext>>
-): ContentProvider<ApplicationContext> => {
+export const staticProvider = (content: Array<StaticContentData>, normalizers?: Array<ContentNormalizer>): ContentProvider => {
   return {
-    async fetchContentByIds(references: Array<ContentReference>, context: ApplicationContext): Promise<Array<ContentData>> {
+    async fetchContentByIds(references: Array<ContentReference>): Promise<Array<ContentData>> {
       const matchingContent = content.filter((it) => Arrays.contains(references, it.id))
-      return normalizeContent(matchingContent, normalizers ?? [], context)
+      return normalizeContent(matchingContent, normalizers ?? [])
     },
-    async fetchContentByKeys(keys: Array<ContentKey>, tags: Array<Tag>, context: ApplicationContext): Promise<Array<ContentData>> {
+    async fetchContentByKeys(keys: Array<ContentKey>, tags: Array<Tag>): Promise<Array<ContentData>> {
       const matchingContent = content.filter((it) => Arrays.contains(keys, it.key))
 
       const resolvedContent = [...Maps.groupBy(matchingContent, (it) => it.key).values()].map((it) => {
@@ -123,9 +112,9 @@ export const staticProvider = <ApplicationContext extends AbstractApplicationCon
         return Arrays.first(resolvedContent)!
       })
 
-      return normalizeContent(resolvedContent, normalizers ?? [], context)
+      return normalizeContent(resolvedContent, normalizers ?? [])
     },
-    async fetchContentBySectors(sectors: Array<ContentSector>, tags: Array<Tag>, context: ApplicationContext): Promise<Array<ContentData>> {
+    async fetchContentBySectors(sectors: Array<ContentSector>, tags: Array<Tag>): Promise<Array<ContentData>> {
       const matchingContent = content.filter((it) => Objects.isPresent(it.sector)).filter((it) => Arrays.contains(sectors, it.sector!))
 
       const resolvedContent = [...Maps.groupBy(matchingContent, (it) => it.key).values()].map((it) => {
@@ -133,7 +122,7 @@ export const staticProvider = <ApplicationContext extends AbstractApplicationCon
         return Arrays.first(resolvedContent)!
       })
 
-      return normalizeContent(resolvedContent, normalizers ?? [], context)
+      return normalizeContent(resolvedContent, normalizers ?? [])
     },
   }
 }

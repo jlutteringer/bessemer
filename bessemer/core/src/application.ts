@@ -1,52 +1,22 @@
-import { CodexOptions, CodexRuntime } from '@bessemer/core/codex'
-import { InternationalizationOptions } from '@bessemer/core/internationalization'
-import { BessemerModule, ClientContextType } from '@bessemer/framework'
-import { Arrays, Tiptap } from '@bessemer/cornerstone'
-import { TiptapExtension } from '@bessemer/cornerstone/tiptap'
-import {
-  BessemerNextApplicationContext,
-  BessemerNextApplicationModule,
-  BessemerNextClientContext,
-  BessemerNextOptions,
-} from '@bessemer/framework-next/application'
+import { BessemerApplicationContext, BessemerModule, BessemerOptions } from '@bessemer/core/types'
 import { DEPRECATEDDeepPartial } from '@bessemer/cornerstone/types'
+import * as Environments from '@bessemer/core/environment'
 
-export type CoreOptions = BessemerNextOptions & {
-  codex?: CodexOptions
-  tiptapExtensions?: Array<TiptapExtension>
+export type CoreOptions = BessemerOptions
 
-  public?: {
-    internationalization?: InternationalizationOptions
-  }
-}
-
-export type CoreApplicationContext = BessemerNextApplicationContext & {
-  codex?: CodexOptions
-  tiptapExtensions: Array<TiptapExtension>
-
-  client: {
-    internationalization?: InternationalizationOptions
-    runtime: {
-      codex: CodexRuntime
-    }
-  }
-}
-
-export type CoreClientContext = BessemerNextClientContext &
-  ClientContextType<CoreApplicationContext> & {
-    pathname: string
-  }
+export type CoreApplicationContext = BessemerApplicationContext
 
 export const CoreApplicationModule: BessemerModule<CoreApplicationContext, CoreOptions> = {
-  configure: async (options) => {
+  tags: async (tags) => {
+    return [Environments.getEnvironmentTag(), ...tags]
+  },
+  configure: async () => {
     const application: DEPRECATEDDeepPartial<CoreApplicationContext> = {
-      codex: options.codex && {
-        provider: options.codex.provider,
+      client: {
+        correlationId: 'asdf',
       },
-      tiptapExtensions: Arrays.appendAll(Tiptap.DefaultExtensions, options.tiptapExtensions ?? []),
     }
 
     return application
   },
-  dependencies: [BessemerNextApplicationModule],
 }

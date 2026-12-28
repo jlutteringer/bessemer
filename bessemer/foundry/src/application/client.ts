@@ -1,8 +1,7 @@
-import { BessemerClientModule } from '@bessemer/framework'
-import { CoreClientModule } from '@bessemer/core/application/client'
+import { BessemerClientModule } from '@bessemer/core'
+import { BessemerNextClientModule } from '@bessemer/framework-next/application/client'
 import { FoundryApplicationContext, FoundryClientContext } from '@bessemer/foundry/application'
 
 export const FoundryClientModule: BessemerClientModule<FoundryApplicationContext, FoundryClientContext> = {
-  useTags: CoreClientModule.useTags,
-  useInitializeClient: CoreClientModule.useInitializeClient,
+  useInitializeClient: BessemerNextClientModule.useInitializeClient,
 }

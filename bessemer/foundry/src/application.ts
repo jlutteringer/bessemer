@@ -1,12 +1,17 @@
-import { CoreApplicationContext, CoreApplicationModule, CoreClientContext, CoreOptions } from '@bessemer/core/application'
-import { BessemerModule } from '@bessemer/framework'
+import {
+  BessemerNextApplicationContext,
+  BessemerNextApplicationModule,
+  BessemerNextClientContext,
+  BessemerNextOptions,
+} from '@bessemer/framework-next/application'
+import { BessemerModule } from '@bessemer/core'
 
-export type FoundryOptions = CoreOptions
+export type FoundryOptions = BessemerNextOptions
 
-export type FoundryApplicationContext = CoreApplicationContext
+export type FoundryApplicationContext = BessemerNextApplicationContext
 
-export type FoundryClientContext = CoreClientContext
+export type FoundryClientContext = BessemerNextClientContext
 
 export const FoundryApplicationModule: BessemerModule<FoundryApplicationContext, FoundryOptions> = {
-  dependencies: [CoreApplicationModule],
+  dependencies: [BessemerNextApplicationModule],
 }

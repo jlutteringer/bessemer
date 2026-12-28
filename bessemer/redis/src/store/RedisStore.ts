@@ -1,9 +1,7 @@
 import { RemoteStore } from '@bessemer/cornerstone/store'
-import { GlobalContextType } from '@bessemer/framework'
-import { RedisApplicationContext } from '@bessemer/redis/application'
 import { ResourceKey } from '@bessemer/cornerstone/resource-key'
 import { Duration } from '@bessemer/cornerstone/temporal/duration'
-import { Redis } from '@bessemer/redis'
+import { RedisClient } from '@bessemer/redis/redis'
 import { Durations, Objects } from '@bessemer/cornerstone'
 
 export type RedisStoreProps = {
@@ -12,11 +10,10 @@ export type RedisStoreProps = {
 }
 
 export class RedisStore<T> implements RemoteStore<T> {
-  constructor(private readonly props: RedisStoreProps, private readonly context: GlobalContextType<RedisApplicationContext>) {}
+  constructor(private readonly client: RedisClient, private readonly props: RedisStoreProps) {}
 
   fetchValue = async (): Promise<T | undefined> => {
-    const client = Redis.getClient(this.context.global.redis)
-    const redisResult = await client.get(this.props.key)
+    const redisResult = await this.client.get(this.props.key)
     if (Objects.isNil(redisResult)) {
       return undefined
     }
@@ -26,10 +23,8 @@ export class RedisStore<T> implements RemoteStore<T> {
   }
 
   writeValue = async (value: T | undefined): Promise<void> => {
-    const client = Redis.getClient(this.context.global.redis)
-
     if (Objects.isUndefined(value)) {
-      await client.del(this.props.key)
+      await this.client.del(this.props.key)
     } else {
       const entry: RedisStoreEntry<T> = {
         value,
@@ -38,9 +33,9 @@ export class RedisStore<T> implements RemoteStore<T> {
       const entryString = JSON.stringify(entry)
 
       if (Objects.isNil(this.props.timeToLive)) {
-        await client.set(this.props.key, entryString)
+        await this.client.set(this.props.key, entryString)
       } else {
-        await client.set(this.props.key, entryString, 'PX', Durations.toMilliseconds(this.props.timeToLive))
+        await this.client.set(this.props.key, entryString, 'PX', Durations.toMilliseconds(this.props.timeToLive))
       }
     }
   }

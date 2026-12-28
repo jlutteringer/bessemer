@@ -1,3 +1,5 @@
 import * as Redis from '@bessemer/redis/redis'
 
-export { Redis }
+import { redisLayer } from '@bessemer/redis/layer'
+
+export { Redis, redisLayer }

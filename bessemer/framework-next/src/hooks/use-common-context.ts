@@ -1,4 +1,4 @@
-import { BessemerApplicationContext, ClientContextType } from '@bessemer/framework'
+import { BessemerApplicationContext, ClientContextType } from '@bessemer/core'
 import { RscRuntimes } from '@bessemer/react'
 import { use } from 'react'
 import { useBessemerClientContext } from '@bessemer/framework-next/hooks/use-client-context'

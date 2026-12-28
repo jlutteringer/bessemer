@@ -1,1 +1,1 @@
-export * from '@bessemer/core/api/codex/sector/[sectorKey]/route'
+export * from '@bessemer/framework-next/api/codex/sector/[sectorKey]/route'

@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { BessemerApplicationContext } from '@bessemer/framework'
+import { Services } from '@bessemer/framework'
+import { BessemerApplicationContext } from '@bessemer/core'
 import { Throwable } from '@bessemer/cornerstone/types'
 import { Tags } from '@bessemer/cornerstone'
-import { ApplicationRuntime, ApplicationRuntimeTag } from '@bessemer/framework/runtime'
+import { ApplicationRuntime, ApplicationRuntimeTag } from '@bessemer/core/runtime'
 import { BessemerNext } from '@bessemer/framework-next'
 import { BessemerNextApplicationContext } from '@bessemer/framework-next/application'
 import { UnknownRecord } from 'type-fest'
@@ -25,6 +26,8 @@ export type RouteErrorHandler<ApplicationContext extends BessemerApplicationCont
   nextContext: { params: Promise<UnknownRecord> }
 ) => Promise<NextResponse>
 
+export const RouteErrorHandler = Services.define<RouteErrorHandler<any>>()('RouteErrorHandler')
+
 export const DefaultRouteErrorHandler: RouteErrorHandler = (error: Throwable) => {
   throw error
 }
@@ -38,7 +41,7 @@ export const route = <ApplicationContext extends BessemerNextApplicationContext,
     try {
       return await handler(context, request, nextContext)
     } catch (e: any) {
-      return await context.route.errorHandler(e, context, request, nextContext)
+      return await RouteErrorHandler.get()(e, context, request, nextContext)
     }
   }
 }

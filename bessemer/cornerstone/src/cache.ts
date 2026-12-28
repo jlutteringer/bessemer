@@ -2,7 +2,6 @@ import { AbstractLocalKeyValueStore, AbstractRemoteKeyValueStore, LocalKeyValueS
 import { Duration } from '@bessemer/cornerstone/temporal/duration'
 import * as Durations from '@bessemer/cornerstone/temporal/duration'
 import { ResourceKey, ResourceNamespace } from '@bessemer/cornerstone/resource-key'
-import { AbstractApplicationContext } from '@bessemer/cornerstone/context'
 import { WeakBrand } from '@bessemer/cornerstone/brand'
 import { RecordEntry } from '@bessemer/cornerstone/entry'
 import { GlobPattern } from '@bessemer/cornerstone/glob'
@@ -237,7 +236,7 @@ export type CacheConfiguration = CacheConfigurationSection & {
   local: CacheConfigurationSection
 }
 
-export type CacheProviderRegistry<ContextType extends AbstractApplicationContext> = {
+export type CacheProviderRegistry = {
   type: CacheProviderType
-  construct: <T>(props: CacheProps, context: ContextType) => CacheProvider<T>
+  construct: <T>(props: CacheProps) => CacheProvider<T>
 }
