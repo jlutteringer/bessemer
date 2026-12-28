@@ -1,17 +1,5 @@
 import { CharacterRecord } from '@simulacrum/common/engine/character/character'
 import { ProgressionTables } from '@simulacrum/common/engine/engine'
-import { ApplicationContext } from '@simulacrum/application'
-
-// TODO
-export const buildTestContext = (): ApplicationContext => {
-  return {
-    serverOnlyTest: () => 'asdasd',
-    client: {
-      correlationId: '123',
-      tags: [],
-    },
-  }
-}
 
 export const CommonerLevel1: CharacterRecord = {
   name: 'Bob the Commoner',
