@@ -1,5 +1,5 @@
 import { ContentData, ContentDataSchema, ContentKey, ContentSector, ContentType } from '@bessemer/cornerstone/content'
-import { CodexClientContext, FetchContentOptions } from '@bessemer/client/codex/types'
+import { FetchContentOptions } from '@bessemer/client/codex/types'
 import { Zotch } from '@bessemer/zotch'
 import { Results, Urls } from '@bessemer/cornerstone'
 import Zod from 'zod'
@@ -27,7 +27,6 @@ const client = Zotch.client(CodexApi, { baseUrl: '/api' })
 // FUTURE fully implement me
 export const fetchContentByKey = async <Type extends ContentType>(
   key: ContentKey,
-  context: CodexClientContext,
   options?: FetchContentOptions<Type>
 ): Promise<ContentData<Type> | null> => {
   const result = await client.fetchContentByKey({ params: { key } })
@@ -67,7 +66,6 @@ export const fetchContentByKey = async <Type extends ContentType>(
 
 export const fetchContentBySector = async <Type extends ContentType>(
   sector: ContentSector,
-  context: CodexClientContext,
   options?: FetchContentOptions<Type>
 ): Promise<Array<ContentData<Type>>> => {
   const response = await fetch(

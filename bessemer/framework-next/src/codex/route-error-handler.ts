@@ -16,7 +16,7 @@ export const codexRouteErrorHandler =
 
     let errorEvent = ErrorEvents.fromThrowable(error)
     const cause = errorEvent.causes[0]!
-    const content = await Codex.fetchTextByKey(`${ErrorEvents.Namespace}.${cause.code}` as ContentKey, context)
+    const content = await Codex.fetchTextByKey(`${ErrorEvents.Namespace}.${cause.code}` as ContentKey, { tags: context.client.tags })
 
     if (Objects.isPresent(content)) {
       // FUTURE how do we establish common property context for placeholder resolution?

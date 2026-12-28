@@ -12,7 +12,7 @@ export const GET = Routes.route(
     const url = Urls.from(request.url)
     const type = Urls.getParameter(url, 'type')
     const tags = Urls.getJsonParameter<Array<Tag>>(url, 'tags')
-    const content = await Codex.fetchContentByKey(contentKey, context, { type, tags })
+    const content = await Codex.fetchContentByKey(contentKey, { type, tags: [...context.client.tags, ...(tags ?? [])] })
 
     if (Objects.isNil(content)) {
       return NextResponse.json({ error: `Content Item: [${contentKey}] Not Found` }, { status: 404 })

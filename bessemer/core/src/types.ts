@@ -7,7 +7,6 @@ export type BessemerOptions = {
 
 // Request scoped, application-wide configuration belongs in services
 export type BessemerApplicationContext = {
-  id: string
   client: {
     correlationId: string
     tags: Array<Tag>

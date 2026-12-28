@@ -1,4 +1,4 @@
-import { Arrays, Assertions, Async, Entries, Maps, Objects, ResourceKeys } from '@bessemer/cornerstone'
+import { Arrays, Assertions, Async, Entries, Hashes, Maps, Objects, ResourceKeys, Tags } from '@bessemer/cornerstone'
 import { ReactNode } from 'react'
 import {
   ContentData,
@@ -12,11 +12,8 @@ import {
 } from '@bessemer/cornerstone/content'
 import { Tag } from '@bessemer/cornerstone/tag'
 import { Services } from '@bessemer/framework'
-import * as Contexts from '@bessemer/core/context'
-import { BessemerApplicationContext } from '@bessemer/core/types'
 import * as Caches from '@bessemer/core/cache'
-import { RecordEntry } from '@bessemer/cornerstone/entry'
-import { NamespacedKey } from '@bessemer/cornerstone/resource-key'
+import { NamespacedKey, ResourceNamespace } from '@bessemer/cornerstone/resource-key'
 
 export const CodexProvider = Services.define<ContentProvider>()('CodexProvider')
 
@@ -42,106 +39,93 @@ export const fetchTextById = async (reference: ContentReference): Promise<TextCo
   return content[0] as TextContent
 }
 
-export const fetchTextByKey = async (key: ContentKey, context: BessemerApplicationContext, tags: Array<Tag> = []): Promise<TextContent | null> =>
-  fetchContentByKey(key, context, { type: TextContentType, tags: tags })
-
-export const fetchTextByKeys = async (
-  keys: Array<ContentKey>,
-  context: BessemerApplicationContext,
-  tags: Array<Tag> = []
-): Promise<Array<TextContent>> => fetchContentByKeys(keys, context, { type: TextContentType, tags: tags })
-
 export type FetchContentOptions<Type extends ContentType> = { type?: Type; tags?: Array<Tag> }
+
+export const fetchTextByKey = async (key: ContentKey, options?: { tags?: Array<Tag> }): Promise<TextContent | null> =>
+  fetchContentByKey(key, { ...options, type: TextContentType })
+
+export const fetchTextByKeys = async (keys: Array<ContentKey>, options?: { tags?: Array<Tag> }): Promise<Array<TextContent>> =>
+  fetchContentByKeys(keys, { ...options, type: TextContentType })
 
 export const fetchContentByKey = async <Type extends ContentType>(
   key: ContentKey,
-  context: BessemerApplicationContext,
   options?: FetchContentOptions<Type>
 ): Promise<ContentData<Type> | null> => {
-  return Arrays.first(await fetchContentByKeys([key], context, options)) ?? null
+  return Arrays.first(await fetchContentByKeys([key], options)) ?? null
 }
 
-const IndividualContentCacheKey = 'Codex.fetchContentByKeys'
+const KeyCacheName = 'Codex.fetchContentByKeys'
+const SectorCacheName = 'Codex.fetchContentBySectors'
 
-// FUTURE lots of code duplication
+const getNamespace = async (tags: Array<Tag>): Promise<ResourceNamespace> => {
+  const sortedTags = Arrays.sortWith(tags, Tags.CompareBy).map((it) => [it.type, it.value])
+  return ResourceKeys.createNamespace(await Hashes.secureHash(JSON.stringify(sortedTags)))
+}
+
+const assertType = <Type extends ContentType>(content: Array<ContentData>, type: Type | undefined): Array<ContentData<Type>> => {
+  if (Objects.isPresent(type)) {
+    const illegalContent = content.find((it) => it.type !== type)
+    Assertions.assertNil(
+      illegalContent,
+      () => `ContentData: [${illegalContent?.key}] with type: [${illegalContent?.type}] did not match requested ContentType: ${type}`
+    )
+  }
+
+  return content as Array<ContentData<Type>>
+}
+
 export const fetchContentByKeys = async <Type extends ContentType>(
   keys: Array<ContentKey>,
-  context: BessemerApplicationContext,
   options?: FetchContentOptions<Type>
 ): Promise<Array<ContentData<Type>>> => {
-  const cache = Caches.getCache<ContentData<Type>>('Codex.fetchContentByKeys')
-  const namespace = Contexts.getNamespace(context)
-  const namespacedKeys = ResourceKeys.namespaceKeys(keys, namespace)
+  const tags = options?.tags ?? []
+  const namespace = await getNamespace(tags)
 
-  const results = await cache.fetchValues(namespacedKeys, async (keys) => {
-    keys = keys.map((it) => ResourceKeys.getKey(it as NamespacedKey))
+  const results = await Caches.getCache<ContentData>(KeyCacheName).fetchValues(ResourceKeys.namespaceKeys(keys, namespace), async (keys) => {
+    const content = await CodexProvider.get().fetchContentByKeys(
+      keys.map((it) => ResourceKeys.getKey(it as NamespacedKey)),
+      tags
+    )
 
-    const tags = Arrays.appendAll(Contexts.getTags(context), options?.tags ?? [])
-    const content = await CodexProvider.get().fetchContentByKeys(keys, tags)
-
-    if (Objects.isPresent(options?.type)) {
-      const illegalContent = content.find((it) => it.type !== options?.type)
-      Assertions.assertNil(
-        illegalContent,
-        () => `ContentData: [${illegalContent?.key}] with type: [${illegalContent?.type}] did not match requested ContentType: ${options?.type}`
-      )
-    }
-
-    const entries: Array<RecordEntry<ContentData<Type>>> = content.map((it) => {
-      return [it.key, it as ContentData<Type>]
-    })
-
-    return entries
+    return content.map((it) => Entries.of(ResourceKeys.namespaceKey(it.key, namespace), it))
   })
 
-  return Entries.values(results)
+  return assertType(Entries.values(results), options?.type)
 }
 
 export const fetchContentBySector = async <Type extends ContentType>(
   sector: ContentSector,
-  context: BessemerApplicationContext,
   options?: FetchContentOptions<Type>
 ): Promise<Array<ContentData<Type>>> => {
-  return await fetchContentBySectors([sector], context, options)
+  return await fetchContentBySectors([sector], options)
 }
 
 export const fetchContentBySectors = async <Type extends ContentType>(
   sectors: Array<ContentSector>,
-  context: BessemerApplicationContext,
   options?: FetchContentOptions<Type>
 ): Promise<Array<ContentData<Type>>> => {
-  const cache = Caches.getCache<Array<ContentData<Type>>>('Codex.fetchContentBySectors')
-  const namespace = Contexts.getNamespace(context)
-  const keys = ResourceKeys.namespaceKeys(sectors, namespace)
+  const tags = options?.tags ?? []
+  const namespace = await getNamespace(tags)
 
-  const results = await cache.fetchValues(keys, async (sectors) => {
-    sectors = sectors.map((it) => ResourceKeys.getKey(it as NamespacedKey))
-
-    const tags = Arrays.appendAll(Contexts.getTags(context), options?.tags ?? [])
-    const genericContent = await CodexProvider.get().fetchContentBySectors(sectors, tags)
-
-    if (Objects.isPresent(options?.type)) {
-      const illegalContent = genericContent.find((it) => it.type !== options?.type)
-      Assertions.assertNil(
-        illegalContent,
-        () => `ContentData: [${illegalContent?.key}] with type: [${illegalContent?.type}] did not match requested ContentType: ${options?.type}`
+  const results = await Caches.getCache<Array<ContentData>>(SectorCacheName).fetchValues(
+    ResourceKeys.namespaceKeys(sectors, namespace),
+    async (sectors) => {
+      const content = await CodexProvider.get().fetchContentBySectors(
+        sectors.map((it) => ResourceKeys.getKey(it as NamespacedKey)),
+        tags
       )
-    }
 
-    const content = genericContent as Array<ContentData<Type>>
-
-    Async.execute(async () => {
-      const entries: Array<RecordEntry<ContentData<Type>>> = content.map((it) => {
-        return [ResourceKeys.namespaceKey(it.key, namespace), it]
+      Async.execute(async () => {
+        const entries = content.map((it) => Entries.of(ResourceKeys.namespaceKey(it.key, namespace), it))
+        await Caches.getCache<ContentData>(KeyCacheName).writeValues(entries)
       })
 
-      await Caches.getCache<ContentData<Type>>(IndividualContentCacheKey).writeValues(entries)
-    })
+      // FUTURE this is wrong
+      return [...Maps.groupBy(content, (it) => it.sector ?? '').entries()].map(([sector, content]) =>
+        Entries.of(ResourceKeys.namespaceKey(sector, namespace), content)
+      )
+    }
+  )
 
-    // FUTURE this is wrong
-    const entries: Array<RecordEntry<Array<ContentData<Type>>>> = [...Maps.groupBy(content, (it) => it.sector ?? '').entries()]
-    return entries
-  })
-
-  return Arrays.flatten(Entries.values(results))
+  return assertType(Arrays.flatten(Entries.values(results)), options?.type)
 }

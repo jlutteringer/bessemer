@@ -16,7 +16,6 @@ export const fromHtml = (html: HtmlString, extensions: Array<TiptapExtension> = 
   return generateJSON(html, extensions) as RichText
 }
 
-// Building a MarkdownManager is far more expensive than parsing with one, so each set of extensions shares a single manager
 const markdownManagers = new WeakMap<Array<TiptapExtension>, MarkdownManager>()
 
 const getMarkdownManager = (extensions: Array<TiptapExtension>): MarkdownManager => {
@@ -39,7 +38,6 @@ export const toHtml = (text: RichText, extensions: Array<TiptapExtension> = Defa
   return isSingleParagraph ? Strings.removeEnd(Strings.removeStart(html, '<p>'), '</p>') : html
 }
 
-// Replaces placeholders in text only, so values are escaped along with the rest of the text when it is rendered
 export const replacePlaceholders = (text: RichText, parameters: UnknownRecord): RichText => {
   return {
     ...text,

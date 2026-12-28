@@ -12,7 +12,7 @@ export const GET = Routes.route(
     const url = Urls.from(request.url)
     const type = Urls.getParameter(url, 'type')
     const tags = Urls.getJsonParameter<Array<Tag>>(url, 'tags')
-    const content = await Codex.fetchContentBySector(sectorKey, context, { type, tags })
+    const content = await Codex.fetchContentBySector(sectorKey, { type, tags: [...context.client.tags, ...(tags ?? [])] })
 
     return NextResponse.json(content)
   }

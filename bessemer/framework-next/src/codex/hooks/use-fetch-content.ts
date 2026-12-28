@@ -1,5 +1,5 @@
 import { ContentData, ContentKey, ContentSector, ContentType } from '@bessemer/cornerstone/content'
-import { BessemerNextApplicationContext, BessemerNextClientContext } from '@bessemer/framework-next/application'
+import { BessemerNextApplicationContext } from '@bessemer/framework-next/application'
 import { Codex } from '@bessemer/core'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { RscRuntimes } from '@bessemer/react'
@@ -8,7 +8,6 @@ import { useAsync } from '@bessemer/react/hook/use-async'
 import { BessemerNext } from '@bessemer/framework-next'
 import { AsyncValues, Objects } from '@bessemer/cornerstone'
 import { CodexClient } from '@bessemer/client'
-import { useBessemerClientContext } from '@bessemer/framework-next/hooks/use-client-context'
 import { AsyncValue } from '@bessemer/cornerstone/async-value'
 
 // FUTURE lots of type coercion in here...
@@ -20,9 +19,10 @@ export const useFetchContent = <Type extends ContentType>(
   if (RscRuntimes.isServer) {
     return useAsync(async () => {
       const application = await BessemerNext.getApplication<BessemerNextApplicationContext>()
+      const serverOptions = { ...options, tags: [...application.client.tags, ...(options?.tags ?? [])] }
 
       if (Objects.isPresent(sector)) {
-        const content = await Codex.fetchContentBySector(sector, application, options)
+        const content = await Codex.fetchContentBySector(sector, serverOptions)
         const targetContent = content.find((it) => it.key === key)
 
         if (Objects.isPresent(targetContent)) {
@@ -30,12 +30,10 @@ export const useFetchContent = <Type extends ContentType>(
         }
       }
 
-      const content = await Codex.fetchContentByKey(key, application, options)
-      return content
+      return await Codex.fetchContentByKey(key, serverOptions)
     })
   }
 
-  const context = useBessemerClientContext<BessemerNextClientContext>()
   const queryClient = useQueryClient()
   const contentItemQueryKey = ['useFetchContentByKey', key, sector]
 
@@ -46,7 +44,7 @@ export const useFetchContent = <Type extends ContentType>(
         return []
       }
 
-      const content = await CodexClient.fetchContentBySector(sector, context, options)
+      const content = await CodexClient.fetchContentBySector(sector, options)
       content.forEach((it) => {
         queryClient.setQueryData(contentItemQueryKey, it)
       })
@@ -66,7 +64,7 @@ export const useFetchContent = <Type extends ContentType>(
         return null
       }
 
-      return (await CodexClient.fetchContentByKey(key, context, options)) ?? null
+      return (await CodexClient.fetchContentByKey(key, options)) ?? null
     },
     enabled: !targetContentResult.isLoading,
   })

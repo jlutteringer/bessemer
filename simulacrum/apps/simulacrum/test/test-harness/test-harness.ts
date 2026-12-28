@@ -5,7 +5,6 @@ import { ApplicationContext } from '@simulacrum/application'
 // TODO
 export const buildTestContext = (): ApplicationContext => {
   return {
-    id: '',
     serverOnlyTest: () => 'asdasd',
     client: {
       correlationId: '123',

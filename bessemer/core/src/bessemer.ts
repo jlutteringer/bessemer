@@ -1,6 +1,6 @@
 import { BessemerApplicationContext, BessemerModule, BessemerOptions, ClientContextType } from '@bessemer/core/types'
 import { PropertyRecord } from '@bessemer/cornerstone/property'
-import { Assertions, Hashes, Loggers, Objects, Properties } from '@bessemer/cornerstone'
+import { Assertions, Loggers, Objects, Properties } from '@bessemer/cornerstone'
 import { RscRuntimes } from '@bessemer/react'
 import { createGlobalVariable } from '@bessemer/cornerstone/global-variable'
 import { Tag } from '@bessemer/cornerstone/tag'
@@ -57,7 +57,6 @@ export const initialize = async <ApplicationContext extends BessemerApplicationC
     return Objects.deepMerge(awaitedContext, partialContext)
   }, Promise.resolve({} as ApplicationContext))
 
-  context.id = await Hashes.insecureHash(JSON.stringify(options))
   context.client.tags = tags
 
   // FUTURE validate that context is complete
