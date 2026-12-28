@@ -101,7 +101,8 @@ export const isErrorEvent = (value: unknown): value is ErrorEvent => {
 }
 
 export const isErrorEventException = (value: unknown): value is ErrorEventException => {
-  return value instanceof ErrorEventException
+  // Not instanceof ErrorEventException, bundlers can load this module more than once and each copy has its own class
+  return value instanceof Error && isErrorEvent((value as ErrorEventException).errorEvent)
 }
 
 export function withPropagation<ReturnType>(runnable: () => ReturnType, attributes: LazyValue<Dictionary<unknown>>): ReturnType

@@ -5,6 +5,7 @@ import { TableKit } from '@tiptap/extension-table'
 import { generateHTML, generateJSON } from '@tiptap/html'
 import { MarkdownManager } from '@tiptap/markdown'
 import { Objects, Strings } from '@bessemer/cornerstone'
+import { UnknownRecord } from 'type-fest'
 
 export type TiptapExtension = Extension
 
@@ -40,4 +41,13 @@ export const jsonToString = (text: RichTextJson, extensions: Array<TiptapExtensi
   html = Strings.removeStart(html, '<p>')
   html = Strings.removeEnd(html, '</p>')
   return html
+}
+
+// Replaces placeholders in text only, so values are escaped along with the rest of the text when it is rendered
+export const replacePlaceholders = (text: RichTextJson, parameters: UnknownRecord): RichTextJson => {
+  return {
+    ...text,
+    ...(Objects.isPresent(text.text) && { text: Strings.replacePlaceholders(text.text, parameters) }),
+    ...(Objects.isPresent(text.content) && { content: text.content.map((it) => replacePlaceholders(it, parameters)) }),
+  }
 }
