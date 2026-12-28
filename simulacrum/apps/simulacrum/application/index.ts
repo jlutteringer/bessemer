@@ -1,10 +1,15 @@
-import { Objects, Tags, Urls } from '@bessemer/cornerstone'
+import { Loggers, Objects, Tags, Urls } from '@bessemer/cornerstone'
+import { LogLevel } from '@bessemer/cornerstone/logger'
+import { PinoLogger } from '@bessemer/logger-pino'
+import { pino } from 'pino'
 import { serverOnlyTest } from '@simulacrum/application/server-only-test'
 import { BessemerModule, ClientContextType } from '@bessemer/framework'
 import { headers } from 'next/headers'
 import { FoundryApplicationContext, FoundryApplicationModule, FoundryClientContext, FoundryOptions } from '@bessemer/foundry/application'
 import { RedisApplicationContext, RedisApplicationModule, RedisOptions } from '@bessemer/redis/application'
 import { DEPRECATEDDeepPartial } from '@bessemer/cornerstone/types'
+
+Loggers.initialize(new PinoLogger(pino({ level: LogLevel.Trace })))
 
 export type ApplicationOptions = FoundryOptions &
   RedisOptions & {

@@ -5,7 +5,6 @@ import * as Contexts from '@bessemer/framework/context'
 import * as AdvisoryLocks from '@bessemer/framework/advisory-lock'
 import { AdvisoryLockProvider } from '@bessemer/framework/advisory-lock'
 import { PropertyRecord } from '@bessemer/cornerstone/property'
-import { LoggerOptions } from '@bessemer/cornerstone/logger'
 import { AbstractApplicationContext } from '@bessemer/cornerstone/context'
 import { Tag } from '@bessemer/cornerstone/tag'
 import { CacheConfiguration } from '@bessemer/cornerstone/cache'
@@ -17,7 +16,6 @@ import { Ulid } from '@bessemer/cornerstone/uuid/ulid'
 export { Bessemer, Environments, Contexts, AdvisoryLocks, Caches }
 
 export type BessemerOptions = {
-  logger?: LoggerOptions
   cache?: CacheConfiguration
   public?: {}
 }

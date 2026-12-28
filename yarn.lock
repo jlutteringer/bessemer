@@ -1040,7 +1040,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@bessemer/logger-pino@workspace:bessemer/logger-pino":
+"@bessemer/logger-pino@workspace:*, @bessemer/logger-pino@workspace:bessemer/logger-pino":
   version: 0.0.0-use.local
   resolution: "@bessemer/logger-pino@workspace:bessemer/logger-pino"
   dependencies:
@@ -2756,6 +2756,7 @@ __metadata:
   resolution: "@simulacrum/api@workspace:simulacrum/apps/api"
   dependencies:
     "@bessemer/cornerstone": "workspace:*"
+    "@bessemer/logger-pino": "workspace:*"
     "@prisma/adapter-pg": "npm:7.10.1"
     "@prisma/client": "npm:7.10.1"
     "@simulacrum/common": "workspace:*"
@@ -9620,6 +9621,7 @@ __metadata:
   dependencies:
     "@aws-amplify/adapter-nextjs": "npm:1.8.1"
     "@bessemer/foundry": "workspace:*"
+    "@bessemer/logger-pino": "workspace:*"
     "@bessemer/redis": "workspace:*"
     "@simulacrum/common": "workspace:*"
     "@simulacrum/ruleset": "workspace:*"
@@ -9630,6 +9632,7 @@ __metadata:
     aws-amplify: "npm:6.22.2"
     minisearch: "npm:7.2.0"
     next: "npm:16.3.7"
+    pino: "npm:10.4.0"
     react: "npm:19.3.0"
     react-dom: "npm:19.3.0"
     type-fest: "npm:4.32.0"

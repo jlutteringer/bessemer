@@ -16,6 +16,8 @@
       "@bessemer/core/*": ["../../../bessemer/core/src/*"],
       "@bessemer/foundry": ["../../../bessemer/foundry/src"],
       "@bessemer/foundry/*": ["../../../bessemer/foundry/src/*"],
+      "@bessemer/logger-pino": ["../../../bessemer/logger-pino/src"],
+      "@bessemer/logger-pino/*": ["../../../bessemer/logger-pino/src/*"],
       "@bessemer/redis": ["../../../bessemer/redis/src"],
       "@bessemer/redis/*": ["../../../bessemer/redis/src/*"],
       "@bessemer/contentful": ["../../../bessemer/contentful/src"],

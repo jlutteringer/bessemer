@@ -14,6 +14,7 @@
   "dependencies": {
     "@aws-amplify/adapter-nextjs": "1.8.1",
     "@bessemer/foundry": "workspace:*",
+    "@bessemer/logger-pino": "workspace:*",
     "@bessemer/redis": "workspace:*",
     "@simulacrum/common": "workspace:*",
     "@simulacrum/ruleset": "workspace:*",
@@ -24,6 +25,7 @@
     "aws-amplify": "6.22.2",
     "minisearch": "7.2.0",
     "next": "16.3.7",
+    "pino": "10.4.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "type-fest": "4.32.0"

@@ -3,7 +3,7 @@ import { ConsoleLogger, LogLevel, LogPayload } from '@bessemer/cornerstone/logge
 
 const capture = (isLevelEnabled: (level: LogLevel) => boolean = () => true) => {
   const payloads: Array<LogPayload> = []
-  Loggers.initialize({ impl: { isLevelEnabled, log: (payload) => payloads.push(payload) } })
+  Loggers.initialize({ isLevelEnabled, log: (payload) => payloads.push(payload) })
   return payloads
 }
 

@@ -1,5 +1,5 @@
 import { BessemerApplicationContext, BessemerModule, BessemerOptions, Caches, Environments } from '@bessemer/framework'
-import { Loggers, Ulids } from '@bessemer/cornerstone'
+import { Ulids } from '@bessemer/cornerstone'
 import { LocalAdvisoryLockProvider } from '@bessemer/framework/advisory-lock/LocalAdvisoryLockProvider'
 import { DEPRECATEDDeepPartial } from '@bessemer/cornerstone/types'
 
@@ -18,8 +18,6 @@ export const BaseApplicationModule: BessemerModule<BessemerApplicationContext, B
       }
     },
     initialize: (options, context) => {
-      Loggers.initialize(options.logger)
-
       context.global.cache.manager.initialize(context)
     },
   },

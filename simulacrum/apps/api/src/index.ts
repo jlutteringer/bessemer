@@ -1,9 +1,12 @@
+import { Loggers } from '@bessemer/cornerstone'
 import { Config } from '@simulacrum/api/config'
 import { prisma } from '@simulacrum/api/db'
 import { createApp } from '@simulacrum/api/app'
 
+const logger = Loggers.logger('Server')
+
 const server = createApp().listen(Config.PORT, () => {
-  console.log(`Simulacrum API listening on http://localhost:${Config.PORT}`)
+  logger.info(() => `Simulacrum API listening on http://localhost:${Config.PORT}`)
 })
 
 const shutdown = () => {

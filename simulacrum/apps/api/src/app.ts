@@ -1,14 +1,20 @@
 import express, { type ErrorRequestHandler } from 'express'
 import compression from 'compression'
 import cors from 'cors'
+import { Loggers } from '@bessemer/cornerstone'
+import { PinoLogger } from '@bessemer/logger-pino'
 import { prisma } from '@simulacrum/api/db'
 import { UserRouter } from '@simulacrum/api/user/user-router'
 import { RulesetRouter } from '@simulacrum/api/ruleset/ruleset-router'
 import { CharacterRouter } from '@simulacrum/api/character/character-router'
 import { CampaignRouter } from '@simulacrum/api/campaign/campaign-router'
 
-const errorHandler: ErrorRequestHandler = (error, _request, response, _next) => {
-  console.error(error)
+Loggers.initialize(new PinoLogger())
+
+const logger = Loggers.logger('Api')
+
+const errorHandler: ErrorRequestHandler = (error, request, response, _next) => {
+  logger.error(() => `Handling error at endpoint: ${request.method} ${request.path}`, { error })
   response.status(500).json({ error: 'internal_error' })
 }
 

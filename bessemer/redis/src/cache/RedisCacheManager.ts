@@ -41,7 +41,7 @@ export class RedisCacheManager implements CacheManager<RedisApplicationContext> 
       if (err) {
         // Just like other commands, subscribe() can fail for some reasons,
         // ex network issues.
-        console.error('Failed to subscribe: %s', err.message)
+        logger.error(() => 'Failed to subscribe', { error: err })
       }
     })
 

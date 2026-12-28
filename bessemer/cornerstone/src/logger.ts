@@ -37,9 +37,7 @@ export type LoggerImpl = {
   log: (payload: LogPayload) => void
 }
 
-export type LoggerOptions = {
-  impl?: LoggerImpl
-}
+export type LoggerOptions = {}
 
 type LogOptions = { error?: unknown; context?: UnknownRecord }
 type LogFunction = (message: LazyValue<string>, options?: LogOptions) => void
@@ -69,10 +67,8 @@ export class ConsoleLogger implements LoggerImpl {
 
 const GlobalLoggerImpl = GlobalVariables.createGlobalVariable<LoggerImpl>('GlobalLogger', () => new ConsoleLogger())
 
-export const initialize = (options?: LoggerOptions): void => {
-  if (options?.impl) {
-    GlobalLoggerImpl.setValue(options.impl)
-  }
+export const initialize = (impl: LoggerImpl, options: LoggerOptions = {}): void => {
+  GlobalLoggerImpl.setValue(impl)
 }
 
 export class Logger {
