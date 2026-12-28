@@ -42,7 +42,7 @@ const defineTag = <T extends TagEntityType>(type: T, reference: string, props: R
   return {
     id: buildReference(type, reference),
     name: props.name,
-    description: Objects.isNil(props.description) ? null : Tiptap.markdownToJson(props.description),
+    description: Objects.isNil(props.description) ? null : Tiptap.fromMarkdown(props.description),
   }
 }
 

@@ -1,6 +1,6 @@
 import Zod from 'zod'
 import { Objects, Tiptap, Uris } from '@bessemer/cornerstone'
-import { RichTextJsonSchema } from '@bessemer/cornerstone/rich-text'
+import { RichTextSchema } from '@bessemer/cornerstone/rich-text'
 import { RulesetEntity, RulesetEntityProps, RulesetEntityReference, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
 
 export type ContentEntityReference = RulesetEntityReference<typeof RulesetEntityType.Content>
@@ -20,7 +20,7 @@ export const EmbeddedContentSectionSchema = Zod.object({
   parent: ParentSchema,
   content: Zod.object({
     name: Zod.string(),
-    description: RichTextJsonSchema.nullable(),
+    description: RichTextSchema.nullable(),
   }),
 })
 
@@ -50,7 +50,7 @@ export const defineSection = (reference: string, props: ContentSectionProps): Co
     parent: props.parent?.id ?? null,
     content: {
       name: props.content.name,
-      description: Objects.isNil(props.content.description) ? null : Tiptap.markdownToJson(props.content.description),
+      description: Objects.isNil(props.content.description) ? null : Tiptap.fromMarkdown(props.content.description),
     },
   })
 }

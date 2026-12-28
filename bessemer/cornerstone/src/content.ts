@@ -1,7 +1,7 @@
 import { Reference } from '@bessemer/cornerstone/reference'
 import { WeakBrand } from '@bessemer/cornerstone/brand'
 import { Arrays, Maps, Objects, Tags, Ulids } from '@bessemer/cornerstone'
-import { RichTextJson } from '@bessemer/cornerstone/rich-text'
+import { RichText } from '@bessemer/cornerstone/rich-text'
 import { Tag } from '@bessemer/cornerstone/tag'
 import Zod, { ZodType } from 'zod'
 
@@ -46,7 +46,7 @@ export namespace ContentDisplayTypes {
   export const Tooltip: ContentDisplayType = 'Tooltip'
 }
 
-export const TextContentType: ContentType<RichTextJson> = 'Text'
+export const TextContentType: ContentType<RichText> = 'Text'
 export type TextContent = ContentData<typeof TextContentType>
 
 export interface ContentProvider {

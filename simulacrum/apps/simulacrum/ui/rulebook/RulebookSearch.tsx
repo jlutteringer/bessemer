@@ -5,7 +5,7 @@ import { useMemo, useState } from 'react'
 import MiniSearch from 'minisearch'
 import { Autocomplete, Box, ListItemText, TextField, Typography } from '@mui/material'
 import { Objects, Strings } from '@bessemer/cornerstone'
-import { RichTextJson } from '@bessemer/cornerstone/rich-text'
+import { RichText } from '@bessemer/cornerstone/rich-text'
 import { ContentSection } from '@simulacrum/ruleset/content'
 import { RulesetEntityReference } from '@simulacrum/ruleset/ruleset-entity'
 import { useRuleset } from '@simulacrum/ui/ruleset/use-ruleset'
@@ -23,7 +23,7 @@ type SearchResult = SearchDocument & { excerpt: string | null }
 
 const ExcerptRadius = 60
 
-const toPlainText = (node: RichTextJson): string => {
+const toPlainText = (node: RichText): string => {
   if (Objects.isPresent(node.text)) {
     return node.text
   }

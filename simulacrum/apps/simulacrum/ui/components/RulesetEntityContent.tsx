@@ -9,7 +9,7 @@ import { RulesetEntity, RulesetEntityType } from '@simulacrum/ruleset/ruleset-en
 import { Ability, AbilityAction, AbilityValue } from '@simulacrum/common/engine/ability'
 import { CreatureAction } from '@simulacrum/common/engine/creature'
 import { Trait } from '@simulacrum/common/engine/trait'
-import { RichTextJson } from '@bessemer/cornerstone/rich-text'
+import { RichText } from '@bessemer/cornerstone/rich-text'
 import { Characteristic } from '@simulacrum/ruleset/characteristic'
 import { Abilities, Actions, Characteristics, Rulesets } from '@simulacrum/common/engine/engine'
 import { PatchType } from '@bessemer/cornerstone/patch'
@@ -103,7 +103,7 @@ const TraitContent = ({ trait }: { trait: Trait }) => {
   )
 }
 
-export const PassiveEffects = ({ effects }: { effects: Array<RichTextJson> }) => {
+export const PassiveEffects = ({ effects }: { effects: Array<RichText> }) => {
   return (
     <>
       <Typography variant="caption">Passive</Typography>

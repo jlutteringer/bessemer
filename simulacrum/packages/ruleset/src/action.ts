@@ -22,7 +22,7 @@ import { AbilityReference } from '@simulacrum/ruleset/ability'
 import { AbilityTag, AbilityTagReference, ConditionTagReference, TagFilter } from '@simulacrum/ruleset/tag'
 import { DamageTypeReference } from '@simulacrum/ruleset/damage'
 import { Patch } from '@bessemer/cornerstone/patch'
-import { RichTextJson } from '@bessemer/cornerstone/rich-text'
+import { RichText } from '@bessemer/cornerstone/rich-text'
 import { RequireAtLeastOne, ValueOf } from 'type-fest'
 
 /*
@@ -361,7 +361,7 @@ export type ActionBaseProps = {
 
 export type ActionBase = {
   name: string | null
-  description: RichTextJson | null
+  description: RichText | null
   annotation: string | null
   class: ActionClass
   tags: Array<ActionTag>
@@ -371,7 +371,7 @@ export type ActionBase = {
 const actionBase = (props: ActionBaseProps): ActionBase => {
   return {
     name: props.name ?? null,
-    description: Objects.isNil(props.description) ? null : Tiptap.markdownToJson(props.description),
+    description: Objects.isNil(props.description) ? null : Tiptap.fromMarkdown(props.description),
     annotation: props.annotation ?? null,
     class: props.class,
     tags: props.tags ?? [],
@@ -494,12 +494,12 @@ export type ActionOutcome = string
 export type ActionOutcomeDefinition = { outcome: ActionOutcome; label: string; opposite: ActionOutcome }
 
 /** The action, from its header down. */
-export const describe = (action: Action, ruleset: Ruleset, conditions: ConditionDefinitions = {}): RichTextJson => {
+export const describe = (action: Action, ruleset: Ruleset, conditions: ConditionDefinitions = {}): RichText => {
   return Descriptions.describeAction(action, ruleset, conditions)
 }
 
 /** The action below its header: its requirement, then its trigger, targets and effects. Null when it has none. */
-export const describeBody = (action: Action, ruleset: Ruleset, conditions: ConditionDefinitions = {}): RichTextJson | null => {
+export const describeBody = (action: Action, ruleset: Ruleset, conditions: ConditionDefinitions = {}): RichText | null => {
   return Descriptions.describeActionBody(action, ruleset, conditions)
 }
 

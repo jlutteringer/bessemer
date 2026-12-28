@@ -51,7 +51,7 @@ export const defineResourcePool = (reference: string, props: ResourcePoolProps):
   return ResourcePoolDefinitionSchema.parse({
     id: Uris.format({ scheme: RulesetEntityType.ResourcePool, location: { path: reference } }),
     name: props.name,
-    description: Objects.isNil(props.description) ? null : Tiptap.markdownToJson(props.description),
+    description: Objects.isNil(props.description) ? null : Tiptap.fromMarkdown(props.description),
     size: props.size,
     initial: props.initial ?? null,
     refresh: props.refresh,

@@ -20,7 +20,7 @@ export const codexRouteErrorHandler =
 
     if (Objects.isPresent(content)) {
       // FUTURE how do we establish common property context for placeholder resolution?
-      const message = Tiptap.jsonToString(Tiptap.replacePlaceholders(content.data, cause.attributes), extensions)
+      const message = Tiptap.toHtml(Tiptap.replacePlaceholders(content.data, cause.attributes), extensions)
       errorEvent = { ...errorEvent, message }
     }
 

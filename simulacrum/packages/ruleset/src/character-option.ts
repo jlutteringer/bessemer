@@ -56,7 +56,7 @@ export const selectTraitOption = (reference: string, props: SelectTraitOptionPro
   return {
     id: buildReference(RulesetEntityType.CharacterOption, reference),
     name: props.name,
-    description: Objects.isNil(props.description) ? null : Tiptap.markdownToJson(props.description),
+    description: Objects.isNil(props.description) ? null : Tiptap.fromMarkdown(props.description),
     type: CharacterOptionType.SelectTrait,
     filter: Traits.filter(props.filter),
   }
@@ -71,7 +71,7 @@ export const selectAbilityOption = (reference: string, props: SelectAbilityOptio
   return {
     id: buildReference(RulesetEntityType.CharacterOption, reference),
     name: props.name,
-    description: Objects.isNil(props.description) ? null : Tiptap.markdownToJson(props.description),
+    description: Objects.isNil(props.description) ? null : Tiptap.fromMarkdown(props.description),
     type: CharacterOptionType.SelectAbility,
     filter: Abilities.filter(props.filter),
     ...(props.loadout === undefined ? {} : { loadout: props.loadout?.id ?? null }),

@@ -16,6 +16,6 @@ export const defineLoadoutType = (reference: string, props: RulesetEntityProps):
   return LoadoutTypeSchema.parse({
     id: Uris.format({ scheme: RulesetEntityType.LoadoutType, location: { path: reference } }),
     name: props.name,
-    description: Objects.isNil(props.description) ? null : Tiptap.markdownToJson(props.description),
+    description: Objects.isNil(props.description) ? null : Tiptap.fromMarkdown(props.description),
   })
 }

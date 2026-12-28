@@ -1,6 +1,6 @@
 import { ReactNode, useMemo } from 'react'
 import { RichTextElement, RichTextElementProps, RichTextRenderer, RichTextRendererProps } from '@bessemer/react/component/RichTextRenderer'
-import { RichTextJson } from '@bessemer/cornerstone/rich-text'
+import { RichText } from '@bessemer/cornerstone/rich-text'
 import { Dictionary } from '@bessemer/cornerstone/types'
 import { Objects } from '@bessemer/cornerstone'
 import {
@@ -23,7 +23,7 @@ import { Code } from '@mui/icons-material'
 
 export const DocTextElement: RichTextElement = (props) => <>{props.children}</>
 
-export type RichTextMark = NonNullable<RichTextJson['marks']>[number]
+export type RichTextMark = NonNullable<RichText['marks']>[number]
 
 export type RichTextMarkElement = (props: { mark: RichTextMark; children?: ReactNode }) => ReactNode
 

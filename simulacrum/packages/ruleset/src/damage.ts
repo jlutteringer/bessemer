@@ -14,6 +14,6 @@ export const defineDamageType = (reference: string, props: RulesetEntityProps): 
   return {
     id: buildReference(RulesetEntityType.DamageType, reference),
     name: props.name,
-    description: Objects.isNil(props.description) ? null : Tiptap.markdownToJson(props.description),
+    description: Objects.isNil(props.description) ? null : Tiptap.fromMarkdown(props.description),
   }
 }

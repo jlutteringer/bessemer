@@ -1,4 +1,5 @@
-import { RichText, RichTextJson, RichTextString } from '@bessemer/cornerstone/rich-text'
+import { HtmlString } from '@bessemer/cornerstone/html'
+import { RichText } from '@bessemer/cornerstone/rich-text'
 import { Extension } from '@tiptap/core'
 import { StarterKit } from '@tiptap/starter-kit'
 import { TableKit } from '@tiptap/extension-table'
@@ -11,12 +12,8 @@ export type TiptapExtension = Extension
 
 export const DefaultExtensions: Array<TiptapExtension> = [StarterKit, TableKit]
 
-export const textToJson = (text: RichText, extensions: Array<TiptapExtension> = DefaultExtensions): RichTextJson => {
-  if (Objects.isObject(text)) {
-    return text
-  }
-
-  return generateJSON(text, extensions) as RichTextJson
+export const fromHtml = (html: HtmlString, extensions: Array<TiptapExtension> = DefaultExtensions): RichText => {
+  return generateJSON(html, extensions) as RichText
 }
 
 // Building a MarkdownManager is far more expensive than parsing with one, so each set of extensions shares a single manager
@@ -32,19 +29,18 @@ const getMarkdownManager = (extensions: Array<TiptapExtension>): MarkdownManager
   return manager
 }
 
-export const markdownToJson = (markdown: string, extensions: Array<TiptapExtension> = DefaultExtensions): RichTextJson => {
-  return getMarkdownManager(extensions).parse(markdown) as RichTextJson
+export const fromMarkdown = (markdown: string, extensions: Array<TiptapExtension> = DefaultExtensions): RichText => {
+  return getMarkdownManager(extensions).parse(markdown) as RichText
 }
 
-export const jsonToString = (text: RichTextJson, extensions: Array<TiptapExtension> = DefaultExtensions): RichTextString => {
-  let html = generateHTML(text, extensions)
-  html = Strings.removeStart(html, '<p>')
-  html = Strings.removeEnd(html, '</p>')
-  return html
+export const toHtml = (text: RichText, extensions: Array<TiptapExtension> = DefaultExtensions): HtmlString => {
+  const html = generateHTML(text, extensions)
+  const isSingleParagraph = text.content?.length === 1 && text.content[0]!.type === 'paragraph'
+  return isSingleParagraph ? Strings.removeEnd(Strings.removeStart(html, '<p>'), '</p>') : html
 }
 
 // Replaces placeholders in text only, so values are escaped along with the rest of the text when it is rendered
-export const replacePlaceholders = (text: RichTextJson, parameters: UnknownRecord): RichTextJson => {
+export const replacePlaceholders = (text: RichText, parameters: UnknownRecord): RichText => {
   return {
     ...text,
     ...(Objects.isPresent(text.text) && { text: Strings.replacePlaceholders(text.text, parameters) }),

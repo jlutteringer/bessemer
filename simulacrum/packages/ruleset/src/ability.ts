@@ -2,7 +2,7 @@ import { AbilityEffect } from '@simulacrum/ruleset/character-effect'
 import * as ResourcePools from '@simulacrum/ruleset/resource-pool'
 import { ResourceCost, ResourceCostProps, ResourcePool, ResourcePoolDefinition } from '@simulacrum/ruleset/resource-pool'
 import { buildReference, RulesetEntity, RulesetEntityProps, RulesetEntityReference, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
-import { RichTextJson } from '@bessemer/cornerstone/rich-text'
+import { RichText } from '@bessemer/cornerstone/rich-text'
 import { Expression, Expressions } from '@bessemer/cornerstone/expression'
 import { Assertions, Objects, Patches, Tiptap } from '@bessemer/cornerstone'
 import * as CharacterValues from '@simulacrum/ruleset/character-value'
@@ -61,7 +61,7 @@ export const defineAbility = <P extends AbilityProps>(reference: string, props: 
   return {
     id: buildReference(RulesetEntityType.Ability, reference),
     name: props.name,
-    description: Objects.isNil(props.description) ? null : Tiptap.markdownToJson(props.description),
+    description: Objects.isNil(props.description) ? null : Tiptap.fromMarkdown(props.description),
     tags: (props.tags ?? []).map((it) => it.id),
     prerequisites: props.prerequisites ?? [],
     effects: props.effects ?? [],
@@ -75,7 +75,7 @@ export const defineAbility = <P extends AbilityProps>(reference: string, props: 
 
 /** The ability as text: its triggers, its actions, then the conditions they refer to. */
 /** conditions: a creature's evaluated condition definitions, used in place of the shared ones. */
-export const describe = (ability: Ability, ruleset: Ruleset, conditions: ConditionDefinitions = {}): RichTextJson => {
+export const describe = (ability: Ability, ruleset: Ruleset, conditions: ConditionDefinitions = {}): RichText => {
   return Descriptions.describeAbility(ability, ruleset, conditions)
 }
 

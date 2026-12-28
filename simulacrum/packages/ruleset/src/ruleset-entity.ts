@@ -1,7 +1,7 @@
 import Zod from 'zod'
 import { Uris } from '@bessemer/cornerstone'
 import { ValueOf } from 'type-fest'
-import { RichTextJson, RichTextJsonSchema } from '@bessemer/cornerstone/rich-text'
+import { RichText, RichTextSchema } from '@bessemer/cornerstone/rich-text'
 import { Brand } from '@bessemer/cornerstone/brand'
 
 export const RulesetEntityType = {
@@ -37,13 +37,13 @@ export type RulesetEntityReference<T extends RulesetEntityType = RulesetEntityTy
 export const RulesetEntitySchema = Zod.object({
   id: Zod.string().transform((it) => it as RulesetEntityReference),
   name: Zod.string(),
-  description: RichTextJsonSchema.nullable(),
+  description: RichTextSchema.nullable(),
 })
 
 export type RulesetEntity = {
   id: RulesetEntityReference
   name: string
-  description: RichTextJson | null
+  description: RichText | null
 }
 
 export type RulesetEntityProps = {

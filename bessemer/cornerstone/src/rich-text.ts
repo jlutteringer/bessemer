@@ -1,11 +1,10 @@
 import Zod, { ZodArray, ZodOptional } from 'zod'
-import { WeakBrand } from '@bessemer/cornerstone/brand'
 
-export const RichTextJsonSchema = Zod.looseObject({
+export const RichTextSchema = Zod.looseObject({
   type: Zod.string().optional(),
   attrs: Zod.record(Zod.string(), Zod.any()).optional(),
-  get content(): ZodOptional<ZodArray<typeof RichTextJsonSchema>> {
-    return Zod.array(RichTextJsonSchema).optional()
+  get content(): ZodOptional<ZodArray<typeof RichTextSchema>> {
+    return Zod.array(RichTextSchema).optional()
   },
   marks: Zod.array(
     Zod.looseObject({
@@ -16,8 +15,4 @@ export const RichTextJsonSchema = Zod.looseObject({
   text: Zod.string().optional(),
 })
 
-export type RichTextJson = Zod.infer<typeof RichTextJsonSchema>
-
-export type RichTextString = string & WeakBrand<'RichTextString'>
-
-export type RichText = RichTextString | RichTextJson
+export type RichText = Zod.infer<typeof RichTextSchema>

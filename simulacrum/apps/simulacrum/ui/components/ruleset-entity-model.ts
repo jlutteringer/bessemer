@@ -9,11 +9,11 @@ import { CharacterEffect, CharacterEffectSource, CharacterEffectSourceType } fro
 import { CooldownRate } from '@simulacrum/common/engine/resource-pool'
 import { RulesetEntity, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
-import { RichTextJson } from '@bessemer/cornerstone/rich-text'
+import { RichText } from '@bessemer/cornerstone/rich-text'
 import { EvaluateExpression } from '@bessemer/cornerstone/expression'
 import { Arrays, Maths, Objects } from '@bessemer/cornerstone'
 
-const withLabel = (text: RichTextJson, label: RichTextJson): RichTextJson => {
+const withLabel = (text: RichText, label: RichText): RichText => {
   const labelText = (label.content ?? []).flatMap((it) => it.content ?? [])
   const lead = [...labelText, { type: 'text', text: ': ' }].map((it) => ({ ...it, marks: [...(it.marks ?? []), { type: 'bold' }] }))
   const [first, ...rest] = text.content ?? []
@@ -33,7 +33,7 @@ export const getActiveEffects = (effects: Array<CharacterEffect>, evaluate: Eval
   })
 }
 
-export const getPassiveEffects = (effects: Array<CharacterEffect>, ruleset: Ruleset, evaluate: EvaluateExpression | null): Array<RichTextJson> => {
+export const getPassiveEffects = (effects: Array<CharacterEffect>, ruleset: Ruleset, evaluate: EvaluateExpression | null): Array<RichText> => {
   const visible = Objects.isNil(evaluate) ? effects : getActiveEffects(effects, evaluate)
   return visible.flatMap((effect) => {
     const [conditional] = CharacterEffects.filter([effect], CharacterEffects.Conditional)
@@ -127,7 +127,7 @@ export const getEffectSourceEntity = (source: CharacterEffectSource | undefined,
     : Rulesets.getEntityById(source.ability, ruleset)
 }
 
-export const getEntityTexts = (entity: RulesetEntity, ruleset: Ruleset): Array<RichTextJson> => {
+export const getEntityTexts = (entity: RulesetEntity, ruleset: Ruleset): Array<RichText> => {
   const description = Objects.isPresent(entity.description) ? [entity.description] : []
 
   if (Rulesets.isEntityType(entity, RulesetEntityType.Trait)) {

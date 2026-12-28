@@ -29,7 +29,7 @@ export const defineTrait = (reference: string, props: TraitProps): Trait => {
   return {
     ...props,
     id: buildReference(RulesetEntityType.Trait, reference),
-    description: Objects.isNil(props.description) ? null : Tiptap.markdownToJson(props.description),
+    description: Objects.isNil(props.description) ? null : Tiptap.fromMarkdown(props.description),
     tags: (props.tags ?? []).map((it) => (typeof it === 'string' ? it : it.id)),
     prerequisites: props.prerequisites ?? [],
     repeatable: props.repeatable ?? false,

@@ -1,20 +1,20 @@
 import { ReactNode } from 'react'
-import { RichTextJson } from '@bessemer/cornerstone/rich-text'
+import { RichText } from '@bessemer/cornerstone/rich-text'
 import { Arrays, Objects } from '@bessemer/cornerstone'
 import { Dictionary } from '@bessemer/cornerstone/types'
 
-export type RichTextRendererProps = { content: RichTextJson; handlers?: Dictionary<RichTextElement> }
+export type RichTextRendererProps = { content: RichText; handlers?: Dictionary<RichTextElement> }
 
 export type RichTextElementProps = {
   children?: ReactNode
-  content: RichTextJson
+  content: RichText
 }
 
 export type RichTextElement = (props: RichTextElementProps) => ReactNode
 
 const MarkOrder = ['link', 'code', 'bold', 'italic', 'underline', 'strike']
 
-const sortMarks = (content: RichTextJson): RichTextJson => {
+const sortMarks = (content: RichText): RichText => {
   if (Objects.isNil(content.marks)) {
     return content
   }

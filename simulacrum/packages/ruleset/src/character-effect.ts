@@ -5,7 +5,7 @@ import * as Abilities from '@simulacrum/ruleset/ability'
 import { Ability, AbilityPatchProps, AbilityReference } from '@simulacrum/ruleset/ability'
 import { Characteristic, CharacteristicReference } from '@simulacrum/ruleset/characteristic'
 import { Modifier } from '@simulacrum/ruleset/attribute'
-import { RichTextJson } from '@bessemer/cornerstone/rich-text'
+import { RichText } from '@bessemer/cornerstone/rich-text'
 import { LoadoutType, LoadoutTypeReference } from '@simulacrum/ruleset/loadout'
 import { Expression } from '@bessemer/cornerstone/expression'
 import { ActionEffect, ActionEffectFilter } from '@simulacrum/ruleset/action'
@@ -53,7 +53,7 @@ export const Descriptive: CharacterEffectType<DescriptiveEffect> = { type: Chara
 
 export type DescriptiveEffect = CharacterEffect & {
   type: typeof CharacterEffectTypeEnum.Descriptive
-  description: RichTextJson
+  description: RichText
 }
 
 export const GainCharacterOption: CharacterEffectType<GainCharacterOptionEffect> = { type: CharacterEffectTypeEnum.GainCharacterOption }
@@ -143,18 +143,18 @@ export type GainLoadoutSlotEffect = CharacterEffect & {
   loadoutType: LoadoutTypeReference
 }
 
-export const describe = (effect: CharacterEffect, ruleset: Ruleset): RichTextJson | null => {
+export const describe = (effect: CharacterEffect, ruleset: Ruleset): RichText | null => {
   return Descriptions.describeCharacterEffect(effect, ruleset)
 }
 
-export const describeCondition = (effect: ConditionalEffect, ruleset: Ruleset): RichTextJson => {
+export const describeCondition = (effect: ConditionalEffect, ruleset: Ruleset): RichText => {
   return Descriptions.describeEffectCondition(effect.condition, ruleset)
 }
 
 export const descriptive = (description: string): DescriptiveEffect => {
   return {
     type: CharacterEffectTypeEnum.Descriptive,
-    description: Tiptap.markdownToJson(description),
+    description: Tiptap.fromMarkdown(description),
   }
 }
 

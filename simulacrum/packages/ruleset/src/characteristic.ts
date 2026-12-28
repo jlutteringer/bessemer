@@ -55,7 +55,7 @@ export const defineTemplate = (reference: string, props: CharacteristicTemplateP
   return {
     id: buildReference(RulesetEntityType.Characteristic, reference),
     name: props.name,
-    description: Objects.isNil(props.description) ? null : Tiptap.markdownToJson(props.description),
+    description: Objects.isNil(props.description) ? null : Tiptap.fromMarkdown(props.description),
     path: props.path,
     optimizer: Expressions.reference(NumericExpressions.MaxExpression),
   }
@@ -65,7 +65,7 @@ export const defineGroup = (reference: string, props: RulesetEntityProps): Chara
   return CharacteristicGroupSchema.parse({
     id: Uris.format({ scheme: RulesetEntityType.CharacteristicGroup, location: { path: reference } }),
     name: props.name,
-    description: Objects.isNil(props.description) ? null : Tiptap.markdownToJson(props.description),
+    description: Objects.isNil(props.description) ? null : Tiptap.fromMarkdown(props.description),
   })
 }
 

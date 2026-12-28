@@ -2,7 +2,7 @@
 
 import { ReactNode } from 'react'
 import { Box, Link, Typography } from '@mui/material'
-import { RichTextJson } from '@bessemer/cornerstone/rich-text'
+import { RichText } from '@bessemer/cornerstone/rich-text'
 import { Dictionary } from '@bessemer/cornerstone/types'
 import { Arrays, Objects, Results, Strings, Uris } from '@bessemer/cornerstone'
 import { RichTextElement } from '@bessemer/react/component/RichTextRenderer'
@@ -13,7 +13,7 @@ import { useRuleset } from '@simulacrum/ui/ruleset/use-ruleset'
 import { Rulesets } from '@simulacrum/common/engine/engine'
 import { RulesetEntityPopover } from '@simulacrum/ui/components/RulesetEntityPopover'
 
-export const SimulacrumRichText = ({ text, variant = 'body1' }: { text: RichTextJson; variant?: keyof typeof Handlers }) => {
+export const SimulacrumRichText = ({ text, variant = 'body1' }: { text: RichText; variant?: keyof typeof Handlers }) => {
   if (Arrays.isEmpty(text.content ?? [])) {
     return null
   }

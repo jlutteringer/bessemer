@@ -46,7 +46,7 @@ import {
 } from '@bessemer/cornerstone/expression/core-expression'
 import { PatchType } from '@bessemer/cornerstone/patch'
 import { RoundingMode } from '@bessemer/cornerstone/math'
-import { RichTextJson } from '@bessemer/cornerstone/rich-text'
+import { RichText } from '@bessemer/cornerstone/rich-text'
 import {
   Action,
   ActionChoice,
@@ -277,14 +277,14 @@ const body = (it: Block): string => {
   return `${it.lead ?? ''}${Objects.isNil(it.label) ? '' : `**${it.label}:** `}${it.text}`
 }
 
-const renderBlock = (it: Block): Array<RichTextJson> => {
-  const text = Tiptap.markdownToJson(body(it)).content ?? []
+const renderBlock = (it: Block): Array<RichText> => {
+  const text = Tiptap.fromMarkdown(body(it)).content ?? []
   return Arrays.isEmpty(it.children)
     ? text
     : [...text, { type: 'bulletList', content: it.children.map((child) => ({ type: 'listItem', content: renderBlock(child) })) }]
 }
 
-const render = (blocks: Array<Block>): RichTextJson => {
+const render = (blocks: Array<Block>): RichText => {
   return { type: 'doc', content: blocks.flatMap(renderBlock) }
 }
 
@@ -359,7 +359,7 @@ const withArticle = (noun: string): string => {
   return `${/^[aeiou]/.test(noun) ? 'an' : 'a'} ${noun}`
 }
 
-const toPlainText = (node: RichTextJson): string => {
+const toPlainText = (node: RichText): string => {
   if (Objects.isPresent(node.text)) {
     return node.text
   }
@@ -1556,7 +1556,7 @@ const referencedDefinitions = (
 // Entry points (public through Actions.describe, Actions.describeBody, Abilities.describe and CharacterEffects.describe)
 
 /** The whole ability: its triggers, its actions, then the conditions they refer to. */
-export const describeAbility = (ability: Ability, ruleset: Ruleset, conditions: ConditionDefinitions): RichTextJson => {
+export const describeAbility = (ability: Ability, ruleset: Ruleset, conditions: ConditionDefinitions): RichText => {
   const scope = rootScope(ruleset, conditions)
   return render([
     ...ability.triggers.flatMap((it) => describeTriggered(it, scope)),
@@ -1566,7 +1566,7 @@ export const describeAbility = (ability: Ability, ruleset: Ruleset, conditions: 
 }
 
 /** One action's rules below its header: its requirement, then its trigger, targets and effects. */
-export const describeActionBody = (action: Action, ruleset: Ruleset, conditions: ConditionDefinitions): RichTextJson | null => {
+export const describeActionBody = (action: Action, ruleset: Ruleset, conditions: ConditionDefinitions): RichText | null => {
   const scope = rootScope(ruleset, conditions)
   const requirement =
     action.type === ActionType.Composite && Objects.isPresent(action.requirement)
@@ -1577,7 +1577,7 @@ export const describeActionBody = (action: Action, ruleset: Ruleset, conditions:
 }
 
 /** One action, from its header down. */
-export const describeAction = (action: Action, ruleset: Ruleset, conditions: ConditionDefinitions): RichTextJson => {
+export const describeAction = (action: Action, ruleset: Ruleset, conditions: ConditionDefinitions): RichText => {
   return render(describeActionBlocks(action, rootScope(ruleset, conditions)))
 }
 
@@ -1597,7 +1597,7 @@ const linkedScope = (ruleset: Ruleset): Scope => {
   return { ...rootScope(ruleset, {}), nameOf }
 }
 
-export const describeEffectCondition = (condition: Expression<boolean>, ruleset: Ruleset): RichTextJson => {
+export const describeEffectCondition = (condition: Expression<boolean>, ruleset: Ruleset): RichText => {
   const scope = linkedScope(ruleset)
   const possessions = (it: Expression<unknown>): Array<string> | null => {
     return ExpressionBuilders.isType(it, ContainsExpression) &&
@@ -1609,20 +1609,20 @@ export const describeEffectCondition = (condition: Expression<boolean>, ruleset:
 
   const required = possessions(condition)
   if (Objects.isPresent(required)) {
-    return Tiptap.markdownToJson(`With ${list(required, 'and')}`)
+    return Tiptap.fromMarkdown(`With ${list(required, 'and')}`)
   }
 
   const excluded = ExpressionBuilders.isType(condition, NotExpression) ? possessions(condition.value) : null
-  return Tiptap.markdownToJson(Objects.isPresent(excluded) ? `Without ${list(excluded, 'and')}` : `While ${formatExpression(condition, scope)}`)
+  return Tiptap.fromMarkdown(Objects.isPresent(excluded) ? `Without ${list(excluded, 'and')}` : `While ${formatExpression(condition, scope)}`)
 }
 
-export const describeCharacterEffect = (effect: CharacterEffect, ruleset: Ruleset): RichTextJson | null => {
+export const describeCharacterEffect = (effect: CharacterEffect, ruleset: Ruleset): RichText | null => {
   if (effect.type === CharacterEffectTypeEnum.Descriptive) {
     return (effect as DescriptiveEffect).description
   }
 
   const text = characterEffectText(effect, linkedScope(ruleset))
-  return Objects.isNil(text) ? null : Tiptap.markdownToJson(text)
+  return Objects.isNil(text) ? null : Tiptap.fromMarkdown(text)
 }
 
 const characterEffectText = (effect: CharacterEffect, scope: Scope): string | null => {
