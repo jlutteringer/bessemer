@@ -47,7 +47,7 @@ export const retry = async (state: RetryState): Promise<RetryState | undefined> 
 
   const delayMs = Durations.toMilliseconds(state.props.delay)
   const maxJitterMs = delayMs * 0.3 // We calculate max jitter as 30% of the delay
-  await Async.sleep(Durations.fromMilliseconds(delayMs + Maths.random(0, maxJitterMs)))
+  await Async.sleep(Durations.fromMilliseconds(Math.round(delayMs + Maths.random(0, maxJitterMs))))
 
   return {
     props: state.props,
