@@ -6,15 +6,20 @@ import { CharacterDto, CreateCharacterRequest, UpdateCharacterRequest } from '@s
 import { getApiContext } from '@simulacrum/application/api'
 import { CharacterApi, Rulesets } from '@simulacrum/common'
 
+const revalidate = () => {
+  revalidatePath('/characters')
+  revalidatePath('/campaigns', 'layout')
+}
+
 export const createCharacter = async (request: CreateCharacterRequest): Promise<CharacterDto> => {
   const created = await CharacterApi.createCharacter(request, await getApiContext())
-  revalidatePath('/characters')
+  revalidate()
   return created
 }
 
 export const updateCharacter = async (characterId: UuidV7, request: UpdateCharacterRequest): Promise<CharacterDto | null> => {
   const updated = await CharacterApi.updateCharacter(characterId, request, await getApiContext())
-  revalidatePath('/characters')
+  revalidate()
   return updated
 }
 
@@ -26,13 +31,13 @@ export const copyCharacter = async (characterId: UuidV7): Promise<void> => {
   }
 
   await CharacterApi.createCharacter(
-    { ...character, name: `${character.name} (Copy)`, ruleset: Rulesets.toConfiguration(character.ruleset) },
+    { ...character, name: `${character.name} (Copy)`, ruleset: Rulesets.toConfiguration(character.ruleset), campaignId: null },
     context
   )
-  revalidatePath('/characters')
+  revalidate()
 }
 
 export const deleteCharacter = async (characterId: UuidV7): Promise<void> => {
   await CharacterApi.deleteCharacter(characterId, await getApiContext())
-  revalidatePath('/characters')
+  revalidate()
 }

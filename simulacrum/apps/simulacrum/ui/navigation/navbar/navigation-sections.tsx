@@ -28,7 +28,10 @@ export const NavigationSections: Array<NavigationSection> = [
   {
     label: 'Tools',
     content: <ToolsDropdown />,
-    links: [{ label: 'Character Builder', href: '/characters/builder' }],
+    links: [
+      { label: 'Character Builder', href: '/characters/builder' },
+      { label: 'Campaigns', href: '/campaigns' },
+    ],
   },
   {
     label: 'Game Rules',
@@ -64,18 +67,8 @@ function ToolsDropdown() {
         image="/assets/character-builder.webp"
       />
       <NavbarTileSquareImage
-        label="Character Builder"
-        href="/characters/builder"
-        image="/assets/character-builder.webp"
-      />
-      <NavbarTileSquareImage
-        label="Character Builder"
-        href="/characters/builder"
-        image="/assets/character-builder.webp"
-      />
-      <NavbarTileSquareImage
-        label="Character Builder"
-        href="/characters/builder"
+        label="Campaigns"
+        href="/campaigns"
         image="/assets/character-builder.webp"
       />
     </Stack>

@@ -36,6 +36,7 @@ export const CharacterSchema: Zod.ZodType<CharacterDto> = CharacterSummarySchema
 
 export type CreateCharacterRequest = CharacterRecord & {
   ruleset: RulesetConfiguration
+  campaignId: UuidV7 | null
 }
 
 export const CreateCharacterRequestSchema: Zod.ZodType<CreateCharacterRequest> = Zod.custom<CreateCharacterRequest>()

@@ -61,6 +61,7 @@ export namespace CharacterService {
         ownerId: user.id,
         rulesetId: request.ruleset.id,
         rulesetExtensionIds: request.ruleset.extensions,
+        campaignId: request.campaignId,
         ...toColumns(request),
       },
       include: CharacterInclude,

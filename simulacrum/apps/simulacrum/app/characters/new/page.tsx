@@ -1,20 +1,38 @@
-import { redirect } from 'next/navigation'
+import { Objects, Uuid7 } from '@bessemer/cornerstone'
+import { notFound, redirect } from 'next/navigation'
 import { getSession } from '@simulacrum/application/auth/session'
 import { getApiContext } from '@simulacrum/application/api'
 import { CharacterBuilder } from '@simulacrum/ui/character/builder/CharacterBuilder'
-import { RulesetApi } from '@simulacrum/common'
+import { CampaignApi, RulesetApi, Rulesets } from '@simulacrum/common'
 
-const NewCharacterPage = async () => {
+const NewCharacterPage = async ({ searchParams }: { searchParams: Promise<{ campaign?: string }> }) => {
+  const { campaign: campaignId } = await searchParams
   const session = await getSession()
   if (!session) {
     redirect('/login')
   }
 
-  const rulesets = await RulesetApi.listRulesets(await getApiContext())
+  const context = await getApiContext()
+  if (Objects.isNil(campaignId)) {
+    return (
+      <CharacterBuilder
+        character={null}
+        rulesets={await RulesetApi.listRulesets(context)}
+      />
+    )
+  }
+
+  const id = Uuid7.Schema.safeParse(campaignId)
+  const campaign = id.success ? await CampaignApi.fetchCampaign(id.data, context) : null
+  if (campaign === null) {
+    notFound()
+  }
+
   return (
     <CharacterBuilder
       character={null}
-      rulesets={rulesets}
+      rulesets={[]}
+      campaign={campaign}
     />
   )
 }

@@ -41,6 +41,7 @@ import { LoadoutTypeReference } from '@simulacrum/common/engine/loadout'
 import { RulesetConfiguration } from '@simulacrum/common/engine/ruleset'
 import { RulesetSummary } from '@simulacrum/common/ruleset/ruleset'
 import { StandardPageHeader } from '@simulacrum/ui/layout/StandardPageHeader'
+import { CampaignSummaryDto } from '@simulacrum/common/campaign/campaign'
 import { CharacterDto } from '@simulacrum/common/character/character'
 import { createCharacter, updateCharacter } from '@simulacrum/application/character/character-actions'
 import { RulesetEntityInfo } from '@simulacrum/ui/components/RulesetEntityInfo'
@@ -68,8 +69,19 @@ import {
   setLevel,
 } from '@simulacrum/ui/character/builder/character-builder-model'
 
-export const CharacterBuilder = ({ character, rulesets }: { character: CharacterDto | null; rulesets: Array<RulesetSummary> }) => {
-  const [newCharacterConfiguration, setNewCharacterConfiguration] = useState<RulesetConfiguration | null>(null)
+export const CharacterBuilder = ({
+  character,
+  rulesets,
+  campaign = null,
+}: {
+  character: CharacterDto | null
+  rulesets: Array<RulesetSummary>
+  /** The campaign a new character joins, using its ruleset. Without one, the player chooses a ruleset. */
+  campaign?: CampaignSummaryDto | null
+}) => {
+  const [newCharacterConfiguration, setNewCharacterConfiguration] = useState<RulesetConfiguration | null>(
+    Objects.isNil(campaign) ? null : Rulesets.toConfiguration(campaign.ruleset)
+  )
   const configuration = Objects.isPresent(character) ? Rulesets.toConfiguration(character.ruleset) : newCharacterConfiguration
 
   const { data: ruleset, isPending: isRulesetPending } = useFetchRuleset(configuration ?? null)
@@ -101,6 +113,7 @@ export const CharacterBuilder = ({ character, rulesets }: { character: Character
         key={character?.id ?? ruleset.id}
         characterId={character?.id ?? null}
         configuration={configuration}
+        campaignId={campaign?.id ?? null}
         initialCharacter={character ?? newCharacter(ruleset)}
       />
     </RulesetContext.Provider>
@@ -152,10 +165,12 @@ type PickerTarget = { choice: string } | { loadout: LoadoutTypeReference }
 const CharacterEditor = ({
   characterId,
   configuration,
+  campaignId,
   initialCharacter,
 }: {
   characterId: UuidV7 | null
   configuration: RulesetConfiguration
+  campaignId: UuidV7 | null
   initialCharacter: CharacterRecord
 }) => {
   const ruleset = useRuleset()
@@ -237,7 +252,7 @@ const CharacterEditor = ({
   const handleSave = handleSubmit(async (values) => {
     try {
       if (characterId === null) {
-        const created = await createCharacter({ ...values, ruleset: configuration })
+        const created = await createCharacter({ ...values, ruleset: configuration, campaignId })
         reset(values)
         router.replace(`/characters/${created.id}/builder`)
       } else {

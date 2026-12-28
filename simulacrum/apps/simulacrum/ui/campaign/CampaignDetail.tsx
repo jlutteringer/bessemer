@@ -3,61 +3,45 @@
 import { UuidV7 } from '@bessemer/cornerstone/uuid/uuid-v7'
 import * as React from 'react'
 import { useState, useTransition } from 'react'
-import Link from 'next/link'
-import { useRouter } from 'next/navigation'
-import {
-  Alert,
-  Box,
-  Button,
-  Card,
-  CardContent,
-  CardHeader,
-  Chip,
-  IconButton,
-  InputAdornment,
-  List,
-  ListItem,
-  ListItemText,
-  MenuItem,
-  Stack,
-  TextField,
-  Typography,
-} from '@mui/material'
-import ContentCopyIcon from '@mui/icons-material/ContentCopy'
-import { Arrays } from '@bessemer/cornerstone'
+import { ValueOf } from 'type-fest'
+import { Alert, Box, Button, Tab, Tabs, Typography } from '@mui/material'
+import MenuBookIcon from '@mui/icons-material/MenuBook'
 import { CampaignDto } from '@simulacrum/common/campaign/campaign'
 import { CharacterSummaryDto } from '@simulacrum/common/character/character'
 import { StandardPageHeader } from '@simulacrum/ui/layout/StandardPageHeader'
 import { getRulesetLabel } from '@simulacrum/ui/ruleset/ruleset-label'
-import { getCharacterName } from '@simulacrum/ui/character/character-name'
-import { Confirmation, ConfirmDialog } from '@simulacrum/ui/components/ConfirmDialog'
 import { getUserName } from '@simulacrum/ui/user/user-name'
-import { addCharacter, deleteCampaign, removeCharacter, removeMember, resetInviteCode } from '@simulacrum/application/campaign/campaign-actions'
-import { Rulesets } from '@simulacrum/common'
+import { CampaignManage } from '@simulacrum/ui/campaign/CampaignManage'
+import { CampaignParty } from '@simulacrum/ui/campaign/CampaignParty'
+import { isGameMaster } from '@simulacrum/ui/campaign/campaign-model'
+
+const CampaignTab = {
+  Party: 'Party',
+  Manage: 'Manage',
+} as const
+type CampaignTab = ValueOf<typeof CampaignTab>
+
+/** Runs a change to the campaign, showing an error on the page if it fails. */
+export type RunCampaignAction = (action: () => Promise<void>) => void
 
 export const CampaignDetail = ({
   campaign,
   currentUserId,
   characters,
+  hasRulebook,
   inviteUrl,
 }: {
   campaign: CampaignDto
   currentUserId: UuidV7
   characters: Array<CharacterSummaryDto>
+  hasRulebook: boolean
   inviteUrl: string
 }) => {
-  const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const [failed, setFailed] = useState(false)
-  const [confirmation, setConfirmation] = useState<Confirmation | null>(null)
-  const [selectedCharacterId, setSelectedCharacterId] = useState('')
-  const isOwner = campaign.owner.id === currentUserId
+  const [tab, setTab] = useState<CampaignTab>(CampaignTab.Party)
 
-  const eligibleCharacters = characters.filter(
-    (it) => it.campaignId === null && Rulesets.isSameConfiguration(Rulesets.toConfiguration(it.ruleset), Rulesets.toConfiguration(campaign.ruleset))
-  )
-
-  const run = (action: () => Promise<void>) => {
+  const run: RunCampaignAction = (action) => {
     setFailed(false)
     startTransition(async () => {
       try {
@@ -68,61 +52,42 @@ export const CampaignDetail = ({
     })
   }
 
-  const confirm = ({ onConfirm }: Confirmation) => {
-    setConfirmation(null)
-    run(onConfirm)
-  }
-
   return (
     <Box>
       <StandardPageHeader
         title={campaign.name}
         content={
-          isOwner ? (
+          hasRulebook && (
             <Button
-              color="error"
-              disabled={isPending}
-              onClick={() =>
-                setConfirmation({
-                  title: 'Delete campaign?',
-                  message: `"${campaign.name}" will be permanently deleted. Its characters will be kept, but removed from the campaign.`,
-                  action: 'Delete',
-                  onConfirm: async () => {
-                    await deleteCampaign(campaign.id)
-                    router.push('/campaigns')
-                  },
-                })
-              }
+              href={`/rulebook/${campaign.ruleset.id}`}
+              target="_blank"
+              rel="noopener"
+              variant="outlined"
+              startIcon={<MenuBookIcon />}
             >
-              Delete Campaign
-            </Button>
-          ) : (
-            <Button
-              color="error"
-              disabled={isPending}
-              onClick={() =>
-                setConfirmation({
-                  title: 'Leave campaign?',
-                  message: `You'll leave "${campaign.name}", and your characters will be removed from it.`,
-                  action: 'Leave',
-                  onConfirm: async () => {
-                    await removeMember(campaign.id, currentUserId)
-                    router.push('/campaigns')
-                  },
-                })
-              }
-            >
-              Leave Campaign
+              Rulebook
             </Button>
           )
         }
       />
-      <Typography
-        variant="body1"
-        sx={{ mb: 2 }}
-      >
-        {getRulesetLabel(campaign.ruleset)}
+      <Typography color="text.secondary">
+        {getRulesetLabel(campaign.ruleset)} · {isGameMaster(campaign, currentUserId) ? "You're the GM" : `Run by ${getUserName(campaign.owner)}`}
       </Typography>
+
+      <Tabs
+        value={tab}
+        onChange={(_, value: CampaignTab) => setTab(value)}
+        sx={{ borderBottom: 1, borderColor: 'divider', mb: 3 }}
+      >
+        <Tab
+          value={CampaignTab.Party}
+          label="Party"
+        />
+        <Tab
+          value={CampaignTab.Manage}
+          label="Manage"
+        />
+      </Tabs>
 
       {failed && (
         <Alert
@@ -134,173 +99,23 @@ export const CampaignDetail = ({
         </Alert>
       )}
 
-      <Stack spacing={3}>
-        <Card>
-          <CardHeader
-            title="Invite Players"
-            subheader="Anyone signed in with this link can join the campaign."
-            action={
-              isOwner && (
-                <Button
-                  size="small"
-                  disabled={isPending}
-                  onClick={() =>
-                    setConfirmation({
-                      title: 'Reset invite link?',
-                      message: "The current link will stop working. Members who already joined won't be affected.",
-                      action: 'Reset',
-                      onConfirm: () => resetInviteCode(campaign.id),
-                    })
-                  }
-                >
-                  Reset Link
-                </Button>
-              )
-            }
-          />
-          <CardContent>
-            <TextField
-              value={inviteUrl}
-              fullWidth
-              size="small"
-              slotProps={{
-                input: {
-                  readOnly: true,
-                  endAdornment: (
-                    <InputAdornment position="end">
-                      <IconButton
-                        aria-label="Copy invite link"
-                        edge="end"
-                        onClick={() => navigator.clipboard.writeText(inviteUrl)}
-                      >
-                        <ContentCopyIcon fontSize="small" />
-                      </IconButton>
-                    </InputAdornment>
-                  ),
-                },
-              }}
-            />
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader title="Members" />
-          <List disablePadding>
-            {campaign.members.map((member) => (
-              <ListItem
-                key={member.id}
-                secondaryAction={
-                  isOwner &&
-                  member.id !== campaign.owner.id && (
-                    <Button
-                      size="small"
-                      color="error"
-                      disabled={isPending}
-                      onClick={() =>
-                        setConfirmation({
-                          title: 'Remove member?',
-                          message: `${getUserName(member)} will be removed from the campaign, along with their characters.`,
-                          action: 'Remove',
-                          onConfirm: () => removeMember(campaign.id, member.id),
-                        })
-                      }
-                    >
-                      Remove
-                    </Button>
-                  )
-                }
-              >
-                <ListItemText primary={getUserName(member)} />
-                {member.id === campaign.owner.id && (
-                  <Chip
-                    label="Owner"
-                    size="small"
-                    sx={{ mr: 2 }}
-                  />
-                )}
-              </ListItem>
-            ))}
-          </List>
-        </Card>
-
-        <Card>
-          <CardHeader title="Characters" />
-          {!Arrays.isEmpty(campaign.characters) && (
-            <List disablePadding>
-              {campaign.characters.map((character) => (
-                <ListItem
-                  key={character.id}
-                  secondaryAction={
-                    (isOwner || character.owner.id === currentUserId) && (
-                      <Button
-                        size="small"
-                        disabled={isPending}
-                        onClick={() => run(() => removeCharacter(campaign.id, character.id))}
-                      >
-                        Remove
-                      </Button>
-                    )
-                  }
-                >
-                  <ListItemText
-                    primary={getCharacterName(character)}
-                    secondary={`Level ${character.level} · ${getUserName(character.owner)}`}
-                  />
-                </ListItem>
-              ))}
-            </List>
-          )}
-          <CardContent>
-            {Arrays.isEmpty(eligibleCharacters) ? (
-              <Typography
-                variant="body2"
-                color="text.secondary"
-              >
-                You have no characters to add. Characters must use this campaign&apos;s ruleset and extensions, and can only be in one campaign.{' '}
-                <Link href="/characters/new">Create a character</Link>
-              </Typography>
-            ) : (
-              <Box sx={{ display: 'flex', gap: 2 }}>
-                <TextField
-                  select
-                  size="small"
-                  label="Add one of your characters"
-                  value={selectedCharacterId}
-                  onChange={(event) => setSelectedCharacterId(event.target.value)}
-                  sx={{ flexGrow: 1 }}
-                >
-                  {eligibleCharacters.map((character) => (
-                    <MenuItem
-                      key={character.id}
-                      value={character.id}
-                    >
-                      {getCharacterName(character)} · Level {character.level}
-                    </MenuItem>
-                  ))}
-                </TextField>
-                <Button
-                  variant="contained"
-                  disabled={selectedCharacterId === '' || isPending}
-                  onClick={() =>
-                    run(async () => {
-                      await addCharacter(campaign.id, selectedCharacterId as UuidV7)
-                      setSelectedCharacterId('')
-                    })
-                  }
-                >
-                  Add
-                </Button>
-              </Box>
-            )}
-          </CardContent>
-        </Card>
-      </Stack>
-
-      <ConfirmDialog
-        confirmation={confirmation}
-        onConfirm={confirm}
-        onClose={() => setConfirmation(null)}
-      />
+      {tab === CampaignTab.Party ? (
+        <CampaignParty
+          campaign={campaign}
+          currentUserId={currentUserId}
+          characters={characters}
+          isPending={isPending}
+          run={run}
+        />
+      ) : (
+        <CampaignManage
+          campaign={campaign}
+          currentUserId={currentUserId}
+          inviteUrl={inviteUrl}
+          isPending={isPending}
+          run={run}
+        />
+      )}
     </Box>
   )
 }

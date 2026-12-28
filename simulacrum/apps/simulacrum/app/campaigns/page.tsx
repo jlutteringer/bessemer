@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation'
 import { getSession } from '@simulacrum/application/auth/session'
 import { getApiContext } from '@simulacrum/application/api'
 import { CampaignList } from '@simulacrum/ui/campaign/CampaignList'
-import { CampaignApi } from '@simulacrum/common'
+import { CampaignApi, UserApi } from '@simulacrum/common'
 
 const CampaignsPage = async () => {
   const session = await getSession()
@@ -10,8 +10,14 @@ const CampaignsPage = async () => {
     redirect('/login')
   }
 
-  const campaigns = await CampaignApi.listCampaigns(await getApiContext())
-  return <CampaignList campaigns={campaigns} />
+  const context = await getApiContext()
+  const [campaigns, user] = await Promise.all([CampaignApi.listCampaigns(context), UserApi.fetchCurrentUser(context)])
+  return (
+    <CampaignList
+      campaigns={campaigns}
+      currentUserId={user.id}
+    />
+  )
 }
 
 export default CampaignsPage
