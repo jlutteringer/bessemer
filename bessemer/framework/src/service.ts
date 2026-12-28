@@ -1,3 +1,4 @@
+import type { AsyncLocalStorage } from 'node:async_hooks'
 import { createGlobalVariable } from '@bessemer/cornerstone/global-variable'
 import { Arrays, Assertions, Loggers, Objects } from '@bessemer/cornerstone'
 import { Layer } from '@bessemer/framework/layer'
@@ -19,6 +20,7 @@ export type ServiceContainer = {
 export type ServiceScope = {
   define: <T>() => <const Id extends string>(id: Id) => Service<Id, T>
   initialize: <Provides extends string>(layer: Layer<Provides, never>) => void
+  run: <T>(container: ServiceContainer, runnable: () => T) => T
   dispose: () => Promise<void>
 }
 
@@ -87,12 +89,20 @@ export const build = <Provides extends string>(layer: Layer<Provides, never>): S
   }
 }
 
+// Not imported, so that this module can still be bundled for the browser
+const createContainerStorage = (): AsyncLocalStorage<ServiceContainer> | null => {
+  const asyncHooks = typeof process === 'undefined' ? undefined : process.getBuiltinModule?.('node:async_hooks')
+  return Objects.isNil(asyncHooks) ? null : new asyncHooks.AsyncLocalStorage<ServiceContainer>()
+}
+
 // Services resolve from the container of the scope they are defined in, so an application can run separate sets of services side by side
 export const scope = (name: string): ServiceScope => {
   const GlobalContainer = createGlobalVariable<ServiceContainer | null>(`ServiceContainer/${name}`, () => null)
 
+  const ContainerStorage = createGlobalVariable(`ServiceContainerStorage/${name}`, createContainerStorage)
+
   const getContainer = (id: string): ServiceContainer => {
-    const container = GlobalContainer.getValue()
+    const container = ContainerStorage.getValue()?.getStore() ?? GlobalContainer.getValue()
     Assertions.assertPresent(container, () => `Unable to resolve service: ${id}, the ${name} service scope is not initialized`)
     return container
   }
@@ -123,13 +133,19 @@ export const scope = (name: string): ServiceScope => {
     }
   }
 
+  const run = <T>(container: ServiceContainer, runnable: () => T): T => {
+    const storage = ContainerStorage.getValue()
+    Assertions.assertPresent(storage, () => 'Services.run is only supported on the server')
+    return storage.run(container, runnable)
+  }
+
   const dispose = async (): Promise<void> => {
     const container = GlobalContainer.getValue()
     GlobalContainer.setValue(null)
     await container?.dispose()
   }
 
-  return { define, initialize, dispose }
+  return { define, initialize, run, dispose }
 }
 
-export const { define, initialize, dispose } = scope('Default')
+export const { define, initialize, run, dispose } = scope('Default')

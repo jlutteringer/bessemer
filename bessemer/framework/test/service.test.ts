@@ -160,3 +160,31 @@ test('services that were built are disposed when a later one fails to build', as
   await new Promise(setImmediate)
   expect(dispose).toHaveBeenCalledTimes(1)
 })
+
+test('run resolves services from its own container, including concurrently', async () => {
+  Services.initialize(clientLayer('global'))
+  const greet = async () => {
+    await new Promise((resolve) => setTimeout(resolve, 5))
+    return Greeter.get().greet()
+  }
+
+  const [first, second] = [Services.build(clientLayer('a')), Services.build(clientLayer('b'))]
+  const results = await Promise.all([
+    Services.run(first, greet),
+    Services.run(second, async () => [await Services.run(first, greet), await greet()]),
+    greet(),
+  ])
+
+  expect(results).toEqual(['hello from a', ['hello from a', 'hello from b'], 'hello from global'])
+})
+
+test('run does not fall back to the initialized container', () => {
+  Services.initialize(clientLayer('global'))
+  expect(() => Services.run(Services.build(GreetingLayer), () => Client.get())).toThrow('Service not provided: Client')
+})
+
+test('run only applies to its own scope', () => {
+  const other = Services.scope('Other')
+  Services.initialize(clientLayer('global'))
+  expect(other.run(Services.build(clientLayer('a')), () => Greeter.get().greet())).toBe('hello from global')
+})
