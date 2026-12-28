@@ -1,15 +1,7 @@
-import { Loggers, Objects, Tags, Urls } from '@bessemer/cornerstone'
-import { LogLevel } from '@bessemer/cornerstone/logger'
-import { PinoLogger } from '@bessemer/logger-pino'
-import { pino } from 'pino'
-import { Services } from '@bessemer/framework'
+import { Objects, Tags, Urls } from '@bessemer/cornerstone'
 import { BessemerModule, ClientContextType } from '@bessemer/core'
 import { headers } from 'next/headers'
 import { FoundryApplicationContext, FoundryApplicationModule, FoundryClientContext, FoundryOptions } from '@bessemer/foundry/application'
-import { ApplicationLayer } from '@simulacrum/application/layer'
-
-Loggers.initialize(new PinoLogger(pino({ level: LogLevel.Trace })))
-Services.initialize(ApplicationLayer)
 
 export type ApplicationOptions = FoundryOptions
 

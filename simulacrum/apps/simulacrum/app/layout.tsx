@@ -5,15 +5,14 @@ import Head from 'next/head'
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter'
 import { Roboto } from 'next/font/google'
 import { CssBaseline } from '@mui/material'
-import { ApplicationContext, ApplicationModule, ApplicationOptions } from '@simulacrum/application'
+import { ApplicationContext, ApplicationOptions } from '@simulacrum/application'
 import { ClientApplicationProvider } from '@simulacrum/ui/application/use-client-context'
 import { ReactNode, use } from 'react'
 import { ApplicationUiLayer } from '@simulacrum/application/ui-layer'
-import { ApplicationProperties } from '@simulacrum/application/properties'
+import { initializeApplication } from '@simulacrum/application/initialize'
 import { QueryClientProvider } from '@simulacrum/app/QueryClientProvider'
 import { ThemeProvider } from '@mui/material/styles'
 import theme from '@simulacrum/ui/theme'
-import { Bessemer } from '@bessemer/core'
 import { BessemerNext } from '@bessemer/framework-next'
 import { UiServices } from '@bessemer/framework-next/ui-services'
 
@@ -33,10 +32,7 @@ export const metadata: Metadata = {
 UiServices.initialize(ApplicationUiLayer)
 
 // TODO right now we have to put this in two places due to the static build not invoking instrumentation.ts...
-Bessemer.configure({
-  applicationProvider: ApplicationModule,
-  properties: ApplicationProperties,
-})
+initializeApplication()
 
 const RootLayout = ({
   children,

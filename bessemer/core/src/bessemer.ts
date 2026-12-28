@@ -2,7 +2,7 @@ import { BessemerApplicationContext, BessemerModule, BessemerOptions, ClientCont
 import { PropertyRecord } from '@bessemer/cornerstone/property'
 import { Assertions, Loggers, Objects, Properties } from '@bessemer/cornerstone'
 import { RscRuntimes } from '@bessemer/react'
-import { createGlobalVariable } from '@bessemer/cornerstone/global-variable'
+import { Services } from '@bessemer/framework'
 import { Tag } from '@bessemer/cornerstone/tag'
 import { DEPRECATEDDeepPartial } from '@bessemer/cornerstone/types'
 
@@ -20,31 +20,13 @@ export type BessemerConfiguration<ApplicationContext extends BessemerApplication
   properties: PropertyRecord<ApplicationOptions>
 }
 
-const GlobalConfiguration = createGlobalVariable<BessemerConfiguration<any, any> | null>('BessemerConfiguration', () => null)
-
-// The latest configuration wins, so modules re-evaluated by a hot reload apply to the next request
-export const configure = <ApplicationContext extends BessemerApplicationContext, ApplicationOptions extends BessemerOptions>(
-  configuration: BessemerConfiguration<ApplicationContext, ApplicationOptions>
-): void => {
-  Assertions.assert(RscRuntimes.isServer)
-  GlobalConfiguration.setValue(configuration)
-}
-
-const getConfiguration = <ApplicationContext extends BessemerApplicationContext, ApplicationOptions extends BessemerOptions>(): BessemerConfiguration<
-  ApplicationContext,
-  ApplicationOptions
-> => {
-  Assertions.assert(RscRuntimes.isServer)
-
-  const configuration = GlobalConfiguration.getValue()
-  Assertions.assertPresent(configuration, () => 'Unable to resolve Bessemer configuration, did you call Bessemer.configure(...)?')
-  return configuration
-}
+export const BessemerConfiguration = Services.define<BessemerConfiguration<any, any>>()('BessemerConfiguration')
 
 export const initialize = async <ApplicationContext extends BessemerApplicationContext, ApplicationOptions extends BessemerOptions>(
   additionalTags: Array<Tag> = []
 ): Promise<BessemerInstance<ApplicationContext, ApplicationOptions>> => {
-  const { applicationProvider, properties } = getConfiguration<ApplicationContext, ApplicationOptions>()
+  Assertions.assert(RscRuntimes.isServer)
+  const { applicationProvider, properties }: BessemerConfiguration<ApplicationContext, ApplicationOptions> = BessemerConfiguration.get()
 
   const dependencyList = buildDependencyList(applicationProvider)
   const tags = await dependencyList.reduce(async (tags, module) => (await module.tags?.(await tags)) ?? (await tags), Promise.resolve(additionalTags))
