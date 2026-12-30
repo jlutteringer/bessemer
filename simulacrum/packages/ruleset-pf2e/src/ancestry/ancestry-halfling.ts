@@ -136,12 +136,10 @@ export const Halfling = Traits.defineTrait('ancestry/halfling', {
     CharacterEffects.gainCharacterOption(SelectHalflingAncestryBoost),
     CharacterEffects.gainCharacterOption(SelectHalflingHeritage),
     CharacterEffects.gainCharacterOption(SelectHalflingFeat1),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainCharacterOption(SelectHalflingFeat5),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [
-      CharacterEffects.gainCharacterOption(SelectHalflingFeat9),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      5: [CharacterEffects.gainCharacterOption(SelectHalflingFeat5)],
+      9: [CharacterEffects.gainCharacterOption(SelectHalflingFeat9)],
+    }),
   ],
 })
 

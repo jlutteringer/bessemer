@@ -1,6 +1,6 @@
 import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
-import { Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
+import { NumericExpressions } from '@bessemer/cornerstone/expression'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import * as ActionEconomy from '@simulacrum/ruleset-pf2e/action-economy'
 import {
@@ -374,31 +374,17 @@ export const Fighter = Traits.defineTrait('fighter', {
     CharacterEffects.gainTrait(ReactiveStrike),
     CharacterEffects.gainTrait(FighterShieldBlock),
     CharacterEffects.gainCharacterOption(SelectFighterFeat1),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 2), [
-      CharacterEffects.gainCharacterOption(SelectFighterFeat2),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [CharacterEffects.gainTrait(Bravery)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 4), [
-      CharacterEffects.gainCharacterOption(SelectFighterFeat4),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [CharacterEffects.gainTrait(FighterWeaponMastery)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 6), [
-      CharacterEffects.gainCharacterOption(SelectFighterFeat6),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [
-      CharacterEffects.gainTrait(BattlefieldSurveyor),
-      CharacterEffects.gainTrait(FighterWeaponSpecialization),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 8), [
-      CharacterEffects.gainCharacterOption(SelectFighterFeat8),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [
-      CharacterEffects.gainTrait(BattleHardened),
-      CharacterEffects.gainTrait(CombatFlexibility),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 10), [
-      CharacterEffects.gainCharacterOption(SelectFighterFeat10),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      2: [CharacterEffects.gainCharacterOption(SelectFighterFeat2)],
+      3: [CharacterEffects.gainTrait(Bravery)],
+      4: [CharacterEffects.gainCharacterOption(SelectFighterFeat4)],
+      5: [CharacterEffects.gainTrait(FighterWeaponMastery)],
+      6: [CharacterEffects.gainCharacterOption(SelectFighterFeat6)],
+      7: [CharacterEffects.gainTrait(BattlefieldSurveyor), CharacterEffects.gainTrait(FighterWeaponSpecialization)],
+      8: [CharacterEffects.gainCharacterOption(SelectFighterFeat8)],
+      9: [CharacterEffects.gainTrait(BattleHardened), CharacterEffects.gainTrait(CombatFlexibility)],
+      10: [CharacterEffects.gainCharacterOption(SelectFighterFeat10)],
+    }),
   ],
 })
 

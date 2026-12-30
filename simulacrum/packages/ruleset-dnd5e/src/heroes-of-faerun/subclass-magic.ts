@@ -118,7 +118,7 @@ export const CollegeOfTheMoon = Traits.defineTrait('bard/college-of-the-moon', {
   tags: [Bard.BardSubclass],
   effects: [
     CharacterEffects.gainTrait(PrimalLore),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Bard.Level6), [CharacterEffects.gainAbility(Spells.Moonbeam, null)]),
+    CharacterEffects.progression(BardLevel.variable, { 6: [CharacterEffects.gainAbility(Spells.Moonbeam)] }),
   ],
 })
 
@@ -232,27 +232,29 @@ export const KnowledgeDomainSpells = Traits.defineTrait('cleric/knowledge-domain
   name: 'Knowledge Domain Spells',
   description: "You always have your domain's spells prepared. They count as Cleric spells for you, but not against the number you can prepare.",
   effects: [
-    CharacterEffects.gainAbility(Spells.Command, null),
-    CharacterEffects.gainAbility(Spells.ComprehendLanguages, null),
-    CharacterEffects.gainAbility(Spells.DetectMagic, null),
-    CharacterEffects.gainAbility(Spells.DetectThoughts, null),
-    CharacterEffects.gainAbility(Spells.Identify, null),
-    CharacterEffects.gainAbility(Spells.MindSpike, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Cleric.Level5), [
-      CharacterEffects.gainAbility(Spells.DispelMagic, null),
-      CharacterEffects.gainAbility(Spells.Nondetection, null),
-      CharacterEffects.gainAbility(Spells.Tongues, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Cleric.Level7), [
-      CharacterEffects.gainAbility(Spells.ArcaneEye, null),
-      CharacterEffects.gainAbility(Spells.Banishment, null),
-      CharacterEffects.gainAbility(Spells.Confusion, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Cleric.Level9), [
-      CharacterEffects.gainAbility(Spells.LegendLore, null),
-      CharacterEffects.gainAbility(Spells.Scrying, null),
-      CharacterEffects.gainAbility(Spells.SynapticStatic, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.Command),
+    CharacterEffects.gainAbility(Spells.ComprehendLanguages),
+    CharacterEffects.gainAbility(Spells.DetectMagic),
+    CharacterEffects.gainAbility(Spells.DetectThoughts),
+    CharacterEffects.gainAbility(Spells.Identify),
+    CharacterEffects.gainAbility(Spells.MindSpike),
+    CharacterEffects.progression(PlayerCharacteristics.ClericLevel.variable, {
+      5: [
+        CharacterEffects.gainAbility(Spells.DispelMagic),
+        CharacterEffects.gainAbility(Spells.Nondetection),
+        CharacterEffects.gainAbility(Spells.Tongues),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.ArcaneEye),
+        CharacterEffects.gainAbility(Spells.Banishment),
+        CharacterEffects.gainAbility(Spells.Confusion),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.LegendLore),
+        CharacterEffects.gainAbility(Spells.Scrying),
+        CharacterEffects.gainAbility(Spells.SynapticStatic),
+      ],
+    }),
   ],
 })
 
@@ -320,7 +322,7 @@ export const KnowledgeDomain = Traits.defineTrait('cleric/knowledge-domain', {
   effects: [
     CharacterEffects.gainTrait(KnowledgeDomainSpells),
     CharacterEffects.gainTrait(BlessingsOfKnowledge),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Cleric.Level6), [CharacterEffects.gainTrait(UnfetteredMind)]),
+    CharacterEffects.progression(PlayerCharacteristics.ClericLevel.variable, { 6: [CharacterEffects.gainTrait(UnfetteredMind)] }),
   ],
 })
 
@@ -477,22 +479,15 @@ export const SpellfireSpells = Traits.defineTrait('sorcerer/spellfire-spells', {
   description:
     'You always have certain spells prepared, with more at Sorcerer levels 5, 7, and 9. They count as Sorcerer spells, but not against the number you can prepare.',
   effects: [
-    CharacterEffects.gainAbility(Spells.CureWounds, null),
-    CharacterEffects.gainAbility(Spells.GuidingBolt, null),
-    CharacterEffects.gainAbility(Spells.LesserRestoration, null),
-    CharacterEffects.gainAbility(Spells.ScorchingRay, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Sorcerer.Level5), [
-      CharacterEffects.gainAbility(Spells.AuraOfVitality, null),
-      CharacterEffects.gainAbility(Spells.DispelMagic, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Sorcerer.Level7), [
-      CharacterEffects.gainAbility(Spells.FireShield, null),
-      CharacterEffects.gainAbility(Spells.WallOfFire, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Sorcerer.Level9), [
-      CharacterEffects.gainAbility(Spells.GreaterRestoration, null),
-      CharacterEffects.gainAbility(Spells.FlameStrike, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.CureWounds),
+    CharacterEffects.gainAbility(Spells.GuidingBolt),
+    CharacterEffects.gainAbility(Spells.LesserRestoration),
+    CharacterEffects.gainAbility(Spells.ScorchingRay),
+    CharacterEffects.progression(SorcererLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.AuraOfVitality), CharacterEffects.gainAbility(Spells.DispelMagic)],
+      7: [CharacterEffects.gainAbility(Spells.FireShield), CharacterEffects.gainAbility(Spells.WallOfFire)],
+      9: [CharacterEffects.gainAbility(Spells.GreaterRestoration), CharacterEffects.gainAbility(Spells.FlameStrike)],
+    }),
   ],
 })
 
@@ -503,8 +498,10 @@ export const SpellfireSorcery = Traits.defineTrait('sorcerer/spellfire-sorcery',
   effects: [
     CharacterEffects.gainTrait(SpellfireSpells),
     CharacterEffects.gainAbility(SpellfireBurst),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Sorcerer.Level6), [CharacterEffects.gainAbility(Spells.Counterspell, null)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Sorcerer.Level14), [CharacterEffects.gainTrait(HonedSpellfire)]),
+    CharacterEffects.progression(SorcererLevel.variable, {
+      6: [CharacterEffects.gainAbility(Spells.Counterspell)],
+      14: [CharacterEffects.gainTrait(HonedSpellfire)],
+    }),
   ],
 })
 

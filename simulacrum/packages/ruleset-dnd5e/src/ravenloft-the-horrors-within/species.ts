@@ -10,7 +10,7 @@ import {
   Traits,
 } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
-import { Expressions, RandomExpressions } from '@bessemer/cornerstone/expression'
+import { RandomExpressions } from '@bessemer/cornerstone/expression'
 import { AbilityPatchProps } from '@simulacrum/ruleset/ability'
 import { ActionRelation, ActionRole, ModifyTarget, TriggerEvent } from '@simulacrum/ruleset/action'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
@@ -56,18 +56,20 @@ export const Dhampir = Traits.defineTrait('species/dhampir', {
     CharacterEffects.modifyCharacteristic(MovementSpeed, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainAbility(Darkvision),
     CharacterEffects.gainAbility(SpiderClimb),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.modifyAbility(
-        SpiderClimb,
-        Attributes.modifier(
-          Patches.patch<AbilityPatchProps>({
-            effects: Patches.concatenate([
-              CharacterEffects.descriptive('You can move up, down, and across vertical surfaces and along ceilings, leaving your hands free.'),
-            ]),
-          })
-        )
-      ),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      3: [
+        CharacterEffects.modifyAbility(
+          SpiderClimb,
+          Attributes.modifier(
+            Patches.patch<AbilityPatchProps>({
+              effects: Patches.concatenate([
+                CharacterEffects.descriptive('You can move up, down, and across vertical surfaces and along ceilings, leaving your hands free.'),
+              ]),
+            })
+          )
+        ),
+      ],
+    }),
   ],
 })
 

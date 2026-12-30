@@ -1328,7 +1328,7 @@ export const WarriorOfMercy = Traits.defineTrait('monk/warrior-of-mercy', {
     CharacterEffects.gainAbility(HandOfHarm),
     CharacterEffects.gainAbility(HandOfHealing),
     CharacterEffects.gainTrait(ImplementsOfMercy),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level6), [CharacterEffects.gainTrait(PhysiciansTouch)]),
+    CharacterEffects.progression(MonkLevel.variable, { 6: [CharacterEffects.gainTrait(PhysiciansTouch)] }),
   ],
 })
 

@@ -835,8 +835,8 @@ export const WordsOfCreation = Traits.defineTrait('bard/words-of-creation', {
   name: 'Words of Creation',
   description: 'You have mastered the words of life and death, and always have the **Power Word Heal** and **Power Word Kill** spells prepared.',
   effects: [
-    CharacterEffects.gainAbility(Spells.PowerWordHeal, null),
-    CharacterEffects.gainAbility(Spells.PowerWordKill, null),
+    CharacterEffects.gainAbility(Spells.PowerWordHeal),
+    CharacterEffects.gainAbility(Spells.PowerWordKill),
     CharacterEffects.descriptive(
       'When you cast either spell, you can target a **second creature** with it if that creature is within 10 feet of the first target.'
     ),
@@ -992,9 +992,9 @@ export const CollegeOfGlamour = Traits.defineTrait('bard/college-of-glamour', {
   description: 'Bards who weave the **beguiling magic of the Feywild** into their performances, stirring wonder and dread alike.',
   tags: [BardSubclass],
   effects: [
-    CharacterEffects.gainAbility(Spells.CharmPerson, null),
-    CharacterEffects.gainAbility(Spells.MirrorImage, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level6), [CharacterEffects.gainAbility(Spells.Command, null)]),
+    CharacterEffects.gainAbility(Spells.CharmPerson),
+    CharacterEffects.gainAbility(Spells.MirrorImage),
+    CharacterEffects.progression(BardLevel.variable, { 6: [CharacterEffects.gainAbility(Spells.Command)] }),
   ],
 })
 
@@ -1240,7 +1240,7 @@ export const CollegeOfLore = Traits.defineTrait('bard/college-of-lore', {
   tags: [BardSubclass],
   effects: [
     CharacterEffects.gainTrait(BonusProficiencies),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level6), [CharacterEffects.gainTrait(MagicalDiscoveries)]),
+    CharacterEffects.progression(BardLevel.variable, { 6: [CharacterEffects.gainTrait(MagicalDiscoveries)] }),
   ],
 })
 

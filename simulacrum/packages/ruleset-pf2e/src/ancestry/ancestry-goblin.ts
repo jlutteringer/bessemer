@@ -1,6 +1,5 @@
 import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
-import { Expressions } from '@bessemer/cornerstone/expression'
 import {
   AiuvarinFeat,
   Ancestry,
@@ -120,8 +119,10 @@ export const Goblin = Traits.defineTrait('ancestry/goblin', {
     CharacterEffects.gainTrait(Darkvision),
     CharacterEffects.gainCharacterOption(SelectGoblinHeritage),
     CharacterEffects.gainCharacterOption(SelectGoblinFeat1),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [CharacterEffects.gainCharacterOption(SelectGoblinFeat5)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [CharacterEffects.gainCharacterOption(SelectGoblinFeat9)]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      5: [CharacterEffects.gainCharacterOption(SelectGoblinFeat5)],
+      9: [CharacterEffects.gainCharacterOption(SelectGoblinFeat9)],
+    }),
   ],
 })
 

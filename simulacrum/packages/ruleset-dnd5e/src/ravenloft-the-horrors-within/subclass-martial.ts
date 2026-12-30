@@ -36,11 +36,13 @@ export const HollowWardenSpells = Traits.defineTrait('ranger/hollow-warden-spell
   description:
     'You always have these spells prepared: Wrathful Smite, then Alter Self (Ranger level 5), Phantom Steed (level 9), Dominate Beast (level 13), and Steel Wind Strike (level 17).',
   effects: [
-    CharacterEffects.gainAbility(Spells.WrathfulSmite, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Ranger.Level5), [CharacterEffects.gainAbility(Spells.AlterSelf, null)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Ranger.Level9), [CharacterEffects.gainAbility(Spells.PhantomSteed, null)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Ranger.Level13), [CharacterEffects.gainAbility(Spells.DominateBeast, null)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Ranger.Level17), [CharacterEffects.gainAbility(Spells.SteelWindStrike, null)]),
+    CharacterEffects.gainAbility(Spells.WrathfulSmite),
+    CharacterEffects.progression(PlayerCharacteristics.RangerLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.AlterSelf)],
+      9: [CharacterEffects.gainAbility(Spells.PhantomSteed)],
+      13: [CharacterEffects.gainAbility(Spells.DominateBeast)],
+      17: [CharacterEffects.gainAbility(Spells.SteelWindStrike)],
+    }),
   ],
 })
 
@@ -329,8 +331,10 @@ export const HollowWarden = Traits.defineTrait('ranger/hollow-warden', {
   effects: [
     CharacterEffects.gainTrait(HollowWardenSpells),
     CharacterEffects.gainAbility(WrathOfTheWild),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Ranger.Level7), [CharacterEffects.gainTrait(HungeringMight)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Ranger.Level11), [CharacterEffects.gainTrait(RotAndViolence)]),
+    CharacterEffects.progression(PlayerCharacteristics.RangerLevel.variable, {
+      7: [CharacterEffects.gainTrait(HungeringMight)],
+      11: [CharacterEffects.gainTrait(RotAndViolence)],
+    }),
   ],
 })
 
@@ -1161,26 +1165,28 @@ export const TokensOfTheDeparted = Traits.defineTrait('rogue/tokens-of-the-depar
         })
       )
     ),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Rogue.Level13), [
-      CharacterEffects.modifyResourcePool(
-        SoulTrinkets,
-        Attributes.modifier(
-          Patches.patch<ResourcePool>({
-            size: Patches.sum(1),
-          })
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Rogue.Level17), [
-      CharacterEffects.modifyResourcePool(
-        SoulTrinkets,
-        Attributes.modifier(
-          Patches.patch<ResourcePool>({
-            size: Patches.sum(1),
-          })
-        )
-      ),
-    ]),
+    CharacterEffects.progression(RogueLevel.variable, {
+      13: [
+        CharacterEffects.modifyResourcePool(
+          SoulTrinkets,
+          Attributes.modifier(
+            Patches.patch<ResourcePool>({
+              size: Patches.sum(1),
+            })
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.modifyResourcePool(
+          SoulTrinkets,
+          Attributes.modifier(
+            Patches.patch<ResourcePool>({
+              size: Patches.sum(1),
+            })
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -1249,8 +1255,10 @@ export const Phantom = Traits.defineTrait('rogue/phantom', {
   effects: [
     CharacterEffects.gainAbility(WailsFromTheGrave),
     CharacterEffects.gainTrait(WhispersOfTheDead),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Rogue.Level9), [CharacterEffects.gainTrait(TokensOfTheDeparted)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Rogue.Level17), [CharacterEffects.gainTrait(DeathsFriend)]),
+    CharacterEffects.progression(RogueLevel.variable, {
+      9: [CharacterEffects.gainTrait(TokensOfTheDeparted)],
+      17: [CharacterEffects.gainTrait(DeathsFriend)],
+    }),
   ],
 })
 

@@ -1,9 +1,18 @@
 export * from '@simulacrum/ruleset/character-effect'
-import { CharacterEffect, CharacterEffectSource, CharacterEffectType } from '@simulacrum/ruleset/character-effect'
+import * as CharacterEffects from '@simulacrum/ruleset/character-effect'
+import {
+  CharacterEffect,
+  CharacterEffectSource,
+  CharacterEffectType,
+  ConditionalEffect,
+  GainAbilitiesEffect,
+  GainAbilityEffect,
+  ProgressionEffect,
+} from '@simulacrum/ruleset/character-effect'
 import { Modifier } from '@simulacrum/ruleset/attribute'
 import { Objects } from '@bessemer/cornerstone'
-import * as CharacterEffects from '@simulacrum/ruleset/character-effect'
-import { GainAbilitiesEffect, GainAbilityEffect } from '@simulacrum/ruleset/character-effect'
+import { Expressions } from '@bessemer/cornerstone/expression'
+import * as ProgressionTables from '@simulacrum/common/engine/progression-table'
 import * as Abilities from '@simulacrum/common/engine/ability'
 import { AbilityReference } from '@simulacrum/common/engine/ability'
 import { LoadoutTypeReference } from '@simulacrum/common/engine/loadout'
@@ -14,12 +23,32 @@ export const filter = <T extends CharacterEffect>(effects: Array<CharacterEffect
   return matchingEffects as Array<T>
 }
 
+export const getConditionals = (effects: Array<CharacterEffect>): Array<ConditionalEffect> => {
+  return effects.flatMap((effect) => {
+    switch (effect.type) {
+      case CharacterEffects.CharacterEffectTypeEnum.Conditional:
+        return [effect as ConditionalEffect]
+      case CharacterEffects.CharacterEffectTypeEnum.Progression: {
+        const progression = effect as ProgressionEffect
+        return ProgressionTables.getRows(progression.effects).map(([level, row]) =>
+          CharacterEffects.conditional(Expressions.greaterThanOrEqual(progression.level, level), row)
+        )
+      }
+      default:
+        return []
+    }
+  })
+}
+
+export const flatten = (effects: Array<CharacterEffect>): Array<CharacterEffect> => {
+  return [...effects, ...getConditionals(effects).flatMap((it) => flatten(it.effects))]
+}
+
 export type GainedAbility = {
   ability: AbilityReference
   loadout: LoadoutTypeReference | null
 }
 
-/** Every ability the effects give, whether by name or by filter. An ability given more than once is listed each time. */
 export const getGainedAbilities = (effects: Array<CharacterEffect>, ruleset: Ruleset): Array<GainedAbility> => {
   return effects.flatMap((effect) => {
     switch (effect.type) {

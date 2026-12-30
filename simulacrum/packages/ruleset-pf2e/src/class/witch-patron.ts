@@ -1,5 +1,4 @@
 import { Tags, CharacterOptions, CharacterValues, CharacterEffects, Traits } from '@simulacrum/ruleset'
-import { Expressions } from '@bessemer/cornerstone/expression'
 import * as Spells from '@simulacrum/ruleset-pf2e/spell/spell'
 import {
   Arcane,
@@ -60,33 +59,17 @@ export const WitchArcaneSpellcasting = Traits.defineTrait('witch/spellcasting/ar
   effects: [
     CharacterEffects.gainCharacterOption(SelectWitchArcaneCantrip, { count: 10 }),
     CharacterEffects.gainCharacterOption(SelectWitchArcaneSpell1, { count: 5 }),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 2), [
-      CharacterEffects.gainCharacterOption(SelectWitchArcaneSpell1, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainCharacterOption(SelectWitchArcaneSpell2, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 4), [
-      CharacterEffects.gainCharacterOption(SelectWitchArcaneSpell2, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainCharacterOption(SelectWitchArcaneSpell3, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 6), [
-      CharacterEffects.gainCharacterOption(SelectWitchArcaneSpell3, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [
-      CharacterEffects.gainCharacterOption(SelectWitchArcaneSpell4, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 8), [
-      CharacterEffects.gainCharacterOption(SelectWitchArcaneSpell4, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [
-      CharacterEffects.gainCharacterOption(SelectWitchArcaneSpell5, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 10), [
-      CharacterEffects.gainCharacterOption(SelectWitchArcaneSpell5, { count: 2 }),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      2: [CharacterEffects.gainCharacterOption(SelectWitchArcaneSpell1, { count: 2 })],
+      3: [CharacterEffects.gainCharacterOption(SelectWitchArcaneSpell2, { count: 2 })],
+      4: [CharacterEffects.gainCharacterOption(SelectWitchArcaneSpell2, { count: 2 })],
+      5: [CharacterEffects.gainCharacterOption(SelectWitchArcaneSpell3, { count: 2 })],
+      6: [CharacterEffects.gainCharacterOption(SelectWitchArcaneSpell3, { count: 2 })],
+      7: [CharacterEffects.gainCharacterOption(SelectWitchArcaneSpell4, { count: 2 })],
+      8: [CharacterEffects.gainCharacterOption(SelectWitchArcaneSpell4, { count: 2 })],
+      9: [CharacterEffects.gainCharacterOption(SelectWitchArcaneSpell5, { count: 2 })],
+      10: [CharacterEffects.gainCharacterOption(SelectWitchArcaneSpell5, { count: 2 })],
+    }),
   ],
 })
 
@@ -130,33 +113,17 @@ export const WitchDivineSpellcasting = Traits.defineTrait('witch/spellcasting/di
   effects: [
     CharacterEffects.gainCharacterOption(SelectWitchDivineCantrip, { count: 10 }),
     CharacterEffects.gainCharacterOption(SelectWitchDivineSpell1, { count: 5 }),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 2), [
-      CharacterEffects.gainCharacterOption(SelectWitchDivineSpell1, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainCharacterOption(SelectWitchDivineSpell2, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 4), [
-      CharacterEffects.gainCharacterOption(SelectWitchDivineSpell2, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainCharacterOption(SelectWitchDivineSpell3, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 6), [
-      CharacterEffects.gainCharacterOption(SelectWitchDivineSpell3, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [
-      CharacterEffects.gainCharacterOption(SelectWitchDivineSpell4, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 8), [
-      CharacterEffects.gainCharacterOption(SelectWitchDivineSpell4, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [
-      CharacterEffects.gainCharacterOption(SelectWitchDivineSpell5, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 10), [
-      CharacterEffects.gainCharacterOption(SelectWitchDivineSpell5, { count: 2 }),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      2: [CharacterEffects.gainCharacterOption(SelectWitchDivineSpell1, { count: 2 })],
+      3: [CharacterEffects.gainCharacterOption(SelectWitchDivineSpell2, { count: 2 })],
+      4: [CharacterEffects.gainCharacterOption(SelectWitchDivineSpell2, { count: 2 })],
+      5: [CharacterEffects.gainCharacterOption(SelectWitchDivineSpell3, { count: 2 })],
+      6: [CharacterEffects.gainCharacterOption(SelectWitchDivineSpell3, { count: 2 })],
+      7: [CharacterEffects.gainCharacterOption(SelectWitchDivineSpell4, { count: 2 })],
+      8: [CharacterEffects.gainCharacterOption(SelectWitchDivineSpell4, { count: 2 })],
+      9: [CharacterEffects.gainCharacterOption(SelectWitchDivineSpell5, { count: 2 })],
+      10: [CharacterEffects.gainCharacterOption(SelectWitchDivineSpell5, { count: 2 })],
+    }),
   ],
 })
 
@@ -200,33 +167,17 @@ export const WitchOccultSpellcasting = Traits.defineTrait('witch/spellcasting/oc
   effects: [
     CharacterEffects.gainCharacterOption(SelectWitchOccultCantrip, { count: 10 }),
     CharacterEffects.gainCharacterOption(SelectWitchOccultSpell1, { count: 5 }),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 2), [
-      CharacterEffects.gainCharacterOption(SelectWitchOccultSpell1, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainCharacterOption(SelectWitchOccultSpell2, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 4), [
-      CharacterEffects.gainCharacterOption(SelectWitchOccultSpell2, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainCharacterOption(SelectWitchOccultSpell3, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 6), [
-      CharacterEffects.gainCharacterOption(SelectWitchOccultSpell3, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [
-      CharacterEffects.gainCharacterOption(SelectWitchOccultSpell4, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 8), [
-      CharacterEffects.gainCharacterOption(SelectWitchOccultSpell4, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [
-      CharacterEffects.gainCharacterOption(SelectWitchOccultSpell5, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 10), [
-      CharacterEffects.gainCharacterOption(SelectWitchOccultSpell5, { count: 2 }),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      2: [CharacterEffects.gainCharacterOption(SelectWitchOccultSpell1, { count: 2 })],
+      3: [CharacterEffects.gainCharacterOption(SelectWitchOccultSpell2, { count: 2 })],
+      4: [CharacterEffects.gainCharacterOption(SelectWitchOccultSpell2, { count: 2 })],
+      5: [CharacterEffects.gainCharacterOption(SelectWitchOccultSpell3, { count: 2 })],
+      6: [CharacterEffects.gainCharacterOption(SelectWitchOccultSpell3, { count: 2 })],
+      7: [CharacterEffects.gainCharacterOption(SelectWitchOccultSpell4, { count: 2 })],
+      8: [CharacterEffects.gainCharacterOption(SelectWitchOccultSpell4, { count: 2 })],
+      9: [CharacterEffects.gainCharacterOption(SelectWitchOccultSpell5, { count: 2 })],
+      10: [CharacterEffects.gainCharacterOption(SelectWitchOccultSpell5, { count: 2 })],
+    }),
   ],
 })
 
@@ -270,33 +221,17 @@ export const WitchPrimalSpellcasting = Traits.defineTrait('witch/spellcasting/pr
   effects: [
     CharacterEffects.gainCharacterOption(SelectWitchPrimalCantrip, { count: 10 }),
     CharacterEffects.gainCharacterOption(SelectWitchPrimalSpell1, { count: 5 }),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 2), [
-      CharacterEffects.gainCharacterOption(SelectWitchPrimalSpell1, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainCharacterOption(SelectWitchPrimalSpell2, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 4), [
-      CharacterEffects.gainCharacterOption(SelectWitchPrimalSpell2, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainCharacterOption(SelectWitchPrimalSpell3, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 6), [
-      CharacterEffects.gainCharacterOption(SelectWitchPrimalSpell3, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [
-      CharacterEffects.gainCharacterOption(SelectWitchPrimalSpell4, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 8), [
-      CharacterEffects.gainCharacterOption(SelectWitchPrimalSpell4, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [
-      CharacterEffects.gainCharacterOption(SelectWitchPrimalSpell5, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 10), [
-      CharacterEffects.gainCharacterOption(SelectWitchPrimalSpell5, { count: 2 }),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      2: [CharacterEffects.gainCharacterOption(SelectWitchPrimalSpell1, { count: 2 })],
+      3: [CharacterEffects.gainCharacterOption(SelectWitchPrimalSpell2, { count: 2 })],
+      4: [CharacterEffects.gainCharacterOption(SelectWitchPrimalSpell2, { count: 2 })],
+      5: [CharacterEffects.gainCharacterOption(SelectWitchPrimalSpell3, { count: 2 })],
+      6: [CharacterEffects.gainCharacterOption(SelectWitchPrimalSpell3, { count: 2 })],
+      7: [CharacterEffects.gainCharacterOption(SelectWitchPrimalSpell4, { count: 2 })],
+      8: [CharacterEffects.gainCharacterOption(SelectWitchPrimalSpell4, { count: 2 })],
+      9: [CharacterEffects.gainCharacterOption(SelectWitchPrimalSpell5, { count: 2 })],
+      10: [CharacterEffects.gainCharacterOption(SelectWitchPrimalSpell5, { count: 2 })],
+    }),
   ],
 })
 

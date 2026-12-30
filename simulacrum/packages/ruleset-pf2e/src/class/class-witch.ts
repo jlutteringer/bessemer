@@ -1,6 +1,6 @@
 import { Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
-import { Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
+import { NumericExpressions } from '@bessemer/cornerstone/expression'
 import {
   Class,
   ClassFeature,
@@ -99,23 +99,17 @@ export const WitchSpellcasting = Traits.defineTrait('witch/spellcasting', {
   effects: [
     CharacterEffects.gainLoadoutSlot(CantripLoadout, { count: 5 }),
     CharacterEffects.gainLoadoutSlot(SpellRank1Loadout, { count: 2 }),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 2), [CharacterEffects.gainLoadoutSlot(SpellRank1Loadout)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainLoadoutSlot(SpellRank2Loadout, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 4), [CharacterEffects.gainLoadoutSlot(SpellRank2Loadout)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainLoadoutSlot(SpellRank3Loadout, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 6), [CharacterEffects.gainLoadoutSlot(SpellRank3Loadout)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [
-      CharacterEffects.gainLoadoutSlot(SpellRank4Loadout, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 8), [CharacterEffects.gainLoadoutSlot(SpellRank4Loadout)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [
-      CharacterEffects.gainLoadoutSlot(SpellRank5Loadout, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 10), [CharacterEffects.gainLoadoutSlot(SpellRank5Loadout)]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      2: [CharacterEffects.gainLoadoutSlot(SpellRank1Loadout)],
+      3: [CharacterEffects.gainLoadoutSlot(SpellRank2Loadout, { count: 2 })],
+      4: [CharacterEffects.gainLoadoutSlot(SpellRank2Loadout)],
+      5: [CharacterEffects.gainLoadoutSlot(SpellRank3Loadout, { count: 2 })],
+      6: [CharacterEffects.gainLoadoutSlot(SpellRank3Loadout)],
+      7: [CharacterEffects.gainLoadoutSlot(SpellRank4Loadout, { count: 2 })],
+      8: [CharacterEffects.gainLoadoutSlot(SpellRank4Loadout)],
+      9: [CharacterEffects.gainLoadoutSlot(SpellRank5Loadout, { count: 2 })],
+      10: [CharacterEffects.gainLoadoutSlot(SpellRank5Loadout)],
+    }),
   ],
 })
 
@@ -126,15 +120,11 @@ export const WitchFamiliar = Traits.defineTrait('witch/familiar', {
   tags: [ClassFeature],
   effects: [
     CharacterEffects.gainCharacterOption(SelectFamiliarAbility, { count: 3 }),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 6), [
-      CharacterEffects.gainCharacterOption(SelectFamiliarAbility),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 12), [
-      CharacterEffects.gainCharacterOption(SelectFamiliarAbility),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 18), [
-      CharacterEffects.gainCharacterOption(SelectFamiliarAbility),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      6: [CharacterEffects.gainCharacterOption(SelectFamiliarAbility)],
+      12: [CharacterEffects.gainCharacterOption(SelectFamiliarAbility)],
+      18: [CharacterEffects.gainCharacterOption(SelectFamiliarAbility)],
+    }),
   ],
 })
 
@@ -201,16 +191,16 @@ export const Witch = Traits.defineTrait('witch', {
     CharacterEffects.gainTrait(WitchSpellcasting),
     CharacterEffects.gainTrait(WitchFamiliar),
     CharacterEffects.gainTrait(WitchHexSpells),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 2), [CharacterEffects.gainCharacterOption(SelectWitchFeat2)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 4), [CharacterEffects.gainCharacterOption(SelectWitchFeat4)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [CharacterEffects.gainTrait(WitchMagicalFortitude)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 6), [CharacterEffects.gainCharacterOption(SelectWitchFeat6)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [CharacterEffects.gainTrait(WitchExpertSpellcaster)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 8), [CharacterEffects.gainCharacterOption(SelectWitchFeat8)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [CharacterEffects.gainTrait(WitchReflexExpertise)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 10), [
-      CharacterEffects.gainCharacterOption(SelectWitchFeat10),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      2: [CharacterEffects.gainCharacterOption(SelectWitchFeat2)],
+      4: [CharacterEffects.gainCharacterOption(SelectWitchFeat4)],
+      5: [CharacterEffects.gainTrait(WitchMagicalFortitude)],
+      6: [CharacterEffects.gainCharacterOption(SelectWitchFeat6)],
+      7: [CharacterEffects.gainTrait(WitchExpertSpellcaster)],
+      8: [CharacterEffects.gainCharacterOption(SelectWitchFeat8)],
+      9: [CharacterEffects.gainTrait(WitchReflexExpertise)],
+      10: [CharacterEffects.gainCharacterOption(SelectWitchFeat10)],
+    }),
   ],
 })
 

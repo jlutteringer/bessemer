@@ -1,6 +1,6 @@
 import { Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
-import { Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
+import { NumericExpressions } from '@bessemer/cornerstone/expression'
 import * as Spells from '@simulacrum/ruleset-pf2e/spell/spell'
 import * as BardFocusSpells from '@simulacrum/ruleset-pf2e/class/bard-focus-spell'
 import {
@@ -173,20 +173,16 @@ export const Bard = Traits.defineTrait('bard', {
     CharacterEffects.gainTrait(SpellRepertoire),
     CharacterEffects.gainTrait(CompositionSpells),
     CharacterEffects.gainTrait(Muses),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 2), [CharacterEffects.gainCharacterOption(SelectBardFeat2)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainTrait(ReflexExpertise),
-      CharacterEffects.gainTrait(SignatureSpells),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 4), [CharacterEffects.gainCharacterOption(SelectBardFeat4)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 6), [CharacterEffects.gainCharacterOption(SelectBardFeat6)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [CharacterEffects.gainTrait(BardExpertSpellcaster)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 8), [CharacterEffects.gainCharacterOption(SelectBardFeat8)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [
-      CharacterEffects.gainTrait(BardFortitudeExpertise),
-      CharacterEffects.gainTrait(PerformersHeart),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 10), [CharacterEffects.gainCharacterOption(SelectBardFeat10)]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      2: [CharacterEffects.gainCharacterOption(SelectBardFeat2)],
+      3: [CharacterEffects.gainTrait(ReflexExpertise), CharacterEffects.gainTrait(SignatureSpells)],
+      4: [CharacterEffects.gainCharacterOption(SelectBardFeat4)],
+      6: [CharacterEffects.gainCharacterOption(SelectBardFeat6)],
+      7: [CharacterEffects.gainTrait(BardExpertSpellcaster)],
+      8: [CharacterEffects.gainCharacterOption(SelectBardFeat8)],
+      9: [CharacterEffects.gainTrait(BardFortitudeExpertise), CharacterEffects.gainTrait(PerformersHeart)],
+      10: [CharacterEffects.gainCharacterOption(SelectBardFeat10)],
+    }),
   ],
 })
 

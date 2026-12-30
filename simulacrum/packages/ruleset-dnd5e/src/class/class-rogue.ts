@@ -744,19 +744,21 @@ export const ArcaneTricksterSpellcasting = Traits.defineTrait('rogue/arcane-tric
     CharacterEffects.gainAbility(Spells.MageHand),
     CharacterEffects.gainCharacterOption(SelectArcaneTricksterCantrip, { count: 2 }),
     CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel1, { count: 3 }),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level4), [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel1)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel2)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level8), [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel2)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level10), [
-      CharacterEffects.gainCharacterOption(SelectArcaneTricksterCantrip),
-      CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel2),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level11), [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel2)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level13), [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel3)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level14), [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel3)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level16), [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel3)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level19), [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel4)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level20), [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel4)]),
+    CharacterEffects.progression(RogueLevel.variable, {
+      4: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel1)],
+      7: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel2)],
+      8: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel2)],
+      10: [
+        CharacterEffects.gainCharacterOption(SelectArcaneTricksterCantrip),
+        CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel2),
+      ],
+      11: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel2)],
+      13: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel3)],
+      14: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel3)],
+      16: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel3)],
+      19: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel4)],
+      20: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel4)],
+    }),
   ],
 })
 
@@ -906,7 +908,7 @@ export const Assassin = Traits.defineTrait('rogue/assassin', {
   tags: [RogueSubclass],
   effects: [
     CharacterEffects.gainTrait(AssassinsTools),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [CharacterEffects.gainTrait(InfiltrationExpertise)]),
+    CharacterEffects.progression(RogueLevel.variable, { 9: [CharacterEffects.gainTrait(InfiltrationExpertise)] }),
   ],
 })
 
@@ -1021,46 +1023,48 @@ export const Soulknife = Traits.defineTrait('rogue/soulknife', {
   tags: [RogueSubclass],
   effects: [
     CharacterEffects.gainResourcePool(SoulknifeEnergyDice),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.modifyResourcePool(
-        SoulknifeEnergyDice,
-        Attributes.modifier(
-          Patches.patch<ResourcePool>({
-            size: Patches.sum(2),
-          })
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.modifyResourcePool(
-        SoulknifeEnergyDice,
-        Attributes.modifier(
-          Patches.patch<ResourcePool>({
-            size: Patches.sum(2),
-          })
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level13), [
-      CharacterEffects.modifyResourcePool(
-        SoulknifeEnergyDice,
-        Attributes.modifier(
-          Patches.patch<ResourcePool>({
-            size: Patches.sum(2),
-          })
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level17), [
-      CharacterEffects.modifyResourcePool(
-        SoulknifeEnergyDice,
-        Attributes.modifier(
-          Patches.patch<ResourcePool>({
-            size: Patches.sum(2),
-          })
-        )
-      ),
-    ]),
+    CharacterEffects.progression(RogueLevel.variable, {
+      5: [
+        CharacterEffects.modifyResourcePool(
+          SoulknifeEnergyDice,
+          Attributes.modifier(
+            Patches.patch<ResourcePool>({
+              size: Patches.sum(2),
+            })
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.modifyResourcePool(
+          SoulknifeEnergyDice,
+          Attributes.modifier(
+            Patches.patch<ResourcePool>({
+              size: Patches.sum(2),
+            })
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.modifyResourcePool(
+          SoulknifeEnergyDice,
+          Attributes.modifier(
+            Patches.patch<ResourcePool>({
+              size: Patches.sum(2),
+            })
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.modifyResourcePool(
+          SoulknifeEnergyDice,
+          Attributes.modifier(
+            Patches.patch<ResourcePool>({
+              size: Patches.sum(2),
+            })
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -1429,7 +1433,7 @@ export const Thief = Traits.defineTrait('rogue/thief', {
   name: 'Thief',
   description: 'A classic adventurer: part **burglar, treasure hunter, and explorer**.',
   tags: [RogueSubclass],
-  effects: [CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [CharacterEffects.gainTrait(SupremeSneak)])],
+  effects: [CharacterEffects.progression(RogueLevel.variable, { 9: [CharacterEffects.gainTrait(SupremeSneak)] })],
 })
 
 export const FastHands = Abilities.defineAbility('rogue/fast-hands', {

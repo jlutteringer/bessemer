@@ -74,7 +74,7 @@ engine can't express is written as text on the entity. Grouped by the missing ca
 
 ### Performance
 
-- A condition or prerequisite on a characteristic builds the whole sheet at that level. The 13+ multiclass prerequisites do this at every level, so high-level casters are the slowest characters to build. Conditions on `Abilities` do the same.
+- A condition or prerequisite on a characteristic builds the whole sheet at that level, unless only constants from traits change it (base attributes and class levels in 5e). Conditions on `Abilities` do the same.
 
 ### Generated text
 
@@ -90,9 +90,10 @@ engine can't express is written as text on the entity. Grouped by the missing ca
 
 The ruleset is written with raw engine calls and no local helpers, so what repeats is what the engine makes us repeat. Counts are lines in the source.
 
-- **Class progression.** Subclass and feature traits wrap what they give later in `CharacterEffects.conditional` on a class level trait (270 places). A level table on a trait would replace the wrappers, and the hand-written level tables in the rulebook's class sections could be generated from it. About 250 more, in the Dragonmark feats, are one per class and spell.
+- **Rulebook level tables.** The class sections' level tables are written by hand. They could be generated from the class level traits and the subclasses' `CharacterEffects.progression` rows.
+- **Dragonmark spells.** "Spells of the Mark" are added to the list of whichever class you have, so each mark repeats its spells for every class (about 350 lines). An effect that adds spells to a class's list would replace them.
 - **Spell lists.** `gainAbilities` covers the classes' own lists. Two sets of spells are still gained by name: the Artificer's (80), because an extension can't tag the base ruleset's spells, and the Dragonmark feats' (about 350), because they add a spell to a class list on one character's sheet and `gainAbilities` only sees the tags a spell was defined with.
-- **Always-prepared spells.** Each is a `gainAbility`, usually inside a level conditional. A way to gain a list of abilities by level would cover domain, oath, patron and circle spells.
+- **Always-prepared spells.** Each is a `gainAbility`, usually inside a `progression`. A way to gain a list of abilities by level would cover domain, oath, patron and circle spells.
 - **Spells by level.** "A spell of up to level N from this list" is a separate option for each N and each class.
 - **Saving throws.** Every one spells out the DC, `defenderRolls: true` and both outcomes (about 270), and half damage on a success another 110 times. A save with "half on success" built in would do.
 - **Costs and recharges.** Actions, Bonus Actions and Reactions (about 770) and "all uses on a Long Rest" (about 190) are written out in full each time.

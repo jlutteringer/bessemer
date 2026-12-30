@@ -1639,6 +1639,10 @@ export const describeEffectCondition = (condition: Expression<boolean>, ruleset:
   return Tiptap.fromMarkdown(Objects.isPresent(excluded) ? `Without ${list(excluded, 'and')}` : `While ${formatExpression(condition, scope)}`)
 }
 
+export const describeProgressionLevel = (progression: Expression<number>, level: number, ruleset: Ruleset): RichText => {
+  return Tiptap.fromMarkdown(`${formatExpression(progression, linkedScope(ruleset))} ${level}`)
+}
+
 export const describeCharacterEffect = (effect: CharacterEffect, ruleset: Ruleset): RichText | null => {
   if (effect.type === CharacterEffectTypeEnum.Descriptive) {
     return (effect as DescriptiveEffect).description

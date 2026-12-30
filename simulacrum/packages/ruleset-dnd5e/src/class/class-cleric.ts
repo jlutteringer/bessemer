@@ -688,7 +688,7 @@ export const PotentSpellcasting = Traits.defineTrait('cleric/potent-spellcasting
   tags: [BlessedStrikes],
   effects: [
     CharacterEffects.descriptive('You add your **Wisdom modifier** to the damage you deal with any Cleric cantrip.'),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level14), [CharacterEffects.gainAbility(ImprovedPotentSpellcasting)]),
+    CharacterEffects.progression(ClericLevel.variable, { 14: [CharacterEffects.gainAbility(ImprovedPotentSpellcasting)] }),
   ],
 })
 
@@ -823,22 +823,15 @@ export const LifeDomainSpells = Traits.defineTrait('cleric/life-domain-spells', 
   name: 'Life Domain Spells',
   description: "You always have your domain's spells prepared. They count as Cleric spells for you, but not against the number you can prepare.",
   effects: [
-    CharacterEffects.gainAbility(Spells.Aid, null),
-    CharacterEffects.gainAbility(Spells.Bless, null),
-    CharacterEffects.gainAbility(Spells.CureWounds, null),
-    CharacterEffects.gainAbility(Spells.LesserRestoration, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.gainAbility(Spells.MassHealingWord, null),
-      CharacterEffects.gainAbility(Spells.Revivify, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [
-      CharacterEffects.gainAbility(Spells.AuraOfLife, null),
-      CharacterEffects.gainAbility(Spells.DeathWard, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.gainAbility(Spells.GreaterRestoration, null),
-      CharacterEffects.gainAbility(Spells.MassCureWounds, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.Aid),
+    CharacterEffects.gainAbility(Spells.Bless),
+    CharacterEffects.gainAbility(Spells.CureWounds),
+    CharacterEffects.gainAbility(Spells.LesserRestoration),
+    CharacterEffects.progression(ClericLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.MassHealingWord), CharacterEffects.gainAbility(Spells.Revivify)],
+      7: [CharacterEffects.gainAbility(Spells.AuraOfLife), CharacterEffects.gainAbility(Spells.DeathWard)],
+      9: [CharacterEffects.gainAbility(Spells.GreaterRestoration), CharacterEffects.gainAbility(Spells.MassCureWounds)],
+    }),
   ],
 })
 
@@ -913,22 +906,15 @@ export const LightDomainSpells = Traits.defineTrait('cleric/light-domain-spells'
   name: 'Light Domain Spells',
   description: "You always have your domain's spells prepared. They count as Cleric spells for you, but not against the number you can prepare.",
   effects: [
-    CharacterEffects.gainAbility(Spells.BurningHands, null),
-    CharacterEffects.gainAbility(Spells.FaerieFire, null),
-    CharacterEffects.gainAbility(Spells.ScorchingRay, null),
-    CharacterEffects.gainAbility(Spells.SeeInvisibility, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.gainAbility(Spells.Daylight, null),
-      CharacterEffects.gainAbility(Spells.Fireball, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [
-      CharacterEffects.gainAbility(Spells.ArcaneEye, null),
-      CharacterEffects.gainAbility(Spells.WallOfFire, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.gainAbility(Spells.FlameStrike, null),
-      CharacterEffects.gainAbility(Spells.Scrying, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.BurningHands),
+    CharacterEffects.gainAbility(Spells.FaerieFire),
+    CharacterEffects.gainAbility(Spells.ScorchingRay),
+    CharacterEffects.gainAbility(Spells.SeeInvisibility),
+    CharacterEffects.progression(ClericLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.Daylight), CharacterEffects.gainAbility(Spells.Fireball)],
+      7: [CharacterEffects.gainAbility(Spells.ArcaneEye), CharacterEffects.gainAbility(Spells.WallOfFire)],
+      9: [CharacterEffects.gainAbility(Spells.FlameStrike), CharacterEffects.gainAbility(Spells.Scrying)],
+    }),
   ],
 })
 
@@ -1042,7 +1028,7 @@ export const LightDomain = Traits.defineTrait('cleric/light-domain', {
   effects: [
     CharacterEffects.gainTrait(LightDomainSpells),
     CharacterEffects.gainAbility(WardingFlare),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level6), [CharacterEffects.gainTrait(ImprovedWardingFlare)]),
+    CharacterEffects.progression(ClericLevel.variable, { 6: [CharacterEffects.gainTrait(ImprovedWardingFlare)] }),
   ],
 })
 
@@ -1134,22 +1120,15 @@ export const TrickeryDomainSpells = Traits.defineTrait('cleric/trickery-domain-s
   name: 'Trickery Domain Spells',
   description: "You always have your domain's spells prepared. They count as Cleric spells for you, but not against the number you can prepare.",
   effects: [
-    CharacterEffects.gainAbility(Spells.CharmPerson, null),
-    CharacterEffects.gainAbility(Spells.DisguiseSelf, null),
-    CharacterEffects.gainAbility(Spells.Invisibility, null),
-    CharacterEffects.gainAbility(Spells.PassWithoutTrace, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.gainAbility(Spells.HypnoticPattern, null),
-      CharacterEffects.gainAbility(Spells.Nondetection, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [
-      CharacterEffects.gainAbility(Spells.Confusion, null),
-      CharacterEffects.gainAbility(Spells.DimensionDoor, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.gainAbility(Spells.DominatePerson, null),
-      CharacterEffects.gainAbility(Spells.ModifyMemory, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.CharmPerson),
+    CharacterEffects.gainAbility(Spells.DisguiseSelf),
+    CharacterEffects.gainAbility(Spells.Invisibility),
+    CharacterEffects.gainAbility(Spells.PassWithoutTrace),
+    CharacterEffects.progression(ClericLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.HypnoticPattern), CharacterEffects.gainAbility(Spells.Nondetection)],
+      7: [CharacterEffects.gainAbility(Spells.Confusion), CharacterEffects.gainAbility(Spells.DimensionDoor)],
+      9: [CharacterEffects.gainAbility(Spells.DominatePerson), CharacterEffects.gainAbility(Spells.ModifyMemory)],
+    }),
   ],
 })
 
@@ -1252,22 +1231,15 @@ export const WarDomainSpells = Traits.defineTrait('cleric/war-domain-spells', {
   name: 'War Domain Spells',
   description: "You always have your domain's spells prepared. They count as Cleric spells for you, but not against the number you can prepare.",
   effects: [
-    CharacterEffects.gainAbility(Spells.GuidingBolt, null),
-    CharacterEffects.gainAbility(Spells.MagicWeapon, null),
-    CharacterEffects.gainAbility(Spells.ShieldOfFaith, null),
-    CharacterEffects.gainAbility(Spells.SpiritualWeapon, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.gainAbility(Spells.CrusadersMantle, null),
-      CharacterEffects.gainAbility(Spells.SpiritGuardians, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [
-      CharacterEffects.gainAbility(Spells.FireShield, null),
-      CharacterEffects.gainAbility(Spells.FreedomOfMovement, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.gainAbility(Spells.HoldMonster, null),
-      CharacterEffects.gainAbility(Spells.SteelWindStrike, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.GuidingBolt),
+    CharacterEffects.gainAbility(Spells.MagicWeapon),
+    CharacterEffects.gainAbility(Spells.ShieldOfFaith),
+    CharacterEffects.gainAbility(Spells.SpiritualWeapon),
+    CharacterEffects.progression(ClericLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.CrusadersMantle), CharacterEffects.gainAbility(Spells.SpiritGuardians)],
+      7: [CharacterEffects.gainAbility(Spells.FireShield), CharacterEffects.gainAbility(Spells.FreedomOfMovement)],
+      9: [CharacterEffects.gainAbility(Spells.HoldMonster), CharacterEffects.gainAbility(Spells.SteelWindStrike)],
+    }),
   ],
 })
 

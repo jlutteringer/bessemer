@@ -242,7 +242,7 @@ export const Level2 = Traits.defineTrait('paladin/level-2', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainTrait(FightingStyleFeature),
     CharacterEffects.gainCharacterOption(SelectPaladinFightingStyle),
-    CharacterEffects.gainAbility(Spells.DivineSmite, null),
+    CharacterEffects.gainAbility(Spells.DivineSmite),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
       filter: {
         tags: [Spells.Spell, Paladin],
@@ -365,7 +365,7 @@ export const Level5 = Traits.defineTrait('paladin/level-5', {
   effects: [
     CharacterEffects.modifyCharacteristic(PaladinLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
-    CharacterEffects.gainAbility(Spells.FindSteed, null),
+    CharacterEffects.gainAbility(Spells.FindSteed),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Paladin, Spells.Rank2] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
       filter: {
@@ -780,24 +780,14 @@ export const OathOfDevotionSpells = Traits.defineTrait('paladin/oath-of-devotion
   name: 'Oath of Devotion Spells',
   description: "You always have your oath's spells prepared. They count as Paladin spells for you, but not against the number you can prepare.",
   effects: [
-    CharacterEffects.gainAbility(Spells.ProtectionFromEvilAndGood, null),
-    CharacterEffects.gainAbility(Spells.ShieldOfFaith, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.gainAbility(Spells.Aid, null),
-      CharacterEffects.gainAbility(Spells.ZoneOfTruth, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.gainAbility(Spells.BeaconOfHope, null),
-      CharacterEffects.gainAbility(Spells.DispelMagic, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level13), [
-      CharacterEffects.gainAbility(Spells.FreedomOfMovement, null),
-      CharacterEffects.gainAbility(Spells.GuardianOfFaith, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level17), [
-      CharacterEffects.gainAbility(Spells.Commune, null),
-      CharacterEffects.gainAbility(Spells.FlameStrike, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.ProtectionFromEvilAndGood),
+    CharacterEffects.gainAbility(Spells.ShieldOfFaith),
+    CharacterEffects.progression(PaladinLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.Aid), CharacterEffects.gainAbility(Spells.ZoneOfTruth)],
+      9: [CharacterEffects.gainAbility(Spells.BeaconOfHope), CharacterEffects.gainAbility(Spells.DispelMagic)],
+      13: [CharacterEffects.gainAbility(Spells.FreedomOfMovement), CharacterEffects.gainAbility(Spells.GuardianOfFaith)],
+      17: [CharacterEffects.gainAbility(Spells.Commune), CharacterEffects.gainAbility(Spells.FlameStrike)],
+    }),
   ],
 })
 
@@ -918,24 +908,14 @@ export const OathOfGlorySpells = Traits.defineTrait('paladin/oath-of-glory-spell
   name: 'Oath of Glory Spells',
   description: "You always have your oath's spells prepared. They count as Paladin spells for you, but not against the number you can prepare.",
   effects: [
-    CharacterEffects.gainAbility(Spells.GuidingBolt, null),
-    CharacterEffects.gainAbility(Spells.Heroism, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.gainAbility(Spells.EnhanceAbility, null),
-      CharacterEffects.gainAbility(Spells.MagicWeapon, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.gainAbility(Spells.Haste, null),
-      CharacterEffects.gainAbility(Spells.ProtectionFromEnergy, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level13), [
-      CharacterEffects.gainAbility(Spells.Compulsion, null),
-      CharacterEffects.gainAbility(Spells.FreedomOfMovement, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level17), [
-      CharacterEffects.gainAbility(Spells.LegendLore, null),
-      CharacterEffects.gainAbility(Spells.YolandesRegalPresence, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.GuidingBolt),
+    CharacterEffects.gainAbility(Spells.Heroism),
+    CharacterEffects.progression(PaladinLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.EnhanceAbility), CharacterEffects.gainAbility(Spells.MagicWeapon)],
+      9: [CharacterEffects.gainAbility(Spells.Haste), CharacterEffects.gainAbility(Spells.ProtectionFromEnergy)],
+      13: [CharacterEffects.gainAbility(Spells.Compulsion), CharacterEffects.gainAbility(Spells.FreedomOfMovement)],
+      17: [CharacterEffects.gainAbility(Spells.LegendLore), CharacterEffects.gainAbility(Spells.YolandesRegalPresence)],
+    }),
   ],
 })
 
@@ -955,7 +935,7 @@ export const OathOfGlory = Traits.defineTrait('paladin/oath-of-glory', {
   tags: [PaladinSubclass],
   effects: [
     CharacterEffects.gainTrait(OathOfGlorySpells),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [CharacterEffects.gainTrait(AuraOfAlacrity)]),
+    CharacterEffects.progression(PaladinLevel.variable, { 7: [CharacterEffects.gainTrait(AuraOfAlacrity)] }),
   ],
 })
 
@@ -1109,24 +1089,14 @@ export const OathOfTheAncientsSpells = Traits.defineTrait('paladin/oath-of-the-a
   name: 'Oath of the Ancients Spells',
   description: "You always have your oath's spells prepared. They count as Paladin spells for you, but not against the number you can prepare.",
   effects: [
-    CharacterEffects.gainAbility(Spells.EnsnaringStrike, null),
-    CharacterEffects.gainAbility(Spells.SpeakWithAnimals, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.gainAbility(Spells.MistyStep, null),
-      CharacterEffects.gainAbility(Spells.Moonbeam, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.gainAbility(Spells.PlantGrowth, null),
-      CharacterEffects.gainAbility(Spells.ProtectionFromEnergy, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level13), [
-      CharacterEffects.gainAbility(Spells.IceStorm, null),
-      CharacterEffects.gainAbility(Spells.Stoneskin, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level17), [
-      CharacterEffects.gainAbility(Spells.CommuneWithNature, null),
-      CharacterEffects.gainAbility(Spells.TreeStride, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.EnsnaringStrike),
+    CharacterEffects.gainAbility(Spells.SpeakWithAnimals),
+    CharacterEffects.progression(PaladinLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.MistyStep), CharacterEffects.gainAbility(Spells.Moonbeam)],
+      9: [CharacterEffects.gainAbility(Spells.PlantGrowth), CharacterEffects.gainAbility(Spells.ProtectionFromEnergy)],
+      13: [CharacterEffects.gainAbility(Spells.IceStorm), CharacterEffects.gainAbility(Spells.Stoneskin)],
+      17: [CharacterEffects.gainAbility(Spells.CommuneWithNature), CharacterEffects.gainAbility(Spells.TreeStride)],
+    }),
   ],
 })
 
@@ -1294,24 +1264,14 @@ export const OathOfVengeanceSpells = Traits.defineTrait('paladin/oath-of-vengean
   name: 'Oath of Vengeance Spells',
   description: "You always have your oath's spells prepared. They count as Paladin spells for you, but not against the number you can prepare.",
   effects: [
-    CharacterEffects.gainAbility(Spells.Bane, null),
-    CharacterEffects.gainAbility(Spells.HuntersMark, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.gainAbility(Spells.HoldPerson, null),
-      CharacterEffects.gainAbility(Spells.MistyStep, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.gainAbility(Spells.Haste, null),
-      CharacterEffects.gainAbility(Spells.ProtectionFromEnergy, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level13), [
-      CharacterEffects.gainAbility(Spells.Banishment, null),
-      CharacterEffects.gainAbility(Spells.DimensionDoor, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level17), [
-      CharacterEffects.gainAbility(Spells.HoldMonster, null),
-      CharacterEffects.gainAbility(Spells.Scrying, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.Bane),
+    CharacterEffects.gainAbility(Spells.HuntersMark),
+    CharacterEffects.progression(PaladinLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.HoldPerson), CharacterEffects.gainAbility(Spells.MistyStep)],
+      9: [CharacterEffects.gainAbility(Spells.Haste), CharacterEffects.gainAbility(Spells.ProtectionFromEnergy)],
+      13: [CharacterEffects.gainAbility(Spells.Banishment), CharacterEffects.gainAbility(Spells.DimensionDoor)],
+      17: [CharacterEffects.gainAbility(Spells.HoldMonster), CharacterEffects.gainAbility(Spells.Scrying)],
+    }),
   ],
 })
 

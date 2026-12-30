@@ -1,6 +1,6 @@
 import { Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
-import { Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
+import { NumericExpressions } from '@bessemer/cornerstone/expression'
 import {
   Class,
   ClassFeature,
@@ -200,42 +200,21 @@ export const Druid = Traits.defineTrait('druid', {
     CharacterEffects.gainTrait(DruidShieldBlock),
     CharacterEffects.gainTrait(VoiceOfNature),
     CharacterEffects.gainTrait(Wildsong),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 2), [
-      CharacterEffects.gainCharacterOption(SelectDruidFeat2),
-      CharacterEffects.gainLoadoutSlot(SpellRank1Loadout),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainTrait(DruidPerceptionExpertise),
-      CharacterEffects.gainTrait(DruidFortitudeExpertise),
-      CharacterEffects.gainLoadoutSlot(SpellRank2Loadout, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 4), [
-      CharacterEffects.gainCharacterOption(SelectDruidFeat4),
-      CharacterEffects.gainLoadoutSlot(SpellRank2Loadout),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainTrait(DruidReflexExpertise),
-      CharacterEffects.gainLoadoutSlot(SpellRank3Loadout, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 6), [
-      CharacterEffects.gainCharacterOption(SelectDruidFeat6),
-      CharacterEffects.gainLoadoutSlot(SpellRank3Loadout),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [
-      CharacterEffects.gainTrait(DruidExpertSpellcaster),
-      CharacterEffects.gainLoadoutSlot(SpellRank4Loadout, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 8), [
-      CharacterEffects.gainCharacterOption(SelectDruidFeat8),
-      CharacterEffects.gainLoadoutSlot(SpellRank4Loadout),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [
-      CharacterEffects.gainLoadoutSlot(SpellRank5Loadout, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 10), [
-      CharacterEffects.gainCharacterOption(SelectDruidFeat10),
-      CharacterEffects.gainLoadoutSlot(SpellRank5Loadout),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      2: [CharacterEffects.gainCharacterOption(SelectDruidFeat2), CharacterEffects.gainLoadoutSlot(SpellRank1Loadout)],
+      3: [
+        CharacterEffects.gainTrait(DruidPerceptionExpertise),
+        CharacterEffects.gainTrait(DruidFortitudeExpertise),
+        CharacterEffects.gainLoadoutSlot(SpellRank2Loadout, { count: 2 }),
+      ],
+      4: [CharacterEffects.gainCharacterOption(SelectDruidFeat4), CharacterEffects.gainLoadoutSlot(SpellRank2Loadout)],
+      5: [CharacterEffects.gainTrait(DruidReflexExpertise), CharacterEffects.gainLoadoutSlot(SpellRank3Loadout, { count: 2 })],
+      6: [CharacterEffects.gainCharacterOption(SelectDruidFeat6), CharacterEffects.gainLoadoutSlot(SpellRank3Loadout)],
+      7: [CharacterEffects.gainTrait(DruidExpertSpellcaster), CharacterEffects.gainLoadoutSlot(SpellRank4Loadout, { count: 2 })],
+      8: [CharacterEffects.gainCharacterOption(SelectDruidFeat8), CharacterEffects.gainLoadoutSlot(SpellRank4Loadout)],
+      9: [CharacterEffects.gainLoadoutSlot(SpellRank5Loadout, { count: 2 })],
+      10: [CharacterEffects.gainCharacterOption(SelectDruidFeat10), CharacterEffects.gainLoadoutSlot(SpellRank5Loadout)],
+    }),
   ],
 })
 

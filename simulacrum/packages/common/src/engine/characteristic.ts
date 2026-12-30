@@ -1,13 +1,14 @@
 export * from '@simulacrum/ruleset/characteristic'
 import { Characteristic, CharacteristicGroup, CharacteristicReference } from '@simulacrum/ruleset/characteristic'
 import { Expressions } from '@bessemer/cornerstone/expression'
+import { PatchType } from '@bessemer/cornerstone/patch'
 import { UnknownRecord } from 'type-fest'
-import { Ruleset } from '@simulacrum/common/engine/ruleset'
 import * as Rulesets from '@simulacrum/common/engine/ruleset'
+import { Ruleset } from '@simulacrum/common/engine/ruleset'
 import { RulesetEntities } from '@simulacrum/ruleset'
 import { Attribute, AttributeValue, Modifier } from '@simulacrum/common/engine/attribute'
-import { Attributes, CharacterEffects } from '@simulacrum/common/engine/engine'
-import { CharacterEffect } from '@simulacrum/common/engine/character-effect'
+import { Attributes, CharacterEffects, ProgressionTables } from '@simulacrum/common/engine/engine'
+import { CharacterEffect, ModifyCharacteristicEffect } from '@simulacrum/common/engine/character-effect'
 import { CharacterInitialValues } from '@simulacrum/common/engine/character/character'
 import { CreatureSheet } from '@simulacrum/common/engine/creature'
 import { ExpressionEvaluator } from '@bessemer/cornerstone/expression/expression-evaluator'
@@ -15,6 +16,42 @@ import { Assertions, Maths, ObjectPaths, Objects } from '@bessemer/cornerstone'
 
 export const getCharacteristics = (ruleset: Ruleset): Array<Characteristic> => {
   return Rulesets.getEntities(ruleset, RulesetEntities.RulesetEntityType.Characteristic)
+}
+
+const IndependentCharacteristics = new WeakMap<Ruleset, Set<Characteristic>>()
+
+export const getIndependentCharacteristics = (ruleset: Ruleset): Set<Characteristic> => {
+  const existing = IndependentCharacteristics.get(ruleset)
+  if (Objects.isPresent(existing)) {
+    return existing
+  }
+
+  const independent = findIndependentCharacteristics(ruleset)
+  IndependentCharacteristics.set(ruleset, independent)
+  return independent
+}
+
+const findIndependentCharacteristics = (ruleset: Ruleset): Set<Characteristic> => {
+  const abilityEffects = Rulesets.getEntities(ruleset, RulesetEntities.RulesetEntityType.Ability).flatMap((it) => it.effects)
+  const traitEffects = Rulesets.getEntities(ruleset, RulesetEntities.RulesetEntityType.Trait).flatMap((it) => it.effects)
+  const rulesetEffects = ProgressionTables.getValues(ruleset.progressionTable)
+
+  const dependent = [
+    ...getCharacteristicChanges(abilityEffects),
+    ...getCharacteristicChanges([...traitEffects, ...rulesetEffects]).filter((it) => hasVariables(it.modifier)),
+  ].map((it) => it.characteristic)
+
+  return new Set(getCharacteristics(ruleset).filter((it) => !Expressions.hasVariables(it.baseValue) && !dependent.includes(it.id)))
+}
+
+const getCharacteristicChanges = (effects: Array<CharacterEffect>): Array<ModifyCharacteristicEffect> => {
+  return CharacterEffects.filter(CharacterEffects.flatten(effects), CharacterEffects.ModifyCharacteristic)
+}
+
+const hasVariables = ({ condition, patch }: Modifier<unknown>): boolean => {
+  return (
+    patch.type === PatchType.Patch || Expressions.hasVariables(patch.value) || (Objects.isPresent(condition) && Expressions.hasVariables(condition))
+  )
 }
 
 export const getCharacteristicGroups = (ruleset: Ruleset): Array<CharacteristicGroup> => {

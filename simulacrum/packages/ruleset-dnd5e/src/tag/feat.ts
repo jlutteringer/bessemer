@@ -2136,18 +2136,12 @@ export const RitualCaster = Traits.defineTrait('feat/ritual-caster', {
   effects: [
     CharacterEffects.gainCharacterOption(SelectRitualCasterAbilityScore),
     CharacterEffects.gainCharacterOption(SelectRitualCasterSpell, { count: 2 }),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainCharacterOption(SelectRitualCasterSpell),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [
-      CharacterEffects.gainCharacterOption(SelectRitualCasterSpell),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 13), [
-      CharacterEffects.gainCharacterOption(SelectRitualCasterSpell),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 17), [
-      CharacterEffects.gainCharacterOption(SelectRitualCasterSpell),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      5: [CharacterEffects.gainCharacterOption(SelectRitualCasterSpell)],
+      9: [CharacterEffects.gainCharacterOption(SelectRitualCasterSpell)],
+      13: [CharacterEffects.gainCharacterOption(SelectRitualCasterSpell)],
+      17: [CharacterEffects.gainCharacterOption(SelectRitualCasterSpell)],
+    }),
     CharacterEffects.descriptive(
       '**Ritual Spells:** you always have a number of level 1 Ritual spells equal to your **Proficiency Bonus** prepared, and can cast them with any spell slots you have. Your spellcasting ability for them is the ability this feat increased.'
     ),

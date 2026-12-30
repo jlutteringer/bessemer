@@ -122,8 +122,10 @@ export const Orc = Traits.defineTrait('ancestry/orc', {
     CharacterEffects.gainTrait(Darkvision),
     CharacterEffects.gainCharacterOption(SelectOrcHeritage),
     CharacterEffects.gainCharacterOption(SelectOrcFeat1),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [CharacterEffects.gainCharacterOption(SelectOrcFeat5)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [CharacterEffects.gainCharacterOption(SelectOrcFeat9)]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      5: [CharacterEffects.gainCharacterOption(SelectOrcFeat5)],
+      9: [CharacterEffects.gainCharacterOption(SelectOrcFeat9)],
+    }),
   ],
 })
 

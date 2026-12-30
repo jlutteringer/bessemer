@@ -1,6 +1,5 @@
 import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
-import { Expressions } from '@bessemer/cornerstone/expression'
 import {
   AiuvarinFeat,
   Ancestry,
@@ -118,8 +117,10 @@ export const Gnome = Traits.defineTrait('ancestry/gnome', {
     CharacterEffects.gainTrait(LowLightVision),
     CharacterEffects.gainCharacterOption(SelectGnomeHeritage),
     CharacterEffects.gainCharacterOption(SelectGnomeFeat1),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [CharacterEffects.gainCharacterOption(SelectGnomeFeat5)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [CharacterEffects.gainCharacterOption(SelectGnomeFeat9)]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      5: [CharacterEffects.gainCharacterOption(SelectGnomeFeat5)],
+      9: [CharacterEffects.gainCharacterOption(SelectGnomeFeat9)],
+    }),
   ],
 })
 

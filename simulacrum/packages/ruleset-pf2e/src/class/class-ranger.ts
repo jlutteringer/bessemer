@@ -1,6 +1,6 @@
 import { Abilities, Tags, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
-import { Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
+import { NumericExpressions } from '@bessemer/cornerstone/expression'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import * as ActionEconomy from '@simulacrum/ruleset-pf2e/action-economy'
 import {
@@ -242,27 +242,21 @@ export const Ranger = Traits.defineTrait('ranger', {
     CharacterEffects.gainTrait(HuntPrey),
     CharacterEffects.gainTrait(HuntersEdgeFeature),
     CharacterEffects.gainCharacterOption(SelectRangerFeat1),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 2), [CharacterEffects.gainCharacterOption(SelectRangerFeat2)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [CharacterEffects.gainTrait(RangerWillExpertise)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 4), [CharacterEffects.gainCharacterOption(SelectRangerFeat4)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainTrait(RangerWeaponExpertise),
-      CharacterEffects.gainTrait(TracklessJourney),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 6), [CharacterEffects.gainCharacterOption(SelectRangerFeat6)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [
-      CharacterEffects.gainTrait(NaturalReflexes),
-      CharacterEffects.gainTrait(RangerPerceptionMastery),
-      CharacterEffects.gainTrait(RangerWeaponSpecialization),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 8), [CharacterEffects.gainCharacterOption(SelectRangerFeat8)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [
-      CharacterEffects.gainTrait(NaturesEdge),
-      CharacterEffects.gainTrait(RangerExpertise),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 10), [
-      CharacterEffects.gainCharacterOption(SelectRangerFeat10),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      2: [CharacterEffects.gainCharacterOption(SelectRangerFeat2)],
+      3: [CharacterEffects.gainTrait(RangerWillExpertise)],
+      4: [CharacterEffects.gainCharacterOption(SelectRangerFeat4)],
+      5: [CharacterEffects.gainTrait(RangerWeaponExpertise), CharacterEffects.gainTrait(TracklessJourney)],
+      6: [CharacterEffects.gainCharacterOption(SelectRangerFeat6)],
+      7: [
+        CharacterEffects.gainTrait(NaturalReflexes),
+        CharacterEffects.gainTrait(RangerPerceptionMastery),
+        CharacterEffects.gainTrait(RangerWeaponSpecialization),
+      ],
+      8: [CharacterEffects.gainCharacterOption(SelectRangerFeat8)],
+      9: [CharacterEffects.gainTrait(NaturesEdge), CharacterEffects.gainTrait(RangerExpertise)],
+      10: [CharacterEffects.gainCharacterOption(SelectRangerFeat10)],
+    }),
   ],
 })
 

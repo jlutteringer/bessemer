@@ -1,7 +1,7 @@
 import { Tags, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { AbilityPatchProps } from '@simulacrum/ruleset/ability'
 import { Patches } from '@bessemer/cornerstone'
-import { Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
+import { NumericExpressions } from '@bessemer/cornerstone/expression'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { Class, ClassFeature, FeatLevel1, WizardFeat } from '@simulacrum/ruleset-pf2e/tag'
 import {
@@ -76,15 +76,11 @@ export const ImprovedFamiliarAttunement = Traits.defineTrait('wizard/arcane-thes
         })
       )
     ),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 6), [
-      CharacterEffects.gainCharacterOption(SelectFamiliarAbility),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 12), [
-      CharacterEffects.gainCharacterOption(SelectFamiliarAbility),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 18), [
-      CharacterEffects.gainCharacterOption(SelectFamiliarAbility),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      6: [CharacterEffects.gainCharacterOption(SelectFamiliarAbility)],
+      12: [CharacterEffects.gainCharacterOption(SelectFamiliarAbility)],
+      18: [CharacterEffects.gainCharacterOption(SelectFamiliarAbility)],
+    }),
   ],
 })
 
@@ -154,19 +150,16 @@ export const Wizard = Traits.defineTrait('wizard', {
     CharacterEffects.gainTrait(ArcaneThesisFeature),
     CharacterEffects.gainTrait(ArcaneSchoolFeature),
     CharacterEffects.gainTrait(ArcaneBond),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 2), [
-      CharacterEffects.gainTrait(WizardFeats),
-      CharacterEffects.gainCharacterOption(SelectWizardFeat2),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 4), [CharacterEffects.gainCharacterOption(SelectWizardFeat4)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [CharacterEffects.gainTrait(ReflexExpertise)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 6), [CharacterEffects.gainCharacterOption(SelectWizardFeat6)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [CharacterEffects.gainTrait(ExpertSpellcaster)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 8), [CharacterEffects.gainCharacterOption(SelectWizardFeat8)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [CharacterEffects.gainTrait(MagicalFortitude)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 10), [
-      CharacterEffects.gainCharacterOption(SelectWizardFeat10),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      2: [CharacterEffects.gainTrait(WizardFeats), CharacterEffects.gainCharacterOption(SelectWizardFeat2)],
+      4: [CharacterEffects.gainCharacterOption(SelectWizardFeat4)],
+      5: [CharacterEffects.gainTrait(ReflexExpertise)],
+      6: [CharacterEffects.gainCharacterOption(SelectWizardFeat6)],
+      7: [CharacterEffects.gainTrait(ExpertSpellcaster)],
+      8: [CharacterEffects.gainCharacterOption(SelectWizardFeat8)],
+      9: [CharacterEffects.gainTrait(MagicalFortitude)],
+      10: [CharacterEffects.gainCharacterOption(SelectWizardFeat10)],
+    }),
   ],
 })
 

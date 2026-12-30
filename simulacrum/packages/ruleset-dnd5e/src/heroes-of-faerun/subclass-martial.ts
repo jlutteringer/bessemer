@@ -288,9 +288,11 @@ export const Banneret = Traits.defineTrait('fighter/banneret', {
   effects: [
     CharacterEffects.gainTrait(KnightlyEnvoy),
     CharacterEffects.gainAbility(GroupRecovery),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Fighter.Level7), [CharacterEffects.gainTrait(TeamTactics)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Fighter.Level10), [CharacterEffects.gainAbility(RallyingSurge)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Fighter.Level18), [CharacterEffects.gainTrait(InspiringCommander)]),
+    CharacterEffects.progression(FighterLevel.variable, {
+      7: [CharacterEffects.gainTrait(TeamTactics)],
+      10: [CharacterEffects.gainAbility(RallyingSurge)],
+      18: [CharacterEffects.gainTrait(InspiringCommander)],
+    }),
   ],
 })
 
@@ -332,25 +334,15 @@ export const GenieSpells = Traits.defineTrait('paladin/genie-spells', {
   name: 'Genie Spells',
   description: "You always have your oath's spells prepared. They count as Paladin spells for you, but not against the number you can prepare.",
   effects: [
-    CharacterEffects.gainAbility(Spells.ChromaticOrb, null),
-    CharacterEffects.gainAbility(Spells.Elementalism, null),
-    CharacterEffects.gainAbility(Spells.ThunderousSmite, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Paladin.Level5), [
-      CharacterEffects.gainAbility(Spells.MirrorImage, null),
-      CharacterEffects.gainAbility(Spells.PhantasmalForce, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Paladin.Level9), [
-      CharacterEffects.gainAbility(Spells.Fly, null),
-      CharacterEffects.gainAbility(Spells.GaseousForm, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Paladin.Level13), [
-      CharacterEffects.gainAbility(Spells.ConjureMinorElementals, null),
-      CharacterEffects.gainAbility(Spells.SummonElemental, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Paladin.Level17), [
-      CharacterEffects.gainAbility(Spells.BanishingSmite, null),
-      CharacterEffects.gainAbility(Spells.ContactOtherPlane, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.ChromaticOrb),
+    CharacterEffects.gainAbility(Spells.Elementalism),
+    CharacterEffects.gainAbility(Spells.ThunderousSmite),
+    CharacterEffects.progression(PlayerCharacteristics.PaladinLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.MirrorImage), CharacterEffects.gainAbility(Spells.PhantasmalForce)],
+      9: [CharacterEffects.gainAbility(Spells.Fly), CharacterEffects.gainAbility(Spells.GaseousForm)],
+      13: [CharacterEffects.gainAbility(Spells.ConjureMinorElementals), CharacterEffects.gainAbility(Spells.SummonElemental)],
+      17: [CharacterEffects.gainAbility(Spells.BanishingSmite), CharacterEffects.gainAbility(Spells.ContactOtherPlane)],
+    }),
   ],
 })
 
@@ -628,11 +620,13 @@ export const WinterWalkerSpells = Traits.defineTrait('ranger/winter-walker-spell
   description:
     'You always have these spells prepared: Ice Knife, then Hold Person (Ranger level 5), Remove Curse (level 9), Ice Storm (level 13), and Cone of Cold (level 17).',
   effects: [
-    CharacterEffects.gainAbility(Spells.IceKnife, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Ranger.Level5), [CharacterEffects.gainAbility(Spells.HoldPerson, null)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Ranger.Level9), [CharacterEffects.gainAbility(Spells.RemoveCurse, null)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Ranger.Level13), [CharacterEffects.gainAbility(Spells.IceStorm, null)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Ranger.Level17), [CharacterEffects.gainAbility(Spells.ConeOfCold, null)]),
+    CharacterEffects.gainAbility(Spells.IceKnife),
+    CharacterEffects.progression(RangerLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.HoldPerson)],
+      9: [CharacterEffects.gainAbility(Spells.RemoveCurse)],
+      13: [CharacterEffects.gainAbility(Spells.IceStorm)],
+      17: [CharacterEffects.gainAbility(Spells.ConeOfCold)],
+    }),
   ],
 })
 
@@ -911,21 +905,21 @@ export const DreadAllegiance = Traits.defineTrait('rogue/dread-allegiance', {
         'Bane is your chosen god',
         Expressions.conditional(Traits.traitPrerequisite(Rogue.Level4), false, Abilities.abilityPrerequisite(Bane))
       ),
-      [CharacterEffects.gainAbility(Spells.MinorIllusion, null)]
+      [CharacterEffects.gainAbility(Spells.MinorIllusion)]
     ),
     CharacterEffects.conditional(
       Expressions.descriptive(
         'Bhaal is your chosen god',
         Expressions.conditional(Traits.traitPrerequisite(Rogue.Level4), false, Abilities.abilityPrerequisite(Bhaal))
       ),
-      [CharacterEffects.gainAbility(Spells.BladeWard, null)]
+      [CharacterEffects.gainAbility(Spells.BladeWard)]
     ),
     CharacterEffects.conditional(
       Expressions.descriptive(
         'Myrkul is your chosen god',
         Expressions.conditional(Traits.traitPrerequisite(Rogue.Level4), false, Abilities.abilityPrerequisite(Myrkul))
       ),
-      [CharacterEffects.gainAbility(Spells.ChillTouch, null)]
+      [CharacterEffects.gainAbility(Spells.ChillTouch)]
     ),
   ],
 })
@@ -1072,8 +1066,10 @@ export const ScionOfTheThree: Trait = Traits.defineTrait('rogue/scion-of-the-thr
   effects: [
     CharacterEffects.gainAbility(Bloodthirst),
     CharacterEffects.gainTrait(DreadAllegiance),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Rogue.Level9), [CharacterEffects.gainTrait(StrikeFear)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Rogue.Level17), [CharacterEffects.gainTrait(DreadIncarnate)]),
+    CharacterEffects.progression(PlayerCharacteristics.RogueLevel.variable, {
+      9: [CharacterEffects.gainTrait(StrikeFear)],
+      17: [CharacterEffects.gainTrait(DreadIncarnate)],
+    }),
   ],
 })
 

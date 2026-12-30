@@ -1,6 +1,6 @@
 import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
-import { Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
+import { NumericExpressions } from '@bessemer/cornerstone/expression'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import * as ActionEconomy from '@simulacrum/ruleset-dnd4e/action-economy'
@@ -136,27 +136,15 @@ export const Cleric = Traits.defineTrait('cleric', {
     CharacterEffects.gainCharacterOption(Powers.SelectEncounterAttack1),
     CharacterEffects.gainCharacterOption(Powers.SelectDailyAttack1),
     CharacterEffects.conditional(Traits.traitPrerequisite(Human), [CharacterEffects.gainCharacterOption(SelectSkill)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 2), [
-      CharacterEffects.gainCharacterOption(Powers.SelectUtility2),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainCharacterOption(Powers.SelectEncounterAttack3),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainCharacterOption(Powers.SelectDailyAttack5),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 6), [
-      CharacterEffects.gainCharacterOption(Powers.SelectUtility6),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [
-      CharacterEffects.gainCharacterOption(Powers.SelectEncounterAttack7),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [
-      CharacterEffects.gainCharacterOption(Powers.SelectDailyAttack9),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 10), [
-      CharacterEffects.gainCharacterOption(Powers.SelectUtility10),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      2: [CharacterEffects.gainCharacterOption(Powers.SelectUtility2)],
+      3: [CharacterEffects.gainCharacterOption(Powers.SelectEncounterAttack3)],
+      5: [CharacterEffects.gainCharacterOption(Powers.SelectDailyAttack5)],
+      6: [CharacterEffects.gainCharacterOption(Powers.SelectUtility6)],
+      7: [CharacterEffects.gainCharacterOption(Powers.SelectEncounterAttack7)],
+      9: [CharacterEffects.gainCharacterOption(Powers.SelectDailyAttack9)],
+      10: [CharacterEffects.gainCharacterOption(Powers.SelectUtility10)],
+    }),
   ],
 })
 

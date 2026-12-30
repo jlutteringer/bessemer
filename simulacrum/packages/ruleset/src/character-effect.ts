@@ -8,6 +8,7 @@ import { Modifier } from '@simulacrum/ruleset/attribute'
 import { RichText } from '@bessemer/cornerstone/rich-text'
 import { LoadoutType, LoadoutTypeReference } from '@simulacrum/ruleset/loadout'
 import { Expression } from '@bessemer/cornerstone/expression'
+import { ProgressionTable } from '@simulacrum/ruleset/progression-table'
 import { ActionEffect, ActionEffectFilter } from '@simulacrum/ruleset/action'
 import { Ruleset } from '@simulacrum/ruleset/ruleset'
 import * as Descriptions from '@simulacrum/ruleset/describe'
@@ -27,6 +28,7 @@ export const CharacterEffectTypeEnum = {
   ModifyResourcePool: 'ModifyResourcePool',
   GainLoadoutSlot: 'GainLoadoutSlot',
   Conditional: 'Conditional',
+  Progression: 'Progression',
   ModifyActionEffect: 'ModifyActionEffect',
 } as const
 export type CharacterEffectTypeEnum = ValueOf<typeof CharacterEffectTypeEnum>
@@ -71,6 +73,14 @@ export type ConditionalEffect = CharacterEffect & {
   type: typeof CharacterEffectTypeEnum.Conditional
   condition: Expression<boolean>
   effects: Array<CharacterEffect>
+}
+
+export const Progression: CharacterEffectType<ProgressionEffect> = { type: CharacterEffectTypeEnum.Progression }
+
+export type ProgressionEffect = CharacterEffect & {
+  type: typeof CharacterEffectTypeEnum.Progression
+  level: Expression<number>
+  effects: ProgressionTable<CharacterEffect>
 }
 
 export const GainTrait: CharacterEffectType<GainTraitEffect> = { type: CharacterEffectTypeEnum.GainTrait }
@@ -163,6 +173,10 @@ export const describeCondition = (effect: ConditionalEffect, ruleset: Ruleset): 
   return Descriptions.describeEffectCondition(effect.condition, ruleset)
 }
 
+export const describeProgressionLevel = (effect: ProgressionEffect, level: number, ruleset: Ruleset): RichText => {
+  return Descriptions.describeProgressionLevel(effect.level, level, ruleset)
+}
+
 export const descriptive = (description: string): DescriptiveEffect => {
   return {
     type: CharacterEffectTypeEnum.Descriptive,
@@ -182,6 +196,15 @@ export const conditional = (condition: Expression<boolean>, effects: Array<Chara
   return {
     type: CharacterEffectTypeEnum.Conditional,
     condition,
+    effects,
+  }
+}
+
+/** Each row's effects apply once the level reaches it. The level can be any number, such as the character's level or their level in a class. */
+export const progression = (level: Expression<number>, effects: ProgressionTable<CharacterEffect>): ProgressionEffect => {
+  return {
+    type: CharacterEffectTypeEnum.Progression,
+    level,
     effects,
   }
 }

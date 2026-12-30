@@ -1,6 +1,5 @@
 import { Abilities, Tags, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
-import { Expressions } from '@bessemer/cornerstone/expression'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { ResourcePool } from '@simulacrum/ruleset/resource-pool'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
@@ -32,13 +31,13 @@ export const CloisteredCleric = Traits.defineTrait('cleric/doctrine/cloistered-c
   tags: [ClericDoctrine],
   effects: [
     CharacterEffects.gainTrait(DomainInitiate),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.modifyCharacteristic(Fortitude, Attributes.modifier(Patches.sum(Expert), { combinability: Proficiency })),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [
-      CharacterEffects.modifyCharacteristic(SpellAttack, Attributes.modifier(Patches.sum(Expert), { combinability: Proficiency })),
-      CharacterEffects.modifyCharacteristic(SpellDC, Attributes.modifier(Patches.sum(Expert), { combinability: Proficiency })),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      3: [CharacterEffects.modifyCharacteristic(Fortitude, Attributes.modifier(Patches.sum(Expert), { combinability: Proficiency }))],
+      7: [
+        CharacterEffects.modifyCharacteristic(SpellAttack, Attributes.modifier(Patches.sum(Expert), { combinability: Proficiency })),
+        CharacterEffects.modifyCharacteristic(SpellDC, Attributes.modifier(Patches.sum(Expert), { combinability: Proficiency })),
+      ],
+    }),
   ],
 })
 
@@ -52,14 +51,14 @@ export const Warpriest = Traits.defineTrait('cleric/doctrine/warpriest', {
     CharacterEffects.modifyCharacteristic(MediumArmor, Attributes.modifier(Patches.sum(Trained), { combinability: Proficiency })),
     CharacterEffects.modifyCharacteristic(Fortitude, Attributes.modifier(Patches.sum(Expert), { combinability: Proficiency })),
     CharacterEffects.gainTrait(ShieldBlock),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.modifyCharacteristic(MartialWeapons, Attributes.modifier(Patches.sum(Trained), { combinability: Proficiency })),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [
-      CharacterEffects.modifyCharacteristic(SimpleWeapons, Attributes.modifier(Patches.sum(Expert), { combinability: Proficiency })),
-      CharacterEffects.modifyCharacteristic(MartialWeapons, Attributes.modifier(Patches.sum(Expert), { combinability: Proficiency })),
-      CharacterEffects.modifyCharacteristic(UnarmedAttacks, Attributes.modifier(Patches.sum(Expert), { combinability: Proficiency })),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      3: [CharacterEffects.modifyCharacteristic(MartialWeapons, Attributes.modifier(Patches.sum(Trained), { combinability: Proficiency }))],
+      7: [
+        CharacterEffects.modifyCharacteristic(SimpleWeapons, Attributes.modifier(Patches.sum(Expert), { combinability: Proficiency })),
+        CharacterEffects.modifyCharacteristic(MartialWeapons, Attributes.modifier(Patches.sum(Expert), { combinability: Proficiency })),
+        CharacterEffects.modifyCharacteristic(UnarmedAttacks, Attributes.modifier(Patches.sum(Expert), { combinability: Proficiency })),
+      ],
+    }),
   ],
 })
 
@@ -95,9 +94,9 @@ export const HealingFont = Traits.defineTrait('cleric/divine-font/healing-font',
   tags: [ClericDivineFont],
   effects: [
     CharacterEffects.gainAbility(HealingFontHeal),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.modifyResourcePool(HealingFontHeal.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      5: [CharacterEffects.modifyResourcePool(HealingFontHeal.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) })))],
+    }),
   ],
 })
 
@@ -108,9 +107,9 @@ export const HarmfulFont = Traits.defineTrait('cleric/divine-font/harmful-font',
   tags: [ClericDivineFont],
   effects: [
     CharacterEffects.gainAbility(HarmfulFontHarm),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.modifyResourcePool(HarmfulFontHarm.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      5: [CharacterEffects.modifyResourcePool(HarmfulFontHarm.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) })))],
+    }),
   ],
 })
 

@@ -1,6 +1,5 @@
 import { Attributes, CharacterOptions, CharacterValues, CharacterEffects, ResourcePools, Traits } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
-import { Expressions } from '@bessemer/cornerstone/expression'
 import { ResourcePool } from '@simulacrum/ruleset/resource-pool'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { Cantrip, ClassFeature, Occult, Spell, SpellRank1, SpellRank2, SpellRank3, SpellRank4, SpellRank5 } from '@simulacrum/ruleset-pf2e/tag'
@@ -90,25 +89,17 @@ export const BardSpellcasting = Traits.defineTrait('bard/spellcasting', {
     CharacterEffects.modifyCharacteristic(SpellDC, Attributes.modifier(Patches.sum(Charisma.variable))),
     CharacterEffects.modifyCharacteristic(SpellDC, Attributes.modifier(Patches.sum(Trained), { combinability: Proficiency })),
     CharacterEffects.gainResourcePool(BardSpellSlotsRank1),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 2), [
-      CharacterEffects.modifyResourcePool(BardSpellSlotsRank1, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [CharacterEffects.gainResourcePool(BardSpellSlotsRank2)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 4), [
-      CharacterEffects.modifyResourcePool(BardSpellSlotsRank2, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [CharacterEffects.gainResourcePool(BardSpellSlotsRank3)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 6), [
-      CharacterEffects.modifyResourcePool(BardSpellSlotsRank3, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [CharacterEffects.gainResourcePool(BardSpellSlotsRank4)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 8), [
-      CharacterEffects.modifyResourcePool(BardSpellSlotsRank4, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [CharacterEffects.gainResourcePool(BardSpellSlotsRank5)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 10), [
-      CharacterEffects.modifyResourcePool(BardSpellSlotsRank5, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      2: [CharacterEffects.modifyResourcePool(BardSpellSlotsRank1, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) })))],
+      3: [CharacterEffects.gainResourcePool(BardSpellSlotsRank2)],
+      4: [CharacterEffects.modifyResourcePool(BardSpellSlotsRank2, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) })))],
+      5: [CharacterEffects.gainResourcePool(BardSpellSlotsRank3)],
+      6: [CharacterEffects.modifyResourcePool(BardSpellSlotsRank3, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) })))],
+      7: [CharacterEffects.gainResourcePool(BardSpellSlotsRank4)],
+      8: [CharacterEffects.modifyResourcePool(BardSpellSlotsRank4, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) })))],
+      9: [CharacterEffects.gainResourcePool(BardSpellSlotsRank5)],
+      10: [CharacterEffects.modifyResourcePool(BardSpellSlotsRank5, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) })))],
+    }),
   ],
 })
 
@@ -120,33 +111,17 @@ export const SpellRepertoire = Traits.defineTrait('bard/spell-repertoire', {
   effects: [
     CharacterEffects.gainCharacterOption(SelectBardCantrip, { count: 5 }),
     CharacterEffects.gainCharacterOption(SelectBardSpellRank1, { count: 2 }),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 2), [
-      CharacterEffects.gainCharacterOption(SelectBardSpellRank1),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainCharacterOption(SelectBardSpellRank2, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 4), [
-      CharacterEffects.gainCharacterOption(SelectBardSpellRank2),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainCharacterOption(SelectBardSpellRank3, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 6), [
-      CharacterEffects.gainCharacterOption(SelectBardSpellRank3),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [
-      CharacterEffects.gainCharacterOption(SelectBardSpellRank4, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 8), [
-      CharacterEffects.gainCharacterOption(SelectBardSpellRank4),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [
-      CharacterEffects.gainCharacterOption(SelectBardSpellRank5, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 10), [
-      CharacterEffects.gainCharacterOption(SelectBardSpellRank5),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      2: [CharacterEffects.gainCharacterOption(SelectBardSpellRank1)],
+      3: [CharacterEffects.gainCharacterOption(SelectBardSpellRank2, { count: 2 })],
+      4: [CharacterEffects.gainCharacterOption(SelectBardSpellRank2)],
+      5: [CharacterEffects.gainCharacterOption(SelectBardSpellRank3, { count: 2 })],
+      6: [CharacterEffects.gainCharacterOption(SelectBardSpellRank3)],
+      7: [CharacterEffects.gainCharacterOption(SelectBardSpellRank4, { count: 2 })],
+      8: [CharacterEffects.gainCharacterOption(SelectBardSpellRank4)],
+      9: [CharacterEffects.gainCharacterOption(SelectBardSpellRank5, { count: 2 })],
+      10: [CharacterEffects.gainCharacterOption(SelectBardSpellRank5)],
+    }),
   ],
 })
 

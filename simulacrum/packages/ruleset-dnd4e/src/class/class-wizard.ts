@@ -112,32 +112,30 @@ export const Wizard = Traits.defineTrait('wizard', {
     CharacterEffects.gainLoadoutSlot(PreparedDailySpell1Loadout),
     // A human gains training in one additional skill from its class skill list
     CharacterEffects.conditional(Traits.traitPrerequisite(Human), [CharacterEffects.gainCharacterOption(SelectSkill)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 2), [
-      CharacterEffects.gainCharacterOption(Powers.SelectSpellbookUtility2, { count: 2 }),
-      CharacterEffects.gainLoadoutSlot(PreparedUtilitySpell2Loadout),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainCharacterOption(Powers.SelectEncounterAttack3),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainCharacterOption(Powers.SelectSpellbookDaily5, { count: 2 }),
-      CharacterEffects.gainLoadoutSlot(PreparedDailySpell5Loadout),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 6), [
-      CharacterEffects.gainCharacterOption(Powers.SelectSpellbookUtility6, { count: 2 }),
-      CharacterEffects.gainLoadoutSlot(PreparedUtilitySpell6Loadout),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [
-      CharacterEffects.gainCharacterOption(Powers.SelectEncounterAttack7),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [
-      CharacterEffects.gainCharacterOption(Powers.SelectSpellbookDaily9, { count: 2 }),
-      CharacterEffects.gainLoadoutSlot(PreparedDailySpell9Loadout),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 10), [
-      CharacterEffects.gainCharacterOption(Powers.SelectSpellbookUtility10, { count: 2 }),
-      CharacterEffects.gainLoadoutSlot(PreparedUtilitySpell10Loadout),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      2: [
+        CharacterEffects.gainCharacterOption(Powers.SelectSpellbookUtility2, { count: 2 }),
+        CharacterEffects.gainLoadoutSlot(PreparedUtilitySpell2Loadout),
+      ],
+      3: [CharacterEffects.gainCharacterOption(Powers.SelectEncounterAttack3)],
+      5: [
+        CharacterEffects.gainCharacterOption(Powers.SelectSpellbookDaily5, { count: 2 }),
+        CharacterEffects.gainLoadoutSlot(PreparedDailySpell5Loadout),
+      ],
+      6: [
+        CharacterEffects.gainCharacterOption(Powers.SelectSpellbookUtility6, { count: 2 }),
+        CharacterEffects.gainLoadoutSlot(PreparedUtilitySpell6Loadout),
+      ],
+      7: [CharacterEffects.gainCharacterOption(Powers.SelectEncounterAttack7)],
+      9: [
+        CharacterEffects.gainCharacterOption(Powers.SelectSpellbookDaily9, { count: 2 }),
+        CharacterEffects.gainLoadoutSlot(PreparedDailySpell9Loadout),
+      ],
+      10: [
+        CharacterEffects.gainCharacterOption(Powers.SelectSpellbookUtility10, { count: 2 }),
+        CharacterEffects.gainLoadoutSlot(PreparedUtilitySpell10Loadout),
+      ],
+    }),
   ],
 })
 
@@ -149,12 +147,10 @@ export const ExpandedSpellbook = Traits.defineTrait('feat/expanded-spellbook', {
   prerequisites: [Expressions.greaterThanOrEqual(Wisdom.variable, 13), Traits.traitPrerequisite(Wizard)],
   effects: [
     CharacterEffects.gainCharacterOption(Powers.SelectSpellbookDaily1),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainCharacterOption(Powers.SelectSpellbookDaily5),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [
-      CharacterEffects.gainCharacterOption(Powers.SelectSpellbookDaily9),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      5: [CharacterEffects.gainCharacterOption(Powers.SelectSpellbookDaily5)],
+      9: [CharacterEffects.gainCharacterOption(Powers.SelectSpellbookDaily9)],
+    }),
   ],
 })
 

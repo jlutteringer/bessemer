@@ -56,9 +56,7 @@ export const SneakAttack = Traits.defineTrait('rogue/sneak-attack', {
     CharacterEffects.conditional(Expressions.lessThan(CharacterValues.Level, 5), [
       CharacterEffects.descriptive('**Sneak attack** 1d6 precision damage'),
     ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.descriptive('**Sneak attack** 2d6 precision damage'),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, { 5: [CharacterEffects.descriptive('**Sneak attack** 2d6 precision damage')] }),
   ],
 })
 
@@ -209,48 +207,32 @@ export const Rogue = Traits.defineTrait('rogue', {
     CharacterEffects.gainTrait(SurpriseAttack),
     CharacterEffects.gainCharacterOption(SelectRogueFeat1),
     CharacterEffects.gainCharacterOption(SelectSkillFeat1),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 2), [
-      CharacterEffects.gainCharacterOption(SelectRogueFeat2),
-      CharacterEffects.gainCharacterOption(SelectSkillIncrease),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainTrait(DenyAdvantage),
-      CharacterEffects.gainCharacterOption(SelectSkillFeat3),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 4), [
-      CharacterEffects.gainCharacterOption(SelectRogueFeat4),
-      CharacterEffects.gainCharacterOption(SelectSkillIncrease),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainTrait(WeaponTricks),
-      CharacterEffects.modifyCharacteristic(SimpleWeapons, Attributes.modifier(Patches.sum(Expert), { combinability: Proficiency })),
-      CharacterEffects.modifyCharacteristic(MartialWeapons, Attributes.modifier(Patches.sum(Expert), { combinability: Proficiency })),
-      CharacterEffects.modifyCharacteristic(UnarmedAttacks, Attributes.modifier(Patches.sum(Expert), { combinability: Proficiency })),
-      CharacterEffects.gainCharacterOption(SelectSkillFeat5),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 6), [
-      CharacterEffects.gainCharacterOption(SelectRogueFeat6),
-      CharacterEffects.gainCharacterOption(SelectSkillIncrease),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [
-      CharacterEffects.gainTrait(EvasiveReflexes),
-      CharacterEffects.gainTrait(RoguePerceptionMastery),
-      CharacterEffects.gainTrait(RogueWeaponSpecialization),
-      CharacterEffects.gainCharacterOption(SelectRogueSkillFeat7),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 8), [
-      CharacterEffects.gainCharacterOption(SelectRogueFeat8),
-      CharacterEffects.gainCharacterOption(SelectSkillIncrease7),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [
-      CharacterEffects.gainTrait(DebilitatingStrike),
-      CharacterEffects.gainTrait(RogueResilience),
-      CharacterEffects.gainCharacterOption(SelectRogueSkillFeat9),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 10), [
-      CharacterEffects.gainCharacterOption(SelectRogueFeat10),
-      CharacterEffects.gainCharacterOption(SelectSkillIncrease7),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      2: [CharacterEffects.gainCharacterOption(SelectRogueFeat2), CharacterEffects.gainCharacterOption(SelectSkillIncrease)],
+      3: [CharacterEffects.gainTrait(DenyAdvantage), CharacterEffects.gainCharacterOption(SelectSkillFeat3)],
+      4: [CharacterEffects.gainCharacterOption(SelectRogueFeat4), CharacterEffects.gainCharacterOption(SelectSkillIncrease)],
+      5: [
+        CharacterEffects.gainTrait(WeaponTricks),
+        CharacterEffects.modifyCharacteristic(SimpleWeapons, Attributes.modifier(Patches.sum(Expert), { combinability: Proficiency })),
+        CharacterEffects.modifyCharacteristic(MartialWeapons, Attributes.modifier(Patches.sum(Expert), { combinability: Proficiency })),
+        CharacterEffects.modifyCharacteristic(UnarmedAttacks, Attributes.modifier(Patches.sum(Expert), { combinability: Proficiency })),
+        CharacterEffects.gainCharacterOption(SelectSkillFeat5),
+      ],
+      6: [CharacterEffects.gainCharacterOption(SelectRogueFeat6), CharacterEffects.gainCharacterOption(SelectSkillIncrease)],
+      7: [
+        CharacterEffects.gainTrait(EvasiveReflexes),
+        CharacterEffects.gainTrait(RoguePerceptionMastery),
+        CharacterEffects.gainTrait(RogueWeaponSpecialization),
+        CharacterEffects.gainCharacterOption(SelectRogueSkillFeat7),
+      ],
+      8: [CharacterEffects.gainCharacterOption(SelectRogueFeat8), CharacterEffects.gainCharacterOption(SelectSkillIncrease7)],
+      9: [
+        CharacterEffects.gainTrait(DebilitatingStrike),
+        CharacterEffects.gainTrait(RogueResilience),
+        CharacterEffects.gainCharacterOption(SelectRogueSkillFeat9),
+      ],
+      10: [CharacterEffects.gainCharacterOption(SelectRogueFeat10), CharacterEffects.gainCharacterOption(SelectSkillIncrease7)],
+    }),
   ],
 })
 

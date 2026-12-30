@@ -92,7 +92,7 @@ export const Druidic = Traits.defineTrait('druid/druidic', {
   name: 'Druidic',
   description:
     "You know **Druidic**, the secret language of Druids, and always have **Speak with Animals** prepared.\n\nYou can leave hidden messages in Druidic. Anyone who knows the language spots them automatically. Others spot one with a successful DC 15 Intelligence (Investigation) check, but can't decipher it without magic.",
-  effects: [CharacterEffects.gainAbility(Spells.SpeakWithAnimals, null)],
+  effects: [CharacterEffects.gainAbility(Spells.SpeakWithAnimals)],
 })
 
 export const PrimalOrder = Tags.defineTraitTag('druid/primal-order', { name: 'Primal Order' })
@@ -815,12 +815,14 @@ export const CircleOfTheLandSpells = Traits.defineTrait('druid/circle-of-the-lan
         Expressions.conditional(Traits.traitPrerequisite(Level4), false, Abilities.abilityPrerequisite(AridLand))
       ),
       [
-        CharacterEffects.gainAbility(Spells.Blur, null),
-        CharacterEffects.gainAbility(Spells.BurningHands, null),
-        CharacterEffects.gainAbility(Spells.FireBolt, null),
-        CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [CharacterEffects.gainAbility(Spells.Fireball, null)]),
-        CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [CharacterEffects.gainAbility(Spells.Blight, null)]),
-        CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [CharacterEffects.gainAbility(Spells.WallOfStone, null)]),
+        CharacterEffects.gainAbility(Spells.Blur),
+        CharacterEffects.gainAbility(Spells.BurningHands),
+        CharacterEffects.gainAbility(Spells.FireBolt),
+        CharacterEffects.progression(DruidLevel.variable, {
+          5: [CharacterEffects.gainAbility(Spells.Fireball)],
+          7: [CharacterEffects.gainAbility(Spells.Blight)],
+          9: [CharacterEffects.gainAbility(Spells.WallOfStone)],
+        }),
       ]
     ),
     CharacterEffects.conditional(
@@ -829,12 +831,14 @@ export const CircleOfTheLandSpells = Traits.defineTrait('druid/circle-of-the-lan
         Expressions.conditional(Traits.traitPrerequisite(Level4), false, Abilities.abilityPrerequisite(PolarLand))
       ),
       [
-        CharacterEffects.gainAbility(Spells.FogCloud, null),
-        CharacterEffects.gainAbility(Spells.HoldPerson, null),
-        CharacterEffects.gainAbility(Spells.RayOfFrost, null),
-        CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [CharacterEffects.gainAbility(Spells.SleetStorm, null)]),
-        CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [CharacterEffects.gainAbility(Spells.IceStorm, null)]),
-        CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [CharacterEffects.gainAbility(Spells.ConeOfCold, null)]),
+        CharacterEffects.gainAbility(Spells.FogCloud),
+        CharacterEffects.gainAbility(Spells.HoldPerson),
+        CharacterEffects.gainAbility(Spells.RayOfFrost),
+        CharacterEffects.progression(DruidLevel.variable, {
+          5: [CharacterEffects.gainAbility(Spells.SleetStorm)],
+          7: [CharacterEffects.gainAbility(Spells.IceStorm)],
+          9: [CharacterEffects.gainAbility(Spells.ConeOfCold)],
+        }),
       ]
     ),
     CharacterEffects.conditional(
@@ -843,12 +847,14 @@ export const CircleOfTheLandSpells = Traits.defineTrait('druid/circle-of-the-lan
         Expressions.conditional(Traits.traitPrerequisite(Level4), false, Abilities.abilityPrerequisite(TemperateLand))
       ),
       [
-        CharacterEffects.gainAbility(Spells.MistyStep, null),
-        CharacterEffects.gainAbility(Spells.ShockingGrasp, null),
-        CharacterEffects.gainAbility(Spells.Sleep, null),
-        CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [CharacterEffects.gainAbility(Spells.LightningBolt, null)]),
-        CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [CharacterEffects.gainAbility(Spells.FreedomOfMovement, null)]),
-        CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [CharacterEffects.gainAbility(Spells.TreeStride, null)]),
+        CharacterEffects.gainAbility(Spells.MistyStep),
+        CharacterEffects.gainAbility(Spells.ShockingGrasp),
+        CharacterEffects.gainAbility(Spells.Sleep),
+        CharacterEffects.progression(DruidLevel.variable, {
+          5: [CharacterEffects.gainAbility(Spells.LightningBolt)],
+          7: [CharacterEffects.gainAbility(Spells.FreedomOfMovement)],
+          9: [CharacterEffects.gainAbility(Spells.TreeStride)],
+        }),
       ]
     ),
     CharacterEffects.conditional(
@@ -857,12 +863,14 @@ export const CircleOfTheLandSpells = Traits.defineTrait('druid/circle-of-the-lan
         Expressions.conditional(Traits.traitPrerequisite(Level4), false, Abilities.abilityPrerequisite(TropicalLand))
       ),
       [
-        CharacterEffects.gainAbility(Spells.AcidSplash, null),
-        CharacterEffects.gainAbility(Spells.RayOfSickness, null),
-        CharacterEffects.gainAbility(Spells.Web, null),
-        CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [CharacterEffects.gainAbility(Spells.StinkingCloud, null)]),
-        CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [CharacterEffects.gainAbility(Spells.Polymorph, null)]),
-        CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [CharacterEffects.gainAbility(Spells.InsectPlague, null)]),
+        CharacterEffects.gainAbility(Spells.AcidSplash),
+        CharacterEffects.gainAbility(Spells.RayOfSickness),
+        CharacterEffects.gainAbility(Spells.Web),
+        CharacterEffects.progression(DruidLevel.variable, {
+          5: [CharacterEffects.gainAbility(Spells.StinkingCloud)],
+          7: [CharacterEffects.gainAbility(Spells.Polymorph)],
+          9: [CharacterEffects.gainAbility(Spells.InsectPlague)],
+        }),
       ]
     ),
   ],
@@ -913,92 +921,94 @@ export const CircleOfTheLand = Traits.defineTrait('druid/circle-of-the-land', {
   effects: [
     CharacterEffects.gainTrait(CircleOfTheLandSpells),
     CharacterEffects.gainAbility(LandsAid),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level10), [
-      CharacterEffects.modifyAbility(
-        LandsAid,
-        Attributes.modifier(
-          Patches.patch<AbilityPatchProps>({
-            actions: Patches.set([
-              Actions.action({
-                description:
-                  'Flowers and thorns appear for a moment. You choose which creatures in the Sphere they harm, and heal one creature in it.',
-                class: ActionClass.Action,
-                costs: [action, wildShapeUse],
-                effects: [
-                  Actions.select({
-                    range: 60,
-                    area: {
-                      type: AreaShape.Sphere,
-                      radius: 10,
-                    },
-                    targets: [ActionRelation.Enemy],
-                    effects: [
-                      Actions.test({
-                        offense: PlayerCharacteristics.SpellSaveDC,
-                        defense: ConstitutionSave,
-                        defenderRolls: true,
-                        outcomes: {
-                          success: [Actions.damage(RandomExpressions.dice(3, 6), Necrotic)],
-                          failure: [Actions.damage(Actions.half(TestDamage))],
-                        },
-                      }),
-                    ],
-                  }),
-                  Actions.select({
-                    range: 60,
-                    targets: Spells.AnyCreature,
-                    effects: [Actions.gainResource(HitPointResourcePool, RandomExpressions.dice(3, 6))],
-                  }),
-                ],
-              }),
-            ]),
-          })
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level14), [
-      CharacterEffects.modifyAbility(
-        LandsAid,
-        Attributes.modifier(
-          Patches.patch<AbilityPatchProps>({
-            actions: Patches.set([
-              Actions.action({
-                description:
-                  'Flowers and thorns appear for a moment. You choose which creatures in the Sphere they harm, and heal one creature in it.',
-                class: ActionClass.Action,
-                costs: [action, wildShapeUse],
-                effects: [
-                  Actions.select({
-                    range: 60,
-                    area: {
-                      type: AreaShape.Sphere,
-                      radius: 10,
-                    },
-                    targets: [ActionRelation.Enemy],
-                    effects: [
-                      Actions.test({
-                        offense: PlayerCharacteristics.SpellSaveDC,
-                        defense: ConstitutionSave,
-                        defenderRolls: true,
-                        outcomes: {
-                          success: [Actions.damage(RandomExpressions.dice(4, 6), Necrotic)],
-                          failure: [Actions.damage(Actions.half(TestDamage))],
-                        },
-                      }),
-                    ],
-                  }),
-                  Actions.select({
-                    range: 60,
-                    targets: Spells.AnyCreature,
-                    effects: [Actions.gainResource(HitPointResourcePool, RandomExpressions.dice(4, 6))],
-                  }),
-                ],
-              }),
-            ]),
-          })
-        )
-      ),
-    ]),
+    CharacterEffects.progression(DruidLevel.variable, {
+      10: [
+        CharacterEffects.modifyAbility(
+          LandsAid,
+          Attributes.modifier(
+            Patches.patch<AbilityPatchProps>({
+              actions: Patches.set([
+                Actions.action({
+                  description:
+                    'Flowers and thorns appear for a moment. You choose which creatures in the Sphere they harm, and heal one creature in it.',
+                  class: ActionClass.Action,
+                  costs: [action, wildShapeUse],
+                  effects: [
+                    Actions.select({
+                      range: 60,
+                      area: {
+                        type: AreaShape.Sphere,
+                        radius: 10,
+                      },
+                      targets: [ActionRelation.Enemy],
+                      effects: [
+                        Actions.test({
+                          offense: PlayerCharacteristics.SpellSaveDC,
+                          defense: ConstitutionSave,
+                          defenderRolls: true,
+                          outcomes: {
+                            success: [Actions.damage(RandomExpressions.dice(3, 6), Necrotic)],
+                            failure: [Actions.damage(Actions.half(TestDamage))],
+                          },
+                        }),
+                      ],
+                    }),
+                    Actions.select({
+                      range: 60,
+                      targets: Spells.AnyCreature,
+                      effects: [Actions.gainResource(HitPointResourcePool, RandomExpressions.dice(3, 6))],
+                    }),
+                  ],
+                }),
+              ]),
+            })
+          )
+        ),
+      ],
+      14: [
+        CharacterEffects.modifyAbility(
+          LandsAid,
+          Attributes.modifier(
+            Patches.patch<AbilityPatchProps>({
+              actions: Patches.set([
+                Actions.action({
+                  description:
+                    'Flowers and thorns appear for a moment. You choose which creatures in the Sphere they harm, and heal one creature in it.',
+                  class: ActionClass.Action,
+                  costs: [action, wildShapeUse],
+                  effects: [
+                    Actions.select({
+                      range: 60,
+                      area: {
+                        type: AreaShape.Sphere,
+                        radius: 10,
+                      },
+                      targets: [ActionRelation.Enemy],
+                      effects: [
+                        Actions.test({
+                          offense: PlayerCharacteristics.SpellSaveDC,
+                          defense: ConstitutionSave,
+                          defenderRolls: true,
+                          outcomes: {
+                            success: [Actions.damage(RandomExpressions.dice(4, 6), Necrotic)],
+                            failure: [Actions.damage(Actions.half(TestDamage))],
+                          },
+                        }),
+                      ],
+                    }),
+                    Actions.select({
+                      range: 60,
+                      targets: Spells.AnyCreature,
+                      effects: [Actions.gainResource(HitPointResourcePool, RandomExpressions.dice(4, 6))],
+                    }),
+                  ],
+                }),
+              ]),
+            })
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -1187,34 +1197,36 @@ export const CircleForms = Traits.defineTrait('druid/circle-forms', {
         })
       )
     ),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level4), [
-      CharacterEffects.modifyAbility(
-        BeastShapes,
-        Attributes.modifier(
-          Patches.patch<AbilityPatchProps>({
-            effects: Patches.set([
-              CharacterEffects.descriptive(
-                'You know **six** Beast forms for Wild Shape, each with a Challenge Rating of at most **your Druid level divided by 3 (round down)** and no Fly Speed.'
-              ),
-            ]),
-          })
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level8), [
-      CharacterEffects.modifyAbility(
-        BeastShapes,
-        Attributes.modifier(
-          Patches.patch<AbilityPatchProps>({
-            effects: Patches.set([
-              CharacterEffects.descriptive(
-                'You know **eight** Beast forms for Wild Shape, each with a Challenge Rating of at most **your Druid level divided by 3 (round down)**. A form can have a Fly Speed.'
-              ),
-            ]),
-          })
-        )
-      ),
-    ]),
+    CharacterEffects.progression(DruidLevel.variable, {
+      4: [
+        CharacterEffects.modifyAbility(
+          BeastShapes,
+          Attributes.modifier(
+            Patches.patch<AbilityPatchProps>({
+              effects: Patches.set([
+                CharacterEffects.descriptive(
+                  'You know **six** Beast forms for Wild Shape, each with a Challenge Rating of at most **your Druid level divided by 3 (round down)** and no Fly Speed.'
+                ),
+              ]),
+            })
+          )
+        ),
+      ],
+      8: [
+        CharacterEffects.modifyAbility(
+          BeastShapes,
+          Attributes.modifier(
+            Patches.patch<AbilityPatchProps>({
+              effects: Patches.set([
+                CharacterEffects.descriptive(
+                  'You know **eight** Beast forms for Wild Shape, each with a Challenge Rating of at most **your Druid level divided by 3 (round down)**. A form can have a Fly Speed.'
+                ),
+              ]),
+            })
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -1223,12 +1235,14 @@ export const CircleOfTheMoonSpells = Traits.defineTrait('druid/circle-of-the-moo
   description:
     'You always have these spells prepared, and can cast them while in a Wild Shape form: Cure Wounds, Moonbeam, and Starry Wisp, then Conjure Animals (Druid level 5), Fount of Moonlight (level 7), and Mass Cure Wounds (level 9).',
   effects: [
-    CharacterEffects.gainAbility(Spells.CureWounds, null),
-    CharacterEffects.gainAbility(Spells.Moonbeam, null),
-    CharacterEffects.gainAbility(Spells.StarryWisp, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [CharacterEffects.gainAbility(Spells.ConjureAnimals, null)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [CharacterEffects.gainAbility(Spells.FountOfMoonlight, null)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [CharacterEffects.gainAbility(Spells.MassCureWounds, null)]),
+    CharacterEffects.gainAbility(Spells.CureWounds),
+    CharacterEffects.gainAbility(Spells.Moonbeam),
+    CharacterEffects.gainAbility(Spells.StarryWisp),
+    CharacterEffects.progression(DruidLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.ConjureAnimals)],
+      7: [CharacterEffects.gainAbility(Spells.FountOfMoonlight)],
+      9: [CharacterEffects.gainAbility(Spells.MassCureWounds)],
+    }),
   ],
 })
 
@@ -1388,23 +1402,16 @@ export const CircleOfTheSeaSpells = Traits.defineTrait('druid/circle-of-the-sea-
   description:
     'You always have these spells prepared: Fog Cloud, Gust of Wind, Ray of Frost, Shatter, and Thunderwave, then Lightning Bolt and Water Breathing (Druid level 5), Control Water and Ice Storm (level 7), and Conjure Elemental and Hold Monster (level 9).',
   effects: [
-    CharacterEffects.gainAbility(Spells.FogCloud, null),
-    CharacterEffects.gainAbility(Spells.GustOfWind, null),
-    CharacterEffects.gainAbility(Spells.RayOfFrost, null),
-    CharacterEffects.gainAbility(Spells.Shatter, null),
-    CharacterEffects.gainAbility(Spells.Thunderwave, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.gainAbility(Spells.LightningBolt, null),
-      CharacterEffects.gainAbility(Spells.WaterBreathing, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [
-      CharacterEffects.gainAbility(Spells.ControlWater, null),
-      CharacterEffects.gainAbility(Spells.IceStorm, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.gainAbility(Spells.ConjureElemental, null),
-      CharacterEffects.gainAbility(Spells.HoldMonster, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.FogCloud),
+    CharacterEffects.gainAbility(Spells.GustOfWind),
+    CharacterEffects.gainAbility(Spells.RayOfFrost),
+    CharacterEffects.gainAbility(Spells.Shatter),
+    CharacterEffects.gainAbility(Spells.Thunderwave),
+    CharacterEffects.progression(DruidLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.LightningBolt), CharacterEffects.gainAbility(Spells.WaterBreathing)],
+      7: [CharacterEffects.gainAbility(Spells.ControlWater), CharacterEffects.gainAbility(Spells.IceStorm)],
+      9: [CharacterEffects.gainAbility(Spells.ConjureElemental), CharacterEffects.gainAbility(Spells.HoldMonster)],
+    }),
   ],
 })
 
@@ -1593,8 +1600,10 @@ export const CircleOfTheSea = Traits.defineTrait('druid/circle-of-the-sea', {
   effects: [
     CharacterEffects.gainTrait(CircleOfTheSeaSpells),
     CharacterEffects.gainAbility(WrathOfTheSea),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level6), [CharacterEffects.gainTrait(AquaticAffinity)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level10), [CharacterEffects.gainTrait(Stormborn)]),
+    CharacterEffects.progression(DruidLevel.variable, {
+      6: [CharacterEffects.gainTrait(AquaticAffinity)],
+      10: [CharacterEffects.gainTrait(Stormborn)],
+    }),
   ],
 })
 
@@ -1711,8 +1720,8 @@ export const StarMap = Traits.defineTrait('druid/star-map', {
   description:
     'You have a star chart, a Tiny object that you can use as a Spellcasting Focus for your Druid spells. While holding it, you have **Guidance** and **Guiding Bolt** prepared.\n\nChoose its form or roll a d6: a scroll of constellations (1), a stone tablet with fine holes drilled through it (2), an owlbear hide tooled with stellar symbols (3), maps bound in an ebony cover (4), a crystal engraved with starry patterns (5), or a glass disk etched with constellations (6).',
   effects: [
-    CharacterEffects.gainAbility(Spells.Guidance, null),
-    CharacterEffects.gainAbility(Spells.GuidingBolt, null),
+    CharacterEffects.gainAbility(Spells.Guidance),
+    CharacterEffects.gainAbility(Spells.GuidingBolt),
     CharacterEffects.gainAbility(StarMapCasting),
   ],
 })
@@ -1897,7 +1906,7 @@ export const CircleOfTheStars = Traits.defineTrait('druid/circle-of-the-stars', 
   effects: [
     CharacterEffects.gainTrait(StarMap),
     CharacterEffects.gainAbility(StarryForm),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level10), [CharacterEffects.gainTrait(TwinklingConstellations)]),
+    CharacterEffects.progression(DruidLevel.variable, { 10: [CharacterEffects.gainTrait(TwinklingConstellations)] }),
   ],
 })
 

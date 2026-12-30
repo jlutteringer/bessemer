@@ -121,7 +121,7 @@ export const PactFamiliar = Abilities.defineAbility('eldritch-invocation/pact-of
 })
 
 export const PactOfTheChain = Traits.defineTrait('eldritch-invocation/pact-of-the-chain', {
-  effects: [CharacterEffects.gainAbility(Spells.FindFamiliar, null), CharacterEffects.gainAbility(PactFamiliar)],
+  effects: [CharacterEffects.gainAbility(Spells.FindFamiliar), CharacterEffects.gainAbility(PactFamiliar)],
   name: 'Pact of the Chain',
   tags: [EldritchInvocation],
   prerequisites: [],

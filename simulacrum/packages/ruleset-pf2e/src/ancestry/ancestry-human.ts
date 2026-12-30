@@ -1,6 +1,5 @@
 import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
-import { Expressions } from '@bessemer/cornerstone/expression'
 import {
   AiuvarinFeat,
   Ancestry,
@@ -38,9 +37,7 @@ export const SkilledHuman = Traits.defineTrait('heritage/skilled-human', {
   tags: [Heritage, HumanHeritage],
   effects: [
     CharacterEffects.gainCharacterOption(SelectTrainedSkill),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainCharacterOption(SelectSkilledHumanExpertSkill),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, { 5: [CharacterEffects.gainCharacterOption(SelectSkilledHumanExpertSkill)] }),
   ],
 })
 
@@ -91,8 +88,10 @@ export const Human = Traits.defineTrait('ancestry/human', {
     CharacterEffects.gainCharacterOption(SelectAncestryBoost, { count: 2 }),
     CharacterEffects.gainCharacterOption(SelectHumanHeritage),
     CharacterEffects.gainCharacterOption(SelectHumanFeat1),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [CharacterEffects.gainCharacterOption(SelectHumanFeat5)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [CharacterEffects.gainCharacterOption(SelectHumanFeat9)]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      5: [CharacterEffects.gainCharacterOption(SelectHumanFeat5)],
+      9: [CharacterEffects.gainCharacterOption(SelectHumanFeat9)],
+    }),
   ],
 })
 

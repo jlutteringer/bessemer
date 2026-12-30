@@ -901,8 +901,10 @@ export const PathOfTheWildHeart = Traits.defineTrait('barbarian/path-of-the-wild
   tags: [BarbarianSubclass],
   effects: [
     CharacterEffects.gainTrait(AnimalSpeaker),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level6), [CharacterEffects.gainTrait(AspectOfTheWilds)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level10), [CharacterEffects.gainTrait(NatureSpeaker)]),
+    CharacterEffects.progression(BarbarianLevel.variable, {
+      6: [CharacterEffects.gainTrait(AspectOfTheWilds)],
+      10: [CharacterEffects.gainTrait(NatureSpeaker)],
+    }),
   ],
 })
 
@@ -1088,36 +1090,38 @@ export const PathOfTheZealot = Traits.defineTrait('barbarian/path-of-the-zealot'
   tags: [BarbarianSubclass],
   effects: [
     CharacterEffects.gainAbility(WarriorOfTheGods),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level6), [
-      CharacterEffects.modifyResourcePool(
-        WarriorOfTheGods.resource,
-        Attributes.modifier(
-          Patches.patch<ResourcePool>({
-            size: Patches.sum(1),
-          })
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level12), [
-      CharacterEffects.modifyResourcePool(
-        WarriorOfTheGods.resource,
-        Attributes.modifier(
-          Patches.patch<ResourcePool>({
-            size: Patches.sum(1),
-          })
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level17), [
-      CharacterEffects.modifyResourcePool(
-        WarriorOfTheGods.resource,
-        Attributes.modifier(
-          Patches.patch<ResourcePool>({
-            size: Patches.sum(1),
-          })
-        )
-      ),
-    ]),
+    CharacterEffects.progression(BarbarianLevel.variable, {
+      6: [
+        CharacterEffects.modifyResourcePool(
+          WarriorOfTheGods.resource,
+          Attributes.modifier(
+            Patches.patch<ResourcePool>({
+              size: Patches.sum(1),
+            })
+          )
+        ),
+      ],
+      12: [
+        CharacterEffects.modifyResourcePool(
+          WarriorOfTheGods.resource,
+          Attributes.modifier(
+            Patches.patch<ResourcePool>({
+              size: Patches.sum(1),
+            })
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.modifyResourcePool(
+          WarriorOfTheGods.resource,
+          Attributes.modifier(
+            Patches.patch<ResourcePool>({
+              size: Patches.sum(1),
+            })
+          )
+        ),
+      ],
+    }),
   ],
 })
 

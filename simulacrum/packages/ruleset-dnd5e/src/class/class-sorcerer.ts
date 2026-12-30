@@ -148,7 +148,7 @@ export const SorcererSpellcasting = Traits.defineTrait('sorcerer/spellcasting', 
         combinability: SpellcastingAbility,
       })
     ),
-    CharacterEffects.modifyCharacteristic(FullCasterLevel, Attributes.modifier(Patches.sum(SorcererLevel.variable))),
+    CharacterEffects.modifyCharacteristic(FullCasterLevel, Attributes.modifier(Patches.sum(PlayerCharacteristics.SorcererLevel.variable))),
     CharacterEffects.gainTrait(FullCasterSlots),
     CharacterEffects.gainCharacterOption(SelectCantrip, { count: 4 }),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel1, { count: 2 }),
@@ -386,7 +386,7 @@ export const SorcerousRestoration = Abilities.defineAbility('sorcerer/sorcerous-
         Actions.on(ActionRole.Self, [
           Actions.gainResource(
             SorceryPoints,
-            NumericExpressions.round(NumericExpressions.multiply([SorcererLevel.variable, 1 / 2]), 0, RoundingMode.Floor)
+            NumericExpressions.round(NumericExpressions.multiply([PlayerCharacteristics.SorcererLevel.variable, 1 / 2]), 0, RoundingMode.Floor)
           ),
         ]),
       ],
@@ -678,23 +678,16 @@ export const PsionicSpells = Traits.defineTrait('sorcerer/psionic-spells', {
   name: 'Psionic Spells',
   description: AlwaysPreparedText,
   effects: [
-    CharacterEffects.gainAbility(Spells.MindSliver, null),
-    CharacterEffects.gainAbility(Spells.ArmsOfHadar, null),
-    CharacterEffects.gainAbility(Spells.DissonantWhispers, null),
-    CharacterEffects.gainAbility(Spells.CalmEmotions, null),
-    CharacterEffects.gainAbility(Spells.DetectThoughts, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.gainAbility(Spells.HungerOfHadar, null),
-      CharacterEffects.gainAbility(Spells.Sending, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [
-      CharacterEffects.gainAbility(Spells.EvardsBlackTentacles, null),
-      CharacterEffects.gainAbility(Spells.SummonAberration, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.gainAbility(Spells.RarysTelepathicBond, null),
-      CharacterEffects.gainAbility(Spells.Telekinesis, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.MindSliver),
+    CharacterEffects.gainAbility(Spells.ArmsOfHadar),
+    CharacterEffects.gainAbility(Spells.DissonantWhispers),
+    CharacterEffects.gainAbility(Spells.CalmEmotions),
+    CharacterEffects.gainAbility(Spells.DetectThoughts),
+    CharacterEffects.progression(PlayerCharacteristics.SorcererLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.HungerOfHadar), CharacterEffects.gainAbility(Spells.Sending)],
+      7: [CharacterEffects.gainAbility(Spells.EvardsBlackTentacles), CharacterEffects.gainAbility(Spells.SummonAberration)],
+      9: [CharacterEffects.gainAbility(Spells.RarysTelepathicBond), CharacterEffects.gainAbility(Spells.Telekinesis)],
+    }),
   ],
 })
 
@@ -723,7 +716,7 @@ export const TelepathicSpeech = Abilities.defineAbility('sorcerer/telepathic-spe
           range: 30,
           effects: [
             Actions.condition('Telepathic Speech', {
-              duration: ActionDurations.minutes(SorcererLevel.variable),
+              duration: ActionDurations.minutes(PlayerCharacteristics.SorcererLevel.variable),
               effects: [
                 CharacterEffects.descriptive(
                   'You and it can communicate telepathically while within a number of miles of each other equal to your Charisma modifier (minimum of 1 mile). To understand each other, each of you must mentally use a language the other knows.'
@@ -879,22 +872,15 @@ export const ClockworkSpells = Traits.defineTrait('sorcerer/clockwork-spells', {
   name: 'Clockwork Spells',
   description: `${AlwaysPreparedText}\n\nChoose or roll how your connection to order shows while you cast Sorcerer spells (1d6): **1** ghostly cogwheels behind you; **2** clock hands turning in your eyes; **3** glowing, brassy skin; **4** equations and geometric shapes floating over your body; **5** your Spellcasting Focus briefly becoming a Tiny clockwork device; **6** ticking or chiming heard by you and those your magic affects.`,
   effects: [
-    CharacterEffects.gainAbility(Spells.Alarm, null),
-    CharacterEffects.gainAbility(Spells.ProtectionFromEvilAndGood, null),
-    CharacterEffects.gainAbility(Spells.Aid, null),
-    CharacterEffects.gainAbility(Spells.LesserRestoration, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.gainAbility(Spells.DispelMagic, null),
-      CharacterEffects.gainAbility(Spells.ProtectionFromEnergy, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [
-      CharacterEffects.gainAbility(Spells.FreedomOfMovement, null),
-      CharacterEffects.gainAbility(Spells.SummonConstruct, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.gainAbility(Spells.GreaterRestoration, null),
-      CharacterEffects.gainAbility(Spells.WallOfForce, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.Alarm),
+    CharacterEffects.gainAbility(Spells.ProtectionFromEvilAndGood),
+    CharacterEffects.gainAbility(Spells.Aid),
+    CharacterEffects.gainAbility(Spells.LesserRestoration),
+    CharacterEffects.progression(PlayerCharacteristics.SorcererLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.DispelMagic), CharacterEffects.gainAbility(Spells.ProtectionFromEnergy)],
+      7: [CharacterEffects.gainAbility(Spells.FreedomOfMovement), CharacterEffects.gainAbility(Spells.SummonConstruct)],
+      9: [CharacterEffects.gainAbility(Spells.GreaterRestoration), CharacterEffects.gainAbility(Spells.WallOfForce)],
+    }),
   ],
 })
 
@@ -1061,7 +1047,7 @@ export const DraconicResilience = Traits.defineTrait('sorcerer/draconic-resilien
   name: 'Draconic Resilience',
   description: 'Your body shows traits of your draconic gift, including patches of dragon-like scales.',
   effects: [
-    CharacterEffects.modifyCharacteristic(HitPoints, Attributes.modifier(Patches.sum(SorcererLevel.variable))),
+    CharacterEffects.modifyCharacteristic(HitPoints, Attributes.modifier(Patches.sum(PlayerCharacteristics.SorcererLevel.variable))),
     CharacterEffects.modifyCharacteristic(
       ArmorClass,
       Attributes.modifier(Patches.set(NumericExpressions.sum([10, DexterityModifier.variable, CharismaModifier.variable])), {
@@ -1076,22 +1062,15 @@ export const DraconicSpells = Traits.defineTrait('sorcerer/draconic-spells', {
   name: 'Draconic Spells',
   description: AlwaysPreparedText,
   effects: [
-    CharacterEffects.gainAbility(Spells.ChromaticOrb, null),
-    CharacterEffects.gainAbility(Spells.Command, null),
-    CharacterEffects.gainAbility(Spells.AlterSelf, null),
-    CharacterEffects.gainAbility(Spells.DragonsBreath, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.gainAbility(Spells.Fear, null),
-      CharacterEffects.gainAbility(Spells.Fly, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [
-      CharacterEffects.gainAbility(Spells.ArcaneEye, null),
-      CharacterEffects.gainAbility(Spells.CharmMonster, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.gainAbility(Spells.LegendLore, null),
-      CharacterEffects.gainAbility(Spells.SummonDragon, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.ChromaticOrb),
+    CharacterEffects.gainAbility(Spells.Command),
+    CharacterEffects.gainAbility(Spells.AlterSelf),
+    CharacterEffects.gainAbility(Spells.DragonsBreath),
+    CharacterEffects.progression(PlayerCharacteristics.SorcererLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.Fear), CharacterEffects.gainAbility(Spells.Fly)],
+      7: [CharacterEffects.gainAbility(Spells.ArcaneEye), CharacterEffects.gainAbility(Spells.CharmMonster)],
+      9: [CharacterEffects.gainAbility(Spells.LegendLore), CharacterEffects.gainAbility(Spells.SummonDragon)],
+    }),
   ],
 })
 
@@ -1164,7 +1143,9 @@ export const DraconicSorcery = Traits.defineTrait('sorcerer/draconic-sorcery', {
   effects: [
     CharacterEffects.gainTrait(DraconicResilience),
     CharacterEffects.gainTrait(DraconicSpells),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level6), [CharacterEffects.gainCharacterOption(SelectElementalAffinity)]),
+    CharacterEffects.progression(PlayerCharacteristics.SorcererLevel.variable, {
+      6: [CharacterEffects.gainCharacterOption(SelectElementalAffinity)],
+    }),
   ],
 })
 

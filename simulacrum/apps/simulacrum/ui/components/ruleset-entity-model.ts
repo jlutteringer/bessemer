@@ -1,5 +1,5 @@
 import { CharacterSheet } from '@simulacrum/common/engine/character/character'
-import { Abilities, Actions, CharacterEffects, Rulesets } from '@simulacrum/common/engine/engine'
+import { Abilities, Actions, CharacterEffects, ProgressionTables, Rulesets } from '@simulacrum/common/engine/engine'
 import { Ruleset } from '@simulacrum/common/engine/ruleset'
 import { Ability } from '@simulacrum/common/engine/ability'
 import { CreatureAction } from '@simulacrum/common/engine/creature'
@@ -27,12 +27,12 @@ const withLabel = (text: RichText, label: RichText): RichText => {
 
 export const getActiveEffects = (effects: Array<CharacterEffect>, evaluate: EvaluateExpression): Array<CharacterEffect> => {
   return effects.flatMap((effect) => {
-    const [conditional] = CharacterEffects.filter([effect], CharacterEffects.Conditional)
-    if (Objects.isNil(conditional)) {
+    const conditionals = CharacterEffects.getConditionals([effect])
+    if (Arrays.isEmpty(conditionals)) {
       return [effect]
     }
 
-    return evaluate(conditional.condition) ? getActiveEffects(conditional.effects, evaluate) : []
+    return conditionals.flatMap((it) => (evaluate(it.condition) ? getActiveEffects(it.effects, evaluate) : []))
   })
 }
 
@@ -43,6 +43,14 @@ export const getPassiveEffects = (effects: Array<CharacterEffect>, ruleset: Rule
     if (Objects.isPresent(conditional)) {
       const label = CharacterEffects.describeCondition(conditional, ruleset)
       return getPassiveEffects(conditional.effects, ruleset, evaluate).map((it) => withLabel(it, label))
+    }
+
+    const [progression] = CharacterEffects.filter([effect], CharacterEffects.Progression)
+    if (Objects.isPresent(progression)) {
+      return ProgressionTables.getRows(progression.effects).flatMap(([level, row]) => {
+        const label = CharacterEffects.describeProgressionLevel(progression, level, ruleset)
+        return getPassiveEffects(row, ruleset, evaluate).map((it) => withLabel(it, label))
+      })
     }
 
     return Arrays.fromNilable([CharacterEffects.describe(effect, ruleset)])

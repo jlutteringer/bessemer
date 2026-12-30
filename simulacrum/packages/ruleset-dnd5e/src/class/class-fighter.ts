@@ -519,29 +519,31 @@ export const CombatSuperiority = Traits.defineTrait('fighter/combat-superiority'
   effects: [
     CharacterEffects.gainResourcePool(SuperiorityDice),
     CharacterEffects.gainCharacterOption(SelectManeuver, { count: 3 }),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [
-      CharacterEffects.modifyResourcePool(
-        SuperiorityDice,
-        Attributes.modifier(
-          Patches.patch<ResourcePool>({
-            size: Patches.sum(1),
-          })
-        )
-      ),
-      CharacterEffects.gainCharacterOption(SelectManeuver, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level10), [CharacterEffects.gainCharacterOption(SelectManeuver, { count: 2 })]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level15), [
-      CharacterEffects.modifyResourcePool(
-        SuperiorityDice,
-        Attributes.modifier(
-          Patches.patch<ResourcePool>({
-            size: Patches.sum(1),
-          })
-        )
-      ),
-      CharacterEffects.gainCharacterOption(SelectManeuver, { count: 2 }),
-    ]),
+    CharacterEffects.progression(FighterLevel.variable, {
+      7: [
+        CharacterEffects.modifyResourcePool(
+          SuperiorityDice,
+          Attributes.modifier(
+            Patches.patch<ResourcePool>({
+              size: Patches.sum(1),
+            })
+          )
+        ),
+        CharacterEffects.gainCharacterOption(SelectManeuver, { count: 2 }),
+      ],
+      10: [CharacterEffects.gainCharacterOption(SelectManeuver, { count: 2 })],
+      15: [
+        CharacterEffects.modifyResourcePool(
+          SuperiorityDice,
+          Attributes.modifier(
+            Patches.patch<ResourcePool>({
+              size: Patches.sum(1),
+            })
+          )
+        ),
+        CharacterEffects.gainCharacterOption(SelectManeuver, { count: 2 }),
+      ],
+    }),
   ],
 })
 
@@ -613,20 +615,22 @@ export const Champion = Traits.defineTrait('fighter/champion', {
   tags: [FighterSubclass],
   effects: [
     CharacterEffects.gainAbility(ImprovedCritical),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [CharacterEffects.gainCharacterOption(SelectChampionFightingStyle)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level15), [
-      CharacterEffects.modifyAbility(
-        ImprovedCritical,
-        Attributes.modifier(
-          Patches.patch<AbilityPatchProps>({
-            name: Patches.set('Superior Critical'),
-            effects: Patches.set([
-              CharacterEffects.descriptive('Your attack rolls with weapons and Unarmed Strikes score a Critical Hit on a roll of **18–20**.'),
-            ]),
-          })
-        )
-      ),
-    ]),
+    CharacterEffects.progression(FighterLevel.variable, {
+      7: [CharacterEffects.gainCharacterOption(SelectChampionFightingStyle)],
+      15: [
+        CharacterEffects.modifyAbility(
+          ImprovedCritical,
+          Attributes.modifier(
+            Patches.patch<AbilityPatchProps>({
+              name: Patches.set('Superior Critical'),
+              effects: Patches.set([
+                CharacterEffects.descriptive('Your attack rolls with weapons and Unarmed Strikes score a Critical Hit on a roll of **18–20**.'),
+              ]),
+            })
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -722,19 +726,21 @@ export const EldritchKnightSpellcasting = Traits.defineTrait('fighter/eldritch-k
     CharacterEffects.gainTrait(ThirdCasterSlots),
     CharacterEffects.gainCharacterOption(SelectEldritchKnightCantrip, { count: 2 }),
     CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel1, { count: 3 }),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level4), [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel1)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel2)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level8), [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel2)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level10), [
-      CharacterEffects.gainCharacterOption(SelectEldritchKnightCantrip),
-      CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel2),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level11), [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel2)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level13), [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel3)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level14), [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel3)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level16), [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel3)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level19), [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel4)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level20), [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel4)]),
+    CharacterEffects.progression(FighterLevel.variable, {
+      4: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel1)],
+      7: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel2)],
+      8: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel2)],
+      10: [
+        CharacterEffects.gainCharacterOption(SelectEldritchKnightCantrip),
+        CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel2),
+      ],
+      11: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel2)],
+      13: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel3)],
+      14: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel3)],
+      16: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel3)],
+      19: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel4)],
+      20: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel4)],
+    }),
   ],
 })
 
@@ -862,46 +868,48 @@ export const PsiWarrior = Traits.defineTrait('fighter/psi-warrior', {
   tags: [FighterSubclass],
   effects: [
     CharacterEffects.gainResourcePool(PsiWarriorEnergyDice),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.modifyResourcePool(
-        PsiWarriorEnergyDice,
-        Attributes.modifier(
-          Patches.patch<ResourcePool>({
-            size: Patches.sum(2),
-          })
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.modifyResourcePool(
-        PsiWarriorEnergyDice,
-        Attributes.modifier(
-          Patches.patch<ResourcePool>({
-            size: Patches.sum(2),
-          })
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level13), [
-      CharacterEffects.modifyResourcePool(
-        PsiWarriorEnergyDice,
-        Attributes.modifier(
-          Patches.patch<ResourcePool>({
-            size: Patches.sum(2),
-          })
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level17), [
-      CharacterEffects.modifyResourcePool(
-        PsiWarriorEnergyDice,
-        Attributes.modifier(
-          Patches.patch<ResourcePool>({
-            size: Patches.sum(2),
-          })
-        )
-      ),
-    ]),
+    CharacterEffects.progression(FighterLevel.variable, {
+      5: [
+        CharacterEffects.modifyResourcePool(
+          PsiWarriorEnergyDice,
+          Attributes.modifier(
+            Patches.patch<ResourcePool>({
+              size: Patches.sum(2),
+            })
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.modifyResourcePool(
+          PsiWarriorEnergyDice,
+          Attributes.modifier(
+            Patches.patch<ResourcePool>({
+              size: Patches.sum(2),
+            })
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.modifyResourcePool(
+          PsiWarriorEnergyDice,
+          Attributes.modifier(
+            Patches.patch<ResourcePool>({
+              size: Patches.sum(2),
+            })
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.modifyResourcePool(
+          PsiWarriorEnergyDice,
+          Attributes.modifier(
+            Patches.patch<ResourcePool>({
+              size: Patches.sum(2),
+            })
+          )
+        ),
+      ],
+    }),
   ],
 })
 

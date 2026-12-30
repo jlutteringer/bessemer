@@ -158,7 +158,6 @@ export const isVariable = (expression: Expression<unknown>, variable: Expression
   return Objects.isPresent(name) && name === getVariableName(variable)
 }
 
-/** Whether the expression, or any expression nested in it, matches. */
 export const some = (expression: Expression<unknown>, matches: (it: Expression<unknown>) => boolean): boolean => {
   if (Array.isArray(expression)) {
     return expression.some((it) => some(it, matches))
@@ -171,9 +170,12 @@ export const some = (expression: Expression<unknown>, matches: (it: Expression<u
   return matches(expression) || Object.values(expression).some((it) => some(it, matches))
 }
 
-/** Whether the variable appears anywhere in the expression. */
 export const mentions = (expression: Expression<unknown>, variable: Expression<unknown>): boolean => {
   return some(expression, (it) => isVariable(it, variable))
+}
+
+export const hasVariables = (expression: Expression<unknown>): boolean => {
+  return some(expression, (it) => ExpressionBuilders.isType(it, VariableExpression))
 }
 
 export const list = listBuilder

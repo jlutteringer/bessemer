@@ -351,311 +351,320 @@ export const MarkOfDetection = Traits.defineTrait('feat/mark-of-detection', {
     CharacterEffects.descriptive(
       '**Magical Detection:** You always have Detect Magic and Detect Poison and Disease prepared. From character level 3, you always have See Invisibility prepared. You can cast each of these spells once per Long Rest without a spell slot.'
     ),
-    CharacterEffects.gainAbility(Spells.DetectMagic, null),
-    CharacterEffects.gainAbility(Spells.DetectPoisonAndDisease, null),
-    CharacterEffects.gainAbility(DetectMagic, null),
-    CharacterEffects.gainAbility(DetectPoisonAndDisease, null),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainAbility(Spells.SeeInvisibility, null),
-      CharacterEffects.gainAbility(SeeInvisibility, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.DetectMagic),
+    CharacterEffects.gainAbility(Spells.DetectPoisonAndDisease),
+    CharacterEffects.gainAbility(DetectMagic),
+    CharacterEffects.gainAbility(DetectPoisonAndDisease),
+    CharacterEffects.progression(CharacterValues.Level, {
+      3: [CharacterEffects.gainAbility(Spells.SeeInvisibility), CharacterEffects.gainAbility(SeeInvisibility)],
+    }),
     CharacterEffects.descriptive(
       "**Spells of the Mark:** if you have the Spellcasting or Pact Magic feature, these spells are added to that feature's spell list.\n\n- **Level 1:** Detect Evil and Good, Identify\n- **Level 2:** Detect Thoughts, Find Traps\n- **Level 3:** Clairvoyance, Nondetection\n- **Level 4:** Arcane Eye, Divination\n- **Level 5:** Legend Lore"
     ),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Identify, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Identify,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.DetectThoughts, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DetectThoughts,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Nondetection, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Nondetection,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ArcaneEye, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ArcaneEye,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.DetectEvilAndGood, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DetectEvilAndGood,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Identify, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Identify,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.DetectThoughts, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DetectThoughts,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Clairvoyance, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Clairvoyance,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Nondetection, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Nondetection,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ArcaneEye, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ArcaneEye,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.LegendLore, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.LegendLore,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Identify, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Identify,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.DetectThoughts, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DetectThoughts,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.FindTraps, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FindTraps,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Clairvoyance, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Clairvoyance,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Nondetection, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Nondetection,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ArcaneEye, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ArcaneEye,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.DivinationSpell, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DivinationSpell,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-17' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.LegendLore, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.LegendLore,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.DetectEvilAndGood, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DetectEvilAndGood,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Identify, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Identify,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.DetectThoughts, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DetectThoughts,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Clairvoyance, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Clairvoyance,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ArcaneEye, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ArcaneEye,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.DivinationSpell, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DivinationSpell,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-17' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.LegendLore, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.LegendLore,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.DetectEvilAndGood, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DetectEvilAndGood,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.FindTraps, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FindTraps,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
+    CharacterEffects.progression(PlayerCharacteristics.ClericLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.Identify, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Identify,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.DetectThoughts, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DetectThoughts,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.Nondetection, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Nondetection,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.ArcaneEye, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ArcaneEye,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.DruidLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.DetectEvilAndGood, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DetectEvilAndGood,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Identify, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Identify,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.DetectThoughts, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DetectThoughts,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.Clairvoyance, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Clairvoyance,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Nondetection, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Nondetection,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.ArcaneEye, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ArcaneEye,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.LegendLore, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.LegendLore,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.PaladinLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.Identify, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Identify,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.DetectThoughts, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DetectThoughts,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.FindTraps, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FindTraps,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.Clairvoyance, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Clairvoyance,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Nondetection, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Nondetection,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.ArcaneEye, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ArcaneEye,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.DivinationSpell, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DivinationSpell,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.gainAbility(Spells.LegendLore, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.LegendLore,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.RangerLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.DetectEvilAndGood, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DetectEvilAndGood,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Identify, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Identify,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.DetectThoughts, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DetectThoughts,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.Clairvoyance, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Clairvoyance,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.ArcaneEye, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ArcaneEye,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.DivinationSpell, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DivinationSpell,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.gainAbility(Spells.LegendLore, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.LegendLore,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.WizardLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.DetectEvilAndGood, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DetectEvilAndGood,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.FindTraps, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FindTraps,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -756,269 +765,278 @@ export const MarkOfFinding = Traits.defineTrait('feat/mark-of-finding', {
     CharacterEffects.descriptive(
       "**Finder's Magic:** You always have Hunter's Mark prepared. From character level 3, you always have Locate Object prepared. You can cast each of these spells once per Long Rest without a spell slot."
     ),
-    CharacterEffects.gainAbility(Spells.HuntersMark, null),
-    CharacterEffects.gainAbility(HuntersMark, null),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainAbility(Spells.LocateObject, null),
-      CharacterEffects.gainAbility(LocateObject, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.HuntersMark),
+    CharacterEffects.gainAbility(HuntersMark),
+    CharacterEffects.progression(CharacterValues.Level, {
+      3: [CharacterEffects.gainAbility(Spells.LocateObject), CharacterEffects.gainAbility(LocateObject)],
+    }),
     CharacterEffects.descriptive(
       "**Spells of the Mark:** if you have the Spellcasting or Pact Magic feature, these spells are added to that feature's spell list.\n\n- **Level 1:** Faerie Fire, Longstrider\n- **Level 2:** Locate Animals or Plants, Mind Spike\n- **Level 3:** Clairvoyance, Speak with Plants\n- **Level 4:** Divination, Locate Creature\n- **Level 5:** Commune with Nature"
     ),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.FaerieFire, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FaerieFire,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Longstrider, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Longstrider,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.LocateAnimalsOrPlants, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.LocateAnimalsOrPlants,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.MindSpike, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.MindSpike,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.SpeakWithPlants, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.SpeakWithPlants,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.CommuneWithNature, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.CommuneWithNature,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.MindSpike, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.MindSpike,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Clairvoyance, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Clairvoyance,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.FaerieFire, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FaerieFire,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Longstrider, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Longstrider,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.LocateAnimalsOrPlants, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.LocateAnimalsOrPlants,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.MindSpike, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.MindSpike,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Clairvoyance, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Clairvoyance,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.SpeakWithPlants, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.SpeakWithPlants,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.DivinationSpell, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DivinationSpell,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-17' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.CommuneWithNature, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.CommuneWithNature,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.FaerieFire, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FaerieFire,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.MindSpike, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.MindSpike,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Clairvoyance, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Clairvoyance,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.DivinationSpell, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DivinationSpell,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.FaerieFire, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FaerieFire,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.LocateAnimalsOrPlants, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.LocateAnimalsOrPlants,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.SpeakWithPlants, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.SpeakWithPlants,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.CommuneWithNature, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.CommuneWithNature,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
+    CharacterEffects.progression(PlayerCharacteristics.ClericLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.FaerieFire, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FaerieFire,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Longstrider, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Longstrider,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.LocateAnimalsOrPlants, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.LocateAnimalsOrPlants,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.MindSpike, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.MindSpike,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.SpeakWithPlants, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.SpeakWithPlants,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.CommuneWithNature, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.CommuneWithNature,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.DruidLevel.variable, {
+      3: [
+        CharacterEffects.gainAbility(Spells.MindSpike, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.MindSpike,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.Clairvoyance, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Clairvoyance,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.PaladinLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.FaerieFire, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FaerieFire,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Longstrider, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Longstrider,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.LocateAnimalsOrPlants, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.LocateAnimalsOrPlants,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.MindSpike, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.MindSpike,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.Clairvoyance, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Clairvoyance,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.SpeakWithPlants, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.SpeakWithPlants,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.DivinationSpell, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DivinationSpell,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.gainAbility(Spells.CommuneWithNature, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.CommuneWithNature,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.RangerLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.FaerieFire, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FaerieFire,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.MindSpike, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.MindSpike,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.Clairvoyance, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Clairvoyance,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.DivinationSpell, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DivinationSpell,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.WizardLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.FaerieFire, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FaerieFire,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.LocateAnimalsOrPlants, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.LocateAnimalsOrPlants,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.SpeakWithPlants, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.SpeakWithPlants,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.CommuneWithNature, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.CommuneWithNature,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -1119,345 +1137,357 @@ export const MarkOfHandling = Traits.defineTrait('feat/mark-of-handling', {
     CharacterEffects.descriptive(
       '**Primal Connection:** You always have Animal Friendship and Speak with Animals prepared. You can cast each of these spells once per Long Rest without a spell slot.'
     ),
-    CharacterEffects.gainAbility(Spells.AnimalFriendship, null),
-    CharacterEffects.gainAbility(Spells.SpeakWithAnimals, null),
-    CharacterEffects.gainAbility(AnimalFriendship, null),
-    CharacterEffects.gainAbility(SpeakWithAnimals, null),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.descriptive(
-        "**Monstrous Connections:** you can target a Monstrosity when you cast Animal Friendship or Speak with Animals if the creature's Intelligence score is **3 or lower**."
-      ),
-    ]),
+    CharacterEffects.gainAbility(Spells.AnimalFriendship),
+    CharacterEffects.gainAbility(Spells.SpeakWithAnimals),
+    CharacterEffects.gainAbility(AnimalFriendship),
+    CharacterEffects.gainAbility(SpeakWithAnimals),
+    CharacterEffects.progression(CharacterValues.Level, {
+      3: [
+        CharacterEffects.descriptive(
+          "**Monstrous Connections:** you can target a Monstrosity when you cast Animal Friendship or Speak with Animals if the creature's Intelligence score is **3 or lower**."
+        ),
+      ],
+    }),
     CharacterEffects.descriptive(
       "**Spells of the Mark:** if you have the Spellcasting or Pact Magic feature, these spells are added to that feature's spell list.\n\n- **Level 1:** Command, Find Familiar\n- **Level 2:** Beast Sense, Calm Emotions\n- **Level 3:** Beacon of Hope, Conjure Animals\n- **Level 4:** Aura of Life, Dominate Beast\n- **Level 5:** Awaken"
     ),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.FindFamiliar, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FindFamiliar,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.BeastSense, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.BeastSense,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ConjureAnimals, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ConjureAnimals,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.DominateBeast, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DominateBeast,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Awaken, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Awaken,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Command, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Command,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.FindFamiliar, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FindFamiliar,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.CalmEmotions, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.CalmEmotions,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.BeaconOfHope, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.BeaconOfHope,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.AuraOfLife, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.AuraOfLife,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.FindFamiliar, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FindFamiliar,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.BeastSense, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.BeastSense,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.CalmEmotions, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.CalmEmotions,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.BeaconOfHope, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.BeaconOfHope,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.ConjureAnimals, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ConjureAnimals,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.DominateBeast, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DominateBeast,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-17' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Awaken, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Awaken,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Command, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Command,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.FindFamiliar, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FindFamiliar,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.CalmEmotions, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.CalmEmotions,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.BeaconOfHope, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.BeaconOfHope,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.AuraOfLife, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.AuraOfLife,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-17' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Awaken, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Awaken,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Command, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Command,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.BeastSense, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.BeastSense,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.CalmEmotions, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.CalmEmotions,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.BeaconOfHope, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.BeaconOfHope,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.ConjureAnimals, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ConjureAnimals,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.AuraOfLife, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.AuraOfLife,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.DominateBeast, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DominateBeast,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Awaken, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Awaken,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
+    CharacterEffects.progression(PlayerCharacteristics.ClericLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.FindFamiliar, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FindFamiliar,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.BeastSense, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.BeastSense,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.ConjureAnimals, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ConjureAnimals,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.DominateBeast, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DominateBeast,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.Awaken, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Awaken,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.DruidLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.Command, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Command,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.FindFamiliar, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FindFamiliar,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.CalmEmotions, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.CalmEmotions,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.BeaconOfHope, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.BeaconOfHope,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.AuraOfLife, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.AuraOfLife,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.PaladinLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.FindFamiliar, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FindFamiliar,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.BeastSense, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.BeastSense,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.CalmEmotions, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.CalmEmotions,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.BeaconOfHope, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.BeaconOfHope,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.ConjureAnimals, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ConjureAnimals,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.DominateBeast, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DominateBeast,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.gainAbility(Spells.Awaken, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Awaken,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.RangerLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.Command, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Command,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.FindFamiliar, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FindFamiliar,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.CalmEmotions, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.CalmEmotions,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.BeaconOfHope, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.BeaconOfHope,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.AuraOfLife, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.AuraOfLife,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.gainAbility(Spells.Awaken, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Awaken,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.WizardLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.Command, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Command,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.BeastSense, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.BeastSense,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.CalmEmotions, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.CalmEmotions,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.BeaconOfHope, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.BeaconOfHope,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.ConjureAnimals, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ConjureAnimals,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.AuraOfLife, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.AuraOfLife,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.DominateBeast, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DominateBeast,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.Awaken, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Awaken,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -1558,294 +1588,303 @@ export const MarkOfHealing = Traits.defineTrait('feat/mark-of-healing', {
     CharacterEffects.descriptive(
       '**Healing Touch:** You always have Cure Wounds prepared. From character level 3, you always have Lesser Restoration prepared. You can cast each of these spells once per Long Rest without a spell slot.'
     ),
-    CharacterEffects.gainAbility(Spells.CureWounds, null),
-    CharacterEffects.gainAbility(CureWounds, null),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainAbility(Spells.LesserRestoration, null),
-      CharacterEffects.gainAbility(LesserRestoration, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.CureWounds),
+    CharacterEffects.gainAbility(CureWounds),
+    CharacterEffects.progression(CharacterValues.Level, {
+      3: [CharacterEffects.gainAbility(Spells.LesserRestoration), CharacterEffects.gainAbility(LesserRestoration)],
+    }),
     CharacterEffects.descriptive(
       "**Spells of the Mark:** if you have the Spellcasting or Pact Magic feature, these spells are added to that feature's spell list.\n\n- **Level 1:** False Life, Healing Word\n- **Level 2:** Arcane Vigor, Prayer of Healing\n- **Level 3:** Aura of Vitality, Mass Healing Word\n- **Level 4:** Aura of Life, Aura of Purity\n- **Level 5:** Greater Restoration"
     ),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.FalseLife, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FalseLife,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ArcaneVigor, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ArcaneVigor,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.FalseLife, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FalseLife,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ArcaneVigor, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ArcaneVigor,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.PrayerOfHealing, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.PrayerOfHealing,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.MassHealingWord, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.MassHealingWord,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.AuraOfLife, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.AuraOfLife,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.AuraOfPurity, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.AuraOfPurity,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.FalseLife, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FalseLife,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.HealingWord, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.HealingWord,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ArcaneVigor, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ArcaneVigor,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.MassHealingWord, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.MassHealingWord,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.FalseLife, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FalseLife,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.HealingWord, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.HealingWord,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ArcaneVigor, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ArcaneVigor,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.PrayerOfHealing, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.PrayerOfHealing,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.AuraOfVitality, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.AuraOfVitality,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.MassHealingWord, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.MassHealingWord,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.AuraOfLife, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.AuraOfLife,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.AuraOfPurity, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.AuraOfPurity,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.HealingWord, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.HealingWord,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.PrayerOfHealing, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.PrayerOfHealing,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.AuraOfVitality, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.AuraOfVitality,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.MassHealingWord, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.MassHealingWord,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.AuraOfLife, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.AuraOfLife,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.AuraOfPurity, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.AuraOfPurity,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.GreaterRestoration, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.GreaterRestoration,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
+    CharacterEffects.progression(PlayerCharacteristics.ClericLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.FalseLife, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FalseLife,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.ArcaneVigor, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ArcaneVigor,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.DruidLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.FalseLife, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FalseLife,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.ArcaneVigor, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ArcaneVigor,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.PrayerOfHealing, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.PrayerOfHealing,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.MassHealingWord, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.MassHealingWord,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.AuraOfLife, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.AuraOfLife,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.AuraOfPurity, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.AuraOfPurity,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.PaladinLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.FalseLife, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FalseLife,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.HealingWord, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.HealingWord,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.ArcaneVigor, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ArcaneVigor,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.MassHealingWord, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.MassHealingWord,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.RangerLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.FalseLife, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FalseLife,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.HealingWord, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.HealingWord,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.ArcaneVigor, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ArcaneVigor,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.PrayerOfHealing, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.PrayerOfHealing,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.AuraOfVitality, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.AuraOfVitality,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.MassHealingWord, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.MassHealingWord,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.AuraOfLife, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.AuraOfLife,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.AuraOfPurity, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.AuraOfPurity,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.WizardLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.HealingWord, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.HealingWord,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.PrayerOfHealing, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.PrayerOfHealing,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.AuraOfVitality, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.AuraOfVitality,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.MassHealingWord, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.MassHealingWord,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.AuraOfLife, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.AuraOfLife,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.AuraOfPurity, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.AuraOfPurity,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.GreaterRestoration, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.GreaterRestoration,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -1976,302 +2015,311 @@ export const MarkOfHospitality = Traits.defineTrait('feat/mark-of-hospitality', 
     CharacterEffects.descriptive(
       "**Innkeeper's Magic:** You always have Purify Food and Drink and Unseen Servant prepared. From character level 3, you always have Calm Emotions prepared. You can cast each of these spells once per Long Rest without a spell slot."
     ),
-    CharacterEffects.gainAbility(Spells.PurifyFoodAndDrink, null),
-    CharacterEffects.gainAbility(Spells.UnseenServant, null),
-    CharacterEffects.gainAbility(PurifyFoodAndDrink, null),
-    CharacterEffects.gainAbility(UnseenServant, null),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainAbility(Spells.CalmEmotions, null),
-      CharacterEffects.gainAbility(CalmEmotions, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.PurifyFoodAndDrink),
+    CharacterEffects.gainAbility(Spells.UnseenServant),
+    CharacterEffects.gainAbility(PurifyFoodAndDrink),
+    CharacterEffects.gainAbility(UnseenServant),
+    CharacterEffects.progression(CharacterValues.Level, {
+      3: [CharacterEffects.gainAbility(Spells.CalmEmotions), CharacterEffects.gainAbility(CalmEmotions)],
+    }),
     CharacterEffects.descriptive(
       "**Spells of the Mark:** if you have the Spellcasting or Pact Magic feature, these spells are added to that feature's spell list.\n\n- **Level 1:** Goodberry, Sleep\n- **Level 2:** Aid, Enhance Ability\n- **Level 3:** Create Food and Water, Leomund's Tiny Hut\n- **Level 4:** Aura of Purity, Mordenkainen's Private Sanctum\n- **Level 5:** Hallow"
     ),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Goodberry, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Goodberry,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Sleep, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Sleep,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.LeomundsTinyHut, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.LeomundsTinyHut,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.MordenkainensPrivateSanctum, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.MordenkainensPrivateSanctum,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Sleep, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Sleep,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.CreateFoodAndWater, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.CreateFoodAndWater,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.LeomundsTinyHut, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.LeomundsTinyHut,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.AuraOfPurity, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.AuraOfPurity,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.MordenkainensPrivateSanctum, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.MordenkainensPrivateSanctum,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Hallow, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Hallow,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Goodberry, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Goodberry,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Sleep, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Sleep,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.EnhanceAbility, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.EnhanceAbility,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.LeomundsTinyHut, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.LeomundsTinyHut,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.MordenkainensPrivateSanctum, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.MordenkainensPrivateSanctum,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-17' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Hallow, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Hallow,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Sleep, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Sleep,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.CreateFoodAndWater, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.CreateFoodAndWater,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.LeomundsTinyHut, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.LeomundsTinyHut,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.AuraOfPurity, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.AuraOfPurity,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.MordenkainensPrivateSanctum, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.MordenkainensPrivateSanctum,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-17' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Hallow, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Hallow,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Goodberry, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Goodberry,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Aid, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Aid,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.CreateFoodAndWater, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.CreateFoodAndWater,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.AuraOfPurity, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.AuraOfPurity,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Hallow, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Hallow,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
+    CharacterEffects.progression(PlayerCharacteristics.ClericLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.Goodberry, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Goodberry,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Sleep, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Sleep,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.LeomundsTinyHut, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.LeomundsTinyHut,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.MordenkainensPrivateSanctum, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.MordenkainensPrivateSanctum,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.DruidLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.Sleep, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Sleep,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.CreateFoodAndWater, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.CreateFoodAndWater,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.LeomundsTinyHut, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.LeomundsTinyHut,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.AuraOfPurity, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.AuraOfPurity,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.MordenkainensPrivateSanctum, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.MordenkainensPrivateSanctum,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.Hallow, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Hallow,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.PaladinLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.Goodberry, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Goodberry,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Sleep, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Sleep,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.EnhanceAbility, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.EnhanceAbility,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.LeomundsTinyHut, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.LeomundsTinyHut,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.MordenkainensPrivateSanctum, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.MordenkainensPrivateSanctum,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.gainAbility(Spells.Hallow, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Hallow,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.RangerLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.Sleep, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Sleep,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.CreateFoodAndWater, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.CreateFoodAndWater,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.LeomundsTinyHut, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.LeomundsTinyHut,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.AuraOfPurity, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.AuraOfPurity,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.MordenkainensPrivateSanctum, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.MordenkainensPrivateSanctum,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.gainAbility(Spells.Hallow, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Hallow,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.WizardLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.Goodberry, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Goodberry,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.Aid, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Aid,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.CreateFoodAndWater, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.CreateFoodAndWater,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.AuraOfPurity, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.AuraOfPurity,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.Hallow, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Hallow,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -2343,322 +2391,332 @@ export const MarkOfMaking = Traits.defineTrait('feat/mark-of-making', {
     CharacterEffects.descriptive(
       '**Spellsmith:** You know the Mending cantrip. You always have Magic Weapon prepared. You can cast it once per Long Rest without a spell slot.'
     ),
-    CharacterEffects.gainAbility(Spells.Mending, null),
-    CharacterEffects.gainAbility(Spells.MagicWeapon, null),
-    CharacterEffects.gainAbility(MagicWeapon, null),
+    CharacterEffects.gainAbility(Spells.Mending),
+    CharacterEffects.gainAbility(Spells.MagicWeapon),
+    CharacterEffects.gainAbility(MagicWeapon),
     CharacterEffects.descriptive(
       "**Spells of the Mark:** if you have the Spellcasting or Pact Magic feature, these spells are added to that feature's spell list.\n\n- **Level 1:** Identify, Tenser's Floating Disk\n- **Level 2:** Continual Flame, Spiritual Weapon\n- **Level 3:** Conjure Barrage, Elemental Weapon\n- **Level 4:** Fabricate, Stone Shape\n- **Level 5:** Creation"
     ),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Identify, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Identify,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.TensersFloatingDisk, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.TensersFloatingDisk,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ConjureBarrage, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ConjureBarrage,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.ElementalWeapon, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ElementalWeapon,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Fabricate, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Fabricate,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Creation, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Creation,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Identify, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Identify,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.TensersFloatingDisk, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.TensersFloatingDisk,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.SpiritualWeapon, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.SpiritualWeapon,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ConjureBarrage, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ConjureBarrage,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Fabricate, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Fabricate,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Creation, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Creation,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Identify, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Identify,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.TensersFloatingDisk, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.TensersFloatingDisk,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ContinualFlame, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ContinualFlame,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.SpiritualWeapon, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.SpiritualWeapon,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ConjureBarrage, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ConjureBarrage,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Fabricate, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Fabricate,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.StoneShape, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.StoneShape,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-17' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Creation, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Creation,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Identify, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Identify,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.TensersFloatingDisk, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.TensersFloatingDisk,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ContinualFlame, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ContinualFlame,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.SpiritualWeapon, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.SpiritualWeapon,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Fabricate, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Fabricate,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.StoneShape, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.StoneShape,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-17' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Creation, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Creation,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.SpiritualWeapon, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.SpiritualWeapon,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ConjureBarrage, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ConjureBarrage,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.ElementalWeapon, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ElementalWeapon,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
+    CharacterEffects.progression(PlayerCharacteristics.ClericLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.Identify, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Identify,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.TensersFloatingDisk, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.TensersFloatingDisk,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.ConjureBarrage, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ConjureBarrage,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.ElementalWeapon, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ElementalWeapon,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.Fabricate, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Fabricate,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.Creation, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Creation,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.DruidLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.Identify, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Identify,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.TensersFloatingDisk, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.TensersFloatingDisk,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.SpiritualWeapon, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.SpiritualWeapon,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.ConjureBarrage, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ConjureBarrage,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.Fabricate, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Fabricate,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.Creation, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Creation,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.PaladinLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.Identify, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Identify,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.TensersFloatingDisk, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.TensersFloatingDisk,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.ContinualFlame, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ContinualFlame,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.SpiritualWeapon, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.SpiritualWeapon,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.ConjureBarrage, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ConjureBarrage,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.Fabricate, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Fabricate,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.StoneShape, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.StoneShape,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.gainAbility(Spells.Creation, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Creation,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.RangerLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.Identify, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Identify,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.TensersFloatingDisk, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.TensersFloatingDisk,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.ContinualFlame, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ContinualFlame,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.SpiritualWeapon, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.SpiritualWeapon,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.Fabricate, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Fabricate,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.StoneShape, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.StoneShape,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.gainAbility(Spells.Creation, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Creation,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.WizardLevel.variable, {
+      3: [
+        CharacterEffects.gainAbility(Spells.SpiritualWeapon, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.SpiritualWeapon,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.ConjureBarrage, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ConjureBarrage,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.ElementalWeapon, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ElementalWeapon,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -2730,335 +2788,345 @@ export const MarkOfPassage = Traits.defineTrait('feat/mark-of-passage', {
     CharacterEffects.descriptive(
       '**Magical Passage:** You always have Misty Step prepared. You can cast it once per Long Rest without a spell slot.'
     ),
-    CharacterEffects.gainAbility(Spells.MistyStep, null),
-    CharacterEffects.gainAbility(MistyStep, null),
+    CharacterEffects.gainAbility(Spells.MistyStep),
+    CharacterEffects.gainAbility(MistyStep),
     CharacterEffects.modifyCharacteristic(MovementSpeed, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.descriptive(
       "**Spells of the Mark:** if you have the Spellcasting or Pact Magic feature, these spells are added to that feature's spell list.\n\n- **Level 1:** Expeditious Retreat, Jump\n- **Level 2:** Find Steed, Pass without Trace\n- **Level 3:** Blink, Phantom Steed\n- **Level 4:** Dimension Door, Freedom of Movement\n- **Level 5:** Teleportation Circle"
     ),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ExpeditiousRetreat, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ExpeditiousRetreat,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Jump, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Jump,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.FindSteed, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FindSteed,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.PassWithoutTrace, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.PassWithoutTrace,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Blink, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Blink,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.PhantomSteed, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.PhantomSteed,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.DimensionDoor, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DimensionDoor,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.TeleportationCircle, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.TeleportationCircle,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ExpeditiousRetreat, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ExpeditiousRetreat,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.FindSteed, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FindSteed,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Blink, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Blink,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.PhantomSteed, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.PhantomSteed,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.DimensionDoor, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DimensionDoor,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.TeleportationCircle, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.TeleportationCircle,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ExpeditiousRetreat, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ExpeditiousRetreat,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Jump, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Jump,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.PassWithoutTrace, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.PassWithoutTrace,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Blink, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Blink,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.PhantomSteed, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.PhantomSteed,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.DimensionDoor, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DimensionDoor,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.FreedomOfMovement, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FreedomOfMovement,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-17' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.TeleportationCircle, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.TeleportationCircle,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ExpeditiousRetreat, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ExpeditiousRetreat,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.FindSteed, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FindSteed,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Blink, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Blink,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.PhantomSteed, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.PhantomSteed,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.DimensionDoor, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DimensionDoor,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-17' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.TeleportationCircle, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.TeleportationCircle,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.FindSteed, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FindSteed,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.PassWithoutTrace, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.PassWithoutTrace,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.FreedomOfMovement, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FreedomOfMovement,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
+    CharacterEffects.progression(PlayerCharacteristics.ClericLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.ExpeditiousRetreat, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ExpeditiousRetreat,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Jump, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Jump,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.FindSteed, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FindSteed,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.PassWithoutTrace, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.PassWithoutTrace,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.Blink, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Blink,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.PhantomSteed, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.PhantomSteed,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.DimensionDoor, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DimensionDoor,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.TeleportationCircle, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.TeleportationCircle,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.DruidLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.ExpeditiousRetreat, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ExpeditiousRetreat,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.FindSteed, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FindSteed,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.Blink, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Blink,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.PhantomSteed, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.PhantomSteed,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.DimensionDoor, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DimensionDoor,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.TeleportationCircle, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.TeleportationCircle,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.PaladinLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.ExpeditiousRetreat, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ExpeditiousRetreat,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Jump, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Jump,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.PassWithoutTrace, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.PassWithoutTrace,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.Blink, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Blink,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.PhantomSteed, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.PhantomSteed,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.DimensionDoor, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DimensionDoor,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.FreedomOfMovement, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FreedomOfMovement,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.gainAbility(Spells.TeleportationCircle, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.TeleportationCircle,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.RangerLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.ExpeditiousRetreat, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ExpeditiousRetreat,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.FindSteed, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FindSteed,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.Blink, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Blink,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.PhantomSteed, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.PhantomSteed,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.DimensionDoor, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DimensionDoor,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.gainAbility(Spells.TeleportationCircle, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.TeleportationCircle,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.WizardLevel.variable, {
+      3: [
+        CharacterEffects.gainAbility(Spells.FindSteed, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FindSteed,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.PassWithoutTrace, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.PassWithoutTrace,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.FreedomOfMovement, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FreedomOfMovement,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -3156,326 +3224,335 @@ export const MarkOfScribing = Traits.defineTrait('feat/mark-of-scribing', {
     CharacterEffects.descriptive(
       "**Scribe's Insight:** You know the Message cantrip. You always have Comprehend Languages prepared. From character level 3, you always have Magic Mouth prepared. You can cast each of these spells once per Long Rest without a spell slot."
     ),
-    CharacterEffects.gainAbility(Spells.Message, null),
-    CharacterEffects.gainAbility(Spells.ComprehendLanguages, null),
-    CharacterEffects.gainAbility(ComprehendLanguages, null),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainAbility(Spells.MagicMouth, null),
-      CharacterEffects.gainAbility(MagicMouth, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.Message),
+    CharacterEffects.gainAbility(Spells.ComprehendLanguages),
+    CharacterEffects.gainAbility(ComprehendLanguages),
+    CharacterEffects.progression(CharacterValues.Level, {
+      3: [CharacterEffects.gainAbility(Spells.MagicMouth), CharacterEffects.gainAbility(MagicMouth)],
+    }),
     CharacterEffects.descriptive(
       "**Spells of the Mark:** if you have the Spellcasting or Pact Magic feature, these spells are added to that feature's spell list.\n\n- **Level 1:** Command, Illusory Script\n- **Level 2:** Animal Messenger, Silence\n- **Level 3:** Sending, Tongues\n- **Level 4:** Arcane Eye, Confusion\n- **Level 5:** Dream"
     ),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.IllusoryScript, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.IllusoryScript,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.AnimalMessenger, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.AnimalMessenger,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ArcaneEye, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ArcaneEye,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Confusion, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Confusion,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Dream, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Dream,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Command, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Command,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.IllusoryScript, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.IllusoryScript,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Silence, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Silence,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Sending, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Sending,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Tongues, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Tongues,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ArcaneEye, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ArcaneEye,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Dream, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Dream,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.IllusoryScript, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.IllusoryScript,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.AnimalMessenger, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.AnimalMessenger,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Silence, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Silence,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Sending, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Sending,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Tongues, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Tongues,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ArcaneEye, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ArcaneEye,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Confusion, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Confusion,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-17' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Dream, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Dream,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Command, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Command,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.IllusoryScript, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.IllusoryScript,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Sending, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Sending,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Tongues, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Tongues,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ArcaneEye, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ArcaneEye,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Confusion, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Confusion,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-17' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Dream, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Dream,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Command, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Command,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.AnimalMessenger, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.AnimalMessenger,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Silence, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Silence,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
+    CharacterEffects.progression(PlayerCharacteristics.ClericLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.IllusoryScript, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.IllusoryScript,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.AnimalMessenger, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.AnimalMessenger,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.ArcaneEye, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ArcaneEye,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Confusion, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Confusion,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.Dream, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Dream,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.DruidLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.Command, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Command,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.IllusoryScript, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.IllusoryScript,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.Silence, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Silence,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.Sending, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Sending,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Tongues, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Tongues,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.ArcaneEye, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ArcaneEye,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.Dream, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Dream,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.PaladinLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.IllusoryScript, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.IllusoryScript,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.AnimalMessenger, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.AnimalMessenger,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Silence, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Silence,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.Sending, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Sending,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Tongues, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Tongues,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.ArcaneEye, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ArcaneEye,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Confusion, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Confusion,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.gainAbility(Spells.Dream, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Dream,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.RangerLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.Command, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Command,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.IllusoryScript, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.IllusoryScript,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.Sending, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Sending,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Tongues, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Tongues,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.ArcaneEye, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ArcaneEye,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Confusion, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Confusion,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.gainAbility(Spells.Dream, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Dream,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.WizardLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.Command, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Command,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.AnimalMessenger, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.AnimalMessenger,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Silence, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Silence,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -3574,311 +3651,321 @@ export const MarkOfSentinel = Traits.defineTrait('feat/mark-of-sentinel', {
     CharacterEffects.gainAbility(SentinelsIntuition),
     CharacterEffects.gainCharacterOption(SelectDragonmarkSpellcastingAbility),
     CharacterEffects.descriptive("**Guardian's Shield:** You always have Shield prepared. You can cast it once per Long Rest without a spell slot."),
-    CharacterEffects.gainAbility(Spells.Shield, null),
-    CharacterEffects.gainAbility(Shield, null),
+    CharacterEffects.gainAbility(Spells.Shield),
+    CharacterEffects.gainAbility(Shield),
     CharacterEffects.gainAbility(VigilantGuardian),
     CharacterEffects.descriptive(
       "**Spells of the Mark:** if you have the Spellcasting or Pact Magic feature, these spells are added to that feature's spell list.\n\n- **Level 1:** Compelled Duel, Shield of Faith\n- **Level 2:** Warding Bond, Zone of Truth\n- **Level 3:** Counterspell, Protection from Energy\n- **Level 4:** Death Ward, Guardian of Faith\n- **Level 5:** Bigby's Hand"
     ),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.CompelledDuel, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.CompelledDuel,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Counterspell, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Counterspell,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.BigbysHand, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.BigbysHand,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.CompelledDuel, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.CompelledDuel,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.ShieldOfFaith, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ShieldOfFaith,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.WardingBond, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.WardingBond,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.ZoneOfTruth, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ZoneOfTruth,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Counterspell, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Counterspell,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.DeathWard, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DeathWard,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.GuardianOfFaith, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.GuardianOfFaith,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.BigbysHand, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.BigbysHand,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Counterspell, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Counterspell,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.ProtectionFromEnergy, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ProtectionFromEnergy,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.GuardianOfFaith, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.GuardianOfFaith,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-17' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.BigbysHand, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.BigbysHand,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.CompelledDuel, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.CompelledDuel,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.ShieldOfFaith, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ShieldOfFaith,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.WardingBond, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.WardingBond,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.ZoneOfTruth, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ZoneOfTruth,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Counterspell, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Counterspell,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.DeathWard, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DeathWard,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.GuardianOfFaith, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.GuardianOfFaith,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-17' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.BigbysHand, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.BigbysHand,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.CompelledDuel, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.CompelledDuel,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.ShieldOfFaith, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ShieldOfFaith,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.WardingBond, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.WardingBond,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.ZoneOfTruth, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ZoneOfTruth,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.DeathWard, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DeathWard,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.GuardianOfFaith, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.GuardianOfFaith,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
+    CharacterEffects.progression(PlayerCharacteristics.ClericLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.CompelledDuel, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.CompelledDuel,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.Counterspell, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Counterspell,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.BigbysHand, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.BigbysHand,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.DruidLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.CompelledDuel, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.CompelledDuel,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.ShieldOfFaith, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ShieldOfFaith,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.WardingBond, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.WardingBond,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.ZoneOfTruth, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ZoneOfTruth,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.Counterspell, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Counterspell,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.DeathWard, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DeathWard,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.GuardianOfFaith, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.GuardianOfFaith,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.BigbysHand, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.BigbysHand,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.PaladinLevel.variable, {
+      9: [
+        CharacterEffects.gainAbility(Spells.Counterspell, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Counterspell,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.ProtectionFromEnergy, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ProtectionFromEnergy,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.GuardianOfFaith, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.GuardianOfFaith,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.gainAbility(Spells.BigbysHand, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.BigbysHand,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.RangerLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.CompelledDuel, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.CompelledDuel,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.ShieldOfFaith, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ShieldOfFaith,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.WardingBond, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.WardingBond,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.ZoneOfTruth, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ZoneOfTruth,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.Counterspell, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Counterspell,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.DeathWard, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DeathWard,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.GuardianOfFaith, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.GuardianOfFaith,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.gainAbility(Spells.BigbysHand, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.BigbysHand,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.WizardLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.CompelledDuel, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.CompelledDuel,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.ShieldOfFaith, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ShieldOfFaith,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.WardingBond, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.WardingBond,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.ZoneOfTruth, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ZoneOfTruth,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.DeathWard, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DeathWard,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.GuardianOfFaith, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.GuardianOfFaith,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -3950,351 +4037,361 @@ export const MarkOfShadow = Traits.defineTrait('feat/mark-of-shadow', {
     CharacterEffects.descriptive(
       '**Shape Shadows:** You know the Minor Illusion cantrip. You always have Invisibility prepared. You can cast it once per Long Rest without a spell slot.'
     ),
-    CharacterEffects.gainAbility(Spells.MinorIllusion, null),
-    CharacterEffects.gainAbility(Spells.Invisibility, null),
-    CharacterEffects.gainAbility(Invisibility, null),
+    CharacterEffects.gainAbility(Spells.MinorIllusion),
+    CharacterEffects.gainAbility(Spells.Invisibility),
+    CharacterEffects.gainAbility(Invisibility),
     CharacterEffects.descriptive(
       "**Spells of the Mark:** if you have the Spellcasting or Pact Magic feature, these spells are added to that feature's spell list.\n\n- **Level 1:** Disguise Self, Silent Image\n- **Level 2:** Darkness, Pass without Trace\n- **Level 3:** Clairvoyance, Major Image\n- **Level 4:** Greater Invisibility, Hallucinatory Terrain\n- **Level 5:** Mislead"
     ),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.DisguiseSelf, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DisguiseSelf,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.SilentImage, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.SilentImage,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Darkness, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Darkness,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.PassWithoutTrace, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.PassWithoutTrace,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.MajorImage, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.MajorImage,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.GreaterInvisibility, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.GreaterInvisibility,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.HallucinatoryTerrain, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.HallucinatoryTerrain,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Mislead, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Mislead,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.DisguiseSelf, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DisguiseSelf,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.SilentImage, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.SilentImage,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Darkness, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Darkness,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Clairvoyance, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Clairvoyance,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.MajorImage, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.MajorImage,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.GreaterInvisibility, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.GreaterInvisibility,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Mislead, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Mislead,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.DisguiseSelf, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DisguiseSelf,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.SilentImage, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.SilentImage,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Darkness, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Darkness,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.PassWithoutTrace, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.PassWithoutTrace,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Clairvoyance, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Clairvoyance,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.MajorImage, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.MajorImage,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.GreaterInvisibility, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.GreaterInvisibility,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.HallucinatoryTerrain, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.HallucinatoryTerrain,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-17' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Mislead, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Mislead,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.DisguiseSelf, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.DisguiseSelf,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.SilentImage, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.SilentImage,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Darkness, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Darkness,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Clairvoyance, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Clairvoyance,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.MajorImage, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.MajorImage,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.GreaterInvisibility, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.GreaterInvisibility,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.HallucinatoryTerrain, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.HallucinatoryTerrain,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-17' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Mislead, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Mislead,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.PassWithoutTrace, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.PassWithoutTrace,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
+    CharacterEffects.progression(PlayerCharacteristics.ClericLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.DisguiseSelf, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DisguiseSelf,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.SilentImage, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.SilentImage,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.Darkness, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Darkness,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.PassWithoutTrace, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.PassWithoutTrace,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.MajorImage, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.MajorImage,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.GreaterInvisibility, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.GreaterInvisibility,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.HallucinatoryTerrain, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.HallucinatoryTerrain,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.Mislead, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Mislead,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.DruidLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.DisguiseSelf, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DisguiseSelf,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.SilentImage, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.SilentImage,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.Darkness, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Darkness,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.Clairvoyance, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Clairvoyance,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.MajorImage, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.MajorImage,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.GreaterInvisibility, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.GreaterInvisibility,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.Mislead, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Mislead,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.PaladinLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.DisguiseSelf, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DisguiseSelf,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.SilentImage, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.SilentImage,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.Darkness, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Darkness,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.PassWithoutTrace, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.PassWithoutTrace,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.Clairvoyance, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Clairvoyance,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.MajorImage, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.MajorImage,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.GreaterInvisibility, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.GreaterInvisibility,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.HallucinatoryTerrain, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.HallucinatoryTerrain,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.gainAbility(Spells.Mislead, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Mislead,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.RangerLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.DisguiseSelf, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.DisguiseSelf,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.SilentImage, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.SilentImage,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.Darkness, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Darkness,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.Clairvoyance, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Clairvoyance,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.MajorImage, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.MajorImage,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.GreaterInvisibility, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.GreaterInvisibility,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.HallucinatoryTerrain, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.HallucinatoryTerrain,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.gainAbility(Spells.Mislead, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Mislead,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.WizardLevel.variable, {
+      3: [
+        CharacterEffects.gainAbility(Spells.PassWithoutTrace, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.PassWithoutTrace,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -4366,303 +4463,312 @@ export const MarkOfStorm = Traits.defineTrait('feat/mark-of-storm', {
     CharacterEffects.descriptive(
       '**Storm Magic:** You know the Thunderclap cantrip. From character level 3, you always have Gust of Wind prepared. You can cast it once per Long Rest without a spell slot.'
     ),
-    CharacterEffects.gainAbility(Spells.Thunderclap, null),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainAbility(Spells.GustOfWind, null),
-      CharacterEffects.gainAbility(GustOfWind, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.Thunderclap),
+    CharacterEffects.progression(CharacterValues.Level, {
+      3: [CharacterEffects.gainAbility(Spells.GustOfWind), CharacterEffects.gainAbility(GustOfWind)],
+    }),
     CharacterEffects.descriptive("**Storm's Boon:** you have Resistance to **Lightning** damage."),
     CharacterEffects.descriptive(
       "**Spells of the Mark:** if you have the Spellcasting or Pact Magic feature, these spells are added to that feature's spell list.\n\n- **Level 1:** Feather Fall, Fog Cloud\n- **Level 2:** Levitate, Shatter\n- **Level 3:** Sleet Storm, Wind Wall\n- **Level 4:** Conjure Minor Elementals, Control Water\n- **Level 5:** Conjure Elemental"
     ),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.FeatherFall, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FeatherFall,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.FogCloud, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FogCloud,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Levitate, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Levitate,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Shatter, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Shatter,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.SleetStorm, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.SleetStorm,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.WindWall, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.WindWall,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ConjureMinorElementals, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ConjureMinorElementals,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ConjureElemental, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ConjureElemental,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.FeatherFall, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FeatherFall,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Levitate, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Levitate,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Shatter, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Shatter,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.FeatherFall, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FeatherFall,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.FogCloud, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FogCloud,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Levitate, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Levitate,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Shatter, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Shatter,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.SleetStorm, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.SleetStorm,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.WindWall, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.WindWall,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ConjureMinorElementals, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ConjureMinorElementals,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.ControlWater, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ControlWater,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-17' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ConjureElemental, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ConjureElemental,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.FeatherFall, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.FeatherFall,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Levitate, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Levitate,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Shatter, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Shatter,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.SleetStorm, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.SleetStorm,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ConjureMinorElementals, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ConjureMinorElementals,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.ControlWater, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ControlWater,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-17' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ConjureElemental, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ConjureElemental,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.WindWall, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.WindWall,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
+    CharacterEffects.progression(PlayerCharacteristics.ClericLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.FeatherFall, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FeatherFall,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.FogCloud, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FogCloud,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.Levitate, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Levitate,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Shatter, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Shatter,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.SleetStorm, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.SleetStorm,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.WindWall, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.WindWall,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.ConjureMinorElementals, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ConjureMinorElementals,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.ConjureElemental, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ConjureElemental,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.DruidLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.FeatherFall, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FeatherFall,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.Levitate, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Levitate,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Shatter, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Shatter,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.PaladinLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.FeatherFall, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FeatherFall,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.FogCloud, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FogCloud,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.Levitate, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Levitate,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Shatter, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Shatter,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.SleetStorm, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.SleetStorm,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.WindWall, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.WindWall,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.ConjureMinorElementals, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ConjureMinorElementals,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.ControlWater, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ControlWater,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.gainAbility(Spells.ConjureElemental, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ConjureElemental,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.RangerLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.FeatherFall, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.FeatherFall,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.Levitate, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Levitate,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Shatter, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Shatter,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.SleetStorm, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.SleetStorm,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.ConjureMinorElementals, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ConjureMinorElementals,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.ControlWater, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ControlWater,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.gainAbility(Spells.ConjureElemental, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ConjureElemental,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.WizardLevel.variable, {
+      5: [
+        CharacterEffects.gainAbility(Spells.WindWall, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.WindWall,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -4789,363 +4895,372 @@ export const MarkOfWarding = Traits.defineTrait('feat/mark-of-warding', {
     CharacterEffects.descriptive(
       '**Wards and Seals:** You always have Alarm and Mage Armor prepared. From character level 3, you always have Arcane Lock prepared. You can cast each of these spells once per Long Rest without a spell slot.'
     ),
-    CharacterEffects.gainAbility(Spells.Alarm, null),
-    CharacterEffects.gainAbility(Spells.MageArmor, null),
-    CharacterEffects.gainAbility(Alarm, null),
-    CharacterEffects.gainAbility(MageArmor, null),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainAbility(Spells.ArcaneLock, null),
-      CharacterEffects.gainAbility(ArcaneLock, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.Alarm),
+    CharacterEffects.gainAbility(Spells.MageArmor),
+    CharacterEffects.gainAbility(Alarm),
+    CharacterEffects.gainAbility(MageArmor),
+    CharacterEffects.progression(CharacterValues.Level, {
+      3: [CharacterEffects.gainAbility(Spells.ArcaneLock), CharacterEffects.gainAbility(ArcaneLock)],
+    }),
     CharacterEffects.descriptive(
       "**Spells of the Mark:** if you have the Spellcasting or Pact Magic feature, these spells are added to that feature's spell list.\n\n- **Level 1:** Armor of Agathys, Sanctuary\n- **Level 2:** Knock, Nystul's Magic Aura\n- **Level 3:** Glyph of Warding, Magic Circle\n- **Level 4:** Leomund's Secret Chest, Mordenkainen's Faithful Hound\n- **Level 5:** Antilife Shell"
     ),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ArmorOfAgathys, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ArmorOfAgathys,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Knock, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Knock,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.NystulsMagicAura, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.NystulsMagicAura,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.LeomundsSecretChest, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.LeomundsSecretChest,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.MordenkainensFaithfulHound, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.MordenkainensFaithfulHound,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:cleric/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.AntilifeShell, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.AntilifeShell,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Cleric.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ArmorOfAgathys, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ArmorOfAgathys,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Sanctuary, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Sanctuary,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-3' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Knock, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Knock,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.NystulsMagicAura, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.NystulsMagicAura,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.GlyphOfWarding, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.GlyphOfWarding,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.MagicCircle, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.MagicCircle,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:druid/level-7' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.LeomundsSecretChest, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.LeomundsSecretChest,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.MordenkainensFaithfulHound, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.MordenkainensFaithfulHound,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Druid.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ArmorOfAgathys, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ArmorOfAgathys,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Sanctuary, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Sanctuary,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Knock, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Knock,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.NystulsMagicAura, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.NystulsMagicAura,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.GlyphOfWarding, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.GlyphOfWarding,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.LeomundsSecretChest, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.LeomundsSecretChest,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.MordenkainensFaithfulHound, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.MordenkainensFaithfulHound,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:paladin/level-17' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.AntilifeShell, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.AntilifeShell,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Paladin.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ArmorOfAgathys, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ArmorOfAgathys,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Sanctuary, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Sanctuary,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-5' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.Knock, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Knock,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.NystulsMagicAura, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.NystulsMagicAura,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.GlyphOfWarding, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.GlyphOfWarding,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.MagicCircle, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.MagicCircle,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-13' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.LeomundsSecretChest, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.LeomundsSecretChest,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.MordenkainensFaithfulHound, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.MordenkainensFaithfulHound,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:ranger/level-17' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.AntilifeShell, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.AntilifeShell,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Ranger.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-1' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.ArmorOfAgathys, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.ArmorOfAgathys,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-      CharacterEffects.gainAbility(Spells.Sanctuary, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.Sanctuary,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite('trait:wizard/level-9' as TraitReference), [
-      CharacterEffects.gainAbility(Spells.AntilifeShell, PreparedSpellLoadout),
-      CharacterEffects.modifyAbility(
-        Spells.AntilifeShell,
-        Attributes.modifier(
-          Patches.patch<Ability>({
-            tags: Patches.concatenate([Wizard.id]),
-          }) as Patch<AbilityPatchProps>
-        )
-      ),
-    ]),
+    CharacterEffects.progression(PlayerCharacteristics.ClericLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.ArmorOfAgathys, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ArmorOfAgathys,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.Knock, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Knock,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.NystulsMagicAura, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.NystulsMagicAura,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.LeomundsSecretChest, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.LeomundsSecretChest,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.MordenkainensFaithfulHound, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.MordenkainensFaithfulHound,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.AntilifeShell, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.AntilifeShell,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Cleric.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.DruidLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.ArmorOfAgathys, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ArmorOfAgathys,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Sanctuary, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Sanctuary,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      3: [
+        CharacterEffects.gainAbility(Spells.Knock, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Knock,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.NystulsMagicAura, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.NystulsMagicAura,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.GlyphOfWarding, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.GlyphOfWarding,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.MagicCircle, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.MagicCircle,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      7: [
+        CharacterEffects.gainAbility(Spells.LeomundsSecretChest, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.LeomundsSecretChest,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.MordenkainensFaithfulHound, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.MordenkainensFaithfulHound,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Druid.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.PaladinLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.ArmorOfAgathys, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ArmorOfAgathys,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Sanctuary, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Sanctuary,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.Knock, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Knock,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.NystulsMagicAura, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.NystulsMagicAura,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.GlyphOfWarding, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.GlyphOfWarding,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.LeomundsSecretChest, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.LeomundsSecretChest,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.MordenkainensFaithfulHound, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.MordenkainensFaithfulHound,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.gainAbility(Spells.AntilifeShell, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.AntilifeShell,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Paladin.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.RangerLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.ArmorOfAgathys, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ArmorOfAgathys,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Sanctuary, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Sanctuary,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.Knock, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Knock,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.NystulsMagicAura, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.NystulsMagicAura,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.GlyphOfWarding, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.GlyphOfWarding,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.MagicCircle, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.MagicCircle,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      13: [
+        CharacterEffects.gainAbility(Spells.LeomundsSecretChest, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.LeomundsSecretChest,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.MordenkainensFaithfulHound, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.MordenkainensFaithfulHound,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      17: [
+        CharacterEffects.gainAbility(Spells.AntilifeShell, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.AntilifeShell,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Ranger.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
+    CharacterEffects.progression(PlayerCharacteristics.WizardLevel.variable, {
+      1: [
+        CharacterEffects.gainAbility(Spells.ArmorOfAgathys, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.ArmorOfAgathys,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+        CharacterEffects.gainAbility(Spells.Sanctuary, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.Sanctuary,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+      9: [
+        CharacterEffects.gainAbility(Spells.AntilifeShell, PreparedSpellLoadout),
+        CharacterEffects.modifyAbility(
+          Spells.AntilifeShell,
+          Attributes.modifier(
+            Patches.patch<Ability>({
+              tags: Patches.concatenate([Wizard.id]),
+            }) as Patch<AbilityPatchProps>
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -6120,136 +6235,136 @@ export const PotentDragonmark = Traits.defineTrait('feat/potent-dragonmark', {
     CharacterEffects.gainCharacterOption(SelectPotentDragonmarkAbilityScore),
     CharacterEffects.descriptive('**Dragonmark Preparation:** you always have the spells on your Spells of the Mark list (if any) prepared.'),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfDetection), [
-      CharacterEffects.gainAbility(Spells.DetectEvilAndGood, null),
-      CharacterEffects.gainAbility(Spells.Identify, null),
-      CharacterEffects.gainAbility(Spells.DetectThoughts, null),
-      CharacterEffects.gainAbility(Spells.FindTraps, null),
-      CharacterEffects.gainAbility(Spells.Clairvoyance, null),
-      CharacterEffects.gainAbility(Spells.Nondetection, null),
-      CharacterEffects.gainAbility(Spells.ArcaneEye, null),
-      CharacterEffects.gainAbility(Spells.DivinationSpell, null),
-      CharacterEffects.gainAbility(Spells.LegendLore, null),
+      CharacterEffects.gainAbility(Spells.DetectEvilAndGood),
+      CharacterEffects.gainAbility(Spells.Identify),
+      CharacterEffects.gainAbility(Spells.DetectThoughts),
+      CharacterEffects.gainAbility(Spells.FindTraps),
+      CharacterEffects.gainAbility(Spells.Clairvoyance),
+      CharacterEffects.gainAbility(Spells.Nondetection),
+      CharacterEffects.gainAbility(Spells.ArcaneEye),
+      CharacterEffects.gainAbility(Spells.DivinationSpell),
+      CharacterEffects.gainAbility(Spells.LegendLore),
     ]),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfFinding), [
-      CharacterEffects.gainAbility(Spells.FaerieFire, null),
-      CharacterEffects.gainAbility(Spells.Longstrider, null),
-      CharacterEffects.gainAbility(Spells.LocateAnimalsOrPlants, null),
-      CharacterEffects.gainAbility(Spells.MindSpike, null),
-      CharacterEffects.gainAbility(Spells.Clairvoyance, null),
-      CharacterEffects.gainAbility(Spells.SpeakWithPlants, null),
-      CharacterEffects.gainAbility(Spells.DivinationSpell, null),
-      CharacterEffects.gainAbility(Spells.LocateCreature, null),
-      CharacterEffects.gainAbility(Spells.CommuneWithNature, null),
+      CharacterEffects.gainAbility(Spells.FaerieFire),
+      CharacterEffects.gainAbility(Spells.Longstrider),
+      CharacterEffects.gainAbility(Spells.LocateAnimalsOrPlants),
+      CharacterEffects.gainAbility(Spells.MindSpike),
+      CharacterEffects.gainAbility(Spells.Clairvoyance),
+      CharacterEffects.gainAbility(Spells.SpeakWithPlants),
+      CharacterEffects.gainAbility(Spells.DivinationSpell),
+      CharacterEffects.gainAbility(Spells.LocateCreature),
+      CharacterEffects.gainAbility(Spells.CommuneWithNature),
     ]),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfHandling), [
-      CharacterEffects.gainAbility(Spells.Command, null),
-      CharacterEffects.gainAbility(Spells.FindFamiliar, null),
-      CharacterEffects.gainAbility(Spells.BeastSense, null),
-      CharacterEffects.gainAbility(Spells.CalmEmotions, null),
-      CharacterEffects.gainAbility(Spells.BeaconOfHope, null),
-      CharacterEffects.gainAbility(Spells.ConjureAnimals, null),
-      CharacterEffects.gainAbility(Spells.AuraOfLife, null),
-      CharacterEffects.gainAbility(Spells.DominateBeast, null),
-      CharacterEffects.gainAbility(Spells.Awaken, null),
+      CharacterEffects.gainAbility(Spells.Command),
+      CharacterEffects.gainAbility(Spells.FindFamiliar),
+      CharacterEffects.gainAbility(Spells.BeastSense),
+      CharacterEffects.gainAbility(Spells.CalmEmotions),
+      CharacterEffects.gainAbility(Spells.BeaconOfHope),
+      CharacterEffects.gainAbility(Spells.ConjureAnimals),
+      CharacterEffects.gainAbility(Spells.AuraOfLife),
+      CharacterEffects.gainAbility(Spells.DominateBeast),
+      CharacterEffects.gainAbility(Spells.Awaken),
     ]),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfHealing), [
-      CharacterEffects.gainAbility(Spells.FalseLife, null),
-      CharacterEffects.gainAbility(Spells.HealingWord, null),
-      CharacterEffects.gainAbility(Spells.ArcaneVigor, null),
-      CharacterEffects.gainAbility(Spells.PrayerOfHealing, null),
-      CharacterEffects.gainAbility(Spells.AuraOfVitality, null),
-      CharacterEffects.gainAbility(Spells.MassHealingWord, null),
-      CharacterEffects.gainAbility(Spells.AuraOfLife, null),
-      CharacterEffects.gainAbility(Spells.AuraOfPurity, null),
-      CharacterEffects.gainAbility(Spells.GreaterRestoration, null),
+      CharacterEffects.gainAbility(Spells.FalseLife),
+      CharacterEffects.gainAbility(Spells.HealingWord),
+      CharacterEffects.gainAbility(Spells.ArcaneVigor),
+      CharacterEffects.gainAbility(Spells.PrayerOfHealing),
+      CharacterEffects.gainAbility(Spells.AuraOfVitality),
+      CharacterEffects.gainAbility(Spells.MassHealingWord),
+      CharacterEffects.gainAbility(Spells.AuraOfLife),
+      CharacterEffects.gainAbility(Spells.AuraOfPurity),
+      CharacterEffects.gainAbility(Spells.GreaterRestoration),
     ]),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfHospitality), [
-      CharacterEffects.gainAbility(Spells.Goodberry, null),
-      CharacterEffects.gainAbility(Spells.Sleep, null),
-      CharacterEffects.gainAbility(Spells.Aid, null),
-      CharacterEffects.gainAbility(Spells.EnhanceAbility, null),
-      CharacterEffects.gainAbility(Spells.CreateFoodAndWater, null),
-      CharacterEffects.gainAbility(Spells.LeomundsTinyHut, null),
-      CharacterEffects.gainAbility(Spells.AuraOfPurity, null),
-      CharacterEffects.gainAbility(Spells.MordenkainensPrivateSanctum, null),
-      CharacterEffects.gainAbility(Spells.Hallow, null),
+      CharacterEffects.gainAbility(Spells.Goodberry),
+      CharacterEffects.gainAbility(Spells.Sleep),
+      CharacterEffects.gainAbility(Spells.Aid),
+      CharacterEffects.gainAbility(Spells.EnhanceAbility),
+      CharacterEffects.gainAbility(Spells.CreateFoodAndWater),
+      CharacterEffects.gainAbility(Spells.LeomundsTinyHut),
+      CharacterEffects.gainAbility(Spells.AuraOfPurity),
+      CharacterEffects.gainAbility(Spells.MordenkainensPrivateSanctum),
+      CharacterEffects.gainAbility(Spells.Hallow),
     ]),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfMaking), [
-      CharacterEffects.gainAbility(Spells.Identify, null),
-      CharacterEffects.gainAbility(Spells.TensersFloatingDisk, null),
-      CharacterEffects.gainAbility(Spells.ContinualFlame, null),
-      CharacterEffects.gainAbility(Spells.SpiritualWeapon, null),
-      CharacterEffects.gainAbility(Spells.ConjureBarrage, null),
-      CharacterEffects.gainAbility(Spells.ElementalWeapon, null),
-      CharacterEffects.gainAbility(Spells.Fabricate, null),
-      CharacterEffects.gainAbility(Spells.StoneShape, null),
-      CharacterEffects.gainAbility(Spells.Creation, null),
+      CharacterEffects.gainAbility(Spells.Identify),
+      CharacterEffects.gainAbility(Spells.TensersFloatingDisk),
+      CharacterEffects.gainAbility(Spells.ContinualFlame),
+      CharacterEffects.gainAbility(Spells.SpiritualWeapon),
+      CharacterEffects.gainAbility(Spells.ConjureBarrage),
+      CharacterEffects.gainAbility(Spells.ElementalWeapon),
+      CharacterEffects.gainAbility(Spells.Fabricate),
+      CharacterEffects.gainAbility(Spells.StoneShape),
+      CharacterEffects.gainAbility(Spells.Creation),
     ]),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfPassage), [
-      CharacterEffects.gainAbility(Spells.ExpeditiousRetreat, null),
-      CharacterEffects.gainAbility(Spells.Jump, null),
-      CharacterEffects.gainAbility(Spells.FindSteed, null),
-      CharacterEffects.gainAbility(Spells.PassWithoutTrace, null),
-      CharacterEffects.gainAbility(Spells.Blink, null),
-      CharacterEffects.gainAbility(Spells.PhantomSteed, null),
-      CharacterEffects.gainAbility(Spells.DimensionDoor, null),
-      CharacterEffects.gainAbility(Spells.FreedomOfMovement, null),
-      CharacterEffects.gainAbility(Spells.TeleportationCircle, null),
+      CharacterEffects.gainAbility(Spells.ExpeditiousRetreat),
+      CharacterEffects.gainAbility(Spells.Jump),
+      CharacterEffects.gainAbility(Spells.FindSteed),
+      CharacterEffects.gainAbility(Spells.PassWithoutTrace),
+      CharacterEffects.gainAbility(Spells.Blink),
+      CharacterEffects.gainAbility(Spells.PhantomSteed),
+      CharacterEffects.gainAbility(Spells.DimensionDoor),
+      CharacterEffects.gainAbility(Spells.FreedomOfMovement),
+      CharacterEffects.gainAbility(Spells.TeleportationCircle),
     ]),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfScribing), [
-      CharacterEffects.gainAbility(Spells.Command, null),
-      CharacterEffects.gainAbility(Spells.IllusoryScript, null),
-      CharacterEffects.gainAbility(Spells.AnimalMessenger, null),
-      CharacterEffects.gainAbility(Spells.Silence, null),
-      CharacterEffects.gainAbility(Spells.Sending, null),
-      CharacterEffects.gainAbility(Spells.Tongues, null),
-      CharacterEffects.gainAbility(Spells.ArcaneEye, null),
-      CharacterEffects.gainAbility(Spells.Confusion, null),
-      CharacterEffects.gainAbility(Spells.Dream, null),
+      CharacterEffects.gainAbility(Spells.Command),
+      CharacterEffects.gainAbility(Spells.IllusoryScript),
+      CharacterEffects.gainAbility(Spells.AnimalMessenger),
+      CharacterEffects.gainAbility(Spells.Silence),
+      CharacterEffects.gainAbility(Spells.Sending),
+      CharacterEffects.gainAbility(Spells.Tongues),
+      CharacterEffects.gainAbility(Spells.ArcaneEye),
+      CharacterEffects.gainAbility(Spells.Confusion),
+      CharacterEffects.gainAbility(Spells.Dream),
     ]),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfSentinel), [
-      CharacterEffects.gainAbility(Spells.CompelledDuel, null),
-      CharacterEffects.gainAbility(Spells.ShieldOfFaith, null),
-      CharacterEffects.gainAbility(Spells.WardingBond, null),
-      CharacterEffects.gainAbility(Spells.ZoneOfTruth, null),
-      CharacterEffects.gainAbility(Spells.Counterspell, null),
-      CharacterEffects.gainAbility(Spells.ProtectionFromEnergy, null),
-      CharacterEffects.gainAbility(Spells.DeathWard, null),
-      CharacterEffects.gainAbility(Spells.GuardianOfFaith, null),
-      CharacterEffects.gainAbility(Spells.BigbysHand, null),
+      CharacterEffects.gainAbility(Spells.CompelledDuel),
+      CharacterEffects.gainAbility(Spells.ShieldOfFaith),
+      CharacterEffects.gainAbility(Spells.WardingBond),
+      CharacterEffects.gainAbility(Spells.ZoneOfTruth),
+      CharacterEffects.gainAbility(Spells.Counterspell),
+      CharacterEffects.gainAbility(Spells.ProtectionFromEnergy),
+      CharacterEffects.gainAbility(Spells.DeathWard),
+      CharacterEffects.gainAbility(Spells.GuardianOfFaith),
+      CharacterEffects.gainAbility(Spells.BigbysHand),
     ]),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfShadow), [
-      CharacterEffects.gainAbility(Spells.DisguiseSelf, null),
-      CharacterEffects.gainAbility(Spells.SilentImage, null),
-      CharacterEffects.gainAbility(Spells.Darkness, null),
-      CharacterEffects.gainAbility(Spells.PassWithoutTrace, null),
-      CharacterEffects.gainAbility(Spells.Clairvoyance, null),
-      CharacterEffects.gainAbility(Spells.MajorImage, null),
-      CharacterEffects.gainAbility(Spells.GreaterInvisibility, null),
-      CharacterEffects.gainAbility(Spells.HallucinatoryTerrain, null),
-      CharacterEffects.gainAbility(Spells.Mislead, null),
+      CharacterEffects.gainAbility(Spells.DisguiseSelf),
+      CharacterEffects.gainAbility(Spells.SilentImage),
+      CharacterEffects.gainAbility(Spells.Darkness),
+      CharacterEffects.gainAbility(Spells.PassWithoutTrace),
+      CharacterEffects.gainAbility(Spells.Clairvoyance),
+      CharacterEffects.gainAbility(Spells.MajorImage),
+      CharacterEffects.gainAbility(Spells.GreaterInvisibility),
+      CharacterEffects.gainAbility(Spells.HallucinatoryTerrain),
+      CharacterEffects.gainAbility(Spells.Mislead),
     ]),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfStorm), [
-      CharacterEffects.gainAbility(Spells.FeatherFall, null),
-      CharacterEffects.gainAbility(Spells.FogCloud, null),
-      CharacterEffects.gainAbility(Spells.Levitate, null),
-      CharacterEffects.gainAbility(Spells.Shatter, null),
-      CharacterEffects.gainAbility(Spells.SleetStorm, null),
-      CharacterEffects.gainAbility(Spells.WindWall, null),
-      CharacterEffects.gainAbility(Spells.ConjureMinorElementals, null),
-      CharacterEffects.gainAbility(Spells.ControlWater, null),
-      CharacterEffects.gainAbility(Spells.ConjureElemental, null),
+      CharacterEffects.gainAbility(Spells.FeatherFall),
+      CharacterEffects.gainAbility(Spells.FogCloud),
+      CharacterEffects.gainAbility(Spells.Levitate),
+      CharacterEffects.gainAbility(Spells.Shatter),
+      CharacterEffects.gainAbility(Spells.SleetStorm),
+      CharacterEffects.gainAbility(Spells.WindWall),
+      CharacterEffects.gainAbility(Spells.ConjureMinorElementals),
+      CharacterEffects.gainAbility(Spells.ControlWater),
+      CharacterEffects.gainAbility(Spells.ConjureElemental),
     ]),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfWarding), [
-      CharacterEffects.gainAbility(Spells.ArmorOfAgathys, null),
-      CharacterEffects.gainAbility(Spells.Sanctuary, null),
-      CharacterEffects.gainAbility(Spells.Knock, null),
-      CharacterEffects.gainAbility(Spells.NystulsMagicAura, null),
-      CharacterEffects.gainAbility(Spells.GlyphOfWarding, null),
-      CharacterEffects.gainAbility(Spells.MagicCircle, null),
-      CharacterEffects.gainAbility(Spells.LeomundsSecretChest, null),
-      CharacterEffects.gainAbility(Spells.MordenkainensFaithfulHound, null),
-      CharacterEffects.gainAbility(Spells.AntilifeShell, null),
+      CharacterEffects.gainAbility(Spells.ArmorOfAgathys),
+      CharacterEffects.gainAbility(Spells.Sanctuary),
+      CharacterEffects.gainAbility(Spells.Knock),
+      CharacterEffects.gainAbility(Spells.NystulsMagicAura),
+      CharacterEffects.gainAbility(Spells.GlyphOfWarding),
+      CharacterEffects.gainAbility(Spells.MagicCircle),
+      CharacterEffects.gainAbility(Spells.LeomundsSecretChest),
+      CharacterEffects.gainAbility(Spells.MordenkainensFaithfulHound),
+      CharacterEffects.gainAbility(Spells.AntilifeShell),
     ]),
     CharacterEffects.descriptive(
       '**Dragonmark Spellcasting:** you have one extra spell slot, of a level equal to **half your level** (rounded up, maximum 5), which you regain when you finish a Short or Long Rest. You can use it to cast only a spell you have prepared because of your Dragonmark feat or Dragonmark Preparation.'

@@ -1,5 +1,6 @@
 import { Trait, TraitReference } from '@simulacrum/common/engine/trait'
 import { ConditionalEffect, CharacterEffect } from '@simulacrum/common/engine/character-effect'
+import { Characteristic } from '@simulacrum/common/engine/characteristic'
 import { CharacterChoice, CharacterOptionType, CharacterSelection } from '@simulacrum/common/engine/character/character-option'
 import { CharacterOptions, CharacterProgression } from '@simulacrum/common/engine/engine'
 import { CharacterProgress } from '@simulacrum/common/engine/character/character-progression'
@@ -8,7 +9,7 @@ import { AbilityReference, AbilityState } from '@simulacrum/common/engine/abilit
 import { LoadoutSlot } from '@simulacrum/common/engine/loadout'
 import { CreatureSheet } from '@simulacrum/common/engine/creature'
 import { ResourcePoolReference, ResourcePoolValue } from '@simulacrum/common/engine/resource-pool'
-import { EvaluateExpression, ExpressionContext, Expressions } from '@bessemer/cornerstone/expression'
+import { EvaluateExpression, ExpressionContext, Expressions, ExpressionVariable } from '@bessemer/cornerstone/expression'
 import { Abilities, Characteristics, CharacterEffects, ProgressionTables, Traits } from '@simulacrum/common/engine/engine'
 import { Arrays, Misc, Objects } from '@bessemer/cornerstone'
 import * as Rulesets from '@simulacrum/common/engine/ruleset'
@@ -128,7 +129,21 @@ const walkCharacterOptions = (character: CharacterRecord, reservedTraits: Progre
       buildCharacterState({ ...character, level, selections: getSelections(progressSoFar.choices) }, progressSoFar, ruleset)
     const reservedSoFar = ProgressionTables.getValues(ProgressionTables.capAtLevel(reservedTraits, level))
     return Expressions.evaluator(
-      buildLazyExpressionContext(level, [...ProgressionTables.getValues(progressSoFar.traits), ...reservedSoFar], buildCharacterSoFar, ruleset)
+      buildLazyExpressionContext(
+        level,
+        [...ProgressionTables.getValues(progressSoFar.traits), ...reservedSoFar],
+        (characteristic) => {
+          const effects = ProgressionTables.getValues(CharacterProgression.buildEffectsTable(level, progressSoFar, ruleset))
+          return Characteristics.evaluateCharacteristic(
+            characteristic,
+            character.initialValues,
+            effects,
+            Expressions.createEvaluator({ variables: {} })
+          ).value
+        },
+        buildCharacterSoFar,
+        ruleset
+      )
     )
   }
 
@@ -163,7 +178,7 @@ const walkCharacterOptions = (character: CharacterRecord, reservedTraits: Progre
       applyWaiting(level, unmatchedSelections)
     })
 
-    CharacterEffects.filter(effects, CharacterEffects.Conditional).forEach((conditional) => {
+    CharacterEffects.getConditionals(effects).forEach((conditional) => {
       waitingConditionals.push(conditional)
       applyWaiting(level, unmatchedSelections)
     })
@@ -208,24 +223,28 @@ const walkCharacterOptions = (character: CharacterRecord, reservedTraits: Progre
 const buildLazyExpressionContext = (
   level: number,
   traits: Array<TraitReference>,
+  evaluateIndependent: (characteristic: Characteristic) => number,
   buildCharacter: () => CharacterSheet,
   ruleset: Ruleset
 ): ExpressionContext => {
   let fullContext: ExpressionContext | null = null
+  const readFromSheet = (name: string): unknown => {
+    fullContext ??= buildExpressionContext(buildCharacter(), ruleset)
+    return fullContext.variables[name]
+  }
+
   const variables: UnknownRecord = {
     ...Expressions.buildVariable(CharacterValues.Level, level),
     ...Expressions.buildVariable(CharacterValues.Traits, traits),
   }
+  const defineLazily = ({ name }: ExpressionVariable<unknown>, get: () => unknown) => {
+    Object.defineProperty(variables, name, { enumerable: true, get })
+  }
 
-  const lazyVariables = [CharacterValues.Abilities.name, ...Characteristics.getCharacteristics(ruleset).map((it) => it.variable.name)]
-  lazyVariables.forEach((name) => {
-    Object.defineProperty(variables, name, {
-      enumerable: true,
-      get: () => {
-        fullContext ??= buildExpressionContext(buildCharacter(), ruleset)
-        return fullContext.variables[name]
-      },
-    })
+  const independent = Characteristics.getIndependentCharacteristics(ruleset)
+  defineLazily(CharacterValues.Abilities, () => readFromSheet(CharacterValues.Abilities.name))
+  Characteristics.getCharacteristics(ruleset).forEach((it) => {
+    defineLazily(it.variable, () => (independent.has(it) ? evaluateIndependent(it) : readFromSheet(it.variable.name)))
   })
 
   return { variables }

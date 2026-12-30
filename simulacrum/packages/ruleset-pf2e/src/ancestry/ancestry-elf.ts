@@ -119,8 +119,10 @@ export const Elf = Traits.defineTrait('ancestry/elf', {
     CharacterEffects.gainTrait(LowLightVision),
     CharacterEffects.gainCharacterOption(SelectElfHeritage),
     CharacterEffects.gainCharacterOption(SelectElfFeat1),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [CharacterEffects.gainCharacterOption(SelectElfFeat5)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [CharacterEffects.gainCharacterOption(SelectElfFeat9)]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      5: [CharacterEffects.gainCharacterOption(SelectElfFeat5)],
+      9: [CharacterEffects.gainCharacterOption(SelectElfFeat9)],
+    }),
   ],
 })
 

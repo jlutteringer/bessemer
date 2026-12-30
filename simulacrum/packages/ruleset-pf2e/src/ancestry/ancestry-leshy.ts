@@ -151,8 +151,10 @@ export const Leshy = Traits.defineTrait('ancestry/leshy', {
     CharacterEffects.gainTrait(LowLightVision),
     CharacterEffects.gainCharacterOption(SelectLeshyHeritage),
     CharacterEffects.gainCharacterOption(SelectLeshyFeat1),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [CharacterEffects.gainCharacterOption(SelectLeshyFeat5)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [CharacterEffects.gainCharacterOption(SelectLeshyFeat9)]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      5: [CharacterEffects.gainCharacterOption(SelectLeshyFeat5)],
+      9: [CharacterEffects.gainCharacterOption(SelectLeshyFeat9)],
+    }),
   ],
 })
 

@@ -314,7 +314,7 @@ export const Level9 = Traits.defineTrait('warlock/level-9', {
     CharacterEffects.modifyCharacteristic(WarlockLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     gainInvocation,
-    CharacterEffects.gainAbility(Spells.ContactOtherPlane, null),
+    CharacterEffects.gainAbility(Spells.ContactOtherPlane),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel5),
   ],
 })
@@ -611,23 +611,16 @@ export const ArchfeySpells = Traits.defineTrait('warlock/archfey-spells', {
   description:
     'Your patron ensures that you always have these spells prepared. They count as Warlock spells, but not against the number you can prepare.',
   effects: [
-    CharacterEffects.gainAbility(Spells.CalmEmotions, null),
-    CharacterEffects.gainAbility(Spells.FaerieFire, null),
-    CharacterEffects.gainAbility(Spells.MistyStep, null),
-    CharacterEffects.gainAbility(Spells.PhantasmalForce, null),
-    CharacterEffects.gainAbility(Spells.Sleep, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.gainAbility(Spells.Blink, null),
-      CharacterEffects.gainAbility(Spells.PlantGrowth, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [
-      CharacterEffects.gainAbility(Spells.DominateBeast, null),
-      CharacterEffects.gainAbility(Spells.GreaterInvisibility, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.gainAbility(Spells.DominatePerson, null),
-      CharacterEffects.gainAbility(Spells.Seeming, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.CalmEmotions),
+    CharacterEffects.gainAbility(Spells.FaerieFire),
+    CharacterEffects.gainAbility(Spells.MistyStep),
+    CharacterEffects.gainAbility(Spells.PhantasmalForce),
+    CharacterEffects.gainAbility(Spells.Sleep),
+    CharacterEffects.progression(WarlockLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.Blink), CharacterEffects.gainAbility(Spells.PlantGrowth)],
+      7: [CharacterEffects.gainAbility(Spells.DominateBeast), CharacterEffects.gainAbility(Spells.GreaterInvisibility)],
+      9: [CharacterEffects.gainAbility(Spells.DominatePerson), CharacterEffects.gainAbility(Spells.Seeming)],
+    }),
   ],
 })
 
@@ -803,7 +796,7 @@ export const ArchfeyPatron = Traits.defineTrait('warlock/archfey-patron', {
   effects: [
     CharacterEffects.gainTrait(ArchfeySpells),
     CharacterEffects.gainAbility(StepsOfTheFey),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level6), [CharacterEffects.gainTrait(MistyEscape)]),
+    CharacterEffects.progression(WarlockLevel.variable, { 6: [CharacterEffects.gainTrait(MistyEscape)] }),
   ],
 })
 
@@ -876,24 +869,17 @@ export const CelestialSpells = Traits.defineTrait('warlock/celestial-spells', {
   description:
     'Your patron ensures that you always have these spells prepared. They count as Warlock spells, but not against the number you can prepare.',
   effects: [
-    CharacterEffects.gainAbility(Spells.Aid, null),
-    CharacterEffects.gainAbility(Spells.CureWounds, null),
-    CharacterEffects.gainAbility(Spells.GuidingBolt, null),
-    CharacterEffects.gainAbility(Spells.LesserRestoration, null),
-    CharacterEffects.gainAbility(Spells.Light, null),
-    CharacterEffects.gainAbility(Spells.SacredFlame, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.gainAbility(Spells.Daylight, null),
-      CharacterEffects.gainAbility(Spells.Revivify, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [
-      CharacterEffects.gainAbility(Spells.GuardianOfFaith, null),
-      CharacterEffects.gainAbility(Spells.WallOfFire, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.gainAbility(Spells.GreaterRestoration, null),
-      CharacterEffects.gainAbility(Spells.SummonCelestial, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.Aid),
+    CharacterEffects.gainAbility(Spells.CureWounds),
+    CharacterEffects.gainAbility(Spells.GuidingBolt),
+    CharacterEffects.gainAbility(Spells.LesserRestoration),
+    CharacterEffects.gainAbility(Spells.Light),
+    CharacterEffects.gainAbility(Spells.SacredFlame),
+    CharacterEffects.progression(WarlockLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.Daylight), CharacterEffects.gainAbility(Spells.Revivify)],
+      7: [CharacterEffects.gainAbility(Spells.GuardianOfFaith), CharacterEffects.gainAbility(Spells.WallOfFire)],
+      9: [CharacterEffects.gainAbility(Spells.GreaterRestoration), CharacterEffects.gainAbility(Spells.SummonCelestial)],
+    }),
   ],
 })
 
@@ -1032,22 +1018,15 @@ export const FiendSpells = Traits.defineTrait('warlock/fiend-spells', {
   description:
     'Your patron ensures that you always have these spells prepared. They count as Warlock spells, but not against the number you can prepare.',
   effects: [
-    CharacterEffects.gainAbility(Spells.BurningHands, null),
-    CharacterEffects.gainAbility(Spells.Command, null),
-    CharacterEffects.gainAbility(Spells.ScorchingRay, null),
-    CharacterEffects.gainAbility(Spells.Suggestion, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.gainAbility(Spells.Fireball, null),
-      CharacterEffects.gainAbility(Spells.StinkingCloud, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [
-      CharacterEffects.gainAbility(Spells.FireShield, null),
-      CharacterEffects.gainAbility(Spells.WallOfFire, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.gainAbility(Spells.Geas, null),
-      CharacterEffects.gainAbility(Spells.InsectPlague, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.BurningHands),
+    CharacterEffects.gainAbility(Spells.Command),
+    CharacterEffects.gainAbility(Spells.ScorchingRay),
+    CharacterEffects.gainAbility(Spells.Suggestion),
+    CharacterEffects.progression(WarlockLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.Fireball), CharacterEffects.gainAbility(Spells.StinkingCloud)],
+      7: [CharacterEffects.gainAbility(Spells.FireShield), CharacterEffects.gainAbility(Spells.WallOfFire)],
+      9: [CharacterEffects.gainAbility(Spells.Geas), CharacterEffects.gainAbility(Spells.InsectPlague)],
+    }),
   ],
 })
 
@@ -1066,7 +1045,7 @@ export const FiendPatron = Traits.defineTrait('warlock/fiend-patron', {
   tags: [WarlockSubclass],
   effects: [
     CharacterEffects.gainTrait(FiendSpells),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level10), [CharacterEffects.gainTrait(FiendishResilience)]),
+    CharacterEffects.progression(WarlockLevel.variable, { 10: [CharacterEffects.gainTrait(FiendishResilience)] }),
   ],
 })
 
@@ -1267,22 +1246,15 @@ export const GreatOldOneSpells = Traits.defineTrait('warlock/great-old-one-spell
   description:
     'Your patron ensures that you always have these spells prepared. They count as Warlock spells, but not against the number you can prepare.',
   effects: [
-    CharacterEffects.gainAbility(Spells.DetectThoughts, null),
-    CharacterEffects.gainAbility(Spells.DissonantWhispers, null),
-    CharacterEffects.gainAbility(Spells.PhantasmalForce, null),
-    CharacterEffects.gainAbility(Spells.TashasHideousLaughter, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.gainAbility(Spells.Clairvoyance, null),
-      CharacterEffects.gainAbility(Spells.HungerOfHadar, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [
-      CharacterEffects.gainAbility(Spells.Confusion, null),
-      CharacterEffects.gainAbility(Spells.SummonAberration, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.gainAbility(Spells.ModifyMemory, null),
-      CharacterEffects.gainAbility(Spells.Telekinesis, null),
-    ]),
+    CharacterEffects.gainAbility(Spells.DetectThoughts),
+    CharacterEffects.gainAbility(Spells.DissonantWhispers),
+    CharacterEffects.gainAbility(Spells.PhantasmalForce),
+    CharacterEffects.gainAbility(Spells.TashasHideousLaughter),
+    CharacterEffects.progression(WarlockLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.Clairvoyance), CharacterEffects.gainAbility(Spells.HungerOfHadar)],
+      7: [CharacterEffects.gainAbility(Spells.Confusion), CharacterEffects.gainAbility(Spells.SummonAberration)],
+      9: [CharacterEffects.gainAbility(Spells.ModifyMemory), CharacterEffects.gainAbility(Spells.Telekinesis)],
+    }),
   ],
 })
 
@@ -1292,7 +1264,7 @@ export const GreatOldOnePatron = Traits.defineTrait('warlock/great-old-one-patro
   tags: [WarlockSubclass],
   effects: [
     CharacterEffects.gainTrait(GreatOldOneSpells),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level10), [CharacterEffects.gainAbility(Spells.Hex, null)]),
+    CharacterEffects.progression(WarlockLevel.variable, { 10: [CharacterEffects.gainAbility(Spells.Hex)] }),
   ],
 })
 

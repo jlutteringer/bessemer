@@ -126,9 +126,7 @@ export const AdditionalLore = Traits.defineTrait('feat/additional-lore', {
   repeatable: true,
   effects: [
     CharacterEffects.gainCharacterOption(SelectAdditionalLore),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainCharacterOption(SelectAdditionalLoreExpertise),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, { 3: [CharacterEffects.gainCharacterOption(SelectAdditionalLoreExpertise)] }),
   ],
 })
 

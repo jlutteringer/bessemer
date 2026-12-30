@@ -950,64 +950,66 @@ export const Drow = Traits.defineTrait('species/elf/drow', {
       )
     ),
     CharacterEffects.gainAbility(Spells.DancingLights),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainAbility(Spells.FaerieFire),
-      CharacterEffects.gainResourcePool(DrowLevel3Spell),
-      CharacterEffects.modifyAbility(
-        Spells.FaerieFire,
-        Attributes.modifier(
-          Patches.patch<AbilityPatchProps>({
-            actions: Patches.concatenate([
-              Actions.action({
-                name: 'Faerie Fire without a Spell Slot',
-                description:
-                  'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
-                class: 'Action',
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.Actions,
-                  },
-                  {
-                    cost: 1,
-                    resource: DrowLevel3Spell,
-                  },
-                ],
-              }),
-            ]),
-          })
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainAbility(Spells.Darkness),
-      CharacterEffects.gainResourcePool(DrowLevel5Spell),
-      CharacterEffects.modifyAbility(
-        Spells.Darkness,
-        Attributes.modifier(
-          Patches.patch<AbilityPatchProps>({
-            actions: Patches.concatenate([
-              Actions.action({
-                name: 'Darkness without a Spell Slot',
-                description:
-                  'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
-                class: 'Action',
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.Actions,
-                  },
-                  {
-                    cost: 1,
-                    resource: DrowLevel5Spell,
-                  },
-                ],
-              }),
-            ]),
-          })
-        )
-      ),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      3: [
+        CharacterEffects.gainAbility(Spells.FaerieFire),
+        CharacterEffects.gainResourcePool(DrowLevel3Spell),
+        CharacterEffects.modifyAbility(
+          Spells.FaerieFire,
+          Attributes.modifier(
+            Patches.patch<AbilityPatchProps>({
+              actions: Patches.concatenate([
+                Actions.action({
+                  name: 'Faerie Fire without a Spell Slot',
+                  description:
+                    'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
+                  class: 'Action',
+                  costs: [
+                    {
+                      cost: 1,
+                      resource: ActionEconomy.Actions,
+                    },
+                    {
+                      cost: 1,
+                      resource: DrowLevel3Spell,
+                    },
+                  ],
+                }),
+              ]),
+            })
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.Darkness),
+        CharacterEffects.gainResourcePool(DrowLevel5Spell),
+        CharacterEffects.modifyAbility(
+          Spells.Darkness,
+          Attributes.modifier(
+            Patches.patch<AbilityPatchProps>({
+              actions: Patches.concatenate([
+                Actions.action({
+                  name: 'Darkness without a Spell Slot',
+                  description:
+                    'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
+                  class: 'Action',
+                  costs: [
+                    {
+                      cost: 1,
+                      resource: ActionEconomy.Actions,
+                    },
+                    {
+                      cost: 1,
+                      resource: DrowLevel5Spell,
+                    },
+                  ],
+                }),
+              ]),
+            })
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -1049,64 +1051,66 @@ export const HighElf = Traits.defineTrait('species/elf/high-elf', {
   tags: [ElvenLineage],
   effects: [
     CharacterEffects.gainCharacterOption(SelectHighElfCantrip),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainAbility(Spells.DetectMagic),
-      CharacterEffects.gainResourcePool(HighElfLevel3Spell),
-      CharacterEffects.modifyAbility(
-        Spells.DetectMagic,
-        Attributes.modifier(
-          Patches.patch<AbilityPatchProps>({
-            actions: Patches.concatenate([
-              Actions.action({
-                name: 'Detect Magic without a Spell Slot',
-                description:
-                  'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
-                class: 'Action',
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.Actions,
-                  },
-                  {
-                    cost: 1,
-                    resource: HighElfLevel3Spell,
-                  },
-                ],
-              }),
-            ]),
-          })
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainAbility(Spells.MistyStep),
-      CharacterEffects.gainResourcePool(HighElfLevel5Spell),
-      CharacterEffects.modifyAbility(
-        Spells.MistyStep,
-        Attributes.modifier(
-          Patches.patch<AbilityPatchProps>({
-            actions: Patches.concatenate([
-              Actions.action({
-                name: 'Misty Step without a Spell Slot',
-                description:
-                  'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
-                class: 'Action',
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.BonusActions,
-                  },
-                  {
-                    cost: 1,
-                    resource: HighElfLevel5Spell,
-                  },
-                ],
-              }),
-            ]),
-          })
-        )
-      ),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      3: [
+        CharacterEffects.gainAbility(Spells.DetectMagic),
+        CharacterEffects.gainResourcePool(HighElfLevel3Spell),
+        CharacterEffects.modifyAbility(
+          Spells.DetectMagic,
+          Attributes.modifier(
+            Patches.patch<AbilityPatchProps>({
+              actions: Patches.concatenate([
+                Actions.action({
+                  name: 'Detect Magic without a Spell Slot',
+                  description:
+                    'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
+                  class: 'Action',
+                  costs: [
+                    {
+                      cost: 1,
+                      resource: ActionEconomy.Actions,
+                    },
+                    {
+                      cost: 1,
+                      resource: HighElfLevel3Spell,
+                    },
+                  ],
+                }),
+              ]),
+            })
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.MistyStep),
+        CharacterEffects.gainResourcePool(HighElfLevel5Spell),
+        CharacterEffects.modifyAbility(
+          Spells.MistyStep,
+          Attributes.modifier(
+            Patches.patch<AbilityPatchProps>({
+              actions: Patches.concatenate([
+                Actions.action({
+                  name: 'Misty Step without a Spell Slot',
+                  description:
+                    'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
+                  class: 'Action',
+                  costs: [
+                    {
+                      cost: 1,
+                      resource: ActionEconomy.BonusActions,
+                    },
+                    {
+                      cost: 1,
+                      resource: HighElfLevel5Spell,
+                    },
+                  ],
+                }),
+              ]),
+            })
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -1140,64 +1144,66 @@ export const WoodElf = Traits.defineTrait('species/elf/wood-elf', {
   effects: [
     CharacterEffects.modifyCharacteristic(MovementSpeed, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainAbility(Spells.Druidcraft),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainAbility(Spells.Longstrider),
-      CharacterEffects.gainResourcePool(WoodElfLevel3Spell),
-      CharacterEffects.modifyAbility(
-        Spells.Longstrider,
-        Attributes.modifier(
-          Patches.patch<AbilityPatchProps>({
-            actions: Patches.concatenate([
-              Actions.action({
-                name: 'Longstrider without a Spell Slot',
-                description:
-                  'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
-                class: 'Action',
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.Actions,
-                  },
-                  {
-                    cost: 1,
-                    resource: WoodElfLevel3Spell,
-                  },
-                ],
-              }),
-            ]),
-          })
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainAbility(Spells.PassWithoutTrace),
-      CharacterEffects.gainResourcePool(WoodElfLevel5Spell),
-      CharacterEffects.modifyAbility(
-        Spells.PassWithoutTrace,
-        Attributes.modifier(
-          Patches.patch<AbilityPatchProps>({
-            actions: Patches.concatenate([
-              Actions.action({
-                name: 'Pass without Trace without a Spell Slot',
-                description:
-                  'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
-                class: 'Action',
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.Actions,
-                  },
-                  {
-                    cost: 1,
-                    resource: WoodElfLevel5Spell,
-                  },
-                ],
-              }),
-            ]),
-          })
-        )
-      ),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      3: [
+        CharacterEffects.gainAbility(Spells.Longstrider),
+        CharacterEffects.gainResourcePool(WoodElfLevel3Spell),
+        CharacterEffects.modifyAbility(
+          Spells.Longstrider,
+          Attributes.modifier(
+            Patches.patch<AbilityPatchProps>({
+              actions: Patches.concatenate([
+                Actions.action({
+                  name: 'Longstrider without a Spell Slot',
+                  description:
+                    'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
+                  class: 'Action',
+                  costs: [
+                    {
+                      cost: 1,
+                      resource: ActionEconomy.Actions,
+                    },
+                    {
+                      cost: 1,
+                      resource: WoodElfLevel3Spell,
+                    },
+                  ],
+                }),
+              ]),
+            })
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.PassWithoutTrace),
+        CharacterEffects.gainResourcePool(WoodElfLevel5Spell),
+        CharacterEffects.modifyAbility(
+          Spells.PassWithoutTrace,
+          Attributes.modifier(
+            Patches.patch<AbilityPatchProps>({
+              actions: Patches.concatenate([
+                Actions.action({
+                  name: 'Pass without Trace without a Spell Slot',
+                  description:
+                    'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
+                  class: 'Action',
+                  costs: [
+                    {
+                      cost: 1,
+                      resource: ActionEconomy.Actions,
+                    },
+                    {
+                      cost: 1,
+                      resource: WoodElfLevel5Spell,
+                    },
+                  ],
+                }),
+              ]),
+            })
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -1695,64 +1701,66 @@ export const Abyssal = Traits.defineTrait('species/tiefling/abyssal', {
   effects: [
     CharacterEffects.descriptive('You have Resistance to **Poison** damage.'),
     CharacterEffects.gainAbility(Spells.PoisonSpray),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainAbility(Spells.RayOfSickness),
-      CharacterEffects.gainResourcePool(AbyssalLevel3Spell),
-      CharacterEffects.modifyAbility(
-        Spells.RayOfSickness,
-        Attributes.modifier(
-          Patches.patch<AbilityPatchProps>({
-            actions: Patches.concatenate([
-              Actions.action({
-                name: 'Ray of Sickness without a Spell Slot',
-                description:
-                  'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
-                class: 'Action',
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.Actions,
-                  },
-                  {
-                    cost: 1,
-                    resource: AbyssalLevel3Spell,
-                  },
-                ],
-              }),
-            ]),
-          })
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainAbility(Spells.HoldPerson),
-      CharacterEffects.gainResourcePool(AbyssalLevel5Spell),
-      CharacterEffects.modifyAbility(
-        Spells.HoldPerson,
-        Attributes.modifier(
-          Patches.patch<AbilityPatchProps>({
-            actions: Patches.concatenate([
-              Actions.action({
-                name: 'Hold Person without a Spell Slot',
-                description:
-                  'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
-                class: 'Action',
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.Actions,
-                  },
-                  {
-                    cost: 1,
-                    resource: AbyssalLevel5Spell,
-                  },
-                ],
-              }),
-            ]),
-          })
-        )
-      ),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      3: [
+        CharacterEffects.gainAbility(Spells.RayOfSickness),
+        CharacterEffects.gainResourcePool(AbyssalLevel3Spell),
+        CharacterEffects.modifyAbility(
+          Spells.RayOfSickness,
+          Attributes.modifier(
+            Patches.patch<AbilityPatchProps>({
+              actions: Patches.concatenate([
+                Actions.action({
+                  name: 'Ray of Sickness without a Spell Slot',
+                  description:
+                    'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
+                  class: 'Action',
+                  costs: [
+                    {
+                      cost: 1,
+                      resource: ActionEconomy.Actions,
+                    },
+                    {
+                      cost: 1,
+                      resource: AbyssalLevel3Spell,
+                    },
+                  ],
+                }),
+              ]),
+            })
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.HoldPerson),
+        CharacterEffects.gainResourcePool(AbyssalLevel5Spell),
+        CharacterEffects.modifyAbility(
+          Spells.HoldPerson,
+          Attributes.modifier(
+            Patches.patch<AbilityPatchProps>({
+              actions: Patches.concatenate([
+                Actions.action({
+                  name: 'Hold Person without a Spell Slot',
+                  description:
+                    'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
+                  class: 'Action',
+                  costs: [
+                    {
+                      cost: 1,
+                      resource: ActionEconomy.Actions,
+                    },
+                    {
+                      cost: 1,
+                      resource: AbyssalLevel5Spell,
+                    },
+                  ],
+                }),
+              ]),
+            })
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -1786,64 +1794,66 @@ export const Chthonic = Traits.defineTrait('species/tiefling/chthonic', {
   effects: [
     CharacterEffects.descriptive('You have Resistance to **Necrotic** damage.'),
     CharacterEffects.gainAbility(Spells.ChillTouch),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainAbility(Spells.FalseLife),
-      CharacterEffects.gainResourcePool(ChthonicLevel3Spell),
-      CharacterEffects.modifyAbility(
-        Spells.FalseLife,
-        Attributes.modifier(
-          Patches.patch<AbilityPatchProps>({
-            actions: Patches.concatenate([
-              Actions.action({
-                name: 'False Life without a Spell Slot',
-                description:
-                  'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
-                class: 'Action',
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.Actions,
-                  },
-                  {
-                    cost: 1,
-                    resource: ChthonicLevel3Spell,
-                  },
-                ],
-              }),
-            ]),
-          })
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainAbility(Spells.RayOfEnfeeblement),
-      CharacterEffects.gainResourcePool(ChthonicLevel5Spell),
-      CharacterEffects.modifyAbility(
-        Spells.RayOfEnfeeblement,
-        Attributes.modifier(
-          Patches.patch<AbilityPatchProps>({
-            actions: Patches.concatenate([
-              Actions.action({
-                name: 'Ray of Enfeeblement without a Spell Slot',
-                description:
-                  'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
-                class: 'Action',
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.Actions,
-                  },
-                  {
-                    cost: 1,
-                    resource: ChthonicLevel5Spell,
-                  },
-                ],
-              }),
-            ]),
-          })
-        )
-      ),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      3: [
+        CharacterEffects.gainAbility(Spells.FalseLife),
+        CharacterEffects.gainResourcePool(ChthonicLevel3Spell),
+        CharacterEffects.modifyAbility(
+          Spells.FalseLife,
+          Attributes.modifier(
+            Patches.patch<AbilityPatchProps>({
+              actions: Patches.concatenate([
+                Actions.action({
+                  name: 'False Life without a Spell Slot',
+                  description:
+                    'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
+                  class: 'Action',
+                  costs: [
+                    {
+                      cost: 1,
+                      resource: ActionEconomy.Actions,
+                    },
+                    {
+                      cost: 1,
+                      resource: ChthonicLevel3Spell,
+                    },
+                  ],
+                }),
+              ]),
+            })
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.RayOfEnfeeblement),
+        CharacterEffects.gainResourcePool(ChthonicLevel5Spell),
+        CharacterEffects.modifyAbility(
+          Spells.RayOfEnfeeblement,
+          Attributes.modifier(
+            Patches.patch<AbilityPatchProps>({
+              actions: Patches.concatenate([
+                Actions.action({
+                  name: 'Ray of Enfeeblement without a Spell Slot',
+                  description:
+                    'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
+                  class: 'Action',
+                  costs: [
+                    {
+                      cost: 1,
+                      resource: ActionEconomy.Actions,
+                    },
+                    {
+                      cost: 1,
+                      resource: ChthonicLevel5Spell,
+                    },
+                  ],
+                }),
+              ]),
+            })
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -1877,64 +1887,66 @@ export const Infernal = Traits.defineTrait('species/tiefling/infernal', {
   effects: [
     CharacterEffects.descriptive('You have Resistance to **Fire** damage.'),
     CharacterEffects.gainAbility(Spells.FireBolt),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainAbility(Spells.HellishRebuke),
-      CharacterEffects.gainResourcePool(InfernalLevel3Spell),
-      CharacterEffects.modifyAbility(
-        Spells.HellishRebuke,
-        Attributes.modifier(
-          Patches.patch<AbilityPatchProps>({
-            actions: Patches.concatenate([
-              Actions.action({
-                name: 'Hellish Rebuke without a Spell Slot',
-                description:
-                  'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
-                class: 'Reaction',
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.Reactions,
-                  },
-                  {
-                    cost: 1,
-                    resource: InfernalLevel3Spell,
-                  },
-                ],
-              }),
-            ]),
-          })
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainAbility(Spells.Darkness),
-      CharacterEffects.gainResourcePool(InfernalLevel5Spell),
-      CharacterEffects.modifyAbility(
-        Spells.Darkness,
-        Attributes.modifier(
-          Patches.patch<AbilityPatchProps>({
-            actions: Patches.concatenate([
-              Actions.action({
-                name: 'Darkness without a Spell Slot',
-                description:
-                  'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
-                class: 'Action',
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.Actions,
-                  },
-                  {
-                    cost: 1,
-                    resource: InfernalLevel5Spell,
-                  },
-                ],
-              }),
-            ]),
-          })
-        )
-      ),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      3: [
+        CharacterEffects.gainAbility(Spells.HellishRebuke),
+        CharacterEffects.gainResourcePool(InfernalLevel3Spell),
+        CharacterEffects.modifyAbility(
+          Spells.HellishRebuke,
+          Attributes.modifier(
+            Patches.patch<AbilityPatchProps>({
+              actions: Patches.concatenate([
+                Actions.action({
+                  name: 'Hellish Rebuke without a Spell Slot',
+                  description:
+                    'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
+                  class: 'Reaction',
+                  costs: [
+                    {
+                      cost: 1,
+                      resource: ActionEconomy.Reactions,
+                    },
+                    {
+                      cost: 1,
+                      resource: InfernalLevel3Spell,
+                    },
+                  ],
+                }),
+              ]),
+            })
+          )
+        ),
+      ],
+      5: [
+        CharacterEffects.gainAbility(Spells.Darkness),
+        CharacterEffects.gainResourcePool(InfernalLevel5Spell),
+        CharacterEffects.modifyAbility(
+          Spells.Darkness,
+          Attributes.modifier(
+            Patches.patch<AbilityPatchProps>({
+              actions: Patches.concatenate([
+                Actions.action({
+                  name: 'Darkness without a Spell Slot',
+                  description:
+                    'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
+                  class: 'Action',
+                  costs: [
+                    {
+                      cost: 1,
+                      resource: ActionEconomy.Actions,
+                    },
+                    {
+                      cost: 1,
+                      resource: InfernalLevel5Spell,
+                    },
+                  ],
+                }),
+              ]),
+            })
+          )
+        ),
+      ],
+    }),
   ],
 })
 

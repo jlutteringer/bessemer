@@ -1,6 +1,5 @@
 import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
-import { Expressions } from '@bessemer/cornerstone/expression'
 import {
   AiuvarinFeat,
   Ancestry,
@@ -128,8 +127,10 @@ export const Dwarf = Traits.defineTrait('ancestry/dwarf', {
     CharacterEffects.gainTrait(Darkvision),
     CharacterEffects.gainCharacterOption(SelectDwarfHeritage),
     CharacterEffects.gainCharacterOption(SelectDwarfFeat1),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [CharacterEffects.gainCharacterOption(SelectDwarfFeat5)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [CharacterEffects.gainCharacterOption(SelectDwarfFeat9)]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      5: [CharacterEffects.gainCharacterOption(SelectDwarfFeat5)],
+      9: [CharacterEffects.gainCharacterOption(SelectDwarfFeat9)],
+    }),
   ],
 })
 

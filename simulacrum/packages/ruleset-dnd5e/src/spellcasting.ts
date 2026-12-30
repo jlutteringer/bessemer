@@ -1,5 +1,5 @@
 import { CharacterEffects, CharacterValues, ResourcePools, Traits } from '@simulacrum/ruleset'
-import { Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
+import { NumericExpressions } from '@bessemer/cornerstone/expression'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { PlayerCharacteristics } from '@simulacrum/ruleset-dnd5e/characteristic'
 
@@ -148,15 +148,17 @@ export const FullCasterSlots = Traits.defineTrait('spellcasting/full-caster-slot
   description:
     "You expend a spell slot of a spell's level or higher to cast it, and regain all expended slots when you finish a Long Rest. Your slots depend on your combined levels in every class that gives you Spellcasting.",
   effects: [
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 1), [CharacterEffects.gainResourcePool(SpellSlots1)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [CharacterEffects.gainResourcePool(SpellSlots2)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [CharacterEffects.gainResourcePool(SpellSlots3)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [CharacterEffects.gainResourcePool(SpellSlots4)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [CharacterEffects.gainResourcePool(SpellSlots5)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 11), [CharacterEffects.gainResourcePool(SpellSlots6)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 13), [CharacterEffects.gainResourcePool(SpellSlots7)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 15), [CharacterEffects.gainResourcePool(SpellSlots8)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 17), [CharacterEffects.gainResourcePool(SpellSlots9)]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      1: [CharacterEffects.gainResourcePool(SpellSlots1)],
+      3: [CharacterEffects.gainResourcePool(SpellSlots2)],
+      5: [CharacterEffects.gainResourcePool(SpellSlots3)],
+      7: [CharacterEffects.gainResourcePool(SpellSlots4)],
+      9: [CharacterEffects.gainResourcePool(SpellSlots5)],
+      11: [CharacterEffects.gainResourcePool(SpellSlots6)],
+      13: [CharacterEffects.gainResourcePool(SpellSlots7)],
+      15: [CharacterEffects.gainResourcePool(SpellSlots8)],
+      17: [CharacterEffects.gainResourcePool(SpellSlots9)],
+    }),
   ],
 })
 
@@ -166,11 +168,13 @@ export const HalfCasterSlots = Traits.defineTrait('spellcasting/half-caster-slot
   description:
     "You expend a spell slot of a spell's level or higher to cast it, and regain all expended slots when you finish a Long Rest. Your slots depend on your combined levels in every class that gives you Spellcasting.",
   effects: [
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 1), [CharacterEffects.gainResourcePool(SpellSlots1)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [CharacterEffects.gainResourcePool(SpellSlots2)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [CharacterEffects.gainResourcePool(SpellSlots3)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 13), [CharacterEffects.gainResourcePool(SpellSlots4)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 17), [CharacterEffects.gainResourcePool(SpellSlots5)]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      1: [CharacterEffects.gainResourcePool(SpellSlots1)],
+      5: [CharacterEffects.gainResourcePool(SpellSlots2)],
+      9: [CharacterEffects.gainResourcePool(SpellSlots3)],
+      13: [CharacterEffects.gainResourcePool(SpellSlots4)],
+      17: [CharacterEffects.gainResourcePool(SpellSlots5)],
+    }),
   ],
 })
 
@@ -180,10 +184,12 @@ export const ThirdCasterSlots = Traits.defineTrait('spellcasting/third-caster-sl
   description:
     "You expend a spell slot of a spell's level or higher to cast it, and regain all expended slots when you finish a Long Rest. Your slots depend on your combined levels in every class that gives you Spellcasting.",
   effects: [
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [CharacterEffects.gainResourcePool(SpellSlots1)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [CharacterEffects.gainResourcePool(SpellSlots2)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 13), [CharacterEffects.gainResourcePool(SpellSlots3)]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 19), [CharacterEffects.gainResourcePool(SpellSlots4)]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      3: [CharacterEffects.gainResourcePool(SpellSlots1)],
+      7: [CharacterEffects.gainResourcePool(SpellSlots2)],
+      13: [CharacterEffects.gainResourcePool(SpellSlots3)],
+      19: [CharacterEffects.gainResourcePool(SpellSlots4)],
+    }),
   ],
 })
 

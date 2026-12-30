@@ -1,7 +1,6 @@
 import { Abilities, Attributes, CharacterOptions, CharacterValues, CharacterEffects, Traits, Actions } from '@simulacrum/ruleset'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { Patches } from '@bessemer/cornerstone'
-import { Expressions } from '@bessemer/cornerstone/expression'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import {
   Arcane,
@@ -111,42 +110,29 @@ export const WizardSpellcasting = Traits.defineTrait('wizard/wizard-spellcasting
     CharacterEffects.gainLoadoutSlot(SpellRank1Loadout, { count: 2 }),
     CharacterEffects.gainCharacterOption(SelectSpellbookCantrip, { count: 10 }),
     CharacterEffects.gainCharacterOption(SelectSpellbookRank1, { count: 5 }),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 2), [
-      CharacterEffects.gainLoadoutSlot(SpellRank1Loadout),
-      CharacterEffects.gainCharacterOption(SelectSpellbookRank1, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainLoadoutSlot(SpellRank2Loadout, { count: 2 }),
-      CharacterEffects.gainCharacterOption(SelectSpellbookRank2OrLower, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 4), [
-      CharacterEffects.gainLoadoutSlot(SpellRank2Loadout),
-      CharacterEffects.gainCharacterOption(SelectSpellbookRank2OrLower, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainLoadoutSlot(SpellRank3Loadout, { count: 2 }),
-      CharacterEffects.gainCharacterOption(SelectSpellbookRank3OrLower, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 6), [
-      CharacterEffects.gainLoadoutSlot(SpellRank3Loadout),
-      CharacterEffects.gainCharacterOption(SelectSpellbookRank3OrLower, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [
-      CharacterEffects.gainLoadoutSlot(SpellRank4Loadout, { count: 2 }),
-      CharacterEffects.gainCharacterOption(SelectSpellbookRank4OrLower, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 8), [
-      CharacterEffects.gainLoadoutSlot(SpellRank4Loadout),
-      CharacterEffects.gainCharacterOption(SelectSpellbookRank4OrLower, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [
-      CharacterEffects.gainLoadoutSlot(SpellRank5Loadout, { count: 2 }),
-      CharacterEffects.gainCharacterOption(SelectSpellbookRank5OrLower, { count: 2 }),
-    ]),
-    CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 10), [
-      CharacterEffects.gainLoadoutSlot(SpellRank5Loadout),
-      CharacterEffects.gainCharacterOption(SelectSpellbookRank5OrLower, { count: 2 }),
-    ]),
+    CharacterEffects.progression(CharacterValues.Level, {
+      2: [CharacterEffects.gainLoadoutSlot(SpellRank1Loadout), CharacterEffects.gainCharacterOption(SelectSpellbookRank1, { count: 2 })],
+      3: [
+        CharacterEffects.gainLoadoutSlot(SpellRank2Loadout, { count: 2 }),
+        CharacterEffects.gainCharacterOption(SelectSpellbookRank2OrLower, { count: 2 }),
+      ],
+      4: [CharacterEffects.gainLoadoutSlot(SpellRank2Loadout), CharacterEffects.gainCharacterOption(SelectSpellbookRank2OrLower, { count: 2 })],
+      5: [
+        CharacterEffects.gainLoadoutSlot(SpellRank3Loadout, { count: 2 }),
+        CharacterEffects.gainCharacterOption(SelectSpellbookRank3OrLower, { count: 2 }),
+      ],
+      6: [CharacterEffects.gainLoadoutSlot(SpellRank3Loadout), CharacterEffects.gainCharacterOption(SelectSpellbookRank3OrLower, { count: 2 })],
+      7: [
+        CharacterEffects.gainLoadoutSlot(SpellRank4Loadout, { count: 2 }),
+        CharacterEffects.gainCharacterOption(SelectSpellbookRank4OrLower, { count: 2 }),
+      ],
+      8: [CharacterEffects.gainLoadoutSlot(SpellRank4Loadout), CharacterEffects.gainCharacterOption(SelectSpellbookRank4OrLower, { count: 2 })],
+      9: [
+        CharacterEffects.gainLoadoutSlot(SpellRank5Loadout, { count: 2 }),
+        CharacterEffects.gainCharacterOption(SelectSpellbookRank5OrLower, { count: 2 }),
+      ],
+      10: [CharacterEffects.gainLoadoutSlot(SpellRank5Loadout), CharacterEffects.gainCharacterOption(SelectSpellbookRank5OrLower, { count: 2 })],
+    }),
   ],
 })
 

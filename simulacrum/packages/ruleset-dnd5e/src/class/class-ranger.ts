@@ -157,7 +157,7 @@ export const FavoredEnemy = Abilities.defineAbility('ranger/favored-enemy', {
 export const FavoredEnemyFeature = Traits.defineTrait('ranger/favored-enemy', {
   name: 'Favored Enemy',
   description: "You always have **Hunter's Mark** prepared, and can cast it a number of times without a spell slot.",
-  effects: [CharacterEffects.gainAbility(Spells.HuntersMark, null), CharacterEffects.gainAbility(FavoredEnemy)],
+  effects: [CharacterEffects.gainAbility(Spells.HuntersMark), CharacterEffects.gainAbility(FavoredEnemy)],
 })
 
 export const WeaponMastery = Traits.defineTrait('ranger/weapon-mastery', {
@@ -1030,11 +1030,13 @@ export const FeyWandererSpells = Traits.defineTrait('ranger/fey-wanderer-spells'
   description:
     'You always have these spells prepared: Charm Person, then Misty Step (Ranger level 5), Summon Fey (level 9), Dimension Door (level 13), and Mislead (level 17).\n\nYou also have a fey blessing. Choose it or roll a d6: illusory butterflies flutter around you while you take a Short or Long Rest (1), flowers bloom from your hair each dawn (2), you faintly smell of a comforting herb or spice (3), your shadow dances while no one looks directly at it (4), horns or antlers sprout from your head (5), or your skin and hair change color each dawn (6).',
   effects: [
-    CharacterEffects.gainAbility(Spells.CharmPerson, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [CharacterEffects.gainAbility(Spells.MistyStep, null)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [CharacterEffects.gainAbility(Spells.SummonFey, null)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level13), [CharacterEffects.gainAbility(Spells.DimensionDoor, null)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level17), [CharacterEffects.gainAbility(Spells.Mislead, null)]),
+    CharacterEffects.gainAbility(Spells.CharmPerson),
+    CharacterEffects.progression(RangerLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.MistyStep)],
+      9: [CharacterEffects.gainAbility(Spells.SummonFey)],
+      13: [CharacterEffects.gainAbility(Spells.DimensionDoor)],
+      17: [CharacterEffects.gainAbility(Spells.Mislead)],
+    }),
   ],
 })
 
@@ -1264,11 +1266,13 @@ export const GloomStalkerSpells = Traits.defineTrait('ranger/gloom-stalker-spell
   description:
     'You always have these spells prepared: Disguise Self, then Rope Trick (Ranger level 5), Fear (level 9), Greater Invisibility (level 13), and Seeming (level 17).',
   effects: [
-    CharacterEffects.gainAbility(Spells.DisguiseSelf, null),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [CharacterEffects.gainAbility(Spells.RopeTrick, null)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [CharacterEffects.gainAbility(Spells.Fear, null)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level13), [CharacterEffects.gainAbility(Spells.GreaterInvisibility, null)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level17), [CharacterEffects.gainAbility(Spells.Seeming, null)]),
+    CharacterEffects.gainAbility(Spells.DisguiseSelf),
+    CharacterEffects.progression(RangerLevel.variable, {
+      5: [CharacterEffects.gainAbility(Spells.RopeTrick)],
+      9: [CharacterEffects.gainAbility(Spells.Fear)],
+      13: [CharacterEffects.gainAbility(Spells.GreaterInvisibility)],
+      17: [CharacterEffects.gainAbility(Spells.Seeming)],
+    }),
   ],
 })
 
@@ -1406,8 +1410,10 @@ export const GloomStalker = Traits.defineTrait('ranger/gloom-stalker', {
   effects: [
     CharacterEffects.gainTrait(DreadAmbusher),
     CharacterEffects.gainTrait(GloomStalkerSpells),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [CharacterEffects.gainTrait(IronMind)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level11), [CharacterEffects.gainTrait(StalkersFlurry)]),
+    CharacterEffects.progression(RangerLevel.variable, {
+      7: [CharacterEffects.gainTrait(IronMind)],
+      11: [CharacterEffects.gainTrait(StalkersFlurry)],
+    }),
   ],
 })
 
@@ -1474,7 +1480,7 @@ export const Hunter = Traits.defineTrait('ranger/hunter', {
   tags: [RangerSubclass],
   effects: [
     CharacterEffects.gainTrait(HuntersPrey),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [CharacterEffects.gainTrait(DefensiveTactics)]),
+    CharacterEffects.progression(RangerLevel.variable, { 7: [CharacterEffects.gainTrait(DefensiveTactics)] }),
   ],
 })
 

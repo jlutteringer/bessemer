@@ -269,7 +269,7 @@ export const Level1 = Traits.defineTrait('artificer/level-1', {
     CharacterEffects.gainAbility(Spells.PurifyFoodAndDrink, ArtificerSpellLoadout),
     CharacterEffects.gainAbility(Spells.Sanctuary, ArtificerSpellLoadout),
     CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, { count: 2 }),
-    CharacterEffects.gainAbility(Spells.Mending, null),
+    CharacterEffects.gainAbility(Spells.Mending),
   ],
 })
 
@@ -794,26 +794,13 @@ export const AlchemistSpells = Traits.defineTrait('artificer/alchemist-spells', 
   description:
     "You always have these spells prepared.\n\n**Artificer level 3:** Healing Word, Ray of Sickness\n\n**Artificer level 5:** Flaming Sphere, Melf's Acid Arrow\n\n**Artificer level 9:** Gaseous Form, Mass Healing Word\n\n**Artificer level 13:** Death Ward, Vitriolic Sphere\n\n**Artificer level 17:** Cloudkill, Raise Dead",
   effects: [
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level3), [
-      CharacterEffects.gainAbility(Spells.HealingWord, null),
-      CharacterEffects.gainAbility(Spells.RayOfSickness, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.gainAbility(Spells.FlamingSphere, null),
-      CharacterEffects.gainAbility(Spells.MelfsAcidArrow, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.gainAbility(Spells.GaseousForm, null),
-      CharacterEffects.gainAbility(Spells.MassHealingWord, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level13), [
-      CharacterEffects.gainAbility(Spells.DeathWard, null),
-      CharacterEffects.gainAbility(Spells.VitriolicSphere, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level17), [
-      CharacterEffects.gainAbility(Spells.Cloudkill, null),
-      CharacterEffects.gainAbility(Spells.RaiseDead, null),
-    ]),
+    CharacterEffects.progression(ArtificerLevel.variable, {
+      3: [CharacterEffects.gainAbility(Spells.HealingWord), CharacterEffects.gainAbility(Spells.RayOfSickness)],
+      5: [CharacterEffects.gainAbility(Spells.FlamingSphere), CharacterEffects.gainAbility(Spells.MelfsAcidArrow)],
+      9: [CharacterEffects.gainAbility(Spells.GaseousForm), CharacterEffects.gainAbility(Spells.MassHealingWord)],
+      13: [CharacterEffects.gainAbility(Spells.DeathWard), CharacterEffects.gainAbility(Spells.VitriolicSphere)],
+      17: [CharacterEffects.gainAbility(Spells.Cloudkill), CharacterEffects.gainAbility(Spells.RaiseDead)],
+    }),
   ],
 })
 
@@ -923,200 +910,202 @@ export const Alchemist = Traits.defineTrait('artificer/alchemist', {
     CharacterEffects.gainTrait(AlchemistToolsOfTheTrade),
     CharacterEffects.gainTrait(AlchemistSpells),
     CharacterEffects.gainAbility(ExperimentalElixir),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.modifyAbility(
-        ExperimentalElixir,
-        Attributes.modifier(
-          Patches.patch<AbilityPatchProps>({
-            actions: Patches.set([
-              Actions.action({
-                name: 'Produce Elixirs',
-                description:
-                  "Holding Alchemist's Supplies, you produce as many elixirs as you have uses of this feature, and roll **1d6** for the effect of each. An elixir and its vial vanish when it is drunk or poured out, or when you finish your next Long Rest.",
-                class: ActionClass.Activity,
-                annotation: 'Long Rest',
-              }),
-              Actions.action({
-                name: 'Produce an Additional Elixir',
-                description:
-                  "Holding Alchemist's Supplies, you expend a spell slot to produce another elixir, choosing its effect instead of rolling.",
-                class: ActionClass.Action,
-                costs: [action],
-              }),
-              Actions.action({
-                name: 'Drink or Administer an Elixir',
-                description:
-                  'Any creature that has the elixir can do this. The effect is the one the elixir was made with, by its number on the d6; on a 6, you choose it from the others when you produce the elixir.',
-                class: ActionClass.Action,
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.BonusActions,
-                  },
-                  {
-                    cost: 1,
-                  },
-                ],
-                effects: [
-                  Actions.select({
-                    range: 5,
-                    targets: AnyCreature,
-                    effects: [
-                      Actions.choose([
-                        {
-                          label: '1: Healing',
-                          effects: [
-                            Actions.gainResource(
-                              HitPointResourcePool,
-                              NumericExpressions.sum([RandomExpressions.dice(3, 8), IntelligenceModifier.variable])
-                            ),
-                          ],
-                        },
-                        {
-                          label: '2: Swiftness',
-                          effects: [
-                            Actions.condition('Elixir of Swiftness', {
-                              duration: ActionDurations.hours(1),
-                              effects: [Actions.bonus(MovementSpeed, 15)],
-                            }),
-                          ],
-                        },
-                        {
-                          label: '3: Resilience',
-                          effects: [
-                            Actions.condition('Elixir of Resilience', {
-                              duration: ActionDurations.hours(1),
-                              effects: [Actions.bonus(ArmorClass, 1)],
-                            }),
-                          ],
-                        },
-                        {
-                          label: '4: Boldness',
-                          effects: [
-                            Actions.condition('Elixir of Boldness', {
-                              duration: ActionDurations.minutes(10),
-                              effects: [
-                                CharacterEffects.descriptive('It can roll 1d4 and add the number to every attack roll and saving throw it makes.'),
-                              ],
-                            }),
-                          ],
-                        },
-                        {
-                          label: '5: Flight',
-                          effects: [
-                            Actions.condition('Elixir of Flight', {
-                              duration: ActionDurations.minutes(10),
-                              effects: [CharacterEffects.descriptive('It has a Fly Speed of 20 feet.')],
-                            }),
-                          ],
-                        },
-                      ]),
-                    ],
-                  }),
-                ],
-              }),
-            ]),
-          })
-        )
-      ),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level15), [
-      CharacterEffects.modifyAbility(
-        ExperimentalElixir,
-        Attributes.modifier(
-          Patches.patch<AbilityPatchProps>({
-            actions: Patches.set([
-              Actions.action({
-                name: 'Produce Elixirs',
-                description:
-                  "Holding Alchemist's Supplies, you produce as many elixirs as you have uses of this feature, and roll **1d6** for the effect of each. An elixir and its vial vanish when it is drunk or poured out, or when you finish your next Long Rest.",
-                class: ActionClass.Activity,
-                annotation: 'Long Rest',
-              }),
-              Actions.action({
-                name: 'Produce an Additional Elixir',
-                description:
-                  "Holding Alchemist's Supplies, you expend a spell slot to produce another elixir, choosing its effect instead of rolling.",
-                class: ActionClass.Action,
-                costs: [action],
-              }),
-              Actions.action({
-                name: 'Drink or Administer an Elixir',
-                description:
-                  'Any creature that has the elixir can do this. The effect is the one the elixir was made with, by its number on the d6; on a 6, you choose it from the others when you produce the elixir.',
-                class: ActionClass.Action,
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.BonusActions,
-                  },
-                  {
-                    cost: 1,
-                  },
-                ],
-                effects: [
-                  Actions.select({
-                    range: 5,
-                    targets: AnyCreature,
-                    effects: [
-                      Actions.choose([
-                        {
-                          label: '1: Healing',
-                          effects: [
-                            Actions.gainResource(
-                              HitPointResourcePool,
-                              NumericExpressions.sum([RandomExpressions.dice(4, 8), IntelligenceModifier.variable])
-                            ),
-                          ],
-                        },
-                        {
-                          label: '2: Swiftness',
-                          effects: [
-                            Actions.condition('Elixir of Swiftness', {
-                              duration: ActionDurations.hours(1),
-                              effects: [Actions.bonus(MovementSpeed, 20)],
-                            }),
-                          ],
-                        },
-                        {
-                          label: '3: Resilience',
-                          effects: [
-                            Actions.condition('Elixir of Resilience', {
-                              duration: ActionDurations.hours(8),
-                              effects: [Actions.bonus(ArmorClass, 1)],
-                            }),
-                          ],
-                        },
-                        {
-                          label: '4: Boldness',
-                          effects: [
-                            Actions.condition('Elixir of Boldness', {
-                              duration: ActionDurations.hours(1),
-                              effects: [
-                                CharacterEffects.descriptive('It can roll 1d4 and add the number to every attack roll and saving throw it makes.'),
-                              ],
-                            }),
-                          ],
-                        },
-                        {
-                          label: '5: Flight',
-                          effects: [
-                            Actions.condition('Elixir of Flight', {
-                              duration: ActionDurations.minutes(10),
-                              effects: [CharacterEffects.descriptive('It has a Fly Speed of 30 feet.')],
-                            }),
-                          ],
-                        },
-                      ]),
-                    ],
-                  }),
-                ],
-              }),
-            ]),
-          })
-        )
-      ),
-    ]),
+    CharacterEffects.progression(ArtificerLevel.variable, {
+      9: [
+        CharacterEffects.modifyAbility(
+          ExperimentalElixir,
+          Attributes.modifier(
+            Patches.patch<AbilityPatchProps>({
+              actions: Patches.set([
+                Actions.action({
+                  name: 'Produce Elixirs',
+                  description:
+                    "Holding Alchemist's Supplies, you produce as many elixirs as you have uses of this feature, and roll **1d6** for the effect of each. An elixir and its vial vanish when it is drunk or poured out, or when you finish your next Long Rest.",
+                  class: ActionClass.Activity,
+                  annotation: 'Long Rest',
+                }),
+                Actions.action({
+                  name: 'Produce an Additional Elixir',
+                  description:
+                    "Holding Alchemist's Supplies, you expend a spell slot to produce another elixir, choosing its effect instead of rolling.",
+                  class: ActionClass.Action,
+                  costs: [action],
+                }),
+                Actions.action({
+                  name: 'Drink or Administer an Elixir',
+                  description:
+                    'Any creature that has the elixir can do this. The effect is the one the elixir was made with, by its number on the d6; on a 6, you choose it from the others when you produce the elixir.',
+                  class: ActionClass.Action,
+                  costs: [
+                    {
+                      cost: 1,
+                      resource: ActionEconomy.BonusActions,
+                    },
+                    {
+                      cost: 1,
+                    },
+                  ],
+                  effects: [
+                    Actions.select({
+                      range: 5,
+                      targets: AnyCreature,
+                      effects: [
+                        Actions.choose([
+                          {
+                            label: '1: Healing',
+                            effects: [
+                              Actions.gainResource(
+                                HitPointResourcePool,
+                                NumericExpressions.sum([RandomExpressions.dice(3, 8), IntelligenceModifier.variable])
+                              ),
+                            ],
+                          },
+                          {
+                            label: '2: Swiftness',
+                            effects: [
+                              Actions.condition('Elixir of Swiftness', {
+                                duration: ActionDurations.hours(1),
+                                effects: [Actions.bonus(MovementSpeed, 15)],
+                              }),
+                            ],
+                          },
+                          {
+                            label: '3: Resilience',
+                            effects: [
+                              Actions.condition('Elixir of Resilience', {
+                                duration: ActionDurations.hours(1),
+                                effects: [Actions.bonus(ArmorClass, 1)],
+                              }),
+                            ],
+                          },
+                          {
+                            label: '4: Boldness',
+                            effects: [
+                              Actions.condition('Elixir of Boldness', {
+                                duration: ActionDurations.minutes(10),
+                                effects: [
+                                  CharacterEffects.descriptive('It can roll 1d4 and add the number to every attack roll and saving throw it makes.'),
+                                ],
+                              }),
+                            ],
+                          },
+                          {
+                            label: '5: Flight',
+                            effects: [
+                              Actions.condition('Elixir of Flight', {
+                                duration: ActionDurations.minutes(10),
+                                effects: [CharacterEffects.descriptive('It has a Fly Speed of 20 feet.')],
+                              }),
+                            ],
+                          },
+                        ]),
+                      ],
+                    }),
+                  ],
+                }),
+              ]),
+            })
+          )
+        ),
+      ],
+      15: [
+        CharacterEffects.modifyAbility(
+          ExperimentalElixir,
+          Attributes.modifier(
+            Patches.patch<AbilityPatchProps>({
+              actions: Patches.set([
+                Actions.action({
+                  name: 'Produce Elixirs',
+                  description:
+                    "Holding Alchemist's Supplies, you produce as many elixirs as you have uses of this feature, and roll **1d6** for the effect of each. An elixir and its vial vanish when it is drunk or poured out, or when you finish your next Long Rest.",
+                  class: ActionClass.Activity,
+                  annotation: 'Long Rest',
+                }),
+                Actions.action({
+                  name: 'Produce an Additional Elixir',
+                  description:
+                    "Holding Alchemist's Supplies, you expend a spell slot to produce another elixir, choosing its effect instead of rolling.",
+                  class: ActionClass.Action,
+                  costs: [action],
+                }),
+                Actions.action({
+                  name: 'Drink or Administer an Elixir',
+                  description:
+                    'Any creature that has the elixir can do this. The effect is the one the elixir was made with, by its number on the d6; on a 6, you choose it from the others when you produce the elixir.',
+                  class: ActionClass.Action,
+                  costs: [
+                    {
+                      cost: 1,
+                      resource: ActionEconomy.BonusActions,
+                    },
+                    {
+                      cost: 1,
+                    },
+                  ],
+                  effects: [
+                    Actions.select({
+                      range: 5,
+                      targets: AnyCreature,
+                      effects: [
+                        Actions.choose([
+                          {
+                            label: '1: Healing',
+                            effects: [
+                              Actions.gainResource(
+                                HitPointResourcePool,
+                                NumericExpressions.sum([RandomExpressions.dice(4, 8), IntelligenceModifier.variable])
+                              ),
+                            ],
+                          },
+                          {
+                            label: '2: Swiftness',
+                            effects: [
+                              Actions.condition('Elixir of Swiftness', {
+                                duration: ActionDurations.hours(1),
+                                effects: [Actions.bonus(MovementSpeed, 20)],
+                              }),
+                            ],
+                          },
+                          {
+                            label: '3: Resilience',
+                            effects: [
+                              Actions.condition('Elixir of Resilience', {
+                                duration: ActionDurations.hours(8),
+                                effects: [Actions.bonus(ArmorClass, 1)],
+                              }),
+                            ],
+                          },
+                          {
+                            label: '4: Boldness',
+                            effects: [
+                              Actions.condition('Elixir of Boldness', {
+                                duration: ActionDurations.hours(1),
+                                effects: [
+                                  CharacterEffects.descriptive('It can roll 1d4 and add the number to every attack roll and saving throw it makes.'),
+                                ],
+                              }),
+                            ],
+                          },
+                          {
+                            label: '5: Flight',
+                            effects: [
+                              Actions.condition('Elixir of Flight', {
+                                duration: ActionDurations.minutes(10),
+                                effects: [CharacterEffects.descriptive('It has a Fly Speed of 30 feet.')],
+                              }),
+                            ],
+                          },
+                        ]),
+                      ],
+                    }),
+                  ],
+                }),
+              ]),
+            })
+          )
+        ),
+      ],
+    }),
   ],
 })
 
@@ -1222,26 +1211,13 @@ export const ArmorerSpells = Traits.defineTrait('artificer/armorer-spells', {
   description:
     'You always have these spells prepared.\n\n**Artificer level 3:** Magic Missile, Thunderwave\n\n**Artificer level 5:** Mirror Image, Shatter\n\n**Artificer level 9:** Hypnotic Pattern, Lightning Bolt\n\n**Artificer level 13:** Fire Shield, Greater Invisibility\n\n**Artificer level 17:** Passwall, Wall of Force',
   effects: [
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level3), [
-      CharacterEffects.gainAbility(Spells.MagicMissile, null),
-      CharacterEffects.gainAbility(Spells.Thunderwave, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.gainAbility(Spells.MirrorImage, null),
-      CharacterEffects.gainAbility(Spells.Shatter, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.gainAbility(Spells.HypnoticPattern, null),
-      CharacterEffects.gainAbility(Spells.LightningBolt, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level13), [
-      CharacterEffects.gainAbility(Spells.FireShield, null),
-      CharacterEffects.gainAbility(Spells.GreaterInvisibility, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level17), [
-      CharacterEffects.gainAbility(Spells.Passwall, null),
-      CharacterEffects.gainAbility(Spells.WallOfForce, null),
-    ]),
+    CharacterEffects.progression(ArtificerLevel.variable, {
+      3: [CharacterEffects.gainAbility(Spells.MagicMissile), CharacterEffects.gainAbility(Spells.Thunderwave)],
+      5: [CharacterEffects.gainAbility(Spells.MirrorImage), CharacterEffects.gainAbility(Spells.Shatter)],
+      9: [CharacterEffects.gainAbility(Spells.HypnoticPattern), CharacterEffects.gainAbility(Spells.LightningBolt)],
+      13: [CharacterEffects.gainAbility(Spells.FireShield), CharacterEffects.gainAbility(Spells.GreaterInvisibility)],
+      17: [CharacterEffects.gainAbility(Spells.Passwall), CharacterEffects.gainAbility(Spells.WallOfForce)],
+    }),
   ],
 })
 
@@ -1725,8 +1701,10 @@ export const Armorer = Traits.defineTrait('artificer/armorer', {
         condition: LacksArmorStrength,
       })
     ),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [CharacterEffects.gainTrait(ImprovedArmorer)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level15), [CharacterEffects.gainTrait(PerfectedArmor)]),
+    CharacterEffects.progression(ArtificerLevel.variable, {
+      9: [CharacterEffects.gainTrait(ImprovedArmorer)],
+      15: [CharacterEffects.gainTrait(PerfectedArmor)],
+    }),
   ],
 })
 
@@ -1838,26 +1816,13 @@ export const ArtilleristSpells = Traits.defineTrait('artificer/artillerist-spell
   description:
     'You always have these spells prepared.\n\n**Artificer level 3:** Shield, Thunderwave\n\n**Artificer level 5:** Scorching Ray, Shatter\n\n**Artificer level 9:** Fireball, Wind Wall\n\n**Artificer level 13:** Ice Storm, Wall of Fire\n\n**Artificer level 17:** Cone of Cold, Wall of Force',
   effects: [
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level3), [
-      CharacterEffects.gainAbility(Spells.Shield, null),
-      CharacterEffects.gainAbility(Spells.Thunderwave, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.gainAbility(Spells.ScorchingRay, null),
-      CharacterEffects.gainAbility(Spells.Shatter, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.gainAbility(Spells.Fireball, null),
-      CharacterEffects.gainAbility(Spells.WindWall, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level13), [
-      CharacterEffects.gainAbility(Spells.IceStorm, null),
-      CharacterEffects.gainAbility(Spells.WallOfFire, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level17), [
-      CharacterEffects.gainAbility(Spells.ConeOfCold, null),
-      CharacterEffects.gainAbility(Spells.WallOfForce, null),
-    ]),
+    CharacterEffects.progression(ArtificerLevel.variable, {
+      3: [CharacterEffects.gainAbility(Spells.Shield), CharacterEffects.gainAbility(Spells.Thunderwave)],
+      5: [CharacterEffects.gainAbility(Spells.ScorchingRay), CharacterEffects.gainAbility(Spells.Shatter)],
+      9: [CharacterEffects.gainAbility(Spells.Fireball), CharacterEffects.gainAbility(Spells.WindWall)],
+      13: [CharacterEffects.gainAbility(Spells.IceStorm), CharacterEffects.gainAbility(Spells.WallOfFire)],
+      17: [CharacterEffects.gainAbility(Spells.ConeOfCold), CharacterEffects.gainAbility(Spells.WallOfForce)],
+    }),
   ],
 })
 
@@ -2183,7 +2148,7 @@ export const Artillerist = Traits.defineTrait('artificer/artillerist', {
     CharacterEffects.gainTrait(ArtilleristToolsOfTheTrade),
     CharacterEffects.gainTrait(ArtilleristSpells),
     CharacterEffects.gainAbility(EldritchCannon),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [CharacterEffects.gainTrait(ExplosiveCannon)]),
+    CharacterEffects.progression(ArtificerLevel.variable, { 9: [CharacterEffects.gainTrait(ExplosiveCannon)] }),
   ],
 })
 
@@ -2234,26 +2199,13 @@ export const BattleSmithSpells = Traits.defineTrait('artificer/battle-smith-spel
   description:
     'You always have these spells prepared.\n\n**Artificer level 3:** Heroism, Shield\n\n**Artificer level 5:** Shining Smite, Warding Bond\n\n**Artificer level 9:** Aura of Vitality, Conjure Barrage\n\n**Artificer level 13:** Aura of Purity, Fire Shield\n\n**Artificer level 17:** Banishing Smite, Mass Cure Wounds',
   effects: [
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level3), [
-      CharacterEffects.gainAbility(Spells.Heroism, null),
-      CharacterEffects.gainAbility(Spells.Shield, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.gainAbility(Spells.ShiningSmite, null),
-      CharacterEffects.gainAbility(Spells.WardingBond, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.gainAbility(Spells.AuraOfVitality, null),
-      CharacterEffects.gainAbility(Spells.ConjureBarrage, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level13), [
-      CharacterEffects.gainAbility(Spells.AuraOfPurity, null),
-      CharacterEffects.gainAbility(Spells.FireShield, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level17), [
-      CharacterEffects.gainAbility(Spells.BanishingSmite, null),
-      CharacterEffects.gainAbility(Spells.MassCureWounds, null),
-    ]),
+    CharacterEffects.progression(ArtificerLevel.variable, {
+      3: [CharacterEffects.gainAbility(Spells.Heroism), CharacterEffects.gainAbility(Spells.Shield)],
+      5: [CharacterEffects.gainAbility(Spells.ShiningSmite), CharacterEffects.gainAbility(Spells.WardingBond)],
+      9: [CharacterEffects.gainAbility(Spells.AuraOfVitality), CharacterEffects.gainAbility(Spells.ConjureBarrage)],
+      13: [CharacterEffects.gainAbility(Spells.AuraOfPurity), CharacterEffects.gainAbility(Spells.FireShield)],
+      17: [CharacterEffects.gainAbility(Spells.BanishingSmite), CharacterEffects.gainAbility(Spells.MassCureWounds)],
+    }),
   ],
 })
 
@@ -2614,8 +2566,10 @@ export const BattleSmith = Traits.defineTrait('artificer/battle-smith', {
     CharacterEffects.gainTrait(BattleSmithSpells),
     CharacterEffects.gainTrait(BattleReady),
     CharacterEffects.gainAbility(SteelDefender),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [CharacterEffects.gainAbility(ArcaneJolt)]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level15), [CharacterEffects.gainTrait(ImprovedDefender)]),
+    CharacterEffects.progression(ArtificerLevel.variable, {
+      9: [CharacterEffects.gainAbility(ArcaneJolt)],
+      15: [CharacterEffects.gainTrait(ImprovedDefender)],
+    }),
   ],
 })
 
@@ -2644,27 +2598,17 @@ export const CartographerSpells = Traits.defineTrait('artificer/cartographer-spe
   description:
     'You always have these spells prepared.\n\n**Artificer level 3:** Faerie Fire, Guiding Bolt, Healing Word\n\n**Artificer level 5:** Locate Object, Mind Spike\n\n**Artificer level 9:** Call Lightning, Clairvoyance\n\n**Artificer level 13:** Banishment, Locate Creature\n\n**Artificer level 17:** Scrying, Teleportation Circle',
   effects: [
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level3), [
-      CharacterEffects.gainAbility(Spells.FaerieFire, null),
-      CharacterEffects.gainAbility(Spells.GuidingBolt, null),
-      CharacterEffects.gainAbility(Spells.HealingWord, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [
-      CharacterEffects.gainAbility(Spells.LocateObject, null),
-      CharacterEffects.gainAbility(Spells.MindSpike, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-      CharacterEffects.gainAbility(Spells.CallLightning, null),
-      CharacterEffects.gainAbility(Spells.Clairvoyance, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level13), [
-      CharacterEffects.gainAbility(Spells.Banishment, null),
-      CharacterEffects.gainAbility(Spells.LocateCreature, null),
-    ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level17), [
-      CharacterEffects.gainAbility(Spells.Scrying, null),
-      CharacterEffects.gainAbility(Spells.TeleportationCircle, null),
-    ]),
+    CharacterEffects.progression(ArtificerLevel.variable, {
+      3: [
+        CharacterEffects.gainAbility(Spells.FaerieFire),
+        CharacterEffects.gainAbility(Spells.GuidingBolt),
+        CharacterEffects.gainAbility(Spells.HealingWord),
+      ],
+      5: [CharacterEffects.gainAbility(Spells.LocateObject), CharacterEffects.gainAbility(Spells.MindSpike)],
+      9: [CharacterEffects.gainAbility(Spells.CallLightning), CharacterEffects.gainAbility(Spells.Clairvoyance)],
+      13: [CharacterEffects.gainAbility(Spells.Banishment), CharacterEffects.gainAbility(Spells.LocateCreature)],
+      17: [CharacterEffects.gainAbility(Spells.Scrying), CharacterEffects.gainAbility(Spells.TeleportationCircle)],
+    }),
   ],
 })
 
