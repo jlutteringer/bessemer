@@ -7,6 +7,8 @@ import {
   CharacterOptionValue,
   CharacterOptionValueReference,
   CharacterSelection,
+  isProgressionFilter,
+  ProgressionFilter,
 } from '@simulacrum/ruleset/character-option'
 import { Trait, TraitReference } from '@simulacrum/common/engine/trait'
 import { Abilities, ProgressionTables, Traits } from '@simulacrum/common/engine/engine'
@@ -24,7 +26,7 @@ export const evaluateChoice = (
   evaluate: EvaluateExpression,
   ruleset: Ruleset
 ): CharacterChoice => {
-  const available = getOptionValues(option, abilities, ruleset).filter((value) => {
+  const available = getOptionValues(option, abilities, evaluate, ruleset).filter((value) => {
     return option.type === CharacterOptionType.SelectTrait
       ? (value as Trait).repeatable || !Arrays.contains(held.traits, value.id)
       : !Arrays.contains(held.abilities, value.id)
@@ -82,11 +84,29 @@ export const validateSelection = (choices: ProgressionTable<CharacterChoice>, se
   return level
 }
 
-const getOptionValues = (option: CharacterOption, abilities: Array<Ability>, ruleset: Ruleset): Array<CharacterOptionValue> => {
+const getOptionValues = (
+  option: CharacterOption,
+  abilities: Array<Ability>,
+  evaluate: EvaluateExpression,
+  ruleset: Ruleset
+): Array<CharacterOptionValue> => {
   switch (option.type) {
-    case CharacterOptionType.SelectTrait:
-      return Traits.applyFilter(Traits.getTraits(ruleset), option.filter)
-    case CharacterOptionType.SelectAbility:
-      return Abilities.applyFilter(abilities, option.filter)
+    case CharacterOptionType.SelectTrait: {
+      const filters = getActiveFilters(option.filter, evaluate)
+      return Traits.getTraits(ruleset).filter((trait) => filters.some((it) => Traits.matchesFilter(trait, it)))
+    }
+    case CharacterOptionType.SelectAbility: {
+      const filters = getActiveFilters(option.filter, evaluate)
+      return abilities.filter((ability) => filters.some((it) => Abilities.matchesFilter(ability, it)))
+    }
   }
+}
+
+const getActiveFilters = <Filter extends object>(filter: Filter | ProgressionFilter<Filter>, evaluate: EvaluateExpression): Array<Filter> => {
+  if (isProgressionFilter(filter)) {
+    const level = evaluate(filter.level)
+    return ProgressionTables.getRows(filter.filters).flatMap(([row, filters]) => (row <= level ? filters : []))
+  }
+
+  return [filter]
 }

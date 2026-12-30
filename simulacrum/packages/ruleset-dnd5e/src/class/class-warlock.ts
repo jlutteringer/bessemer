@@ -65,35 +65,15 @@ export const SelectCantrip = CharacterOptions.selectAbilityOption('warlock/selec
   loadout: null,
 })
 
-export const SelectSpellUpToLevel1 = CharacterOptions.selectAbilityOption('warlock/select-spell-up-to-level-1', {
+export const SelectSpell = CharacterOptions.selectAbilityOption('warlock/select-spell', {
   name: 'Warlock Spell',
-  filter: { tags: [Spells.Spell, [Spells.Rank1], [Warlock]] },
-  loadout: null,
-})
-
-export const SelectSpellUpToLevel2 = CharacterOptions.selectAbilityOption('warlock/select-spell-up-to-level-2', {
-  name: 'Warlock Spell',
-  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Warlock]] },
-  loadout: null,
-})
-
-export const SelectSpellUpToLevel3 = CharacterOptions.selectAbilityOption('warlock/select-spell-up-to-level-3', {
-  name: 'Warlock Spell',
-  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Warlock]] },
-  loadout: null,
-})
-
-export const SelectSpellUpToLevel4 = CharacterOptions.selectAbilityOption('warlock/select-spell-up-to-level-4', {
-  name: 'Warlock Spell',
-  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4], [Warlock]] },
-  loadout: null,
-})
-
-export const SelectSpellUpToLevel5 = CharacterOptions.selectAbilityOption('warlock/select-spell-up-to-level-5', {
-  name: 'Warlock Spell',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4, Spells.Rank5], [Warlock]],
-  },
+  filter: Abilities.progressionFilter(WarlockLevel.variable, {
+    1: [{ tags: [Spells.Spell, Warlock, Spells.Rank1] }],
+    3: [{ tags: [Spells.Spell, Warlock, Spells.Rank2] }],
+    5: [{ tags: [Spells.Spell, Warlock, Spells.Rank3] }],
+    7: [{ tags: [Spells.Spell, Warlock, Spells.Rank4] }],
+    9: [{ tags: [Spells.Spell, Warlock, Spells.Rank5] }],
+  }),
   loadout: null,
 })
 
@@ -166,7 +146,7 @@ export const Level1 = Traits.defineTrait('warlock/level-1', {
     gainInvocation,
     gainCantrip,
     gainCantrip,
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel1, { count: 2 }),
+    CharacterEffects.gainCharacterOption(SelectSpell, { count: 2 }),
   ],
 })
 
@@ -179,7 +159,7 @@ export const Level2 = Traits.defineTrait('warlock/level-2', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     gainInvocation,
     gainInvocation,
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel1),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -217,7 +197,7 @@ export const Level3 = Traits.defineTrait('warlock/level-3', {
     CharacterEffects.modifyCharacteristic(WarlockLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectWarlockSubclass),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel2),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -230,7 +210,7 @@ export const Level4 = Traits.defineTrait('warlock/level-4', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectFeat),
     gainCantrip,
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel2),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -243,7 +223,7 @@ export const Level5 = Traits.defineTrait('warlock/level-5', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     gainInvocation,
     gainInvocation,
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel3),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -254,7 +234,7 @@ export const Level6 = Traits.defineTrait('warlock/level-6', {
   effects: [
     CharacterEffects.modifyCharacteristic(WarlockLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel3),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -266,7 +246,7 @@ export const Level7 = Traits.defineTrait('warlock/level-7', {
     CharacterEffects.modifyCharacteristic(WarlockLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     gainInvocation,
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel4),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -278,7 +258,7 @@ export const Level8 = Traits.defineTrait('warlock/level-8', {
     CharacterEffects.modifyCharacteristic(WarlockLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectFeat),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel4),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -291,7 +271,7 @@ export const Level9 = Traits.defineTrait('warlock/level-9', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     gainInvocation,
     CharacterEffects.gainAbility(Spells.ContactOtherPlane),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel5),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -353,7 +333,7 @@ export const Level11 = Traits.defineTrait('warlock/level-11', {
   effects: [
     CharacterEffects.modifyCharacteristic(WarlockLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel5),
+    CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(SelectMysticArcanum6),
   ],
 })
@@ -393,7 +373,7 @@ export const Level13 = Traits.defineTrait('warlock/level-13', {
   effects: [
     CharacterEffects.modifyCharacteristic(WarlockLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel5),
+    CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(SelectMysticArcanum7),
   ],
 })
@@ -432,7 +412,7 @@ export const Level15 = Traits.defineTrait('warlock/level-15', {
     CharacterEffects.modifyCharacteristic(WarlockLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     gainInvocation,
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel5),
+    CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(SelectMysticArcanum8),
   ],
 })
@@ -471,7 +451,7 @@ export const Level17 = Traits.defineTrait('warlock/level-17', {
   effects: [
     CharacterEffects.modifyCharacteristic(WarlockLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel5),
+    CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(SelectMysticArcanum9),
   ],
 })
@@ -511,7 +491,7 @@ export const Level19 = Traits.defineTrait('warlock/level-19', {
     CharacterEffects.modifyCharacteristic(WarlockLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectEpicBoon),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel5),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 

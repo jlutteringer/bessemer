@@ -69,87 +69,20 @@ export const SelectCantrip = CharacterOptions.selectAbilityOption('bard/select-c
   loadout: null,
 })
 
-export const SelectSpellUpToLevel1 = CharacterOptions.selectAbilityOption('bard/select-spell-up-to-level-1', {
+export const SelectSpell = CharacterOptions.selectAbilityOption('bard/select-spell', {
   name: 'Bard Spell',
-  filter: { tags: [Spells.Spell, [Spells.Rank1], [Bard]] },
-  loadout: null,
-})
-
-export const SelectSpellUpToLevel2 = CharacterOptions.selectAbilityOption('bard/select-spell-up-to-level-2', {
-  name: 'Bard Spell',
-  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Bard]] },
-  loadout: null,
-})
-
-export const SelectSpellUpToLevel3 = CharacterOptions.selectAbilityOption('bard/select-spell-up-to-level-3', {
-  name: 'Bard Spell',
-  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Bard]] },
-  loadout: null,
-})
-
-export const SelectSpellUpToLevel4 = CharacterOptions.selectAbilityOption('bard/select-spell-up-to-level-4', {
-  name: 'Bard Spell',
-  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4], [Bard]] },
-  loadout: null,
-})
-
-export const SelectSpellUpToLevel5 = CharacterOptions.selectAbilityOption('bard/select-spell-up-to-level-5', {
-  name: 'Bard Spell',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4, Spells.Rank5], [Bard]],
-  },
-  loadout: null,
-})
-
-export const SelectMagicalSecretUpToLevel5 = CharacterOptions.selectAbilityOption('bard/select-magical-secret-up-to-level-5', {
-  name: 'Bard Spell (Magical Secrets)',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4, Spells.Rank5], [Bard, Cleric, Druid, Wizard]],
-  },
-  loadout: null,
-})
-
-export const SelectMagicalSecretUpToLevel6 = CharacterOptions.selectAbilityOption('bard/select-magical-secret-up-to-level-6', {
-  name: 'Bard Spell (Magical Secrets)',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4, Spells.Rank5, Spells.Rank6], [Bard, Cleric, Druid, Wizard]],
-  },
-  loadout: null,
-})
-
-export const SelectMagicalSecretUpToLevel7 = CharacterOptions.selectAbilityOption('bard/select-magical-secret-up-to-level-7', {
-  name: 'Bard Spell (Magical Secrets)',
-  filter: {
-    tags: [
-      Spells.Spell,
-      [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4, Spells.Rank5, Spells.Rank6, Spells.Rank7],
-      [Bard, Cleric, Druid, Wizard],
-    ],
-  },
-  loadout: null,
-})
-
-export const SelectMagicalSecretUpToLevel8 = CharacterOptions.selectAbilityOption('bard/select-magical-secret-up-to-level-8', {
-  name: 'Bard Spell (Magical Secrets)',
-  filter: {
-    tags: [
-      Spells.Spell,
-      [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4, Spells.Rank5, Spells.Rank6, Spells.Rank7, Spells.Rank8],
-      [Bard, Cleric, Druid, Wizard],
-    ],
-  },
-  loadout: null,
-})
-
-export const SelectMagicalSecretUpToLevel9 = CharacterOptions.selectAbilityOption('bard/select-magical-secret-up-to-level-9', {
-  name: 'Bard Spell (Magical Secrets)',
-  filter: {
-    tags: [
-      Spells.Spell,
-      [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4, Spells.Rank5, Spells.Rank6, Spells.Rank7, Spells.Rank8, Spells.Rank9],
-      [Bard, Cleric, Druid, Wizard],
-    ],
-  },
+  filter: Abilities.progressionFilter(BardLevel.variable, {
+    1: [{ tags: [Spells.Spell, Bard, Spells.Rank1] }],
+    3: [{ tags: [Spells.Spell, Bard, Spells.Rank2] }],
+    5: [{ tags: [Spells.Spell, Bard, Spells.Rank3] }],
+    7: [{ tags: [Spells.Spell, Bard, Spells.Rank4] }],
+    9: [{ tags: [Spells.Spell, Bard, Spells.Rank5] }],
+    10: [{ tags: [Spells.Spell, [Cleric, Druid, Wizard], [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4, Spells.Rank5]] }],
+    11: [{ tags: [Spells.Spell, [Bard, Cleric, Druid, Wizard], Spells.Rank6] }],
+    13: [{ tags: [Spells.Spell, [Bard, Cleric, Druid, Wizard], Spells.Rank7] }],
+    15: [{ tags: [Spells.Spell, [Bard, Cleric, Druid, Wizard], Spells.Rank8] }],
+    17: [{ tags: [Spells.Spell, [Bard, Cleric, Druid, Wizard], Spells.Rank9] }],
+  }),
   loadout: null,
 })
 
@@ -165,7 +98,7 @@ export const BardSpellcasting = Traits.defineTrait('bard/spellcasting', {
     CharacterEffects.modifyCharacteristic(FullCasterLevel, Attributes.modifier(Patches.sum(BardLevel.variable))),
     CharacterEffects.gainTrait(FullCasterSlots),
     CharacterEffects.gainCharacterOption(SelectCantrip, { count: 2 }),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel1, { count: 4 }),
+    CharacterEffects.gainCharacterOption(SelectSpell, { count: 4 }),
   ],
 })
 
@@ -534,7 +467,7 @@ export const Level2 = Traits.defineTrait('bard/level-2', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectExpertise, { count: 2 }),
     CharacterEffects.gainTrait(JackOfAllTrades),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel1),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -546,7 +479,7 @@ export const Level3 = Traits.defineTrait('bard/level-3', {
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectBardSubclass),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel2),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -559,7 +492,7 @@ export const Level4 = Traits.defineTrait('bard/level-4', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectFeat),
     CharacterEffects.gainCharacterOption(SelectCantrip),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel2),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -599,7 +532,7 @@ export const Level5 = Traits.defineTrait('bard/level-5', {
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainTrait(FontOfInspiration),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel3, { count: 2 }),
+    CharacterEffects.gainCharacterOption(SelectSpell, { count: 2 }),
   ],
 })
 
@@ -610,7 +543,7 @@ export const Level6 = Traits.defineTrait('bard/level-6', {
   effects: [
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel3),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -621,7 +554,7 @@ export const Level7 = Traits.defineTrait('bard/level-7', {
   effects: [
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel4),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -651,7 +584,7 @@ export const Level8 = Traits.defineTrait('bard/level-8', {
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectFeat),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel4),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -663,7 +596,7 @@ export const Level9 = Traits.defineTrait('bard/level-9', {
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectExpertise, { count: 2 }),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel5, { count: 2 }),
+    CharacterEffects.gainCharacterOption(SelectSpell, { count: 2 }),
   ],
 })
 
@@ -683,7 +616,7 @@ export const Level10 = Traits.defineTrait('bard/level-10', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainTrait(MagicalSecrets),
     CharacterEffects.gainCharacterOption(SelectCantrip),
-    CharacterEffects.gainCharacterOption(SelectMagicalSecretUpToLevel5),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -694,7 +627,7 @@ export const Level11 = Traits.defineTrait('bard/level-11', {
   effects: [
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainCharacterOption(SelectMagicalSecretUpToLevel6),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -716,7 +649,7 @@ export const Level13 = Traits.defineTrait('bard/level-13', {
   effects: [
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainCharacterOption(SelectMagicalSecretUpToLevel7),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -737,7 +670,7 @@ export const Level15 = Traits.defineTrait('bard/level-15', {
   effects: [
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainCharacterOption(SelectMagicalSecretUpToLevel8),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -759,7 +692,7 @@ export const Level17 = Traits.defineTrait('bard/level-17', {
   effects: [
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainCharacterOption(SelectMagicalSecretUpToLevel9),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -770,7 +703,7 @@ export const Level18 = Traits.defineTrait('bard/level-18', {
   effects: [
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainCharacterOption(SelectMagicalSecretUpToLevel9),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -792,7 +725,7 @@ export const Level19 = Traits.defineTrait('bard/level-19', {
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectEpicBoon),
-    CharacterEffects.gainCharacterOption(SelectMagicalSecretUpToLevel9),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -816,7 +749,7 @@ export const Level20 = Traits.defineTrait('bard/level-20', {
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainTrait(WordsOfCreation),
-    CharacterEffects.gainCharacterOption(SelectMagicalSecretUpToLevel9),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 

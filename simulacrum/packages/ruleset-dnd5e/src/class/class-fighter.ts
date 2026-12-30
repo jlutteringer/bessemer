@@ -628,27 +628,14 @@ export const SelectEldritchKnightCantrip = CharacterOptions.selectAbilityOption(
   loadout: null,
 })
 
-export const SelectEldritchKnightSpellUpToLevel1 = CharacterOptions.selectAbilityOption('fighter/select-eldritch-knight-spell-up-to-level-1', {
+export const SelectEldritchKnightSpell = CharacterOptions.selectAbilityOption('fighter/select-eldritch-knight-spell', {
   name: 'Eldritch Knight Spell',
-  filter: { tags: [Spells.Spell, [Spells.Rank1], [Wizard]] },
-  loadout: null,
-})
-
-export const SelectEldritchKnightSpellUpToLevel2 = CharacterOptions.selectAbilityOption('fighter/select-eldritch-knight-spell-up-to-level-2', {
-  name: 'Eldritch Knight Spell',
-  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Wizard]] },
-  loadout: null,
-})
-
-export const SelectEldritchKnightSpellUpToLevel3 = CharacterOptions.selectAbilityOption('fighter/select-eldritch-knight-spell-up-to-level-3', {
-  name: 'Eldritch Knight Spell',
-  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Wizard]] },
-  loadout: null,
-})
-
-export const SelectEldritchKnightSpellUpToLevel4 = CharacterOptions.selectAbilityOption('fighter/select-eldritch-knight-spell-up-to-level-4', {
-  name: 'Eldritch Knight Spell',
-  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4], [Wizard]] },
+  filter: Abilities.progressionFilter(FighterLevel.variable, {
+    3: [{ tags: [Spells.Spell, Wizard, Spells.Rank1] }],
+    7: [{ tags: [Spells.Spell, Wizard, Spells.Rank2] }],
+    13: [{ tags: [Spells.Spell, Wizard, Spells.Rank3] }],
+    19: [{ tags: [Spells.Spell, Wizard, Spells.Rank4] }],
+  }),
   loadout: null,
 })
 
@@ -664,21 +651,18 @@ export const EldritchKnightSpellcasting = Traits.defineTrait('fighter/eldritch-k
     CharacterEffects.modifyCharacteristic(ThirdCasterLevel, Attributes.modifier(Patches.sum(FighterLevel.variable))),
     CharacterEffects.gainTrait(ThirdCasterSlots),
     CharacterEffects.gainCharacterOption(SelectEldritchKnightCantrip, { count: 2 }),
-    CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel1, { count: 3 }),
+    CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell, { count: 3 }),
     CharacterEffects.progression(FighterLevel.variable, {
-      4: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel1)],
-      7: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel2)],
-      8: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel2)],
-      10: [
-        CharacterEffects.gainCharacterOption(SelectEldritchKnightCantrip),
-        CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel2),
-      ],
-      11: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel2)],
-      13: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel3)],
-      14: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel3)],
-      16: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel3)],
-      19: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel4)],
-      20: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel4)],
+      4: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell)],
+      7: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell)],
+      8: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell)],
+      10: [CharacterEffects.gainCharacterOption(SelectEldritchKnightCantrip), CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell)],
+      11: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell)],
+      13: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell)],
+      14: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell)],
+      16: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell)],
+      19: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell)],
+      20: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell)],
     }),
   ],
 })

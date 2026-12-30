@@ -13,6 +13,8 @@ import { Action, ConditionDefinitions, TriggeredAction } from '@simulacrum/rules
 import { Ruleset } from '@simulacrum/ruleset/ruleset'
 import * as Descriptions from '@simulacrum/ruleset/describe'
 import { LoadoutType, LoadoutTypeReference } from '@simulacrum/ruleset/loadout'
+import { ProgressionFilter } from '@simulacrum/ruleset/character-option'
+import { ProgressionTable } from '@simulacrum/ruleset/progression-table'
 
 export type AbilityReference = RulesetEntityReference<typeof RulesetEntityType.Ability>
 
@@ -130,4 +132,10 @@ export const filter = (props: AbilityFilterProps): AbilityFilter => {
     tags: Tags.filter(props.tags ?? []),
     specificOptions: (props.specificOptions ?? []).map((it) => it.id),
   }
+}
+
+export type AbilityProgressionFilter = ProgressionFilter<AbilityFilter>
+
+export const progressionFilter = (level: Expression<number>, filters: ProgressionTable<AbilityFilterProps>): AbilityProgressionFilter => {
+  return { level, filters: Object.fromEntries(Object.entries(filters).map(([row, it]) => [row, it.map(filter)])) }
 }

@@ -647,27 +647,14 @@ export const SelectArcaneTricksterCantrip = CharacterOptions.selectAbilityOption
   loadout: null,
 })
 
-export const SelectArcaneTricksterSpellUpToLevel1 = CharacterOptions.selectAbilityOption('rogue/select-arcane-trickster-spell-up-to-level-1', {
+export const SelectArcaneTricksterSpell = CharacterOptions.selectAbilityOption('rogue/select-arcane-trickster-spell', {
   name: 'Arcane Trickster Spell',
-  filter: { tags: [Spells.Spell, [Spells.Rank1], [Wizard]] },
-  loadout: null,
-})
-
-export const SelectArcaneTricksterSpellUpToLevel2 = CharacterOptions.selectAbilityOption('rogue/select-arcane-trickster-spell-up-to-level-2', {
-  name: 'Arcane Trickster Spell',
-  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Wizard]] },
-  loadout: null,
-})
-
-export const SelectArcaneTricksterSpellUpToLevel3 = CharacterOptions.selectAbilityOption('rogue/select-arcane-trickster-spell-up-to-level-3', {
-  name: 'Arcane Trickster Spell',
-  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Wizard]] },
-  loadout: null,
-})
-
-export const SelectArcaneTricksterSpellUpToLevel4 = CharacterOptions.selectAbilityOption('rogue/select-arcane-trickster-spell-up-to-level-4', {
-  name: 'Arcane Trickster Spell',
-  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4], [Wizard]] },
+  filter: Abilities.progressionFilter(RogueLevel.variable, {
+    3: [{ tags: [Spells.Spell, Wizard, Spells.Rank1] }],
+    7: [{ tags: [Spells.Spell, Wizard, Spells.Rank2] }],
+    13: [{ tags: [Spells.Spell, Wizard, Spells.Rank3] }],
+    19: [{ tags: [Spells.Spell, Wizard, Spells.Rank4] }],
+  }),
   loadout: null,
 })
 
@@ -684,21 +671,18 @@ export const ArcaneTricksterSpellcasting = Traits.defineTrait('rogue/arcane-tric
     CharacterEffects.gainTrait(ThirdCasterSlots),
     CharacterEffects.gainAbility(Spells.MageHand),
     CharacterEffects.gainCharacterOption(SelectArcaneTricksterCantrip, { count: 2 }),
-    CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel1, { count: 3 }),
+    CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell, { count: 3 }),
     CharacterEffects.progression(RogueLevel.variable, {
-      4: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel1)],
-      7: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel2)],
-      8: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel2)],
-      10: [
-        CharacterEffects.gainCharacterOption(SelectArcaneTricksterCantrip),
-        CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel2),
-      ],
-      11: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel2)],
-      13: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel3)],
-      14: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel3)],
-      16: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel3)],
-      19: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel4)],
-      20: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel4)],
+      4: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell)],
+      7: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell)],
+      8: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell)],
+      10: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterCantrip), CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell)],
+      11: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell)],
+      13: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell)],
+      14: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell)],
+      16: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell)],
+      19: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell)],
+      20: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell)],
     }),
   ],
 })

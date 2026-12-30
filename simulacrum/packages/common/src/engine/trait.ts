@@ -19,17 +19,10 @@ export const getTraitsByIds = (traits: Array<TraitReference>, ruleset: Ruleset):
   return traits.map((trait) => getTraitById(trait, ruleset))
 }
 
-export const applyFilter = (traits: Array<Trait>, filter: TraitFilter): Array<Trait> => {
-  let filteredTraits = traits
-  if (!Arrays.isEmpty(filter.tags)) {
-    filteredTraits = filteredTraits.filter((it) => Tags.matchesFilter(filter.tags, it.tags))
-  }
-  if (!Arrays.isEmpty(filter.specificOptions)) {
-    filteredTraits = filteredTraits.filter((it) => Arrays.contains(filter.specificOptions, it.id))
-  }
-  if (Objects.isPresent(filter.universal)) {
-    filteredTraits = filteredTraits.filter((it) => it.universal === filter.universal)
-  }
-
-  return filteredTraits
+export const matchesFilter = (trait: Trait, filter: TraitFilter): boolean => {
+  return (
+    Tags.matchesFilter(filter.tags, trait.tags) &&
+    (Arrays.isEmpty(filter.specificOptions) || Arrays.contains(filter.specificOptions, trait.id)) &&
+    (Objects.isNil(filter.universal) || trait.universal === filter.universal)
+  )
 }

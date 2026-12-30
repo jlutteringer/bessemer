@@ -5,6 +5,8 @@ import { TagFilter, TagFilterProps, TraitTag, TraitTagReference } from '@simulac
 import * as CharacterValues from '@simulacrum/ruleset/character-value'
 import { buildReference, RulesetEntity, RulesetEntityProps, RulesetEntityReference, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
 import { Expression, Expressions } from '@bessemer/cornerstone/expression'
+import { ProgressionFilter } from '@simulacrum/ruleset/character-option'
+import { ProgressionTable } from '@simulacrum/ruleset/progression-table'
 
 export type TraitReference = RulesetEntityReference<typeof RulesetEntityType.Trait>
 
@@ -65,4 +67,10 @@ export const filter = (props: TraitFilterProps): TraitFilter => {
     specificOptions: (props.specificOptions ?? []).map((it) => (typeof it === 'string' ? it : it.id)),
     universal: props.universal ?? null,
   }
+}
+
+export type TraitProgressionFilter = ProgressionFilter<TraitFilter>
+
+export const progressionFilter = (level: Expression<number>, filters: ProgressionTable<TraitFilterProps>): TraitProgressionFilter => {
+  return { level, filters: Object.fromEntries(Object.entries(filters).map(([row, it]) => [row, it.map(filter)])) }
 }

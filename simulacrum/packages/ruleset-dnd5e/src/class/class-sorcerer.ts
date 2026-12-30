@@ -55,75 +55,19 @@ export const SelectCantrip = CharacterOptions.selectAbilityOption('sorcerer/sele
   loadout: null,
 })
 
-export const SelectSpellUpToLevel1 = CharacterOptions.selectAbilityOption('sorcerer/select-spell-up-to-level-1', {
+export const SelectSpell = CharacterOptions.selectAbilityOption('sorcerer/select-spell', {
   name: 'Sorcerer Spell',
-  filter: { tags: [Spells.Spell, [Spells.Rank1], [Sorcerer]] },
-  loadout: null,
-})
-
-export const SelectSpellUpToLevel2 = CharacterOptions.selectAbilityOption('sorcerer/select-spell-up-to-level-2', {
-  name: 'Sorcerer Spell',
-  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Sorcerer]] },
-  loadout: null,
-})
-
-export const SelectSpellUpToLevel3 = CharacterOptions.selectAbilityOption('sorcerer/select-spell-up-to-level-3', {
-  name: 'Sorcerer Spell',
-  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Sorcerer]] },
-  loadout: null,
-})
-
-export const SelectSpellUpToLevel4 = CharacterOptions.selectAbilityOption('sorcerer/select-spell-up-to-level-4', {
-  name: 'Sorcerer Spell',
-  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4], [Sorcerer]] },
-  loadout: null,
-})
-
-export const SelectSpellUpToLevel5 = CharacterOptions.selectAbilityOption('sorcerer/select-spell-up-to-level-5', {
-  name: 'Sorcerer Spell',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4, Spells.Rank5], [Sorcerer]],
-  },
-  loadout: null,
-})
-
-export const SelectSpellUpToLevel6 = CharacterOptions.selectAbilityOption('sorcerer/select-spell-up-to-level-6', {
-  name: 'Sorcerer Spell',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4, Spells.Rank5, Spells.Rank6], [Sorcerer]],
-  },
-  loadout: null,
-})
-
-export const SelectSpellUpToLevel7 = CharacterOptions.selectAbilityOption('sorcerer/select-spell-up-to-level-7', {
-  name: 'Sorcerer Spell',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4, Spells.Rank5, Spells.Rank6, Spells.Rank7], [Sorcerer]],
-  },
-  loadout: null,
-})
-
-export const SelectSpellUpToLevel8 = CharacterOptions.selectAbilityOption('sorcerer/select-spell-up-to-level-8', {
-  name: 'Sorcerer Spell',
-  filter: {
-    tags: [
-      Spells.Spell,
-      [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4, Spells.Rank5, Spells.Rank6, Spells.Rank7, Spells.Rank8],
-      [Sorcerer],
-    ],
-  },
-  loadout: null,
-})
-
-export const SelectSpellUpToLevel9 = CharacterOptions.selectAbilityOption('sorcerer/select-spell-up-to-level-9', {
-  name: 'Sorcerer Spell',
-  filter: {
-    tags: [
-      Spells.Spell,
-      [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4, Spells.Rank5, Spells.Rank6, Spells.Rank7, Spells.Rank8, Spells.Rank9],
-      [Sorcerer],
-    ],
-  },
+  filter: Abilities.progressionFilter(SorcererLevel.variable, {
+    1: [{ tags: [Spells.Spell, Sorcerer, Spells.Rank1] }],
+    3: [{ tags: [Spells.Spell, Sorcerer, Spells.Rank2] }],
+    5: [{ tags: [Spells.Spell, Sorcerer, Spells.Rank3] }],
+    7: [{ tags: [Spells.Spell, Sorcerer, Spells.Rank4] }],
+    9: [{ tags: [Spells.Spell, Sorcerer, Spells.Rank5] }],
+    11: [{ tags: [Spells.Spell, Sorcerer, Spells.Rank6] }],
+    13: [{ tags: [Spells.Spell, Sorcerer, Spells.Rank7] }],
+    15: [{ tags: [Spells.Spell, Sorcerer, Spells.Rank8] }],
+    17: [{ tags: [Spells.Spell, Sorcerer, Spells.Rank9] }],
+  }),
   loadout: null,
 })
 
@@ -139,7 +83,7 @@ export const SorcererSpellcasting = Traits.defineTrait('sorcerer/spellcasting', 
     CharacterEffects.modifyCharacteristic(FullCasterLevel, Attributes.modifier(Patches.sum(PlayerCharacteristics.SorcererLevel.variable))),
     CharacterEffects.gainTrait(FullCasterSlots),
     CharacterEffects.gainCharacterOption(SelectCantrip, { count: 4 }),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel1, { count: 2 }),
+    CharacterEffects.gainCharacterOption(SelectSpell, { count: 2 }),
   ],
 })
 
@@ -222,7 +166,7 @@ export const Level2 = Traits.defineTrait('sorcerer/level-2', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainResourcePool(SorceryPoints),
     CharacterEffects.gainTrait(MetamagicFeature),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel1, { count: 2 }),
+    CharacterEffects.gainCharacterOption(SelectSpell, { count: 2 }),
   ],
 })
 
@@ -268,7 +212,7 @@ export const Level3 = Traits.defineTrait('sorcerer/level-3', {
         })
       )
     ),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel2, { count: 2 }),
+    CharacterEffects.gainCharacterOption(SelectSpell, { count: 2 }),
   ],
 })
 
@@ -281,7 +225,7 @@ export const Level4 = Traits.defineTrait('sorcerer/level-4', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainCharacterOption(SelectFeat),
     CharacterEffects.gainCharacterOption(SelectCantrip),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel2),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -307,7 +251,7 @@ export const Level5 = Traits.defineTrait('sorcerer/level-5', {
         })
       )
     ),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel3, { count: 2 }),
+    CharacterEffects.gainCharacterOption(SelectSpell, { count: 2 }),
   ],
 })
 
@@ -340,7 +284,7 @@ export const Level6 = Traits.defineTrait('sorcerer/level-6', {
   effects: [
     CharacterEffects.modifyCharacteristic(SorcererLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel3),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -404,7 +348,7 @@ export const Level7 = Traits.defineTrait('sorcerer/level-7', {
         })
       )
     ),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel4),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -416,7 +360,7 @@ export const Level8 = Traits.defineTrait('sorcerer/level-8', {
     CharacterEffects.modifyCharacteristic(SorcererLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainCharacterOption(SelectFeat),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel4),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -442,7 +386,7 @@ export const Level9 = Traits.defineTrait('sorcerer/level-9', {
         })
       )
     ),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel5, { count: 2 }),
+    CharacterEffects.gainCharacterOption(SelectSpell, { count: 2 }),
   ],
 })
 
@@ -455,7 +399,7 @@ export const Level10 = Traits.defineTrait('sorcerer/level-10', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainCharacterOption(SelectMetamagic, { count: 2 }),
     CharacterEffects.gainCharacterOption(SelectCantrip),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel5),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -466,7 +410,7 @@ export const Level11 = Traits.defineTrait('sorcerer/level-11', {
   effects: [
     CharacterEffects.modifyCharacteristic(SorcererLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel6),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -488,7 +432,7 @@ export const Level13 = Traits.defineTrait('sorcerer/level-13', {
   effects: [
     CharacterEffects.modifyCharacteristic(SorcererLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel7),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -509,7 +453,7 @@ export const Level15 = Traits.defineTrait('sorcerer/level-15', {
   effects: [
     CharacterEffects.modifyCharacteristic(SorcererLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel8),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -532,7 +476,7 @@ export const Level17 = Traits.defineTrait('sorcerer/level-17', {
     CharacterEffects.modifyCharacteristic(SorcererLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainCharacterOption(SelectMetamagic, { count: 2 }),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel9),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -543,7 +487,7 @@ export const Level18 = Traits.defineTrait('sorcerer/level-18', {
   effects: [
     CharacterEffects.modifyCharacteristic(SorcererLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel9),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -555,7 +499,7 @@ export const Level19 = Traits.defineTrait('sorcerer/level-19', {
     CharacterEffects.modifyCharacteristic(SorcererLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainCharacterOption(SelectEpicBoon),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel9),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 
@@ -566,7 +510,7 @@ export const Level20 = Traits.defineTrait('sorcerer/level-20', {
   effects: [
     CharacterEffects.modifyCharacteristic(SorcererLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel9),
+    CharacterEffects.gainCharacterOption(SelectSpell),
   ],
 })
 

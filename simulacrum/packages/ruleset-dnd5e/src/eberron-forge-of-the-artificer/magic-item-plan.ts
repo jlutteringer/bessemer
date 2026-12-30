@@ -36,26 +36,6 @@ export const RequiresAttunement = Tags.defineAbilityTag('artificer/replicated-it
 export const ReplicatedItemLoadout = Loadout.defineLoadoutType('artificer/replicated-item', { name: 'Replicated Magic Items' })
 
 /** One option per group of plans, each also offering those of the lower levels. */
-export const SelectLevel2Plan = CharacterOptions.selectTraitOption('artificer/select-magic-item-plan', {
-  name: 'Plans Known',
-  filter: { tags: [MagicItemPlan, [Level2Plan]] },
-})
-
-export const SelectLevel6Plan = CharacterOptions.selectTraitOption('artificer/select-magic-item-plan-level-6', {
-  name: 'Plans Known',
-  filter: { tags: [MagicItemPlan, [Level2Plan, Level6Plan]] },
-})
-
-export const SelectLevel10Plan = CharacterOptions.selectTraitOption('artificer/select-magic-item-plan-level-10', {
-  name: 'Plans Known',
-  filter: { tags: [MagicItemPlan, [Level2Plan, Level6Plan, Level10Plan]] },
-})
-
-export const SelectLevel14Plan = CharacterOptions.selectTraitOption('artificer/select-magic-item-plan-level-14', {
-  name: 'Plans Known',
-  filter: { tags: [MagicItemPlan, [Level2Plan, Level6Plan, Level10Plan, Level14Plan]] },
-})
-
 export const SelectArmorPlan = CharacterOptions.selectTraitOption('artificer/select-armor-plan', {
   name: 'Armor Plan',
   filter: { tags: [MagicItemPlan, [Level2Plan, Level6Plan], ArmorPlan] },
