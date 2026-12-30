@@ -131,27 +131,28 @@ const buildInitialCharacteristics = (character: CharacterRecord, ruleset: Rulese
 
 const evaluateCharacterAbilities = (character: CharacterSheet, evaluator: ExpressionEvaluator, ruleset: Ruleset): Array<AbilityState> => {
   const effects = getProgressionEffects(character, ruleset)
-  const gainedAbilities = CharacterEffects.getGainedAbilities(effects, ruleset)
+  const evaluatedAbilities = Abilities.evaluateAbilities(effects, evaluator, ruleset)
+  const gainedAbilities = CharacterEffects.getGainedAbilities(
+    effects,
+    evaluatedAbilities.map((it) => it.value)
+  )
   const modifyActionEffects = CharacterEffects.filter(getAllEffects(character, ruleset), CharacterEffects.ModifyActionEffect)
   const universalAbilities = Abilities.getAbilities(ruleset)
     .filter((it) => it.universal)
     .map((it) => it.id)
-  const abilities = Abilities.getAbilitiesByIds(Arrays.dedupe([...gainedAbilities.map((it) => it.ability), ...universalAbilities]), ruleset).filter(
-    (it) => it.prerequisites.every(evaluator.evaluate)
-  )
+  const evaluatedById = new Map(evaluatedAbilities.map((it) => [it.value.id, it]))
+  const abilities = Arrays.dedupe([...gainedAbilities.map((it) => it.ability), ...universalAbilities])
+    .map((it) => evaluatedById.get(it)!)
+    .filter((it) => it.value.prerequisites.every(evaluator.evaluate))
 
-  return abilities.map((ability) => {
+  return abilities.map(({ value: ability, activeModifiers, inactiveModifiers }) => {
     const loadouts = gainedAbilities.filter((it) => it.ability === ability.id).map((it) => it.loadout)
     const loadout = Arrays.isEmpty(loadouts) ? ability.loadout : loadouts.includes(null) ? null : loadouts[0]!
-    const modifiers = CharacterEffects.getModifiers(effects, CharacterEffects.ModifyAbility, (it) => it.ability === ability.id) as Array<
-      Modifier<Ability>
-    >
-    const modified = Abilities.evaluateModifiers(ability, modifiers, evaluator)
     const value: AbilityValue = {
-      ...modified.value,
-      actions: Actions.evaluateActions(modified.value.actions, modified.value, modifyActionEffects, evaluator, ruleset),
-      activeModifiers: modified.activeModifiers,
-      inactiveModifiers: modified.inactiveModifiers,
+      ...ability,
+      actions: Actions.evaluateActions(ability.actions, ability, modifyActionEffects, evaluator, ruleset),
+      activeModifiers,
+      inactiveModifiers,
     }
     return { ability: value, loadout }
   })

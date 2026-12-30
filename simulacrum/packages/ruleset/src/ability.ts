@@ -92,16 +92,17 @@ export const abilityPrerequisite = (ability: Ability): Expression<boolean> => {
   return Expressions.contains(CharacterValues.Abilities, [ability.id])
 }
 
-export type AbilityPatchProps = Required<Pick<AbilityProps, 'name' | 'prerequisites' | 'effects' | 'actions'>>
+export type AbilityPatchProps = Required<Pick<AbilityProps, 'name' | 'tags' | 'prerequisites' | 'effects' | 'actions'>>
 
 export const resolvePatch = (patch: Patch<AbilityPatchProps>): Patch<Ability> => {
   if (patch.type !== Patches.PatchType.Patch) {
     throw new Error('Ability patches must patch individual properties')
   }
 
-  const { actions, ...properties } = patch.patch
+  const { actions, tags, ...properties } = patch.patch
   return Patches.patch<Ability>({
     ...properties,
+    ...(Objects.isPresent(tags) ? { tags: mapListPatch<AbilityTag, AbilityTagReference>(tags, (it) => it.id) } : {}),
     ...(Objects.isPresent(actions) ? { actions: mapListPatch<Action, AbilityAction>(actions, (it) => resolveAction(it, [])) } : {}),
   })
 }

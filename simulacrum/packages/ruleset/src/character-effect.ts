@@ -23,7 +23,7 @@ export const CharacterEffectTypeEnum = {
   ModifyCharacteristic: 'ModifyCharacteristic',
   GainAbility: 'GainAbility',
   GainAbilities: 'GainAbilities',
-  ModifyAbility: 'ModifyAbility',
+  ModifyAbilities: 'ModifyAbilities',
   GainResourcePool: 'GainResourcePool',
   ModifyResourcePool: 'ModifyResourcePool',
   GainLoadoutSlot: 'GainLoadoutSlot',
@@ -140,12 +140,12 @@ export type ModifyResourcePoolEffect = CharacterEffect & {
   modifier: Modifier<unknown>
 }
 
-export const ModifyAbility: CharacterEffectType<ModifyAbilityEffect> = { type: CharacterEffectTypeEnum.ModifyAbility }
+export const ModifyAbilities: CharacterEffectType<ModifyAbilitiesEffect> = { type: CharacterEffectTypeEnum.ModifyAbilities }
 
-export type ModifyAbilityEffect = CharacterEffect & {
-  type: typeof CharacterEffectTypeEnum.ModifyAbility
-  ability: AbilityReference
-  modifier: Modifier<unknown>
+export type ModifyAbilitiesEffect = CharacterEffect & {
+  type: typeof CharacterEffectTypeEnum.ModifyAbilities
+  filter: AbilityFilter
+  modifier: Modifier<Ability>
 }
 
 export const ModifyActionEffect: CharacterEffectType<ModifyActionEffectCharacterEffect> = { type: CharacterEffectTypeEnum.ModifyActionEffect }
@@ -225,7 +225,7 @@ export const gainAbility = (ability: Ability, loadout?: LoadoutType | null): Gai
   }
 }
 
-/** Gains every ability in the ruleset, extensions included, that matches the filter by the tags it was defined with. */
+/** Gains every ability in the ruleset, extensions included, that matches the filter by the tags it has for the character. */
 export const gainAbilities = (filter: AbilityFilterProps, loadout: LoadoutType | null): GainAbilitiesEffect => {
   return {
     type: CharacterEffectTypeEnum.GainAbilities,
@@ -256,10 +256,15 @@ export const gainResourcePool = (resourcePool: ResourcePoolDefinition): GainReso
   }
 }
 
-export const modifyAbility = (ability: Ability, modifier: Modifier<AbilityPatchProps>): ModifyAbilityEffect => {
+export const modifyAbility = (ability: Ability, modifier: Modifier<AbilityPatchProps>): ModifyAbilitiesEffect => {
+  return modifyAbilities({ specificOptions: [ability] }, modifier)
+}
+
+/** Modifies every ability that matches the filter by the tags it was defined with. */
+export const modifyAbilities = (filter: AbilityFilterProps, modifier: Modifier<AbilityPatchProps>): ModifyAbilitiesEffect => {
   return {
-    type: CharacterEffectTypeEnum.ModifyAbility,
-    ability: ability.id,
+    type: CharacterEffectTypeEnum.ModifyAbilities,
+    filter: Abilities.filter(filter),
     modifier: { ...modifier, patch: Abilities.resolvePatch(modifier.patch) },
   }
 }

@@ -12,7 +12,7 @@ import * as Spells from '@simulacrum/ruleset-dnd5e/spell/spell'
 
 const { ArmorClass, Charisma, Constitution, Dexterity, HitPoints, Intelligence, MovementSpeed, Strength, Wisdom } = PlayerCharacteristics
 
-/** Only spells from supplements have this tag. The Artificer's spells from the base ruleset are listed in class-artificer. */
+/** The base ruleset's spells get this tag from the Artificer's Spellcasting trait, for characters who have it. */
 export const Artificer = Tags.defineAbilityTag('artificer', { name: 'Artificer' })
 
 export const HomunculusServant = Abilities.defineAbility('spell/homunculus-servant', {

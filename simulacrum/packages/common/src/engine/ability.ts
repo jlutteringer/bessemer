@@ -10,6 +10,8 @@ import * as Tags from '@simulacrum/common/engine/tag'
 import { Arrays, Objects } from '@bessemer/cornerstone'
 import * as Rulesets from '@simulacrum/common/engine/ruleset'
 import { RulesetEntities } from '@simulacrum/ruleset'
+import { CharacterEffects } from '@simulacrum/common/engine/engine'
+import { CharacterEffect } from '@simulacrum/common/engine/character-effect'
 
 /** An ability as a creature has it: its modifiers applied, and its actions with the creature's action modifiers applied. */
 export interface AbilityValue extends Ability {
@@ -42,6 +44,25 @@ export const evaluateModifiers = (ability: Ability, modifiers: Array<Modifier<Ab
   return Attributes.evaluateAttribute(buildAttribute(ability), modifiers, evaluator)
 }
 
+/** Every ability in the ruleset, as the effects modify it. */
+export const evaluateAbilities = (
+  effects: Array<CharacterEffect>,
+  evaluator: ExpressionEvaluator,
+  ruleset: Ruleset
+): Array<AttributeValue<Ability>> => {
+  const abilities = getAbilities(ruleset)
+  const modifiers = new Map<AbilityReference, Array<Modifier<Ability>>>()
+  CharacterEffects.filter(effects, CharacterEffects.ModifyAbilities).forEach((effect) => {
+    const { specificOptions } = effect.filter
+    const candidates = Arrays.isEmpty(specificOptions) ? abilities : getAbilitiesByIds(specificOptions, ruleset)
+    applyFilter(candidates, effect.filter).forEach(({ id }) => {
+      modifiers.set(id, [...(modifiers.get(id) ?? []), CharacterEffects.sourceModifier(effect)])
+    })
+  })
+
+  return abilities.map((it) => evaluateModifiers(it, modifiers.get(it.id) ?? [], evaluator))
+}
+
 export const isValue = (ability: Ability): ability is AbilityValue => {
   return 'activeModifiers' in ability
 }
@@ -51,13 +72,11 @@ export const buildDefaultValue = (ability: Ability): AbilityValue => {
 }
 
 export const applyFilter = (abilities: Array<Ability>, filter: AbilityFilter): Array<Ability> => {
-  let filteredAbilities = abilities
-  if (!Arrays.isEmpty(filter.tags)) {
-    filteredAbilities = filteredAbilities.filter((it) => Tags.matchesFilter(filter.tags, it.tags))
-  }
-  if (!Arrays.isEmpty(filter.specificOptions)) {
-    filteredAbilities = filteredAbilities.filter((it) => Arrays.contains(filter.specificOptions, it.id))
-  }
+  return abilities.filter((it) => matchesFilter(it, filter))
+}
 
-  return filteredAbilities
+export const matchesFilter = (ability: Ability, filter: AbilityFilter): boolean => {
+  return (
+    Tags.matchesFilter(filter.tags, ability.tags) && (Arrays.isEmpty(filter.specificOptions) || Arrays.contains(filter.specificOptions, ability.id))
+  )
 }

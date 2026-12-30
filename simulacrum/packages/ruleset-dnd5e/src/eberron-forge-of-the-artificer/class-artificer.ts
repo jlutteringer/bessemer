@@ -39,6 +39,7 @@ import * as Paladin from '@simulacrum/ruleset-dnd5e/class/class-paladin'
 import * as Ranger from '@simulacrum/ruleset-dnd5e/class/class-ranger'
 import { Construct } from '@simulacrum/ruleset-dnd5e/creature-type'
 import { Acid, Fire, Force, Lightning, Poison, Thunder } from '@simulacrum/ruleset-dnd5e/damage-type'
+import { CantripLoadout, PreparedSpellLoadout } from '@simulacrum/ruleset-dnd5e/loadout'
 import * as Proficiencies from '@simulacrum/ruleset-dnd5e/proficiency'
 import { HitPointResourcePool, TemporaryHitPointResourcePool } from '@simulacrum/ruleset-dnd5e/resource-pool'
 import { HalfCasterSlots, SpellSlots1, SpellSlots2, SpellSlots3, SpellSlots4, SpellSlots5 } from '@simulacrum/ruleset-dnd5e/spellcasting'
@@ -60,7 +61,7 @@ import {
   SelectLevel2Plan,
   SelectLevel6Plan,
 } from '@simulacrum/ruleset-dnd5e/eberron-forge-of-the-artificer/magic-item-plan'
-import { HomunculusServant } from '@simulacrum/ruleset-dnd5e/eberron-forge-of-the-artificer/spell'
+import { Artificer } from '@simulacrum/ruleset-dnd5e/eberron-forge-of-the-artificer/spell'
 import { SpellcastingAbility } from '@simulacrum/ruleset-dnd5e/bonus-type'
 import { AbilityPatchProps } from '@simulacrum/ruleset/ability'
 import { Blinded, Deafened, Paralyzed, Poisoned } from '@simulacrum/ruleset-dnd5e/condition'
@@ -117,12 +118,6 @@ const intelligenceUses: ResourcePool = {
   refresh: onLongRest,
 }
 
-// The base ruleset's spells can't carry an Artificer tag for the shared loadouts' slots to filter by, and slots that list every spell by name are
-// unreadable, so the Artificer's spells have loadouts of their own
-export const ArtificerCantripLoadout = Loadout.defineLoadoutType('artificer/cantrip', { name: 'Artificer Cantrips' })
-
-export const ArtificerSpellLoadout = Loadout.defineLoadoutType('artificer/prepared-spell', { name: 'Prepared Artificer Spells' })
-
 export const Spellcasting = Traits.defineTrait('artificer/spellcasting', {
   name: 'Artificer Spellcasting',
   description:
@@ -146,6 +141,92 @@ export const Spellcasting = Traits.defineTrait('artificer/spellcasting', {
       )
     ),
     CharacterEffects.gainTrait(HalfCasterSlots),
+    CharacterEffects.modifyAbilities(
+      {
+        specificOptions: [
+          Spells.AcidSplash,
+          Spells.DancingLights,
+          Spells.Elementalism,
+          Spells.FireBolt,
+          Spells.Guidance,
+          Spells.Light,
+          Spells.MageHand,
+          Spells.Message,
+          Spells.PoisonSpray,
+          Spells.Prestidigitation,
+          Spells.RayOfFrost,
+          Spells.Resistance,
+          Spells.ShockingGrasp,
+          Spells.SpareTheDying,
+          Spells.ThornWhip,
+          Spells.Thunderclap,
+          Spells.TrueStrike,
+          Spells.Alarm,
+          Spells.CureWounds,
+          Spells.DetectMagic,
+          Spells.DisguiseSelf,
+          Spells.ExpeditiousRetreat,
+          Spells.FaerieFire,
+          Spells.FalseLife,
+          Spells.FeatherFall,
+          Spells.Grease,
+          Spells.Identify,
+          Spells.Jump,
+          Spells.Longstrider,
+          Spells.PurifyFoodAndDrink,
+          Spells.Sanctuary,
+          Spells.Aid,
+          Spells.AlterSelf,
+          Spells.ArcaneLock,
+          Spells.ArcaneVigor,
+          Spells.Blur,
+          Spells.ContinualFlame,
+          Spells.Darkvision,
+          Spells.DragonsBreath,
+          Spells.EnhanceAbility,
+          Spells.EnlargeReduce,
+          Spells.HeatMetal,
+          Spells.Invisibility,
+          Spells.LesserRestoration,
+          Spells.Levitate,
+          Spells.MagicMouth,
+          Spells.MagicWeapon,
+          Spells.ProtectionFromPoison,
+          Spells.RopeTrick,
+          Spells.SeeInvisibility,
+          Spells.SpiderClimb,
+          Spells.Web,
+          Spells.Blink,
+          Spells.CreateFoodAndWater,
+          Spells.DispelMagic,
+          Spells.ElementalWeapon,
+          Spells.Fly,
+          Spells.GlyphOfWarding,
+          Spells.Haste,
+          Spells.ProtectionFromEnergy,
+          Spells.Revivify,
+          Spells.WaterBreathing,
+          Spells.WaterWalk,
+          Spells.ArcaneEye,
+          Spells.Fabricate,
+          Spells.FreedomOfMovement,
+          Spells.LeomundsSecretChest,
+          Spells.MordenkainensFaithfulHound,
+          Spells.MordenkainensPrivateSanctum,
+          Spells.OtilukesResilientSphere,
+          Spells.StoneShape,
+          Spells.Stoneskin,
+          Spells.SummonConstruct,
+          Spells.AnimateObjects,
+          Spells.BigbysHand,
+          Spells.CircleOfPower,
+          Spells.Creation,
+          Spells.GreaterRestoration,
+          Spells.WallOfStone,
+        ],
+      },
+      Attributes.modifier(Patches.patch<AbilityPatchProps>({ tags: Patches.concatenate([Artificer]) }))
+    ),
     CharacterEffects.conditional(
       Expressions.and([
         Expressions.greaterThanOrEqual(CharacterValues.Level, 4),
@@ -236,39 +317,10 @@ export const Level1 = Traits.defineTrait('artificer/level-1', {
     CharacterEffects.gainTrait(ArtisansTools.TinkersTools),
     CharacterEffects.gainCharacterOption(SelectSkillProficiency),
     CharacterEffects.gainTrait(Spellcasting),
-    CharacterEffects.gainAbility(Spells.AcidSplash, ArtificerCantripLoadout),
-    CharacterEffects.gainAbility(Spells.DancingLights, ArtificerCantripLoadout),
-    CharacterEffects.gainAbility(Spells.Elementalism, ArtificerCantripLoadout),
-    CharacterEffects.gainAbility(Spells.FireBolt, ArtificerCantripLoadout),
-    CharacterEffects.gainAbility(Spells.Guidance, ArtificerCantripLoadout),
-    CharacterEffects.gainAbility(Spells.Light, ArtificerCantripLoadout),
-    CharacterEffects.gainAbility(Spells.MageHand, ArtificerCantripLoadout),
-    CharacterEffects.gainAbility(Spells.Message, ArtificerCantripLoadout),
-    CharacterEffects.gainAbility(Spells.PoisonSpray, ArtificerCantripLoadout),
-    CharacterEffects.gainAbility(Spells.Prestidigitation, ArtificerCantripLoadout),
-    CharacterEffects.gainAbility(Spells.RayOfFrost, ArtificerCantripLoadout),
-    CharacterEffects.gainAbility(Spells.Resistance, ArtificerCantripLoadout),
-    CharacterEffects.gainAbility(Spells.ShockingGrasp, ArtificerCantripLoadout),
-    CharacterEffects.gainAbility(Spells.SpareTheDying, ArtificerCantripLoadout),
-    CharacterEffects.gainAbility(Spells.ThornWhip, ArtificerCantripLoadout),
-    CharacterEffects.gainAbility(Spells.Thunderclap, ArtificerCantripLoadout),
-    CharacterEffects.gainAbility(Spells.TrueStrike, ArtificerCantripLoadout),
-    CharacterEffects.gainLoadoutSlot(ArtificerCantripLoadout, { count: 2 }),
-    CharacterEffects.gainAbility(Spells.Alarm, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.CureWounds, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DetectMagic, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DisguiseSelf, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ExpeditiousRetreat, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FaerieFire, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FalseLife, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FeatherFall, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Grease, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Identify, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Jump, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Longstrider, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.PurifyFoodAndDrink, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Sanctuary, ArtificerSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, { count: 2 }),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Artificer, Spells.Cantrip] }, CantripLoadout),
+    CharacterEffects.gainLoadoutSlot(CantripLoadout, { count: 2, filter: { tags: [Spells.Spell, Artificer] } }),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Artificer, Spells.Rank1] }, PreparedSpellLoadout),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { count: 2, filter: { tags: [Spells.Spell, Artificer] } }),
     CharacterEffects.gainAbility(Spells.Mending),
   ],
 })
@@ -298,7 +350,7 @@ export const Level2 = Traits.defineTrait('artificer/level-2', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectLevel2Plan, { count: 4 }),
     CharacterEffects.gainLoadoutSlot(ReplicatedItemLoadout, { count: 2 }),
-    CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, {}),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Artificer] } }),
   ],
 })
 
@@ -332,7 +384,7 @@ export const Level3 = Traits.defineTrait('artificer/level-3', {
     CharacterEffects.modifyCharacteristic(ArtificerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectArtificerSubclass),
-    CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, {}),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Artificer] } }),
   ],
 })
 
@@ -344,7 +396,7 @@ export const Level4 = Traits.defineTrait('artificer/level-4', {
     CharacterEffects.modifyCharacteristic(ArtificerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectFeat),
-    CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, {}),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Artificer] } }),
   ],
 })
 
@@ -355,29 +407,8 @@ export const Level5 = Traits.defineTrait('artificer/level-5', {
   effects: [
     CharacterEffects.modifyCharacteristic(ArtificerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainAbility(Spells.Aid, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.AlterSelf, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ArcaneLock, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ArcaneVigor, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Blur, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ContinualFlame, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Darkvision, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DragonsBreath, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.EnhanceAbility, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.EnlargeReduce, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.HeatMetal, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(HomunculusServant, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Invisibility, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.LesserRestoration, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Levitate, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.MagicMouth, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.MagicWeapon, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ProtectionFromPoison, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.RopeTrick, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SeeInvisibility, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SpiderClimb, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Web, ArtificerSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, {}),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Artificer, Spells.Rank2] }, PreparedSpellLoadout),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Artificer] } }),
   ],
 })
 
@@ -468,7 +499,7 @@ export const Level7 = Traits.defineTrait('artificer/level-7', {
   effects: [
     CharacterEffects.modifyCharacteristic(ArtificerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, {}),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Artificer] } }),
   ],
 })
 
@@ -520,18 +551,8 @@ export const Level9 = Traits.defineTrait('artificer/level-9', {
   effects: [
     CharacterEffects.modifyCharacteristic(ArtificerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainAbility(Spells.Blink, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.CreateFoodAndWater, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DispelMagic, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ElementalWeapon, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Fly, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.GlyphOfWarding, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Haste, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ProtectionFromEnergy, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Revivify, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.WaterBreathing, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.WaterWalk, ArtificerSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, { count: 2 }),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Artificer, Spells.Rank3] }, PreparedSpellLoadout),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { count: 2, filter: { tags: [Spells.Spell, Artificer] } }),
   ],
 })
 
@@ -544,7 +565,7 @@ export const Level10 = Traits.defineTrait('artificer/level-10', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectLevel10Plan),
     CharacterEffects.gainLoadoutSlot(ReplicatedItemLoadout, {}),
-    CharacterEffects.gainLoadoutSlot(ArtificerCantripLoadout, {}),
+    CharacterEffects.gainLoadoutSlot(CantripLoadout, { filter: { tags: [Spells.Spell, Artificer] } }),
   ],
 })
 
@@ -561,7 +582,7 @@ export const Level11 = Traits.defineTrait('artificer/level-11', {
   effects: [
     CharacterEffects.modifyCharacteristic(ArtificerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, {}),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Artificer] } }),
   ],
 })
 
@@ -613,17 +634,8 @@ export const Level13 = Traits.defineTrait('artificer/level-13', {
   effects: [
     CharacterEffects.modifyCharacteristic(ArtificerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainAbility(Spells.ArcaneEye, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Fabricate, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FreedomOfMovement, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.LeomundsSecretChest, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.MordenkainensFaithfulHound, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.MordenkainensPrivateSanctum, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.OtilukesResilientSphere, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.StoneShape, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Stoneskin, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SummonConstruct, ArtificerSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, {}),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Artificer, Spells.Rank4] }, PreparedSpellLoadout),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Artificer] } }),
   ],
 })
 
@@ -666,7 +678,7 @@ export const Level14 = Traits.defineTrait('artificer/level-14', {
     CharacterEffects.gainTrait(AdvancedArtifice),
     CharacterEffects.gainCharacterOption(SelectLevel14Plan),
     CharacterEffects.gainLoadoutSlot(ReplicatedItemLoadout, {}),
-    CharacterEffects.gainLoadoutSlot(ArtificerCantripLoadout, {}),
+    CharacterEffects.gainLoadoutSlot(CantripLoadout, { filter: { tags: [Spells.Spell, Artificer] } }),
   ],
 })
 
@@ -677,7 +689,7 @@ export const Level15 = Traits.defineTrait('artificer/level-15', {
   effects: [
     CharacterEffects.modifyCharacteristic(ArtificerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, {}),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Artificer] } }),
   ],
 })
 
@@ -699,13 +711,8 @@ export const Level17 = Traits.defineTrait('artificer/level-17', {
   effects: [
     CharacterEffects.modifyCharacteristic(ArtificerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainAbility(Spells.AnimateObjects, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.BigbysHand, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.CircleOfPower, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Creation, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.GreaterRestoration, ArtificerSpellLoadout),
-    CharacterEffects.gainAbility(Spells.WallOfStone, ArtificerSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, { count: 2 }),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Artificer, Spells.Rank5] }, PreparedSpellLoadout),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { count: 2, filter: { tags: [Spells.Spell, Artificer] } }),
   ],
 })
 
@@ -738,7 +745,7 @@ export const Level19 = Traits.defineTrait('artificer/level-19', {
     CharacterEffects.modifyCharacteristic(ArtificerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectEpicBoon),
-    CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, {}),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Artificer] } }),
   ],
 })
 
@@ -2782,8 +2789,6 @@ export const SuperiorAtlas = Abilities.defineAbility('artificer/superior-atlas',
 export const AllArtificerEntities = [
   ArtificerLevel,
   ArcaneArmorAttack,
-  ArtificerCantripLoadout,
-  ArtificerSpellLoadout,
   ArmorModelLoadout,
   ArtificerSubclass,
   CoreTraits,

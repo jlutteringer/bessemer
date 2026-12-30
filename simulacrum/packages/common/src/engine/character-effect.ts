@@ -14,9 +14,8 @@ import { Objects } from '@bessemer/cornerstone'
 import { Expressions } from '@bessemer/cornerstone/expression'
 import * as ProgressionTables from '@simulacrum/common/engine/progression-table'
 import * as Abilities from '@simulacrum/common/engine/ability'
-import { AbilityReference } from '@simulacrum/common/engine/ability'
+import { Ability, AbilityReference } from '@simulacrum/common/engine/ability'
 import { LoadoutTypeReference } from '@simulacrum/common/engine/loadout'
-import { Ruleset } from '@simulacrum/common/engine/ruleset'
 
 export const filter = <T extends CharacterEffect>(effects: Array<CharacterEffect>, type: CharacterEffectType<T>): Array<T> => {
   const matchingEffects = effects.filter((it) => it.type === type.type)
@@ -49,7 +48,7 @@ export type GainedAbility = {
   loadout: LoadoutTypeReference | null
 }
 
-export const getGainedAbilities = (effects: Array<CharacterEffect>, ruleset: Ruleset): Array<GainedAbility> => {
+export const getGainedAbilities = (effects: Array<CharacterEffect>, abilities: Array<Ability>): Array<GainedAbility> => {
   return effects.flatMap((effect) => {
     switch (effect.type) {
       case CharacterEffects.CharacterEffectTypeEnum.GainAbility: {
@@ -58,7 +57,7 @@ export const getGainedAbilities = (effects: Array<CharacterEffect>, ruleset: Rul
       }
       case CharacterEffects.CharacterEffectTypeEnum.GainAbilities: {
         const { filter, loadout } = effect as GainAbilitiesEffect
-        return Abilities.applyFilter(Abilities.getAbilities(ruleset), filter).map((it) => ({ ability: it.id, loadout }))
+        return Abilities.applyFilter(abilities, filter).map((it) => ({ ability: it.id, loadout }))
       }
       default:
         return []

@@ -10,7 +10,7 @@ import {
 } from '@simulacrum/ruleset/character-option'
 import { Trait, TraitReference } from '@simulacrum/common/engine/trait'
 import { Abilities, ProgressionTables, Traits } from '@simulacrum/common/engine/engine'
-import { AbilityReference } from '@simulacrum/common/engine/ability'
+import { Ability, AbilityReference } from '@simulacrum/common/engine/ability'
 import { ProgressionTable } from '@simulacrum/ruleset/progression-table'
 import { Arrays, Assertions, Eithers, Objects } from '@bessemer/cornerstone'
 import { EvaluateExpression } from '@bessemer/cornerstone/expression'
@@ -20,10 +20,11 @@ import * as Rulesets from '@simulacrum/common/engine/ruleset'
 export const evaluateChoice = (
   option: CharacterOption,
   held: { traits: Array<TraitReference>; abilities: Array<AbilityReference> },
+  abilities: Array<Ability>,
   evaluate: EvaluateExpression,
   ruleset: Ruleset
 ): CharacterChoice => {
-  const available = getOptionValues(option, ruleset).filter((value) => {
+  const available = getOptionValues(option, abilities, ruleset).filter((value) => {
     return option.type === CharacterOptionType.SelectTrait
       ? (value as Trait).repeatable || !Arrays.contains(held.traits, value.id)
       : !Arrays.contains(held.abilities, value.id)
@@ -81,11 +82,11 @@ export const validateSelection = (choices: ProgressionTable<CharacterChoice>, se
   return level
 }
 
-const getOptionValues = (option: CharacterOption, ruleset: Ruleset): Array<CharacterOptionValue> => {
+const getOptionValues = (option: CharacterOption, abilities: Array<Ability>, ruleset: Ruleset): Array<CharacterOptionValue> => {
   switch (option.type) {
     case CharacterOptionType.SelectTrait:
       return Traits.applyFilter(Traits.getTraits(ruleset), option.filter)
     case CharacterOptionType.SelectAbility:
-      return Abilities.applyFilter(Abilities.getAbilities(ruleset), option.filter)
+      return Abilities.applyFilter(abilities, option.filter)
   }
 }

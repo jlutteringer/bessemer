@@ -91,8 +91,6 @@ engine can't express is written as text on the entity. Grouped by the missing ca
 The ruleset is written with raw engine calls and no local helpers, so what repeats is what the engine makes us repeat. Counts are lines in the source.
 
 - **Rulebook level tables.** The class sections' level tables are written by hand. They could be generated from the class level traits and the subclasses' `CharacterEffects.progression` rows.
-- **Dragonmark spells.** "Spells of the Mark" are added to the list of whichever class you have, so each mark repeats its spells for every class (about 350 lines). An effect that adds spells to a class's list would replace them.
-- **Spell lists.** `gainAbilities` covers the classes' own lists. Two sets of spells are still gained by name: the Artificer's (80), because an extension can't tag the base ruleset's spells, and the Dragonmark feats' (about 350), because they add a spell to a class list on one character's sheet and `gainAbilities` only sees the tags a spell was defined with.
 - **Always-prepared spells.** Each is a `gainAbility`, usually inside a `progression`. A way to gain a list of abilities by level would cover domain, oath, patron and circle spells.
 - **Spells by level.** "A spell of up to level N from this list" is a separate option for each N and each class.
 - **Saving throws.** Every one spells out the DC, `defenderRolls: true` and both outcomes (about 270), and half damage on a success another 110 times. A save with "half on success" built in would do.
