@@ -3,7 +3,7 @@ import { Trait, TraitReference } from '@simulacrum/ruleset/trait'
 import { Ruleset } from '@simulacrum/common/engine/ruleset'
 import { TraitFilter } from '@simulacrum/ruleset/trait'
 import * as Tags from '@simulacrum/common/engine/tag'
-import { Arrays } from '@bessemer/cornerstone'
+import { Arrays, Objects } from '@bessemer/cornerstone'
 import * as Rulesets from '@simulacrum/common/engine/ruleset'
 import { RulesetEntities } from '@simulacrum/ruleset'
 
@@ -26,6 +26,9 @@ export const applyFilter = (traits: Array<Trait>, filter: TraitFilter): Array<Tr
   }
   if (!Arrays.isEmpty(filter.specificOptions)) {
     filteredTraits = filteredTraits.filter((it) => Arrays.contains(filter.specificOptions, it.id))
+  }
+  if (Objects.isPresent(filter.universal)) {
+    filteredTraits = filteredTraits.filter((it) => it.universal === filter.universal)
   }
 
   return filteredTraits

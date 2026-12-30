@@ -2,7 +2,20 @@ import { Tags } from '@simulacrum/ruleset'
 
 export const Class = Tags.defineTraitTag('class', { name: 'Class' })
 
-export const Primary = Tags.defineTraitTag('primary', { name: 'Primary' })
+export const CommandoClass = Tags.defineTraitTag('class/commando', { name: 'Commando' })
+export const ImmortalClass = Tags.defineTraitTag('class/immortal', { name: 'Immortal' })
+export const OperatorClass = Tags.defineTraitTag('class/operator', { name: 'Operator' })
+export const ScoundrelClass = Tags.defineTraitTag('class/scoundrel', { name: 'Scoundrel' })
+export const WarbladeClass = Tags.defineTraitTag('class/warblade', { name: 'Warblade' })
+
+export const AllClassTags = [CommandoClass, ImmortalClass, OperatorClass, ScoundrelClass, WarbladeClass]
+
+export const CombatArchetype = Tags.defineTraitTag('archetype/combat', { name: 'Combat' })
+export const CyberneticsArchetype = Tags.defineTraitTag('archetype/cybernetics', { name: 'Cybernetics' })
+export const KhydralArchetype = Tags.defineTraitTag('archetype/khydral', { name: 'Khydral' })
+export const TechnologyArchetype = Tags.defineTraitTag('archetype/technology', { name: 'Technology' })
+
+export const AllArchetypeTags = [CombatArchetype, CyberneticsArchetype, KhydralArchetype, TechnologyArchetype]
 
 export const Hostile = Tags.defineCreatureTag('hostile', {
   name: 'Hostile',

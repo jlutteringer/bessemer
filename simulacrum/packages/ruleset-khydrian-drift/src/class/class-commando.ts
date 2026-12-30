@@ -2,7 +2,7 @@ import { Attributes, CharacterEffects, RulesetEntities, Traits, CharacterValues 
 import { BasicCombatTraining, LightArmorProficiency, MediumArmorProficiency } from '@simulacrum/ruleset-khydrian-drift/archetype/archetype-combat'
 import { WeaponLoadout } from '@simulacrum/ruleset-khydrian-drift/loadout'
 import { TacticPoints } from '@simulacrum/ruleset-khydrian-drift/resource-pool'
-import { Class, Primary } from '@simulacrum/ruleset-khydrian-drift/tag'
+import { Class, CommandoClass } from '@simulacrum/ruleset-khydrian-drift/tag'
 import {
   Agility,
   AgilityAttackRating,
@@ -26,6 +26,7 @@ export const Commando = Traits.defineTrait('commando', {
   description:
     '*"For by wise counsel thou shalt make thy war: and in multitude of counsellors there is safety."*\n\nCommandos are the professional soldiers of the sprawl, trained by corporate armies and mercenary outfits to lead squads through the worst fighting the city has to offer. They pin enemies down with suppressing fire, adapt their tactics as a fight turns, and draw on tech hardpoints and weapon specializations to fill whatever role their squad needs.',
   tags: [Class],
+  universal: false,
   effects: [
     CharacterEffects.modifyCharacteristic(FortitudeDefense, Attributes.modifier(Patches.sum(DefenseBonus.Heavy))),
     CharacterEffects.modifyCharacteristic(ReflexDefense, Attributes.modifier(Patches.sum(DefenseBonus.Medium))),
@@ -42,7 +43,7 @@ const ArsenalAttackRating = NumericExpressions.sum([ProficiencyBonus.variable, A
 
 export const Arsenal = Traits.defineTrait('commando/arsenal', {
   name: 'Arsenal',
-  tags: [Primary],
+  tags: [CommandoClass],
   prerequisites: [Traits.traitPrerequisite(Commando)],
   effects: [
     CharacterEffects.gainLoadoutSlot(WeaponLoadout),
@@ -56,14 +57,14 @@ export const Arsenal = Traits.defineTrait('commando/arsenal', {
 
 export const SoldiersStamina = Traits.defineTrait('commando/soldiers-stamina', {
   name: "Soldier's Stamina",
-  tags: [Primary],
+  tags: [CommandoClass],
   prerequisites: [Traits.traitPrerequisite(Commando)],
   effects: [CharacterEffects.descriptive('Gain healing surges...')],
 })
 
 export const Momentum = Traits.defineTrait('commando/momentum', {
   name: 'Momentum',
-  tags: [Primary],
+  tags: [CommandoClass],
   prerequisites: [Traits.traitPrerequisite(Commando)],
   effects: [CharacterEffects.modifyCharacteristic(MovementSpeed, Attributes.modifier(Patches.sum(NumericExpressions.max([Agility.variable, 1]))))],
 })
@@ -73,7 +74,7 @@ export const Sentinel = RulesetEntities.buildReference(RulesetEntities.RulesetEn
 
 export const OfficerTrait = Traits.defineTrait('commando/officer', {
   name: 'Officer',
-  tags: [Primary],
+  tags: [CommandoClass],
   prerequisites: [
     Traits.traitPrerequisite(Commando),
     SubclassLevelPrerequisite,
@@ -89,7 +90,7 @@ export const OfficerTrait = Traits.defineTrait('commando/officer', {
 
 export const AdvancedOperations = Traits.defineTrait('commando/advanced-operations', {
   name: 'Advanced Operations',
-  tags: [Primary],
+  tags: [CommandoClass],
   prerequisites: [Traits.traitPrerequisite(Commando), Traits.traitPrerequisite(Officer)],
   effects: [
     // TODO this solution doesn't work - its supposed to add 2 not set 2 - Patch solves!
@@ -100,7 +101,7 @@ export const AdvancedOperations = Traits.defineTrait('commando/advanced-operatio
 
 export const SentinelTrait = Traits.defineTrait('commando/sentinel', {
   name: 'Sentinel',
-  tags: [Primary],
+  tags: [CommandoClass],
   prerequisites: [Traits.traitPrerequisite(Commando), SubclassLevelPrerequisite, Expressions.not(Traits.traitPrerequisite(Officer))],
   effects: [],
 })

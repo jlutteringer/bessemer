@@ -14,6 +14,7 @@ export type TraitProps = RulesetEntityProps & {
   tags?: Array<TraitTag>
   prerequisites?: Array<Expression<boolean>>
   repeatable?: boolean
+  universal?: boolean
 }
 
 export type Trait = RulesetEntity & {
@@ -23,6 +24,7 @@ export type Trait = RulesetEntity & {
   tags: Array<TraitTagReference>
   prerequisites: Array<Expression<boolean>>
   repeatable: boolean
+  universal: boolean
 }
 
 export const defineTrait = (reference: string, props: TraitProps): Trait => {
@@ -30,9 +32,10 @@ export const defineTrait = (reference: string, props: TraitProps): Trait => {
     ...props,
     id: buildReference(RulesetEntityType.Trait, reference),
     description: Objects.isNil(props.description) ? null : Tiptap.fromMarkdown(props.description),
-    tags: (props.tags ?? []).map((it) => (typeof it === 'string' ? it : it.id)),
+    tags: (props.tags ?? []).map((it) => it.id),
     prerequisites: props.prerequisites ?? [],
     repeatable: props.repeatable ?? false,
+    universal: props.universal ?? true,
   }
 }
 
@@ -47,16 +50,19 @@ export const traitPrerequisite = (trait: TraitReference | Trait): Expression<boo
 export type TraitFilterProps = {
   tags?: TagFilterProps<TraitTag>
   specificOptions?: Array<TraitReference | Trait>
+  universal?: boolean
 }
 
 export type TraitFilter = {
   tags: TagFilter<TraitTagReference>
   specificOptions: Array<TraitReference>
+  universal: boolean | null
 }
 
 export const filter = (props: TraitFilterProps): TraitFilter => {
   return {
     tags: Tags.filter(props.tags ?? []),
     specificOptions: (props.specificOptions ?? []).map((it) => (typeof it === 'string' ? it : it.id)),
+    universal: props.universal ?? null,
   }
 }

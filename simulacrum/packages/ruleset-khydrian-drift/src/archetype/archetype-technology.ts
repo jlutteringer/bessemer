@@ -8,7 +8,6 @@ import { Mechanical } from '@simulacrum/ruleset-khydrian-drift/creature-type'
 import { Acid, Electric, Fire } from '@simulacrum/ruleset-khydrian-drift/damage-type'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import * as ActionEconomy from '@simulacrum/ruleset-khydrian-drift/action-economy'
-import { Primary } from '@simulacrum/ruleset-khydrian-drift/tag'
 import { GeneralLoadoutSlot, LargeTechHardpoint, MediumTechHardpoint, SmallTechHardpoint } from '@simulacrum/ruleset-khydrian-drift/loadout'
 import { Omnitool } from '@simulacrum/ruleset-khydrian-drift/tech-hardpoint'
 import { Stamina } from '@simulacrum/ruleset-khydrian-drift/resource-pool'
@@ -22,12 +21,13 @@ import {
   ReflexDefense,
   StaminaCost,
 } from '@simulacrum/ruleset-khydrian-drift/characteristic'
+import { TechnologyArchetype } from '@simulacrum/ruleset-khydrian-drift/tag'
 
 export const FutureWarfare = Traits.defineTrait('technology/future-warfare', {
   name: 'Future Warfare',
   description:
     '*"And now nothing will be restrained from them, which they have imagined to do."*\n\nMegacorp research divisions treat the battlefield as a testing ground, and their prototypes leak onto the street within a product cycle. Future Warfare is the practice of mastering that bleeding-edge hardware before it\'s patched, recalled or replaced by the next model.',
-  tags: [Primary],
+  tags: [TechnologyArchetype],
   prerequisites: [],
   effects: [CharacterEffects.gainLoadoutSlot(SmallTechHardpoint), CharacterEffects.gainLoadoutSlot(MediumTechHardpoint)],
 })
@@ -36,7 +36,7 @@ export const MountedSystems = Traits.defineTrait('technology/mounted-systems', {
   name: 'Mounted Systems',
   description:
     '*"Furbish the spears, and put on the brigandines."*\n\nChop shops along every freight corridor will weld a hardpoint mount to anything that walks in with cash, and corporate armorers do the same work with better tolerances and a non-disclosure agreement. Either way the result is the same: a second rig fixed to your frame, ready to take whatever module the next job calls for.',
-  tags: [Primary],
+  tags: [TechnologyArchetype],
   prerequisites: [Traits.traitPrerequisite(FutureWarfare)],
   effects: [
     CharacterEffects.gainLoadoutSlot(SmallTechHardpoint),
@@ -47,7 +47,7 @@ export const MountedSystems = Traits.defineTrait('technology/mounted-systems', {
 
 export const WeaponsPlatform = Traits.defineTrait('technology/weapons-platform', {
   name: 'Weapons Platform',
-  tags: [Primary],
+  tags: [TechnologyArchetype],
   prerequisites: [Traits.traitPrerequisite(MountedSystems)],
   effects: [CharacterEffects.gainLoadoutSlot(LargeTechHardpoint)],
 })
@@ -352,7 +352,7 @@ export const Incinerate = Abilities.defineAbility('technology/incinerate', {
 
 export const Arsonist = Traits.defineTrait('technology/arsonist', {
   name: 'Arsonist',
-  tags: [Primary],
+  tags: [TechnologyArchetype],
   prerequisites: [Traits.traitPrerequisite(FutureWarfare)],
   effects: [
     CharacterEffects.modifyActionEffect(Actions.damageFilter({ damageTypes: [Fire] }), Attributes.modifier(Actions.increasePotency(1))),
@@ -362,7 +362,7 @@ export const Arsonist = Traits.defineTrait('technology/arsonist', {
 
 export const Stormlord = Traits.defineTrait('technology/stormlord', {
   name: 'Stormlord',
-  tags: [Primary],
+  tags: [TechnologyArchetype],
   prerequisites: [Traits.traitPrerequisite(FutureWarfare)],
   effects: [
     CharacterEffects.modifyActionEffect(Actions.damageFilter({ damageTypes: [Electric] }), Attributes.modifier(Actions.increasePotency(1))),
@@ -374,7 +374,7 @@ export const Stormlord = Traits.defineTrait('technology/stormlord', {
 
 export const TacticalPayloads = Traits.defineTrait('technology/tactical-payloads', {
   name: 'Tactical Payloads',
-  tags: [Primary],
+  tags: [TechnologyArchetype],
   prerequisites: [Traits.traitPrerequisite(FutureWarfare)],
   effects: [],
 })
@@ -438,7 +438,7 @@ export const LightningRail = Abilities.defineAbility('technology/lightning-rail'
 
 export const AreaDenial = Traits.defineTrait('technology/area-denial', {
   name: 'Area Denial',
-  tags: [Primary],
+  tags: [TechnologyArchetype],
   prerequisites: [Traits.traitPrerequisite(TacticalPayloads)],
   effects: [],
 })

@@ -1,5 +1,5 @@
 import { CharacterOptions } from '@simulacrum/ruleset'
-import { Class, Primary } from '@simulacrum/ruleset-khydrian-drift/tag'
+import { Class } from '@simulacrum/ruleset-khydrian-drift/tag'
 import { SkillProficiency } from '@simulacrum/ruleset-khydrian-drift/skill-proficiency'
 import { AttributeIncrease } from '@simulacrum/ruleset-khydrian-drift/attribute-increase'
 
@@ -12,7 +12,7 @@ Your class gives you its own trait tree and abilities, such as a Commando’s ma
 })
 export const SelectTraitOption = CharacterOptions.selectTraitOption('select-trait-option', {
   name: 'Select Trait',
-  filter: { tags: [Primary] },
+  filter: { universal: true },
 })
 export const SelectSkillProficiency = CharacterOptions.selectTraitOption('select-skill-proficiency', {
   name: 'Skill Proficiency',

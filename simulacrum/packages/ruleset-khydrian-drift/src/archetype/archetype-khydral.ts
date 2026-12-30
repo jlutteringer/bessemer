@@ -5,24 +5,24 @@ import { RoundingMode } from '@bessemer/cornerstone/math'
 import { Patches } from '@bessemer/cornerstone'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import * as ActionEconomy from '@simulacrum/ruleset-khydrian-drift/action-economy'
-import { Primary } from '@simulacrum/ruleset-khydrian-drift/tag'
 import { GeneralLoadoutSlot } from '@simulacrum/ruleset-khydrian-drift/loadout'
 import { DeferredDamage, Stamina } from '@simulacrum/ruleset-khydrian-drift/resource-pool'
 import { FlightSpeed, MovementSpeed, StaminaCost, RangeBand } from '@simulacrum/ruleset-khydrian-drift/characteristic'
 import { LightArmor } from '@simulacrum/ruleset-khydrian-drift/armor'
+import { KhydralArchetype } from '@simulacrum/ruleset-khydrian-drift/tag'
 
 export const KhydralSensitivity = Traits.defineTrait('khydral/sensitivity', {
   name: 'Khydral Sensitivity',
   description:
     '*"For now we see through a glass, darkly; but then face to face."*\n\nThose with khydral sensitivity perceive the force only dimly, like a voice heard through a dream. They might sense danger a heartbeat early or feel the air thicken before something goes wrong, without ever knowing why. The gift lies dormant until it is trained, and only then does that faint impression begin to sharpen into something they can grasp.',
-  tags: [Primary],
+  tags: [KhydralArchetype],
   prerequisites: [],
   effects: [],
 })
 
 export const KhydralInitiate = Traits.defineTrait('khydral/initiate', {
   name: 'Khydral Initiate',
-  tags: [Primary],
+  tags: [KhydralArchetype],
   prerequisites: [Traits.traitPrerequisite(KhydralSensitivity)],
   effects: [],
 })
@@ -63,7 +63,7 @@ export const Fly = Abilities.defineAbility('khydral/fly', {
 
 export const KhydralAdept = Traits.defineTrait('khydral/adept', {
   name: 'Khydral Adept',
-  tags: [Primary],
+  tags: [KhydralArchetype],
   prerequisites: [Traits.traitPrerequisite(KhydralInitiate)],
   effects: [],
 })
@@ -112,7 +112,7 @@ export const TimeDilation = Abilities.defineAbility('khydral/time-dilation', {
 
 export const KhydralMastery = Traits.defineTrait('khydral/mastery', {
   name: 'Khydral Mastery',
-  tags: [Primary],
+  tags: [KhydralArchetype],
   prerequisites: [Traits.traitPrerequisite(KhydralAdept)],
   effects: [],
 })

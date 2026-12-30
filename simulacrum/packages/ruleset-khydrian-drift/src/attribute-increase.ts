@@ -10,6 +10,7 @@ const defineAttributeIncrease = (key: string, name: string, characteristic: Char
   return Traits.defineTrait(`attribute-increase/${key}`, {
     name: `${name} +1`,
     tags: [AttributeIncrease],
+    universal: false,
     repeatable: true,
     prerequisites: [Expressions.lessThan(characteristic.variable, ProficiencyBonus.variable)],
     effects: [CharacterEffects.modifyCharacteristic(characteristic, Attributes.modifier(Patches.sum(1)))],
