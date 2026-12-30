@@ -75,12 +75,12 @@ export const isAllowedValue = (choice: CharacterChoice, optionValue: CharacterOp
 }
 
 export const validateSelection = (choices: ProgressionTable<CharacterChoice>, selection: CharacterSelection): number => {
-  const entry = ProgressionTables.getEntries(choices).find(([_, choice]) => choice.option.id === selection.option && Objects.isNil(choice.selection))
+  const entry = ProgressionTables.getEntries(choices).find(
+    ([_, choice]) => choice.option.id === selection.option && Objects.isNil(choice.selection) && isAllowedValue(choice, selection.selection)
+  )
   Assertions.assertPresent(entry)
 
-  const [level, choice] = entry
-  Assertions.assert(isAllowedValue(choice, selection.selection))
-
+  const [level] = entry
   return level
 }
 
