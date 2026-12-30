@@ -601,6 +601,7 @@ test('Conditions and defenses link to their rules', () => {
     name: 'Links',
     actions: [
       Actions.action({
+        class: ActionClass.Action,
         effects: [
           Actions.select({
             range: 8,
@@ -635,7 +636,10 @@ test('A characteristic a condition sets belongs to the creature it is on', () =>
   })
   const ability = Abilities.defineAbility('test/fly', {
     name: 'Fly',
-    actions: [Actions.action({ effects: [Actions.select({ range: RangeBand.Touch, effects: [flying] })] }), Actions.action({ effects: [flying] })],
+    actions: [
+      Actions.action({ class: ActionClass.Action, effects: [Actions.select({ range: RangeBand.Touch, effects: [flying] })] }),
+      Actions.action({ class: ActionClass.Action, effects: [flying] }),
+    ],
   })
 
   expect(ability.actions.flatMap((it) => toLines(Actions.describeBody(it, TestRuleset)))).toEqual([
