@@ -1,15 +1,18 @@
 'use client'
 
 import * as React from 'react'
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useOptimistic, useRef, useState, useTransition } from 'react'
+import { usePathname, useRouter } from 'next/navigation'
 import {
   Box,
   Card,
   CardActionArea,
   CardContent,
+  Checkbox,
   Divider,
   Drawer,
   Fab,
+  FormControlLabel,
   Grid,
   Link,
   List,
@@ -22,8 +25,8 @@ import MenuBookIcon from '@mui/icons-material/MenuBook'
 import { Arrays, Objects } from '@bessemer/cornerstone'
 import { ContentSection } from '@simulacrum/ruleset/content'
 import { RulesetEntity, RulesetEntityReference, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
-import { Ruleset } from '@simulacrum/common/engine/ruleset'
-import { RulesetSummary } from '@simulacrum/common/ruleset/ruleset'
+import { Ruleset, RulesetExtensionReference } from '@simulacrum/common/engine/ruleset'
+import { RulesetExtensionSummary, RulesetSummary } from '@simulacrum/common/ruleset/ruleset'
 import { StandardPageHeader } from '@simulacrum/ui/layout/StandardPageHeader'
 import { RulesetEntityContent } from '@simulacrum/ui/components/RulesetEntityContent'
 import { RulesetContext, useRuleset } from '@simulacrum/ui/ruleset/use-ruleset'
@@ -175,12 +178,26 @@ export const RulebookIndex = ({ rulesets }: { rulesets: Array<RulesetSummary> })
   )
 }
 
-export const RulebookReader = ({ ruleset }: { ruleset: Ruleset }) => {
+export const RulebookReader = ({
+  ruleset,
+  extensions,
+  selectedExtensions,
+}: {
+  ruleset: Ruleset
+  extensions: Array<RulesetExtensionSummary>
+  selectedExtensions: Array<RulesetExtensionReference>
+}) => {
   const tree = useMemo(() => buildContentTree(ruleset.content), [ruleset])
 
   return (
     <RulesetContext.Provider value={ruleset}>
       <StandardPageHeader title={ruleset.name} />
+      {!Arrays.isEmpty(extensions) && (
+        <ExtensionFilter
+          extensions={extensions}
+          selected={selectedExtensions}
+        />
+      )}
       <Box sx={{ display: 'flex', gap: 4 }}>
         <RulebookNavigation
           sections={ruleset.content}
@@ -195,6 +212,42 @@ export const RulebookReader = ({ ruleset }: { ruleset: Ruleset }) => {
         </Box>
       </Box>
     </RulesetContext.Provider>
+  )
+}
+
+const ExtensionFilter = ({ extensions, selected }: { extensions: Array<RulesetExtensionSummary>; selected: Array<RulesetExtensionReference> }) => {
+  const router = useRouter()
+  const pathname = usePathname()
+  const [pending, startTransition] = useTransition()
+  // Shows the choice right away, while the server prepares the rulebook
+  const [shown, setShown] = useOptimistic(selected)
+
+  const toggleExtension = (id: RulesetExtensionReference) => {
+    const updated = extensions.map((it) => it.id).filter((it) => shown.includes(it) !== (it === id))
+    startTransition(() => {
+      setShown(updated)
+      router.replace(updated.length === extensions.length ? pathname : `${pathname}?extensions=${updated.join(',')}`, { scroll: false })
+    })
+  }
+
+  return (
+    <Box
+      aria-busy={pending}
+      sx={{ display: 'flex', flexWrap: 'wrap', columnGap: 2, mb: 2 }}
+    >
+      {extensions.map((extension) => (
+        <FormControlLabel
+          key={extension.id}
+          control={
+            <Checkbox
+              checked={shown.includes(extension.id)}
+              onChange={() => toggleExtension(extension.id)}
+            />
+          }
+          label={extension.name}
+        />
+      ))}
+    </Box>
   )
 }
 

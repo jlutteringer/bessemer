@@ -42,12 +42,12 @@ test('Test Character Choices and Selections', () => {
   expect(characteristicValue(character, 'movement-speed')).toBe(30)
   expect(characteristicValue(character, 'initiative')).toBe(2)
 
-  expect(character.abilities.filter((it) => it.loadout === null).length).toBe(4)
+  expect(character.abilities.filter((it) => it.loadout === null).length).toBe(14)
 
   character = Characters.selectOption(character, CharacterOptions.buildSelection(SelectClassLevel, Fighter.Level1), ruleset)
   expect(CharacterOptions.isSelected(character.selections, SelectClassLevel, Fighter.Level1)).toBe(true)
 
-  expect(character.abilities.filter((it) => it.loadout === null).length).toBe(5)
+  expect(character.abilities.filter((it) => it.loadout === null).length).toBe(15)
 
   character = Characters.selectOption(character, CharacterOptions.buildSelection(SelectFightingStyle, Archery), ruleset)
   expect(CharacterOptions.isSelected(character.selections, SelectFightingStyle, Archery)).toBe(true)
@@ -56,7 +56,7 @@ test('Test Character Choices and Selections', () => {
   expect(CharacterOptions.isSelected(character.selections, SelectClassLevel, Fighter.Level2)).toBe(true)
 
   // Fighter (2) grants Action Surge
-  expect(character.abilities.filter((it) => it.loadout === null).length).toBe(6)
+  expect(character.abilities.filter((it) => it.loadout === null).length).toBe(16)
 
   character = Characters.selectOption(character, CharacterOptions.buildSelection(SelectClassLevel, Fighter.Level3), ruleset)
   expect(CharacterOptions.isSelected(character.selections, SelectClassLevel, Fighter.Level3)).toBe(true)

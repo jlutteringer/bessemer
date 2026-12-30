@@ -75,3 +75,5 @@ export const Charisma = Traits.defineTrait('saving-throw-proficiency/charisma', 
     ),
   ],
 })
+
+export const AllSavingThrowProficiencyEntities = [SavingThrowProficiency, Strength, Dexterity, Constitution, Intelligence, Wisdom, Charisma]

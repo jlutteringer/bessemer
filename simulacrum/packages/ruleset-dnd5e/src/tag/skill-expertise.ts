@@ -1,20 +1,21 @@
 import { Tags, Attributes, CharacterEffects, Traits } from '@simulacrum/ruleset'
 import { PlayerCharacteristics } from '@simulacrum/ruleset-dnd5e/characteristic'
 import { Patches } from '@bessemer/cornerstone'
+import { Expressions } from '@bessemer/cornerstone/expression'
+import { TraitReference } from '@simulacrum/ruleset/trait'
 import * as SkillProficiencies from '@simulacrum/ruleset-dnd5e/tag/skill-proficiency'
 
 // FUTURE once skills are modelled as characteristics, these should require (and raise) a proficiency level rather than a specific
 // proficiency trait
 export const SkillExpertise = Tags.defineTraitTag('skill-expertise', { name: 'Skill Expertise' })
 
-const expertiseDescription = (skill: string): string => {
-  return `You have **Expertise** in ${skill}: your Proficiency Bonus is doubled for any ability check you make with it.`
-}
+// The Boon of Skill gives proficiency in every skill without the individual traits. Feats import this file, so it goes by id.
+const ProficientInAllSkills = 'trait:feat/boon-of-skill' as TraitReference
 
 export const Acrobatics = Traits.defineTrait('skill-expertise/acrobatics', {
   name: 'Acrobatics (Expertise)',
-  description: expertiseDescription('Acrobatics'),
-  prerequisites: [Traits.traitPrerequisite(SkillProficiencies.Acrobatics)],
+  description: 'You have **Expertise** in Acrobatics: your Proficiency Bonus is doubled for any ability check you make with it.',
+  prerequisites: [Expressions.or([Traits.traitPrerequisite(SkillProficiencies.Acrobatics), Traits.traitPrerequisite(ProficientInAllSkills)])],
   tags: [SkillExpertise],
   effects: [
     CharacterEffects.modifyCharacteristic(
@@ -26,8 +27,8 @@ export const Acrobatics = Traits.defineTrait('skill-expertise/acrobatics', {
 
 export const AnimalHandling = Traits.defineTrait('skill-expertise/animal-handling', {
   name: 'Animal Handling (Expertise)',
-  description: expertiseDescription('Animal Handling'),
-  prerequisites: [Traits.traitPrerequisite(SkillProficiencies.AnimalHandling)],
+  description: 'You have **Expertise** in Animal Handling: your Proficiency Bonus is doubled for any ability check you make with it.',
+  prerequisites: [Expressions.or([Traits.traitPrerequisite(SkillProficiencies.AnimalHandling), Traits.traitPrerequisite(ProficientInAllSkills)])],
   tags: [SkillExpertise],
   effects: [
     CharacterEffects.modifyCharacteristic(
@@ -39,8 +40,8 @@ export const AnimalHandling = Traits.defineTrait('skill-expertise/animal-handlin
 
 export const Arcana = Traits.defineTrait('skill-expertise/arcana', {
   name: 'Arcana (Expertise)',
-  description: expertiseDescription('Arcana'),
-  prerequisites: [Traits.traitPrerequisite(SkillProficiencies.Arcana)],
+  description: 'You have **Expertise** in Arcana: your Proficiency Bonus is doubled for any ability check you make with it.',
+  prerequisites: [Expressions.or([Traits.traitPrerequisite(SkillProficiencies.Arcana), Traits.traitPrerequisite(ProficientInAllSkills)])],
   tags: [SkillExpertise],
   effects: [
     CharacterEffects.modifyCharacteristic(
@@ -52,8 +53,8 @@ export const Arcana = Traits.defineTrait('skill-expertise/arcana', {
 
 export const Athletics = Traits.defineTrait('skill-expertise/athletics', {
   name: 'Athletics (Expertise)',
-  description: expertiseDescription('Athletics'),
-  prerequisites: [Traits.traitPrerequisite(SkillProficiencies.Athletics)],
+  description: 'You have **Expertise** in Athletics: your Proficiency Bonus is doubled for any ability check you make with it.',
+  prerequisites: [Expressions.or([Traits.traitPrerequisite(SkillProficiencies.Athletics), Traits.traitPrerequisite(ProficientInAllSkills)])],
   tags: [SkillExpertise],
   effects: [
     CharacterEffects.modifyCharacteristic(
@@ -65,8 +66,8 @@ export const Athletics = Traits.defineTrait('skill-expertise/athletics', {
 
 export const Deception = Traits.defineTrait('skill-expertise/deception', {
   name: 'Deception (Expertise)',
-  description: expertiseDescription('Deception'),
-  prerequisites: [Traits.traitPrerequisite(SkillProficiencies.Deception)],
+  description: 'You have **Expertise** in Deception: your Proficiency Bonus is doubled for any ability check you make with it.',
+  prerequisites: [Expressions.or([Traits.traitPrerequisite(SkillProficiencies.Deception), Traits.traitPrerequisite(ProficientInAllSkills)])],
   tags: [SkillExpertise],
   effects: [
     CharacterEffects.modifyCharacteristic(
@@ -78,8 +79,8 @@ export const Deception = Traits.defineTrait('skill-expertise/deception', {
 
 export const History = Traits.defineTrait('skill-expertise/history', {
   name: 'History (Expertise)',
-  description: expertiseDescription('History'),
-  prerequisites: [Traits.traitPrerequisite(SkillProficiencies.History)],
+  description: 'You have **Expertise** in History: your Proficiency Bonus is doubled for any ability check you make with it.',
+  prerequisites: [Expressions.or([Traits.traitPrerequisite(SkillProficiencies.History), Traits.traitPrerequisite(ProficientInAllSkills)])],
   tags: [SkillExpertise],
   effects: [
     CharacterEffects.modifyCharacteristic(
@@ -91,8 +92,8 @@ export const History = Traits.defineTrait('skill-expertise/history', {
 
 export const Insight = Traits.defineTrait('skill-expertise/insight', {
   name: 'Insight (Expertise)',
-  description: expertiseDescription('Insight'),
-  prerequisites: [Traits.traitPrerequisite(SkillProficiencies.Insight)],
+  description: 'You have **Expertise** in Insight: your Proficiency Bonus is doubled for any ability check you make with it.',
+  prerequisites: [Expressions.or([Traits.traitPrerequisite(SkillProficiencies.Insight), Traits.traitPrerequisite(ProficientInAllSkills)])],
   tags: [SkillExpertise],
   effects: [
     CharacterEffects.modifyCharacteristic(
@@ -104,8 +105,8 @@ export const Insight = Traits.defineTrait('skill-expertise/insight', {
 
 export const Intimidation = Traits.defineTrait('skill-expertise/intimidation', {
   name: 'Intimidation (Expertise)',
-  description: expertiseDescription('Intimidation'),
-  prerequisites: [Traits.traitPrerequisite(SkillProficiencies.Intimidation)],
+  description: 'You have **Expertise** in Intimidation: your Proficiency Bonus is doubled for any ability check you make with it.',
+  prerequisites: [Expressions.or([Traits.traitPrerequisite(SkillProficiencies.Intimidation), Traits.traitPrerequisite(ProficientInAllSkills)])],
   tags: [SkillExpertise],
   effects: [
     CharacterEffects.modifyCharacteristic(
@@ -117,8 +118,8 @@ export const Intimidation = Traits.defineTrait('skill-expertise/intimidation', {
 
 export const Investigation = Traits.defineTrait('skill-expertise/investigation', {
   name: 'Investigation (Expertise)',
-  description: expertiseDescription('Investigation'),
-  prerequisites: [Traits.traitPrerequisite(SkillProficiencies.Investigation)],
+  description: 'You have **Expertise** in Investigation: your Proficiency Bonus is doubled for any ability check you make with it.',
+  prerequisites: [Expressions.or([Traits.traitPrerequisite(SkillProficiencies.Investigation), Traits.traitPrerequisite(ProficientInAllSkills)])],
   tags: [SkillExpertise],
   effects: [
     CharacterEffects.modifyCharacteristic(
@@ -130,8 +131,8 @@ export const Investigation = Traits.defineTrait('skill-expertise/investigation',
 
 export const Medicine = Traits.defineTrait('skill-expertise/medicine', {
   name: 'Medicine (Expertise)',
-  description: expertiseDescription('Medicine'),
-  prerequisites: [Traits.traitPrerequisite(SkillProficiencies.Medicine)],
+  description: 'You have **Expertise** in Medicine: your Proficiency Bonus is doubled for any ability check you make with it.',
+  prerequisites: [Expressions.or([Traits.traitPrerequisite(SkillProficiencies.Medicine), Traits.traitPrerequisite(ProficientInAllSkills)])],
   tags: [SkillExpertise],
   effects: [
     CharacterEffects.modifyCharacteristic(
@@ -143,8 +144,8 @@ export const Medicine = Traits.defineTrait('skill-expertise/medicine', {
 
 export const Nature = Traits.defineTrait('skill-expertise/nature', {
   name: 'Nature (Expertise)',
-  description: expertiseDescription('Nature'),
-  prerequisites: [Traits.traitPrerequisite(SkillProficiencies.Nature)],
+  description: 'You have **Expertise** in Nature: your Proficiency Bonus is doubled for any ability check you make with it.',
+  prerequisites: [Expressions.or([Traits.traitPrerequisite(SkillProficiencies.Nature), Traits.traitPrerequisite(ProficientInAllSkills)])],
   tags: [SkillExpertise],
   effects: [
     CharacterEffects.modifyCharacteristic(
@@ -156,8 +157,8 @@ export const Nature = Traits.defineTrait('skill-expertise/nature', {
 
 export const Perception = Traits.defineTrait('skill-expertise/perception', {
   name: 'Perception (Expertise)',
-  description: expertiseDescription('Perception'),
-  prerequisites: [Traits.traitPrerequisite(SkillProficiencies.Perception)],
+  description: 'You have **Expertise** in Perception: your Proficiency Bonus is doubled for any ability check you make with it.',
+  prerequisites: [Expressions.or([Traits.traitPrerequisite(SkillProficiencies.Perception), Traits.traitPrerequisite(ProficientInAllSkills)])],
   tags: [SkillExpertise],
   effects: [
     CharacterEffects.modifyCharacteristic(
@@ -169,8 +170,8 @@ export const Perception = Traits.defineTrait('skill-expertise/perception', {
 
 export const Performance = Traits.defineTrait('skill-expertise/performance', {
   name: 'Performance (Expertise)',
-  description: expertiseDescription('Performance'),
-  prerequisites: [Traits.traitPrerequisite(SkillProficiencies.Performance)],
+  description: 'You have **Expertise** in Performance: your Proficiency Bonus is doubled for any ability check you make with it.',
+  prerequisites: [Expressions.or([Traits.traitPrerequisite(SkillProficiencies.Performance), Traits.traitPrerequisite(ProficientInAllSkills)])],
   tags: [SkillExpertise],
   effects: [
     CharacterEffects.modifyCharacteristic(
@@ -182,8 +183,8 @@ export const Performance = Traits.defineTrait('skill-expertise/performance', {
 
 export const Persuasion = Traits.defineTrait('skill-expertise/persuasion', {
   name: 'Persuasion (Expertise)',
-  description: expertiseDescription('Persuasion'),
-  prerequisites: [Traits.traitPrerequisite(SkillProficiencies.Persuasion)],
+  description: 'You have **Expertise** in Persuasion: your Proficiency Bonus is doubled for any ability check you make with it.',
+  prerequisites: [Expressions.or([Traits.traitPrerequisite(SkillProficiencies.Persuasion), Traits.traitPrerequisite(ProficientInAllSkills)])],
   tags: [SkillExpertise],
   effects: [
     CharacterEffects.modifyCharacteristic(
@@ -195,8 +196,8 @@ export const Persuasion = Traits.defineTrait('skill-expertise/persuasion', {
 
 export const Religion = Traits.defineTrait('skill-expertise/religion', {
   name: 'Religion (Expertise)',
-  description: expertiseDescription('Religion'),
-  prerequisites: [Traits.traitPrerequisite(SkillProficiencies.Religion)],
+  description: 'You have **Expertise** in Religion: your Proficiency Bonus is doubled for any ability check you make with it.',
+  prerequisites: [Expressions.or([Traits.traitPrerequisite(SkillProficiencies.Religion), Traits.traitPrerequisite(ProficientInAllSkills)])],
   tags: [SkillExpertise],
   effects: [
     CharacterEffects.modifyCharacteristic(
@@ -208,8 +209,8 @@ export const Religion = Traits.defineTrait('skill-expertise/religion', {
 
 export const SleightOfHand = Traits.defineTrait('skill-expertise/sleight-of-hand', {
   name: 'Sleight of Hand (Expertise)',
-  description: expertiseDescription('Sleight of Hand'),
-  prerequisites: [Traits.traitPrerequisite(SkillProficiencies.SleightOfHand)],
+  description: 'You have **Expertise** in Sleight of Hand: your Proficiency Bonus is doubled for any ability check you make with it.',
+  prerequisites: [Expressions.or([Traits.traitPrerequisite(SkillProficiencies.SleightOfHand), Traits.traitPrerequisite(ProficientInAllSkills)])],
   tags: [SkillExpertise],
   effects: [
     CharacterEffects.modifyCharacteristic(
@@ -221,8 +222,8 @@ export const SleightOfHand = Traits.defineTrait('skill-expertise/sleight-of-hand
 
 export const Stealth = Traits.defineTrait('skill-expertise/stealth', {
   name: 'Stealth (Expertise)',
-  description: expertiseDescription('Stealth'),
-  prerequisites: [Traits.traitPrerequisite(SkillProficiencies.Stealth)],
+  description: 'You have **Expertise** in Stealth: your Proficiency Bonus is doubled for any ability check you make with it.',
+  prerequisites: [Expressions.or([Traits.traitPrerequisite(SkillProficiencies.Stealth), Traits.traitPrerequisite(ProficientInAllSkills)])],
   tags: [SkillExpertise],
   effects: [
     CharacterEffects.modifyCharacteristic(
@@ -234,8 +235,8 @@ export const Stealth = Traits.defineTrait('skill-expertise/stealth', {
 
 export const Survival = Traits.defineTrait('skill-expertise/survival', {
   name: 'Survival (Expertise)',
-  description: expertiseDescription('Survival'),
-  prerequisites: [Traits.traitPrerequisite(SkillProficiencies.Survival)],
+  description: 'You have **Expertise** in Survival: your Proficiency Bonus is doubled for any ability check you make with it.',
+  prerequisites: [Expressions.or([Traits.traitPrerequisite(SkillProficiencies.Survival), Traits.traitPrerequisite(ProficientInAllSkills)])],
   tags: [SkillExpertise],
   effects: [
     CharacterEffects.modifyCharacteristic(
@@ -244,3 +245,25 @@ export const Survival = Traits.defineTrait('skill-expertise/survival', {
     ),
   ],
 })
+
+export const AllSkillExpertiseEntities = [
+  SkillExpertise,
+  Acrobatics,
+  AnimalHandling,
+  Arcana,
+  Athletics,
+  Deception,
+  History,
+  Insight,
+  Intimidation,
+  Investigation,
+  Medicine,
+  Nature,
+  Perception,
+  Performance,
+  Persuasion,
+  Religion,
+  SleightOfHand,
+  Stealth,
+  Survival,
+]

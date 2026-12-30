@@ -2,7 +2,7 @@ import { Characteristics, CharacterValues } from '@simulacrum/ruleset'
 import { ObjectPaths } from '@bessemer/cornerstone'
 import { Potency } from '@simulacrum/ruleset/damage'
 import { Characteristic, CharacteristicTemplate } from '@simulacrum/ruleset/characteristic'
-import { Expression, NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
+import { NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
 import { RoundingMode } from '@bessemer/cornerstone/math'
 
 export const VitalityPoolTemplate: CharacteristicTemplate = Characteristics.defineTemplate('vitality-pool', {
@@ -218,15 +218,6 @@ export const InitiativeRating: Characteristic = Characteristics.defineCharacteri
   baseValue: Agility.variable,
 })
 
-export const defenseRating = (base: number, attribute: Expression<number>): Expression<number> => {
-  return NumericExpressions.sum([
-    base,
-    ProficiencyBonus.variable,
-    attribute,
-    NumericExpressions.round(NumericExpressions.multiply([ProficiencyBonus.variable, 0.5]), 0, RoundingMode.Ceiling),
-  ])
-}
-
 export const DefenseBonus = {
   Medium: 3,
   Heavy: 5,
@@ -241,19 +232,34 @@ export const ArmorClass: Characteristic = Characteristics.defineCharacteristic({
 export const FortitudeDefense: Characteristic = Characteristics.defineCharacteristic({
   group: DefensesGroup,
   template: FortitudeDefenseTemplate,
-  baseValue: defenseRating(6, Brawn.variable),
+  baseValue: NumericExpressions.sum([
+    6,
+    ProficiencyBonus.variable,
+    Brawn.variable,
+    NumericExpressions.round(NumericExpressions.multiply([ProficiencyBonus.variable, 0.5]), 0, RoundingMode.Ceiling),
+  ]),
 })
 
 export const ReflexDefense: Characteristic = Characteristics.defineCharacteristic({
   group: DefensesGroup,
   template: ReflexDefenseTemplate,
-  baseValue: defenseRating(6, Agility.variable),
+  baseValue: NumericExpressions.sum([
+    6,
+    ProficiencyBonus.variable,
+    Agility.variable,
+    NumericExpressions.round(NumericExpressions.multiply([ProficiencyBonus.variable, 0.5]), 0, RoundingMode.Ceiling),
+  ]),
 })
 
 export const WillDefense: Characteristic = Characteristics.defineCharacteristic({
   group: DefensesGroup,
   template: WillDefenseTemplate,
-  baseValue: defenseRating(6, Willpower.variable),
+  baseValue: NumericExpressions.sum([
+    6,
+    ProficiencyBonus.variable,
+    Willpower.variable,
+    NumericExpressions.round(NumericExpressions.multiply([ProficiencyBonus.variable, 0.5]), 0, RoundingMode.Ceiling),
+  ]),
 })
 
 export const BrawnAttackRating: Characteristic = Characteristics.defineCharacteristic({

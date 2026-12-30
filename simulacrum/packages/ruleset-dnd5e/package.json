@@ -14,6 +14,14 @@
       "import": "./dist/eberron-forge-of-the-artificer/index.js",
       "types": "./dist/eberron-forge-of-the-artificer/index.d.ts"
     },
+    "./heroes-of-faerun": {
+      "import": "./dist/heroes-of-faerun/index.js",
+      "types": "./dist/heroes-of-faerun/index.d.ts"
+    },
+    "./ravenloft-the-horrors-within": {
+      "import": "./dist/ravenloft-the-horrors-within/index.js",
+      "types": "./dist/ravenloft-the-horrors-within/index.d.ts"
+    },
     "./*": {
       "import": "./dist/*.js",
       "types": "./dist/*.d.ts"

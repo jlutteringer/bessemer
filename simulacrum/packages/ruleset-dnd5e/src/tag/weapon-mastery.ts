@@ -1,249 +1,770 @@
-import { Abilities, CharacterEffects } from '@simulacrum/ruleset'
+import { Abilities, ActionDurations, Actions, CharacterEffects } from '@simulacrum/ruleset'
+import { NumericExpressions } from '@bessemer/cornerstone/expression'
+import { ActionRole, MovementType, TriggerEvent, TurnBoundary } from '@simulacrum/ruleset/action'
+import { ActionClass } from '@simulacrum/ruleset/action-class'
+import { Melee, WeaponAttack } from '@simulacrum/ruleset-dnd5e/action-tag'
+import { PlayerCharacteristics } from '@simulacrum/ruleset-dnd5e/characteristic'
+import { Prone } from '@simulacrum/ruleset-dnd5e/condition'
+import { Slashing } from '@simulacrum/ruleset-dnd5e/damage-type'
 import { WeaponMasteryLoadout } from '@simulacrum/ruleset-dnd5e/loadout'
+import { AttackRoll } from '@simulacrum/ruleset-dnd5e/test-tag'
 
-// Descriptions of each weapon mastery property, shared by every weapon that has it
-const MasteryDescriptions = {
-  Cleave:
-    "Once per turn, when you hit a creature with a melee attack using this weapon, you can make another melee attack with it against a different creature within 5 feet of the first. That second hit deals the weapon's damage without adding your ability modifier, unless the modifier is negative.",
-  Graze:
-    "If your attack with this weapon misses, the target still takes damage equal to the ability modifier you used for the attack. The damage is the weapon's damage type and can only be increased by raising that modifier.",
-  Nick: 'When you make the extra attack granted by the **Light** property, you can make it as part of the Attack action instead of as a Bonus Action. You can do this once per turn.',
-  Push: 'If you hit a creature with this weapon, you can push it up to 10 feet straight away from you, provided it is Large or smaller.',
-  Sap: 'If you hit a creature with this weapon, it has **Disadvantage** on its next attack roll before the start of your next turn.',
-  Slow: "If you hit a creature with this weapon and deal damage, you can reduce its Speed by 10 feet until the start of your next turn. Hitting it again doesn't reduce its Speed any further.",
-  Topple:
-    'If you hit a creature with this weapon, you can force it to make a Constitution saving throw (DC 8 + the ability modifier used for the attack + your Proficiency Bonus). On a failure, it has the **Prone** condition.',
-  Vex: 'If you hit a creature with this weapon and deal damage, you have **Advantage** on your next attack roll against that creature before the end of your next turn.',
-}
+const { ConstitutionSave, MovementSpeed, StrengthModifier, StrengthSaveDC } = PlayerCharacteristics
 
-// Each weapon's mastery property, as an ability that takes a Weapon Mastery loadout slot: a character with Weapon Mastery chooses which
-// kinds of weapons to use the property of, and can change them after a Long Rest
+const untilStartOfNextTurn = ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart })
+
 export const Club = Abilities.defineAbility('weapon-mastery/club', {
+  actions: [
+    Actions.action({
+      description: "Hitting the same creature more than once with this property doesn't reduce its Speed by more than 10 feet.",
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Club, and the attack deals damage to the target.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [
+          Actions.condition('Slowed', {
+            duration: untilStartOfNextTurn,
+            effects: [Actions.bonus(MovementSpeed, -10)],
+          }),
+        ]),
+      ],
+    }),
+  ],
   name: 'Club (Slow)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Slow)],
 })
 
 export const Dagger = Abilities.defineAbility('weapon-mastery/dagger', {
+  effects: [
+    CharacterEffects.descriptive(
+      'When you make the extra attack of the **Light** property with a Dagger, you can make it as part of the Attack action instead of as a Bonus Action. You can make this extra attack only once per turn.'
+    ),
+  ],
   name: 'Dagger (Nick)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Nick)],
 })
 
 export const Greatclub = Abilities.defineAbility('weapon-mastery/greatclub', {
+  actions: [
+    Actions.action({
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Greatclub, and the target is a Large or smaller creature.',
+      },
+      effects: [Actions.on(ActionRole.Object, [Actions.move(MovementType.Push, 10)])],
+    }),
+  ],
   name: 'Greatclub (Push)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Push)],
 })
 
 export const Handaxe = Abilities.defineAbility('weapon-mastery/handaxe', {
+  actions: [
+    Actions.action({
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Handaxe, and the attack deals damage to the target.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [
+          Actions.descriptive('You have **Advantage** on your next attack roll against it before the end of your next turn.'),
+        ]),
+      ],
+    }),
+  ],
   name: 'Handaxe (Vex)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Vex)],
 })
 
 export const Javelin = Abilities.defineAbility('weapon-mastery/javelin', {
+  actions: [
+    Actions.action({
+      description: "Hitting the same creature more than once with this property doesn't reduce its Speed by more than 10 feet.",
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Javelin, and the attack deals damage to the target.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [
+          Actions.condition('Slowed', {
+            duration: untilStartOfNextTurn,
+            effects: [Actions.bonus(MovementSpeed, -10)],
+          }),
+        ]),
+      ],
+    }),
+  ],
   name: 'Javelin (Slow)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Slow)],
 })
 
 export const LightHammer = Abilities.defineAbility('weapon-mastery/light-hammer', {
+  effects: [
+    CharacterEffects.descriptive(
+      'When you make the extra attack of the **Light** property with a Light Hammer, you can make it as part of the Attack action instead of as a Bonus Action. You can make this extra attack only once per turn.'
+    ),
+  ],
   name: 'Light Hammer (Nick)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Nick)],
 })
 
 export const Mace = Abilities.defineAbility('weapon-mastery/mace', {
+  actions: [
+    Actions.action({
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Mace.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [Actions.descriptive('It has **Disadvantage** on its next attack roll before the start of your next turn.')]),
+      ],
+    }),
+  ],
   name: 'Mace (Sap)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Sap)],
 })
 
 export const Quarterstaff = Abilities.defineAbility('weapon-mastery/quarterstaff', {
+  actions: [
+    Actions.action({
+      description: 'If you made the attack roll with an ability modifier other than Strength, the DC uses that modifier instead.',
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Quarterstaff.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [
+          Actions.test({
+            offense: StrengthSaveDC,
+            defense: ConstitutionSave,
+            defenderRolls: true,
+            outcomes: {
+              success: [Actions.condition(Prone)],
+            },
+          }),
+        ]),
+      ],
+    }),
+  ],
   name: 'Quarterstaff (Topple)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Topple)],
 })
 
 export const Sickle = Abilities.defineAbility('weapon-mastery/sickle', {
+  effects: [
+    CharacterEffects.descriptive(
+      'When you make the extra attack of the **Light** property with a Sickle, you can make it as part of the Attack action instead of as a Bonus Action. You can make this extra attack only once per turn.'
+    ),
+  ],
   name: 'Sickle (Nick)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Nick)],
 })
 
 export const Spear = Abilities.defineAbility('weapon-mastery/spear', {
+  actions: [
+    Actions.action({
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Spear.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [Actions.descriptive('It has **Disadvantage** on its next attack roll before the start of your next turn.')]),
+      ],
+    }),
+  ],
   name: 'Spear (Sap)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Sap)],
 })
 
 export const Dart = Abilities.defineAbility('weapon-mastery/dart', {
+  actions: [
+    Actions.action({
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Dart, and the attack deals damage to the target.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [
+          Actions.descriptive('You have **Advantage** on your next attack roll against it before the end of your next turn.'),
+        ]),
+      ],
+    }),
+  ],
   name: 'Dart (Vex)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Vex)],
 })
 
 export const LightCrossbow = Abilities.defineAbility('weapon-mastery/light-crossbow', {
+  actions: [
+    Actions.action({
+      description: "Hitting the same creature more than once with this property doesn't reduce its Speed by more than 10 feet.",
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Light Crossbow, and the attack deals damage to the target.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [
+          Actions.condition('Slowed', {
+            duration: untilStartOfNextTurn,
+            effects: [Actions.bonus(MovementSpeed, -10)],
+          }),
+        ]),
+      ],
+    }),
+  ],
   name: 'Light Crossbow (Slow)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Slow)],
 })
 
 export const Shortbow = Abilities.defineAbility('weapon-mastery/shortbow', {
+  actions: [
+    Actions.action({
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Shortbow, and the attack deals damage to the target.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [
+          Actions.descriptive('You have **Advantage** on your next attack roll against it before the end of your next turn.'),
+        ]),
+      ],
+    }),
+  ],
   name: 'Shortbow (Vex)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Vex)],
 })
 
 export const Sling = Abilities.defineAbility('weapon-mastery/sling', {
+  actions: [
+    Actions.action({
+      description: "Hitting the same creature more than once with this property doesn't reduce its Speed by more than 10 feet.",
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Sling, and the attack deals damage to the target.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [
+          Actions.condition('Slowed', {
+            duration: untilStartOfNextTurn,
+            effects: [Actions.bonus(MovementSpeed, -10)],
+          }),
+        ]),
+      ],
+    }),
+  ],
   name: 'Sling (Slow)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Slow)],
 })
 
 export const Battleaxe = Abilities.defineAbility('weapon-mastery/battleaxe', {
+  actions: [
+    Actions.action({
+      description: 'If you made the attack roll with an ability modifier other than Strength, the DC uses that modifier instead.',
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Battleaxe.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [
+          Actions.test({
+            offense: StrengthSaveDC,
+            defense: ConstitutionSave,
+            defenderRolls: true,
+            outcomes: {
+              success: [Actions.condition(Prone)],
+            },
+          }),
+        ]),
+      ],
+    }),
+  ],
   name: 'Battleaxe (Topple)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Topple)],
 })
 
 export const Flail = Abilities.defineAbility('weapon-mastery/flail', {
+  actions: [
+    Actions.action({
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Flail.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [Actions.descriptive('It has **Disadvantage** on its next attack roll before the start of your next turn.')]),
+      ],
+    }),
+  ],
   name: 'Flail (Sap)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Sap)],
 })
 
 export const Glaive = Abilities.defineAbility('weapon-mastery/glaive', {
+  actions: [
+    Actions.action({
+      description: 'The damage uses the ability modifier you made the attack roll with, and can be increased only by increasing that modifier.',
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.FailsTest,
+        tests: [AttackRoll],
+        requirement: 'You attacked with a Glaive.',
+      },
+      effects: [Actions.on(ActionRole.Object, [Actions.damage(StrengthModifier.variable, Slashing)])],
+    }),
+  ],
   name: 'Glaive (Graze)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Graze)],
 })
 
 export const Greataxe = Abilities.defineAbility('weapon-mastery/greataxe', {
+  actions: [
+    Actions.action({
+      description: 'You can make this extra attack only once per turn.',
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        source: {
+          tags: [Melee],
+        },
+        requirement: 'You attacked with a Greataxe.',
+      },
+      effects: [
+        Actions.select({
+          from: ActionRole.Object,
+          range: 5,
+          effects: [
+            Actions.descriptive('If it is also within your reach, make a melee attack roll against it with the Greataxe:'),
+            Actions.useAttack(
+              {
+                tags: [Melee, WeaponAttack],
+              },
+              {
+                damageBonus: Actions.negative(NumericExpressions.max([0, StrengthModifier.variable])),
+              }
+            ),
+          ],
+        }),
+      ],
+    }),
+  ],
   name: 'Greataxe (Cleave)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Cleave)],
 })
 
 export const Greatsword = Abilities.defineAbility('weapon-mastery/greatsword', {
+  actions: [
+    Actions.action({
+      description: 'The damage uses the ability modifier you made the attack roll with, and can be increased only by increasing that modifier.',
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.FailsTest,
+        tests: [AttackRoll],
+        requirement: 'You attacked with a Greatsword.',
+      },
+      effects: [Actions.on(ActionRole.Object, [Actions.damage(StrengthModifier.variable, Slashing)])],
+    }),
+  ],
   name: 'Greatsword (Graze)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Graze)],
 })
 
 export const Halberd = Abilities.defineAbility('weapon-mastery/halberd', {
+  actions: [
+    Actions.action({
+      description: 'You can make this extra attack only once per turn.',
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        source: {
+          tags: [Melee],
+        },
+        requirement: 'You attacked with a Halberd.',
+      },
+      effects: [
+        Actions.select({
+          from: ActionRole.Object,
+          range: 5,
+          effects: [
+            Actions.descriptive('If it is also within your reach, make a melee attack roll against it with the Halberd:'),
+            Actions.useAttack(
+              {
+                tags: [Melee, WeaponAttack],
+              },
+              {
+                damageBonus: Actions.negative(NumericExpressions.max([0, StrengthModifier.variable])),
+              }
+            ),
+          ],
+        }),
+      ],
+    }),
+  ],
   name: 'Halberd (Cleave)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Cleave)],
 })
 
 export const Lance = Abilities.defineAbility('weapon-mastery/lance', {
+  actions: [
+    Actions.action({
+      description: 'If you made the attack roll with an ability modifier other than Strength, the DC uses that modifier instead.',
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Lance.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [
+          Actions.test({
+            offense: StrengthSaveDC,
+            defense: ConstitutionSave,
+            defenderRolls: true,
+            outcomes: {
+              success: [Actions.condition(Prone)],
+            },
+          }),
+        ]),
+      ],
+    }),
+  ],
   name: 'Lance (Topple)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Topple)],
 })
 
 export const Longsword = Abilities.defineAbility('weapon-mastery/longsword', {
+  actions: [
+    Actions.action({
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Longsword.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [Actions.descriptive('It has **Disadvantage** on its next attack roll before the start of your next turn.')]),
+      ],
+    }),
+  ],
   name: 'Longsword (Sap)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Sap)],
 })
 
 export const Maul = Abilities.defineAbility('weapon-mastery/maul', {
+  actions: [
+    Actions.action({
+      description: 'If you made the attack roll with an ability modifier other than Strength, the DC uses that modifier instead.',
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Maul.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [
+          Actions.test({
+            offense: StrengthSaveDC,
+            defense: ConstitutionSave,
+            defenderRolls: true,
+            outcomes: {
+              success: [Actions.condition(Prone)],
+            },
+          }),
+        ]),
+      ],
+    }),
+  ],
   name: 'Maul (Topple)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Topple)],
 })
 
 export const Morningstar = Abilities.defineAbility('weapon-mastery/morningstar', {
+  actions: [
+    Actions.action({
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Morningstar.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [Actions.descriptive('It has **Disadvantage** on its next attack roll before the start of your next turn.')]),
+      ],
+    }),
+  ],
   name: 'Morningstar (Sap)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Sap)],
 })
 
 export const Pike = Abilities.defineAbility('weapon-mastery/pike', {
+  actions: [
+    Actions.action({
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Pike, and the target is a Large or smaller creature.',
+      },
+      effects: [Actions.on(ActionRole.Object, [Actions.move(MovementType.Push, 10)])],
+    }),
+  ],
   name: 'Pike (Push)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Push)],
 })
 
 export const Rapier = Abilities.defineAbility('weapon-mastery/rapier', {
+  actions: [
+    Actions.action({
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Rapier, and the attack deals damage to the target.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [
+          Actions.descriptive('You have **Advantage** on your next attack roll against it before the end of your next turn.'),
+        ]),
+      ],
+    }),
+  ],
   name: 'Rapier (Vex)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Vex)],
 })
 
 export const Scimitar = Abilities.defineAbility('weapon-mastery/scimitar', {
+  effects: [
+    CharacterEffects.descriptive(
+      'When you make the extra attack of the **Light** property with a Scimitar, you can make it as part of the Attack action instead of as a Bonus Action. You can make this extra attack only once per turn.'
+    ),
+  ],
   name: 'Scimitar (Nick)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Nick)],
 })
 
 export const Shortsword = Abilities.defineAbility('weapon-mastery/shortsword', {
+  actions: [
+    Actions.action({
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Shortsword, and the attack deals damage to the target.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [
+          Actions.descriptive('You have **Advantage** on your next attack roll against it before the end of your next turn.'),
+        ]),
+      ],
+    }),
+  ],
   name: 'Shortsword (Vex)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Vex)],
 })
 
 export const Trident = Abilities.defineAbility('weapon-mastery/trident', {
+  actions: [
+    Actions.action({
+      description: 'If you made the attack roll with an ability modifier other than Strength, the DC uses that modifier instead.',
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Trident.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [
+          Actions.test({
+            offense: StrengthSaveDC,
+            defense: ConstitutionSave,
+            defenderRolls: true,
+            outcomes: {
+              success: [Actions.condition(Prone)],
+            },
+          }),
+        ]),
+      ],
+    }),
+  ],
   name: 'Trident (Topple)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Topple)],
 })
 
 export const Warhammer = Abilities.defineAbility('weapon-mastery/warhammer', {
+  actions: [
+    Actions.action({
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Warhammer, and the target is a Large or smaller creature.',
+      },
+      effects: [Actions.on(ActionRole.Object, [Actions.move(MovementType.Push, 10)])],
+    }),
+  ],
   name: 'Warhammer (Push)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Push)],
 })
 
 export const WarPick = Abilities.defineAbility('weapon-mastery/war-pick', {
+  actions: [
+    Actions.action({
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a War Pick.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [Actions.descriptive('It has **Disadvantage** on its next attack roll before the start of your next turn.')]),
+      ],
+    }),
+  ],
   name: 'War Pick (Sap)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Sap)],
 })
 
 export const Whip = Abilities.defineAbility('weapon-mastery/whip', {
+  actions: [
+    Actions.action({
+      description: "Hitting the same creature more than once with this property doesn't reduce its Speed by more than 10 feet.",
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Whip, and the attack deals damage to the target.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [
+          Actions.condition('Slowed', {
+            duration: untilStartOfNextTurn,
+            effects: [Actions.bonus(MovementSpeed, -10)],
+          }),
+        ]),
+      ],
+    }),
+  ],
   name: 'Whip (Slow)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Slow)],
 })
 
 export const Blowgun = Abilities.defineAbility('weapon-mastery/blowgun', {
+  actions: [
+    Actions.action({
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Blowgun, and the attack deals damage to the target.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [
+          Actions.descriptive('You have **Advantage** on your next attack roll against it before the end of your next turn.'),
+        ]),
+      ],
+    }),
+  ],
   name: 'Blowgun (Vex)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Vex)],
 })
 
 export const HandCrossbow = Abilities.defineAbility('weapon-mastery/hand-crossbow', {
+  actions: [
+    Actions.action({
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Hand Crossbow, and the attack deals damage to the target.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [
+          Actions.descriptive('You have **Advantage** on your next attack roll against it before the end of your next turn.'),
+        ]),
+      ],
+    }),
+  ],
   name: 'Hand Crossbow (Vex)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Vex)],
 })
 
 export const HeavyCrossbow = Abilities.defineAbility('weapon-mastery/heavy-crossbow', {
+  actions: [
+    Actions.action({
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Heavy Crossbow, and the target is a Large or smaller creature.',
+      },
+      effects: [Actions.on(ActionRole.Object, [Actions.move(MovementType.Push, 10)])],
+    }),
+  ],
   name: 'Heavy Crossbow (Push)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Push)],
 })
 
 export const Longbow = Abilities.defineAbility('weapon-mastery/longbow', {
+  actions: [
+    Actions.action({
+      description: "Hitting the same creature more than once with this property doesn't reduce its Speed by more than 10 feet.",
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Longbow, and the attack deals damage to the target.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [
+          Actions.condition('Slowed', {
+            duration: untilStartOfNextTurn,
+            effects: [Actions.bonus(MovementSpeed, -10)],
+          }),
+        ]),
+      ],
+    }),
+  ],
   name: 'Longbow (Slow)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Slow)],
 })
 
 export const Musket = Abilities.defineAbility('weapon-mastery/musket', {
+  actions: [
+    Actions.action({
+      description: "Hitting the same creature more than once with this property doesn't reduce its Speed by more than 10 feet.",
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Musket, and the attack deals damage to the target.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [
+          Actions.condition('Slowed', {
+            duration: untilStartOfNextTurn,
+            effects: [Actions.bonus(MovementSpeed, -10)],
+          }),
+        ]),
+      ],
+    }),
+  ],
   name: 'Musket (Slow)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Slow)],
 })
 
 export const Pistol = Abilities.defineAbility('weapon-mastery/pistol', {
+  actions: [
+    Actions.action({
+      class: ActionClass.Free,
+      trigger: {
+        event: TriggerEvent.HitsWithAttack,
+        requirement: 'You attacked with a Pistol, and the attack deals damage to the target.',
+      },
+      effects: [
+        Actions.on(ActionRole.Object, [
+          Actions.descriptive('You have **Advantage** on your next attack roll against it before the end of your next turn.'),
+        ]),
+      ],
+    }),
+  ],
   name: 'Pistol (Vex)',
   loadout: WeaponMasteryLoadout,
-  effects: [CharacterEffects.descriptive(MasteryDescriptions.Vex)],
 })
 
 export const WeaponMasteries = [
@@ -287,4 +808,4 @@ export const WeaponMasteries = [
   Pistol,
 ]
 
-// Access to every weapon's mastery property, for the Weapon Mastery loadout; every character has this, through the ruleset
+export const AllWeaponMasteryEntities = WeaponMasteries
