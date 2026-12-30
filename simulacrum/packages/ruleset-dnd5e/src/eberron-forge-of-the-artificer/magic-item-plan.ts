@@ -38,37 +38,27 @@ export const ReplicatedItemLoadout = Loadout.defineLoadoutType('artificer/replic
 /** One option per group of plans, each also offering those of the lower levels. */
 export const SelectLevel2Plan = CharacterOptions.selectTraitOption('artificer/select-magic-item-plan', {
   name: 'Plans Known',
-  filter: {
-    tags: [MagicItemPlan, [Level2Plan]],
-  },
+  filter: { tags: [MagicItemPlan, [Level2Plan]] },
 })
 
 export const SelectLevel6Plan = CharacterOptions.selectTraitOption('artificer/select-magic-item-plan-level-6', {
   name: 'Plans Known',
-  filter: {
-    tags: [MagicItemPlan, [Level2Plan, Level6Plan]],
-  },
+  filter: { tags: [MagicItemPlan, [Level2Plan, Level6Plan]] },
 })
 
 export const SelectLevel10Plan = CharacterOptions.selectTraitOption('artificer/select-magic-item-plan-level-10', {
   name: 'Plans Known',
-  filter: {
-    tags: [MagicItemPlan, [Level2Plan, Level6Plan, Level10Plan]],
-  },
+  filter: { tags: [MagicItemPlan, [Level2Plan, Level6Plan, Level10Plan]] },
 })
 
 export const SelectLevel14Plan = CharacterOptions.selectTraitOption('artificer/select-magic-item-plan-level-14', {
   name: 'Plans Known',
-  filter: {
-    tags: [MagicItemPlan, [Level2Plan, Level6Plan, Level10Plan, Level14Plan]],
-  },
+  filter: { tags: [MagicItemPlan, [Level2Plan, Level6Plan, Level10Plan, Level14Plan]] },
 })
 
 export const SelectArmorPlan = CharacterOptions.selectTraitOption('artificer/select-armor-plan', {
   name: 'Armor Plan',
-  filter: {
-    tags: [MagicItemPlan, [Level2Plan, Level6Plan], ArmorPlan],
-  },
+  filter: { tags: [MagicItemPlan, [Level2Plan, Level6Plan], ArmorPlan] },
 })
 
 const MagicArmor: Combinability = { type: CombinabilityType.Singleton, class: 'magic-armor' }
@@ -193,12 +183,7 @@ export const ItemManifoldTool = Abilities.defineAbility('artificer/item/manifold
     }),
   ],
   effects: [CharacterEffects.descriptive('You have proficiency with the tool in any form it takes.')],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const PlanManifoldTool = Traits.defineTrait('artificer/plan/manifold-tool', {
@@ -303,10 +288,7 @@ export const ItemShield1 = Abilities.defineAbility('artificer/item/shield-1', {
   effects: [
     CharacterEffects.modifyCharacteristic(
       ArmorClass,
-      Attributes.modifier(Patches.sum(1), {
-        condition: IsWieldingShield,
-        combinability: MagicShield,
-      })
+      Attributes.modifier(Patches.sum(1), { condition: IsWieldingShield, combinability: MagicShield })
     ),
   ],
   costs: [],
@@ -428,13 +410,7 @@ export const ItemArmor1 = Abilities.defineAbility('artificer/item/armor-1', {
   tags: [ReplicatedItem, ReplicatedArmor],
   actions: [],
   effects: [
-    CharacterEffects.modifyCharacteristic(
-      ArmorClass,
-      Attributes.modifier(Patches.sum(1), {
-        condition: IsWearingArmor,
-        combinability: MagicArmor,
-      })
-    ),
+    CharacterEffects.modifyCharacteristic(ArmorClass, Attributes.modifier(Patches.sum(1), { condition: IsWearingArmor, combinability: MagicArmor })),
   ],
   costs: [],
 })
@@ -485,12 +461,7 @@ export const ItemBootsOfTheWindingPath = Abilities.defineAbility('artificer/item
     }),
   ],
   effects: [],
-  costs: [
-    {
-      cost: 1,
-      resource: BonusActions,
-    },
-  ],
+  costs: [{ cost: 1, resource: BonusActions }],
 })
 
 export const PlanBootsOfTheWindingPath = Traits.defineTrait('artificer/plan/boots-of-the-winding-path', {
@@ -556,28 +527,13 @@ export const ItemDazzlingWeapon = Abilities.defineAbility('artificer/item/dazzli
       description:
         'While holding the weapon, you make it shed Bright Light in a 30-foot radius and Dim Light for an additional 30 feet, or put it out.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: BonusActions }],
     }),
     Actions.action({
       name: 'Dazzle',
       class: ActionClass.Reaction,
-      costs: [
-        {
-          cost: 1,
-          resource: Reactions,
-        },
-        {
-          cost: 1,
-        },
-      ],
-      trigger: {
-        event: TriggerEvent.HitByAttack,
-      },
+      costs: [{ cost: 1, resource: Reactions }, { cost: 1 }],
+      trigger: { event: TriggerEvent.HitByAttack },
       effects: [
         Actions.on(ActionRole.Object, [
           Actions.descriptive(
@@ -589,15 +545,7 @@ export const ItemDazzlingWeapon = Abilities.defineAbility('artificer/item/dazzli
   ],
   effects: [],
   costs: [],
-  resource: {
-    size: 4,
-    refresh: [
-      {
-        period: GameTimeUnit.Day,
-        amount: RandomExpressions.dice(1, 4),
-      },
-    ],
-  },
+  resource: { size: 4, refresh: [{ period: GameTimeUnit.Day, amount: RandomExpressions.dice(1, 4) }] },
 })
 
 export const PlanDazzlingWeapon = Traits.defineTrait('artificer/plan/dazzling-weapon', {
@@ -725,24 +673,8 @@ export const ItemMindSharpener = Abilities.defineAbility('artificer/item/mind-sh
     }),
   ],
   effects: [],
-  costs: [
-    {
-      cost: 1,
-      resource: Reactions,
-    },
-    {
-      cost: 1,
-    },
-  ],
-  resource: {
-    size: 4,
-    refresh: [
-      {
-        period: GameTimeUnit.Day,
-        amount: RandomExpressions.dice(1, 4),
-      },
-    ],
-  },
+  costs: [{ cost: 1, resource: Reactions }, { cost: 1 }],
+  resource: { size: 4, refresh: [{ period: GameTimeUnit.Day, amount: RandomExpressions.dice(1, 4) }] },
 })
 
 export const PlanMindSharpener = Traits.defineTrait('artificer/plan/mind-sharpener', {
@@ -806,9 +738,7 @@ export const ItemRepulsionShield = Abilities.defineAbility('artificer/item/repul
       class: ActionClass.Reaction,
       trigger: {
         event: TriggerEvent.HitByAttack,
-        source: {
-          tags: [Melee],
-        },
+        source: { tags: [Melee] },
         requirement: 'You are holding the shield, and the attacker is Large or smaller and within 5 feet of you.',
       },
       effects: [Actions.on(ActionRole.Object, [Actions.move(MovementType.Push, 15)])],
@@ -817,30 +747,11 @@ export const ItemRepulsionShield = Abilities.defineAbility('artificer/item/repul
   effects: [
     CharacterEffects.modifyCharacteristic(
       ArmorClass,
-      Attributes.modifier(Patches.sum(1), {
-        condition: IsWieldingShield,
-        combinability: MagicShield,
-      })
+      Attributes.modifier(Patches.sum(1), { condition: IsWieldingShield, combinability: MagicShield })
     ),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: Reactions,
-    },
-    {
-      cost: 1,
-    },
-  ],
-  resource: {
-    size: 4,
-    refresh: [
-      {
-        period: GameTimeUnit.Day,
-        amount: RandomExpressions.dice(1, 4),
-      },
-    ],
-  },
+  costs: [{ cost: 1, resource: Reactions }, { cost: 1 }],
+  resource: { size: 4, refresh: [{ period: GameTimeUnit.Day, amount: RandomExpressions.dice(1, 4) }] },
 })
 
 export const PlanRepulsionShield = Traits.defineTrait('artificer/plan/repulsion-shield', {
@@ -922,39 +833,17 @@ export const ItemSpellRefuelingRing = Abilities.defineAbility('artificer/item/sp
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.choose([
-            {
-              effects: [Actions.gainResource(SpellSlots1, 1)],
-            },
-            {
-              effects: [Actions.gainResource(SpellSlots2, 1)],
-            },
-            {
-              effects: [Actions.gainResource(SpellSlots3, 1)],
-            },
+            { effects: [Actions.gainResource(SpellSlots1, 1)] },
+            { effects: [Actions.gainResource(SpellSlots2, 1)] },
+            { effects: [Actions.gainResource(SpellSlots3, 1)] },
           ]),
         ]),
       ],
     }),
   ],
   effects: [],
-  costs: [
-    {
-      cost: 1,
-      resource: BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.Day,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
+  costs: [{ cost: 1, resource: BonusActions }, { cost: 1 }],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.Day, amount: RelativeAmount.All }] },
 })
 
 export const PlanSpellRefuelingRing = Traits.defineTrait('artificer/plan/spell-refueling-ring', {
@@ -1155,10 +1044,7 @@ export const ItemShield2 = Abilities.defineAbility('artificer/item/shield-2', {
   effects: [
     CharacterEffects.modifyCharacteristic(
       ArmorClass,
-      Attributes.modifier(Patches.sum(2), {
-        condition: IsWieldingShield,
-        combinability: MagicShield,
-      })
+      Attributes.modifier(Patches.sum(2), { condition: IsWieldingShield, combinability: MagicShield })
     ),
   ],
   costs: [],
@@ -1261,13 +1147,7 @@ export const ItemArmor2 = Abilities.defineAbility('artificer/item/armor-2', {
   tags: [ReplicatedItem, ReplicatedArmor],
   actions: [],
   effects: [
-    CharacterEffects.modifyCharacteristic(
-      ArmorClass,
-      Attributes.modifier(Patches.sum(2), {
-        condition: IsWearingArmor,
-        combinability: MagicArmor,
-      })
-    ),
+    CharacterEffects.modifyCharacteristic(ArmorClass, Attributes.modifier(Patches.sum(2), { condition: IsWearingArmor, combinability: MagicArmor })),
   ],
   costs: [],
 })

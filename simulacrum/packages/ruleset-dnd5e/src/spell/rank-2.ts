@@ -79,21 +79,13 @@ export const Aid = Abilities.defineAbility('spell/aid', {
       description:
         '**Components:** V, S, M (a strip of white cloth)\n\nYou can be one of the targets. The bonus applies to the Hit Point maximum.\n\n**Higher-Level Slot:** +5 Hit Points, both maximum and current, per slot level above 2.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 30,
           count: 3,
           effects: [
-            Actions.condition('Aid', {
-              duration: ActionDurations.hours(8),
-              effects: [Actions.bonus(HitPoints, 5)],
-            }),
+            Actions.condition('Aid', { duration: ActionDurations.hours(8), effects: [Actions.bonus(HitPoints, 5)] }),
             Actions.gainResource(HitPointResourcePool, 5),
           ],
         }),
@@ -111,12 +103,7 @@ export const AlterSelf = Abilities.defineAbility('spell/alter-self', {
       name: 'Alter Self',
       description: '**Components:** V, S\n\nYou reshape your body, choosing one of the forms below when you cast the spell.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Alter Self', {
@@ -161,12 +148,7 @@ export const AnimalMessenger = Abilities.defineAbility('spell/animal-messenger',
       description:
         "**Components:** V, S, M (a morsel of food)\n\nTarget a Tiny Beast you can see; one whose Challenge Rating isn't 0 succeeds on the save automatically.\n\nYou name a place you have visited, a recipient who fits a general description, and a message of up to 25 words. The Beast covers about 25 miles per 24 hours, or 50 if it can fly. On arrival it delivers the message to the creature you described, mimicking the way you said it. If the spell ends first, the message is lost and the Beast returns to where you cast it.\n\n**Higher-Level Slot:** +48 hours of duration per slot level above 2.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 30,
@@ -202,12 +184,7 @@ export const ArcaneLock = Abilities.defineAbility('spell/arcane-lock', {
       description:
         '**Range:** Touch · **Components:** V, S, M (gold dust worth 25+ GP, which the spell consumes) · **Duration:** Until dispelled\n\nTouch a closed door, window, gate, container, or hatch. You and any creatures you designate on casting can open and close it normally. You can also set a password that unlocks it for 1 minute when spoken within 5 feet of it.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -234,12 +211,7 @@ export const ArcaneVigor = Abilities.defineAbility('spell/arcane-vigor', {
       description:
         '**Components:** V, S · **Duration:** Instantaneous\n\nRoll one or two of your unexpended Hit Point Dice, which are then expended.\n\n**Higher-Level Slot:** you can roll one more Hit Point Die per slot level above 2.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.gainResource(
@@ -281,12 +253,7 @@ export const Barkskin = Abilities.defineAbility('spell/barkskin', {
       name: 'Barkskin',
       description: '**Range:** Touch · **Components:** V, S, M (a handful of bark)\n\nThe target must be willing.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -312,12 +279,7 @@ export const BeastSense = Abilities.defineAbility('spell/beast-sense', {
       name: 'Beast Sense',
       description: '**Range:** Touch · **Components:** S\n\nThe Beast must be willing.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -338,16 +300,7 @@ export const BeastSense = Abilities.defineAbility('spell/beast-sense', {
 
 const blindnessDeafnessDuration = [
   ActionDurations.minutes(1),
-  ActionDurations.endsOn(
-    {
-      event: 'TurnEnd',
-    },
-    {
-      offense: PlayerCharacteristics.SpellSaveDC,
-      defense: ConstitutionSave,
-      defenderRolls: true,
-    }
-  ),
+  ActionDurations.endsOn({ event: 'TurnEnd' }, { offense: PlayerCharacteristics.SpellSaveDC, defense: ConstitutionSave, defenderRolls: true }),
 ]
 
 export const BlindnessDeafness = Abilities.defineAbility('spell/blindness-deafness', {
@@ -359,12 +312,7 @@ export const BlindnessDeafness = Abilities.defineAbility('spell/blindness-deafne
       name: 'Blindness/Deafness',
       description: '**Components:** V\n\nYou must be able to see the target.\n\n**Higher-Level Slot:** one more target per slot level above 2.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 120,
@@ -376,20 +324,8 @@ export const BlindnessDeafness = Abilities.defineAbility('spell/blindness-deafne
               outcomes: {
                 success: [
                   Actions.choose([
-                    {
-                      effects: [
-                        Actions.condition(Blinded, {
-                          duration: blindnessDeafnessDuration,
-                        }),
-                      ],
-                    },
-                    {
-                      effects: [
-                        Actions.condition(Deafened, {
-                          duration: blindnessDeafnessDuration,
-                        }),
-                      ],
-                    },
+                    { effects: [Actions.condition(Blinded, { duration: blindnessDeafnessDuration })] },
+                    { effects: [Actions.condition(Deafened, { duration: blindnessDeafnessDuration })] },
                   ]),
                 ],
               },
@@ -410,12 +346,7 @@ export const Blur = Abilities.defineAbility('spell/blur', {
       name: 'Blur',
       description: '**Components:** V',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Blur', {
@@ -441,19 +372,11 @@ export const CalmEmotions = Abilities.defineAbility('spell/calm-emotions', {
       name: 'Calm Emotions',
       description: '**Components:** V, S\n\nYou choose an effect separately for each creature.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,
-          area: {
-            type: AreaShape.Sphere,
-            radius: 20,
-          },
+          area: { type: AreaShape.Sphere, radius: 20 },
           filter: [Humanoid],
           effects: [
             Actions.test({
@@ -508,20 +431,12 @@ export const CloudOfDaggers = Abilities.defineAbility('spell/cloud-of-daggers', 
       description:
         '**Components:** V, S, M (a sliver of glass)\n\nThe ongoing damage applies to a creature that enters the Cube, ends its turn there, or has the Cube move into its space. A creature takes damage from the spell only once per turn.\n\n**Higher-Level Slot:** +2d4 damage per slot level above 2.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.zone({
           name: 'the daggers',
           range: 60,
-          area: {
-            type: AreaShape.Cube,
-            size: 5,
-          },
+          area: { type: AreaShape.Cube, size: 5 },
           duration: [Duration.Concentration, ActionDurations.minutes(1)],
           immediateEffects: [Actions.damage(RandomExpressions.dice(4, 4), Slashing)],
           ongoingEffects: [Actions.damage(RandomExpressions.dice(4, 4), Slashing)],
@@ -549,12 +464,7 @@ export const ContinualFlame = Abilities.defineAbility('spell/continual-flame', {
       name: 'Continual Flame',
       description: '**Range:** Touch · **Components:** V, S, M (ruby dust worth 50+ GP, which the spell consumes) · **Duration:** Until dispelled',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -585,29 +495,19 @@ export const CordonOfArrows = Abilities.defineAbility('spell/cordon-of-arrows', 
       description:
         "**Range:** Touch · **Components:** V, S, M (an ornamental braid)\n\nTouch up to four nonmagical Arrows or Bolts and plant them in the ground in your space, where they can't be physically uprooted. The ongoing effect applies to a creature other than you that comes within 30 feet of them for the first time on a turn or ends its turn there: one piece flies at it and is then destroyed, whatever the save. The spell ends when no ammunition is left. When you cast it, you can designate any creatures for it to ignore.\n\n**Higher-Level Slot:** two more pieces of ammunition per slot level above 2.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.zone({
           name: 'the cordon',
           range: TouchRange,
-          area: {
-            type: AreaShape.Sphere,
-            radius: 30,
-          },
+          area: { type: AreaShape.Sphere, radius: 30 },
           duration: ActionDurations.hours(8),
           ongoingEffects: [
             Actions.test({
               offense: PlayerCharacteristics.SpellSaveDC,
               defense: DexteritySave,
               defenderRolls: true,
-              outcomes: {
-                success: [Actions.damage(RandomExpressions.dice(2, 4), Piercing)],
-              },
+              outcomes: { success: [Actions.damage(RandomExpressions.dice(2, 4), Piercing)] },
             }),
           ],
         }),
@@ -626,12 +526,7 @@ export const CrownOfMadness = Abilities.defineAbility('spell/crown-of-madness', 
       description:
         "**Components:** V, S · **Duration:** Concentration, up to 1 minute\n\nYou must be able to see the target, which succeeds on the save automatically if it isn't a Humanoid. If you don't take the Magic action to maintain control on each of your later turns, the spell ends.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 120,
@@ -647,14 +542,8 @@ export const CrownOfMadness = Abilities.defineAbility('spell/crown-of-madness', 
                       Duration.Concentration,
                       ActionDurations.minutes(1),
                       ActionDurations.endsOn(
-                        {
-                          event: 'TurnEnd',
-                        },
-                        {
-                          offense: PlayerCharacteristics.SpellSaveDC,
-                          defense: WisdomSave,
-                          defenderRolls: true,
-                        }
+                        { event: 'TurnEnd' },
+                        { offense: PlayerCharacteristics.SpellSaveDC, defense: WisdomSave, defenderRolls: true }
                       ),
                       ActionDurations.upkeep(
                         Actions.action({
@@ -691,20 +580,12 @@ export const Darkness = Abilities.defineAbility('spell/darkness', {
       description:
         "**Components:** V, M (bat fur and a piece of coal)\n\nMagical Darkness fills the area. Darkvision can't see through it, and nonmagical light can't illuminate it.\n\nYou can instead cast the spell on an object that isn't being worn or carried, so that the Darkness fills a 15-foot Emanation from it. Covering the object with something opaque blocks the Darkness.\n\nIf any of the area overlaps Bright Light or Dim Light made by a spell of level 2 or lower, that spell is dispelled.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.zone({
           name: 'the Darkness',
           range: 60,
-          area: {
-            type: AreaShape.Sphere,
-            radius: 15,
-          },
+          area: { type: AreaShape.Sphere, radius: 15 },
           duration: [Duration.Concentration, ActionDurations.minutes(10)],
         }),
       ],
@@ -721,12 +602,7 @@ export const Darkvision = Abilities.defineAbility('spell/darkvision', {
       name: 'Darkvision',
       description: '**Range:** Touch · **Components:** V, S, M (a dried carrot)\n\nThe target must be willing.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -753,12 +629,7 @@ export const DetectThoughts = Abilities.defineAbility('spell/detect-thoughts', {
       description:
         '**Components:** V, S, M (1 Copper Piece)\n\nYou use Sense Thoughts or Read Thoughts as part of casting the spell, and can use either again on your later turns.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Detect Thoughts', {
@@ -838,12 +709,7 @@ export const DragonsBreath = Abilities.defineAbility('spell/dragons-breath', {
       description:
         '**Range:** Touch · **Components:** V, S, M (a hot pepper)\n\nThe target must be willing. Choose Acid, Cold, Fire, Lightning, or Poison as the damage type when you cast the spell. The saves are against your spell save DC.\n\n**Higher-Level Slot:** +1d6 damage per slot level above 2.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -858,10 +724,7 @@ export const DragonsBreath = Abilities.defineAbility('spell/dragons-breath', {
                   costs: actionCost,
                   effects: [
                     Actions.select({
-                      area: {
-                        type: AreaShape.Cone,
-                        length: 15,
-                      },
+                      area: { type: AreaShape.Cone, length: 15 },
                       effects: [
                         Actions.test({
                           offense: PlayerCharacteristics.SpellSaveDC,
@@ -895,12 +758,7 @@ export const EnhanceAbility = Abilities.defineAbility('spell/enhance-ability', {
       description:
         '**Range:** Touch · **Components:** V, S, M (fur or a feather)\n\nChoose Strength, Dexterity, Intelligence, Wisdom, or Charisma.\n\n**Higher-Level Slot:** one more target per slot level above 2. You can choose a different ability for each.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -927,12 +785,7 @@ export const EnlargeReduce = Abilities.defineAbility('spell/enlarge-reduce', {
       description:
         "**Components:** V, S, M (a pinch of powdered iron)\n\nYou must be able to see the target. Only an unwilling creature makes the save; anything else is affected automatically. An object can't be worn or carried.\n\nEverything a targeted creature is wearing and carrying changes size with it. An item it drops returns to normal size at once, and a thrown weapon or piece of ammunition does so right after it hits or misses.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 30,
@@ -993,12 +846,7 @@ export const Enthrall = Abilities.defineAbility('spell/enthrall', {
       description:
         '**Components:** V, S\n\nYou must be able to see the targets. One that you or your companions are fighting succeeds on the save automatically.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,
@@ -1034,12 +882,7 @@ export const FindSteed = Abilities.defineAbility('spell/find-steed', {
       description:
         "**Range:** 30 feet · **Components:** V, S · **Duration:** Instantaneous\n\nYou summon a loyal steed that looks like a Large, rideable animal of your choice, such as a horse, camel, dire wolf, or elk. You choose its creature type each time you cast the spell. If you already have a steed from this spell, the new one replaces it.\n\n- **Stat block:** it is Large and Neutral, has 2 Hit Dice (d10s) and Passive Perception 11, and adds no proficiency to its saves. Its Proficiency Bonus equals yours, and its attack bonus and save DC equal your spell attack modifier and spell save DC. It has telepathy with a range of 1 mile that works only with you.\n- **Life Bond:** when you regain Hit Points from a spell of level 1 or higher, the steed regains as many if you're within 5 feet of it.\n- **Combat:** it is an ally to you and your allies, shares your Initiative count, and acts as a controlled mount while you ride it. If you are Incapacitated, it takes its turn right after yours and acts independently, focusing on protecting you.\n- **Disappearance:** it disappears if it drops to 0 Hit Points or you die, leaving behind anything it wore or carried. When you cast the spell again, you decide whether the same steed or a different one appears.\n\n**Higher-Level Slot:** the steed's Armor Class is 10 + the slot's level, its Hit Points are 5 + 10 per slot level, and it has a Hit Die per slot level. The slot's level replaces the 2 added to the damage of its slam and to Healing Touch. With a slot of level 4 or higher, it also has a Fly Speed of 60 feet.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.choose([
           {
@@ -1185,13 +1028,7 @@ export const FindSteed = Abilities.defineAbility('spell/find-steed', {
                               offense: PlayerCharacteristics.SpellSaveDC,
                               defense: WisdomSave,
                               defenderRolls: true,
-                              outcomes: {
-                                success: [
-                                  Actions.condition(Frightened, {
-                                    duration: untilEndOfYourNextTurn,
-                                  }),
-                                ],
-                              },
+                              outcomes: { success: [Actions.condition(Frightened, { duration: untilEndOfYourNextTurn })] },
                             }),
                           ],
                         }),
@@ -1218,12 +1055,7 @@ export const FindTraps = Abilities.defineAbility('spell/find-traps', {
       description:
         '**Range:** 120 feet · **Components:** V, S · **Duration:** Instantaneous\n\nYou sense whether any trap is within range and line of sight. A trap is any object or mechanism made to cause damage or other danger, such as a mechanical pit or an Alarm or Glyph of Warding spell, but not a natural hazard like a weak floor, unstable ceiling, or hidden sinkhole.\n\nYou learn that a trap is present and the general nature of its danger, but not where it is.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [],
     }),
   ],
@@ -1238,12 +1070,7 @@ export const FlameBlade = Abilities.defineAbility('spell/flame-blade', {
       name: 'Flame Blade',
       description: '**Components:** V, S, M (a sumac leaf)\n\n**Higher-Level Slot:** +1d6 damage per slot level above 2.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Flame Blade', {
@@ -1298,12 +1125,7 @@ export const FlamingSphere = Abilities.defineAbility('spell/flaming-sphere', {
       description:
         "**Components:** V, S, M (a ball of wax)\n\nThe sphere is 5 feet across and appears on the ground. It sheds Bright Light in a 20-foot radius and Dim Light for 20 feet more, and flammable objects it touches start burning if they aren't being worn or carried.\n\n**Higher-Level Slot:** +1d6 damage per slot level above 2.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.conjure({
           range: 60,
@@ -1316,9 +1138,7 @@ export const FlamingSphere = Abilities.defineAbility('spell/flaming-sphere', {
                 class: ActionClass.Free,
                 trigger: {
                   event: TriggerEvent.TurnEnd,
-                  subject: {
-                    targets: ['Ally', 'Enemy'],
-                  },
+                  subject: { targets: ['Ally', 'Enemy'] },
                   requirement: 'It is within 5 feet of the sphere.',
                 },
                 effects: [
@@ -1367,12 +1187,7 @@ export const GentleRepose = Abilities.defineAbility('spell/gentle-repose', {
       description:
         "**Range:** Touch · **Components:** V, S, M (2 Copper Pieces, which the spell consumes) · **Duration:** 10 days\n\nTouch a corpse or other remains. It is protected from decay and can't become Undead for the duration. Days spent under this spell don't count against the time limit of spells that raise the dead, such as Raise Dead.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [],
     }),
   ],
@@ -1382,9 +1197,7 @@ const gust = Actions.test({
   offense: PlayerCharacteristics.SpellSaveDC,
   defense: StrengthSave,
   defenderRolls: true,
-  outcomes: {
-    success: [Actions.move(MovementType.Push, 15)],
-  },
+  outcomes: { success: [Actions.move(MovementType.Push, 15)] },
 })
 
 export const GustOfWind = Abilities.defineAbility('spell/gust-of-wind', {
@@ -1397,21 +1210,9 @@ export const GustOfWind = Abilities.defineAbility('spell/gust-of-wind', {
       description:
         '**Components:** V, S, M (a legume seed)\n\nStrong wind blows from you in a Line 60 feet long and 10 feet wide, in a direction you choose. Creatures are pushed along the Line.\n\nThe gust disperses gas and vapor, and puts out candles and similar unprotected flames in the area. Protected flames, such as those of lanterns, have a 50 percent chance to go out.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
-        Actions.select({
-          area: {
-            type: AreaShape.Line,
-            length: 60,
-            width: 10,
-          },
-          effects: [gust],
-        }),
+        Actions.select({ area: { type: AreaShape.Line, length: 60, width: 10 }, effects: [gust] }),
         Actions.on(ActionRole.Self, [
           Actions.condition('Gust of Wind', {
             duration: [Duration.Concentration, ActionDurations.minutes(1)],
@@ -1419,9 +1220,7 @@ export const GustOfWind = Abilities.defineAbility('spell/gust-of-wind', {
             triggers: [
               Actions.trigger({
                 event: TriggerEvent.TurnEnd,
-                subject: {
-                  targets: ['Ally', 'Enemy'],
-                },
+                subject: { targets: ['Ally', 'Enemy'] },
                 requirement: 'It is in the Line.',
                 effects: [Actions.on(ActionRole.Subject, [gust])],
               }),
@@ -1452,9 +1251,7 @@ const heatMetalEffects = [
         offense: PlayerCharacteristics.SpellSaveDC,
         defense: ConstitutionSave,
         defenderRolls: true,
-        outcomes: {
-          success: [Actions.descriptive('It drops the object if it can.')],
-        },
+        outcomes: { success: [Actions.descriptive('It drops the object if it can.')] },
       }),
       Actions.descriptive(
         "Only a creature that is holding or wearing the object and takes the damage makes this save. If it doesn't drop the object, it has Disadvantage on attack rolls and ability checks until the start of your next turn."
@@ -1473,12 +1270,7 @@ export const HeatMetal = Abilities.defineAbility('spell/heat-metal', {
       description:
         '**Components:** V, S, M (a piece of iron and a flame)\n\nChoose a manufactured metal object you can see within range, such as a metal weapon or a suit of Heavy or Medium metal armor. It glows red-hot. The targets are every creature in physical contact with it.\n\n**Higher-Level Slot:** +1d8 damage per slot level above 2.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         ...heatMetalEffects,
         Actions.on(ActionRole.Self, [
@@ -1510,12 +1302,7 @@ export const HoldPerson = Abilities.defineAbility('spell/hold-person', {
       description:
         '**Components:** V, S, M (a straight piece of iron) · **Duration:** Concentration, up to 1 minute\n\nYou must be able to see the target.\n\n**Higher-Level Slot:** one more Humanoid per slot level above 2.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,
@@ -1532,14 +1319,8 @@ export const HoldPerson = Abilities.defineAbility('spell/hold-person', {
                       Duration.Concentration,
                       ActionDurations.minutes(1),
                       ActionDurations.endsOn(
-                        {
-                          event: 'TurnEnd',
-                        },
-                        {
-                          offense: PlayerCharacteristics.SpellSaveDC,
-                          defense: WisdomSave,
-                          defenderRolls: true,
-                        }
+                        { event: 'TurnEnd' },
+                        { offense: PlayerCharacteristics.SpellSaveDC, defense: WisdomSave, defenderRolls: true }
                       ),
                     ],
                   }),
@@ -1563,25 +1344,14 @@ export const Invisibility = Abilities.defineAbility('spell/invisibility', {
       description:
         '**Range:** Touch · **Components:** V, S, M (an eyelash in gum arabic) · **Duration:** Concentration, up to 1 hour\n\nThe spell also ends right after the target deals damage or casts a spell.\n\n**Higher-Level Slot:** one more target per slot level above 2.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: TouchRange,
           targets: AnyCreature,
           effects: [
             Actions.condition(Invisible, {
-              duration: [
-                Duration.Concentration,
-                ActionDurations.hours(1),
-                ActionDurations.endsOn({
-                  event: TriggerEvent.Attacks,
-                }),
-              ],
+              duration: [Duration.Concentration, ActionDurations.hours(1), ActionDurations.endsOn({ event: TriggerEvent.Attacks })],
             }),
           ],
         }),
@@ -1600,12 +1370,7 @@ export const Knock = Abilities.defineAbility('spell/knock', {
       description:
         '**Components:** V · **Duration:** Instantaneous\n\nChoose an object you can see that is kept shut by mundane or magical means, such as a door, box, chest, set of manacles, or padlock. The spell makes a loud knock that can be heard up to 300 feet away.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,
@@ -1633,22 +1398,12 @@ export const LesserRestoration = Abilities.defineAbility('spell/lesser-restorati
       name: 'Lesser Restoration',
       description: '**Range:** Touch · **Components:** V, S · **Duration:** Instantaneous',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
       effects: [
         Actions.select({
           range: TouchRange,
           targets: AnyCreature,
-          effects: [
-            Actions.end({
-              filter: [Blinded, Deafened, Paralyzed, Poisoned],
-              count: 1,
-            }),
-          ],
+          effects: [Actions.end({ filter: [Blinded, Deafened, Paralyzed, Poisoned], count: 1 })],
         }),
       ],
     }),
@@ -1665,12 +1420,7 @@ export const Levitate = Abilities.defineAbility('spell/levitate', {
       description:
         '**Components:** V, S, M (a metal spring)\n\nYou must be able to see the target. Only an unwilling creature makes the save; anything else is affected automatically. An object must be loose and weigh no more than 500 pounds.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,
@@ -1716,12 +1466,7 @@ export const LocateAnimalsOrPlants = Abilities.defineAbility('spell/locate-anima
       description:
         '**Range:** Self · **Components:** V, S, M (fur from a bloodhound) · **Duration:** Instantaneous\n\nDescribe or name a specific kind of Beast, Plant creature, or nonmagical plant. You learn the direction and distance to the closest one within 5 miles, if there is any.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [],
     }),
   ],
@@ -1737,12 +1482,7 @@ export const LocateObject = Abilities.defineAbility('spell/locate-object', {
       description:
         '**Components:** V, S, M (a forked twig)\n\nDescribe or name an object familiar to you: either a specific one that you have seen from within 30 feet at least once, or the nearest of a particular kind, such as a type of clothing, jewelry, furniture, tool, or weapon.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Locate Object', {
@@ -1787,12 +1527,7 @@ export const MagicWeapon = Abilities.defineAbility('spell/magic-weapon', {
       description:
         '**Range:** Touch · **Components:** V, S\n\nThe object must be a nonmagical weapon. The spell ends early if you cast it again.\n\n**Higher-Level Slot:** the bonus is +2 with a slot of level 3–5 and +3 with a slot of level 6 or higher.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -1819,12 +1554,7 @@ export const MelfsAcidArrow = Abilities.defineAbility('spell/melfs-acid-arrow', 
       description:
         '**Components:** V, S, M (powdered rhubarb leaf) · **Duration:** Instantaneous\n\n**Higher-Level Slot:** +1d4 damage, both initial and later, per slot level above 2.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 90,
@@ -1837,10 +1567,7 @@ export const MelfsAcidArrow = Abilities.defineAbility('spell/melfs-acid-arrow', 
                 success: [
                   Actions.damage(RandomExpressions.dice(4, 4), Acid),
                   Actions.condition('Clinging Acid', {
-                    duration: ActionDurations.rounds(1, {
-                      boundary: TurnBoundary.TurnEnd,
-                      of: ActionRole.Bearer,
-                    }),
+                    duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnEnd, of: ActionRole.Bearer }),
                     endEffects: [Actions.damage(RandomExpressions.dice(2, 4), Acid)],
                   }),
                 ],
@@ -1863,12 +1590,7 @@ export const MindSpike = Abilities.defineAbility('spell/mind-spike', {
       name: 'Mind Spike',
       description: '**Components:** S\n\nYou must be able to see the target.\n\n**Higher-Level Slot:** +1d8 damage per slot level above 2.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 120,
@@ -1909,12 +1631,7 @@ export const MirrorImage = Abilities.defineAbility('spell/mirror-image', {
       description:
         '**Components:** V, S\n\nThree illusory duplicates appear in your space, each represented by a stack. They move with you and mimic your actions, so no one can tell which image is real. Nothing else damages or affects them.\n\nA creature that is Blinded or has Blindsight or Truesight is unaffected by the spell.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Mirror Image', {
@@ -1946,12 +1663,7 @@ export const MistyStep = Abilities.defineAbility('spell/misty-step', {
       name: 'Misty Step',
       description: '**Components:** V · **Duration:** Instantaneous\n\nYou appear in an unoccupied space you can see.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
       effects: [Actions.on(ActionRole.Self, [Actions.move(MovementType.Teleport, 30)])],
     }),
   ],
@@ -1980,21 +1692,12 @@ export const Moonbeam = Abilities.defineAbility('spell/moonbeam', {
       description:
         '**Components:** V, S, M (a moonseed leaf)\n\nPale light shines down in a Cylinder with a 5-foot radius and a height of 40 feet, filling it with Dim Light. The ongoing effect applies to a creature when the area moves into its space and when it enters the area or ends its turn there. A creature makes this save only once per turn.\n\n**Higher-Level Slot:** +1d10 damage per slot level above 2.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.zone({
           name: 'the moonbeam',
           range: 120,
-          area: {
-            type: AreaShape.Cylinder,
-            radius: 5,
-            height: 40,
-          },
+          area: { type: AreaShape.Cylinder, radius: 5, height: 40 },
           duration: [Duration.Concentration, ActionDurations.minutes(1)],
           immediateEffects: [moonbeamSave],
           ongoingEffects: [moonbeamSave],
@@ -2023,12 +1726,7 @@ export const NystulsMagicAura = Abilities.defineAbility('spell/nystuls-magic-aur
       description:
         '**Range:** Touch · **Components:** V, S, M (a small square of silk)\n\nA creature must be willing, and an object must not be worn or carried. If you cast the spell on the same target every day for 30 days, the illusion lasts until dispelled.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.choose([
           {
@@ -2090,22 +1788,10 @@ export const PassWithoutTrace = Abilities.defineAbility('spell/pass-without-trac
       description:
         '**Components:** V, S, M (ashes from burned mistletoe)\n\nThe aura is a 30-foot Emanation that moves with you. Each creature you choose benefits only while it is in the aura.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.on(ActionRole.Self, [withoutTrace]),
-        Actions.select({
-          area: {
-            type: AreaShape.Sphere,
-            radius: 30,
-          },
-          count: Maths.Infinity,
-          effects: [withoutTrace],
-        }),
+        Actions.select({ area: { type: AreaShape.Sphere, radius: 30 }, count: Maths.Infinity, effects: [withoutTrace] }),
       ],
     }),
   ],
@@ -2121,12 +1807,7 @@ export const PhantasmalForce = Abilities.defineAbility('spell/phantasmal-force',
       description:
         '**Components:** V, S, M (a bit of fleece)\n\nYou must be able to see the target. You create a phantasm in its mind: an object, creature, or other phenomenon no larger than a 10-foot Cube, complete with sound, temperature, and other stimuli.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,
@@ -2214,20 +1895,13 @@ export const ProtectionFromPoison = Abilities.defineAbility('spell/protection-fr
       name: 'Protection from Poison',
       description: '**Range:** Touch · **Components:** V, S',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: TouchRange,
           targets: AnyCreature,
           effects: [
-            Actions.end({
-              filter: [Poisoned],
-            }),
+            Actions.end({ filter: [Poisoned] }),
             Actions.condition('Protection from Poison', {
               duration: ActionDurations.hours(1),
               effects: [
@@ -2251,12 +1925,7 @@ export const RayOfEnfeeblement = Abilities.defineAbility('spell/ray-of-enfeeblem
       name: 'Ray of Enfeeblement',
       description: '**Components:** V, S · **Duration:** Concentration, up to 1 minute',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,
@@ -2272,14 +1941,8 @@ export const RayOfEnfeeblement = Abilities.defineAbility('spell/ray-of-enfeeblem
                       Duration.Concentration,
                       ActionDurations.minutes(1),
                       ActionDurations.endsOn(
-                        {
-                          event: 'TurnEnd',
-                        },
-                        {
-                          offense: PlayerCharacteristics.SpellSaveDC,
-                          defense: ConstitutionSave,
-                          defenderRolls: true,
-                        }
+                        { event: 'TurnEnd' },
+                        { offense: PlayerCharacteristics.SpellSaveDC, defense: ConstitutionSave, defenderRolls: true }
                       ),
                     ],
                     effects: [
@@ -2308,12 +1971,7 @@ export const RopeTrick = Abilities.defineAbility('spell/rope-trick', {
       description:
         "**Range:** Touch · **Components:** V, S, M (a segment of rope) · **Duration:** 1 hour\n\nTouch a rope. One end rises until the rope hangs straight up from the ground or meets a ceiling. At its upper end, an Invisible 3-foot-by-5-foot portal opens to an extradimensional space that can be reached by climbing the rope. The rope can be pulled into the space or dropped out of it.\n\nThe space holds up to eight Medium or smaller creatures. Attacks, spells, and other effects can't pass into or out of it, but creatures inside can see through the portal. Anything inside drops out when the spell ends.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [],
     }),
   ],
@@ -2329,12 +1987,7 @@ export const ScorchingRay = Abilities.defineAbility('spell/scorching-ray', {
       description:
         '**Components:** V, S · **Duration:** Instantaneous\n\nYou hurl three rays, each at the same target or a different one, and make a separate attack for each.\n\n**Higher-Level Slot:** one more ray per slot level above 2.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 120,
@@ -2345,9 +1998,7 @@ export const ScorchingRay = Abilities.defineAbility('spell/scorching-ray', {
             Actions.test({
               offense: PlayerCharacteristics.SpellAttack,
               defense: PlayerCharacteristics.ArmorClass,
-              outcomes: {
-                success: [Actions.damage(RandomExpressions.dice(2, 6), Fire)],
-              },
+              outcomes: { success: [Actions.damage(RandomExpressions.dice(2, 6), Fire)] },
             }),
           ],
         }),
@@ -2365,12 +2016,7 @@ export const SeeInvisibility = Abilities.defineAbility('spell/see-invisibility',
       name: 'See Invisibility',
       description: '**Components:** V, S, M (a pinch of talc)',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('See Invisibility', {
@@ -2396,19 +2042,11 @@ export const Shatter = Abilities.defineAbility('spell/shatter', {
       description:
         "**Components:** V, S, M (a chip of mica) · **Duration:** Instantaneous\n\nA Construct has Disadvantage on the save. A nonmagical object in the area that isn't being worn or carried also takes the damage.\n\n**Higher-Level Slot:** +1d8 damage per slot level above 2.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,
-          area: {
-            type: AreaShape.Sphere,
-            radius: 10,
-          },
+          area: { type: AreaShape.Sphere, radius: 10 },
           effects: [
             Actions.test({
               offense: PlayerCharacteristics.SpellSaveDC,
@@ -2436,18 +2074,8 @@ export const ShiningSmite = Abilities.defineAbility('spell/shining-smite', {
       description:
         '**Range:** Self · **Components:** V\n\nYou cast this immediately after hitting a creature with a Melee weapon or an Unarmed Strike. The damage is extra damage from that attack.\n\n**Higher-Level Slot:** +1d6 damage per slot level above 2.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        source: {
-          tags: [Melee, [WeaponAttack, UnarmedAttack]],
-        },
-      },
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+      trigger: { event: TriggerEvent.HitsWithAttack, source: { tags: [Melee, [WeaponAttack, UnarmedAttack]] } },
       effects: [
         Actions.on(ActionRole.Object, [
           Actions.damage(RandomExpressions.dice(2, 6), Radiant),
@@ -2474,20 +2102,12 @@ export const Silence = Abilities.defineAbility('spell/silence', {
       description:
         "**Components:** V, S\n\nNo sound can be made in the area or pass through it, so spells with a Verbal component can't be cast there. A creature or object entirely inside it has Immunity to Thunder damage, and a creature is Deafened only while entirely inside.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.zone({
           name: 'the silence',
           range: 120,
-          area: {
-            type: AreaShape.Sphere,
-            radius: 20,
-          },
+          area: { type: AreaShape.Sphere, radius: 20 },
           duration: [Duration.Concentration, ActionDurations.minutes(10)],
           ongoingEffects: [Actions.condition(Deafened)],
         }),
@@ -2506,12 +2126,7 @@ export const SpiderClimb = Abilities.defineAbility('spell/spider-climb', {
       description:
         '**Range:** Touch · **Components:** V, S, M (a drop of bitumen and a spider)\n\nThe target must be willing.\n\n**Higher-Level Slot:** one more target per slot level above 2.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -2541,20 +2156,12 @@ export const SpikeGrowth = Abilities.defineAbility('spell/spike-growth', {
       description:
         "**Components:** V, S, M (seven thorns)\n\nHard spikes and thorns sprout from the ground, making the area Difficult Terrain.\n\nThe change is camouflaged. A creature that couldn't see the area when you cast the spell must take a Search action and succeed on a Wisdom (Perception or Survival) check against your spell save DC to recognize the hazard before entering it.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.zone({
           name: 'the spikes',
           range: 150,
-          area: {
-            type: AreaShape.Sphere,
-            radius: 20,
-          },
+          area: { type: AreaShape.Sphere, radius: 20 },
           duration: [Duration.Concentration, ActionDurations.minutes(10)],
           ongoingEffects: [
             Actions.descriptive('It takes 2d4 [Piercing](damage-type:piercing) damage for every 5 feet it moves into or within the area.'),
@@ -2588,12 +2195,7 @@ export const SpiritualWeapon = Abilities.defineAbility('spell/spiritual-weapon',
       description:
         '**Components:** V, S\n\nA floating force appears that resembles a weapon of your choice. Its attacks are your melee spell attacks.\n\n**Higher-Level Slot:** +1d8 damage per slot level above 2.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
       effects: [
         Actions.conjure({
           range: 60,
@@ -2627,12 +2229,7 @@ export const Suggestion = Abilities.defineAbility('spell/suggestion', {
       description:
         '**Components:** V, M (a drop of honey)\n\nSuggest a course of activity, in no more than 25 words, to a creature you can see that can hear and understand you. It must sound achievable and not involve anything that would obviously deal damage to the target or its allies.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 30,
@@ -2676,12 +2273,7 @@ export const SummonBeast = Abilities.defineAbility('spell/summon-beast', {
       description:
         "**Range:** 90 feet · **Components:** V, S, M (a feather, tuft of fur, and fish tail inside a gilded acorn worth 200+ GP)\n\nA bestial spirit appears where you can see, resembling an animal of your choice that is native to the environment you choose. It disappears when it drops to 0 Hit Points or the spell ends.\n\n- **Stat block:** it is a Small, Neutral Beast with Darkvision 60 feet and Passive Perception 12, and adds no proficiency to its saves. It understands the languages you know. Its Proficiency Bonus equals yours, and its attack bonus equals your spell attack modifier.\n- **Multiattack:** it makes a number of Rend attacks equal to half the spell's level (round down).\n- **Combat:** it is an ally to you and your allies and shares your Initiative count, taking its turn right after yours. It obeys your verbal commands (no action required). Without any, it takes the Dodge action and moves only to avoid danger.\n\n**Higher-Level Slot:** the spirit's Armor Class is 11 + the slot's level, it has 5 more Hit Points per slot level above 2, and its Rend deals 1d8 + 4 + the slot's level damage. A higher slot level also gives it more attacks (see Multiattack).",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.choose([
           {
@@ -2821,12 +2413,7 @@ export const WardingBond = Abilities.defineAbility('spell/warding-bond', {
       description:
         '**Range:** Touch · **Components:** V, S, M (a pair of platinum rings worth 50+ GP each, which you and the target must wear for the duration)\n\nThe target must be willing. The spell ends if you drop to 0 Hit Points, if you and the target are more than 60 feet apart, or if it is cast again on either of you.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -2862,20 +2449,12 @@ export const Web = Abilities.defineAbility('spell/web', {
       description:
         "**Components:** V, S, M (a bit of spiderweb)\n\nThe webs are Difficult Terrain, and their area is Lightly Obscured. The ongoing effect applies the first time a creature enters the webs on a turn or starts its turn there.\n\nIf the webs aren't anchored between two solid masses, such as walls or trees, or layered across a floor, wall, or ceiling, they collapse and the spell ends at the start of your next turn. Webs layered over a flat surface are 5 feet deep.\n\nThe webs are flammable. Any 5-foot Cube of them exposed to fire burns away in 1 round, dealing 2d4 Fire damage to any creature that starts its turn in the fire.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.zone({
           name: 'the webs',
           range: 60,
-          area: {
-            type: AreaShape.Cube,
-            size: 20,
-          },
+          area: { type: AreaShape.Cube, size: 20 },
           duration: [Duration.Concentration, ActionDurations.hours(1)],
           ongoingEffects: [
             Actions.test({
@@ -2919,29 +2498,19 @@ export const ZoneOfTruth = Abilities.defineAbility('spell/zone-of-truth', {
       description:
         '**Components:** V, S\n\nThe ongoing effect applies when a creature enters the area for the first time on a turn or starts its turn there. You know whether a creature succeeds or fails.\n\nAn affected creature is aware of the spell. It can be evasive or avoid answering, but must be truthful.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.zone({
           name: 'the zone of truth',
           range: 60,
-          area: {
-            type: AreaShape.Sphere,
-            radius: 15,
-          },
+          area: { type: AreaShape.Sphere, radius: 15 },
           duration: ActionDurations.minutes(10),
           ongoingEffects: [
             Actions.test({
               offense: PlayerCharacteristics.SpellSaveDC,
               defense: CharismaSave,
               defenderRolls: true,
-              outcomes: {
-                success: [Actions.descriptive("It can't speak a deliberate lie while in the area.")],
-              },
+              outcomes: { success: [Actions.descriptive("It can't speak a deliberate lie while in the area.")] },
             }),
           ],
         }),

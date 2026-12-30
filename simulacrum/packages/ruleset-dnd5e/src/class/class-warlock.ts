@@ -39,15 +39,7 @@ import { BonusActions, Reactions } from '@simulacrum/ruleset-dnd5e/action-econom
 
 const { CharismaModifier, CharismaSave, WarlockLevel, WisdomSave } = PlayerCharacteristics
 
-const oncePerLongRest = {
-  size: 1,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
-}
+const oncePerLongRest = { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] }
 
 const levelPlusCharisma = NumericExpressions.sum([WarlockLevel.variable, CharismaModifier.variable])
 
@@ -69,41 +61,31 @@ export const SelectSkillProficiency = CharacterOptions.selectTraitOption('warloc
 
 export const SelectCantrip = CharacterOptions.selectAbilityOption('warlock/select-cantrip', {
   name: 'Warlock Cantrip',
-  filter: {
-    tags: [Spells.Spell, [Spells.Cantrip], [Warlock]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Cantrip], [Warlock]] },
   loadout: null,
 })
 
 export const SelectSpellUpToLevel1 = CharacterOptions.selectAbilityOption('warlock/select-spell-up-to-level-1', {
   name: 'Warlock Spell',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1], [Warlock]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1], [Warlock]] },
   loadout: null,
 })
 
 export const SelectSpellUpToLevel2 = CharacterOptions.selectAbilityOption('warlock/select-spell-up-to-level-2', {
   name: 'Warlock Spell',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Warlock]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Warlock]] },
   loadout: null,
 })
 
 export const SelectSpellUpToLevel3 = CharacterOptions.selectAbilityOption('warlock/select-spell-up-to-level-3', {
   name: 'Warlock Spell',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Warlock]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Warlock]] },
   loadout: null,
 })
 
 export const SelectSpellUpToLevel4 = CharacterOptions.selectAbilityOption('warlock/select-spell-up-to-level-4', {
   name: 'Warlock Spell',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4], [Warlock]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4], [Warlock]] },
   loadout: null,
 })
 
@@ -133,9 +115,7 @@ export const PactMagic = Traits.defineTrait('warlock/pact-magic', {
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(CharismaModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(CharismaModifier.variable), { combinability: SpellcastingAbility })
     ),
     CharacterEffects.gainResourcePool(PactMagicSlots),
   ],
@@ -213,11 +193,7 @@ export const MagicalCunning = Abilities.defineAbility('warlock/magical-cunning',
       description: 'You regain only expended slots, and round up half your maximum.',
       class: ActionClass.Activity,
       annotation: '1 minute',
-      costs: [
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1 }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.gainResource(
@@ -348,33 +324,25 @@ export const Level10 = Traits.defineTrait('warlock/level-10', {
 
 export const SelectMysticArcanum6 = CharacterOptions.selectAbilityOption('warlock/select-mystic-arcanum-6', {
   name: 'Mystic Arcanum (Level 6)',
-  filter: {
-    tags: [Spells.Spell, Spells.Rank6, Warlock],
-  },
+  filter: { tags: [Spells.Spell, Spells.Rank6, Warlock] },
   loadout: null,
 })
 
 export const SelectMysticArcanum7 = CharacterOptions.selectAbilityOption('warlock/select-mystic-arcanum-7', {
   name: 'Mystic Arcanum (Level 7)',
-  filter: {
-    tags: [Spells.Spell, Spells.Rank7, Warlock],
-  },
+  filter: { tags: [Spells.Spell, Spells.Rank7, Warlock] },
   loadout: null,
 })
 
 export const SelectMysticArcanum8 = CharacterOptions.selectAbilityOption('warlock/select-mystic-arcanum-8', {
   name: 'Mystic Arcanum (Level 8)',
-  filter: {
-    tags: [Spells.Spell, Spells.Rank8, Warlock],
-  },
+  filter: { tags: [Spells.Spell, Spells.Rank8, Warlock] },
   loadout: null,
 })
 
 export const SelectMysticArcanum9 = CharacterOptions.selectAbilityOption('warlock/select-mystic-arcanum-9', {
   name: 'Mystic Arcanum (Level 9)',
-  filter: {
-    tags: [Spells.Spell, Spells.Rank9, Warlock],
-  },
+  filter: { tags: [Spells.Spell, Spells.Rank9, Warlock] },
   loadout: null,
 })
 
@@ -395,11 +363,7 @@ export const MysticArcanum6 = Abilities.defineAbility('warlock/mystic-arcanum-6'
   description: 'Whenever you gain a Warlock level, you can replace one of your arcanum spells with another Warlock spell of the same level.',
   prerequisites: [Traits.traitPrerequisite(Level11)],
   resource: oncePerLongRest,
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       name: 'Cast Your Level 6 Arcanum',
@@ -439,11 +403,7 @@ export const MysticArcanum7 = Abilities.defineAbility('warlock/mystic-arcanum-7'
   description: 'Whenever you gain a Warlock level, you can replace one of your arcanum spells with another Warlock spell of the same level.',
   prerequisites: [Traits.traitPrerequisite(Level13)],
   resource: oncePerLongRest,
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       name: 'Cast Your Level 7 Arcanum',
@@ -482,11 +442,7 @@ export const MysticArcanum8 = Abilities.defineAbility('warlock/mystic-arcanum-8'
   description: 'Whenever you gain a Warlock level, you can replace one of your arcanum spells with another Warlock spell of the same level.',
   prerequisites: [Traits.traitPrerequisite(Level15)],
   resource: oncePerLongRest,
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       name: 'Cast Your Level 8 Arcanum',
@@ -525,11 +481,7 @@ export const MysticArcanum9 = Abilities.defineAbility('warlock/mystic-arcanum-9'
   description: 'Whenever you gain a Warlock level, you can replace one of your arcanum spells with another Warlock spell of the same level.',
   prerequisites: [Traits.traitPrerequisite(Level17)],
   resource: oncePerLongRest,
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       name: 'Cast Your Level 9 Arcanum',
@@ -576,11 +528,7 @@ export const EldritchMaster = Traits.defineTrait('warlock/eldritch-master', {
               description: 'You regain only expended slots.',
               class: ActionClass.Activity,
               annotation: '1 minute',
-              costs: [
-                {
-                  cost: 1,
-                },
-              ],
+              costs: [{ cost: 1 }],
               effects: [
                 Actions.on(ActionRole.Self, [Actions.gainResource(PactMagicSlots, Expressions.descriptive('all of your', PactMagicSlotCount))]),
               ],
@@ -630,15 +578,7 @@ const castMistyStep = Actions.action({
   name: 'Misty Step',
   description: 'You cast the spell without expending a spell slot.',
   class: ActionClass.Action,
-  costs: [
-    {
-      cost: 1,
-      resource: BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: BonusActions }, { cost: 1 }],
   effects: [teleport],
 })
 
@@ -659,10 +599,7 @@ const steps: Array<ActionChoiceOptionProps> = [
     effects: [
       Actions.descriptive('The area is centered on the space you left.'),
       Actions.select({
-        area: {
-          type: AreaShape.Sphere,
-          radius: 5,
-        },
+        area: { type: AreaShape.Sphere, radius: 5 },
         effects: [
           Actions.test({
             offense: PlayerCharacteristics.SpellSaveDC,
@@ -689,12 +626,7 @@ const mistyEscapeSteps: Array<ActionChoiceOptionProps> = [
     effects: [
       Actions.on(ActionRole.Self, [
         Actions.condition(Invisible, {
-          duration: [
-            Spells.untilStartOfYourNextTurn,
-            ActionDurations.endsOn({
-              event: TriggerEvent.Attacks,
-            }),
-          ],
+          duration: [Spells.untilStartOfYourNextTurn, ActionDurations.endsOn({ event: TriggerEvent.Attacks })],
         }),
       ]),
       Actions.descriptive('It also ends immediately after you deal damage or cast a spell.'),
@@ -705,18 +637,13 @@ const mistyEscapeSteps: Array<ActionChoiceOptionProps> = [
     effects: [
       Actions.descriptive('The area is centered on the space you left or the space you appear in (your choice).'),
       Actions.select({
-        area: {
-          type: AreaShape.Sphere,
-          radius: 5,
-        },
+        area: { type: AreaShape.Sphere, radius: 5 },
         effects: [
           Actions.test({
             offense: PlayerCharacteristics.SpellSaveDC,
             defense: WisdomSave,
             defenderRolls: true,
-            outcomes: {
-              success: [Actions.damage(RandomExpressions.dice(2, 10), Psychic)],
-            },
+            outcomes: { success: [Actions.damage(RandomExpressions.dice(2, 10), Psychic)] },
           }),
         ],
       }),
@@ -729,12 +656,7 @@ export const StepsOfTheFey = Abilities.defineAbility('warlock/steps-of-the-fey',
   universal: false,
   resource: {
     size: NumericExpressions.max([1, CharismaModifier.variable]),
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
+    refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
   actions: [
     castMistyStep,
@@ -760,18 +682,8 @@ export const MistyEscape = Traits.defineTrait('warlock/misty-escape', {
               name: 'Misty Escape',
               description: 'You cast **Misty Step** as a Reaction. You can expend a spell slot instead of a use of this feature.',
               class: ActionClass.Reaction,
-              costs: [
-                {
-                  cost: 1,
-                  resource: Reactions,
-                },
-                {
-                  cost: 1,
-                },
-              ],
-              trigger: {
-                event: TriggerEvent.TakesDamage,
-              },
+              costs: [{ cost: 1, resource: Reactions }, { cost: 1 }],
+              trigger: { event: TriggerEvent.TakesDamage },
               effects: [teleport],
             }),
             Actions.action({
@@ -803,23 +715,12 @@ export const BeguilingDefenses = Abilities.defineAbility('warlock/beguiling-defe
   prerequisites: [Traits.traitPrerequisite(ArchfeyPatron), Traits.traitPrerequisite(Level10)],
   resource: oncePerLongRest,
   effects: [CharacterEffects.descriptive('You are immune to the [Charmed](condition-tag:charmed) condition.')],
-  costs: [
-    {
-      cost: 1,
-      resource: Reactions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: Reactions }, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Turn the Attack',
       class: ActionClass.Reaction,
-      trigger: {
-        event: TriggerEvent.HitByAttack,
-        requirement: 'You can see the attacker.',
-      },
+      trigger: { event: TriggerEvent.HitByAttack, requirement: 'You can see the attacker.' },
       effects: [
         Actions.descriptive('You take half the damage of the attack, rounded down.'),
         Actions.on(ActionRole.Object, [
@@ -827,9 +728,7 @@ export const BeguilingDefenses = Abilities.defineAbility('warlock/beguiling-defe
             offense: PlayerCharacteristics.SpellSaveDC,
             defense: WisdomSave,
             defenderRolls: true,
-            outcomes: {
-              success: [Actions.descriptive('It takes Psychic damage equal to the damage you take.')],
-            },
+            outcomes: { success: [Actions.descriptive('It takes Psychic damage equal to the damage you take.')] },
           }),
         ]),
       ],
@@ -838,12 +737,7 @@ export const BeguilingDefenses = Abilities.defineAbility('warlock/beguiling-defe
       name: 'Restore Beguiling Defenses',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-          resource: PactMagicSlots,
-        },
-      ],
+      costs: [{ cost: 1, resource: PactMagicSlots }],
     }),
   ],
 })
@@ -893,22 +787,9 @@ export const HealingLight = Abilities.defineAbility('warlock/healing-light', {
   prerequisites: [Traits.traitPrerequisite(CelestialPatron)],
   resource: {
     size: NumericExpressions.sum([1, WarlockLevel.variable]),
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
+    refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [
-    {
-      cost: 1,
-      resource: BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Heal',
@@ -969,11 +850,7 @@ export const SearingVengeance = Abilities.defineAbility('warlock/searing-vengean
   name: 'Searing Vengeance',
   prerequisites: [Traits.traitPrerequisite(CelestialPatron), Traits.traitPrerequisite(Level14)],
   resource: oncePerLongRest,
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description: 'You can use this when you or an ally is about to make a Death Saving Throw.',
@@ -988,16 +865,11 @@ export const SearingVengeance = Abilities.defineAbility('warlock/searing-vengean
             ),
             Actions.select({
               from: ActionRole.Target,
-              area: {
-                type: AreaShape.Sphere,
-                radius: 30,
-              },
+              area: { type: AreaShape.Sphere, radius: 30 },
               targets: [ActionRelation.Enemy],
               effects: [
                 Actions.damage(NumericExpressions.sum([RandomExpressions.dice(2, 8), CharismaModifier.variable]), Radiant),
-                Actions.condition(Blinded, {
-                  duration: ActionDurations.until(GameTimeUnit.Turn),
-                }),
+                Actions.condition(Blinded, { duration: ActionDurations.until(GameTimeUnit.Turn) }),
               ],
             }),
           ],
@@ -1063,18 +935,9 @@ export const DarkOnesOwnLuck = Abilities.defineAbility('warlock/dark-ones-own-lu
   prerequisites: [Traits.traitPrerequisite(FiendPatron), Traits.traitPrerequisite(Level6)],
   resource: {
     size: NumericExpressions.max([1, CharismaModifier.variable]),
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
+    refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -1187,18 +1050,12 @@ export const HurlThroughHell = Abilities.defineAbility('warlock/hurl-through-hel
   name: 'Hurl Through Hell',
   prerequisites: [Traits.traitPrerequisite(FiendPatron), Traits.traitPrerequisite(Level14)],
   resource: oncePerLongRest,
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description: 'You can use this once per turn.',
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack },
       effects: [
         Actions.on(ActionRole.Object, [
           Actions.test({
@@ -1224,12 +1081,7 @@ export const HurlThroughHell = Abilities.defineAbility('warlock/hurl-through-hel
       name: 'Restore Hurl Through Hell',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-          resource: PactMagicSlots,
-        },
-      ],
+      costs: [{ cost: 1, resource: PactMagicSlots }],
     }),
   ],
 })
@@ -1267,12 +1119,7 @@ export const GreatOldOnePatron = Traits.defineTrait('warlock/great-old-one-patro
 export const AwakenedMind = Abilities.defineAbility('warlock/awakened-mind', {
   name: 'Awakened Mind',
   prerequisites: [Traits.traitPrerequisite(GreatOldOnePatron)],
-  costs: [
-    {
-      cost: 1,
-      resource: BonusActions,
-    },
-  ],
+  costs: [{ cost: 1, resource: BonusActions }],
   actions: [
     Actions.action({
       description: 'You must be able to see the creature. The connection ends early if you use this feature to connect with a different creature.',
@@ -1313,21 +1160,11 @@ export const ClairvoyantCombatant = Abilities.defineAbility('warlock/clairvoyant
   resource: {
     size: 1,
     refresh: [
-      {
-        period: GameTimeUnit.ShortRest,
-        amount: RelativeAmount.All,
-      },
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
+      { period: GameTimeUnit.ShortRest, amount: RelativeAmount.All },
+      { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description: 'You can use this when you form a telepathic bond with a creature using your **Awakened Mind**, targeting that creature.',
@@ -1362,12 +1199,7 @@ export const ClairvoyantCombatant = Abilities.defineAbility('warlock/clairvoyant
       name: 'Restore Clairvoyant Combatant',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-          resource: PactMagicSlots,
-        },
-      ],
+      costs: [{ cost: 1, resource: PactMagicSlots }],
     }),
   ],
 })

@@ -61,9 +61,7 @@ export const AberrantHeirPlusOneToAll = Traits.defineTrait('background/aberrant-
 
 export const SelectAberrantHeirAbilityScores = CharacterOptions.selectTraitOption('background/aberrant-heir/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [AberrantHeirPlusTwoPlusOne, AberrantHeirPlusOneToAll],
-  },
+  filter: { specificOptions: [AberrantHeirPlusTwoPlusOne, AberrantHeirPlusOneToAll] },
 })
 
 export const AberrantHeir = Traits.defineTrait('background/aberrant-heir', {
@@ -117,9 +115,7 @@ export const ArchaeologistPlusOneToAll = Traits.defineTrait('background/archaeol
 
 export const SelectArchaeologistAbilityScores = CharacterOptions.selectTraitOption('background/archaeologist/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [ArchaeologistPlusTwoPlusOne, ArchaeologistPlusOneToAll],
-  },
+  filter: { specificOptions: [ArchaeologistPlusTwoPlusOne, ArchaeologistPlusOneToAll] },
 })
 
 export const Archaeologist = Traits.defineTrait('background/archaeologist', {
@@ -173,9 +169,7 @@ export const HouseAgentPlusOneToAll = Traits.defineTrait('background/house-agent
 
 export const SelectHouseAgentAbilityScores = CharacterOptions.selectTraitOption('background/house-agent/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [HouseAgentPlusTwoPlusOne, HouseAgentPlusOneToAll],
-  },
+  filter: { specificOptions: [HouseAgentPlusTwoPlusOne, HouseAgentPlusOneToAll] },
 })
 
 export const HouseAgent = Traits.defineTrait('background/house-agent', {
@@ -229,9 +223,7 @@ export const HouseCannithHeirPlusOneToAll = Traits.defineTrait('background/house
 
 export const SelectHouseCannithHeirAbilityScores = CharacterOptions.selectTraitOption('background/house-cannith-heir/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [HouseCannithHeirPlusTwoPlusOne, HouseCannithHeirPlusOneToAll],
-  },
+  filter: { specificOptions: [HouseCannithHeirPlusTwoPlusOne, HouseCannithHeirPlusOneToAll] },
 })
 
 export const HouseCannithHeir = Traits.defineTrait('background/house-cannith-heir', {
@@ -285,9 +277,7 @@ export const HouseDeneithHeirPlusOneToAll = Traits.defineTrait('background/house
 
 export const SelectHouseDeneithHeirAbilityScores = CharacterOptions.selectTraitOption('background/house-deneith-heir/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [HouseDeneithHeirPlusTwoPlusOne, HouseDeneithHeirPlusOneToAll],
-  },
+  filter: { specificOptions: [HouseDeneithHeirPlusTwoPlusOne, HouseDeneithHeirPlusOneToAll] },
 })
 
 export const HouseDeneithHeir = Traits.defineTrait('background/house-deneith-heir', {
@@ -341,9 +331,7 @@ export const HouseGhallandaHeirPlusOneToAll = Traits.defineTrait('background/hou
 
 export const SelectHouseGhallandaHeirAbilityScores = CharacterOptions.selectTraitOption('background/house-ghallanda-heir/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [HouseGhallandaHeirPlusTwoPlusOne, HouseGhallandaHeirPlusOneToAll],
-  },
+  filter: { specificOptions: [HouseGhallandaHeirPlusTwoPlusOne, HouseGhallandaHeirPlusOneToAll] },
 })
 
 export const HouseGhallandaHeir = Traits.defineTrait('background/house-ghallanda-heir', {
@@ -397,9 +385,7 @@ export const HouseJorascoHeirPlusOneToAll = Traits.defineTrait('background/house
 
 export const SelectHouseJorascoHeirAbilityScores = CharacterOptions.selectTraitOption('background/house-jorasco-heir/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [HouseJorascoHeirPlusTwoPlusOne, HouseJorascoHeirPlusOneToAll],
-  },
+  filter: { specificOptions: [HouseJorascoHeirPlusTwoPlusOne, HouseJorascoHeirPlusOneToAll] },
 })
 
 export const HouseJorascoHeir = Traits.defineTrait('background/house-jorasco-heir', {
@@ -461,9 +447,7 @@ export const HouseKundarakHeirPlusOneToAll = Traits.defineTrait('background/hous
 
 export const SelectHouseKundarakHeirAbilityScores = CharacterOptions.selectTraitOption('background/house-kundarak-heir/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [HouseKundarakHeirPlusTwoPlusOne, HouseKundarakHeirPlusOneToAll],
-  },
+  filter: { specificOptions: [HouseKundarakHeirPlusTwoPlusOne, HouseKundarakHeirPlusOneToAll] },
 })
 
 export const HouseKundarakHeir = Traits.defineTrait('background/house-kundarak-heir', {
@@ -517,9 +501,7 @@ export const HouseLyrandarHeirPlusOneToAll = Traits.defineTrait('background/hous
 
 export const SelectHouseLyrandarHeirAbilityScores = CharacterOptions.selectTraitOption('background/house-lyrandar-heir/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [HouseLyrandarHeirPlusTwoPlusOne, HouseLyrandarHeirPlusOneToAll],
-  },
+  filter: { specificOptions: [HouseLyrandarHeirPlusTwoPlusOne, HouseLyrandarHeirPlusOneToAll] },
 })
 
 export const HouseLyrandarHeir = Traits.defineTrait('background/house-lyrandar-heir', {
@@ -573,9 +555,7 @@ export const HouseMedaniHeirPlusOneToAll = Traits.defineTrait('background/house-
 
 export const SelectHouseMedaniHeirAbilityScores = CharacterOptions.selectTraitOption('background/house-medani-heir/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [HouseMedaniHeirPlusTwoPlusOne, HouseMedaniHeirPlusOneToAll],
-  },
+  filter: { specificOptions: [HouseMedaniHeirPlusTwoPlusOne, HouseMedaniHeirPlusOneToAll] },
 })
 
 export const HouseMedaniHeir = Traits.defineTrait('background/house-medani-heir', {
@@ -637,9 +617,7 @@ export const HouseOrienHeirPlusOneToAll = Traits.defineTrait('background/house-o
 
 export const SelectHouseOrienHeirAbilityScores = CharacterOptions.selectTraitOption('background/house-orien-heir/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [HouseOrienHeirPlusTwoPlusOne, HouseOrienHeirPlusOneToAll],
-  },
+  filter: { specificOptions: [HouseOrienHeirPlusTwoPlusOne, HouseOrienHeirPlusOneToAll] },
 })
 
 export const HouseOrienHeir = Traits.defineTrait('background/house-orien-heir', {
@@ -693,9 +671,7 @@ export const HousePhiarlanHeirPlusOneToAll = Traits.defineTrait('background/hous
 
 export const SelectHousePhiarlanHeirAbilityScores = CharacterOptions.selectTraitOption('background/house-phiarlan-heir/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [HousePhiarlanHeirPlusTwoPlusOne, HousePhiarlanHeirPlusOneToAll],
-  },
+  filter: { specificOptions: [HousePhiarlanHeirPlusTwoPlusOne, HousePhiarlanHeirPlusOneToAll] },
 })
 
 export const HousePhiarlanHeir = Traits.defineTrait('background/house-phiarlan-heir', {
@@ -749,9 +725,7 @@ export const HouseSivisHeirPlusOneToAll = Traits.defineTrait('background/house-s
 
 export const SelectHouseSivisHeirAbilityScores = CharacterOptions.selectTraitOption('background/house-sivis-heir/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [HouseSivisHeirPlusTwoPlusOne, HouseSivisHeirPlusOneToAll],
-  },
+  filter: { specificOptions: [HouseSivisHeirPlusTwoPlusOne, HouseSivisHeirPlusOneToAll] },
 })
 
 export const HouseSivisHeir = Traits.defineTrait('background/house-sivis-heir', {
@@ -813,9 +787,7 @@ export const HouseTharashkHeirPlusOneToAll = Traits.defineTrait('background/hous
 
 export const SelectHouseTharashkHeirAbilityScores = CharacterOptions.selectTraitOption('background/house-tharashk-heir/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [HouseTharashkHeirPlusTwoPlusOne, HouseTharashkHeirPlusOneToAll],
-  },
+  filter: { specificOptions: [HouseTharashkHeirPlusTwoPlusOne, HouseTharashkHeirPlusOneToAll] },
 })
 
 export const HouseTharashkHeir = Traits.defineTrait('background/house-tharashk-heir', {
@@ -869,9 +841,7 @@ export const HouseThuranniHeirPlusOneToAll = Traits.defineTrait('background/hous
 
 export const SelectHouseThuranniHeirAbilityScores = CharacterOptions.selectTraitOption('background/house-thuranni-heir/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [HouseThuranniHeirPlusTwoPlusOne, HouseThuranniHeirPlusOneToAll],
-  },
+  filter: { specificOptions: [HouseThuranniHeirPlusTwoPlusOne, HouseThuranniHeirPlusOneToAll] },
 })
 
 export const HouseThuranniHeir = Traits.defineTrait('background/house-thuranni-heir', {
@@ -925,9 +895,7 @@ export const HouseVadalisHeirPlusOneToAll = Traits.defineTrait('background/house
 
 export const SelectHouseVadalisHeirAbilityScores = CharacterOptions.selectTraitOption('background/house-vadalis-heir/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [HouseVadalisHeirPlusTwoPlusOne, HouseVadalisHeirPlusOneToAll],
-  },
+  filter: { specificOptions: [HouseVadalisHeirPlusTwoPlusOne, HouseVadalisHeirPlusOneToAll] },
 })
 
 export const HouseVadalisHeir = Traits.defineTrait('background/house-vadalis-heir', {
@@ -989,9 +957,7 @@ export const InquisitivePlusOneToAll = Traits.defineTrait('background/inquisitiv
 
 export const SelectInquisitiveAbilityScores = CharacterOptions.selectTraitOption('background/inquisitive/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [InquisitivePlusTwoPlusOne, InquisitivePlusOneToAll],
-  },
+  filter: { specificOptions: [InquisitivePlusTwoPlusOne, InquisitivePlusOneToAll] },
 })
 
 export const Inquisitive = Traits.defineTrait('background/inquisitive', {

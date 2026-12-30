@@ -59,12 +59,7 @@ export const Changeling = Traits.defineTrait('species/changeling', {
 export const ShapeShifter = Abilities.defineAbility('species/changeling/shape-shifter', {
   name: 'Shape-Shifter',
   prerequisites: [Traits.traitPrerequisite(Changeling)],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
   actions: [
     Actions.action({
       name: 'Shape-Shift',
@@ -389,12 +384,7 @@ export const MindLink = Abilities.defineAbility('species/kalashtar/mind-link', {
   name: 'Mind Link',
   prerequisites: [Traits.traitPrerequisite(Kalashtar)],
   effects: [CharacterEffects.descriptive('You have **telepathy** with a range of **10 feet × your level**.')],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
   actions: [
     Actions.action({
       name: 'Share Telepathy',
@@ -1003,11 +993,7 @@ export const FeyGift = Traits.defineTrait('species/khoravar/fey-gift', {
   description:
     'You know the **Friends** cantrip. Whenever you finish a Long Rest, you can replace it with a different cantrip from the Cleric, Druid, or Wizard spell list.',
   effects: [
-    CharacterEffects.gainLoadoutSlot(CantripLoadout, {
-      filter: {
-        tags: [Spells.Cantrip, FeyGiftLists],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(CantripLoadout, { filter: { tags: [Spells.Cantrip, FeyGiftLists] } }),
     CharacterEffects.gainAbilities({ tags: [Spells.Cantrip, FeyGiftLists] }, CantripLoadout),
   ],
 })
@@ -1124,22 +1110,9 @@ export const BeasthideShifting = Abilities.defineAbility('species/shifter/shifti
   universal: false,
   resource: {
     size: ProficiencyBonus.variable,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
+    refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Shift',
@@ -1151,10 +1124,7 @@ export const BeasthideShifting = Abilities.defineAbility('species/shifter/shifti
             TemporaryHitPointResourcePool,
             NumericExpressions.sum([RandomExpressions.dice(1, 6), NumericExpressions.multiply([2, ProficiencyBonus.variable])])
           ),
-          Actions.condition('Shifted', {
-            duration: ActionDurations.minutes(1),
-            effects: [Actions.bonus(ArmorClass, 1)],
-          }),
+          Actions.condition('Shifted', { duration: ActionDurations.minutes(1), effects: [Actions.bonus(ArmorClass, 1)] }),
         ]),
       ],
     }),
@@ -1173,22 +1143,9 @@ export const LongtoothShifting = Abilities.defineAbility('species/shifter/shifti
   universal: false,
   resource: {
     size: ProficiencyBonus.variable,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
+    refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Shift',
@@ -1197,10 +1154,7 @@ export const LongtoothShifting = Abilities.defineAbility('species/shifter/shifti
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.multiply([2, ProficiencyBonus.variable])),
-          Actions.condition('Shifted', {
-            duration: ActionDurations.minutes(1),
-            effects: [],
-          }),
+          Actions.condition('Shifted', { duration: ActionDurations.minutes(1), effects: [] }),
         ]),
         Actions.descriptive('You can make a Fang Strike as part of the same Bonus Action.'),
       ],
@@ -1210,12 +1164,7 @@ export const LongtoothShifting = Abilities.defineAbility('species/shifter/shifti
       description:
         "You can use this while you're shifted, on turns after the one on which you shifted. It is an Unarmed Strike, and you can have it deal its normal damage instead.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
       tags: [UnarmedAttack, Melee],
       range: 5,
       offense: MeleeAttack,
@@ -1239,22 +1188,9 @@ export const SwiftstrideShifting = Abilities.defineAbility('species/shifter/shif
   universal: false,
   resource: {
     size: ProficiencyBonus.variable,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
+    refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Shift',
@@ -1263,10 +1199,7 @@ export const SwiftstrideShifting = Abilities.defineAbility('species/shifter/shif
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.multiply([2, ProficiencyBonus.variable])),
-          Actions.condition('Shifted', {
-            duration: ActionDurations.minutes(1),
-            effects: [Actions.bonus(MovementSpeed, 10)],
-          }),
+          Actions.condition('Shifted', { duration: ActionDurations.minutes(1), effects: [Actions.bonus(MovementSpeed, 10)] }),
         ]),
       ],
     }),
@@ -1274,19 +1207,11 @@ export const SwiftstrideShifting = Abilities.defineAbility('species/shifter/shif
       name: 'Swift Step',
       description: "This movement doesn't provoke Opportunity Attacks.",
       class: ActionClass.Reaction,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Reactions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
       requirement: "You're shifted.",
       trigger: {
         event: TriggerEvent.TurnEnd,
-        subject: {
-          range: 5,
-          targets: [ActionRelation.Ally, ActionRelation.Enemy],
-        },
+        subject: { range: 5, targets: [ActionRelation.Ally, ActionRelation.Enemy] },
       },
       effects: [Actions.on(ActionRole.Self, [Actions.move(MovementType.Move, 10)])],
     }),
@@ -1305,22 +1230,9 @@ export const WildhuntShifting = Abilities.defineAbility('species/shifter/shiftin
   universal: false,
   resource: {
     size: ProficiencyBonus.variable,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
+    refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Shift',

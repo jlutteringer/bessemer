@@ -65,9 +65,7 @@ export const DragonmarkSpellcastingAbilityIntelligence = Traits.defineTrait('fea
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.IntelligenceModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.IntelligenceModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
@@ -78,9 +76,7 @@ export const DragonmarkSpellcastingAbilityWisdom = Traits.defineTrait('feat/drag
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.WisdomModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.WisdomModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
@@ -91,9 +87,7 @@ export const DragonmarkSpellcastingAbilityCharisma = Traits.defineTrait('feat/dr
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.CharismaModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.CharismaModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
@@ -107,15 +101,7 @@ export const SelectDragonmarkSpellcastingAbility = CharacterOptions.selectTraitO
 
 export const AberrantFortitude = Abilities.defineAbility('feat/aberrant-dragonmark/aberrant-fortitude', {
   name: 'Aberrant Fortitude',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
@@ -133,17 +119,13 @@ export const AberrantFortitude = Abilities.defineAbility('feat/aberrant-dragonma
 
 export const SelectAberrantCantrip = CharacterOptions.selectAbilityOption('feat/aberrant-dragonmark/select-cantrip', {
   name: 'Aberrant Magic: Cantrip',
-  filter: {
-    tags: [Spells.Spell, [Spells.Cantrip], [Sorcerer]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Cantrip], [Sorcerer]] },
   loadout: null,
 })
 
 export const SelectAberrantSpell = CharacterOptions.selectAbilityOption('feat/aberrant-dragonmark/select-spell-up-to-level-1', {
   name: 'Aberrant Magic: Level 1 Spell',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1], [Sorcerer]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1], [Sorcerer]] },
   loadout: null,
 })
 
@@ -152,21 +134,11 @@ export const AberrantMagic = Abilities.defineAbility('feat/aberrant-dragonmark/a
   resource: {
     size: 1,
     refresh: [
-      {
-        period: GameTimeUnit.ShortRest,
-        amount: RelativeAmount.All,
-      },
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
+      { period: GameTimeUnit.ShortRest, amount: RelativeAmount.All },
+      { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -180,12 +152,7 @@ export const AberrantMagic = Abilities.defineAbility('feat/aberrant-dragonmark/a
 
 export const AberrantSurge = Abilities.defineAbility('feat/aberrant-dragonmark/aberrant-surge', {
   name: 'Aberrant Surge',
-  costs: [
-    {
-      cost: 1,
-      resource: HitPointDice.resource,
-    },
-  ],
+  costs: [{ cost: 1, resource: HitPointDice.resource }],
   actions: [
     Actions.action({
       description:
@@ -228,9 +195,7 @@ export const AberrantDragonmark = Traits.defineTrait('feat/aberrant-dragonmark',
     ),
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(ConstitutionModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(ConstitutionModifier.variable), { combinability: SpellcastingAbility })
     ),
     CharacterEffects.gainAbility(AberrantMagic),
     CharacterEffects.gainAbility(AberrantSurge),
@@ -249,24 +214,8 @@ export const DeductiveIntuition = Abilities.defineAbility('feat/mark-of-detectio
 
 export const DetectMagic = Abilities.defineAbility('feat/mark-of-detection/detect-magic', {
   name: 'Magical Detection: Detect Magic',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Detect Magic without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -278,24 +227,8 @@ export const DetectMagic = Abilities.defineAbility('feat/mark-of-detection/detec
 
 export const DetectPoisonAndDisease = Abilities.defineAbility('feat/mark-of-detection/detect-poison-and-disease', {
   name: 'Magical Detection: Detect Poison and Disease',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -308,24 +241,8 @@ export const DetectPoisonAndDisease = Abilities.defineAbility('feat/mark-of-dete
 
 export const SeeInvisibility = Abilities.defineAbility('feat/mark-of-detection/see-invisibility', {
   name: 'Magical Detection: See Invisibility',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast See Invisibility without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -407,24 +324,8 @@ export const HuntersIntuition = Abilities.defineAbility('feat/mark-of-finding/hu
 
 export const HuntersMark = Abilities.defineAbility('feat/mark-of-finding/hunters-mark', {
   name: "Finder's Magic: Hunter's Mark",
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: "You cast Hunter's Mark without a spell slot. You can also cast it with any spell slots you have of the appropriate level.",
@@ -436,24 +337,8 @@ export const HuntersMark = Abilities.defineAbility('feat/mark-of-finding/hunters
 
 export const LocateObject = Abilities.defineAbility('feat/mark-of-finding/locate-object', {
   name: "Finder's Magic: Locate Object",
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Locate Object without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -533,24 +418,8 @@ export const WildIntuition = Abilities.defineAbility('feat/mark-of-handling/wild
 
 export const AnimalFriendship = Abilities.defineAbility('feat/mark-of-handling/animal-friendship', {
   name: 'Primal Connection: Animal Friendship',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Animal Friendship without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -562,24 +431,8 @@ export const AnimalFriendship = Abilities.defineAbility('feat/mark-of-handling/a
 
 export const SpeakWithAnimals = Abilities.defineAbility('feat/mark-of-handling/speak-with-animals', {
   name: 'Primal Connection: Speak with Animals',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Speak with Animals without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -665,24 +518,8 @@ export const MedicalIntuition = Abilities.defineAbility('feat/mark-of-healing/me
 
 export const CureWounds = Abilities.defineAbility('feat/mark-of-healing/cure-wounds', {
   name: 'Healing Touch: Cure Wounds',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Cure Wounds without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -694,24 +531,8 @@ export const CureWounds = Abilities.defineAbility('feat/mark-of-healing/cure-wou
 
 export const LesserRestoration = Abilities.defineAbility('feat/mark-of-healing/lesser-restoration', {
   name: 'Healing Touch: Lesser Restoration',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Lesser Restoration without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -791,24 +612,8 @@ export const EverHospitable = Abilities.defineAbility('feat/mark-of-hospitality/
 
 export const PurifyFoodAndDrink = Abilities.defineAbility('feat/mark-of-hospitality/purify-food-and-drink', {
   name: "Innkeeper's Magic: Purify Food and Drink",
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -821,24 +626,8 @@ export const PurifyFoodAndDrink = Abilities.defineAbility('feat/mark-of-hospital
 
 export const UnseenServant = Abilities.defineAbility('feat/mark-of-hospitality/unseen-servant', {
   name: "Innkeeper's Magic: Unseen Servant",
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Unseen Servant without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -850,24 +639,8 @@ export const UnseenServant = Abilities.defineAbility('feat/mark-of-hospitality/u
 
 export const CalmEmotions = Abilities.defineAbility('feat/mark-of-hospitality/calm-emotions', {
   name: "Innkeeper's Magic: Calm Emotions",
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Calm Emotions without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -949,24 +722,8 @@ export const ArtisansIntuition = Abilities.defineAbility('feat/mark-of-making/ar
 
 export const MagicWeapon = Abilities.defineAbility('feat/mark-of-making/magic-weapon', {
   name: 'Spellsmith: Magic Weapon',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Magic Weapon without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -1044,24 +801,8 @@ export const IntuitiveMotion = Abilities.defineAbility('feat/mark-of-passage/int
 
 export const MistyStep = Abilities.defineAbility('feat/mark-of-passage/misty-step', {
   name: 'Magical Passage: Misty Step',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Misty Step without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -1139,24 +880,8 @@ export const GiftedScribe = Abilities.defineAbility('feat/mark-of-scribing/gifte
 
 export const ComprehendLanguages = Abilities.defineAbility('feat/mark-of-scribing/comprehend-languages', {
   name: "Scribe's Insight: Comprehend Languages",
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Comprehend Languages without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -1168,20 +893,8 @@ export const ComprehendLanguages = Abilities.defineAbility('feat/mark-of-scribin
 
 export const MagicMouth = Abilities.defineAbility('feat/mark-of-scribing/magic-mouth', {
   name: "Scribe's Insight: Magic Mouth",
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Magic Mouth without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -1255,12 +968,7 @@ export const VigilantGuardian = Abilities.defineAbility('feat/mark-of-sentinel/v
   name: 'Vigilant Guardian',
   resource: {
     size: ProficiencyBonus.variable,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
+    refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
   costs: reactionUse,
   actions: [
@@ -1268,10 +976,7 @@ export const VigilantGuardian = Abilities.defineAbility('feat/mark-of-sentinel/v
       class: ActionClass.Reaction,
       trigger: {
         event: TriggerEvent.HitByAttack,
-        subject: {
-          range: 5,
-          targets: [ActionRelation.Ally, ActionRelation.Enemy],
-        },
+        subject: { range: 5, targets: [ActionRelation.Ally, ActionRelation.Enemy] },
         requirement: 'You can see the creature that is hit.',
       },
       effects: [Actions.descriptive('You swap places with that creature, and the attack hits you instead.')],
@@ -1292,24 +997,8 @@ export const SentinelsIntuition = Abilities.defineAbility('feat/mark-of-sentinel
 
 export const Shield = Abilities.defineAbility('feat/mark-of-sentinel/shield', {
   name: "Guardian's Shield: Shield",
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Reactions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Shield without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -1385,24 +1074,8 @@ export const CunningIntuition = Abilities.defineAbility('feat/mark-of-shadow/cun
 
 export const Invisibility = Abilities.defineAbility('feat/mark-of-shadow/invisibility', {
   name: 'Shape Shadows: Invisibility',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Invisibility without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -1480,24 +1153,8 @@ export const WindwrightsIntuition = Abilities.defineAbility('feat/mark-of-storm/
 
 export const GustOfWind = Abilities.defineAbility('feat/mark-of-storm/gust-of-wind', {
   name: 'Storm Magic: Gust of Wind',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Gust of Wind without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -1577,20 +1234,8 @@ export const WardersIntuition = Abilities.defineAbility('feat/mark-of-warding/wa
 
 export const Alarm = Abilities.defineAbility('feat/mark-of-warding/alarm', {
   name: 'Wards and Seals: Alarm',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Alarm without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -1603,24 +1248,8 @@ export const Alarm = Abilities.defineAbility('feat/mark-of-warding/alarm', {
 
 export const MageArmor = Abilities.defineAbility('feat/mark-of-warding/mage-armor', {
   name: 'Wards and Seals: Mage Armor',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Mage Armor without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -1632,24 +1261,8 @@ export const MageArmor = Abilities.defineAbility('feat/mark-of-warding/mage-armo
 
 export const ArcaneLock = Abilities.defineAbility('feat/mark-of-warding/arcane-lock', {
   name: 'Wards and Seals: Arcane Lock',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Arcane Lock without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -1726,18 +1339,9 @@ export const MarkOfInspiration = Abilities.defineAbility('feat/greater-aberrant-
   name: 'Mark of Inspiration',
   resource: {
     size: ProficiencyBonus.variable,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
+    refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -1759,9 +1363,7 @@ export const GreaterAberrantMark = Traits.defineTrait('feat/greater-aberrant-mar
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('feat/greater-aberrant-mark/ability-score', {
         name: 'Ability Score +1',
-        filter: {
-          specificOptions: [AbilityScoreIncreases.FeatConstitutionPlusOne],
-        },
+        filter: { specificOptions: [AbilityScoreIncreases.FeatConstitutionPlusOne] },
       })
     ),
     CharacterEffects.modifyAbility(
@@ -1791,14 +1393,8 @@ export const GreaterAberrantMark = Traits.defineTrait('feat/greater-aberrant-mar
       Attributes.modifier(
         Patches.patch<ResourcePool>({
           refresh: Patches.set([
-            {
-              period: GameTimeUnit.ShortRest,
-              amount: RelativeAmount.All,
-            },
-            {
-              period: GameTimeUnit.LongRest,
-              amount: RelativeAmount.All,
-            },
+            { period: GameTimeUnit.ShortRest, amount: RelativeAmount.All },
+            { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
           ]),
         })
       )
@@ -1909,22 +1505,9 @@ export const SubdueAnimal = Abilities.defineAbility('feat/greater-mark-of-handli
   name: 'Subdue Animal',
   resource: {
     size: ProficiencyBonus.variable,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
+    refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'The target must be a Beast or Monstrosity you can see.',
@@ -1937,13 +1520,7 @@ export const SubdueAnimal = Abilities.defineAbility('feat/greater-mark-of-handli
               offense: WisdomSaveDC,
               defense: WisdomSave,
               defenderRolls: true,
-              outcomes: {
-                success: [
-                  Actions.condition(Frightened, {
-                    duration: Spells.untilStartOfYourNextTurn,
-                  }),
-                ],
-              },
+              outcomes: { success: [Actions.condition(Frightened, { duration: Spells.untilStartOfYourNextTurn })] },
             }),
           ],
         }),
@@ -2029,11 +1606,7 @@ export const GreaterMarkOfHealing = Traits.defineTrait('feat/greater-mark-of-hea
     ),
     CharacterEffects.modifyResourcePool(
       CureWounds.resource,
-      Attributes.modifier(
-        Patches.patch<ResourcePool>({
-          size: Patches.set(ProficiencyBonus.variable),
-        })
-      )
+      Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.set(ProficiencyBonus.variable) }))
     ),
     CharacterEffects.descriptive(
       '**Improved Healing:** when you roll dice for the Hit Points Cure Wounds restores, you can treat any 1 or 2 as a **3**.'
@@ -2043,20 +1616,8 @@ export const GreaterMarkOfHealing = Traits.defineTrait('feat/greater-mark-of-hea
 
 export const InspiredHospitalityIntelligence = Abilities.defineAbility('feat/greater-mark-of-hospitality/inspired-hospitality/intelligence', {
   name: 'Inspired Hospitality',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description: 'You modify Purify Food and Drink as you cast it, replacing its normal effect.',
@@ -2064,10 +1625,7 @@ export const InspiredHospitalityIntelligence = Abilities.defineAbility('feat/gre
       annotation: 'as you cast Purify Food and Drink',
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Sphere,
-            radius: 30,
-          },
+          area: { type: AreaShape.Sphere, radius: 30 },
           count: Maths.Infinity,
           targets: Spells.AnyCreature,
           effects: [
@@ -2092,20 +1650,8 @@ export const GreaterMarkOfHospitalityIntelligence = Traits.defineTrait('feat/gre
 
 export const InspiredHospitalityWisdom = Abilities.defineAbility('feat/greater-mark-of-hospitality/inspired-hospitality/wisdom', {
   name: 'Inspired Hospitality',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description: 'You modify Purify Food and Drink as you cast it, replacing its normal effect.',
@@ -2113,10 +1659,7 @@ export const InspiredHospitalityWisdom = Abilities.defineAbility('feat/greater-m
       annotation: 'as you cast Purify Food and Drink',
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Sphere,
-            radius: 30,
-          },
+          area: { type: AreaShape.Sphere, radius: 30 },
           count: Maths.Infinity,
           targets: Spells.AnyCreature,
           effects: [
@@ -2141,20 +1684,8 @@ export const GreaterMarkOfHospitalityWisdom = Traits.defineTrait('feat/greater-m
 
 export const InspiredHospitalityCharisma = Abilities.defineAbility('feat/greater-mark-of-hospitality/inspired-hospitality/charisma', {
   name: 'Inspired Hospitality',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description: 'You modify Purify Food and Drink as you cast it, replacing its normal effect.',
@@ -2162,10 +1693,7 @@ export const InspiredHospitalityCharisma = Abilities.defineAbility('feat/greater
       annotation: 'as you cast Purify Food and Drink',
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Sphere,
-            radius: 30,
-          },
+          area: { type: AreaShape.Sphere, radius: 30 },
           count: Maths.Infinity,
           targets: Spells.AnyCreature,
           effects: [
@@ -2328,20 +1856,8 @@ export const GreaterMarkOfPassage = Traits.defineTrait('feat/greater-mark-of-pas
 
 export const InspiredScribing = Abilities.defineAbility('feat/greater-mark-of-scribing/inspired-scribing', {
   name: 'Inspired Scribing',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description: 'You modify Comprehend Languages as you cast it. The targets must be willing, and you must be able to see them.',
@@ -2547,12 +2063,7 @@ export const ImprovedWarding = Abilities.defineAbility('feat/greater-mark-of-war
   name: 'Improved Warding',
   resource: {
     size: ProficiencyBonus.variable,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
+    refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
   costs: reactionUse,
   actions: [
@@ -2560,9 +2071,7 @@ export const ImprovedWarding = Abilities.defineAbility('feat/greater-mark-of-war
       class: ActionClass.Reaction,
       trigger: {
         event: TriggerEvent.Attacks,
-        subject: {
-          targets: [ActionRelation.Ally, ActionRelation.Enemy],
-        },
+        subject: { targets: [ActionRelation.Ally, ActionRelation.Enemy] },
         requirement: 'The target of the attack is you or a creature you can see within 30 feet of yourself.',
       },
       effects: [Actions.descriptive('The attack roll has Disadvantage.')],
@@ -2653,14 +2162,8 @@ export const DragonmarkSpellSlot = ResourcePools.defineResourcePool('feat/potent
     "The slot's level is half your level (rounded up), to a maximum of level 5. It can cast only spells you have prepared because of your Dragonmark feat or Potent Dragonmark.",
   size: 1,
   refresh: [
-    {
-      period: GameTimeUnit.ShortRest,
-      amount: RelativeAmount.All,
-    },
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
+    { period: GameTimeUnit.ShortRest, amount: RelativeAmount.All },
+    { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
   ],
 })
 
@@ -2979,9 +2482,7 @@ export const BoonOfSiberysSpellcastingAbilityIntelligence = Traits.defineTrait('
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.IntelligenceModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.IntelligenceModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
@@ -2992,9 +2493,7 @@ export const BoonOfSiberysSpellcastingAbilityWisdom = Traits.defineTrait('feat/b
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.WisdomModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.WisdomModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
@@ -3005,9 +2504,7 @@ export const BoonOfSiberysSpellcastingAbilityCharisma = Traits.defineTrait('feat
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.CharismaModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.CharismaModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
@@ -3024,21 +2521,11 @@ export const SiberysMagic = Abilities.defineAbility('feat/boon-of-siberys/aberra
   resource: {
     size: 1,
     refresh: [
-      {
-        period: GameTimeUnit.ShortRest,
-        amount: RelativeAmount.All,
-      },
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
+      { period: GameTimeUnit.ShortRest, amount: RelativeAmount.All },
+      { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description:

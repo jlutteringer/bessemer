@@ -106,9 +106,7 @@ export const IntelligenceSpellcasting = Traits.defineTrait('species/spellcasting
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(IntelligenceModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(IntelligenceModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
@@ -119,9 +117,7 @@ export const WisdomSpellcasting = Traits.defineTrait('species/spellcasting-abili
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(WisdomModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(WisdomModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
@@ -132,9 +128,7 @@ export const CharismaSpellcasting = Traits.defineTrait('species/spellcasting-abi
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(CharismaModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(CharismaModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
@@ -180,15 +174,7 @@ export const HealingHands = Abilities.defineAbility('species/aasimar/healing-han
   name: 'Healing Hands',
   prerequisites: [Traits.traitPrerequisite(Aasimar)],
   resource: oncePerLongRest,
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Use Healing Hands',
@@ -249,10 +235,7 @@ export const CelestialRevelation = Abilities.defineAbility('species/aasimar/cele
                 event: TriggerEvent.TurnEnd,
                 effects: [
                   Actions.select({
-                    area: {
-                      type: AreaShape.Sphere,
-                      radius: 10,
-                    },
+                    area: { type: AreaShape.Sphere, radius: 10 },
                     effects: [Actions.damage(ProficiencyBonus.variable, Radiant)],
                   }),
                 ],
@@ -279,23 +262,14 @@ export const CelestialRevelation = Abilities.defineAbility('species/aasimar/cele
           }),
         ]),
         Actions.select({
-          area: {
-            type: AreaShape.Sphere,
-            radius: 10,
-          },
+          area: { type: AreaShape.Sphere, radius: 10 },
           targets: [ActionRelation.Enemy],
           effects: [
             Actions.test({
               offense: CharismaSaveDC,
               defense: CharismaSave,
               defenderRolls: true,
-              outcomes: {
-                success: [
-                  Actions.condition(Frightened, {
-                    duration: Spells.untilEndOfYourNextTurn,
-                  }),
-                ],
-              },
+              outcomes: { success: [Actions.condition(Frightened, { duration: Spells.untilEndOfYourNextTurn })] },
             }),
           ],
         }),
@@ -319,11 +293,7 @@ export const AcidBreathWeapon = Abilities.defineAbility('species/dragonborn/brea
   description: 'When you take the Attack action on your turn, you can replace one of your attacks with an exhalation of magical energy.',
   universal: false,
   resource: proficiencyBonusPerLongRest,
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       name: 'Breath Weapon (Cone)',
@@ -331,10 +301,7 @@ export const AcidBreathWeapon = Abilities.defineAbility('species/dragonborn/brea
       annotation: 'replaces one attack',
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Cone,
-            length: 15,
-          },
+          area: { type: AreaShape.Cone, length: 15 },
           effects: [
             Actions.test({
               offense: ConstitutionSaveDC,
@@ -364,11 +331,7 @@ export const AcidBreathWeapon = Abilities.defineAbility('species/dragonborn/brea
       annotation: 'replaces one attack',
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Line,
-            length: 30,
-            width: 5,
-          },
+          area: { type: AreaShape.Line, length: 30, width: 5 },
           effects: [
             Actions.test({
               offense: ConstitutionSaveDC,
@@ -399,11 +362,7 @@ export const ColdBreathWeapon = Abilities.defineAbility('species/dragonborn/brea
   description: 'When you take the Attack action on your turn, you can replace one of your attacks with an exhalation of magical energy.',
   universal: false,
   resource: proficiencyBonusPerLongRest,
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       name: 'Breath Weapon (Cone)',
@@ -411,10 +370,7 @@ export const ColdBreathWeapon = Abilities.defineAbility('species/dragonborn/brea
       annotation: 'replaces one attack',
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Cone,
-            length: 15,
-          },
+          area: { type: AreaShape.Cone, length: 15 },
           effects: [
             Actions.test({
               offense: ConstitutionSaveDC,
@@ -444,11 +400,7 @@ export const ColdBreathWeapon = Abilities.defineAbility('species/dragonborn/brea
       annotation: 'replaces one attack',
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Line,
-            length: 30,
-            width: 5,
-          },
+          area: { type: AreaShape.Line, length: 30, width: 5 },
           effects: [
             Actions.test({
               offense: ConstitutionSaveDC,
@@ -479,11 +431,7 @@ export const FireBreathWeapon = Abilities.defineAbility('species/dragonborn/brea
   description: 'When you take the Attack action on your turn, you can replace one of your attacks with an exhalation of magical energy.',
   universal: false,
   resource: proficiencyBonusPerLongRest,
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       name: 'Breath Weapon (Cone)',
@@ -491,10 +439,7 @@ export const FireBreathWeapon = Abilities.defineAbility('species/dragonborn/brea
       annotation: 'replaces one attack',
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Cone,
-            length: 15,
-          },
+          area: { type: AreaShape.Cone, length: 15 },
           effects: [
             Actions.test({
               offense: ConstitutionSaveDC,
@@ -524,11 +469,7 @@ export const FireBreathWeapon = Abilities.defineAbility('species/dragonborn/brea
       annotation: 'replaces one attack',
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Line,
-            length: 30,
-            width: 5,
-          },
+          area: { type: AreaShape.Line, length: 30, width: 5 },
           effects: [
             Actions.test({
               offense: ConstitutionSaveDC,
@@ -559,11 +500,7 @@ export const LightningBreathWeapon = Abilities.defineAbility('species/dragonborn
   description: 'When you take the Attack action on your turn, you can replace one of your attacks with an exhalation of magical energy.',
   universal: false,
   resource: proficiencyBonusPerLongRest,
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       name: 'Breath Weapon (Cone)',
@@ -571,10 +508,7 @@ export const LightningBreathWeapon = Abilities.defineAbility('species/dragonborn
       annotation: 'replaces one attack',
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Cone,
-            length: 15,
-          },
+          area: { type: AreaShape.Cone, length: 15 },
           effects: [
             Actions.test({
               offense: ConstitutionSaveDC,
@@ -604,11 +538,7 @@ export const LightningBreathWeapon = Abilities.defineAbility('species/dragonborn
       annotation: 'replaces one attack',
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Line,
-            length: 30,
-            width: 5,
-          },
+          area: { type: AreaShape.Line, length: 30, width: 5 },
           effects: [
             Actions.test({
               offense: ConstitutionSaveDC,
@@ -639,11 +569,7 @@ export const PoisonBreathWeapon = Abilities.defineAbility('species/dragonborn/br
   description: 'When you take the Attack action on your turn, you can replace one of your attacks with an exhalation of magical energy.',
   universal: false,
   resource: proficiencyBonusPerLongRest,
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       name: 'Breath Weapon (Cone)',
@@ -651,10 +577,7 @@ export const PoisonBreathWeapon = Abilities.defineAbility('species/dragonborn/br
       annotation: 'replaces one attack',
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Cone,
-            length: 15,
-          },
+          area: { type: AreaShape.Cone, length: 15 },
           effects: [
             Actions.test({
               offense: ConstitutionSaveDC,
@@ -684,11 +607,7 @@ export const PoisonBreathWeapon = Abilities.defineAbility('species/dragonborn/br
       annotation: 'replaces one attack',
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Line,
-            length: 30,
-            width: 5,
-          },
+          area: { type: AreaShape.Line, length: 30, width: 5 },
           effects: [
             Actions.test({
               offense: ConstitutionSaveDC,
@@ -912,23 +831,13 @@ export const SelectElvenLineage = CharacterOptions.selectTraitOption('species/el
 export const DrowLevel3Spell = ResourcePools.defineResourcePool('species/elf/drow/level-3-spell', {
   name: 'Faerie Fire (Drow)',
   size: 1,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const DrowLevel5Spell = ResourcePools.defineResourcePool('species/elf/drow/level-5-spell', {
   name: 'Darkness (Drow)',
   size: 1,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const Drow = Traits.defineTrait('species/elf/drow', {
@@ -965,14 +874,8 @@ export const Drow = Traits.defineTrait('species/elf/drow', {
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Action',
                   costs: [
-                    {
-                      cost: 1,
-                      resource: ActionEconomy.Actions,
-                    },
-                    {
-                      cost: 1,
-                      resource: DrowLevel3Spell,
-                    },
+                    { cost: 1, resource: ActionEconomy.Actions },
+                    { cost: 1, resource: DrowLevel3Spell },
                   ],
                 }),
               ]),
@@ -994,14 +897,8 @@ export const Drow = Traits.defineTrait('species/elf/drow', {
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Action',
                   costs: [
-                    {
-                      cost: 1,
-                      resource: ActionEconomy.Actions,
-                    },
-                    {
-                      cost: 1,
-                      resource: DrowLevel5Spell,
-                    },
+                    { cost: 1, resource: ActionEconomy.Actions },
+                    { cost: 1, resource: DrowLevel5Spell },
                   ],
                 }),
               ]),
@@ -1016,32 +913,20 @@ export const Drow = Traits.defineTrait('species/elf/drow', {
 // An option, although it can change on a Long Rest: granting every Wizard cantrip to a loadout would hide them from a Sorcerer's or Warlock's own options
 export const SelectHighElfCantrip = CharacterOptions.selectAbilityOption('species/elf/high-elf/select-cantrip', {
   name: 'High Elf Cantrip',
-  filter: {
-    tags: [Spells.Spell, [Spells.Cantrip], [Wizard]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Cantrip], [Wizard]] },
   loadout: null,
 })
 
 export const HighElfLevel3Spell = ResourcePools.defineResourcePool('species/elf/high-elf/level-3-spell', {
   name: 'Detect Magic (High Elf)',
   size: 1,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const HighElfLevel5Spell = ResourcePools.defineResourcePool('species/elf/high-elf/level-5-spell', {
   name: 'Misty Step (High Elf)',
   size: 1,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const HighElf = Traits.defineTrait('species/elf/high-elf', {
@@ -1066,14 +951,8 @@ export const HighElf = Traits.defineTrait('species/elf/high-elf', {
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Action',
                   costs: [
-                    {
-                      cost: 1,
-                      resource: ActionEconomy.Actions,
-                    },
-                    {
-                      cost: 1,
-                      resource: HighElfLevel3Spell,
-                    },
+                    { cost: 1, resource: ActionEconomy.Actions },
+                    { cost: 1, resource: HighElfLevel3Spell },
                   ],
                 }),
               ]),
@@ -1095,14 +974,8 @@ export const HighElf = Traits.defineTrait('species/elf/high-elf', {
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Action',
                   costs: [
-                    {
-                      cost: 1,
-                      resource: ActionEconomy.BonusActions,
-                    },
-                    {
-                      cost: 1,
-                      resource: HighElfLevel5Spell,
-                    },
+                    { cost: 1, resource: ActionEconomy.BonusActions },
+                    { cost: 1, resource: HighElfLevel5Spell },
                   ],
                 }),
               ]),
@@ -1117,23 +990,13 @@ export const HighElf = Traits.defineTrait('species/elf/high-elf', {
 export const WoodElfLevel3Spell = ResourcePools.defineResourcePool('species/elf/wood-elf/level-3-spell', {
   name: 'Longstrider (Wood Elf)',
   size: 1,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const WoodElfLevel5Spell = ResourcePools.defineResourcePool('species/elf/wood-elf/level-5-spell', {
   name: 'Pass without Trace (Wood Elf)',
   size: 1,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const WoodElf = Traits.defineTrait('species/elf/wood-elf', {
@@ -1159,14 +1022,8 @@ export const WoodElf = Traits.defineTrait('species/elf/wood-elf', {
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Action',
                   costs: [
-                    {
-                      cost: 1,
-                      resource: ActionEconomy.Actions,
-                    },
-                    {
-                      cost: 1,
-                      resource: WoodElfLevel3Spell,
-                    },
+                    { cost: 1, resource: ActionEconomy.Actions },
+                    { cost: 1, resource: WoodElfLevel3Spell },
                   ],
                 }),
               ]),
@@ -1188,14 +1045,8 @@ export const WoodElf = Traits.defineTrait('species/elf/wood-elf', {
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Action',
                   costs: [
-                    {
-                      cost: 1,
-                      resource: ActionEconomy.Actions,
-                    },
-                    {
-                      cost: 1,
-                      resource: WoodElfLevel5Spell,
-                    },
+                    { cost: 1, resource: ActionEconomy.Actions },
+                    { cost: 1, resource: WoodElfLevel5Spell },
                   ],
                 }),
               ]),
@@ -1256,12 +1107,7 @@ export const SelectGnomishLineage = CharacterOptions.selectTraitOption('species/
 export const ForestGnomeSpeakWithAnimals = ResourcePools.defineResourcePool('species/gnome/speak-with-animals', {
   name: 'Speak with Animals (Forest Gnome)',
   size: ProficiencyBonus.variable,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const ForestGnome = Traits.defineTrait('species/gnome/forest-gnome', {
@@ -1284,14 +1130,8 @@ export const ForestGnome = Traits.defineTrait('species/gnome/forest-gnome', {
                 'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
               class: 'Action',
               costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.Actions,
-                },
-                {
-                  cost: 1,
-                  resource: ForestGnomeSpeakWithAnimals,
-                },
+                { cost: 1, resource: ActionEconomy.Actions },
+                { cost: 1, resource: ForestGnomeSpeakWithAnimals },
               ],
             }),
           ]),
@@ -1375,11 +1215,7 @@ export const FiresBurn = Abilities.defineAbility('species/goliath/fires-burn', {
   name: "Fire's Burn",
   universal: false,
   resource: proficiencyBonusPerLongRest,
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Free,
@@ -1393,11 +1229,7 @@ export const FrostsChill = Abilities.defineAbility('species/goliath/frosts-chill
   name: "Frost's Chill",
   universal: false,
   resource: proficiencyBonusPerLongRest,
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Free,
@@ -1405,10 +1237,7 @@ export const FrostsChill = Abilities.defineAbility('species/goliath/frosts-chill
       effects: [
         Actions.on(ActionRole.Object, [
           Actions.damage(RandomExpressions.dice(1, 6), Cold),
-          Actions.condition('Chilled', {
-            duration: Spells.untilStartOfYourNextTurn,
-            effects: [Actions.bonus(MovementSpeed, -10)],
-          }),
+          Actions.condition('Chilled', { duration: Spells.untilStartOfYourNextTurn, effects: [Actions.bonus(MovementSpeed, -10)] }),
         ]),
       ],
     }),
@@ -1437,9 +1266,7 @@ export const StonesEndurance = Abilities.defineAbility('species/goliath/stones-e
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
-      trigger: {
-        event: TriggerEvent.TakesDamage,
-      },
+      trigger: { event: TriggerEvent.TakesDamage },
       effects: [
         Actions.modify(ModifyTarget.Damage, Actions.negative(NumericExpressions.sum([RandomExpressions.dice(1, 12), ConstitutionModifier.variable]))),
       ],
@@ -1593,9 +1420,7 @@ export const NaturallyStealthy = Abilities.defineAbility('species/halfling/natur
 
 export const SelectSkillfulProficiency = CharacterOptions.selectTraitOption('species/human/select-skillful-proficiency', {
   name: 'Skillful',
-  filter: {
-    tags: [SkillProficiencies.SkillProficiency],
-  },
+  filter: { tags: [SkillProficiencies.SkillProficiency] },
 })
 
 export const Human = Traits.defineTrait('species/human', {
@@ -1674,23 +1499,13 @@ export const SelectFiendishLegacy = CharacterOptions.selectTraitOption('species/
 export const AbyssalLevel3Spell = ResourcePools.defineResourcePool('species/tiefling/abyssal/level-3-spell', {
   name: 'Ray of Sickness (Abyssal)',
   size: 1,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const AbyssalLevel5Spell = ResourcePools.defineResourcePool('species/tiefling/abyssal/level-5-spell', {
   name: 'Hold Person (Abyssal)',
   size: 1,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const Abyssal = Traits.defineTrait('species/tiefling/abyssal', {
@@ -1716,14 +1531,8 @@ export const Abyssal = Traits.defineTrait('species/tiefling/abyssal', {
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Action',
                   costs: [
-                    {
-                      cost: 1,
-                      resource: ActionEconomy.Actions,
-                    },
-                    {
-                      cost: 1,
-                      resource: AbyssalLevel3Spell,
-                    },
+                    { cost: 1, resource: ActionEconomy.Actions },
+                    { cost: 1, resource: AbyssalLevel3Spell },
                   ],
                 }),
               ]),
@@ -1745,14 +1554,8 @@ export const Abyssal = Traits.defineTrait('species/tiefling/abyssal', {
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Action',
                   costs: [
-                    {
-                      cost: 1,
-                      resource: ActionEconomy.Actions,
-                    },
-                    {
-                      cost: 1,
-                      resource: AbyssalLevel5Spell,
-                    },
+                    { cost: 1, resource: ActionEconomy.Actions },
+                    { cost: 1, resource: AbyssalLevel5Spell },
                   ],
                 }),
               ]),
@@ -1767,23 +1570,13 @@ export const Abyssal = Traits.defineTrait('species/tiefling/abyssal', {
 export const ChthonicLevel3Spell = ResourcePools.defineResourcePool('species/tiefling/chthonic/level-3-spell', {
   name: 'False Life (Chthonic)',
   size: 1,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const ChthonicLevel5Spell = ResourcePools.defineResourcePool('species/tiefling/chthonic/level-5-spell', {
   name: 'Ray of Enfeeblement (Chthonic)',
   size: 1,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const Chthonic = Traits.defineTrait('species/tiefling/chthonic', {
@@ -1809,14 +1602,8 @@ export const Chthonic = Traits.defineTrait('species/tiefling/chthonic', {
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Action',
                   costs: [
-                    {
-                      cost: 1,
-                      resource: ActionEconomy.Actions,
-                    },
-                    {
-                      cost: 1,
-                      resource: ChthonicLevel3Spell,
-                    },
+                    { cost: 1, resource: ActionEconomy.Actions },
+                    { cost: 1, resource: ChthonicLevel3Spell },
                   ],
                 }),
               ]),
@@ -1838,14 +1625,8 @@ export const Chthonic = Traits.defineTrait('species/tiefling/chthonic', {
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Action',
                   costs: [
-                    {
-                      cost: 1,
-                      resource: ActionEconomy.Actions,
-                    },
-                    {
-                      cost: 1,
-                      resource: ChthonicLevel5Spell,
-                    },
+                    { cost: 1, resource: ActionEconomy.Actions },
+                    { cost: 1, resource: ChthonicLevel5Spell },
                   ],
                 }),
               ]),
@@ -1860,23 +1641,13 @@ export const Chthonic = Traits.defineTrait('species/tiefling/chthonic', {
 export const InfernalLevel3Spell = ResourcePools.defineResourcePool('species/tiefling/infernal/level-3-spell', {
   name: 'Hellish Rebuke (Infernal)',
   size: 1,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const InfernalLevel5Spell = ResourcePools.defineResourcePool('species/tiefling/infernal/level-5-spell', {
   name: 'Darkness (Infernal)',
   size: 1,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const Infernal = Traits.defineTrait('species/tiefling/infernal', {
@@ -1902,14 +1673,8 @@ export const Infernal = Traits.defineTrait('species/tiefling/infernal', {
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Reaction',
                   costs: [
-                    {
-                      cost: 1,
-                      resource: ActionEconomy.Reactions,
-                    },
-                    {
-                      cost: 1,
-                      resource: InfernalLevel3Spell,
-                    },
+                    { cost: 1, resource: ActionEconomy.Reactions },
+                    { cost: 1, resource: InfernalLevel3Spell },
                   ],
                 }),
               ]),
@@ -1931,14 +1696,8 @@ export const Infernal = Traits.defineTrait('species/tiefling/infernal', {
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Action',
                   costs: [
-                    {
-                      cost: 1,
-                      resource: ActionEconomy.Actions,
-                    },
-                    {
-                      cost: 1,
-                      resource: InfernalLevel5Spell,
-                    },
+                    { cost: 1, resource: ActionEconomy.Actions },
+                    { cost: 1, resource: InfernalLevel5Spell },
                   ],
                 }),
               ]),

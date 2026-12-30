@@ -24,10 +24,7 @@ export const Club = Abilities.defineAbility('weapon-mastery/club', {
       },
       effects: [
         Actions.on(ActionRole.Object, [
-          Actions.condition('Slowed', {
-            duration: untilStartOfNextTurn,
-            effects: [Actions.bonus(MovementSpeed, -10)],
-          }),
+          Actions.condition('Slowed', { duration: untilStartOfNextTurn, effects: [Actions.bonus(MovementSpeed, -10)] }),
         ]),
       ],
     }),
@@ -91,10 +88,7 @@ export const Javelin = Abilities.defineAbility('weapon-mastery/javelin', {
       },
       effects: [
         Actions.on(ActionRole.Object, [
-          Actions.condition('Slowed', {
-            duration: untilStartOfNextTurn,
-            effects: [Actions.bonus(MovementSpeed, -10)],
-          }),
+          Actions.condition('Slowed', { duration: untilStartOfNextTurn, effects: [Actions.bonus(MovementSpeed, -10)] }),
         ]),
       ],
     }),
@@ -117,10 +111,7 @@ export const Mace = Abilities.defineAbility('weapon-mastery/mace', {
   actions: [
     Actions.action({
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        requirement: 'You attacked with a Mace.',
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You attacked with a Mace.' },
       effects: [
         Actions.on(ActionRole.Object, [Actions.descriptive('It has **Disadvantage** on its next attack roll before the start of your next turn.')]),
       ],
@@ -135,19 +126,14 @@ export const Quarterstaff = Abilities.defineAbility('weapon-mastery/quarterstaff
     Actions.action({
       description: 'If you made the attack roll with an ability modifier other than Strength, the DC uses that modifier instead.',
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        requirement: 'You attacked with a Quarterstaff.',
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You attacked with a Quarterstaff.' },
       effects: [
         Actions.on(ActionRole.Object, [
           Actions.test({
             offense: StrengthSaveDC,
             defense: ConstitutionSave,
             defenderRolls: true,
-            outcomes: {
-              success: [Actions.condition(Prone)],
-            },
+            outcomes: { success: [Actions.condition(Prone)] },
           }),
         ]),
       ],
@@ -171,10 +157,7 @@ export const Spear = Abilities.defineAbility('weapon-mastery/spear', {
   actions: [
     Actions.action({
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        requirement: 'You attacked with a Spear.',
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You attacked with a Spear.' },
       effects: [
         Actions.on(ActionRole.Object, [Actions.descriptive('It has **Disadvantage** on its next attack roll before the start of your next turn.')]),
       ],
@@ -214,10 +197,7 @@ export const LightCrossbow = Abilities.defineAbility('weapon-mastery/light-cross
       },
       effects: [
         Actions.on(ActionRole.Object, [
-          Actions.condition('Slowed', {
-            duration: untilStartOfNextTurn,
-            effects: [Actions.bonus(MovementSpeed, -10)],
-          }),
+          Actions.condition('Slowed', { duration: untilStartOfNextTurn, effects: [Actions.bonus(MovementSpeed, -10)] }),
         ]),
       ],
     }),
@@ -256,10 +236,7 @@ export const Sling = Abilities.defineAbility('weapon-mastery/sling', {
       },
       effects: [
         Actions.on(ActionRole.Object, [
-          Actions.condition('Slowed', {
-            duration: untilStartOfNextTurn,
-            effects: [Actions.bonus(MovementSpeed, -10)],
-          }),
+          Actions.condition('Slowed', { duration: untilStartOfNextTurn, effects: [Actions.bonus(MovementSpeed, -10)] }),
         ]),
       ],
     }),
@@ -273,19 +250,14 @@ export const Battleaxe = Abilities.defineAbility('weapon-mastery/battleaxe', {
     Actions.action({
       description: 'If you made the attack roll with an ability modifier other than Strength, the DC uses that modifier instead.',
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        requirement: 'You attacked with a Battleaxe.',
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You attacked with a Battleaxe.' },
       effects: [
         Actions.on(ActionRole.Object, [
           Actions.test({
             offense: StrengthSaveDC,
             defense: ConstitutionSave,
             defenderRolls: true,
-            outcomes: {
-              success: [Actions.condition(Prone)],
-            },
+            outcomes: { success: [Actions.condition(Prone)] },
           }),
         ]),
       ],
@@ -299,10 +271,7 @@ export const Flail = Abilities.defineAbility('weapon-mastery/flail', {
   actions: [
     Actions.action({
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        requirement: 'You attacked with a Flail.',
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You attacked with a Flail.' },
       effects: [
         Actions.on(ActionRole.Object, [Actions.descriptive('It has **Disadvantage** on its next attack roll before the start of your next turn.')]),
       ],
@@ -317,11 +286,7 @@ export const Glaive = Abilities.defineAbility('weapon-mastery/glaive', {
     Actions.action({
       description: 'The damage uses the ability modifier you made the attack roll with, and can be increased only by increasing that modifier.',
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.FailsTest,
-        tests: [AttackRoll],
-        requirement: 'You attacked with a Glaive.',
-      },
+      trigger: { event: TriggerEvent.FailsTest, tests: [AttackRoll], requirement: 'You attacked with a Glaive.' },
       effects: [Actions.on(ActionRole.Object, [Actions.damage(StrengthModifier.variable, Slashing)])],
     }),
   ],
@@ -336,9 +301,7 @@ export const Greataxe = Abilities.defineAbility('weapon-mastery/greataxe', {
       class: ActionClass.Free,
       trigger: {
         event: TriggerEvent.HitsWithAttack,
-        source: {
-          tags: [Melee],
-        },
+        source: { tags: [Melee] },
         requirement: 'You attacked with a Greataxe.',
       },
       effects: [
@@ -348,12 +311,8 @@ export const Greataxe = Abilities.defineAbility('weapon-mastery/greataxe', {
           effects: [
             Actions.descriptive('If it is also within your reach, make a melee attack roll against it with the Greataxe:'),
             Actions.useAttack(
-              {
-                tags: [Melee, WeaponAttack],
-              },
-              {
-                damageBonus: Actions.negative(NumericExpressions.max([0, StrengthModifier.variable])),
-              }
+              { tags: [Melee, WeaponAttack] },
+              { damageBonus: Actions.negative(NumericExpressions.max([0, StrengthModifier.variable])) }
             ),
           ],
         }),
@@ -369,11 +328,7 @@ export const Greatsword = Abilities.defineAbility('weapon-mastery/greatsword', {
     Actions.action({
       description: 'The damage uses the ability modifier you made the attack roll with, and can be increased only by increasing that modifier.',
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.FailsTest,
-        tests: [AttackRoll],
-        requirement: 'You attacked with a Greatsword.',
-      },
+      trigger: { event: TriggerEvent.FailsTest, tests: [AttackRoll], requirement: 'You attacked with a Greatsword.' },
       effects: [Actions.on(ActionRole.Object, [Actions.damage(StrengthModifier.variable, Slashing)])],
     }),
   ],
@@ -388,9 +343,7 @@ export const Halberd = Abilities.defineAbility('weapon-mastery/halberd', {
       class: ActionClass.Free,
       trigger: {
         event: TriggerEvent.HitsWithAttack,
-        source: {
-          tags: [Melee],
-        },
+        source: { tags: [Melee] },
         requirement: 'You attacked with a Halberd.',
       },
       effects: [
@@ -400,12 +353,8 @@ export const Halberd = Abilities.defineAbility('weapon-mastery/halberd', {
           effects: [
             Actions.descriptive('If it is also within your reach, make a melee attack roll against it with the Halberd:'),
             Actions.useAttack(
-              {
-                tags: [Melee, WeaponAttack],
-              },
-              {
-                damageBonus: Actions.negative(NumericExpressions.max([0, StrengthModifier.variable])),
-              }
+              { tags: [Melee, WeaponAttack] },
+              { damageBonus: Actions.negative(NumericExpressions.max([0, StrengthModifier.variable])) }
             ),
           ],
         }),
@@ -421,19 +370,14 @@ export const Lance = Abilities.defineAbility('weapon-mastery/lance', {
     Actions.action({
       description: 'If you made the attack roll with an ability modifier other than Strength, the DC uses that modifier instead.',
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        requirement: 'You attacked with a Lance.',
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You attacked with a Lance.' },
       effects: [
         Actions.on(ActionRole.Object, [
           Actions.test({
             offense: StrengthSaveDC,
             defense: ConstitutionSave,
             defenderRolls: true,
-            outcomes: {
-              success: [Actions.condition(Prone)],
-            },
+            outcomes: { success: [Actions.condition(Prone)] },
           }),
         ]),
       ],
@@ -447,10 +391,7 @@ export const Longsword = Abilities.defineAbility('weapon-mastery/longsword', {
   actions: [
     Actions.action({
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        requirement: 'You attacked with a Longsword.',
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You attacked with a Longsword.' },
       effects: [
         Actions.on(ActionRole.Object, [Actions.descriptive('It has **Disadvantage** on its next attack roll before the start of your next turn.')]),
       ],
@@ -465,19 +406,14 @@ export const Maul = Abilities.defineAbility('weapon-mastery/maul', {
     Actions.action({
       description: 'If you made the attack roll with an ability modifier other than Strength, the DC uses that modifier instead.',
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        requirement: 'You attacked with a Maul.',
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You attacked with a Maul.' },
       effects: [
         Actions.on(ActionRole.Object, [
           Actions.test({
             offense: StrengthSaveDC,
             defense: ConstitutionSave,
             defenderRolls: true,
-            outcomes: {
-              success: [Actions.condition(Prone)],
-            },
+            outcomes: { success: [Actions.condition(Prone)] },
           }),
         ]),
       ],
@@ -491,10 +427,7 @@ export const Morningstar = Abilities.defineAbility('weapon-mastery/morningstar',
   actions: [
     Actions.action({
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        requirement: 'You attacked with a Morningstar.',
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You attacked with a Morningstar.' },
       effects: [
         Actions.on(ActionRole.Object, [Actions.descriptive('It has **Disadvantage** on its next attack roll before the start of your next turn.')]),
       ],
@@ -572,19 +505,14 @@ export const Trident = Abilities.defineAbility('weapon-mastery/trident', {
     Actions.action({
       description: 'If you made the attack roll with an ability modifier other than Strength, the DC uses that modifier instead.',
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        requirement: 'You attacked with a Trident.',
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You attacked with a Trident.' },
       effects: [
         Actions.on(ActionRole.Object, [
           Actions.test({
             offense: StrengthSaveDC,
             defense: ConstitutionSave,
             defenderRolls: true,
-            outcomes: {
-              success: [Actions.condition(Prone)],
-            },
+            outcomes: { success: [Actions.condition(Prone)] },
           }),
         ]),
       ],
@@ -613,10 +541,7 @@ export const WarPick = Abilities.defineAbility('weapon-mastery/war-pick', {
   actions: [
     Actions.action({
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        requirement: 'You attacked with a War Pick.',
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You attacked with a War Pick.' },
       effects: [
         Actions.on(ActionRole.Object, [Actions.descriptive('It has **Disadvantage** on its next attack roll before the start of your next turn.')]),
       ],
@@ -637,10 +562,7 @@ export const Whip = Abilities.defineAbility('weapon-mastery/whip', {
       },
       effects: [
         Actions.on(ActionRole.Object, [
-          Actions.condition('Slowed', {
-            duration: untilStartOfNextTurn,
-            effects: [Actions.bonus(MovementSpeed, -10)],
-          }),
+          Actions.condition('Slowed', { duration: untilStartOfNextTurn, effects: [Actions.bonus(MovementSpeed, -10)] }),
         ]),
       ],
     }),
@@ -713,10 +635,7 @@ export const Longbow = Abilities.defineAbility('weapon-mastery/longbow', {
       },
       effects: [
         Actions.on(ActionRole.Object, [
-          Actions.condition('Slowed', {
-            duration: untilStartOfNextTurn,
-            effects: [Actions.bonus(MovementSpeed, -10)],
-          }),
+          Actions.condition('Slowed', { duration: untilStartOfNextTurn, effects: [Actions.bonus(MovementSpeed, -10)] }),
         ]),
       ],
     }),
@@ -736,10 +655,7 @@ export const Musket = Abilities.defineAbility('weapon-mastery/musket', {
       },
       effects: [
         Actions.on(ActionRole.Object, [
-          Actions.condition('Slowed', {
-            duration: untilStartOfNextTurn,
-            effects: [Actions.bonus(MovementSpeed, -10)],
-          }),
+          Actions.condition('Slowed', { duration: untilStartOfNextTurn, effects: [Actions.bonus(MovementSpeed, -10)] }),
         ]),
       ],
     }),

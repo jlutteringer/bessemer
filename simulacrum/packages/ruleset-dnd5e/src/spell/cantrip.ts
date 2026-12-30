@@ -45,19 +45,11 @@ export const AcidSplash = Abilities.defineAbility('spell/acid-splash', {
       name: 'Acid Splash',
       description: '**Components:** V, S · **Duration:** Instantaneous',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,
-          area: {
-            type: AreaShape.Sphere,
-            radius: 5,
-          },
+          area: { type: AreaShape.Sphere, radius: 5 },
           effects: [
             Actions.test({
               offense: PlayerCharacteristics.SpellSaveDC,
@@ -88,12 +80,7 @@ export const BladeWard = Abilities.defineAbility('spell/blade-ward', {
       name: 'Blade Ward',
       description: '**Components:** V, S',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Blade Ward', {
@@ -115,12 +102,7 @@ export const ChillTouch = Abilities.defineAbility('spell/chill-touch', {
       name: 'Chill Touch',
       description: '**Range:** Touch · **Components:** V, S · **Duration:** Instantaneous\n\nThis is a melee spell attack.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -159,12 +141,7 @@ export const DancingLights = Abilities.defineAbility('spell/dancing-lights', {
       description:
         '**Range:** 120 feet · **Components:** V, S, M (a bit of phosphorus)\n\nYou create up to four hovering lights the size of a torch within range, which look like torches, lanterns, or glowing orbs. You can instead combine all four into one glowing, vaguely humanlike Medium form. Each light sheds Dim Light in a 10-foot radius.\n\nEach light must be within 20 feet of another one, and a light vanishes if it goes beyond the range.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Dancing Lights', {
@@ -173,12 +150,7 @@ export const DancingLights = Abilities.defineAbility('spell/dancing-lights', {
               Actions.action({
                 name: 'Move the Lights',
                 class: ActionClass.Action,
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.BonusActions,
-                  },
-                ],
+                costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
                 effects: [Actions.descriptive('You move the lights up to 60 feet to a space within range.')],
               }),
             ],
@@ -198,12 +170,7 @@ export const Druidcraft = Abilities.defineAbility('spell/druidcraft', {
       name: 'Druidcraft',
       description: '**Range:** 30 feet · **Components:** V, S · **Duration:** Instantaneous\n\nYou create one of these effects within range.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.choose([
           {
@@ -245,12 +212,7 @@ export const EldritchBlast = Abilities.defineAbility('spell/eldritch-blast', {
       name: 'Eldritch Blast',
       description: '**Components:** V, S · **Duration:** Instantaneous\n\nEach choice of target is one beam, with its own ranged spell attack roll.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 120,
@@ -261,9 +223,7 @@ export const EldritchBlast = Abilities.defineAbility('spell/eldritch-blast', {
             Actions.test({
               offense: PlayerCharacteristics.SpellAttack,
               defense: PlayerCharacteristics.ArmorClass,
-              outcomes: {
-                success: [Actions.damage(RandomExpressions.dice(1, 10), Force)],
-              },
+              outcomes: { success: [Actions.damage(RandomExpressions.dice(1, 10), Force)] },
             }),
           ],
         }),
@@ -281,12 +241,7 @@ export const Elementalism = Abilities.defineAbility('spell/elementalism', {
       name: 'Elementalism',
       description: '**Range:** 30 feet · **Components:** V, S · **Duration:** Instantaneous\n\nYou create one of these effects within range.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.choose([
           {
@@ -345,12 +300,7 @@ export const FireBolt = Abilities.defineAbility('spell/fire-bolt', {
       description:
         "**Components:** V, S · **Duration:** Instantaneous\n\nThis is a ranged spell attack. A flammable object it hits starts burning if it isn't being worn or carried.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 120,
@@ -385,12 +335,7 @@ export const Friends = Abilities.defineAbility('spell/friends', {
       description:
         "**Components:** S, M (some makeup) · **Duration:** Concentration, up to 1 minute\n\nYou must be able to see the target. It automatically succeeds on the save if it isn't a Humanoid, if you're fighting it, or if you have cast this spell on it within the past 24 hours.\n\nThe spell also ends early if you make an attack roll, deal damage, or force anyone to make a saving throw. When it ends, the target knows you Charmed it.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 10,
@@ -402,13 +347,7 @@ export const Friends = Abilities.defineAbility('spell/friends', {
               outcomes: {
                 success: [
                   Actions.condition(Charmed, {
-                    duration: [
-                      Concentration,
-                      ActionDurations.minutes(1),
-                      ActionDurations.endsOn({
-                        event: TriggerEvent.TakesDamage,
-                      }),
-                    ],
+                    duration: [Concentration, ActionDurations.minutes(1), ActionDurations.endsOn({ event: TriggerEvent.TakesDamage })],
                   }),
                 ],
               },
@@ -429,12 +368,7 @@ export const Guidance = Abilities.defineAbility('spell/guidance', {
       name: 'Guidance',
       description: '**Range:** Touch · **Components:** V, S\n\nThe target must be willing. Choose a skill when you cast the spell.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -461,12 +395,7 @@ export const Light = Abilities.defineAbility('spell/light', {
       description:
         '**Range:** Touch · **Components:** V, M (a firefly or phosphorescent moss)\n\nThe object must be Large or smaller and not worn or carried by someone else. The light can have any color, and covering the object with something opaque blocks it. The spell ends if you cast it again.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -493,12 +422,7 @@ export const MageHand = Abilities.defineAbility('spell/mage-hand', {
       description:
         '**Components:** V, S\n\nThe hand floats at the point where it appears. You can use it right away to do one of these things: manipulate an object, open an unlocked door or container, stow an item in or retrieve one from an open container, or pour out a vial.\n\nIt vanishes if it is ever more than 30 feet from you or if you cast this spell again.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.conjure({
           range: 30,
@@ -510,12 +434,7 @@ export const MageHand = Abilities.defineAbility('spell/mage-hand', {
               Actions.action({
                 name: 'Control the Hand',
                 class: ActionClass.Action,
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.Actions,
-                  },
-                ],
+                costs: [{ cost: 1, resource: ActionEconomy.Actions }],
                 effects: [
                   Actions.on(ActionRole.Bearer, [
                     Actions.move(MovementType.Move, 30),
@@ -567,12 +486,7 @@ export const Message = Abilities.defineAbility('spell/message', {
       description:
         "**Components:** S, M (a copper wire) · **Duration:** 1 round\n\nYou can cast this through solid objects if you're familiar with the target and know it is beyond the barrier. Magical silence; 1 foot of stone, metal, or wood; or a thin sheet of lead blocks the spell.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 120,
@@ -594,12 +508,7 @@ export const MindSliver = Abilities.defineAbility('spell/mind-sliver', {
       name: 'Mind Sliver',
       description: '**Components:** V · **Duration:** 1 round\n\nYou must be able to see the target.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,
@@ -638,12 +547,7 @@ export const MinorIllusion = Abilities.defineAbility('spell/minor-illusion', {
       description:
         '**Range:** 30 feet · **Components:** S, M (a bit of fleece) · **Duration:** 1 minute\n\nYou create a sound or an image of an object within range. It ends if you cast this spell again.\n\nA creature that takes the Study action to examine it recognizes the illusion with a successful Intelligence (Investigation) check against your spell save DC, and the illusion then becomes faint to that creature.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.choose([
           {
@@ -677,12 +581,7 @@ export const PoisonSpray = Abilities.defineAbility('spell/poison-spray', {
       name: 'Poison Spray',
       description: '**Components:** V, S · **Duration:** Instantaneous\n\nThis is a ranged spell attack.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 30,
@@ -716,12 +615,7 @@ export const Prestidigitation = Abilities.defineAbility('spell/prestidigitation'
       description:
         '**Range:** 10 feet · **Components:** V, S · **Duration:** Up to 1 hour\n\nYou create one of these effects within range. If you cast this spell multiple times, you can have up to three of its non-instantaneous effects active at a time.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.choose([
           {
@@ -772,12 +666,7 @@ export const ProduceFlame = Abilities.defineAbility('spell/produce-flame', {
       description:
         '**Components:** V, S\n\nA flame appears in your hand. It gives off no heat and ignites nothing. The attack to hurl it is a ranged spell attack. The spell ends if you cast it again.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Produce Flame', {
@@ -787,12 +676,7 @@ export const ProduceFlame = Abilities.defineAbility('spell/produce-flame', {
               Actions.action({
                 name: 'Hurl Fire',
                 class: ActionClass.Action,
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.Actions,
-                  },
-                ],
+                costs: [{ cost: 1, resource: ActionEconomy.Actions }],
                 effects: [
                   Actions.select({
                     range: 60,
@@ -834,12 +718,7 @@ export const RayOfFrost = Abilities.defineAbility('spell/ray-of-frost', {
       name: 'Ray of Frost',
       description: '**Components:** V, S · **Duration:** Instantaneous\n\nThis is a ranged spell attack.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,
@@ -853,10 +732,7 @@ export const RayOfFrost = Abilities.defineAbility('spell/ray-of-frost', {
                     Expressions.descriptive('1d8 (2d8 at level 5, 3d8 at level 11, 4d8 at level 17)', RandomExpressions.dice(CantripDice, 8)),
                     Cold
                   ),
-                  Actions.condition('Ray of Frost', {
-                    duration: untilStartOfYourNextTurn,
-                    effects: [Actions.bonus(MovementSpeed, -10)],
-                  }),
+                  Actions.condition('Ray of Frost', { duration: untilStartOfYourNextTurn, effects: [Actions.bonus(MovementSpeed, -10)] }),
                 ],
               },
             }),
@@ -877,12 +753,7 @@ export const Resistance = Abilities.defineAbility('spell/resistance', {
       description:
         '**Range:** Touch · **Components:** V, S\n\nThe target must be willing. Choose a damage type when you cast the spell: Acid, Bludgeoning, Cold, Fire, Lightning, Necrotic, Piercing, Poison, Radiant, Slashing, or Thunder. A creature can benefit from this spell only once per turn.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -915,12 +786,7 @@ export const SacredFlame = Abilities.defineAbility('spell/sacred-flame', {
       description:
         '**Components:** V, S · **Duration:** Instantaneous\n\nYou must be able to see the target. It gains no benefit from Half Cover or Three-Quarters Cover for the save.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,
@@ -955,12 +821,7 @@ export const Shillelagh = Abilities.defineAbility('spell/shillelagh', {
       description:
         "**Components:** V, S, M (mistletoe)\n\nNature magic imbues a Club or Quarterstaff you are holding. The spell ends early if you cast it again or let go of the weapon.\n\n**Cantrip Upgrade:** The weapon's damage die becomes a d10 at level 5, a d12 at level 11, and 2d6 at level 17.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Shillelagh', {
@@ -988,12 +849,7 @@ export const ShockingGrasp = Abilities.defineAbility('spell/shocking-grasp', {
       name: 'Shocking Grasp',
       description: '**Range:** Touch · **Components:** V, S · **Duration:** Instantaneous\n\nThis is a melee spell attack.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -1008,10 +864,7 @@ export const ShockingGrasp = Abilities.defineAbility('spell/shocking-grasp', {
                     Lightning
                   ),
                   Actions.condition('Shocking Grasp', {
-                    duration: ActionDurations.rounds(1, {
-                      boundary: TurnBoundary.TurnStart,
-                      of: ActionRole.Bearer,
-                    }),
+                    duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart, of: ActionRole.Bearer }),
                     effects: [CharacterEffects.descriptive("It can't make Opportunity Attacks.")],
                   }),
                 ],
@@ -1039,12 +892,7 @@ export const SorcerousBurst = Abilities.defineAbility('spell/sorcerous-burst', {
       description:
         '**Components:** V, S · **Duration:** Instantaneous\n\nThis is a ranged spell attack. If you roll an 8 on a d8 for this spell, you can roll another d8 and add it to the damage. The most d8s you can add this way in one casting equals your spellcasting ability modifier.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 120,
@@ -1088,18 +936,8 @@ export const SpareTheDying = Abilities.defineAbility('spell/spare-the-dying', {
       name: 'Spare the Dying',
       description: '**Range:** 15 feet · **Components:** V, S · **Duration:** Instantaneous\n\nThe target must have 0 Hit Points and not be dead.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
-      effects: [
-        Actions.select({
-          range: SpareTheDyingRange,
-          effects: [Actions.descriptive('It becomes Stable.')],
-        }),
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      effects: [Actions.select({ range: SpareTheDyingRange, effects: [Actions.descriptive('It becomes Stable.')] })],
     }),
   ],
 })
@@ -1113,12 +951,7 @@ export const StarryWisp = Abilities.defineAbility('spell/starry-wisp', {
       name: 'Starry Wisp',
       description: '**Components:** V, S · **Duration:** Instantaneous\n\nThis is a ranged spell attack.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,
@@ -1161,12 +994,7 @@ export const Thaumaturgy = Abilities.defineAbility('spell/thaumaturgy', {
       description:
         '**Range:** 30 feet · **Components:** V · **Duration:** Up to 1 minute\n\nYou create one of these effects within range. If you cast this spell multiple times, you can have up to three of its 1-minute effects active at a time.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.choose([
           {
@@ -1216,12 +1044,7 @@ export const ThornWhip = Abilities.defineAbility('spell/thorn-whip', {
       name: 'Thorn Whip',
       description: '**Components:** V, S, M (the stem of a thorny plant) · **Duration:** Instantaneous\n\nThis is a melee spell attack.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 30,
@@ -1256,18 +1079,10 @@ export const Thunderclap = Abilities.defineAbility('spell/thunderclap', {
       name: 'Thunderclap',
       description: '**Components:** S · **Duration:** Instantaneous\n\nThe thunderous sound can be heard up to 100 feet away.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Sphere,
-            radius: 5,
-          },
+          area: { type: AreaShape.Sphere, radius: 5 },
           effects: [
             Actions.test({
               offense: PlayerCharacteristics.SpellSaveDC,
@@ -1299,12 +1114,7 @@ export const TollTheDead = Abilities.defineAbility('spell/toll-the-dead', {
       description:
         '**Components:** V, S · **Duration:** Instantaneous\n\nYou must be able to see the target. The chime of a mournful bell is audible within 10 feet of it.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,
@@ -1340,20 +1150,13 @@ export const TrueStrike = Abilities.defineAbility('spell/true-strike', {
       description:
         "**Range:** Self · **Components:** S, M (a weapon with which you have proficiency and that is worth 1+ CP) · **Duration:** Instantaneous\n\nYou make the attack with the weapon used in the casting, using your spellcasting ability instead of Strength or Dexterity for the attack and damage rolls. The attack's damage can be Radiant or the weapon's normal type, as you choose.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: AttackRange,
           effects: [
             Actions.useAttack(
-              {
-                tags: [WeaponAttack],
-              },
+              { tags: [WeaponAttack] },
               {
                 offense: SpellAttack,
                 potency: SpellcastingModifier,
@@ -1393,12 +1196,7 @@ export const ViciousMockery = Abilities.defineAbility('spell/vicious-mockery', {
       name: 'Vicious Mockery',
       description: '**Components:** V · **Duration:** Instantaneous\n\nYou must be able to see or hear the target.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,
@@ -1414,10 +1212,7 @@ export const ViciousMockery = Abilities.defineAbility('spell/vicious-mockery', {
                     Psychic
                   ),
                   Actions.condition('Vicious Mockery', {
-                    duration: ActionDurations.rounds(1, {
-                      boundary: TurnBoundary.TurnEnd,
-                      of: ActionRole.Bearer,
-                    }),
+                    duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnEnd, of: ActionRole.Bearer }),
                     effects: [CharacterEffects.descriptive('It has Disadvantage on the next attack roll it makes.')],
                   }),
                 ],
@@ -1440,18 +1235,10 @@ export const WordOfRadiance = Abilities.defineAbility('spell/word-of-radiance', 
       description:
         '**Components:** V, M (a sunburst token) · **Duration:** Instantaneous\n\nIt affects only creatures of your choice that you can see.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Sphere,
-            radius: 5,
-          },
+          area: { type: AreaShape.Sphere, radius: 5 },
           targets: ['Enemy'],
           effects: [
             Actions.test({

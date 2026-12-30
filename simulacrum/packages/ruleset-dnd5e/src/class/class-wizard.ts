@@ -20,15 +20,7 @@ import { ResourcePool } from '@simulacrum/ruleset/resource-pool'
 
 const { FullCasterLevel, IntelligenceModifier, WizardLevel } = PlayerCharacteristics
 
-const oncePerLongRest = {
-  size: 1,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
-}
+const oncePerLongRest = { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] }
 
 export const SelectSkillProficiency = CharacterOptions.selectTraitOption('wizard/select-skill-proficiency', {
   name: 'Skill Proficiency',
@@ -48,33 +40,25 @@ export const SelectSkillProficiency = CharacterOptions.selectTraitOption('wizard
 
 export const SelectSpellUpToLevel1 = CharacterOptions.selectAbilityOption('wizard/select-spell-up-to-level-1', {
   name: 'Spellbook',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1], [Wizard]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1], [Wizard]] },
   loadout: PreparedSpellLoadout,
 })
 
 export const SelectSpellUpToLevel2 = CharacterOptions.selectAbilityOption('wizard/select-spell-up-to-level-2', {
   name: 'Spellbook',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Wizard]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Wizard]] },
   loadout: PreparedSpellLoadout,
 })
 
 export const SelectSpellUpToLevel3 = CharacterOptions.selectAbilityOption('wizard/select-spell-up-to-level-3', {
   name: 'Spellbook',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Wizard]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Wizard]] },
   loadout: PreparedSpellLoadout,
 })
 
 export const SelectSpellUpToLevel4 = CharacterOptions.selectAbilityOption('wizard/select-spell-up-to-level-4', {
   name: 'Spellbook',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4], [Wizard]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4], [Wizard]] },
   loadout: PreparedSpellLoadout,
 })
 
@@ -131,9 +115,7 @@ export const Spellcasting = Traits.defineTrait('wizard/spellcasting', {
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(IntelligenceModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(IntelligenceModifier.variable), { combinability: SpellcastingAbility })
     ),
     CharacterEffects.modifyCharacteristic(FullCasterLevel, Attributes.modifier(Patches.sum(WizardLevel.variable))),
     CharacterEffects.gainTrait(FullCasterSlots),
@@ -187,12 +169,7 @@ export const Level1 = Traits.defineTrait('wizard/level-1', {
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel1, { count: 6 }),
     CharacterEffects.gainLoadoutSlot(CantripLoadout, { count: 3, filter: wizardCantrips }),
     CharacterEffects.gainAbilities({ tags: [Spells.Cantrip, Wizard] }, CantripLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      count: 4,
-      filter: {
-        tags: [Spells.Spell, Wizard],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { count: 4, filter: { tags: [Spells.Spell, Wizard] } }),
   ],
 })
 
@@ -244,11 +221,7 @@ export const Level2 = Traits.defineTrait('wizard/level-2', {
     CharacterEffects.modifyCharacteristic(WizardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainCharacterOption(SelectScholarExpertise),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Wizard],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Wizard] } }),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel1, { count: 2 }),
   ],
 })
@@ -261,11 +234,7 @@ export const Level3 = Traits.defineTrait('wizard/level-3', {
     CharacterEffects.modifyCharacteristic(WizardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainCharacterOption(SelectWizardSubclass),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Wizard],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Wizard] } }),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel2, { count: 2 }),
   ],
 })
@@ -278,14 +247,8 @@ export const Level4 = Traits.defineTrait('wizard/level-4', {
     CharacterEffects.modifyCharacteristic(WizardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainCharacterOption(SelectFeat),
-    CharacterEffects.gainLoadoutSlot(CantripLoadout, {
-      filter: wizardCantrips,
-    }),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Wizard],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(CantripLoadout, { filter: wizardCantrips }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Wizard] } }),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel2, { count: 2 }),
   ],
 })
@@ -297,12 +260,7 @@ export const Level5 = Traits.defineTrait('wizard/level-5', {
   effects: [
     CharacterEffects.modifyCharacteristic(WizardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      count: 2,
-      filter: {
-        tags: [Spells.Spell, Wizard],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { count: 2, filter: { tags: [Spells.Spell, Wizard] } }),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel3, { count: 2 }),
   ],
 })
@@ -324,11 +282,7 @@ export const Level6 = Traits.defineTrait('wizard/level-6', {
   effects: [
     CharacterEffects.modifyCharacteristic(WizardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Wizard],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Wizard] } }),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel3, { count: 2 }),
   ],
 })
@@ -340,11 +294,7 @@ export const Level7 = Traits.defineTrait('wizard/level-7', {
   effects: [
     CharacterEffects.modifyCharacteristic(WizardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Wizard],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Wizard] } }),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel4, { count: 2 }),
   ],
 })
@@ -357,11 +307,7 @@ export const Level8 = Traits.defineTrait('wizard/level-8', {
     CharacterEffects.modifyCharacteristic(WizardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainCharacterOption(SelectFeat),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Wizard],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Wizard] } }),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel4, { count: 2 }),
   ],
 })
@@ -373,12 +319,7 @@ export const Level9 = Traits.defineTrait('wizard/level-9', {
   effects: [
     CharacterEffects.modifyCharacteristic(WizardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      count: 2,
-      filter: {
-        tags: [Spells.Spell, Wizard],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { count: 2, filter: { tags: [Spells.Spell, Wizard] } }),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel5, { count: 2 }),
   ],
 })
@@ -390,14 +331,8 @@ export const Level10 = Traits.defineTrait('wizard/level-10', {
   effects: [
     CharacterEffects.modifyCharacteristic(WizardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
-    CharacterEffects.gainLoadoutSlot(CantripLoadout, {
-      filter: wizardCantrips,
-    }),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Wizard],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(CantripLoadout, { filter: wizardCantrips }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Wizard] } }),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel5, { count: 2 }),
   ],
 })
@@ -409,11 +344,7 @@ export const Level11 = Traits.defineTrait('wizard/level-11', {
   effects: [
     CharacterEffects.modifyCharacteristic(WizardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Wizard],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Wizard] } }),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel6, { count: 2 }),
   ],
 })
@@ -437,11 +368,7 @@ export const Level13 = Traits.defineTrait('wizard/level-13', {
   effects: [
     CharacterEffects.modifyCharacteristic(WizardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Wizard],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Wizard] } }),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel7, { count: 2 }),
   ],
 })
@@ -453,11 +380,7 @@ export const Level14 = Traits.defineTrait('wizard/level-14', {
   effects: [
     CharacterEffects.modifyCharacteristic(WizardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Wizard],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Wizard] } }),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel7, { count: 2 }),
   ],
 })
@@ -469,11 +392,7 @@ export const Level15 = Traits.defineTrait('wizard/level-15', {
   effects: [
     CharacterEffects.modifyCharacteristic(WizardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Wizard],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Wizard] } }),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel8, { count: 2 }),
   ],
 })
@@ -486,12 +405,7 @@ export const Level16 = Traits.defineTrait('wizard/level-16', {
     CharacterEffects.modifyCharacteristic(WizardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainCharacterOption(SelectFeat),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      count: 2,
-      filter: {
-        tags: [Spells.Spell, Wizard],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { count: 2, filter: { tags: [Spells.Spell, Wizard] } }),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel8, { count: 2 }),
   ],
 })
@@ -503,11 +417,7 @@ export const Level17 = Traits.defineTrait('wizard/level-17', {
   effects: [
     CharacterEffects.modifyCharacteristic(WizardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Wizard],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Wizard] } }),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel9, { count: 2 }),
   ],
 })
@@ -596,11 +506,7 @@ export const Level18 = Traits.defineTrait('wizard/level-18', {
     CharacterEffects.modifyCharacteristic(WizardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainTrait(SpellMastery),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Wizard],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Wizard] } }),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel9, { count: 2 }),
   ],
 })
@@ -613,11 +519,7 @@ export const Level19 = Traits.defineTrait('wizard/level-19', {
     CharacterEffects.modifyCharacteristic(WizardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainCharacterOption(SelectEpicBoon),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Wizard],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Wizard] } }),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel9, { count: 2 }),
   ],
 })
@@ -626,14 +528,7 @@ export const SignatureSpells = Traits.defineTrait('wizard/signature-spells', {
   name: 'Signature Spells',
   description:
     'Choose two level 3 spells in your spellbook as your signature spells. This choice is permanent. You always have them prepared, and can cast each once **at level 3** without expending a spell slot. Casting either at a higher level takes a spell slot as normal.',
-  effects: [
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      count: 2,
-      filter: {
-        tags: [Spells.Spell, Spells.Rank3, Wizard],
-      },
-    }),
-  ],
+  effects: [CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { count: 2, filter: { tags: [Spells.Spell, Spells.Rank3, Wizard] } })],
 })
 
 export const Level20 = Traits.defineTrait('wizard/level-20', {
@@ -644,11 +539,7 @@ export const Level20 = Traits.defineTrait('wizard/level-20', {
     CharacterEffects.modifyCharacteristic(WizardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainTrait(SignatureSpells),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Wizard],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Wizard] } }),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel9, { count: 2 }),
   ],
 })
@@ -659,21 +550,11 @@ export const FirstSignatureSpell = Abilities.defineAbility('wizard/first-signatu
   resource: {
     size: 1,
     refresh: [
-      {
-        period: GameTimeUnit.ShortRest,
-        amount: RelativeAmount.All,
-      },
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
+      { period: GameTimeUnit.ShortRest, amount: RelativeAmount.All },
+      { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       name: 'Cast a Signature Spell',
@@ -690,21 +571,11 @@ export const SecondSignatureSpell = Abilities.defineAbility('wizard/second-signa
   resource: {
     size: 1,
     refresh: [
-      {
-        period: GameTimeUnit.ShortRest,
-        amount: RelativeAmount.All,
-      },
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
+      { period: GameTimeUnit.ShortRest, amount: RelativeAmount.All },
+      { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       name: 'Cast a Signature Spell',
@@ -720,17 +591,13 @@ export const SecondSignatureSpell = Abilities.defineAbility('wizard/second-signa
 
 export const SelectAbjurationSavantSpellUpToLevel1 = CharacterOptions.selectAbilityOption('wizard/select-abjuration-savant-spell-up-to-level-1', {
   name: 'Abjuration Savant',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1], [Wizard], [Spells.Abjuration]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1], [Wizard], [Spells.Abjuration]] },
   loadout: PreparedSpellLoadout,
 })
 
 export const SelectAbjurationSavantSpellUpToLevel2 = CharacterOptions.selectAbilityOption('wizard/select-abjuration-savant-spell-up-to-level-2', {
   name: 'Abjuration Savant',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Wizard], [Spells.Abjuration]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Wizard], [Spells.Abjuration]] },
   loadout: PreparedSpellLoadout,
 })
 
@@ -745,9 +612,7 @@ export const AbjurationSavant = Traits.defineTrait('wizard/abjuration-savant', {
         CharacterEffects.gainCharacterOption(
           CharacterOptions.selectAbilityOption('wizard/select-abjuration-savant-spell-up-to-level-3', {
             name: 'Abjuration Savant',
-            filter: {
-              tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Wizard], [Spells.Abjuration]],
-            },
+            filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Wizard], [Spells.Abjuration]] },
             loadout: PreparedSpellLoadout,
           })
         ),
@@ -886,23 +751,14 @@ export const ArcaneWard = Abilities.defineAbility('wizard/arcane-ward', {
       description:
         'When you cast an Abjuration spell with a spell slot, you create the ward on yourself at the same time. It lasts until you finish a Long Rest.',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1 }],
       effects: [Actions.on(ActionRole.Self, [Actions.gainResource(ArcaneWardHitPoints, WardHitPoints)])],
     }),
     Actions.action({
       name: 'Restore the Ward',
       description: 'You expend a spell slot, and the ward regains Hit Points equal to **twice its level**.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
     }),
   ],
 })
@@ -910,21 +766,13 @@ export const ArcaneWard = Abilities.defineAbility('wizard/arcane-ward', {
 export const ProjectedWard = Abilities.defineAbility('wizard/projected-ward', {
   name: 'Projected Ward',
   prerequisites: [Traits.traitPrerequisite(Abjurer), Traits.traitPrerequisite(Level6)],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Reactions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
       trigger: {
         event: TriggerEvent.TakesDamage,
-        subject: {
-          targets: [ActionRelation.Ally, ActionRelation.Enemy],
-          range: 30,
-        },
+        subject: { targets: [ActionRelation.Ally, ActionRelation.Enemy], range: 30 },
         requirement: 'You can see the creature.',
       },
       effects: [
@@ -949,12 +797,7 @@ export const SpellBreaker = Abilities.defineAbility('wizard/spell-breaker', {
       name: 'Dispel Magic',
       description: 'You cast the spell as a Bonus Action.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
     }),
   ],
 })
@@ -973,17 +816,13 @@ export const SpellResistance = Abilities.defineAbility('wizard/spell-resistance'
 
 export const SelectDivinationSavantSpellUpToLevel1 = CharacterOptions.selectAbilityOption('wizard/select-divination-savant-spell-up-to-level-1', {
   name: 'Divination Savant',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1], [Wizard], [Spells.Divination]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1], [Wizard], [Spells.Divination]] },
   loadout: PreparedSpellLoadout,
 })
 
 export const SelectDivinationSavantSpellUpToLevel2 = CharacterOptions.selectAbilityOption('wizard/select-divination-savant-spell-up-to-level-2', {
   name: 'Divination Savant',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Wizard], [Spells.Divination]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Wizard], [Spells.Divination]] },
   loadout: PreparedSpellLoadout,
 })
 
@@ -998,9 +837,7 @@ export const DivinationSavant = Traits.defineTrait('wizard/divination-savant', {
         CharacterEffects.gainCharacterOption(
           CharacterOptions.selectAbilityOption('wizard/select-divination-savant-spell-up-to-level-3', {
             name: 'Divination Savant',
-            filter: {
-              tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Wizard], [Spells.Divination]],
-            },
+            filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Wizard], [Spells.Divination]] },
             loadout: PreparedSpellLoadout,
           })
         ),
@@ -1100,20 +937,8 @@ export const Portent = Abilities.defineAbility('wizard/portent', {
   description:
     'Whenever you finish a Long Rest, roll a **d20** for each use of this feature and record the numbers. You lose any unused rolls when you finish a Long Rest.',
   universal: false,
-  resource: {
-    size: 2,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 2, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       name: 'Foretell a Roll',
@@ -1127,16 +952,7 @@ export const Portent = Abilities.defineAbility('wizard/portent', {
 export const GreaterPortent = Traits.defineTrait('wizard/greater-portent', {
   name: 'Greater Portent',
   description: 'You roll **three** d20s for your **Portent** rather than two.',
-  effects: [
-    CharacterEffects.modifyResourcePool(
-      Portent.resource,
-      Attributes.modifier(
-        Patches.patch<ResourcePool>({
-          size: Patches.sum(1),
-        })
-      )
-    ),
-  ],
+  effects: [CharacterEffects.modifyResourcePool(Portent.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) })))],
 })
 
 export const Diviner = Traits.defineTrait('wizard/diviner', {
@@ -1166,25 +982,11 @@ export const TheThirdEye = Abilities.defineAbility('wizard/the-third-eye', {
   resource: {
     size: 1,
     refresh: [
-      {
-        period: GameTimeUnit.ShortRest,
-        amount: RelativeAmount.All,
-      },
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
+      { period: GameTimeUnit.ShortRest, amount: RelativeAmount.All },
+      { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'The benefit lasts until you start a Short or Long Rest.',
@@ -1195,10 +997,7 @@ export const TheThirdEye = Abilities.defineAbility('wizard/the-third-eye', {
             label: 'Darkvision',
             effects: [Actions.descriptive('You gain Darkvision with a range of 120 feet.')],
           },
-          {
-            label: 'Greater Comprehension',
-            effects: [Actions.descriptive('You can read any language.')],
-          },
+          { label: 'Greater Comprehension', effects: [Actions.descriptive('You can read any language.')] },
           {
             label: 'See Invisibility',
             effects: [Actions.descriptive('You can cast See Invisibility without expending a spell slot.')],
@@ -1214,17 +1013,13 @@ export const TheThirdEye = Abilities.defineAbility('wizard/the-third-eye', {
 
 export const SelectEvocationSavantSpellUpToLevel1 = CharacterOptions.selectAbilityOption('wizard/select-evocation-savant-spell-up-to-level-1', {
   name: 'Evocation Savant',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1], [Wizard], [Spells.Evocation]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1], [Wizard], [Spells.Evocation]] },
   loadout: PreparedSpellLoadout,
 })
 
 export const SelectEvocationSavantSpellUpToLevel2 = CharacterOptions.selectAbilityOption('wizard/select-evocation-savant-spell-up-to-level-2', {
   name: 'Evocation Savant',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Wizard], [Spells.Evocation]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Wizard], [Spells.Evocation]] },
   loadout: PreparedSpellLoadout,
 })
 
@@ -1239,9 +1034,7 @@ export const EvocationSavant = Traits.defineTrait('wizard/evocation-savant', {
         CharacterEffects.gainCharacterOption(
           CharacterOptions.selectAbilityOption('wizard/select-evocation-savant-spell-up-to-level-3', {
             name: 'Evocation Savant',
-            filter: {
-              tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Wizard], [Spells.Evocation]],
-            },
+            filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Wizard], [Spells.Evocation]] },
             loadout: PreparedSpellLoadout,
           })
         ),
@@ -1391,17 +1184,13 @@ export const Overchannel = Abilities.defineAbility('wizard/overchannel', {
 
 export const SelectIllusionSavantSpellUpToLevel1 = CharacterOptions.selectAbilityOption('wizard/select-illusion-savant-spell-up-to-level-1', {
   name: 'Illusion Savant',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1], [Wizard], [Spells.Illusion]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1], [Wizard], [Spells.Illusion]] },
   loadout: PreparedSpellLoadout,
 })
 
 export const SelectIllusionSavantSpellUpToLevel2 = CharacterOptions.selectAbilityOption('wizard/select-illusion-savant-spell-up-to-level-2', {
   name: 'Illusion Savant',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Wizard], [Spells.Illusion]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Wizard], [Spells.Illusion]] },
   loadout: PreparedSpellLoadout,
 })
 
@@ -1416,9 +1205,7 @@ export const IllusionSavant = Traits.defineTrait('wizard/illusion-savant', {
         CharacterEffects.gainCharacterOption(
           CharacterOptions.selectAbilityOption('wizard/select-illusion-savant-spell-up-to-level-3', {
             name: 'Illusion Savant',
-            filter: {
-              tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Wizard], [Spells.Illusion]],
-            },
+            filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Wizard], [Spells.Illusion]] },
             loadout: PreparedSpellLoadout,
           })
         ),
@@ -1511,23 +1298,13 @@ export const IllusionSavant = Traits.defineTrait('wizard/illusion-savant', {
 export const PhantasmalSummonBeast = ResourcePools.defineResourcePool('wizard/phantasmal-creatures/summon-beast', {
   name: 'Phantasmal Summon Beast',
   size: 1,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const PhantasmalSummonFey = ResourcePools.defineResourcePool('wizard/phantasmal-creatures/summon-fey', {
   name: 'Phantasmal Summon Fey',
   size: 1,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const Illusionist = Traits.defineTrait('wizard/illusionist', {
@@ -1564,12 +1341,7 @@ export const ImprovedIllusions = Abilities.defineAbility('wizard/improved-illusi
       name: 'Minor Illusion',
       description: 'You cast the cantrip as a Bonus Action. However you cast it, you can create both a sound and an image with a single casting.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
     }),
   ],
 })
@@ -1588,14 +1360,8 @@ export const PhantasmalCreatures = Abilities.defineAbility('wizard/phantasmal-cr
       description: 'You cast the Illusion version of the spell without expending a spell slot. The creature has half its normal Hit Points.',
       class: ActionClass.Action,
       costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-        {
-          cost: 1,
-          resource: PhantasmalSummonBeast,
-        },
+        { cost: 1, resource: ActionEconomy.Actions },
+        { cost: 1, resource: PhantasmalSummonBeast },
       ],
     }),
     Actions.action({
@@ -1603,14 +1369,8 @@ export const PhantasmalCreatures = Abilities.defineAbility('wizard/phantasmal-cr
       description: 'You cast the Illusion version of the spell without expending a spell slot. The creature has half its normal Hit Points.',
       class: ActionClass.Action,
       costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-        {
-          cost: 1,
-          resource: PhantasmalSummonFey,
-        },
+        { cost: 1, resource: ActionEconomy.Actions },
+        { cost: 1, resource: PhantasmalSummonFey },
       ],
     }),
   ],
@@ -1622,14 +1382,8 @@ export const IllusorySelf = Abilities.defineAbility('wizard/illusory-self', {
   resource: {
     size: 1,
     refresh: [
-      {
-        period: GameTimeUnit.ShortRest,
-        amount: RelativeAmount.All,
-      },
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
+      { period: GameTimeUnit.ShortRest, amount: RelativeAmount.All },
+      { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
   actions: [
@@ -1638,18 +1392,8 @@ export const IllusorySelf = Abilities.defineAbility('wizard/illusory-self', {
       description:
         'An illusory duplicate of you appears between you and the attacker. The attack automatically misses, then the illusion dissipates.',
       class: ActionClass.Reaction,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Reactions,
-        },
-        {
-          cost: 1,
-        },
-      ],
-      trigger: {
-        event: TriggerEvent.HitByAttack,
-      },
+      costs: [{ cost: 1, resource: ActionEconomy.Reactions }, { cost: 1 }],
+      trigger: { event: TriggerEvent.HitByAttack },
     }),
     Actions.action({
       name: 'Restore Illusory Self',
@@ -1662,12 +1406,7 @@ export const IllusorySelf = Abilities.defineAbility('wizard/illusory-self', {
 export const IllusoryReality = Abilities.defineAbility('wizard/illusory-reality', {
   name: 'Illusory Reality',
   prerequisites: [Traits.traitPrerequisite(Illusionist), Traits.traitPrerequisite(Level14)],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
   actions: [
     Actions.action({
       description:

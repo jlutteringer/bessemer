@@ -25,9 +25,7 @@ export const PaddedArmor = Abilities.defineAbility('armor/padded', {
   effects: [
     CharacterEffects.modifyCharacteristic(
       ArmorClass,
-      Attributes.modifier(Patches.set(NumericExpressions.sum([11, DexterityModifier.variable])), {
-        combinability: ArmorBase,
-      })
+      Attributes.modifier(Patches.set(NumericExpressions.sum([11, DexterityModifier.variable])), { combinability: ArmorBase })
     ),
   ],
 })
@@ -40,9 +38,7 @@ export const LeatherArmor = Abilities.defineAbility('armor/leather', {
   effects: [
     CharacterEffects.modifyCharacteristic(
       ArmorClass,
-      Attributes.modifier(Patches.set(NumericExpressions.sum([11, DexterityModifier.variable])), {
-        combinability: ArmorBase,
-      })
+      Attributes.modifier(Patches.set(NumericExpressions.sum([11, DexterityModifier.variable])), { combinability: ArmorBase })
     ),
   ],
 })
@@ -55,9 +51,7 @@ export const StuddedLeatherArmor = Abilities.defineAbility('armor/studded-leathe
   effects: [
     CharacterEffects.modifyCharacteristic(
       ArmorClass,
-      Attributes.modifier(Patches.set(NumericExpressions.sum([12, DexterityModifier.variable])), {
-        combinability: ArmorBase,
-      })
+      Attributes.modifier(Patches.set(NumericExpressions.sum([12, DexterityModifier.variable])), { combinability: ArmorBase })
     ),
   ],
 })
@@ -145,14 +139,7 @@ export const RingMail = Abilities.defineAbility('armor/ring-mail', {
   tags: [Armor, HeavyArmor],
   loadout: ArmorLoadout,
   prerequisites: [Expressions.or([Traits.traitPrerequisite(Proficiencies.HeavyArmor)])],
-  effects: [
-    CharacterEffects.modifyCharacteristic(
-      ArmorClass,
-      Attributes.modifier(Patches.set(14), {
-        combinability: ArmorBase,
-      })
-    ),
-  ],
+  effects: [CharacterEffects.modifyCharacteristic(ArmorClass, Attributes.modifier(Patches.set(14), { combinability: ArmorBase }))],
 })
 
 export const ChainMail = Abilities.defineAbility('armor/chain-mail', {
@@ -162,17 +149,10 @@ export const ChainMail = Abilities.defineAbility('armor/chain-mail', {
   loadout: ArmorLoadout,
   prerequisites: [Expressions.or([Traits.traitPrerequisite(Proficiencies.HeavyArmor)])],
   effects: [
-    CharacterEffects.modifyCharacteristic(
-      ArmorClass,
-      Attributes.modifier(Patches.set(16), {
-        combinability: ArmorBase,
-      })
-    ),
+    CharacterEffects.modifyCharacteristic(ArmorClass, Attributes.modifier(Patches.set(16), { combinability: ArmorBase })),
     CharacterEffects.modifyCharacteristic(
       MovementSpeed,
-      Attributes.modifier(Patches.sum(-10), {
-        condition: Expressions.lessThan(Strength.variable, 13),
-      })
+      Attributes.modifier(Patches.sum(-10), { condition: Expressions.lessThan(Strength.variable, 13) })
     ),
   ],
 })
@@ -184,17 +164,10 @@ export const SplintArmor = Abilities.defineAbility('armor/splint', {
   loadout: ArmorLoadout,
   prerequisites: [Expressions.or([Traits.traitPrerequisite(Proficiencies.HeavyArmor)])],
   effects: [
-    CharacterEffects.modifyCharacteristic(
-      ArmorClass,
-      Attributes.modifier(Patches.set(17), {
-        combinability: ArmorBase,
-      })
-    ),
+    CharacterEffects.modifyCharacteristic(ArmorClass, Attributes.modifier(Patches.set(17), { combinability: ArmorBase })),
     CharacterEffects.modifyCharacteristic(
       MovementSpeed,
-      Attributes.modifier(Patches.sum(-10), {
-        condition: Expressions.lessThan(Strength.variable, 15),
-      })
+      Attributes.modifier(Patches.sum(-10), { condition: Expressions.lessThan(Strength.variable, 15) })
     ),
   ],
 })
@@ -206,17 +179,10 @@ export const PlateArmor = Abilities.defineAbility('armor/plate', {
   loadout: ArmorLoadout,
   prerequisites: [Expressions.or([Traits.traitPrerequisite(Proficiencies.HeavyArmor)])],
   effects: [
-    CharacterEffects.modifyCharacteristic(
-      ArmorClass,
-      Attributes.modifier(Patches.set(18), {
-        combinability: ArmorBase,
-      })
-    ),
+    CharacterEffects.modifyCharacteristic(ArmorClass, Attributes.modifier(Patches.set(18), { combinability: ArmorBase })),
     CharacterEffects.modifyCharacteristic(
       MovementSpeed,
-      Attributes.modifier(Patches.sum(-10), {
-        condition: Expressions.lessThan(Strength.variable, 15),
-      })
+      Attributes.modifier(Patches.sum(-10), { condition: Expressions.lessThan(Strength.variable, 15) })
     ),
   ],
 })

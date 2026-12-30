@@ -169,9 +169,7 @@ export const SelectGamingSet = CharacterOptions.selectTraitOption('gaming-set/se
 
 export const SelectMusicalInstrument = CharacterOptions.selectTraitOption('musical-instrument/select', {
   name: 'Musical Instrument',
-  filter: {
-    tags: [MusicalInstrument],
-  },
+  filter: { tags: [MusicalInstrument] },
 })
 
 export const AllToolEntities = [

@@ -65,41 +65,31 @@ export const SelectExpertise = CharacterOptions.selectTraitOption('bard/select-e
 
 export const SelectCantrip = CharacterOptions.selectAbilityOption('bard/select-cantrip', {
   name: 'Bard Cantrip',
-  filter: {
-    tags: [Spells.Spell, [Spells.Cantrip], [Bard]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Cantrip], [Bard]] },
   loadout: null,
 })
 
 export const SelectSpellUpToLevel1 = CharacterOptions.selectAbilityOption('bard/select-spell-up-to-level-1', {
   name: 'Bard Spell',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1], [Bard]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1], [Bard]] },
   loadout: null,
 })
 
 export const SelectSpellUpToLevel2 = CharacterOptions.selectAbilityOption('bard/select-spell-up-to-level-2', {
   name: 'Bard Spell',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Bard]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Bard]] },
   loadout: null,
 })
 
 export const SelectSpellUpToLevel3 = CharacterOptions.selectAbilityOption('bard/select-spell-up-to-level-3', {
   name: 'Bard Spell',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Bard]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Bard]] },
   loadout: null,
 })
 
 export const SelectSpellUpToLevel4 = CharacterOptions.selectAbilityOption('bard/select-spell-up-to-level-4', {
   name: 'Bard Spell',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4], [Bard]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4], [Bard]] },
   loadout: null,
 })
 
@@ -170,9 +160,7 @@ export const BardSpellcasting = Traits.defineTrait('bard/spellcasting', {
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(CharismaModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(CharismaModifier.variable), { combinability: SpellcastingAbility })
     ),
     CharacterEffects.modifyCharacteristic(FullCasterLevel, Attributes.modifier(Patches.sum(BardLevel.variable))),
     CharacterEffects.gainTrait(FullCasterSlots),
@@ -266,12 +254,7 @@ export const BardicInspiration = Abilities.defineAbility('bard/bardic-inspiratio
   prerequisites: [Traits.traitPrerequisite(Level1)],
   resource: {
     size: NumericExpressions.max([1, CharismaModifier.variable]),
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
+    refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
   actions: [
     Actions.action({
@@ -279,15 +262,7 @@ export const BardicInspiration = Abilities.defineAbility('bard/bardic-inspiratio
       description:
         'Your Bardic Inspiration die is a d6, a d8 from Bard level 5, a d10 from level 10, and a d12 from level 15. The creature you inspire must be able to see or hear you, and can have only one of these dice at a time.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
       effects: [
         Actions.select({
           range: 60,
@@ -655,21 +630,13 @@ export const Level7 = Traits.defineTrait('bard/level-7', {
 export const Countercharm = Abilities.defineAbility('bard/countercharm', {
   name: 'Countercharm',
   prerequisites: [Traits.traitPrerequisite(Level7)],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Reactions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
       trigger: {
         event: TriggerEvent.FailsTest,
-        subject: {
-          targets: Spells.AnyCreature,
-          range: 30,
-        },
+        subject: { targets: Spells.AnyCreature, range: 30 },
         tests: [SavingThrow],
         requirement: 'The save is against an effect that applies the Charmed or Frightened condition.',
       },
@@ -915,23 +882,14 @@ export const CollegeOfDance = Traits.defineTrait('bard/college-of-dance', {
 export const InspiringMovement = Abilities.defineAbility('bard/inspiring-movement', {
   name: 'Inspiring Movement',
   prerequisites: [Traits.traitPrerequisite(CollegeOfDance), Traits.traitPrerequisite(Level6)],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Reactions,
-    },
-    inspirationUse,
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }, inspirationUse],
   actions: [
     Actions.action({
       description: 'None of this movement provokes Opportunity Attacks.',
       class: ActionClass.Reaction,
       trigger: {
         event: TriggerEvent.TurnEnd,
-        subject: {
-          targets: [ActionRelation.Enemy],
-          range: 5,
-        },
+        subject: { targets: [ActionRelation.Enemy], range: 5 },
         requirement: 'You can see the enemy.',
       },
       effects: [
@@ -1001,16 +959,7 @@ export const CollegeOfGlamour = Traits.defineTrait('bard/college-of-glamour', {
 const beguiled = {
   duration: [
     ActionDurations.minutes(1),
-    ActionDurations.endsOn(
-      {
-        event: 'TurnEnd',
-      },
-      {
-        offense: PlayerCharacteristics.SpellSaveDC,
-        defense: WisdomSave,
-        defenderRolls: true,
-      }
-    ),
+    ActionDurations.endsOn({ event: 'TurnEnd' }, { offense: PlayerCharacteristics.SpellSaveDC, defense: WisdomSave, defenderRolls: true }),
   ],
 }
 
@@ -1018,20 +967,8 @@ export const BeguilingMagic = Abilities.defineAbility('bard/beguiling-magic', {
   name: 'Beguiling Magic',
   description: 'You always have the **Charm Person** and **Mirror Image** spells prepared.',
   prerequisites: [Traits.traitPrerequisite(CollegeOfGlamour)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       name: 'Beguile',
@@ -1048,19 +985,9 @@ export const BeguilingMagic = Abilities.defineAbility('bard/beguiling-magic', {
               defenderRolls: true,
               outcomes: {
                 success: [
-                  Actions.choose(
-                    [
-                      {
-                        effects: [Actions.condition(Charmed, beguiled)],
-                      },
-                      {
-                        effects: [Actions.condition(Frightened, beguiled)],
-                      },
-                    ],
-                    {
-                      by: ActionRole.Self,
-                    }
-                  ),
+                  Actions.choose([{ effects: [Actions.condition(Charmed, beguiled)] }, { effects: [Actions.condition(Frightened, beguiled)] }], {
+                    by: ActionRole.Self,
+                  }),
                 ],
               },
             }),
@@ -1080,13 +1007,7 @@ export const BeguilingMagic = Abilities.defineAbility('bard/beguiling-magic', {
 export const MantleOfInspiration = Abilities.defineAbility('bard/mantle-of-inspiration', {
   name: 'Mantle of Inspiration',
   prerequisites: [Traits.traitPrerequisite(CollegeOfGlamour)],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    inspirationUse,
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, inspirationUse],
   actions: [
     Actions.action({
       description: 'You roll the die once for all the creatures you choose.',
@@ -1109,29 +1030,13 @@ export const MantleOfMajesty = Abilities.defineAbility('bard/mantle-of-majesty',
   name: 'Mantle of Majesty',
   description: 'You always have the **Command** spell prepared.',
   prerequisites: [Traits.traitPrerequisite(CollegeOfGlamour), Traits.traitPrerequisite(Level6)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   actions: [
     Actions.action({
       name: 'Assume Mantle of Majesty',
       description: 'You cast **Command** without expending a spell slot, and take on an unearthly appearance.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Mantle of Majesty', {
@@ -1158,25 +1063,11 @@ export const UnbreakableMajesty = Abilities.defineAbility('bard/unbreakable-maje
   resource: {
     size: 1,
     refresh: [
-      {
-        period: GameTimeUnit.ShortRest,
-        amount: RelativeAmount.All,
-      },
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
+      { period: GameTimeUnit.ShortRest, amount: RelativeAmount.All },
+      { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'This ends early if you have the Incapacitated condition.',
@@ -1195,9 +1086,7 @@ export const UnbreakableMajesty = Abilities.defineAbility('bard/unbreakable-maje
                       offense: PlayerCharacteristics.SpellSaveDC,
                       defense: CharismaSave,
                       defenderRolls: true,
-                      outcomes: {
-                        success: [Actions.descriptive('The attack misses instead.')],
-                      },
+                      outcomes: { success: [Actions.descriptive('The attack misses instead.')] },
                     }),
                   ]),
                 ],
@@ -1245,13 +1134,7 @@ export const CollegeOfLore = Traits.defineTrait('bard/college-of-lore', {
 export const CuttingWords = Abilities.defineAbility('bard/cutting-words', {
   name: 'Cutting Words',
   prerequisites: [Traits.traitPrerequisite(CollegeOfLore)],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Reactions,
-    },
-    inspirationUse,
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }, inspirationUse],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
@@ -1326,12 +1209,7 @@ export const ExtraAttack = Abilities.defineAbility('bard/extra-attack', {
 export const BattleMagic = Abilities.defineAbility('bard/battle-magic', {
   name: 'Battle Magic',
   prerequisites: [Traits.traitPrerequisite(CollegeOfValor), Traits.traitPrerequisite(Level14)],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
   actions: [
     Actions.action({
       class: ActionClass.Action,

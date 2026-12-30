@@ -98,12 +98,7 @@ export const Club = Abilities.defineAbility('weapon/club', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Dagger = Abilities.defineAbility('weapon/dagger', {
@@ -136,12 +131,7 @@ export const Dagger = Abilities.defineAbility('weapon/dagger', {
       potency: PlayerCharacteristics.FinesseModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Greatclub = Abilities.defineAbility('weapon/greatclub', {
@@ -162,12 +152,7 @@ export const Greatclub = Abilities.defineAbility('weapon/greatclub', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Handaxe = Abilities.defineAbility('weapon/handaxe', {
@@ -200,12 +185,7 @@ export const Handaxe = Abilities.defineAbility('weapon/handaxe', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Javelin = Abilities.defineAbility('weapon/javelin', {
@@ -238,12 +218,7 @@ export const Javelin = Abilities.defineAbility('weapon/javelin', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const LightHammer = Abilities.defineAbility('weapon/light-hammer', {
@@ -276,12 +251,7 @@ export const LightHammer = Abilities.defineAbility('weapon/light-hammer', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Mace = Abilities.defineAbility('weapon/mace', {
@@ -302,12 +272,7 @@ export const Mace = Abilities.defineAbility('weapon/mace', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Quarterstaff = Abilities.defineAbility('weapon/quarterstaff', {
@@ -339,12 +304,7 @@ export const Quarterstaff = Abilities.defineAbility('weapon/quarterstaff', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Sickle = Abilities.defineAbility('weapon/sickle', {
@@ -365,12 +325,7 @@ export const Sickle = Abilities.defineAbility('weapon/sickle', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Spear = Abilities.defineAbility('weapon/spear', {
@@ -414,12 +369,7 @@ export const Spear = Abilities.defineAbility('weapon/spear', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Dart = Abilities.defineAbility('weapon/dart', {
@@ -441,12 +391,7 @@ export const Dart = Abilities.defineAbility('weapon/dart', {
       potency: PlayerCharacteristics.FinesseModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const LightCrossbow = Abilities.defineAbility('weapon/light-crossbow', {
@@ -468,12 +413,7 @@ export const LightCrossbow = Abilities.defineAbility('weapon/light-crossbow', {
       potency: PlayerCharacteristics.DexterityModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Shortbow = Abilities.defineAbility('weapon/shortbow', {
@@ -495,12 +435,7 @@ export const Shortbow = Abilities.defineAbility('weapon/shortbow', {
       potency: PlayerCharacteristics.DexterityModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Sling = Abilities.defineAbility('weapon/sling', {
@@ -522,12 +457,7 @@ export const Sling = Abilities.defineAbility('weapon/sling', {
       potency: PlayerCharacteristics.DexterityModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Battleaxe = Abilities.defineAbility('weapon/battleaxe', {
@@ -561,12 +491,7 @@ export const Battleaxe = Abilities.defineAbility('weapon/battleaxe', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Flail = Abilities.defineAbility('weapon/flail', {
@@ -589,12 +514,7 @@ export const Flail = Abilities.defineAbility('weapon/flail', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Glaive = Abilities.defineAbility('weapon/glaive', {
@@ -615,12 +535,7 @@ export const Glaive = Abilities.defineAbility('weapon/glaive', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Greataxe = Abilities.defineAbility('weapon/greataxe', {
@@ -641,12 +556,7 @@ export const Greataxe = Abilities.defineAbility('weapon/greataxe', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Greatsword = Abilities.defineAbility('weapon/greatsword', {
@@ -667,12 +577,7 @@ export const Greatsword = Abilities.defineAbility('weapon/greatsword', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Halberd = Abilities.defineAbility('weapon/halberd', {
@@ -693,12 +598,7 @@ export const Halberd = Abilities.defineAbility('weapon/halberd', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Lance = Abilities.defineAbility('weapon/lance', {
@@ -720,12 +620,7 @@ export const Lance = Abilities.defineAbility('weapon/lance', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Longsword = Abilities.defineAbility('weapon/longsword', {
@@ -759,12 +654,7 @@ export const Longsword = Abilities.defineAbility('weapon/longsword', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Maul = Abilities.defineAbility('weapon/maul', {
@@ -785,12 +675,7 @@ export const Maul = Abilities.defineAbility('weapon/maul', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Morningstar = Abilities.defineAbility('weapon/morningstar', {
@@ -813,12 +698,7 @@ export const Morningstar = Abilities.defineAbility('weapon/morningstar', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Pike = Abilities.defineAbility('weapon/pike', {
@@ -839,12 +719,7 @@ export const Pike = Abilities.defineAbility('weapon/pike', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Rapier = Abilities.defineAbility('weapon/rapier', {
@@ -871,12 +746,7 @@ export const Rapier = Abilities.defineAbility('weapon/rapier', {
       potency: PlayerCharacteristics.FinesseModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Scimitar = Abilities.defineAbility('weapon/scimitar', {
@@ -904,12 +774,7 @@ export const Scimitar = Abilities.defineAbility('weapon/scimitar', {
       potency: PlayerCharacteristics.FinesseModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Shortsword = Abilities.defineAbility('weapon/shortsword', {
@@ -937,12 +802,7 @@ export const Shortsword = Abilities.defineAbility('weapon/shortsword', {
       potency: PlayerCharacteristics.FinesseModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Trident = Abilities.defineAbility('weapon/trident', {
@@ -988,12 +848,7 @@ export const Trident = Abilities.defineAbility('weapon/trident', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Warhammer = Abilities.defineAbility('weapon/warhammer', {
@@ -1027,12 +882,7 @@ export const Warhammer = Abilities.defineAbility('weapon/warhammer', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const WarPick = Abilities.defineAbility('weapon/war-pick', {
@@ -1066,12 +916,7 @@ export const WarPick = Abilities.defineAbility('weapon/war-pick', {
       potency: PlayerCharacteristics.StrengthModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Whip = Abilities.defineAbility('weapon/whip', {
@@ -1098,12 +943,7 @@ export const Whip = Abilities.defineAbility('weapon/whip', {
       potency: PlayerCharacteristics.FinesseModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Blowgun = Abilities.defineAbility('weapon/blowgun', {
@@ -1127,12 +967,7 @@ export const Blowgun = Abilities.defineAbility('weapon/blowgun', {
       potency: PlayerCharacteristics.DexterityModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const HandCrossbow = Abilities.defineAbility('weapon/hand-crossbow', {
@@ -1160,12 +995,7 @@ export const HandCrossbow = Abilities.defineAbility('weapon/hand-crossbow', {
       potency: PlayerCharacteristics.DexterityModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const HeavyCrossbow = Abilities.defineAbility('weapon/heavy-crossbow', {
@@ -1189,12 +1019,7 @@ export const HeavyCrossbow = Abilities.defineAbility('weapon/heavy-crossbow', {
       potency: PlayerCharacteristics.DexterityModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Longbow = Abilities.defineAbility('weapon/longbow', {
@@ -1218,12 +1043,7 @@ export const Longbow = Abilities.defineAbility('weapon/longbow', {
       potency: PlayerCharacteristics.DexterityModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Musket = Abilities.defineAbility('weapon/musket', {
@@ -1247,12 +1067,7 @@ export const Musket = Abilities.defineAbility('weapon/musket', {
       potency: PlayerCharacteristics.DexterityModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Pistol = Abilities.defineAbility('weapon/pistol', {
@@ -1276,12 +1091,7 @@ export const Pistol = Abilities.defineAbility('weapon/pistol', {
       potency: PlayerCharacteristics.DexterityModifier,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const AllWeapons = [

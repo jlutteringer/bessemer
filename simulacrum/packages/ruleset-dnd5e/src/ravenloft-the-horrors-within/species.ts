@@ -90,21 +90,12 @@ export const VampiricBite = Abilities.defineAbility('species/dhampir/vampiric-bi
     'Whenever you deal damage with your Unarmed Strike, you can bite with your fangs, dealing this damage instead of its normal damage. When you do so, you can empower yourself with either Drain or Strengthen.',
   prerequisites: [Traits.traitPrerequisite(Dhampir)],
   resource: proficiencyBonusPerLongRest,
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.attack({
       name: 'Bite',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       tags: [UnarmedAttack, Melee],
       range: 5,
       offense: MeleeAttack,
@@ -141,23 +132,13 @@ export const VampiricBite = Abilities.defineAbility('species/dhampir/vampiric-bi
 export const HexMagicDisguiseSelf = ResourcePools.defineResourcePool('species/hexblood/disguise-self', {
   name: 'Disguise Self (Hexblood)',
   size: 1,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const HexMagicHex = ResourcePools.defineResourcePool('species/hexblood/hex', {
   name: 'Hex (Hexblood)',
   size: 1,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const HexMagic = Traits.defineTrait('species/hexblood/hex-magic', {
@@ -177,14 +158,8 @@ export const HexMagic = Traits.defineTrait('species/hexblood/hex-magic', {
                 'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
               class: 'Action',
               costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.Actions,
-                },
-                {
-                  cost: 1,
-                  resource: HexMagicDisguiseSelf,
-                },
+                { cost: 1, resource: ActionEconomy.Actions },
+                { cost: 1, resource: HexMagicDisguiseSelf },
               ],
             }),
           ]),
@@ -204,14 +179,8 @@ export const HexMagic = Traits.defineTrait('species/hexblood/hex-magic', {
                 'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
               class: 'Action',
               costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.BonusActions,
-                },
-                {
-                  cost: 1,
-                  resource: HexMagicHex,
-                },
+                { cost: 1, resource: ActionEconomy.BonusActions },
+                { cost: 1, resource: HexMagicHex },
               ],
             }),
           ]),
@@ -402,18 +371,11 @@ export const KnowledgeFromAPastLife = Abilities.defineAbility('species/reborn/kn
   name: 'Knowledge from a Past Life',
   prerequisites: [Traits.traitPrerequisite(Reborn)],
   resource: proficiencyBonusPerLongRest,
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.FailsTest,
-        tests: [AbilityCheck],
-      },
+      trigger: { event: TriggerEvent.FailsTest, tests: [AbilityCheck] },
       effects: [Actions.modify(ModifyTarget.Roll, RandomExpressions.dice(1, 6))],
     }),
   ],

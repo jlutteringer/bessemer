@@ -65,12 +65,7 @@ const action = { cost: 1, resource: ActionEconomy.Actions }
 
 const wisdomUses = {
   size: NumericExpressions.max([1, WisdomModifier.variable]),
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -83,19 +78,12 @@ export const RangerSpellcasting = Traits.defineTrait('ranger/spellcasting', {
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(WisdomModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(WisdomModifier.variable), { combinability: SpellcastingAbility })
     ),
     CharacterEffects.modifyCharacteristic(HalfCasterLevel, Attributes.modifier(Patches.sum(RangerLevel.variable))),
     CharacterEffects.gainTrait(HalfCasterSlots),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Ranger, Spells.Rank1] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      count: 2,
-      filter: {
-        tags: [Spells.Spell, Ranger],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { count: 2, filter: { tags: [Spells.Spell, Ranger] } }),
   ],
 })
 
@@ -127,29 +115,13 @@ export const SelectExpertise = CharacterOptions.selectTraitOption('ranger/select
 export const FavoredEnemy = Abilities.defineAbility('ranger/favored-enemy', {
   name: 'Favored Enemy',
   universal: false,
-  resource: {
-    size: 2,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
+  resource: { size: 2, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   actions: [
     Actions.action({
       name: "Hunter's Mark",
       description: "You cast **Hunter's Mark** without expending a spell slot.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
     }),
   ],
 })
@@ -233,9 +205,7 @@ export const DeftExplorer = Traits.defineTrait('ranger/deft-explorer', {
 
 export const SelectDruidicWarriorCantrip = CharacterOptions.selectAbilityOption('ranger/select-druidic-warrior-cantrip', {
   name: 'Druidic Warrior Cantrip',
-  filter: {
-    tags: [Spells.Spell, [Spells.Cantrip], [Druid]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Cantrip], [Druid]] },
   loadout: null,
 })
 
@@ -265,11 +235,7 @@ export const Level2 = Traits.defineTrait('ranger/level-2', {
     CharacterEffects.gainTrait(DeftExplorer),
     CharacterEffects.gainTrait(FightingStyleFeature),
     CharacterEffects.gainCharacterOption(SelectRangerFightingStyle),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Ranger],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Ranger] } }),
   ],
 })
 
@@ -281,11 +247,7 @@ export const Level3 = Traits.defineTrait('ranger/level-3', {
     CharacterEffects.modifyCharacteristic(RangerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainCharacterOption(SelectRangerSubclass),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Ranger],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Ranger] } }),
   ],
 })
 
@@ -297,11 +259,7 @@ export const Level4 = Traits.defineTrait('ranger/level-4', {
     CharacterEffects.modifyCharacteristic(RangerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainCharacterOption(SelectFeat),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Ranger],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Ranger] } }),
   ],
 })
 
@@ -313,19 +271,8 @@ export const Level5 = Traits.defineTrait('ranger/level-5', {
     CharacterEffects.modifyCharacteristic(RangerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Ranger, Spells.Rank2] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Ranger],
-      },
-    }),
-    CharacterEffects.modifyResourcePool(
-      FavoredEnemy.resource,
-      Attributes.modifier(
-        Patches.patch<ResourcePool>({
-          size: Patches.sum(1),
-        })
-      )
-    ),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Ranger] } }),
+    CharacterEffects.modifyResourcePool(FavoredEnemy.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
   ],
 })
 
@@ -366,11 +313,7 @@ export const Level7 = Traits.defineTrait('ranger/level-7', {
   effects: [
     CharacterEffects.modifyCharacteristic(RangerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Ranger],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Ranger] } }),
   ],
 })
 
@@ -394,20 +337,8 @@ export const Level9 = Traits.defineTrait('ranger/level-9', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainCharacterOption(SelectExpertise, { count: 2 }),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Ranger, Spells.Rank3] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      count: 2,
-      filter: {
-        tags: [Spells.Spell, Ranger],
-      },
-    }),
-    CharacterEffects.modifyResourcePool(
-      FavoredEnemy.resource,
-      Attributes.modifier(
-        Patches.patch<ResourcePool>({
-          size: Patches.sum(1),
-        })
-      )
-    ),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { count: 2, filter: { tags: [Spells.Spell, Ranger] } }),
+    CharacterEffects.modifyResourcePool(FavoredEnemy.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
   ],
 })
 
@@ -432,12 +363,7 @@ export const Tireless = Abilities.defineAbility('ranger/tireless', {
     Actions.action({
       name: 'Gain Temporary Hit Points',
       class: ActionClass.Action,
-      costs: [
-        action,
-        {
-          cost: 1,
-        },
-      ],
+      costs: [action, { cost: 1 }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.gainResource(
@@ -457,11 +383,7 @@ export const Level11 = Traits.defineTrait('ranger/level-11', {
   effects: [
     CharacterEffects.modifyCharacteristic(RangerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Ranger],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Ranger] } }),
   ],
 })
 
@@ -484,19 +406,8 @@ export const Level13 = Traits.defineTrait('ranger/level-13', {
     CharacterEffects.modifyCharacteristic(RangerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Ranger, Spells.Rank4] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Ranger],
-      },
-    }),
-    CharacterEffects.modifyResourcePool(
-      FavoredEnemy.resource,
-      Attributes.modifier(
-        Patches.patch<ResourcePool>({
-          size: Patches.sum(1),
-        })
-      )
-    ),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Ranger] } }),
+    CharacterEffects.modifyResourcePool(FavoredEnemy.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
   ],
 })
 
@@ -520,25 +431,11 @@ export const NaturesVeil = Abilities.defineAbility('ranger/natures-veil', {
   name: "Nature's Veil",
   prerequisites: [Traits.traitPrerequisite(Level14)],
   resource: wisdomUses,
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Action,
-      effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition(Invisible, {
-            duration: Spells.untilEndOfYourNextTurn,
-          }),
-        ]),
-      ],
+      effects: [Actions.on(ActionRole.Self, [Actions.condition(Invisible, { duration: Spells.untilEndOfYourNextTurn })])],
     }),
   ],
 })
@@ -550,11 +447,7 @@ export const Level15 = Traits.defineTrait('ranger/level-15', {
   effects: [
     CharacterEffects.modifyCharacteristic(RangerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Ranger],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Ranger] } }),
   ],
 })
 
@@ -577,20 +470,8 @@ export const Level17 = Traits.defineTrait('ranger/level-17', {
     CharacterEffects.modifyCharacteristic(RangerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Ranger, Spells.Rank5] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      count: 2,
-      filter: {
-        tags: [Spells.Spell, Ranger],
-      },
-    }),
-    CharacterEffects.modifyResourcePool(
-      FavoredEnemy.resource,
-      Attributes.modifier(
-        Patches.patch<ResourcePool>({
-          size: Patches.sum(1),
-        })
-      )
-    ),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { count: 2, filter: { tags: [Spells.Spell, Ranger] } }),
+    CharacterEffects.modifyResourcePool(FavoredEnemy.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
   ],
 })
 
@@ -624,11 +505,7 @@ export const Level19 = Traits.defineTrait('ranger/level-19', {
     CharacterEffects.modifyCharacteristic(RangerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainCharacterOption(SelectEpicBoon),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Ranger],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Ranger] } }),
   ],
 })
 
@@ -646,12 +523,7 @@ export const FoeSlayer = Traits.defineTrait('ranger/foe-slayer', {
               description:
                 "**Components:** V\n\nYou must be able to see the target. The extra damage is part of the attack's damage.\n\n**Higher-Level Slot:** Your Concentration can last longer: up to 8 hours with a level 3–4 slot, or 24 hours with level 5+.",
               class: ActionClass.Action,
-              costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.BonusActions,
-                },
-              ],
+              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
               effects: [
                 Actions.select({
                   range: 90,
@@ -670,12 +542,7 @@ export const FoeSlayer = Traits.defineTrait('ranger/foe-slayer', {
                         Actions.action({
                           name: 'Move the Mark',
                           class: ActionClass.Action,
-                          costs: [
-                            {
-                              cost: 1,
-                              resource: ActionEconomy.BonusActions,
-                            },
-                          ],
+                          costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
                           effects: [
                             Actions.descriptive(
                               'If the target has dropped to 0 Hit Points, you move the mark to a new creature you can see within range.'
@@ -968,12 +835,7 @@ export const CommandBeast = Abilities.defineAbility('ranger/primal-companion', {
       name: 'Command the Beast',
       description: 'The beast takes an action in its stat block or some other action.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
     }),
     Actions.action({
       name: 'Restore the Beast',
@@ -1072,12 +934,7 @@ export const DreadfulStrikes = Abilities.defineAbility('ranger/dreadful-strikes'
     Actions.action({
       description: 'A target can take this extra damage only once per turn. The die is a d4, or a d6 from Ranger level 11.',
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        source: {
-          tags: [WeaponAttack],
-        },
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack, source: { tags: [WeaponAttack] } },
       effects: [
         Actions.on(ActionRole.Object, [
           Actions.damage(
@@ -1121,12 +978,7 @@ export const BeguilingTwist = Abilities.defineAbility('ranger/beguiling-twist', 
       name: 'Redirect the Magic',
       description: 'The target must be a different creature from the one that succeeded, and one you can see.',
       class: ActionClass.Reaction,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Reactions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
       requirement:
         'You or a creature you can see within 120 feet of you succeeds on a saving throw to avoid or end the Charmed or Frightened condition.',
       effects: [
@@ -1147,14 +999,8 @@ export const BeguilingTwist = Abilities.defineAbility('ranger/beguiling-twist', 
                             duration: [
                               ActionDurations.minutes(1),
                               ActionDurations.endsOn(
-                                {
-                                  event: 'TurnEnd',
-                                },
-                                {
-                                  offense: PlayerCharacteristics.SpellSaveDC,
-                                  defense: WisdomSave,
-                                  defenderRolls: true,
-                                }
+                                { event: 'TurnEnd' },
+                                { offense: PlayerCharacteristics.SpellSaveDC, defense: WisdomSave, defenderRolls: true }
                               ),
                             ],
                           }),
@@ -1166,23 +1012,15 @@ export const BeguilingTwist = Abilities.defineAbility('ranger/beguiling-twist', 
                             duration: [
                               ActionDurations.minutes(1),
                               ActionDurations.endsOn(
-                                {
-                                  event: 'TurnEnd',
-                                },
-                                {
-                                  offense: PlayerCharacteristics.SpellSaveDC,
-                                  defense: WisdomSave,
-                                  defenderRolls: true,
-                                }
+                                { event: 'TurnEnd' },
+                                { offense: PlayerCharacteristics.SpellSaveDC, defense: WisdomSave, defenderRolls: true }
                               ),
                             ],
                           }),
                         ],
                       },
                     ],
-                    {
-                      by: ActionRole.Self,
-                    }
+                    { by: ActionRole.Self }
                   ),
                 ],
               },
@@ -1203,26 +1041,13 @@ export const FeyReinforcements = Abilities.defineAbility('ranger/fey-reinforceme
       "Whenever you start casting it, you can modify it so that it doesn't require Concentration. If you do, its duration is 1 minute."
     ),
   ],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   actions: [
     Actions.action({
       name: 'Summon Fey',
       description: 'You cast **Summon Fey** without expending a spell slot.',
       class: ActionClass.Action,
-      costs: [
-        action,
-        {
-          cost: 1,
-        },
-      ],
+      costs: [action, { cost: 1 }],
     }),
   ],
 })
@@ -1241,15 +1066,7 @@ export const MistyWanderer = Abilities.defineAbility('ranger/misty-wanderer', {
       name: 'Misty Step',
       description: 'You cast **Misty Step** without expending a spell slot.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
     }),
   ],
 })
@@ -1280,17 +1097,8 @@ export const DreadfulStrike = Abilities.defineAbility('ranger/dreadful-strike', 
     Actions.action({
       description: 'You can use this only once per turn.',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-        },
-      ],
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        source: {
-          tags: [WeaponAttack],
-        },
-      },
+      costs: [{ cost: 1 }],
+      trigger: { event: TriggerEvent.HitsWithAttack, source: { tags: [WeaponAttack] } },
       effects: [Actions.on(ActionRole.Object, [Actions.damage(RandomExpressions.dice(2, 6), Psychic)])],
     }),
   ],
@@ -1311,13 +1119,7 @@ const massFear = Actions.test({
   offense: PlayerCharacteristics.SpellSaveDC,
   defense: WisdomSave,
   defenderRolls: true,
-  outcomes: {
-    success: [
-      Actions.condition(Frightened, {
-        duration: Spells.untilStartOfYourNextTurn,
-      }),
-    ],
-  },
+  outcomes: { success: [Actions.condition(Frightened, { duration: Spells.untilStartOfYourNextTurn })] },
 })
 
 export const StalkersFlurry = Traits.defineTrait('ranger/stalkers-flurry', {
@@ -1332,17 +1134,8 @@ export const StalkersFlurry = Traits.defineTrait('ranger/stalkers-flurry', {
             Actions.action({
               description: 'You can use this only once per turn.',
               class: ActionClass.Free,
-              costs: [
-                {
-                  cost: 1,
-                },
-              ],
-              trigger: {
-                event: TriggerEvent.HitsWithAttack,
-                source: {
-                  tags: [WeaponAttack],
-                },
-              },
+              costs: [{ cost: 1 }],
+              trigger: { event: TriggerEvent.HitsWithAttack, source: { tags: [WeaponAttack] } },
               effects: [
                 Actions.on(ActionRole.Object, [Actions.damage(RandomExpressions.dice(2, 8), Psychic)]),
                 Actions.choose(
@@ -1359,19 +1152,11 @@ export const StalkersFlurry = Traits.defineTrait('ranger/stalkers-flurry', {
                       label: 'Mass Fear',
                       effects: [
                         Actions.on(ActionRole.Object, [massFear]),
-                        Actions.select({
-                          from: ActionRole.Object,
-                          range: 10,
-                          count: Maths.Infinity,
-                          effects: [massFear],
-                        }),
+                        Actions.select({ from: ActionRole.Object, range: 10, count: Maths.Infinity, effects: [massFear] }),
                       ],
                     },
                   ],
-                  {
-                    by: ActionRole.Self,
-                    optional: true,
-                  }
+                  { by: ActionRole.Self, optional: true }
                 ),
               ],
             }),
@@ -1428,21 +1213,14 @@ export const UmbralSight = Abilities.defineAbility('ranger/umbral-sight', {
 export const ShadowyDodge = Abilities.defineAbility('ranger/shadowy-dodge', {
   name: 'Shadowy Dodge',
   prerequisites: [Traits.traitPrerequisite(GloomStalker), Traits.traitPrerequisite(Level15)],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Reactions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
   actions: [
     Actions.action({
       description: 'The attack roll has Disadvantage. Whether the attack hits or misses, you can then teleport to an unoccupied space you can see.',
       class: ActionClass.Reaction,
       trigger: {
         event: TriggerEvent.Attacks,
-        subject: {
-          targets: [ActionRelation.Ally, ActionRelation.Enemy],
-        },
+        subject: { targets: [ActionRelation.Ally, ActionRelation.Enemy] },
         object: ActionRole.Self,
       },
       effects: [Actions.on(ActionRole.Self, [Actions.move(MovementType.Teleport, 30)])],
@@ -1546,18 +1324,11 @@ export const SuperiorHuntersPrey = Abilities.defineAbility('ranger/superior-hunt
 export const SuperiorHuntersDefense = Abilities.defineAbility('ranger/superior-hunters-defense', {
   name: "Superior Hunter's Defense",
   prerequisites: [Traits.traitPrerequisite(Hunter), Traits.traitPrerequisite(Level15)],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Reactions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
-      trigger: {
-        event: TriggerEvent.TakesDamage,
-      },
+      trigger: { event: TriggerEvent.TakesDamage },
       effects: [
         Actions.descriptive('You have **Resistance** to that damage and any other damage of the same type until the end of the current turn.'),
       ],

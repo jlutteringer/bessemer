@@ -30,15 +30,7 @@ import { BonusActions, Reactions } from '@simulacrum/ruleset-dnd5e/action-econom
 
 const { ArmorClass, BardLevel, CharismaModifier, IntelligenceModifier, MovementSpeed, SorcererLevel } = PlayerCharacteristics
 
-const oncePerLongRest = {
-  size: 1,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
-}
+const oncePerLongRest = { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] }
 
 // ---------------------------------------------------------------------------------------------------------------------
 // College of the Moon (Bard)
@@ -78,9 +70,7 @@ const inspirationUse = { cost: 1, resource: Bard.BardicInspiration.resource }
 
 export const SelectPrimalLoreCantrip = CharacterOptions.selectAbilityOption('bard/select-primal-lore-cantrip', {
   name: 'Primal Lore Cantrip',
-  filter: {
-    tags: [Spells.Spell, [Spells.Cantrip], [Druid]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Cantrip], [Druid]] },
   loadout: null,
 })
 
@@ -134,12 +124,7 @@ export const MoonsInspiration = Abilities.defineAbility('bard/moons-inspiration'
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition(Invisible, {
-            duration: [
-              Spells.untilStartOfYourNextTurn,
-              ActionDurations.endsOn({
-                event: TriggerEvent.Attacks,
-              }),
-            ],
+            duration: [Spells.untilStartOfYourNextTurn, ActionDurations.endsOn({ event: TriggerEvent.Attacks })],
           }),
           Actions.move(MovementType.Teleport, 30),
         ]),
@@ -158,10 +143,7 @@ export const MoonsInspiration = Abilities.defineAbility('bard/moons-inspiration'
           effects: [
             Actions.gainResource(HitPointResourcePool, BardicInspirationDie),
             Actions.condition('Lunar Vitality', {
-              duration: ActionDurations.rounds(1, {
-                boundary: 'TurnEnd',
-                of: ActionRole.Bearer,
-              }),
+              duration: ActionDurations.rounds(1, { boundary: 'TurnEnd', of: ActionRole.Bearer }),
               effects: [Actions.bonus(MovementSpeed, 10)],
             }),
           ],
@@ -176,11 +158,7 @@ export const BlessingOfMoonlight = Abilities.defineAbility('bard/blessing-of-moo
   description: 'You always have the **Moonbeam** spell prepared.',
   prerequisites: [Traits.traitPrerequisite(CollegeOfTheMoon), Traits.traitPrerequisite(Bard.Level6)],
   resource: oncePerLongRest,
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       name: 'Modify Moonbeam',
@@ -329,13 +307,7 @@ export const KnowledgeDomain = Traits.defineTrait('cleric/knowledge-domain', {
 export const MindMagic = Abilities.defineAbility('cleric/mind-magic', {
   name: 'Mind Magic',
   prerequisites: [Traits.traitPrerequisite(KnowledgeDomain)],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    channelDivinity,
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, channelDivinity],
   actions: [
     Actions.action({
       description:
@@ -353,15 +325,7 @@ export const DivineForeknowledge = Abilities.defineAbility('cleric/divine-forekn
     Actions.action({
       name: 'Glimpse the Future',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: BonusActions,
-        },
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1, resource: BonusActions }, { cost: 1 }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Divine Foreknowledge', {
@@ -411,12 +375,7 @@ export const SpellfireBurst = Abilities.defineAbility('sorcerer/spellfire-burst'
           },
           {
             label: 'Radiant Fire',
-            effects: [
-              Actions.select({
-                range: 30,
-                effects: [Actions.damage(RandomExpressions.dice(1, 4), FireOrRadiant)],
-              }),
-            ],
+            effects: [Actions.select({ range: 30, effects: [Actions.damage(RandomExpressions.dice(1, 4), FireOrRadiant)] })],
           },
         ]),
       ],
@@ -457,12 +416,7 @@ export const HonedSpellfire = Traits.defineTrait('sorcerer/honed-spellfire', {
                   },
                   {
                     label: 'Radiant Fire',
-                    effects: [
-                      Actions.select({
-                        range: 30,
-                        effects: [Actions.damage(RandomExpressions.dice(1, 8), FireOrRadiant)],
-                      }),
-                    ],
+                    effects: [Actions.select({ range: 30, effects: [Actions.damage(RandomExpressions.dice(1, 8), FireOrRadiant)] })],
                   },
                 ]),
               ],
@@ -526,11 +480,7 @@ export const CrownOfSpellfire = Abilities.defineAbility('sorcerer/crown-of-spell
     Actions.action({
       name: 'Don the Crown',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1 }],
       requirement: 'You use Innate Sorcery.',
       effects: [
         Actions.on(ActionRole.Self, [
@@ -552,27 +502,14 @@ export const CrownOfSpellfire = Abilities.defineAbility('sorcerer/crown-of-spell
       description:
         "You can use this once per turn, and can expend more Hit Point Dice at once, up to your **Charisma modifier** (minimum of one die). Roll them and reduce the attack's damage by the total.",
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-          resource: HitPointDice.resource,
-        },
-      ],
-      trigger: {
-        event: TriggerEvent.HitByAttack,
-        requirement: 'Your Crown of Spellfire is active.',
-      },
+      costs: [{ cost: 1, resource: HitPointDice.resource }],
+      trigger: { event: TriggerEvent.HitByAttack, requirement: 'Your Crown of Spellfire is active.' },
     }),
     Actions.action({
       name: 'Restore Crown of Spellfire',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 5,
-          resource: SorceryPoints,
-        },
-      ],
+      costs: [{ cost: 5, resource: SorceryPoints }],
     }),
   ],
 })
@@ -611,22 +548,9 @@ export const Bladesong = Abilities.defineAbility('wizard/bladesong', {
   prerequisites: [Traits.traitPrerequisite(Bladesinger)],
   resource: {
     size: AtLeastOneIntelligence,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
+    refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [
-    {
-      cost: 1,
-      resource: BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -669,20 +593,12 @@ export const BladesingerExtraAttack = Abilities.defineAbility('wizard/extra-atta
 export const SongOfDefense = Abilities.defineAbility('wizard/song-of-defense', {
   name: 'Song of Defense',
   prerequisites: [Traits.traitPrerequisite(Bladesinger), Traits.traitPrerequisite(Wizard.Level10)],
-  costs: [
-    {
-      cost: 1,
-      resource: Reactions,
-    },
-  ],
+  costs: [{ cost: 1, resource: Reactions }],
   actions: [
     Actions.action({
       description: "Expend a spell slot to reduce the damage by **5 × the slot's level**.",
       class: ActionClass.Reaction,
-      trigger: {
-        event: TriggerEvent.TakesDamage,
-        requirement: 'Your Bladesong is active.',
-      },
+      trigger: { event: TriggerEvent.TakesDamage, requirement: 'Your Bladesong is active.' },
     }),
   ],
 })
@@ -690,12 +606,7 @@ export const SongOfDefense = Abilities.defineAbility('wizard/song-of-defense', {
 export const SongOfVictory = Abilities.defineAbility('wizard/song-of-victory', {
   name: 'Song of Victory',
   prerequisites: [Traits.traitPrerequisite(Bladesinger), Traits.traitPrerequisite(Wizard.Level14)],
-  costs: [
-    {
-      cost: 1,
-      resource: BonusActions,
-    },
-  ],
+  costs: [{ cost: 1, resource: BonusActions }],
   actions: [
     Actions.action({
       class: ActionClass.Action,

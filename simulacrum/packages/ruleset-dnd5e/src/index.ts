@@ -50,13 +50,7 @@ export const SelectClassLevel = CharacterOptions.selectTraitOption('select-class
 export const Dnd5e: Ruleset = {
   id: 'dnd-5e' as RulesetReference,
   name: 'Dungeons and Dragons 5e',
-  vocabulary: {
-    distanceUnit: {
-      singular: 'foot',
-      plural: 'feet',
-    },
-    outcomes: [],
-  },
+  vocabulary: { distanceUnit: { singular: 'foot', plural: 'feet' }, outcomes: [] },
   entities: [
     ...Object.values(PlayerCharacteristics),
     ...Object.values(CharacteristicGroups),

@@ -153,21 +153,8 @@ export const WarmFungalClothing = Abilities.defineAbility('gear/warm-fungal-clot
 })
 
 export const Windskiff = Abilities.defineAbility('gear/windskiff', {
-  resource: {
-    size: 3,
-    refresh: [
-      {
-        period: GameTimeUnit.Day,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    ...actionCost,
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 3, refresh: [{ period: GameTimeUnit.Day, amount: RelativeAmount.All }] },
+  costs: [...actionCost, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Transform',
@@ -182,11 +169,7 @@ export const Windskiff = Abilities.defineAbility('gear/windskiff', {
           duration: ActionDurations.hours(1),
           creature: Creatures.buildCreatureRecord({
             name: 'the Windskiff',
-            characteristics: {
-              [ArmorClass.id]: 12,
-              [HitPoints.id]: 30,
-              [MovementSpeed.id]: 40,
-            },
+            characteristics: { [ArmorClass.id]: 12, [HitPoints.id]: 30, [MovementSpeed.id]: 40 },
             effects: [
               CharacterEffects.descriptive(
                 'It is a Medium object, roughly the size and shape of a household door with a 10-foot-tall sail extending from one side.'

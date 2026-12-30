@@ -39,12 +39,7 @@ export const AnimalShapes = Abilities.defineAbility('spell/animal-shapes', {
       description:
         '**Components:** V, S\n\nThe targets must be willing creatures you can see, and you can be one of them. You can choose a different form for each. On your later turns, you can take a Magic action to transform the targets again.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 30,
@@ -67,12 +62,7 @@ export const AnimalShapes = Abilities.defineAbility('spell/animal-shapes', {
                 Actions.action({
                   name: 'Leave the Form',
                   class: ActionClass.Action,
-                  costs: [
-                    {
-                      cost: 1,
-                      resource: ActionEconomy.BonusActions,
-                    },
-                  ],
+                  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
                   effects: [Actions.expire()],
                 }),
               ],
@@ -94,12 +84,7 @@ export const AntimagicField = Abilities.defineAbility('spell/antimagic-field', {
       description:
         "**Components:** V, S, M (iron filings)\n\nAn aura of antimagic surrounds you in a 10-foot Emanation. Dispel Magic has no effect on it, and the auras of different Antimagic Field spells don't nullify each other.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Antimagic Field', {
@@ -154,10 +139,7 @@ export const AntipathySympathy = Abilities.defineAbility('spell/antipathy-sympat
                 label: 'Antipathy',
                 effects: [
                   Actions.select({
-                    area: {
-                      type: AreaShape.Sphere,
-                      radius: 120,
-                    },
+                    area: { type: AreaShape.Sphere, radius: 120 },
                     effects: [
                       Actions.test({
                         offense: PlayerCharacteristics.SpellSaveDC,
@@ -169,14 +151,8 @@ export const AntipathySympathy = Abilities.defineAbility('spell/antipathy-sympat
                               duration: [
                                 ActionDurations.days(10),
                                 ActionDurations.endsOn(
-                                  {
-                                    event: 'TurnEnd',
-                                  },
-                                  {
-                                    offense: PlayerCharacteristics.SpellSaveDC,
-                                    defense: WisdomSave,
-                                    defenderRolls: true,
-                                  }
+                                  { event: 'TurnEnd' },
+                                  { offense: PlayerCharacteristics.SpellSaveDC, defense: WisdomSave, defenderRolls: true }
                                 ),
                               ],
                               effects: [CharacterEffects.descriptive(awayFromTheTarget)],
@@ -193,10 +169,7 @@ export const AntipathySympathy = Abilities.defineAbility('spell/antipathy-sympat
                 label: 'Sympathy',
                 effects: [
                   Actions.select({
-                    area: {
-                      type: AreaShape.Sphere,
-                      radius: 120,
-                    },
+                    area: { type: AreaShape.Sphere, radius: 120 },
                     effects: [
                       Actions.test({
                         offense: PlayerCharacteristics.SpellSaveDC,
@@ -208,24 +181,12 @@ export const AntipathySympathy = Abilities.defineAbility('spell/antipathy-sympat
                               duration: [
                                 ActionDurations.days(10),
                                 ActionDurations.endsOn(
-                                  {
-                                    event: 'TurnEnd',
-                                  },
-                                  {
-                                    offense: PlayerCharacteristics.SpellSaveDC,
-                                    defense: WisdomSave,
-                                    defenderRolls: true,
-                                  }
+                                  { event: 'TurnEnd' },
+                                  { offense: PlayerCharacteristics.SpellSaveDC, defense: WisdomSave, defenderRolls: true }
                                 ),
                                 ActionDurations.endsOn(
-                                  {
-                                    event: TriggerEvent.TakesDamage,
-                                  },
-                                  {
-                                    offense: SpellSaveDC,
-                                    defense: WisdomSave,
-                                    defenderRolls: true,
-                                  }
+                                  { event: TriggerEvent.TakesDamage },
+                                  { offense: SpellSaveDC, defense: WisdomSave, defenderRolls: true }
                                 ),
                               ],
                               effects: [CharacterEffects.descriptive(towardTheTarget)],
@@ -255,12 +216,7 @@ export const Befuddlement = Abilities.defineAbility('spell/befuddlement', {
       name: 'Befuddlement',
       description: '**Components:** V, S, M (a key ring with no keys) · **Duration:** Instantaneous\n\nYou must be able to see the target.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 150,
@@ -334,12 +290,7 @@ export const Demiplane = Abilities.defineAbility('spell/demiplane', {
       description:
         '**Components:** S\n\nYou create a shadowy Medium door on a flat solid surface you can see. It can be opened and closed, and leads to a demiplane: an empty room 30 feet in each dimension, made of wood or stone, as you choose.\n\nWhen the spell ends, the door vanishes. Objects inside the demiplane stay there. So do creatures, unless they choose to be shunted out as the door vanishes, landing Prone in the unoccupied spaces closest to where it was.\n\nEach casting can create a new demiplane or connect to one you made with this spell before. You can also connect to one that another creature made with this spell if you know its nature and contents.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.zone({
           name: 'the door',
@@ -361,12 +312,7 @@ export const DominateMonster = Abilities.defineAbility('spell/dominate-monster',
       description:
         '**Components:** V, S · **Duration:** Concentration, up to 1 hour\n\nYou must be able to see the target. It has Advantage on the first save if you or your allies are fighting it.\n\n**Higher-Level Slot:** with a level 9 slot, your Concentration can last up to 8 hours.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,
@@ -381,16 +327,7 @@ export const DominateMonster = Abilities.defineAbility('spell/dominate-monster',
                     duration: [
                       Duration.Concentration,
                       ActionDurations.hours(1),
-                      ActionDurations.endsOn(
-                        {
-                          event: TriggerEvent.TakesDamage,
-                        },
-                        {
-                          offense: SpellSaveDC,
-                          defense: WisdomSave,
-                          defenderRolls: true,
-                        }
-                      ),
+                      ActionDurations.endsOn({ event: TriggerEvent.TakesDamage }, { offense: SpellSaveDC, defense: WisdomSave, defenderRolls: true }),
                     ],
                     effects: [
                       CharacterEffects.descriptive('You have a telepathic link with it while you are on the same plane of existence.'),
@@ -414,9 +351,7 @@ const tremor = Actions.test({
   offense: PlayerCharacteristics.SpellSaveDC,
   defense: DexteritySave,
   defenderRolls: true,
-  outcomes: {
-    success: [Actions.condition(Prone), Actions.descriptive('Its Concentration is broken.')],
-  },
+  outcomes: { success: [Actions.condition(Prone), Actions.descriptive('Its Concentration is broken.')] },
 })
 
 export const Earthquake = Abilities.defineAbility('spell/earthquake', {
@@ -429,20 +364,12 @@ export const Earthquake = Abilities.defineAbility('spell/earthquake', {
       description:
         "**Components:** V, S, M (a fractured rock)\n\nThe point must be on the ground, where you can see it. The area is a circle of ground, which becomes Difficult Terrain. The ongoing effect happens at the end of each of your turns, and only creatures on the ground are affected. You can also cause the following:\n\n- **Fissures:** at the end of the turn you cast the spell, 1d6 fissures open where you choose in the area, but not under structures. Each is 1d10 × 10 feet deep and 10 feet wide, and runs from one edge of the area to another. A creature in the same space as a fissure must succeed on a Dexterity saving throw or fall in. On a success, it moves with the fissure's edge as it opens.\n- **Structures:** the tremor deals 50 Bludgeoning damage to each structure in contact with the ground in the area when you cast the spell and at the end of each of your turns. A structure that drops to 0 Hit Points collapses. Each creature within a distance equal to half its height makes a Dexterity saving throw. On a failure, it takes 12d6 Bludgeoning damage, is Prone, and is buried in the rubble, needing a DC 20 Strength (Athletics) check as an action to escape. On a success, it takes half as much damage only.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.zone({
           name: 'the tremor',
           range: 500,
-          area: {
-            type: AreaShape.Sphere,
-            radius: 100,
-          },
+          area: { type: AreaShape.Sphere, radius: 100 },
           duration: [Duration.Concentration, ActionDurations.minutes(1)],
           immediateEffects: [tremor],
           ongoingEffects: [tremor],
@@ -461,12 +388,7 @@ export const Glibness = Abilities.defineAbility('spell/glibness', {
       name: 'Glibness',
       description: '**Components:** V',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Glibness', {
@@ -492,18 +414,10 @@ export const HolyAura = Abilities.defineAbility('spell/holy-aura', {
       description:
         '**Components:** V, S, M (a reliquary worth 1,000+ GP)\n\nYou emit an aura in a 30-foot Emanation that moves with you. You can be one of the chosen creatures. Each benefits only while in the aura.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Sphere,
-            radius: 30,
-          },
+          area: { type: AreaShape.Sphere, radius: 30 },
           count: Maths.Infinity,
           effects: [
             Actions.condition('Holy Aura', {
@@ -515,9 +429,7 @@ export const HolyAura = Abilities.defineAbility('spell/holy-aura', {
               triggers: [
                 Actions.trigger({
                   event: TriggerEvent.HitByAttack,
-                  source: {
-                    tags: [Melee],
-                  },
+                  source: { tags: [Melee] },
                   requirement: 'The attacker is a Fiend or an Undead.',
                   effects: [
                     Actions.on(ActionRole.Object, [
@@ -528,10 +440,7 @@ export const HolyAura = Abilities.defineAbility('spell/holy-aura', {
                         outcomes: {
                           success: [
                             Actions.condition(Blinded, {
-                              duration: ActionDurations.rounds(1, {
-                                boundary: TurnBoundary.TurnEnd,
-                                of: ActionRole.Bearer,
-                              }),
+                              duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnEnd, of: ActionRole.Bearer }),
                             }),
                           ],
                         },
@@ -568,20 +477,12 @@ export const IncendiaryCloud = Abilities.defineAbility('spell/incendiary-cloud',
       description:
         '**Components:** V, S\n\nA swirling cloud of embers and smoke makes the area Heavily Obscured. A strong wind, such as that of Gust of Wind, disperses it and ends the spell. The ongoing effect applies to a creature when the cloud moves into its space and when it enters the cloud or ends its turn there. A creature makes this save only once per turn.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.zone({
           name: 'the cloud',
           range: 150,
-          area: {
-            type: AreaShape.Sphere,
-            radius: 20,
-          },
+          area: { type: AreaShape.Sphere, radius: 20 },
           duration: [Duration.Concentration, ActionDurations.minutes(1)],
           immediateEffects: [incendiarySave],
           ongoingEffects: [incendiarySave],
@@ -589,10 +490,7 @@ export const IncendiaryCloud = Abilities.defineAbility('spell/incendiary-cloud',
             Actions.action({
               name: 'Drift',
               class: ActionClass.Free,
-              trigger: {
-                event: TriggerEvent.TurnStart,
-                subject: ActionRole.Self,
-              },
+              trigger: { event: TriggerEvent.TurnStart, subject: ActionRole.Self },
               effects: [Actions.on(ActionRole.Bearer, [Actions.descriptive('The cloud moves 10 feet away from you in a direction you choose.')])],
             }),
           ],
@@ -611,12 +509,7 @@ export const Maze = Abilities.defineAbility('spell/maze', {
       name: 'Maze',
       description: '**Components:** V, S\n\nYou must be able to see the target.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,
@@ -628,12 +521,7 @@ export const Maze = Abilities.defineAbility('spell/maze', {
                 Actions.action({
                   name: 'Escape',
                   class: ActionClass.Action,
-                  costs: [
-                    {
-                      cost: 1,
-                      resource: ActionEconomy.Actions,
-                    },
-                  ],
+                  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
                   effects: [
                     Actions.descriptive(
                       'The affected creature takes the Study action to make a DC 20 Intelligence (Investigation) check. On a success, it escapes, and the spell ends.'
@@ -659,12 +547,7 @@ export const MindBlank = Abilities.defineAbility('spell/mind-blank', {
       name: 'Mind Blank',
       description: '**Range:** Touch · **Components:** V, S\n\nThe target must be willing.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -696,12 +579,7 @@ export const PowerWordStun = Abilities.defineAbility('spell/power-word-stun', {
       name: 'Power Word Stun',
       description: '**Components:** V · **Duration:** Instantaneous\n\nYou must be able to see the target.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,
@@ -714,14 +592,8 @@ export const PowerWordStun = Abilities.defineAbility('spell/power-word-stun', {
               [
                 Actions.condition(Stunned, {
                   duration: ActionDurations.endsOn(
-                    {
-                      event: 'TurnEnd',
-                    },
-                    {
-                      offense: PlayerCharacteristics.SpellSaveDC,
-                      defense: ConstitutionSave,
-                      defenderRolls: true,
-                    }
+                    { event: 'TurnEnd' },
+                    { offense: PlayerCharacteristics.SpellSaveDC, defense: ConstitutionSave, defenderRolls: true }
                   ),
                 }),
               ],
@@ -751,19 +623,11 @@ export const Sunburst = Abilities.defineAbility('spell/sunburst', {
       description:
         '**Components:** V, S, M (a piece of sunstone) · **Duration:** Instantaneous\n\nBrilliant sunlight flashes in the area, dispelling any Darkness there that was created by a spell.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 150,
-          area: {
-            type: AreaShape.Sphere,
-            radius: 60,
-          },
+          area: { type: AreaShape.Sphere, radius: 60 },
           effects: [
             Actions.test({
               offense: PlayerCharacteristics.SpellSaveDC,
@@ -776,14 +640,8 @@ export const Sunburst = Abilities.defineAbility('spell/sunburst', {
                     duration: [
                       ActionDurations.minutes(1),
                       ActionDurations.endsOn(
-                        {
-                          event: 'TurnEnd',
-                        },
-                        {
-                          offense: PlayerCharacteristics.SpellSaveDC,
-                          defense: ConstitutionSave,
-                          defenderRolls: true,
-                        }
+                        { event: 'TurnEnd' },
+                        { offense: PlayerCharacteristics.SpellSaveDC, defense: ConstitutionSave, defenderRolls: true }
                       ),
                     ],
                   }),
@@ -808,12 +666,7 @@ export const Telepathy = Abilities.defineAbility('spell/telepathy', {
       description:
         '**Range:** Unlimited · **Components:** V, S, M (a pair of linked silver rings)\n\nThe target must be willing and familiar to you. It can be anywhere on the same plane of existence as you, and the spell ends if you are no longer on the same plane.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: Maths.Infinity,
@@ -850,11 +703,7 @@ export const Tsunami = Abilities.defineAbility('spell/tsunami', {
         Actions.zone({
           name: 'the wall of water',
           range: 5280,
-          area: {
-            type: AreaShape.Line,
-            length: 300,
-            width: 50,
-          },
+          area: { type: AreaShape.Line, length: 300, width: 50 },
           duration: [Duration.Concentration, ActionDurations.rounds(6)],
           immediateEffects: [
             Actions.test({
@@ -872,9 +721,7 @@ export const Tsunami = Abilities.defineAbility('spell/tsunami', {
               offense: PlayerCharacteristics.SpellSaveDC,
               defense: StrengthSave,
               defenderRolls: true,
-              outcomes: {
-                success: [Actions.damage(RandomExpressions.dice(5, 10), Bludgeoning)],
-              },
+              outcomes: { success: [Actions.damage(RandomExpressions.dice(5, 10), Bludgeoning)] },
             }),
           ],
           actions: [

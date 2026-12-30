@@ -54,9 +54,7 @@ export const ChondathanFreebooter = Traits.defineTrait('background/chondathan-fr
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('background/chondathan-freebooter/ability-scores/select', {
         name: 'Ability Scores',
-        filter: {
-          specificOptions: [ChondathanFreebooterPlusTwoPlusOne, ChondathanFreebooterPlusOneToAll],
-        },
+        filter: { specificOptions: [ChondathanFreebooterPlusTwoPlusOne, ChondathanFreebooterPlusOneToAll] },
       })
     ),
     CharacterEffects.gainTrait(SkillProficiencies.Athletics),
@@ -110,9 +108,7 @@ export const DeadMagicDweller = Traits.defineTrait('background/dead-magic-dwelle
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('background/dead-magic-dweller/ability-scores/select', {
         name: 'Ability Scores',
-        filter: {
-          specificOptions: [DeadMagicDwellerPlusTwoPlusOne, DeadMagicDwellerPlusOneToAll],
-        },
+        filter: { specificOptions: [DeadMagicDwellerPlusTwoPlusOne, DeadMagicDwellerPlusOneToAll] },
       })
     ),
     CharacterEffects.gainTrait(SkillProficiencies.Medicine),
@@ -174,9 +170,7 @@ export const DragonCultist = Traits.defineTrait('background/dragon-cultist', {
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('background/dragon-cultist/ability-scores/select', {
         name: 'Ability Scores',
-        filter: {
-          specificOptions: [DragonCultistPlusTwoPlusOne, DragonCultistPlusOneToAll],
-        },
+        filter: { specificOptions: [DragonCultistPlusTwoPlusOne, DragonCultistPlusOneToAll] },
       })
     ),
     CharacterEffects.gainTrait(SkillProficiencies.Deception),
@@ -238,9 +232,7 @@ export const EmeraldEnclaveCaretaker = Traits.defineTrait('background/emerald-en
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('background/emerald-enclave-caretaker/ability-scores/select', {
         name: 'Ability Scores',
-        filter: {
-          specificOptions: [EmeraldEnclaveCaretakerPlusTwoPlusOne, EmeraldEnclaveCaretakerPlusOneToAll],
-        },
+        filter: { specificOptions: [EmeraldEnclaveCaretakerPlusTwoPlusOne, EmeraldEnclaveCaretakerPlusOneToAll] },
       })
     ),
     CharacterEffects.gainTrait(SkillProficiencies.Nature),
@@ -294,9 +286,7 @@ export const FlamingFistMercenary = Traits.defineTrait('background/flaming-fist-
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('background/flaming-fist-mercenary/ability-scores/select', {
         name: 'Ability Scores',
-        filter: {
-          specificOptions: [FlamingFistMercenaryPlusTwoPlusOne, FlamingFistMercenaryPlusOneToAll],
-        },
+        filter: { specificOptions: [FlamingFistMercenaryPlusTwoPlusOne, FlamingFistMercenaryPlusOneToAll] },
       })
     ),
     CharacterEffects.gainTrait(SkillProficiencies.Intimidation),
@@ -350,9 +340,7 @@ export const GenieTouched = Traits.defineTrait('background/genie-touched', {
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('background/genie-touched/ability-scores/select', {
         name: 'Ability Scores',
-        filter: {
-          specificOptions: [GenieTouchedPlusTwoPlusOne, GenieTouchedPlusOneToAll],
-        },
+        filter: { specificOptions: [GenieTouchedPlusTwoPlusOne, GenieTouchedPlusOneToAll] },
       })
     ),
     CharacterEffects.gainTrait(SkillProficiencies.Perception),
@@ -406,9 +394,7 @@ export const Harper = Traits.defineTrait('background/harper', {
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('background/harper/ability-scores/select', {
         name: 'Ability Scores',
-        filter: {
-          specificOptions: [HarperPlusTwoPlusOne, HarperPlusOneToAll],
-        },
+        filter: { specificOptions: [HarperPlusTwoPlusOne, HarperPlusOneToAll] },
       })
     ),
     CharacterEffects.gainTrait(SkillProficiencies.Performance),
@@ -462,9 +448,7 @@ export const IceFisher = Traits.defineTrait('background/ice-fisher', {
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('background/ice-fisher/ability-scores/select', {
         name: 'Ability Scores',
-        filter: {
-          specificOptions: [IceFisherPlusTwoPlusOne, IceFisherPlusOneToAll],
-        },
+        filter: { specificOptions: [IceFisherPlusTwoPlusOne, IceFisherPlusOneToAll] },
       })
     ),
     CharacterEffects.gainTrait(SkillProficiencies.AnimalHandling),
@@ -518,9 +502,7 @@ export const KnightOfTheGauntlet = Traits.defineTrait('background/knight-of-the-
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('background/knight-of-the-gauntlet/ability-scores/select', {
         name: 'Ability Scores',
-        filter: {
-          specificOptions: [KnightOfTheGauntletPlusTwoPlusOne, KnightOfTheGauntletPlusOneToAll],
-        },
+        filter: { specificOptions: [KnightOfTheGauntletPlusTwoPlusOne, KnightOfTheGauntletPlusOneToAll] },
       })
     ),
     CharacterEffects.gainTrait(SkillProficiencies.Athletics),
@@ -574,9 +556,7 @@ export const LordsAllianceVassal = Traits.defineTrait('background/lords-alliance
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('background/lords-alliance-vassal/ability-scores/select', {
         name: 'Ability Scores',
-        filter: {
-          specificOptions: [LordsAllianceVassalPlusTwoPlusOne, LordsAllianceVassalPlusOneToAll],
-        },
+        filter: { specificOptions: [LordsAllianceVassalPlusTwoPlusOne, LordsAllianceVassalPlusOneToAll] },
       })
     ),
     CharacterEffects.gainTrait(SkillProficiencies.Insight),
@@ -630,9 +610,7 @@ export const MoonwellPilgrim = Traits.defineTrait('background/moonwell-pilgrim',
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('background/moonwell-pilgrim/ability-scores/select', {
         name: 'Ability Scores',
-        filter: {
-          specificOptions: [MoonwellPilgrimPlusTwoPlusOne, MoonwellPilgrimPlusOneToAll],
-        },
+        filter: { specificOptions: [MoonwellPilgrimPlusTwoPlusOne, MoonwellPilgrimPlusOneToAll] },
       })
     ),
     CharacterEffects.gainTrait(SkillProficiencies.Nature),
@@ -694,9 +672,7 @@ export const MulhorandiTombRaider = Traits.defineTrait('background/mulhorandi-to
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('background/mulhorandi-tomb-raider/ability-scores/select', {
         name: 'Ability Scores',
-        filter: {
-          specificOptions: [MulhorandiTombRaiderPlusTwoPlusOne, MulhorandiTombRaiderPlusOneToAll],
-        },
+        filter: { specificOptions: [MulhorandiTombRaiderPlusTwoPlusOne, MulhorandiTombRaiderPlusOneToAll] },
       })
     ),
     CharacterEffects.gainTrait(SkillProficiencies.Investigation),
@@ -750,9 +726,7 @@ export const Mythalkeeper = Traits.defineTrait('background/mythalkeeper', {
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('background/mythalkeeper/ability-scores/select', {
         name: 'Ability Scores',
-        filter: {
-          specificOptions: [MythalkeeperPlusTwoPlusOne, MythalkeeperPlusOneToAll],
-        },
+        filter: { specificOptions: [MythalkeeperPlusTwoPlusOne, MythalkeeperPlusOneToAll] },
       })
     ),
     CharacterEffects.gainTrait(SkillProficiencies.Arcana),
@@ -806,9 +780,7 @@ export const PurpleDragonSquire = Traits.defineTrait('background/purple-dragon-s
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('background/purple-dragon-squire/ability-scores/select', {
         name: 'Ability Scores',
-        filter: {
-          specificOptions: [PurpleDragonSquirePlusTwoPlusOne, PurpleDragonSquirePlusOneToAll],
-        },
+        filter: { specificOptions: [PurpleDragonSquirePlusTwoPlusOne, PurpleDragonSquirePlusOneToAll] },
       })
     ),
     CharacterEffects.gainTrait(SkillProficiencies.AnimalHandling),
@@ -862,9 +834,7 @@ export const RashemiWanderer = Traits.defineTrait('background/rashemi-wanderer',
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('background/rashemi-wanderer/ability-scores/select', {
         name: 'Ability Scores',
-        filter: {
-          specificOptions: [RashemiWandererPlusTwoPlusOne, RashemiWandererPlusOneToAll],
-        },
+        filter: { specificOptions: [RashemiWandererPlusTwoPlusOne, RashemiWandererPlusOneToAll] },
       })
     ),
     CharacterEffects.gainTrait(SkillProficiencies.Intimidation),
@@ -918,9 +888,7 @@ export const ShadowmastersExile = Traits.defineTrait('background/shadowmasters-e
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('background/shadowmasters-exile/ability-scores/select', {
         name: 'Ability Scores',
-        filter: {
-          specificOptions: [ShadowmastersExilePlusTwoPlusOne, ShadowmastersExilePlusOneToAll],
-        },
+        filter: { specificOptions: [ShadowmastersExilePlusTwoPlusOne, ShadowmastersExilePlusOneToAll] },
       })
     ),
     CharacterEffects.gainTrait(SkillProficiencies.Acrobatics),
@@ -982,9 +950,7 @@ export const SpellfireInitiate = Traits.defineTrait('background/spellfire-initia
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('background/spellfire-initiate/ability-scores/select', {
         name: 'Ability Scores',
-        filter: {
-          specificOptions: [SpellfireInitiatePlusTwoPlusOne, SpellfireInitiatePlusOneToAll],
-        },
+        filter: { specificOptions: [SpellfireInitiatePlusTwoPlusOne, SpellfireInitiatePlusOneToAll] },
       })
     ),
     CharacterEffects.gainTrait(SkillProficiencies.Arcana),
@@ -1038,9 +1004,7 @@ export const ZhentarimMercenary = Traits.defineTrait('background/zhentarim-merce
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('background/zhentarim-mercenary/ability-scores/select', {
         name: 'Ability Scores',
-        filter: {
-          specificOptions: [ZhentarimMercenaryPlusTwoPlusOne, ZhentarimMercenaryPlusOneToAll],
-        },
+        filter: { specificOptions: [ZhentarimMercenaryPlusTwoPlusOne, ZhentarimMercenaryPlusOneToAll] },
       })
     ),
     CharacterEffects.gainTrait(SkillProficiencies.Intimidation),

@@ -56,12 +56,7 @@ export const DarkGiftSaveDC: Characteristic = Characteristics.defineCharacterist
 
 const proficiencyBonusPerLongRest = {
   size: ProficiencyBonus.variable,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 }
 
 const action: Array<ResourceCostProps> = [{ cost: 1, resource: ActionEconomy.Actions }]
@@ -136,20 +131,8 @@ export const SelectGatheredWhispersSpellcastingAbility = CharacterOptions.select
 
 export const SpiritWhispersAugury = Abilities.defineAbility('feat/gathered-whispers/augury', {
   name: 'Spirit Whispers: Augury',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -168,9 +151,7 @@ export const UnearthlyScream = Abilities.defineAbility('feat/gathered-whispers/u
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
-      trigger: {
-        event: TriggerEvent.HitByAttack,
-      },
+      trigger: { event: TriggerEvent.HitByAttack },
       effects: [Actions.descriptive('You add your **Proficiency Bonus** to your Armor Class against that attack, which might then miss you.')],
     }),
   ],
@@ -232,11 +213,7 @@ export const SelectLivingShadowSpellcastingAbility = CharacterOptions.selectTrai
 export const LengthenedStrike = Abilities.defineAbility('feat/living-shadow/lengthened-strike', {
   name: 'Lengthened Strike',
   resource: proficiencyBonusPerLongRest,
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Free,
@@ -301,9 +278,7 @@ export const MistWalk = Abilities.defineAbility('feat/mist-walker/mist-walk', {
     Actions.action({
       name: 'When Damaged',
       class: ActionClass.Reaction,
-      trigger: {
-        event: TriggerEvent.TakesDamage,
-      },
+      trigger: { event: TriggerEvent.TakesDamage },
       effects: [Actions.on(ActionRole.Self, [Actions.move(MovementType.Teleport, 15)])],
     }),
     Actions.action({
@@ -334,9 +309,7 @@ export const PoisonedRoots = Abilities.defineAbility('feat/mist-walker/poisoned-
             offense: DarkGiftSaveDC,
             defense: ConstitutionSave,
             defenderRolls: true,
-            outcomes: {
-              success: [Actions.descriptive('You get no benefits from finishing that rest.')],
-            },
+            outcomes: { success: [Actions.descriptive('You get no benefits from finishing that rest.')] },
           }),
         ]),
       ],
@@ -368,21 +341,8 @@ export const SelectSecondSkinSpellcastingAbility = CharacterOptions.selectTraitO
 
 export const AlternateForm = Abilities.defineAbility('feat/second-skin/alternate-form', {
   name: 'Alternate Form',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    ...action,
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [...action, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -445,9 +405,7 @@ export const InvoluntaryChange = Abilities.defineAbility('feat/second-skin/invol
                 Actions.descriptive(
                   'You immediately use Alternate Form to cast Alter Self without a spell slot. If you have already expended its use, instead:'
                 ),
-                Actions.condition(Stunned, {
-                  duration: Spells.untilStartOfYourNextTurn,
-                }),
+                Actions.condition(Stunned, { duration: Spells.untilStartOfYourNextTurn }),
               ],
             },
           }),
@@ -496,20 +454,11 @@ export const SelectSecondMindProficiency = CharacterOptions.selectTraitOption('f
 export const SustainedSymbiosis = Abilities.defineAbility('feat/symbiotic-being/sustained-symbiosis', {
   name: 'Sustained Symbiosis',
   resource: proficiencyBonusPerLongRest,
-  costs: [
-    ...reactionUse,
-    {
-      cost: 1,
-      resource: HitPointDice.resource,
-    },
-  ],
+  costs: [...reactionUse, { cost: 1, resource: HitPointDice.resource }],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
-      trigger: {
-        event: TriggerEvent.FailsTest,
-        tests: [SavingThrow],
-      },
+      trigger: { event: TriggerEvent.FailsTest, tests: [SavingThrow] },
       effects: [Actions.descriptive('You roll the Hit Point Die you expended and add it to the saving throw, which might then succeed.')],
     }),
   ],
@@ -541,9 +490,7 @@ export const SymbioticAgenda = Abilities.defineAbility('feat/symbiotic-being/sym
                           offense: DarkGiftSaveDC,
                           defense: CharismaSave,
                           defenderRolls: true,
-                          outcomes: {
-                            failure: [Actions.expire()],
-                          },
+                          outcomes: { failure: [Actions.expire()] },
                         }),
                       ],
                     }),
@@ -582,21 +529,8 @@ export const SymbioticBeing = Traits.defineTrait('feat/symbiotic-being', {
 
 export const BorrowedEyesBeastSense = Abilities.defineAbility('feat/watchers/beast-sense', {
   name: 'Borrowed Eyes: Beast Sense',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    ...action,
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [...action, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Beast Sense without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -608,21 +542,8 @@ export const BorrowedEyesBeastSense = Abilities.defineAbility('feat/watchers/bea
 
 export const BorrowedEyesSpeakWithAnimals = Abilities.defineAbility('feat/watchers/speak-with-animals', {
   name: 'Borrowed Eyes: Speak with Animals',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    ...action,
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [...action, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Speak with Animals without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -656,9 +577,7 @@ export const IncessantWatchers = Abilities.defineAbility('feat/watchers/incessan
                           offense: DarkGiftSaveDC,
                           defense: WisdomSave,
                           defenderRolls: true,
-                          outcomes: {
-                            failure: [Actions.expire()],
-                          },
+                          outcomes: { failure: [Actions.expire()] },
                         }),
                       ],
                     }),

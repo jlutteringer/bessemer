@@ -113,10 +113,7 @@ const onLongRest: ResourcePool['refresh'] = [{ period: GameTimeUnit.LongRest, am
 
 const oncePerLongRest: ResourcePool = { size: 1, refresh: onLongRest }
 
-const intelligenceUses: ResourcePool = {
-  size: NumericExpressions.max([1, IntelligenceModifier.variable]),
-  refresh: onLongRest,
-}
+const intelligenceUses: ResourcePool = { size: NumericExpressions.max([1, IntelligenceModifier.variable]), refresh: onLongRest }
 
 export const Spellcasting = Traits.defineTrait('artificer/spellcasting', {
   name: 'Artificer Spellcasting',
@@ -125,9 +122,7 @@ export const Spellcasting = Traits.defineTrait('artificer/spellcasting', {
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(IntelligenceModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(IntelligenceModifier.variable), { combinability: SpellcastingAbility })
     ), // Twice the rounded-up half, so that it stays rounded up on its own next to a Paladin's or Ranger's levels
     CharacterEffects.modifyCharacteristic(
       HalfCasterLevel,
@@ -427,12 +422,7 @@ export const Level6 = Traits.defineTrait('artificer/level-6', {
 export const ChargeMagicItem = Abilities.defineAbility('artificer/charge-magic-item', {
   name: 'Charge Magic Item',
   prerequisites: [Traits.traitPrerequisite(Level6)],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
   actions: [
     Actions.action({
       description:
@@ -446,15 +436,7 @@ export const DrainMagicItem = Abilities.defineAbility('artificer/drain-magic-ite
   name: 'Drain Magic Item',
   prerequisites: [Traits.traitPrerequisite(Level6)],
   resource: oncePerLongRest,
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -463,14 +445,8 @@ export const DrainMagicItem = Abilities.defineAbility('artificer/drain-magic-ite
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.choose([
-            {
-              label: 'Common Item',
-              effects: [Actions.gainResource(SpellSlots1, 1)],
-            },
-            {
-              label: 'Uncommon or Rare Item',
-              effects: [Actions.gainResource(SpellSlots2, 1)],
-            },
+            { label: 'Common Item', effects: [Actions.gainResource(SpellSlots1, 1)] },
+            { label: 'Uncommon or Rare Item', effects: [Actions.gainResource(SpellSlots2, 1)] },
           ]),
         ]),
       ],
@@ -507,24 +483,13 @@ export const FlashOfGenius = Abilities.defineAbility('artificer/flash-of-genius'
   name: 'Flash of Genius',
   prerequisites: [Traits.traitPrerequisite(Level7)],
   resource: intelligenceUses,
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Reactions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
       trigger: {
         event: TriggerEvent.FailsTest,
-        subject: {
-          targets: AnyCreature,
-          range: 30,
-        },
+        subject: { targets: AnyCreature, range: 30 },
         tests: [AbilityCheck, SavingThrow],
         requirement: 'You can see the creature, if it is not you.',
       },
@@ -606,12 +571,7 @@ export const SpellStoringItem = Abilities.defineAbility('artificer/spell-storing
       description:
         "Any creature holding the object can do this. It produces the spell's effect, using your spellcasting ability modifier, and has to concentrate if the spell requires Concentration. The object can't be used this way again until the start of that creature's next turn.",
       class: ActionClass.Action,
-      costs: [
-        action,
-        {
-          cost: 1,
-        },
-      ],
+      costs: [action, { cost: 1 }],
     }),
   ],
 })
@@ -654,16 +614,7 @@ export const AdvancedArtifice = Traits.defineTrait('artificer/advanced-artifice'
     ),
     CharacterEffects.modifyResourcePool(
       FlashOfGenius.resource,
-      Attributes.modifier(
-        Patches.patch<ResourcePool>({
-          refresh: Patches.concatenate([
-            {
-              period: GameTimeUnit.ShortRest,
-              amount: 1,
-            },
-          ]),
-        })
-      )
+      Attributes.modifier(Patches.patch<ResourcePool>({ refresh: Patches.concatenate([{ period: GameTimeUnit.ShortRest, amount: 1 }]) }))
     ),
   ],
 })
@@ -844,15 +795,7 @@ export const ExperimentalElixir = Abilities.defineAbility('artificer/experimenta
       description:
         'Any creature that has the elixir can do this. The effect is the one the elixir was made with, by its number on the d6; on a 6, you choose it from the others when you produce the elixir.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
       effects: [
         Actions.select({
           range: 5,
@@ -868,19 +811,13 @@ export const ExperimentalElixir = Abilities.defineAbility('artificer/experimenta
               {
                 label: '2: Swiftness',
                 effects: [
-                  Actions.condition('Elixir of Swiftness', {
-                    duration: ActionDurations.hours(1),
-                    effects: [Actions.bonus(MovementSpeed, 10)],
-                  }),
+                  Actions.condition('Elixir of Swiftness', { duration: ActionDurations.hours(1), effects: [Actions.bonus(MovementSpeed, 10)] }),
                 ],
               },
               {
                 label: '3: Resilience',
                 effects: [
-                  Actions.condition('Elixir of Resilience', {
-                    duration: ActionDurations.minutes(10),
-                    effects: [Actions.bonus(ArmorClass, 1)],
-                  }),
+                  Actions.condition('Elixir of Resilience', { duration: ActionDurations.minutes(10), effects: [Actions.bonus(ArmorClass, 1)] }),
                 ],
               },
               {
@@ -943,15 +880,7 @@ export const Alchemist = Traits.defineTrait('artificer/alchemist', {
                   description:
                     'Any creature that has the elixir can do this. The effect is the one the elixir was made with, by its number on the d6; on a 6, you choose it from the others when you produce the elixir.',
                   class: ActionClass.Action,
-                  costs: [
-                    {
-                      cost: 1,
-                      resource: ActionEconomy.BonusActions,
-                    },
-                    {
-                      cost: 1,
-                    },
-                  ],
+                  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
                   effects: [
                     Actions.select({
                       range: 5,
@@ -1040,15 +969,7 @@ export const Alchemist = Traits.defineTrait('artificer/alchemist', {
                   description:
                     'Any creature that has the elixir can do this. The effect is the one the elixir was made with, by its number on the d6; on a 6, you choose it from the others when you produce the elixir.',
                   class: ActionClass.Action,
-                  costs: [
-                    {
-                      cost: 1,
-                      resource: ActionEconomy.BonusActions,
-                    },
-                    {
-                      cost: 1,
-                    },
-                  ],
+                  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
                   effects: [
                     Actions.select({
                       range: 5,
@@ -1135,25 +1056,12 @@ export const RestorativeReagents = Abilities.defineAbility('artificer/restorativ
       name: 'Lesser Restoration',
       description: "You need neither a spell slot nor to have the spell prepared, but must use Alchemist's Supplies as the Spellcasting Focus.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
       effects: [
         Actions.select({
           range: TouchRange,
           targets: AnyCreature,
-          effects: [
-            Actions.end({
-              filter: [Blinded, Deafened, Paralyzed, Poisoned],
-              count: 1,
-            }),
-          ],
+          effects: [Actions.end({ filter: [Blinded, Deafened, Paralyzed, Poisoned], count: 1 })],
         }),
       ],
     }),
@@ -1176,9 +1084,7 @@ export const ChemicalMastery = Abilities.defineAbility('artificer/chemical-maste
       class: ActionClass.Free,
       trigger: {
         event: TriggerEvent.TakesDamage,
-        subject: {
-          targets: AnyCreature,
-        },
+        subject: { targets: AnyCreature },
         damageTypes: [Acid, Fire, Poison],
         requirement: 'The damage comes from an Artificer spell you cast.',
       },
@@ -1189,15 +1095,7 @@ export const ChemicalMastery = Abilities.defineAbility('artificer/chemical-maste
       description:
         "You need no spell slot or Material components, nor to have the spell prepared, but must use Alchemist's Supplies as the Spellcasting Focus.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
       effects: [],
     }),
   ],
@@ -1258,34 +1156,16 @@ export const Dreadnaught = Abilities.defineAbility('artificer/armor-model/dreadn
       outcomes: {
         success: [
           Actions.descriptive('If the target is a creature at least one size smaller than you, you can move it.'),
-          Actions.choose(
-            [
-              {
-                effects: [Actions.move(MovementType.Push, 10)],
-              },
-              {
-                effects: [Actions.move(MovementType.Pull, 10)],
-              },
-            ],
-            {
-              optional: true,
-            }
-          ),
+          Actions.choose([{ effects: [Actions.move(MovementType.Push, 10)] }, { effects: [Actions.move(MovementType.Pull, 10)] }], {
+            optional: true,
+          }),
         ],
       },
     }),
     Actions.action({
       name: 'Giant Stature',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Giant Stature', {
@@ -1323,9 +1203,7 @@ export const Guardian = Abilities.defineAbility('artificer/armor-model/guardian'
       outcomes: {
         success: [
           Actions.condition('Thunder Pulse', {
-            duration: ActionDurations.rounds(1, {
-              boundary: TurnBoundary.TurnStart,
-            }),
+            duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart }),
             effects: [CharacterEffects.descriptive('It has Disadvantage on attack rolls against targets other than you.')],
           }),
         ],
@@ -1335,12 +1213,7 @@ export const Guardian = Abilities.defineAbility('artificer/armor-model/guardian'
       name: 'Defensive Field',
       description: 'You lose these Temporary Hit Points if you doff the armor.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
       requirement: 'You are Bloodied.',
       effects: [Actions.on(ActionRole.Self, [Actions.gainResource(TemporaryHitPointResourcePool, ArtificerLevel.variable)])],
     }),
@@ -1383,11 +1256,7 @@ export const ImprovedArmorer = Traits.defineTrait('artificer/improved-armorer', 
     "You learn an additional magic item plan and can create an additional item with **Replicate Magic Item**, both in the Armor category. If you replace that plan, it must be with another Armor plan.\n\nYour armor model's special weapon has a +1 bonus to attack rolls and damage rolls.",
   effects: [
     CharacterEffects.gainCharacterOption(SelectArmorPlan),
-    CharacterEffects.gainLoadoutSlot(ReplicatedItemLoadout, {
-      filter: {
-        tags: [ReplicatedArmor],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(ReplicatedItemLoadout, { filter: { tags: [ReplicatedArmor] } }),
     CharacterEffects.modifyCharacteristic(ArcaneArmorAttack, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyAbility(
       Dreadnaught,
@@ -1409,34 +1278,16 @@ export const ImprovedArmorer = Traits.defineTrait('artificer/improved-armorer', 
               outcomes: {
                 success: [
                   Actions.descriptive('If the target is a creature at least one size smaller than you, you can move it.'),
-                  Actions.choose(
-                    [
-                      {
-                        effects: [Actions.move(MovementType.Push, 10)],
-                      },
-                      {
-                        effects: [Actions.move(MovementType.Pull, 10)],
-                      },
-                    ],
-                    {
-                      optional: true,
-                    }
-                  ),
+                  Actions.choose([{ effects: [Actions.move(MovementType.Push, 10)] }, { effects: [Actions.move(MovementType.Pull, 10)] }], {
+                    optional: true,
+                  }),
                 ],
               },
             }),
             Actions.action({
               name: 'Giant Stature',
               class: ActionClass.Action,
-              costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.BonusActions,
-                },
-                {
-                  cost: 1,
-                },
-              ],
+              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
               effects: [
                 Actions.on(ActionRole.Self, [
                   Actions.condition('Giant Stature', {
@@ -1475,9 +1326,7 @@ export const ImprovedArmorer = Traits.defineTrait('artificer/improved-armorer', 
               outcomes: {
                 success: [
                   Actions.condition('Thunder Pulse', {
-                    duration: ActionDurations.rounds(1, {
-                      boundary: TurnBoundary.TurnStart,
-                    }),
+                    duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart }),
                     effects: [CharacterEffects.descriptive('It has Disadvantage on attack rolls against targets other than you.')],
                   }),
                 ],
@@ -1487,12 +1336,7 @@ export const ImprovedArmorer = Traits.defineTrait('artificer/improved-armorer', 
               name: 'Defensive Field',
               description: 'You lose these Temporary Hit Points if you doff the armor.',
               class: ActionClass.Action,
-              costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.BonusActions,
-                },
-              ],
+              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
               requirement: 'You are Bloodied.',
               effects: [Actions.on(ActionRole.Self, [Actions.gainResource(TemporaryHitPointResourcePool, ArtificerLevel.variable)])],
             }),
@@ -1552,34 +1396,16 @@ export const PerfectedArmor = Traits.defineTrait('artificer/perfected-armor', {
               outcomes: {
                 success: [
                   Actions.descriptive('If the target is a creature at least one size smaller than you, you can move it.'),
-                  Actions.choose(
-                    [
-                      {
-                        effects: [Actions.move(MovementType.Push, 10)],
-                      },
-                      {
-                        effects: [Actions.move(MovementType.Pull, 10)],
-                      },
-                    ],
-                    {
-                      optional: true,
-                    }
-                  ),
+                  Actions.choose([{ effects: [Actions.move(MovementType.Push, 10)] }, { effects: [Actions.move(MovementType.Pull, 10)] }], {
+                    optional: true,
+                  }),
                 ],
               },
             }),
             Actions.action({
               name: 'Giant Stature',
               class: ActionClass.Action,
-              costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.BonusActions,
-                },
-                {
-                  cost: 1,
-                },
-              ],
+              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
               effects: [
                 Actions.on(ActionRole.Self, [
                   Actions.condition('Giant Stature', {
@@ -1619,9 +1445,7 @@ export const PerfectedArmor = Traits.defineTrait('artificer/perfected-armor', {
               outcomes: {
                 success: [
                   Actions.condition('Thunder Pulse', {
-                    duration: ActionDurations.rounds(1, {
-                      boundary: TurnBoundary.TurnStart,
-                    }),
+                    duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart }),
                     effects: [CharacterEffects.descriptive('It has Disadvantage on attack rolls against targets other than you.')],
                   }),
                 ],
@@ -1631,12 +1455,7 @@ export const PerfectedArmor = Traits.defineTrait('artificer/perfected-armor', {
               name: 'Defensive Field',
               description: 'You lose these Temporary Hit Points if you doff the armor.',
               class: ActionClass.Action,
-              costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.BonusActions,
-                },
-              ],
+              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
               requirement: 'You are Bloodied.',
               effects: [Actions.on(ActionRole.Self, [Actions.gainResource(TemporaryHitPointResourcePool, ArtificerLevel.variable)])],
             }),
@@ -1665,9 +1484,7 @@ export const PerfectedArmor = Traits.defineTrait('artificer/perfected-armor', {
                 success: [
                   Actions.descriptive('Once on each of your turns, you can deal an extra 1d6 Lightning damage to a creature you hit.'),
                   Actions.condition('Glimmering', {
-                    duration: ActionDurations.rounds(1, {
-                      boundary: TurnBoundary.TurnStart,
-                    }),
+                    duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart }),
                     effects: [
                       CharacterEffects.descriptive('It sheds Dim Light in a 5-foot radius.'),
                       CharacterEffects.descriptive('It has Disadvantage on attack rolls against you.'),
@@ -1702,12 +1519,7 @@ export const Armorer = Traits.defineTrait('artificer/armorer', {
     CharacterEffects.gainTrait(ArmorerToolsOfTheTrade),
     CharacterEffects.gainTrait(ArmorerSpells),
     CharacterEffects.gainTrait(ArmorModel),
-    CharacterEffects.modifyCharacteristic(
-      MovementSpeed,
-      Attributes.modifier(Patches.sum(10), {
-        condition: LacksArmorStrength,
-      })
-    ),
+    CharacterEffects.modifyCharacteristic(MovementSpeed, Attributes.modifier(Patches.sum(10), { condition: LacksArmorStrength })),
     CharacterEffects.progression(ArtificerLevel.variable, {
       9: [CharacterEffects.gainTrait(ImprovedArmorer)],
       15: [CharacterEffects.gainTrait(PerfectedArmor)],
@@ -1745,24 +1557,13 @@ export const PerfectedGuardian = Abilities.defineAbility('artificer/perfected-gu
   name: 'Perfected Armor (Guardian)',
   prerequisites: [Traits.traitPrerequisite(PerfectedArmor), Abilities.abilityPrerequisite(Guardian)],
   resource: intelligenceUses,
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Reactions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
       trigger: {
         event: TriggerEvent.TurnEnd,
-        subject: {
-          targets: [ActionRelation.Ally, ActionRelation.Enemy],
-          range: 30,
-        },
+        subject: { targets: [ActionRelation.Ally, ActionRelation.Enemy], range: 30 },
         requirement: 'The creature is Huge or smaller and you can see it.',
       },
       effects: [
@@ -1790,15 +1591,7 @@ export const PerfectedInfiltrator = Abilities.defineAbility('artificer/perfected
   name: 'Perfected Armor (Infiltrator)',
   prerequisites: [Traits.traitPrerequisite(PerfectedArmor), Abilities.abilityPrerequisite(Infiltrator)],
   resource: intelligenceUses,
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You gain a Fly Speed equal to twice your Speed until the end of the current turn.',
@@ -1842,22 +1635,14 @@ export const EldritchCannon = Abilities.defineAbility('artificer/eldritch-cannon
       description:
         "Using Smith's Tools or Woodcarver's Tools, you create a Small or Tiny cannon in an unoccupied space on a horizontal surface. You decide what it looks like, whether you carry it, and otherwise whether it has legs or wheels. You can't create one while you already have one.",
       class: ActionClass.Action,
-      costs: [
-        action,
-        {
-          cost: 1,
-        },
-      ],
+      costs: [action, { cost: 1 }],
       effects: [
         Actions.conjure({
           range: 5,
           duration: ActionDurations.hours(1),
           creature: Creatures.buildCreatureRecord({
             name: 'the cannon',
-            characteristics: {
-              [ArmorClass.id]: 18,
-              [HitPoints.id]: NumericExpressions.multiply([5, ArtificerLevel.variable]),
-            },
+            characteristics: { [ArmorClass.id]: 18, [HitPoints.id]: NumericExpressions.multiply([5, ArtificerLevel.variable]) },
             effects: [
               CharacterEffects.descriptive(
                 'It is an object with Immunity to Poison and Psychic damage. Casting **Mending** on it restores 2d6 Hit Points to it.'
@@ -1869,12 +1654,7 @@ export const EldritchCannon = Abilities.defineAbility('artificer/eldritch-cannon
                 name: 'Activate Cannon',
                 description: 'The cannon can move before or after the option you choose.',
                 class: ActionClass.Action,
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.BonusActions,
-                  },
-                ],
+                costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
                 requirement: 'You are within 60 feet of the cannon.',
                 effects: [
                   Actions.on(ActionRole.Bearer, [Actions.move(MovementType.Move, 15)]),
@@ -1884,10 +1664,7 @@ export const EldritchCannon = Abilities.defineAbility('artificer/eldritch-cannon
                       effects: [
                         Actions.select({
                           from: ActionRole.Bearer,
-                          area: {
-                            type: AreaShape.Cone,
-                            length: 15,
-                          },
+                          area: { type: AreaShape.Cone, length: 15 },
                           effects: [
                             Actions.test({
                               offense: PlayerCharacteristics.SpellSaveDC,
@@ -1979,22 +1756,14 @@ export const ExplosiveCannon = Traits.defineTrait('artificer/explosive-cannon', 
               description:
                 "Using Smith's Tools or Woodcarver's Tools, you create a Small or Tiny cannon in an unoccupied space on a horizontal surface. You decide what it looks like, whether you carry it, and otherwise whether it has legs or wheels. You can't create one while you already have one.",
               class: ActionClass.Action,
-              costs: [
-                action,
-                {
-                  cost: 1,
-                },
-              ],
+              costs: [action, { cost: 1 }],
               effects: [
                 Actions.conjure({
                   range: 5,
                   duration: ActionDurations.hours(1),
                   creature: Creatures.buildCreatureRecord({
                     name: 'the cannon',
-                    characteristics: {
-                      [ArmorClass.id]: 18,
-                      [HitPoints.id]: NumericExpressions.multiply([5, ArtificerLevel.variable]),
-                    },
+                    characteristics: { [ArmorClass.id]: 18, [HitPoints.id]: NumericExpressions.multiply([5, ArtificerLevel.variable]) },
                     effects: [
                       CharacterEffects.descriptive(
                         'It is an object with Immunity to Poison and Psychic damage. Casting **Mending** on it restores 2d6 Hit Points to it.'
@@ -2006,12 +1775,7 @@ export const ExplosiveCannon = Traits.defineTrait('artificer/explosive-cannon', 
                         name: 'Activate Cannon',
                         description: 'The cannon can move before or after the option you choose.',
                         class: ActionClass.Action,
-                        costs: [
-                          {
-                            cost: 1,
-                            resource: ActionEconomy.BonusActions,
-                          },
-                        ],
+                        costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
                         requirement: 'You are within 60 feet of the cannon.',
                         effects: [
                           Actions.on(ActionRole.Bearer, [Actions.move(MovementType.Move, 15)]),
@@ -2021,10 +1785,7 @@ export const ExplosiveCannon = Traits.defineTrait('artificer/explosive-cannon', 
                               effects: [
                                 Actions.select({
                                   from: ActionRole.Bearer,
-                                  area: {
-                                    type: AreaShape.Cone,
-                                    length: 15,
-                                  },
+                                  area: { type: AreaShape.Cone, length: 15 },
                                   effects: [
                                     Actions.test({
                                       offense: PlayerCharacteristics.SpellSaveDC,
@@ -2093,12 +1854,7 @@ export const ExplosiveCannon = Traits.defineTrait('artificer/explosive-cannon', 
                       Actions.action({
                         name: 'Detonate',
                         class: ActionClass.Reaction,
-                        costs: [
-                          {
-                            cost: 1,
-                            resource: ActionEconomy.Reactions,
-                          },
-                        ],
+                        costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
                         trigger: {
                           event: TriggerEvent.TakesDamage,
                           subject: ActionRole.Bearer,
@@ -2107,10 +1863,7 @@ export const ExplosiveCannon = Traits.defineTrait('artificer/explosive-cannon', 
                         effects: [
                           Actions.select({
                             from: ActionRole.Bearer,
-                            area: {
-                              type: AreaShape.Sphere,
-                              radius: 20,
-                            },
+                            area: { type: AreaShape.Sphere, radius: 20 },
                             effects: [
                               Actions.test({
                                 offense: PlayerCharacteristics.SpellSaveDC,
@@ -2298,18 +2051,10 @@ export const SteelDefender = Abilities.defineAbility('artificer/steel-defender',
               Actions.action({
                 name: 'Deflect Attack',
                 class: ActionClass.Reaction,
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.Reactions,
-                  },
-                ],
+                costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
                 trigger: {
                   event: TriggerEvent.Attacks,
-                  subject: {
-                    targets: [ActionRelation.Ally, ActionRelation.Enemy],
-                    range: 5,
-                  },
+                  subject: { targets: [ActionRelation.Ally, ActionRelation.Enemy], range: 5 },
                   requirement: 'The defender can see the attacker, and the target is a creature other than the defender.',
                 },
                 effects: [Actions.on(ActionRole.Subject, [Actions.descriptive('It makes the attack roll with Disadvantage.')])],
@@ -2323,12 +2068,7 @@ export const SteelDefender = Abilities.defineAbility('artificer/steel-defender',
       name: 'Command Steel Defender',
       description: 'You command the defender to take an action.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
     }),
     Actions.action({
       name: 'Restore Steel Defender',
@@ -2348,11 +2088,7 @@ export const ArcaneJolt = Abilities.defineAbility('artificer/arcane-jolt', {
     Actions.action({
       description: 'You can use this no more than once per turn.',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1 }],
       trigger: {
         event: TriggerEvent.HitsWithAttack,
         requirement: 'You used a magic weapon. A hit by your Steel Defender triggers this too.',
@@ -2397,11 +2133,7 @@ export const ImprovedDefender = Traits.defineTrait('artificer/improved-defender'
             Actions.action({
               description: 'You can use this no more than once per turn.',
               class: ActionClass.Free,
-              costs: [
-                {
-                  cost: 1,
-                },
-              ],
+              costs: [{ cost: 1 }],
               trigger: {
                 event: TriggerEvent.HitsWithAttack,
                 requirement: 'You used a magic weapon. A hit by your Steel Defender triggers this too.',
@@ -2508,18 +2240,10 @@ export const ImprovedDefender = Traits.defineTrait('artificer/improved-defender'
                       Actions.action({
                         name: 'Deflect Attack',
                         class: ActionClass.Reaction,
-                        costs: [
-                          {
-                            cost: 1,
-                            resource: ActionEconomy.Reactions,
-                          },
-                        ],
+                        costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
                         trigger: {
                           event: TriggerEvent.Attacks,
-                          subject: {
-                            targets: [ActionRelation.Ally, ActionRelation.Enemy],
-                            range: 5,
-                          },
+                          subject: { targets: [ActionRelation.Ally, ActionRelation.Enemy], range: 5 },
                           requirement: 'The defender can see the attacker, and the target is a creature other than the defender.',
                         },
                         effects: [
@@ -2538,12 +2262,7 @@ export const ImprovedDefender = Traits.defineTrait('artificer/improved-defender'
               name: 'Command Steel Defender',
               description: 'You command the defender to take an action.',
               class: ActionClass.Action,
-              costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.BonusActions,
-                },
-              ],
+              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
             }),
             Actions.action({
               name: 'Restore Steel Defender',
@@ -2663,22 +2382,11 @@ export const IlluminatedCartography = Abilities.defineAbility('artificer/illumin
       name: 'Faerie Fire',
       description: 'You need no spell slot. The affected creatures are outlined as if in ink.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
       effects: [
         Actions.select({
           range: 60,
-          area: {
-            type: AreaShape.Cube,
-            size: 20,
-          },
+          area: { type: AreaShape.Cube, size: 20 },
           effects: [
             Actions.test({
               offense: PlayerCharacteristics.SpellSaveDC,
@@ -2763,9 +2471,7 @@ export const SuperiorAtlas = Abilities.defineAbility('artificer/superior-atlas',
       class: ActionClass.Free,
       trigger: {
         event: TriggerEvent.TakesDamage,
-        subject: {
-          targets: AnyCreature,
-        },
+        subject: { targets: AnyCreature },
         requirement: 'The creature holds a map, and the damage would reduce it to 0 Hit Points but not kill it outright.',
       },
     }),

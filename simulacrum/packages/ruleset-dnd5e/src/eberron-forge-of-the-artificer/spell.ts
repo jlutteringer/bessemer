@@ -58,12 +58,7 @@ export const HomunculusServant = Abilities.defineAbility('spell/homunculus-serva
               Actions.action({
                 name: 'Force Strike (Melee)',
                 class: ActionClass.Action,
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.Actions,
-                  },
-                ],
+                costs: [{ cost: 1, resource: ActionEconomy.Actions }],
                 tags: [Melee],
                 effects: [
                   Actions.select({
@@ -73,9 +68,7 @@ export const HomunculusServant = Abilities.defineAbility('spell/homunculus-serva
                       Actions.test({
                         offense: PlayerCharacteristics.SpellAttack,
                         defense: PlayerCharacteristics.ArmorClass,
-                        outcomes: {
-                          success: [Actions.damage(NumericExpressions.sum([RandomExpressions.dice(1, 6), 2]), Force)],
-                        },
+                        outcomes: { success: [Actions.damage(NumericExpressions.sum([RandomExpressions.dice(1, 6), 2]), Force)] },
                       }),
                     ],
                   }),
@@ -84,12 +77,7 @@ export const HomunculusServant = Abilities.defineAbility('spell/homunculus-serva
               Actions.action({
                 name: 'Force Strike (Ranged)',
                 class: ActionClass.Action,
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.Actions,
-                  },
-                ],
+                costs: [{ cost: 1, resource: ActionEconomy.Actions }],
                 tags: [Ranged],
                 effects: [
                   Actions.select({
@@ -99,9 +87,7 @@ export const HomunculusServant = Abilities.defineAbility('spell/homunculus-serva
                       Actions.test({
                         offense: PlayerCharacteristics.SpellAttack,
                         defense: PlayerCharacteristics.ArmorClass,
-                        outcomes: {
-                          success: [Actions.damage(NumericExpressions.sum([RandomExpressions.dice(1, 6), 2]), Force)],
-                        },
+                        outcomes: { success: [Actions.damage(NumericExpressions.sum([RandomExpressions.dice(1, 6), 2]), Force)] },
                       }),
                     ],
                   }),
@@ -110,12 +96,7 @@ export const HomunculusServant = Abilities.defineAbility('spell/homunculus-serva
               Actions.action({
                 name: 'Channel Magic',
                 class: ActionClass.Reaction,
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.Reactions,
-                  },
-                ],
+                costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
                 trigger: {
                   event: TriggerEvent.UsesAction,
                   subject: ActionRole.Creator,

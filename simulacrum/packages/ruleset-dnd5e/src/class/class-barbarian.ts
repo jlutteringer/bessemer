@@ -164,25 +164,11 @@ export const Rage = Abilities.defineAbility('barbarian/rage', {
   resource: {
     size: 2,
     refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-      {
-        period: GameTimeUnit.ShortRest,
-        amount: 1,
-      },
+      { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
+      { period: GameTimeUnit.ShortRest, amount: 1 },
     ],
   },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Enter Rage',
@@ -196,12 +182,7 @@ export const Rage = Abilities.defineAbility('barbarian/rage', {
                 Actions.action({
                   name: 'Extend Rage',
                   class: ActionClass.Action,
-                  costs: [
-                    {
-                      cost: 1,
-                      resource: ActionEconomy.BonusActions,
-                    },
-                  ],
+                  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
                 })
               ),
               ActionDurations.minutes(10),
@@ -279,14 +260,7 @@ export const Level3 = Traits.defineTrait('barbarian/level-3', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(7))),
     CharacterEffects.gainCharacterOption(SelectBarbarianSubclass),
     CharacterEffects.gainTrait(PrimalKnowledge),
-    CharacterEffects.modifyResourcePool(
-      Rage.resource,
-      Attributes.modifier(
-        Patches.patch<ResourcePool>({
-          size: Patches.sum(1),
-        })
-      )
-    ),
+    CharacterEffects.modifyResourcePool(Rage.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
   ],
 })
 
@@ -338,14 +312,7 @@ export const Level6 = Traits.defineTrait('barbarian/level-6', {
   effects: [
     CharacterEffects.modifyCharacteristic(BarbarianLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(7))),
-    CharacterEffects.modifyResourcePool(
-      Rage.resource,
-      Attributes.modifier(
-        Patches.patch<ResourcePool>({
-          size: Patches.sum(1),
-        })
-      )
-    ),
+    CharacterEffects.modifyResourcePool(Rage.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
   ],
 })
 
@@ -451,10 +418,7 @@ export const BrutalStrike = Abilities.defineAbility('barbarian/brutal-strike', {
       description:
         "If you use **Reckless Attack**, you can forgo any Advantage on one Strength-based attack roll of your choice on your turn, which mustn't have Disadvantage. The extra damage on a hit has the same type as the weapon or Unarmed Strike.",
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        requirement: 'You gave up all Advantage on this roll.',
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You gave up all Advantage on this roll.' },
       effects: [Actions.on(ActionRole.Object, [Actions.damage(RandomExpressions.dice(1, 10)), Actions.choose(brutalStrikeOptions)])],
     }),
   ],
@@ -502,14 +466,7 @@ export const Level12 = Traits.defineTrait('barbarian/level-12', {
     CharacterEffects.modifyCharacteristic(BarbarianLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(7))),
     CharacterEffects.gainCharacterOption(SelectFeat),
-    CharacterEffects.modifyResourcePool(
-      Rage.resource,
-      Attributes.modifier(
-        Patches.patch<ResourcePool>({
-          size: Patches.sum(1),
-        })
-      )
-    ),
+    CharacterEffects.modifyResourcePool(Rage.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
   ],
 })
 
@@ -526,10 +483,7 @@ export const ImprovedBrutalStrike = Traits.defineTrait('barbarian/improved-bruta
               description:
                 "If you use **Reckless Attack**, you can forgo any Advantage on one Strength-based attack roll of your choice on your turn, which mustn't have Disadvantage. The extra damage on a hit has the same type as the weapon or Unarmed Strike.",
               class: ActionClass.Free,
-              trigger: {
-                event: TriggerEvent.HitsWithAttack,
-                requirement: 'You gave up all Advantage on this roll.',
-              },
+              trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You gave up all Advantage on this roll.' },
               effects: [Actions.on(ActionRole.Object, [Actions.damage(RandomExpressions.dice(1, 10)), Actions.choose(improvedBrutalStrikeOptions)])],
             }),
           ]),
@@ -575,14 +529,8 @@ export const Level15 = Traits.defineTrait('barbarian/level-15', {
             Actions.action({
               name: 'Enter Rage',
               costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.BonusActions,
-                },
-                {
-                  cost: 1,
-                  resource: Rage.resource,
-                },
+                { cost: 1, resource: ActionEconomy.BonusActions },
+                { cost: 1, resource: Rage.resource },
               ],
               class: ActionClass.Action,
               requirement: "You aren't wearing Heavy armor.",
@@ -661,10 +609,7 @@ export const GreaterBrutalStrike = Traits.defineTrait('barbarian/greater-brutal-
               description:
                 "If you use **Reckless Attack**, you can forgo any Advantage on one Strength-based attack roll of your choice on your turn, which mustn't have Disadvantage. The extra damage on a hit has the same type as the weapon or Unarmed Strike.",
               class: ActionClass.Free,
-              trigger: {
-                event: TriggerEvent.HitsWithAttack,
-                requirement: 'You gave up all Advantage on this roll.',
-              },
+              trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You gave up all Advantage on this roll.' },
               effects: [
                 Actions.on(ActionRole.Object, [
                   Actions.damage(RandomExpressions.dice(2, 10)),
@@ -688,14 +633,7 @@ export const Level17 = Traits.defineTrait('barbarian/level-17', {
     CharacterEffects.modifyCharacteristic(BarbarianLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(7))),
     CharacterEffects.gainTrait(GreaterBrutalStrike),
-    CharacterEffects.modifyResourcePool(
-      Rage.resource,
-      Attributes.modifier(
-        Patches.patch<ResourcePool>({
-          size: Patches.sum(1),
-        })
-      )
-    ),
+    CharacterEffects.modifyResourcePool(Rage.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
   ],
 })
 
@@ -800,33 +738,14 @@ export const Retaliation = Abilities.defineAbility('barbarian/retaliation', {
 export const IntimidatingPresence = Abilities.defineAbility('barbarian/intimidating-presence', {
   name: 'Intimidating Presence',
   prerequisites: [Traits.traitPrerequisite(PathOfTheBerserker), Traits.traitPrerequisite(Level14)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Action,
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Sphere,
-            radius: 30,
-          },
+          area: { type: AreaShape.Sphere, radius: 30 },
           count: Maths.Infinity,
           targets: [ActionRelation.Enemy],
           effects: [
@@ -839,16 +758,7 @@ export const IntimidatingPresence = Abilities.defineAbility('barbarian/intimidat
                   Actions.condition(Frightened, {
                     duration: [
                       ActionDurations.minutes(1),
-                      ActionDurations.endsOn(
-                        {
-                          event: TriggerEvent.TurnEnd,
-                        },
-                        {
-                          offense: StrengthSaveDC,
-                          defense: WisdomSave,
-                          defenderRolls: true,
-                        }
-                      ),
+                      ActionDurations.endsOn({ event: TriggerEvent.TurnEnd }, { offense: StrengthSaveDC, defense: WisdomSave, defenderRolls: true }),
                     ],
                   }),
                 ],
@@ -862,12 +772,7 @@ export const IntimidatingPresence = Abilities.defineAbility('barbarian/intimidat
       name: 'Restore Intimidating Presence',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-          resource: Rage.resource,
-        },
-      ],
+      costs: [{ cost: 1, resource: Rage.resource }],
     }),
   ],
 })
@@ -1091,35 +996,12 @@ export const PathOfTheZealot = Traits.defineTrait('barbarian/path-of-the-zealot'
   effects: [
     CharacterEffects.gainAbility(WarriorOfTheGods),
     CharacterEffects.progression(BarbarianLevel.variable, {
-      6: [
-        CharacterEffects.modifyResourcePool(
-          WarriorOfTheGods.resource,
-          Attributes.modifier(
-            Patches.patch<ResourcePool>({
-              size: Patches.sum(1),
-            })
-          )
-        ),
-      ],
+      6: [CharacterEffects.modifyResourcePool(WarriorOfTheGods.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) })))],
       12: [
-        CharacterEffects.modifyResourcePool(
-          WarriorOfTheGods.resource,
-          Attributes.modifier(
-            Patches.patch<ResourcePool>({
-              size: Patches.sum(1),
-            })
-          )
-        ),
+        CharacterEffects.modifyResourcePool(WarriorOfTheGods.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
       ],
       17: [
-        CharacterEffects.modifyResourcePool(
-          WarriorOfTheGods.resource,
-          Attributes.modifier(
-            Patches.patch<ResourcePool>({
-              size: Patches.sum(1),
-            })
-          )
-        ),
+        CharacterEffects.modifyResourcePool(WarriorOfTheGods.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
       ],
     }),
   ],
@@ -1162,24 +1044,8 @@ export const FanaticalFocus = Abilities.defineAbility('barbarian/fanatical-focus
 export const ZealousPresence = Abilities.defineAbility('barbarian/zealous-presence', {
   name: 'Zealous Presence',
   prerequisites: [Traits.traitPrerequisite(PathOfTheZealot), Traits.traitPrerequisite(Level10)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Action,
@@ -1200,12 +1066,7 @@ export const ZealousPresence = Abilities.defineAbility('barbarian/zealous-presen
       name: 'Restore Zealous Presence',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-          resource: Rage.resource,
-        },
-      ],
+      costs: [{ cost: 1, resource: Rage.resource }],
     }),
   ],
 })

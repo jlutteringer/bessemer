@@ -72,31 +72,18 @@ export const GroupRecovery = Abilities.defineAbility('fighter/group-recovery', {
   resource: {
     size: 1,
     refresh: [
-      {
-        period: GameTimeUnit.ShortRest,
-        amount: RelativeAmount.All,
-      },
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
+      { period: GameTimeUnit.ShortRest, amount: RelativeAmount.All },
+      { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Free,
       requirement: 'You use your Second Wind to regain Hit Points.',
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Sphere,
-            radius: 30,
-          },
+          area: { type: AreaShape.Sphere, radius: 30 },
           targets: [ActionRelation.Ally],
           count: AtLeastOneCharisma,
           effects: [Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(1, 4), FighterLevel.variable]))],
@@ -122,10 +109,7 @@ export const TeamTactics = Traits.defineTrait('fighter/team-tactics', {
               requirement: 'You use your Second Wind to regain Hit Points.',
               effects: [
                 Actions.select({
-                  area: {
-                    type: AreaShape.Sphere,
-                    radius: 30,
-                  },
+                  area: { type: AreaShape.Sphere, radius: 30 },
                   targets: [ActionRelation.Ally],
                   count: AtLeastOneCharisma,
                   effects: [
@@ -153,10 +137,7 @@ export const RallyingSurge = Abilities.defineAbility('fighter/rallying-surge', {
       requirement: 'You use your Action Surge.',
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Sphere,
-            radius: 30,
-          },
+          area: { type: AreaShape.Sphere, radius: 30 },
           targets: [ActionRelation.Ally],
           count: AtLeastOneCharisma,
           effects: [
@@ -164,26 +145,14 @@ export const RallyingSurge = Abilities.defineAbility('fighter/rallying-surge', {
               [
                 {
                   label: 'Attack',
-                  effects: [
-                    Actions.useAttack(
-                      {
-                        tags: [[WeaponAttack, UnarmedAttack]],
-                      },
-                      {
-                        by: ActionRole.Target,
-                      }
-                    ),
-                  ],
+                  effects: [Actions.useAttack({ tags: [[WeaponAttack, UnarmedAttack]] }, { by: ActionRole.Target })],
                 },
                 {
                   label: 'Move',
                   effects: [Actions.descriptive('It moves up to half its Speed without provoking Opportunity Attacks.')],
                 },
               ],
-              {
-                by: ActionRole.Target,
-                optional: true,
-              }
+              { by: ActionRole.Target, optional: true }
             ),
           ],
         }),
@@ -206,10 +175,7 @@ export const InspiringCommander = Traits.defineTrait('fighter/inspiring-commande
               requirement: 'You use your Second Wind to regain Hit Points.',
               effects: [
                 Actions.select({
-                  area: {
-                    type: AreaShape.Sphere,
-                    radius: 60,
-                  },
+                  area: { type: AreaShape.Sphere, radius: 60 },
                   targets: [ActionRelation.Ally],
                   count: AtLeastOneCharisma,
                   effects: [
@@ -235,10 +201,7 @@ export const InspiringCommander = Traits.defineTrait('fighter/inspiring-commande
               requirement: 'You use your Action Surge.',
               effects: [
                 Actions.select({
-                  area: {
-                    type: AreaShape.Sphere,
-                    radius: 60,
-                  },
+                  area: { type: AreaShape.Sphere, radius: 60 },
                   targets: [ActionRelation.Ally],
                   count: AtLeastOneCharisma,
                   effects: [
@@ -246,26 +209,14 @@ export const InspiringCommander = Traits.defineTrait('fighter/inspiring-commande
                       [
                         {
                           label: 'Attack',
-                          effects: [
-                            Actions.useAttack(
-                              {
-                                tags: [[WeaponAttack, UnarmedAttack]],
-                              },
-                              {
-                                by: ActionRole.Target,
-                              }
-                            ),
-                          ],
+                          effects: [Actions.useAttack({ tags: [[WeaponAttack, UnarmedAttack]] }, { by: ActionRole.Target })],
                         },
                         {
                           label: 'Move',
                           effects: [Actions.descriptive('It moves up to half its Speed without provoking Opportunity Attacks.')],
                         },
                       ],
-                      {
-                        by: ActionRole.Target,
-                        optional: true,
-                      }
+                      { by: ActionRole.Target, optional: true }
                     ),
                   ],
                 }),
@@ -300,14 +251,8 @@ export const SharedResilience = Abilities.defineAbility('fighter/shared-resilien
   name: 'Shared Resilience',
   prerequisites: [Traits.traitPrerequisite(Banneret), Traits.traitPrerequisite(Fighter.Level15)],
   costs: [
-    {
-      cost: 1,
-      resource: Reactions,
-    },
-    {
-      cost: 1,
-      resource: Fighter.Indomitable.resource,
-    },
+    { cost: 1, resource: Reactions },
+    { cost: 1, resource: Fighter.Indomitable.resource },
   ],
   actions: [
     Actions.action({
@@ -315,10 +260,7 @@ export const SharedResilience = Abilities.defineAbility('fighter/shared-resilien
       class: ActionClass.Reaction,
       trigger: {
         event: TriggerEvent.FailsTest,
-        subject: {
-          targets: [ActionRelation.Ally],
-          range: 60,
-        },
+        subject: { targets: [ActionRelation.Ally], range: 60 },
         tests: [SavingThrow],
         requirement: 'You can see the ally.',
       },
@@ -383,47 +325,30 @@ const maridsSurge = Actions.test({
   offense: PlayerCharacteristics.SpellSaveDC,
   defense: StrengthSave,
   defenderRolls: true,
-  outcomes: {
-    success: [Actions.move(MovementType.Push, 15), Actions.condition(Prone)],
-  },
+  outcomes: { success: [Actions.move(MovementType.Push, 15), Actions.condition(Prone)] },
 })
 
 export const ElementalSmite = Abilities.defineAbility('paladin/elemental-smite', {
   name: 'Elemental Smite',
   description: 'You invoke one of these effects immediately after you cast **Divine Smite**.',
   prerequisites: [Traits.traitPrerequisite(OathOfTheNobleGenies)],
-  costs: [
-    {
-      cost: 1,
-      resource: Paladin.ChannelDivinityPool,
-    },
-  ],
+  costs: [{ cost: 1, resource: Paladin.ChannelDivinityPool }],
   actions: [
     Actions.action({
       name: "Dao's Crush",
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        requirement: 'You have just cast Divine Smite.',
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You have just cast Divine Smite.' },
       effects: [
         Actions.on(ActionRole.Object, [
-          Actions.condition(Grappled, {
-            effects: [CharacterEffects.descriptive('The escape DC equals your spell save DC.')],
-          }),
-          Actions.condition(Restrained, {
-            duration: ActionDurations.while(Grappled),
-          }),
+          Actions.condition(Grappled, { effects: [CharacterEffects.descriptive('The escape DC equals your spell save DC.')] }),
+          Actions.condition(Restrained, { duration: ActionDurations.while(Grappled) }),
         ]),
       ],
     }),
     Actions.action({
       name: "Djinni's Escape",
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        requirement: 'You have just cast Divine Smite.',
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You have just cast Divine Smite.' },
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.descriptive('You teleport to an unoccupied space you can see.'),
@@ -441,10 +366,7 @@ export const ElementalSmite = Abilities.defineAbility('paladin/elemental-smite',
     Actions.action({
       name: "Efreeti's Fury",
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        requirement: 'You have just cast Divine Smite.',
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You have just cast Divine Smite.' },
       effects: [
         Actions.on(ActionRole.Object, [Actions.damage(RandomExpressions.dice(2, 4), Fire)]),
         Actions.select({
@@ -459,17 +381,11 @@ export const ElementalSmite = Abilities.defineAbility('paladin/elemental-smite',
     Actions.action({
       name: "Marid's Surge",
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        requirement: 'You have just cast Divine Smite.',
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You have just cast Divine Smite.' },
       effects: [
         Actions.on(ActionRole.Object, [maridsSurge]),
         Actions.select({
-          area: {
-            type: AreaShape.Sphere,
-            radius: 10,
-          },
+          area: { type: AreaShape.Sphere, radius: 10 },
           targets: [ActionRelation.Enemy],
           count: Maths.Infinity,
           effects: [maridsSurge],
@@ -495,28 +411,13 @@ export const ElementalRebuke = Abilities.defineAbility('paladin/elemental-rebuke
   prerequisites: [Traits.traitPrerequisite(OathOfTheNobleGenies), Traits.traitPrerequisite(Paladin.Level15)],
   resource: {
     size: AtLeastOneCharisma,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
+    refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [
-    {
-      cost: 1,
-      resource: Reactions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: Reactions }, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
-      trigger: {
-        event: TriggerEvent.HitByAttack,
-      },
+      trigger: { event: TriggerEvent.HitByAttack },
       effects: [
         Actions.descriptive("The attack's damage against you is halved (round down)."),
         Actions.on(ActionRole.Object, [
@@ -543,24 +444,8 @@ export const ElementalRebuke = Abilities.defineAbility('paladin/elemental-rebuke
 export const NobleScion = Abilities.defineAbility('paladin/noble-scion', {
   name: 'Noble Scion',
   prerequisites: [Traits.traitPrerequisite(OathOfTheNobleGenies), Traits.traitPrerequisite(Paladin.Level20)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -575,17 +460,10 @@ export const NobleScion = Abilities.defineAbility('paladin/noble-scion', {
               Actions.action({
                 name: 'Minor Wish',
                 class: ActionClass.Reaction,
-                costs: [
-                  {
-                    cost: 1,
-                    resource: Reactions,
-                  },
-                ],
+                costs: [{ cost: 1, resource: Reactions }],
                 trigger: {
                   event: TriggerEvent.FailsTest,
-                  subject: {
-                    targets: [ActionRelation.Origin, ActionRelation.Ally],
-                  },
+                  subject: { targets: [ActionRelation.Origin, ActionRelation.Ally] },
                   tests: [AbilityCheck, AttackRoll, SavingThrow],
                   requirement: 'It is you, or an ally in your Aura of Protection.',
                 },
@@ -604,15 +482,7 @@ export const NobleScion = Abilities.defineAbility('paladin/noble-scion', {
 
 const AtLeastOneWisdom = NumericExpressions.max([1, WisdomModifier.variable])
 
-const wisdomUses = {
-  size: AtLeastOneWisdom,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
-}
+const wisdomUses = { size: AtLeastOneWisdom, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] }
 
 export const WinterWalkerSpells = Traits.defineTrait('ranger/winter-walker-spells', {
   name: 'Winter Walker Spells',
@@ -650,12 +520,7 @@ export const FrigidExplorer = Abilities.defineAbility('ranger/frigid-explorer', 
       name: 'Polar Strikes',
       description: 'A target can take this extra damage only once per turn. The die is a d4, or a d6 from Ranger level 11.',
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        source: {
-          tags: [WeaponAttack],
-        },
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack, source: { tags: [WeaponAttack] } },
       effects: [
         Actions.on(ActionRole.Object, [
           Actions.damage(
@@ -707,24 +572,8 @@ export const HuntersRime = Abilities.defineAbility('ranger/hunters-rime', {
 export const FortifyingSoul = Abilities.defineAbility('ranger/fortifying-soul', {
   name: 'Fortifying Soul',
   prerequisites: [Traits.traitPrerequisite(WinterWalker), Traits.traitPrerequisite(Ranger.Level7)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You must be able to see the creatures.',
@@ -753,21 +602,11 @@ export const ChillingRetribution = Abilities.defineAbility('ranger/chilling-retr
   name: 'Chilling Retribution',
   prerequisites: [Traits.traitPrerequisite(WinterWalker), Traits.traitPrerequisite(Ranger.Level11)],
   resource: wisdomUses,
-  costs: [
-    {
-      cost: 1,
-      resource: Reactions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: Reactions }, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
-      trigger: {
-        event: TriggerEvent.HitByAttack,
-      },
+      trigger: { event: TriggerEvent.HitByAttack },
       effects: [
         Actions.on(ActionRole.Object, [
           Actions.test({
@@ -790,10 +629,7 @@ export const ChillingRetribution = Abilities.defineAbility('ranger/chilling-retr
 })
 
 const frozenSoul = Actions.select({
-  area: {
-    type: AreaShape.Sphere,
-    radius: 15,
-  },
+  area: { type: AreaShape.Sphere, radius: 15 },
   targets: [ActionRelation.Enemy],
   count: Maths.Infinity,
   effects: [Actions.damage(RandomExpressions.dice(2, 4), Cold)],
@@ -802,20 +638,8 @@ const frozenSoul = Actions.select({
 export const FrozenHaunt = Abilities.defineAbility('ranger/frozen-haunt', {
   name: 'Frozen Haunt',
   prerequisites: [Traits.traitPrerequisite(WinterWalker), Traits.traitPrerequisite(Ranger.Level15)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -833,10 +657,7 @@ export const FrozenHaunt = Abilities.defineAbility('ranger/frozen-haunt', {
               ),
             ],
             triggers: [
-              Actions.trigger({
-                event: TriggerEvent.TurnStart,
-                effects: [frozenSoul],
-              }),
+              Actions.trigger({ event: TriggerEvent.TurnStart, effects: [frozenSoul] }),
               Actions.trigger({
                 event: TriggerEvent.TurnEnd,
                 requirement: 'You are inside a creature or an object.',
@@ -893,9 +714,7 @@ export const DreadAllegiance = Traits.defineTrait('rogue/dread-allegiance', {
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(IntelligenceModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(IntelligenceModifier.variable), { combinability: SpellcastingAbility })
     ),
     CharacterEffects.gainLoadoutSlot(DreadAllegianceLoadout, {}),
     CharacterEffects.conditional(
@@ -927,51 +746,21 @@ export const Bloodthirst = Abilities.defineAbility('rogue/bloodthirst', {
   universal: false,
   resource: {
     size: NumericExpressions.max([1, IntelligenceModifier.variable]),
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
+    refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [
-    {
-      cost: 1,
-      resource: Reactions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: Reactions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You teleport to an unoccupied space you can see, and can then make one melee attack.',
       class: ActionClass.Reaction,
       trigger: {
         event: TriggerEvent.TakesDamage,
-        subject: {
-          targets: [ActionRelation.Enemy],
-          range: 30,
-        },
+        subject: { targets: [ActionRelation.Enemy], range: 30 },
         requirement: 'You can see the enemy, and the damage leaves it Bloodied but not killed outright.',
       },
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.move(MovementType.Teleport, null, {
-            destination: {
-              within: 5,
-              of: ActionRole.Subject,
-            },
-          }),
-        ]),
-        Actions.select({
-          range: AttackRange,
-          effects: [
-            Actions.useAttack({
-              tags: [Melee],
-            }),
-          ],
-        }),
+        Actions.on(ActionRole.Self, [Actions.move(MovementType.Teleport, null, { destination: { within: 5, of: ActionRole.Subject } })]),
+        Actions.select({ range: AttackRange, effects: [Actions.useAttack({ tags: [Melee] })] }),
       ],
     }),
   ],
@@ -989,10 +778,7 @@ export const StrikeFear = Traits.defineTrait('rogue/strike-fear', {
             Actions.action({
               name: 'Terrify (Cost: 1d6)',
               class: ActionClass.Free,
-              trigger: {
-                event: TriggerEvent.HitsWithAttack,
-                requirement: 'You deal Sneak Attack damage.',
-              },
+              trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You deal Sneak Attack damage.' },
               effects: [
                 Actions.on(ActionRole.Object, [
                   Actions.test({
@@ -1005,14 +791,8 @@ export const StrikeFear = Traits.defineTrait('rogue/strike-fear', {
                           duration: [
                             ActionDurations.minutes(1),
                             ActionDurations.endsOn(
-                              {
-                                event: TriggerEvent.TurnEnd,
-                              },
-                              {
-                                offense: DexteritySaveDC,
-                                defense: WisdomSave,
-                                defenderRolls: true,
-                              }
+                              { event: TriggerEvent.TurnEnd },
+                              { offense: DexteritySaveDC, defense: WisdomSave, defenderRolls: true }
                             ),
                           ],
                           effects: [CharacterEffects.descriptive('You have Advantage on attack rolls against it.')],
@@ -1039,14 +819,8 @@ export const DreadIncarnate = Traits.defineTrait('rogue/dread-incarnate', {
       Attributes.modifier(
         Patches.patch<ResourcePool>({
           refresh: Patches.set([
-            {
-              period: GameTimeUnit.LongRest,
-              amount: RelativeAmount.All,
-            },
-            {
-              period: GameTimeUnit.ShortRest,
-              amount: 1,
-            },
+            { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
+            { period: GameTimeUnit.ShortRest, amount: 1 },
           ]),
         })
       )

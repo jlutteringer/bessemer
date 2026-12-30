@@ -176,12 +176,7 @@ export const Level2 = Traits.defineTrait('rogue/level-2', {
 export const CunningAction = Abilities.defineAbility('rogue/cunning-action', {
   name: 'Cunning Action',
   prerequisites: [Traits.traitPrerequisite(Level2)],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
   actions: [
     Actions.action({
       class: ActionClass.Action,
@@ -207,12 +202,7 @@ export const SteadyAim = Abilities.defineAbility('rogue/steady-aim', {
   actions: [
     Actions.action({
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
       requirement: "You haven't moved this turn.",
       effects: [
         Actions.descriptive('You have Advantage on your next attack roll on the current turn. Your Speed is then 0 until the end of the turn.'),
@@ -253,10 +243,7 @@ export const CunningStrike = Abilities.defineAbility('rogue/cunning-strike', {
       name: 'Poison (Cost: 1d6)',
       class: ActionClass.Free,
       requirement: "You have a Poisoner's Kit on your person.",
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        requirement: 'You deal Sneak Attack damage.',
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You deal Sneak Attack damage.' },
       effects: [
         Actions.on(ActionRole.Object, [
           Actions.test({
@@ -269,14 +256,8 @@ export const CunningStrike = Abilities.defineAbility('rogue/cunning-strike', {
                   duration: [
                     ActionDurations.minutes(1),
                     ActionDurations.endsOn(
-                      {
-                        event: TriggerEvent.TurnEnd,
-                      },
-                      {
-                        offense: DexteritySaveDC,
-                        defense: ConstitutionSave,
-                        defenderRolls: true,
-                      }
+                      { event: TriggerEvent.TurnEnd },
+                      { offense: DexteritySaveDC, defense: ConstitutionSave, defenderRolls: true }
                     ),
                   ],
                 }),
@@ -290,19 +271,14 @@ export const CunningStrike = Abilities.defineAbility('rogue/cunning-strike', {
       name: 'Trip (Cost: 1d6)',
       class: ActionClass.Free,
       requirement: 'The target is Large or smaller.',
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        requirement: 'You deal Sneak Attack damage.',
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You deal Sneak Attack damage.' },
       effects: [
         Actions.on(ActionRole.Object, [
           Actions.test({
             offense: DexteritySaveDC,
             defense: DexteritySave,
             defenderRolls: true,
-            outcomes: {
-              success: [Actions.condition(Prone)],
-            },
+            outcomes: { success: [Actions.condition(Prone)] },
           }),
         ]),
       ],
@@ -310,10 +286,7 @@ export const CunningStrike = Abilities.defineAbility('rogue/cunning-strike', {
     Actions.action({
       name: 'Withdraw (Cost: 1d6)',
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        requirement: 'You deal Sneak Attack damage.',
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You deal Sneak Attack damage.' },
       effects: [Actions.descriptive('Immediately after the attack, you move up to **half your Speed** without provoking Opportunity Attacks.')],
     }),
   ],
@@ -468,10 +441,7 @@ export const DeviousStrikes = Traits.defineTrait('rogue/devious-strikes', {
             Actions.action({
               name: 'Daze (Cost: 2d6)',
               class: ActionClass.Free,
-              trigger: {
-                event: TriggerEvent.HitsWithAttack,
-                requirement: 'You deal Sneak Attack damage.',
-              },
+              trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You deal Sneak Attack damage.' },
               effects: [
                 Actions.on(ActionRole.Object, [
                   Actions.test({
@@ -490,10 +460,7 @@ export const DeviousStrikes = Traits.defineTrait('rogue/devious-strikes', {
             Actions.action({
               name: 'Knock Out (Cost: 6d6)',
               class: ActionClass.Free,
-              trigger: {
-                event: TriggerEvent.HitsWithAttack,
-                requirement: 'You deal Sneak Attack damage.',
-              },
+              trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You deal Sneak Attack damage.' },
               effects: [
                 Actions.on(ActionRole.Object, [
                   Actions.test({
@@ -505,18 +472,10 @@ export const DeviousStrikes = Traits.defineTrait('rogue/devious-strikes', {
                         Actions.condition(Unconscious, {
                           duration: [
                             ActionDurations.minutes(1),
-                            ActionDurations.endsOn({
-                              event: TriggerEvent.TakesDamage,
-                            }),
+                            ActionDurations.endsOn({ event: TriggerEvent.TakesDamage }),
                             ActionDurations.endsOn(
-                              {
-                                event: TriggerEvent.TurnEnd,
-                              },
-                              {
-                                offense: DexteritySaveDC,
-                                defense: ConstitutionSave,
-                                defenderRolls: true,
-                              }
+                              { event: TriggerEvent.TurnEnd },
+                              { offense: DexteritySaveDC, defense: ConstitutionSave, defenderRolls: true }
                             ),
                           ],
                         }),
@@ -529,10 +488,7 @@ export const DeviousStrikes = Traits.defineTrait('rogue/devious-strikes', {
             Actions.action({
               name: 'Obscure (Cost: 3d6)',
               class: ActionClass.Free,
-              trigger: {
-                event: TriggerEvent.HitsWithAttack,
-                requirement: 'You deal Sneak Attack damage.',
-              },
+              trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You deal Sneak Attack damage.' },
               effects: [
                 Actions.on(ActionRole.Object, [
                   Actions.test({
@@ -542,10 +498,7 @@ export const DeviousStrikes = Traits.defineTrait('rogue/devious-strikes', {
                     outcomes: {
                       success: [
                         Actions.condition(Blinded, {
-                          duration: ActionDurations.rounds(1, {
-                            boundary: TurnBoundary.TurnEnd,
-                            of: ActionRole.Bearer,
-                          }),
+                          duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnEnd, of: ActionRole.Bearer }),
                         }),
                       ],
                     },
@@ -690,41 +643,31 @@ export const StrokeOfLuck = Abilities.defineAbility('rogue/stroke-of-luck', {
 
 export const SelectArcaneTricksterCantrip = CharacterOptions.selectAbilityOption('rogue/select-arcane-trickster-cantrip', {
   name: 'Arcane Trickster Cantrip',
-  filter: {
-    tags: [Spells.Spell, [Spells.Cantrip], [Wizard]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Cantrip], [Wizard]] },
   loadout: null,
 })
 
 export const SelectArcaneTricksterSpellUpToLevel1 = CharacterOptions.selectAbilityOption('rogue/select-arcane-trickster-spell-up-to-level-1', {
   name: 'Arcane Trickster Spell',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1], [Wizard]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1], [Wizard]] },
   loadout: null,
 })
 
 export const SelectArcaneTricksterSpellUpToLevel2 = CharacterOptions.selectAbilityOption('rogue/select-arcane-trickster-spell-up-to-level-2', {
   name: 'Arcane Trickster Spell',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Wizard]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Wizard]] },
   loadout: null,
 })
 
 export const SelectArcaneTricksterSpellUpToLevel3 = CharacterOptions.selectAbilityOption('rogue/select-arcane-trickster-spell-up-to-level-3', {
   name: 'Arcane Trickster Spell',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Wizard]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Wizard]] },
   loadout: null,
 })
 
 export const SelectArcaneTricksterSpellUpToLevel4 = CharacterOptions.selectAbilityOption('rogue/select-arcane-trickster-spell-up-to-level-4', {
   name: 'Arcane Trickster Spell',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4], [Wizard]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4], [Wizard]] },
   loadout: null,
 })
 
@@ -735,9 +678,7 @@ export const ArcaneTricksterSpellcasting = Traits.defineTrait('rogue/arcane-tric
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(IntelligenceModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(IntelligenceModifier.variable), { combinability: SpellcastingAbility })
     ),
     CharacterEffects.modifyCharacteristic(ThirdCasterLevel, Attributes.modifier(Patches.sum(RogueLevel.variable))),
     CharacterEffects.gainTrait(ThirdCasterSlots),
@@ -775,23 +716,13 @@ export const MageHandLegerdemain = Traits.defineTrait('rogue/mage-hand-legerdema
             Actions.action({
               name: 'Mage Hand (Legerdemain)',
               class: ActionClass.Action,
-              costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.BonusActions,
-                },
-              ],
+              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
               effects: [Actions.descriptive('You can make the hand Invisible.')],
             }),
             Actions.action({
               name: 'Control the Hand (Legerdemain)',
               class: ActionClass.Action,
-              costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.BonusActions,
-                },
-              ],
+              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
               effects: [Actions.descriptive('You can make Dexterity (Sleight of Hand) checks through the hand.')],
             }),
           ]),
@@ -886,12 +817,7 @@ export const InfiltrationExpertise = Traits.defineTrait('rogue/infiltration-expe
           actions: Patches.set([
             Actions.action({
               class: ActionClass.Action,
-              costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.BonusActions,
-                },
-              ],
+              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
               requirement: "You haven't moved this turn.",
               effects: [Actions.descriptive('You have Advantage on your next attack roll on the current turn.')],
             }),
@@ -947,9 +873,7 @@ export const DeathStrike = Abilities.defineAbility('rogue/death-strike', {
   triggers: [
     Actions.trigger({
       event: TriggerEvent.HitsWithAttack,
-      source: {
-        tags: [WeaponAttack],
-      },
+      source: { tags: [WeaponAttack] },
       requirement: 'It is the first round of combat, and you hit with your Sneak Attack.',
       effects: [
         Actions.on(ActionRole.Object, [
@@ -957,9 +881,7 @@ export const DeathStrike = Abilities.defineAbility('rogue/death-strike', {
             offense: DexteritySaveDC,
             defense: ConstitutionSave,
             defenderRolls: true,
-            outcomes: {
-              success: [Actions.descriptive("The attack's damage is doubled against the target.")],
-            },
+            outcomes: { success: [Actions.descriptive("The attack's damage is doubled against the target.")] },
           }),
         ]),
       ],
@@ -1024,46 +946,10 @@ export const Soulknife = Traits.defineTrait('rogue/soulknife', {
   effects: [
     CharacterEffects.gainResourcePool(SoulknifeEnergyDice),
     CharacterEffects.progression(RogueLevel.variable, {
-      5: [
-        CharacterEffects.modifyResourcePool(
-          SoulknifeEnergyDice,
-          Attributes.modifier(
-            Patches.patch<ResourcePool>({
-              size: Patches.sum(2),
-            })
-          )
-        ),
-      ],
-      9: [
-        CharacterEffects.modifyResourcePool(
-          SoulknifeEnergyDice,
-          Attributes.modifier(
-            Patches.patch<ResourcePool>({
-              size: Patches.sum(2),
-            })
-          )
-        ),
-      ],
-      13: [
-        CharacterEffects.modifyResourcePool(
-          SoulknifeEnergyDice,
-          Attributes.modifier(
-            Patches.patch<ResourcePool>({
-              size: Patches.sum(2),
-            })
-          )
-        ),
-      ],
-      17: [
-        CharacterEffects.modifyResourcePool(
-          SoulknifeEnergyDice,
-          Attributes.modifier(
-            Patches.patch<ResourcePool>({
-              size: Patches.sum(2),
-            })
-          )
-        ),
-      ],
+      5: [CharacterEffects.modifyResourcePool(SoulknifeEnergyDice, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(2) })))],
+      9: [CharacterEffects.modifyResourcePool(SoulknifeEnergyDice, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(2) })))],
+      13: [CharacterEffects.modifyResourcePool(SoulknifeEnergyDice, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(2) })))],
+      17: [CharacterEffects.modifyResourcePool(SoulknifeEnergyDice, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(2) })))],
     }),
   ],
 })
@@ -1071,12 +957,7 @@ export const Soulknife = Traits.defineTrait('rogue/soulknife', {
 export const PsiBolsteredKnack = Abilities.defineAbility('rogue/psi-bolstered-knack', {
   name: 'Psi-Bolstered Knack',
   prerequisites: [Traits.traitPrerequisite(Soulknife)],
-  costs: [
-    {
-      cost: 1,
-      resource: SoulknifeEnergyDice,
-    },
-  ],
+  costs: [{ cost: 1, resource: SoulknifeEnergyDice }],
   actions: [
     Actions.action({
       description: 'The die is expended only if the check then succeeds.',
@@ -1111,42 +992,20 @@ export const PsychicWhispers = Abilities.defineAbility('rogue/psychic-whispers',
   description:
     "You must be able to see the creatures you choose, and roll the die once for all of them. The first time you use this after each Long Rest, you don't expend the die.",
   prerequisites: [Traits.traitPrerequisite(Soulknife)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   actions: [
     Actions.action({
       name: 'First Use',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
       effects: [usePsychicWhispers],
     }),
     Actions.action({
       name: 'Later Uses',
       class: ActionClass.Action,
       costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-        {
-          cost: 1,
-          resource: SoulknifeEnergyDice,
-        },
+        { cost: 1, resource: ActionEconomy.Actions },
+        { cost: 1, resource: SoulknifeEnergyDice },
       ],
       effects: [usePsychicWhispers],
     }),
@@ -1167,12 +1026,7 @@ export const PsychicBlades = Abilities.defineAbility('rogue/psychic-blades', {
     Actions.attack({
       name: 'Attack with a Psychic Blade',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       tags: [WeaponAttack, Melee],
       range: 5,
       offense: FinesseAttack,
@@ -1184,12 +1038,7 @@ export const PsychicBlades = Abilities.defineAbility('rogue/psychic-blades', {
     Actions.attack({
       name: 'Throw a Psychic Blade',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       tags: [WeaponAttack, Ranged],
       range: 60,
       offense: FinesseAttack,
@@ -1201,12 +1050,7 @@ export const PsychicBlades = Abilities.defineAbility('rogue/psychic-blades', {
     Actions.attack({
       name: 'Attack with a Second Blade',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
       tags: [WeaponAttack, Melee],
       range: 5,
       offense: FinesseAttack,
@@ -1218,12 +1062,7 @@ export const PsychicBlades = Abilities.defineAbility('rogue/psychic-blades', {
     Actions.attack({
       name: 'Throw a Second Blade',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
       tags: [WeaponAttack, Ranged],
       range: 60,
       offense: FinesseAttack,
@@ -1242,12 +1081,7 @@ export const SoulBlades = Abilities.defineAbility('rogue/soul-blades', {
     Actions.action({
       name: 'Homing Strikes',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-          resource: SoulknifeEnergyDice,
-        },
-      ],
+      costs: [{ cost: 1, resource: SoulknifeEnergyDice }],
       trigger: {
         event: TriggerEvent.FailsTest,
         tests: [AttackRoll],
@@ -1259,14 +1093,8 @@ export const SoulBlades = Abilities.defineAbility('rogue/soul-blades', {
       name: 'Psychic Teleportation',
       class: ActionClass.Action,
       costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-        {
-          cost: 1,
-          resource: SoulknifeEnergyDice,
-        },
+        { cost: 1, resource: ActionEconomy.BonusActions },
+        { cost: 1, resource: SoulknifeEnergyDice },
       ],
       effects: [
         Actions.on(ActionRole.Self, [
@@ -1283,24 +1111,8 @@ export const SoulBlades = Abilities.defineAbility('rogue/soul-blades', {
 export const PsychicVeil = Abilities.defineAbility('rogue/psychic-veil', {
   name: 'Psychic Veil',
   prerequisites: [Traits.traitPrerequisite(Soulknife), Traits.traitPrerequisite(Level13)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Action,
@@ -1321,12 +1133,7 @@ export const PsychicVeil = Abilities.defineAbility('rogue/psychic-veil', {
       name: 'Restore Psychic Veil',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-          resource: SoulknifeEnergyDice,
-        },
-      ],
+      costs: [{ cost: 1, resource: SoulknifeEnergyDice }],
     }),
   ],
 })
@@ -1334,20 +1141,8 @@ export const PsychicVeil = Abilities.defineAbility('rogue/psychic-veil', {
 export const RendMind = Abilities.defineAbility('rogue/rend-mind', {
   name: 'Rend Mind',
   prerequisites: [Traits.traitPrerequisite(Soulknife), Traits.traitPrerequisite(Level17)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Free,
@@ -1366,16 +1161,7 @@ export const RendMind = Abilities.defineAbility('rogue/rend-mind', {
                 Actions.condition(Stunned, {
                   duration: [
                     ActionDurations.minutes(1),
-                    ActionDurations.endsOn(
-                      {
-                        event: TriggerEvent.TurnEnd,
-                      },
-                      {
-                        offense: DexteritySaveDC,
-                        defense: WisdomSave,
-                        defenderRolls: true,
-                      }
-                    ),
+                    ActionDurations.endsOn({ event: TriggerEvent.TurnEnd }, { offense: DexteritySaveDC, defense: WisdomSave, defenderRolls: true }),
                   ],
                 }),
               ],
@@ -1388,12 +1174,7 @@ export const RendMind = Abilities.defineAbility('rogue/rend-mind', {
       name: 'Restore Rend Mind',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 3,
-          resource: SoulknifeEnergyDice,
-        },
-      ],
+      costs: [{ cost: 3, resource: SoulknifeEnergyDice }],
     }),
   ],
 })
@@ -1414,10 +1195,7 @@ export const SupremeSneak = Traits.defineTrait('rogue/supreme-sneak', {
               name: 'Stealth Attack (Cost: 1d6)',
               class: ActionClass.Free,
               requirement: "You have the Hide action's Invisible condition.",
-              trigger: {
-                event: TriggerEvent.HitsWithAttack,
-                requirement: 'You deal Sneak Attack damage.',
-              },
+              trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You deal Sneak Attack damage.' },
               effects: [
                 Actions.descriptive("This attack doesn't end that condition on you if you end the turn behind Three-Quarters Cover or Total Cover."),
               ],
@@ -1439,12 +1217,7 @@ export const Thief = Traits.defineTrait('rogue/thief', {
 export const FastHands = Abilities.defineAbility('rogue/fast-hands', {
   name: 'Fast Hands',
   prerequisites: [Traits.traitPrerequisite(Thief)],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
   actions: [
     Actions.action({
       name: 'Sleight of Hand',

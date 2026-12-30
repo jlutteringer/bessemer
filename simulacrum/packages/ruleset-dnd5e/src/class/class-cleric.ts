@@ -59,9 +59,7 @@ export const SelectSkillProficiency = CharacterOptions.selectTraitOption('cleric
 
 export const SelectCantrip = CharacterOptions.selectAbilityOption('cleric/select-cantrip', {
   name: 'Cleric Cantrip',
-  filter: {
-    tags: [Spells.Spell, [Spells.Cantrip], [Cleric]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Cantrip], [Cleric]] },
   loadout: null,
 })
 
@@ -72,9 +70,7 @@ export const ClericSpellcasting = Traits.defineTrait('cleric/spellcasting', {
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(WisdomModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(WisdomModifier.variable), { combinability: SpellcastingAbility })
     ),
     CharacterEffects.modifyCharacteristic(FullCasterLevel, Attributes.modifier(Patches.sum(ClericLevel.variable))),
     CharacterEffects.gainTrait(FullCasterSlots),
@@ -152,12 +148,7 @@ export const Level1 = Traits.defineTrait('cleric/level-1', {
     CharacterEffects.gainTrait(ClericSpellcasting),
     CharacterEffects.gainCharacterOption(SelectDivineOrder),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Cleric, Spells.Rank1] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      count: 4,
-      filter: {
-        tags: [Spells.Spell, Cleric],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { count: 4, filter: { tags: [Spells.Spell, Cleric] } }),
   ],
 })
 
@@ -187,11 +178,7 @@ export const Level2 = Traits.defineTrait('cleric/level-2', {
     CharacterEffects.modifyCharacteristic(ClericLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainTrait(ChannelDivinity),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Cleric],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Cleric] } }),
   ],
 })
 
@@ -216,13 +203,7 @@ const DivineSparkAmount = NumericExpressions.sum([
 export const DivineSpark = Abilities.defineAbility('cleric/divine-spark', {
   name: 'Divine Spark',
   prerequisites: [Traits.traitPrerequisite(Level2)],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    channelDivinity,
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, channelDivinity],
   actions: [
     Actions.action({
       description: 'You point your Holy Symbol at another creature you can see.',
@@ -233,10 +214,7 @@ export const DivineSpark = Abilities.defineAbility('cleric/divine-spark', {
           effects: [
             Actions.choose(
               [
-                {
-                  label: 'Restore',
-                  effects: [Actions.gainResource(HitPointResourcePool, DivineSparkAmount)],
-                },
+                { label: 'Restore', effects: [Actions.gainResource(HitPointResourcePool, DivineSparkAmount)] },
                 {
                   label: 'Harm',
                   effects: [
@@ -252,9 +230,7 @@ export const DivineSpark = Abilities.defineAbility('cleric/divine-spark', {
                   ],
                 },
               ],
-              {
-                by: ActionRole.Self,
-              }
+              { by: ActionRole.Self }
             ),
           ],
         }),
@@ -273,19 +249,10 @@ export const TurnUndead = Abilities.defineAbility('cleric/turn-undead', {
     Actions.action({
       description: turnUndeadText,
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-        channelDivinity,
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }, channelDivinity],
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Sphere,
-            radius: 30,
-          },
+          area: { type: AreaShape.Sphere, radius: 30 },
           targets: [ActionRelation.Enemy],
           filter: [Undead],
           effects: [
@@ -296,20 +263,10 @@ export const TurnUndead = Abilities.defineAbility('cleric/turn-undead', {
               outcomes: {
                 success: [
                   Actions.condition(Frightened, {
-                    duration: [
-                      ActionDurations.minutes(1),
-                      ActionDurations.endsOn({
-                        event: TriggerEvent.TakesDamage,
-                      }),
-                    ],
+                    duration: [ActionDurations.minutes(1), ActionDurations.endsOn({ event: TriggerEvent.TakesDamage })],
                   }),
                   Actions.condition(Incapacitated, {
-                    duration: [
-                      ActionDurations.minutes(1),
-                      ActionDurations.endsOn({
-                        event: TriggerEvent.TakesDamage,
-                      }),
-                    ],
+                    duration: [ActionDurations.minutes(1), ActionDurations.endsOn({ event: TriggerEvent.TakesDamage })],
                     effects: [CharacterEffects.descriptive('On its turns, it tries to move as far from you as it can.')],
                   }),
                 ],
@@ -331,11 +288,7 @@ export const Level3 = Traits.defineTrait('cleric/level-3', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectClericSubclass),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Cleric, Spells.Rank2] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Cleric],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Cleric] } }),
   ],
 })
 
@@ -348,11 +301,7 @@ export const Level4 = Traits.defineTrait('cleric/level-4', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectFeat),
     CharacterEffects.gainCharacterOption(SelectCantrip),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Cleric],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Cleric] } }),
   ],
 })
 
@@ -373,19 +322,10 @@ export const SearUndead = Traits.defineTrait('cleric/sear-undead', {
             Actions.action({
               description: `${turnUndeadText} Dealing the damage is optional. You roll it once for all targets, and it doesn't end the effect.`,
               class: ActionClass.Action,
-              costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.Actions,
-                },
-                channelDivinity,
-              ],
+              costs: [{ cost: 1, resource: ActionEconomy.Actions }, channelDivinity],
               effects: [
                 Actions.select({
-                  area: {
-                    type: AreaShape.Sphere,
-                    radius: 30,
-                  },
+                  area: { type: AreaShape.Sphere, radius: 30 },
                   targets: [ActionRelation.Enemy],
                   filter: [Undead],
                   effects: [
@@ -397,20 +337,10 @@ export const SearUndead = Traits.defineTrait('cleric/sear-undead', {
                         success: [
                           Actions.damage(SearUndeadDamage, Radiant),
                           Actions.condition(Frightened, {
-                            duration: [
-                              ActionDurations.minutes(1),
-                              ActionDurations.endsOn({
-                                event: TriggerEvent.TakesDamage,
-                              }),
-                            ],
+                            duration: [ActionDurations.minutes(1), ActionDurations.endsOn({ event: TriggerEvent.TakesDamage })],
                           }),
                           Actions.condition(Incapacitated, {
-                            duration: [
-                              ActionDurations.minutes(1),
-                              ActionDurations.endsOn({
-                                event: TriggerEvent.TakesDamage,
-                              }),
-                            ],
+                            duration: [ActionDurations.minutes(1), ActionDurations.endsOn({ event: TriggerEvent.TakesDamage })],
                             effects: [CharacterEffects.descriptive('On its turns, it tries to move as far from you as it can.')],
                           }),
                         ],
@@ -436,12 +366,7 @@ export const Level5 = Traits.defineTrait('cleric/level-5', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainTrait(SearUndead),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Cleric, Spells.Rank3] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      count: 2,
-      filter: {
-        tags: [Spells.Spell, Cleric],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { count: 2, filter: { tags: [Spells.Spell, Cleric] } }),
   ],
 })
 
@@ -452,19 +377,8 @@ export const Level6 = Traits.defineTrait('cleric/level-6', {
   effects: [
     CharacterEffects.modifyCharacteristic(ClericLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.modifyResourcePool(
-      ChannelDivinityPool,
-      Attributes.modifier(
-        Patches.patch<ResourcePool>({
-          size: Patches.sum(1),
-        })
-      )
-    ),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Cleric],
-      },
-    }),
+    CharacterEffects.modifyResourcePool(ChannelDivinityPool, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Cleric] } }),
   ],
 })
 
@@ -484,11 +398,7 @@ export const Level7 = Traits.defineTrait('cleric/level-7', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectBlessedStrikes),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Cleric, Spells.Rank4] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Cleric],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Cleric] } }),
   ],
 })
 
@@ -500,11 +410,7 @@ export const Level8 = Traits.defineTrait('cleric/level-8', {
     CharacterEffects.modifyCharacteristic(ClericLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectFeat),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Cleric],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Cleric] } }),
   ],
 })
 
@@ -516,12 +422,7 @@ export const Level9 = Traits.defineTrait('cleric/level-9', {
     CharacterEffects.modifyCharacteristic(ClericLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Cleric, Spells.Rank5] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      count: 2,
-      filter: {
-        tags: [Spells.Spell, Cleric],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { count: 2, filter: { tags: [Spells.Spell, Cleric] } }),
   ],
 })
 
@@ -533,35 +434,15 @@ export const Level10 = Traits.defineTrait('cleric/level-10', {
     CharacterEffects.modifyCharacteristic(ClericLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectCantrip),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Cleric],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Cleric] } }),
   ],
 })
 
 export const DivineIntervention = Abilities.defineAbility('cleric/divine-intervention', {
   name: 'Divine Intervention',
   prerequisites: [Traits.traitPrerequisite(Level10)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Call for Aid',
@@ -580,11 +461,7 @@ export const Level11 = Traits.defineTrait('cleric/level-11', {
     CharacterEffects.modifyCharacteristic(ClericLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Cleric, Spells.Rank6] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Cleric],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Cleric] } }),
   ],
 })
 
@@ -607,11 +484,7 @@ export const Level13 = Traits.defineTrait('cleric/level-13', {
     CharacterEffects.modifyCharacteristic(ClericLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Cleric, Spells.Rank7] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Cleric],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Cleric] } }),
   ],
 })
 
@@ -632,9 +505,7 @@ export const DivineStrikeDamage = Abilities.defineAbility('cleric/divine-strike'
   triggers: [
     Actions.trigger({
       event: TriggerEvent.HitsWithAttack,
-      source: {
-        tags: [WeaponAttack],
-      },
+      source: { tags: [WeaponAttack] },
       effects: [
         Actions.on(ActionRole.Object, [
           Actions.damage(
@@ -698,11 +569,7 @@ export const Level15 = Traits.defineTrait('cleric/level-15', {
     CharacterEffects.modifyCharacteristic(ClericLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Cleric, Spells.Rank8] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Cleric],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Cleric] } }),
   ],
 })
 
@@ -725,11 +592,7 @@ export const Level17 = Traits.defineTrait('cleric/level-17', {
     CharacterEffects.modifyCharacteristic(ClericLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Cleric, Spells.Rank9] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Cleric],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Cleric] } }),
   ],
 })
 
@@ -740,19 +603,8 @@ export const Level18 = Traits.defineTrait('cleric/level-18', {
   effects: [
     CharacterEffects.modifyCharacteristic(ClericLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.modifyResourcePool(
-      ChannelDivinityPool,
-      Attributes.modifier(
-        Patches.patch<ResourcePool>({
-          size: Patches.sum(1),
-        })
-      )
-    ),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Cleric],
-      },
-    }),
+    CharacterEffects.modifyResourcePool(ChannelDivinityPool, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Cleric] } }),
   ],
 })
 
@@ -764,11 +616,7 @@ export const Level19 = Traits.defineTrait('cleric/level-19', {
     CharacterEffects.modifyCharacteristic(ClericLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectEpicBoon),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Cleric],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Cleric] } }),
   ],
 })
 
@@ -806,11 +654,7 @@ export const Level20 = Traits.defineTrait('cleric/level-20', {
     CharacterEffects.modifyCharacteristic(ClericLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainTrait(GreaterDivineIntervention),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Cleric],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Cleric] } }),
   ],
 })
 
@@ -853,13 +697,7 @@ export const DiscipleOfLife = Abilities.defineAbility('cleric/disciple-of-life',
 export const PreserveLife = Abilities.defineAbility('cleric/preserve-life', {
   name: 'Preserve Life',
   prerequisites: [Traits.traitPrerequisite(LifeDomain)],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    channelDivinity,
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, channelDivinity],
   actions: [
     Actions.action({
       description:
@@ -919,34 +757,15 @@ export const LightDomainSpells = Traits.defineTrait('cleric/light-domain-spells'
 export const WardingFlare = Abilities.defineAbility('cleric/warding-flare', {
   name: 'Warding Flare',
   universal: false,
-  resource: {
-    size: AtLeastOneWisdom,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Reactions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: AtLeastOneWisdom, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'Light flares before the attack hits or misses.',
       class: ActionClass.Reaction,
       trigger: {
         event: TriggerEvent.Attacks,
-        subject: {
-          targets: [ActionRelation.Ally, ActionRelation.Enemy],
-          range: 30,
-        },
+        subject: { targets: [ActionRelation.Ally, ActionRelation.Enemy], range: 30 },
         requirement: 'You can see the attacker.',
       },
       effects: [Actions.descriptive('The attack roll has Disadvantage.')],
@@ -964,14 +783,8 @@ export const ImprovedWardingFlare = Traits.defineTrait('cleric/improved-warding-
       Attributes.modifier(
         Patches.patch<ResourcePool>({
           refresh: Patches.set([
-            {
-              period: GameTimeUnit.ShortRest,
-              amount: RelativeAmount.All,
-            },
-            {
-              period: GameTimeUnit.LongRest,
-              amount: RelativeAmount.All,
-            },
+            { period: GameTimeUnit.ShortRest, amount: RelativeAmount.All },
+            { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
           ]),
         })
       )
@@ -986,10 +799,7 @@ export const ImprovedWardingFlare = Traits.defineTrait('cleric/improved-warding-
               class: ActionClass.Reaction,
               trigger: {
                 event: TriggerEvent.Attacks,
-                subject: {
-                  targets: [ActionRelation.Ally, ActionRelation.Enemy],
-                  range: 30,
-                },
+                subject: { targets: [ActionRelation.Ally, ActionRelation.Enemy], range: 30 },
                 requirement: 'You can see the attacker.',
               },
               effects: [
@@ -1002,14 +812,8 @@ export const ImprovedWardingFlare = Traits.defineTrait('cleric/improved-warding-
                 ]),
               ],
               costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.Reactions,
-                },
-                {
-                  cost: 1,
-                  resource: WardingFlare.resource,
-                },
+                { cost: 1, resource: ActionEconomy.Reactions },
+                { cost: 1, resource: WardingFlare.resource },
               ],
             }),
           ]),
@@ -1033,13 +837,7 @@ export const LightDomain = Traits.defineTrait('cleric/light-domain', {
 export const RadianceOfTheDawn = Abilities.defineAbility('cleric/radiance-of-the-dawn', {
   name: 'Radiance of the Dawn',
   prerequisites: [Traits.traitPrerequisite(LightDomain)],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    channelDivinity,
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, channelDivinity],
   actions: [
     Actions.action({
       description:
@@ -1047,10 +845,7 @@ export const RadianceOfTheDawn = Abilities.defineAbility('cleric/radiance-of-the
       class: ActionClass.Action,
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Sphere,
-            radius: 30,
-          },
+          area: { type: AreaShape.Sphere, radius: 30 },
           targets: [ActionRelation.Enemy],
           effects: [
             Actions.test({
@@ -1072,24 +867,8 @@ export const RadianceOfTheDawn = Abilities.defineAbility('cleric/radiance-of-the
 export const CoronaOfLight = Abilities.defineAbility('cleric/corona-of-light', {
   name: 'Corona of Light',
   prerequisites: [Traits.traitPrerequisite(LightDomain), Traits.traitPrerequisite(Level17)],
-  resource: {
-    size: AtLeastOneWisdom,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: AtLeastOneWisdom, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You can end the effect early (no action required).',
@@ -1140,12 +919,7 @@ export const TrickeryDomain = Traits.defineTrait('cleric/trickery-domain', {
 export const BlessingOfTheTrickster = Abilities.defineAbility('cleric/blessing-of-the-trickster', {
   name: 'Blessing of the Trickster',
   prerequisites: [Traits.traitPrerequisite(TrickeryDomain)],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
   actions: [
     Actions.action({
       description: 'The target must be willing. The blessing ends early if you use this feature again.',
@@ -1280,25 +1054,11 @@ export const WarPriest = Abilities.defineAbility('cleric/war-priest', {
   resource: {
     size: AtLeastOneWisdom,
     refresh: [
-      {
-        period: GameTimeUnit.ShortRest,
-        amount: RelativeAmount.All,
-      },
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
+      { period: GameTimeUnit.ShortRest, amount: RelativeAmount.All },
+      { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Action,
@@ -1316,24 +1076,12 @@ export const WarGodsBlessing = Abilities.defineAbility('cleric/war-gods-blessing
     Actions.action({
       name: 'Shield of Faith',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-        channelDivinity,
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, channelDivinity],
     }),
     Actions.action({
       name: 'Spiritual Weapon',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-        channelDivinity,
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, channelDivinity],
     }),
   ],
 })

@@ -64,12 +64,7 @@ const oncePerLongRest = { size: 1, refresh: [{ period: GameTimeUnit.LongRest, am
 export const ConjurePactWeapon = Abilities.defineAbility('eldritch-invocation/pact-of-the-blade', {
   name: 'Pact of the Blade',
   universal: false,
-  costs: [
-    {
-      cost: 1,
-      resource: BonusActions,
-    },
-  ],
+  costs: [{ cost: 1, resource: BonusActions }],
   actions: [
     Actions.action({
       name: 'Bond with a Pact Weapon',
@@ -97,12 +92,7 @@ export const PactOfTheBlade = Traits.defineTrait('eldritch-invocation/pact-of-th
 export const PactFamiliar = Abilities.defineAbility('eldritch-invocation/pact-of-the-chain', {
   name: 'Pact of the Chain',
   universal: false,
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
   actions: [
     Actions.action({
       name: `Cast ${Spells.FindFamiliar.name}`,
@@ -1072,12 +1062,7 @@ export const EldritchInvocationArmorOfShadows = Abilities.defineAbility('eldritc
       name: 'Mage Armor',
       description: 'You cast [Mage Armor](ability:spell/mage-armor) on yourself without expending a spell slot.',
       class: 'Action',
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [],
     }),
   ],
@@ -1098,12 +1083,7 @@ export const EldritchInvocationAscendantStep = Abilities.defineAbility('eldritch
       name: 'Levitate',
       description: 'You cast [Levitate](ability:spell/levitate) on yourself without expending a spell slot.',
       class: 'Action',
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [],
     }),
   ],
@@ -1125,12 +1105,7 @@ export const EldritchInvocationFiendishVigor = Abilities.defineAbility('eldritch
       description:
         'You cast [False Life](ability:spell/false-life) on yourself with the highest number on each die instead of rolling, without expending a spell slot.',
       class: 'Action',
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [Actions.on(ActionRole.Self, [Actions.gainResource(TemporaryHitPointResourcePool, 12)])],
     }),
   ],
@@ -1152,15 +1127,7 @@ export const EldritchInvocationGiftOfTheDepths = Abilities.defineAbility('eldrit
       name: 'Water Breathing',
       description: 'You cast [Water Breathing](ability:spell/water-breathing) without expending a spell slot.',
       class: 'Action',
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
       effects: [],
     }),
   ],
@@ -1184,12 +1151,7 @@ export const EldritchInvocationMaskOfManyFaces = Abilities.defineAbility('eldrit
       name: 'Disguise Self',
       description: 'You cast [Disguise Self](ability:spell/disguise-self) without expending a spell slot.',
       class: 'Action',
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [],
     }),
   ],
@@ -1210,12 +1172,7 @@ export const EldritchInvocationMasterOfMyriadForms = Abilities.defineAbility('el
       name: 'Alter Self',
       description: 'You cast [Alter Self](ability:spell/alter-self) without expending a spell slot.',
       class: 'Action',
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [],
     }),
   ],
@@ -1236,12 +1193,7 @@ export const EldritchInvocationMistyVisions = Abilities.defineAbility('eldritch-
       name: 'Silent Image',
       description: 'You cast [Silent Image](ability:spell/silent-image) without expending a spell slot.',
       class: 'Action',
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [],
     }),
   ],
@@ -1263,12 +1215,7 @@ export const EldritchInvocationOneWithShadows = Abilities.defineAbility('eldritc
       description:
         "You cast [Invisibility](ability:spell/invisibility) on yourself, while you're in an area of Dim Light or Darkness, without expending a spell slot.",
       class: 'Action',
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [],
     }),
   ],
@@ -1289,12 +1236,7 @@ export const EldritchInvocationOtherworldlyLeap = Abilities.defineAbility('eldri
       name: 'Jump',
       description: 'You cast [Jump](ability:spell/jump) on yourself without expending a spell slot.',
       class: 'Action',
-      costs: [
-        {
-          cost: 1,
-          resource: BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: BonusActions }],
       effects: [],
     }),
   ],
@@ -1315,12 +1257,7 @@ export const EldritchInvocationVisionsOfDistantRealms = Abilities.defineAbility(
       name: 'Arcane Eye',
       description: 'You cast [Arcane Eye](ability:spell/arcane-eye) without expending a spell slot.',
       class: 'Action',
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [],
     }),
   ],
@@ -1341,12 +1278,7 @@ export const EldritchInvocationWhispersOfTheGrave = Abilities.defineAbility('eld
       name: 'Speak with Dead',
       description: 'You cast [Speak with Dead](ability:spell/speak-with-dead) without expending a spell slot.',
       class: 'Action',
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [],
     }),
   ],
@@ -1371,12 +1303,7 @@ const pactWeaponHit = {
 export const SmiteWithPactWeapon = Abilities.defineAbility('eldritch-invocation/eldritch-smite', {
   name: 'Eldritch Smite',
   universal: false,
-  costs: [
-    {
-      cost: 1,
-      resource: PactMagicSlots,
-    },
-  ],
+  costs: [{ cost: 1, resource: PactMagicSlots }],
   actions: [
     Actions.action({
       description: 'You can use this once per turn.',
@@ -1392,17 +1319,7 @@ export const SmiteWithPactWeapon = Abilities.defineAbility('eldritch-invocation/
             Force
           ),
           Actions.descriptive('If it is Huge or smaller:'),
-          Actions.choose(
-            [
-              {
-                effects: [Actions.condition(Prone)],
-              },
-            ],
-            {
-              by: ActionRole.Self,
-              optional: true,
-            }
-          ),
+          Actions.choose([{ effects: [Actions.condition(Prone)] }], { by: ActionRole.Self, optional: true }),
         ]),
       ],
     }),
@@ -1429,19 +1346,11 @@ export const LifedrinkerStrike = Abilities.defineAbility('eldritch-invocation/li
         Actions.on(ActionRole.Object, [
           Actions.choose(
             [
-              {
-                effects: [Actions.damage(RandomExpressions.dice(1, 6), Necrotic)],
-              },
-              {
-                effects: [Actions.damage(RandomExpressions.dice(1, 6), Psychic)],
-              },
-              {
-                effects: [Actions.damage(RandomExpressions.dice(1, 6), Radiant)],
-              },
+              { effects: [Actions.damage(RandomExpressions.dice(1, 6), Necrotic)] },
+              { effects: [Actions.damage(RandomExpressions.dice(1, 6), Psychic)] },
+              { effects: [Actions.damage(RandomExpressions.dice(1, 6), Radiant)] },
             ],
-            {
-              by: ActionRole.Self,
-            }
+            { by: ActionRole.Self }
           ),
         ]),
       ],
@@ -1451,12 +1360,7 @@ export const LifedrinkerStrike = Abilities.defineAbility('eldritch-invocation/li
       description:
         'When you deal the extra damage, roll the Hit Point Die and regain Hit Points equal to the roll plus your **Constitution modifier** (minimum of 1 Hit Point).',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-          resource: HitPointDice.resource,
-        },
-      ],
+      costs: [{ cost: 1, resource: HitPointDice.resource }],
     }),
   ],
 })
@@ -1522,23 +1426,13 @@ export const CommandInvestedFamiliar = Abilities.defineAbility('eldritch-invocat
       name: 'Quick Attack',
       description: 'You command the familiar to take the Attack action.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: BonusActions }],
     }),
     Actions.action({
       name: 'Resistance',
       description: 'When the familiar takes damage, you grant it Resistance against that damage.',
       class: ActionClass.Reaction,
-      costs: [
-        {
-          cost: 1,
-          resource: Reactions,
-        },
-      ],
+      costs: [{ cost: 1, resource: Reactions }],
     }),
   ],
 })
@@ -1565,22 +1459,13 @@ export const PageOfProtection = Abilities.defineAbility('eldritch-invocation/gif
       description:
         'When any creature named on the page is reduced to 0 Hit Points but not killed outright, it magically drops to **1 Hit Point** instead.',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1 }],
     }),
     Actions.action({
       name: 'Erase a Name',
       description: 'You erase a name on the page by touching it.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
     }),
   ],
 })
@@ -1614,12 +1499,7 @@ export const EldritchMind = Traits.defineTrait('eldritch-invocation/eldritch-min
 export const ShareSenses = Abilities.defineAbility('eldritch-invocation/gaze-of-two-minds', {
   name: 'Gaze of Two Minds',
   universal: false,
-  costs: [
-    {
-      cost: 1,
-      resource: BonusActions,
-    },
-  ],
+  costs: [{ cost: 1, resource: BonusActions }],
   actions: [
     Actions.action({
       class: ActionClass.Action,
@@ -1634,12 +1514,7 @@ export const ShareSenses = Abilities.defineAbility('eldritch-invocation/gaze-of-
                 Actions.action({
                   name: 'Maintain the Connection',
                   class: ActionClass.Action,
-                  costs: [
-                    {
-                      cost: 1,
-                      resource: BonusActions,
-                    },
-                  ],
+                  costs: [{ cost: 1, resource: BonusActions }],
                   requirement: 'The creature is on the same plane of existence as you.',
                 })
               ),

@@ -40,15 +40,7 @@ const {
   WisdomSave,
 } = PlayerCharacteristics
 
-const oncePerLongRest = {
-  size: 1,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
-}
+const oncePerLongRest = { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] }
 
 const MovingThroughCreatures =
   'You can move through creatures and objects as if they were Difficult Terrain, and take **1d10 Force** damage if you end your turn inside one.'
@@ -103,12 +95,7 @@ export const Channeler = Traits.defineTrait('bard/channeler', {
               name: 'Guidance',
               description: '**Range:** Touch · **Components:** V, S\n\nThe target must be willing. Choose a skill when you cast the spell.',
               class: ActionClass.Action,
-              costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.Actions,
-                },
-              ],
+              costs: [{ cost: 1, resource: ActionEconomy.Actions }],
               effects: [
                 Actions.select({
                   range: 60,
@@ -148,24 +135,13 @@ export const SpiritsFromBeyond = Abilities.defineAbility('bard/spirits-from-beyo
       name: 'Controlled Channeling',
       description: 'You channel a spirit of your choice, whose number can be no higher than the highest number on your Bardic Inspiration die.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: BonusActions,
-        },
-        inspirationUse,
-      ],
+      costs: [{ cost: 1, resource: BonusActions }, inspirationUse],
     }),
     Actions.action({
       name: 'Unleash Spirit',
       description: 'You must be able to see the target. The effect is that of one of the spirits you are channeling, which then departs.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 30,
@@ -188,9 +164,7 @@ export const SpiritsFromBeyond = Abilities.defineAbility('bard/spirits-from-beyo
                     triggers: [
                       Actions.trigger({
                         event: TriggerEvent.HitByAttack,
-                        source: {
-                          tags: [Melee],
-                        },
+                        source: { tags: [Melee] },
                         effects: [Actions.on(ActionRole.Object, [Actions.damage(BardicInspirationDie, Force)])],
                       }),
                     ],
@@ -251,24 +225,13 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
                   description:
                     'You channel a spirit of your choice, whose number can be no higher than the highest number on your Bardic Inspiration die.',
                   class: ActionClass.Action,
-                  costs: [
-                    {
-                      cost: 1,
-                      resource: BonusActions,
-                    },
-                    inspirationUse,
-                  ],
+                  costs: [{ cost: 1, resource: BonusActions }, inspirationUse],
                 }),
                 Actions.action({
                   name: 'Unleash Spirit',
                   description: 'You must be able to see the target. The effect is that of one of the spirits you are channeling, which then departs.',
                   class: ActionClass.Action,
-                  costs: [
-                    {
-                      cost: 1,
-                      resource: ActionEconomy.Actions,
-                    },
-                  ],
+                  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
                   effects: [
                     Actions.select({
                       range: 30,
@@ -293,9 +256,7 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
                                 triggers: [
                                   Actions.trigger({
                                     event: TriggerEvent.HitByAttack,
-                                    source: {
-                                      tags: [Melee],
-                                    },
+                                    source: { tags: [Melee] },
                                     effects: [Actions.on(ActionRole.Object, [Actions.damage(BardicInspirationDie, Force)])],
                                   }),
                                 ],
@@ -342,9 +303,7 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
                                       ) as Expression<number>,
                                       Psychic
                                     ),
-                                    Actions.condition(Charmed, {
-                                      duration: Spells.untilStartOfYourNextTurn,
-                                    }),
+                                    Actions.condition(Charmed, { duration: Spells.untilStartOfYourNextTurn }),
                                   ],
                                   failure: [Actions.damage(Actions.half(TestDamage))],
                                 },
@@ -356,21 +315,13 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
                             effects: [
                               Actions.condition(Invisible, {
                                 duration: [
-                                  ActionDurations.rounds(1, {
-                                    boundary: TurnBoundary.TurnEnd,
-                                    of: ActionRole.Bearer,
-                                  }),
-                                  ActionDurations.endsOn({
-                                    event: TriggerEvent.Attacks,
-                                  }),
+                                  ActionDurations.rounds(1, { boundary: TurnBoundary.TurnEnd, of: ActionRole.Bearer }),
+                                  ActionDurations.endsOn({ event: TriggerEvent.Attacks }),
                                 ],
                                 endEffects: [
                                   Actions.select({
                                     from: ActionRole.Bearer,
-                                    area: {
-                                      type: AreaShape.Sphere,
-                                      radius: 5,
-                                    },
+                                    area: { type: AreaShape.Sphere, radius: 5 },
                                     effects: [
                                       Actions.test({
                                         offense: PlayerCharacteristics.SpellSaveDC,
@@ -424,24 +375,13 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
                   description:
                     'You channel a spirit of your choice, whose number can be no higher than the highest number on your Bardic Inspiration die.',
                   class: ActionClass.Action,
-                  costs: [
-                    {
-                      cost: 1,
-                      resource: BonusActions,
-                    },
-                    inspirationUse,
-                  ],
+                  costs: [{ cost: 1, resource: BonusActions }, inspirationUse],
                 }),
                 Actions.action({
                   name: 'Unleash Spirit',
                   description: 'You must be able to see the target. The effect is that of one of the spirits you are channeling, which then departs.',
                   class: ActionClass.Action,
-                  costs: [
-                    {
-                      cost: 1,
-                      resource: ActionEconomy.Actions,
-                    },
-                  ],
+                  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
                   effects: [
                     Actions.select({
                       range: 30,
@@ -466,9 +406,7 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
                                 triggers: [
                                   Actions.trigger({
                                     event: TriggerEvent.HitByAttack,
-                                    source: {
-                                      tags: [Melee],
-                                    },
+                                    source: { tags: [Melee] },
                                     effects: [Actions.on(ActionRole.Object, [Actions.damage(BardicInspirationDie, Force)])],
                                   }),
                                 ],
@@ -515,9 +453,7 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
                                       ) as Expression<number>,
                                       Psychic
                                     ),
-                                    Actions.condition(Charmed, {
-                                      duration: Spells.untilStartOfYourNextTurn,
-                                    }),
+                                    Actions.condition(Charmed, { duration: Spells.untilStartOfYourNextTurn }),
                                   ],
                                   failure: [Actions.damage(Actions.half(TestDamage))],
                                 },
@@ -529,21 +465,13 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
                             effects: [
                               Actions.condition(Invisible, {
                                 duration: [
-                                  ActionDurations.rounds(1, {
-                                    boundary: TurnBoundary.TurnEnd,
-                                    of: ActionRole.Bearer,
-                                  }),
-                                  ActionDurations.endsOn({
-                                    event: TriggerEvent.Attacks,
-                                  }),
+                                  ActionDurations.rounds(1, { boundary: TurnBoundary.TurnEnd, of: ActionRole.Bearer }),
+                                  ActionDurations.endsOn({ event: TriggerEvent.Attacks }),
                                 ],
                                 endEffects: [
                                   Actions.select({
                                     from: ActionRole.Bearer,
-                                    area: {
-                                      type: AreaShape.Sphere,
-                                      radius: 5,
-                                    },
+                                    area: { type: AreaShape.Sphere, radius: 5 },
                                     effects: [
                                       Actions.test({
                                         offense: PlayerCharacteristics.SpellSaveDC,
@@ -580,14 +508,7 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
                                     Actions.damage(
                                       Expressions.descriptive(
                                         '4 Bardic Inspiration dice',
-                                        NumericExpressions.sum(
-                                          Array.from(
-                                            {
-                                              length: 4,
-                                            },
-                                            () => BardicInspirationDie
-                                          )
-                                        )
+                                        NumericExpressions.sum(Array.from({ length: 4 }, () => BardicInspirationDie))
                                       ) as Expression<number>,
                                       Fire
                                     ),
@@ -603,10 +524,7 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
                               Actions.descriptive('The target is affected along with the creatures you choose around it.'),
                               Actions.select({
                                 from: ActionRole.Target,
-                                area: {
-                                  type: AreaShape.Sphere,
-                                  radius: 30,
-                                },
+                                area: { type: AreaShape.Sphere, radius: 30 },
                                 targets: [ActionRelation.Enemy],
                                 effects: [
                                   Actions.test({
@@ -658,24 +576,13 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
                   description:
                     'You channel a spirit of your choice, whose number can be no higher than the highest number on your Bardic Inspiration die.',
                   class: ActionClass.Action,
-                  costs: [
-                    {
-                      cost: 1,
-                      resource: BonusActions,
-                    },
-                    inspirationUse,
-                  ],
+                  costs: [{ cost: 1, resource: BonusActions }, inspirationUse],
                 }),
                 Actions.action({
                   name: 'Unleash Spirit',
                   description: 'You must be able to see the target. The effect is that of one of the spirits you are channeling, which then departs.',
                   class: ActionClass.Action,
-                  costs: [
-                    {
-                      cost: 1,
-                      resource: ActionEconomy.Actions,
-                    },
-                  ],
+                  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
                   effects: [
                     Actions.select({
                       range: 30,
@@ -700,9 +607,7 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
                                 triggers: [
                                   Actions.trigger({
                                     event: TriggerEvent.HitByAttack,
-                                    source: {
-                                      tags: [Melee],
-                                    },
+                                    source: { tags: [Melee] },
                                     effects: [Actions.on(ActionRole.Object, [Actions.damage(BardicInspirationDie, Force)])],
                                   }),
                                 ],
@@ -749,9 +654,7 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
                                       ) as Expression<number>,
                                       Psychic
                                     ),
-                                    Actions.condition(Charmed, {
-                                      duration: Spells.untilStartOfYourNextTurn,
-                                    }),
+                                    Actions.condition(Charmed, { duration: Spells.untilStartOfYourNextTurn }),
                                   ],
                                   failure: [Actions.damage(Actions.half(TestDamage))],
                                 },
@@ -763,21 +666,13 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
                             effects: [
                               Actions.condition(Invisible, {
                                 duration: [
-                                  ActionDurations.rounds(1, {
-                                    boundary: TurnBoundary.TurnEnd,
-                                    of: ActionRole.Bearer,
-                                  }),
-                                  ActionDurations.endsOn({
-                                    event: TriggerEvent.Attacks,
-                                  }),
+                                  ActionDurations.rounds(1, { boundary: TurnBoundary.TurnEnd, of: ActionRole.Bearer }),
+                                  ActionDurations.endsOn({ event: TriggerEvent.Attacks }),
                                 ],
                                 endEffects: [
                                   Actions.select({
                                     from: ActionRole.Bearer,
-                                    area: {
-                                      type: AreaShape.Sphere,
-                                      radius: 5,
-                                    },
+                                    area: { type: AreaShape.Sphere, radius: 5 },
                                     effects: [
                                       Actions.test({
                                         offense: PlayerCharacteristics.SpellSaveDC,
@@ -814,14 +709,7 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
                                     Actions.damage(
                                       Expressions.descriptive(
                                         '4 Bardic Inspiration dice',
-                                        NumericExpressions.sum(
-                                          Array.from(
-                                            {
-                                              length: 4,
-                                            },
-                                            () => BardicInspirationDie
-                                          )
-                                        )
+                                        NumericExpressions.sum(Array.from({ length: 4 }, () => BardicInspirationDie))
                                       ) as Expression<number>,
                                       Fire
                                     ),
@@ -837,10 +725,7 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
                               Actions.descriptive('The target is affected along with the creatures you choose around it.'),
                               Actions.select({
                                 from: ActionRole.Target,
-                                area: {
-                                  type: AreaShape.Sphere,
-                                  radius: 30,
-                                },
+                                area: { type: AreaShape.Sphere, radius: 30 },
                                 targets: [ActionRelation.Enemy],
                                 effects: [
                                   Actions.test({
@@ -869,10 +754,7 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
                             effects: [
                               Actions.select({
                                 from: ActionRole.Target,
-                                area: {
-                                  type: AreaShape.Sphere,
-                                  radius: 30,
-                                },
+                                area: { type: AreaShape.Sphere, radius: 30 },
                                 targets: [ActionRelation.Enemy],
                                 effects: [
                                   Actions.test({
@@ -884,14 +766,7 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
                                         Actions.damage(
                                           Expressions.descriptive(
                                             '3 Bardic Inspiration dice',
-                                            NumericExpressions.sum(
-                                              Array.from(
-                                                {
-                                                  length: 3,
-                                                },
-                                                () => BardicInspirationDie
-                                              )
-                                            )
+                                            NumericExpressions.sum(Array.from({ length: 3 }, () => BardicInspirationDie))
                                           ) as Expression<number>,
                                           Thunder
                                         ),
@@ -914,10 +789,7 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
                                   NumericExpressions.sum([BardicInspirationDie, BardicInspirationDie])
                                 ) as Expression<number>
                               ),
-                              Actions.end({
-                                filter: [Blinded, Charmed, Deafened, Paralyzed, Poisoned, Stunned],
-                                count: 1,
-                              }),
+                              Actions.end({ filter: [Blinded, Charmed, Deafened, Paralyzed, Poisoned, Stunned], count: 1 }),
                             ],
                           },
                         ]),
@@ -949,15 +821,7 @@ export const SpiritualManifestation = Abilities.defineAbility('bard/spiritual-ma
   description: 'You always have the **Spirit Guardians** spell prepared.',
   prerequisites: [Traits.traitPrerequisite(CollegeOfSpirits), Traits.traitPrerequisite(Bard.Level6)],
   resource: oncePerLongRest,
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Spirit Guardians',
@@ -973,21 +837,11 @@ export const SpiritualManifestationCover = Abilities.defineAbility('bard/spiritu
   resource: {
     size: 1,
     refresh: [
-      {
-        period: GameTimeUnit.ShortRest,
-        amount: RelativeAmount.All,
-      },
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
+      { period: GameTimeUnit.ShortRest, amount: RelativeAmount.All },
+      { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       name: 'Modify Spirit Guardians',
@@ -1070,28 +924,13 @@ export const CircleOfMortality = Abilities.defineAbility('cleric/circle-of-morta
       description: 'You can use this once per turn. The target is the creature you damaged.',
       class: ActionClass.Free,
       requirement: 'You deal damage to a creature that is missing any Hit Points, by casting a spell or hitting with an attack roll.',
-      effects: [
-        Actions.select({
-          range: Maths.Infinity,
-          effects: [Actions.damage(PullOfDeathDie, Necrotic)],
-        }),
-      ],
+      effects: [Actions.select({ range: Maths.Infinity, effects: [Actions.damage(PullOfDeathDie, Necrotic)] })],
     }),
     Actions.action({
       name: 'Spare the Dying',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: BonusActions,
-        },
-      ],
-      effects: [
-        Actions.select({
-          range: Spells.SpareTheDyingRange,
-          effects: [Actions.descriptive('It becomes Stable.')],
-        }),
-      ],
+      costs: [{ cost: 1, resource: BonusActions }],
+      effects: [Actions.select({ range: Spells.SpareTheDyingRange, effects: [Actions.descriptive('It becomes Stable.')] })],
     }),
   ],
 })
@@ -1099,13 +938,7 @@ export const CircleOfMortality = Abilities.defineAbility('cleric/circle-of-morta
 export const PathToTheGrave = Abilities.defineAbility('cleric/path-to-the-grave', {
   name: 'Path to the Grave',
   prerequisites: [Traits.traitPrerequisite(GraveDomain)],
-  costs: [
-    {
-      cost: 1,
-      resource: BonusActions,
-    },
-    channelDivinity,
-  ],
+  costs: [{ cost: 1, resource: BonusActions }, channelDivinity],
   actions: [
     Actions.action({
       description: 'You present your Holy Symbol and curse a creature you can see.',
@@ -1137,31 +970,15 @@ export const SentinelAtDeathsDoor = Abilities.defineAbility('cleric/sentinel-at-
   prerequisites: [Traits.traitPrerequisite(GraveDomain), Traits.traitPrerequisite(Cleric.Level6)],
   resource: {
     size: NumericExpressions.max([1, WisdomModifier.variable]),
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
+    refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [
-    {
-      cost: 1,
-      resource: Reactions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: Reactions }, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
       trigger: {
         event: TriggerEvent.HitByAttack,
-        subject: {
-          targets: Spells.AnyCreature,
-          range: 60,
-        },
+        subject: { targets: Spells.AnyCreature, range: 60 },
         requirement: 'The creature hit is you, or is Bloodied and one you can see.',
       },
       effects: [
@@ -1197,14 +1014,8 @@ export const KeeperOfSouls = Abilities.defineAbility('cleric/keeper-of-souls', {
   resource: {
     size: 1,
     refresh: [
-      {
-        period: GameTimeUnit.ShortRest,
-        amount: RelativeAmount.All,
-      },
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
+      { period: GameTimeUnit.ShortRest, amount: RelativeAmount.All },
+      { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
   actions: [
@@ -1212,11 +1023,7 @@ export const KeeperOfSouls = Abilities.defineAbility('cleric/keeper-of-souls', {
       name: 'Claim Vitality',
       description: 'A creature other than you must be one you can see.',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1 }],
       requirement: "An enemy dies within 60 feet of you, and you don't have the Incapacitated condition.",
       effects: [
         Actions.select({
@@ -1274,11 +1081,7 @@ export const StrengthOfTheGrave = Abilities.defineAbility('sorcerer/strength-of-
   name: 'Strength of the Grave',
   prerequisites: [Traits.traitPrerequisite(ShadowSorcery)],
   resource: oncePerLongRest,
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description: 'The use is expended only if you succeed on the save.',
@@ -1302,14 +1105,8 @@ export const BeastsOfIllOmen = Abilities.defineAbility('sorcerer/beasts-of-ill-o
     ),
   ],
   costs: [
-    {
-      cost: 1,
-      resource: BonusActions,
-    },
-    {
-      cost: 3,
-      resource: SorceryPoints,
-    },
+    { cost: 1, resource: BonusActions },
+    { cost: 3, resource: SorceryPoints },
   ],
   actions: [
     Actions.action({
@@ -1324,12 +1121,7 @@ export const BeastsOfIllOmen = Abilities.defineAbility('sorcerer/beasts-of-ill-o
 export const ShadowWalk = Abilities.defineAbility('sorcerer/shadow-walk', {
   name: 'Shadow Walk',
   prerequisites: [Traits.traitPrerequisite(ShadowSorcery), Traits.traitPrerequisite(Sorcerer.Level14)],
-  costs: [
-    {
-      cost: 1,
-      resource: BonusActions,
-    },
-  ],
+  costs: [{ cost: 1, resource: BonusActions }],
   actions: [
     Actions.action({
       description: 'You appear in an unoccupied space you can see that is also in Dim Light or Darkness.',
@@ -1349,11 +1141,7 @@ export const UmbralForm = Abilities.defineAbility('sorcerer/umbral-form', {
       name: 'Adopt Umbral Form',
       description: 'You can end the form early (no action required).',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1 }],
       requirement: 'You use Innate Sorcery.',
       effects: [
         Actions.on(ActionRole.Self, [
@@ -1372,12 +1160,7 @@ export const UmbralForm = Abilities.defineAbility('sorcerer/umbral-form', {
       name: 'Restore Umbral Form',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 6,
-          resource: SorceryPoints,
-        },
-      ],
+      costs: [{ cost: 6, resource: SorceryPoints }],
     }),
   ],
 })
@@ -1414,22 +1197,9 @@ export const FormOfDread = Abilities.defineAbility('warlock/form-of-dread', {
   prerequisites: [Traits.traitPrerequisite(UndeadPatron)],
   resource: {
     size: NumericExpressions.max([1, CharismaModifier.variable]),
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
+    refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [
-    {
-      cost: 1,
-      resource: BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -1438,9 +1208,7 @@ export const FormOfDread = Abilities.defineAbility('warlock/form-of-dread', {
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(1, 10), WarlockLevel.variable])),
-          Actions.end({
-            filter: [Frightened],
-          }),
+          Actions.end({ filter: [Frightened] }),
           Actions.condition('Form of Dread', {
             duration: ActionDurations.minutes(1),
             effects: [CharacterEffects.descriptive('You have Immunity to the [Frightened](condition-tag:frightened) condition.')],
@@ -1454,13 +1222,7 @@ export const FormOfDread = Abilities.defineAbility('warlock/form-of-dread', {
                       offense: PlayerCharacteristics.SpellSaveDC,
                       defense: WisdomSave,
                       defenderRolls: true,
-                      outcomes: {
-                        success: [
-                          Actions.condition(Frightened, {
-                            duration: Spells.untilEndOfYourNextTurn,
-                          }),
-                        ],
-                      },
+                      outcomes: { success: [Actions.condition(Frightened, { duration: Spells.untilEndOfYourNextTurn })] },
                     }),
                   ]),
                 ],
@@ -1501,31 +1263,18 @@ export const UnholyResuscitation = Abilities.defineAbility('warlock/unholy-resus
   resource: {
     size: 1,
     refresh: [
-      {
-        period: GameTimeUnit.ShortRest,
-        amount: RelativeAmount.All,
-      },
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
+      { period: GameTimeUnit.ShortRest, amount: RelativeAmount.All },
+      { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Free,
       requirement: "You drop to 0 Hit Points and aren't killed outright.",
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Sphere,
-            radius: 30,
-          },
+          area: { type: AreaShape.Sphere, radius: 30 },
           targets: [ActionRelation.Enemy],
           effects: [
             Actions.test({
@@ -1604,15 +1353,7 @@ export const ReanimatedCompanion = Abilities.defineAbility('artificer/reanimated
       description:
         "You use Tinker's Tools or another type of Artisan's Tools with which you have proficiency. You can't do this while you have a companion.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
       effects: [
         Actions.conjure({
           range: 5,
@@ -1633,34 +1374,19 @@ export const ReanimatedCompanion = Abilities.defineAbility('artificer/reanimated
       name: 'Create Reanimated Companion with a Spell Slot',
       description: 'You expend a spell slot to create a companion in the same way without using this feature up.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
     }),
     Actions.action({
       name: 'Command Reanimated Companion',
       description: 'You command the companion to take an action.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: BonusActions }],
     }),
     Actions.action({
       name: 'Dismiss Reanimated Companion',
       description: 'The companion collapses harmlessly, without triggering its Death Burst.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
     }),
   ],
 })
@@ -1680,14 +1406,8 @@ export const ImprovedReanimation = Traits.defineTrait('artificer/improved-reanim
                 "You use Tinker's Tools or another type of Artisan's Tools with which you have proficiency. You can't do this while you have a companion.",
               class: ActionClass.Action,
               costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.Actions,
-                },
-                {
-                  cost: 1,
-                  resource: ReanimatedCompanion.resource,
-                },
+                { cost: 1, resource: ActionEconomy.Actions },
+                { cost: 1, resource: ReanimatedCompanion.resource },
               ],
               effects: [
                 Actions.conjure({
@@ -1711,34 +1431,19 @@ export const ImprovedReanimation = Traits.defineTrait('artificer/improved-reanim
               name: 'Create Reanimated Companion with a Spell Slot',
               description: 'You expend a spell slot to create a companion in the same way without using this feature up.',
               class: ActionClass.Action,
-              costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.Actions,
-                },
-              ],
+              costs: [{ cost: 1, resource: ActionEconomy.Actions }],
             }),
             Actions.action({
               name: 'Command Reanimated Companion',
               description: 'You command the companion to take an action.',
               class: ActionClass.Action,
-              costs: [
-                {
-                  cost: 1,
-                  resource: BonusActions,
-                },
-              ],
+              costs: [{ cost: 1, resource: BonusActions }],
             }),
             Actions.action({
               name: 'Dismiss Reanimated Companion',
               description: 'The companion collapses harmlessly, without triggering its Death Burst.',
               class: ActionClass.Action,
-              costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.Actions,
-                },
-              ],
+              costs: [{ cost: 1, resource: ActionEconomy.Actions }],
             }),
           ]),
         })
@@ -1784,18 +1489,9 @@ export const JoltToLife = Abilities.defineAbility('artificer/jolt-to-life', {
   prerequisites: [Traits.traitPrerequisite(Reanimator)],
   resource: {
     size: NumericExpressions.max([0, IntelligenceModifier.variable]),
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
+    refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description: 'The target is that of the spell.',
@@ -1808,10 +1504,7 @@ export const JoltToLife = Abilities.defineAbility('artificer/jolt-to-life', {
             Actions.gainResource(HitPointResourcePool, Artificer.ArtificerLevel.variable),
             Actions.select({
               from: ActionRole.Target,
-              area: {
-                type: AreaShape.Sphere,
-                radius: 10,
-              },
+              area: { type: AreaShape.Sphere, radius: 10 },
               targets: [ActionRelation.Enemy],
               effects: [
                 Actions.test({
@@ -1892,12 +1585,7 @@ export const Gaunt = Abilities.defineAbility('artificer/strange-modification/gau
               defenderRolls: true,
               outcomes: {
                 success: [
-                  Actions.condition(Frightened, {
-                    duration: ActionDurations.rounds(1, {
-                      boundary: TurnBoundary.TurnStart,
-                      of: ActionRole.Bearer,
-                    }),
-                  }),
+                  Actions.condition(Frightened, { duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart, of: ActionRole.Bearer }) }),
                 ],
               },
             }),
@@ -1924,12 +1612,7 @@ export const Moist = Abilities.defineAbility('artificer/strange-modification/moi
       description: 'The target is the attacker.',
       class: ActionClass.Free,
       requirement: 'A creature within 10 feet of the companion hits it with an attack roll.',
-      effects: [
-        Actions.select({
-          range: Maths.Infinity,
-          effects: [Actions.damage(IntelligenceModifier.variable, Acid)],
-        }),
-      ],
+      effects: [Actions.select({ range: Maths.Infinity, effects: [Actions.damage(IntelligenceModifier.variable, Acid)] })],
     }),
   ],
 })
@@ -1938,11 +1621,7 @@ export const FacilitatedRevival = Abilities.defineAbility('artificer/facilitated
   name: 'Facilitated Revival',
   prerequisites: [Traits.traitPrerequisite(Reanimator), Traits.traitPrerequisite(Artificer.Level15)],
   resource: oncePerLongRest,
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       name: 'Raise Dead',
@@ -1957,12 +1636,7 @@ export const FacilitatedRevival = Abilities.defineAbility('artificer/facilitated
 export const LifeTransfer = Abilities.defineAbility('artificer/life-transfer', {
   name: 'Life Transfer',
   prerequisites: [Traits.traitPrerequisite(Reanimator), Traits.traitPrerequisite(Artificer.Level15)],
-  costs: [
-    {
-      cost: 1,
-      resource: Reactions,
-    },
-  ],
+  costs: [{ cost: 1, resource: Reactions }],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,

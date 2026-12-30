@@ -216,14 +216,7 @@ export const Level4 = Traits.defineTrait('fighter/level-4', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainCharacterOption(SelectFeat),
     CharacterEffects.gainLoadoutSlot(WeaponMasteryLoadout, {}),
-    CharacterEffects.modifyResourcePool(
-      SecondWind.resource,
-      Attributes.modifier(
-        Patches.patch<ResourcePool>({
-          size: Patches.sum(1),
-        })
-      )
-    ),
+    CharacterEffects.modifyResourcePool(SecondWind.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
   ],
 })
 
@@ -337,14 +330,7 @@ export const Level10 = Traits.defineTrait('fighter/level-10', {
     CharacterEffects.modifyCharacteristic(FighterLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainLoadoutSlot(WeaponMasteryLoadout, {}),
-    CharacterEffects.modifyResourcePool(
-      SecondWind.resource,
-      Attributes.modifier(
-        Patches.patch<ResourcePool>({
-          size: Patches.sum(1),
-        })
-      )
-    ),
+    CharacterEffects.modifyResourcePool(SecondWind.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
   ],
 })
 
@@ -387,14 +373,7 @@ export const Level13 = Traits.defineTrait('fighter/level-13', {
   effects: [
     CharacterEffects.modifyCharacteristic(FighterLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
-    CharacterEffects.modifyResourcePool(
-      Indomitable.resource,
-      Attributes.modifier(
-        Patches.patch<ResourcePool>({
-          size: Patches.sum(1),
-        })
-      )
-    ),
+    CharacterEffects.modifyResourcePool(Indomitable.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
   ],
 })
 
@@ -448,22 +427,8 @@ export const Level17 = Traits.defineTrait('fighter/level-17', {
   effects: [
     CharacterEffects.modifyCharacteristic(FighterLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
-    CharacterEffects.modifyResourcePool(
-      ActionSurge.resource,
-      Attributes.modifier(
-        Patches.patch<ResourcePool>({
-          size: Patches.sum(1),
-        })
-      )
-    ),
-    CharacterEffects.modifyResourcePool(
-      Indomitable.resource,
-      Attributes.modifier(
-        Patches.patch<ResourcePool>({
-          size: Patches.sum(1),
-        })
-      )
-    ),
+    CharacterEffects.modifyResourcePool(ActionSurge.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
+    CharacterEffects.modifyResourcePool(Indomitable.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
   ],
 })
 
@@ -521,26 +486,12 @@ export const CombatSuperiority = Traits.defineTrait('fighter/combat-superiority'
     CharacterEffects.gainCharacterOption(SelectManeuver, { count: 3 }),
     CharacterEffects.progression(FighterLevel.variable, {
       7: [
-        CharacterEffects.modifyResourcePool(
-          SuperiorityDice,
-          Attributes.modifier(
-            Patches.patch<ResourcePool>({
-              size: Patches.sum(1),
-            })
-          )
-        ),
+        CharacterEffects.modifyResourcePool(SuperiorityDice, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
         CharacterEffects.gainCharacterOption(SelectManeuver, { count: 2 }),
       ],
       10: [CharacterEffects.gainCharacterOption(SelectManeuver, { count: 2 })],
       15: [
-        CharacterEffects.modifyResourcePool(
-          SuperiorityDice,
-          Attributes.modifier(
-            Patches.patch<ResourcePool>({
-              size: Patches.sum(1),
-            })
-          )
-        ),
+        CharacterEffects.modifyResourcePool(SuperiorityDice, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
         CharacterEffects.gainCharacterOption(SelectManeuver, { count: 2 }),
       ],
     }),
@@ -673,41 +624,31 @@ export const Survivor = Abilities.defineAbility('fighter/survivor', {
 
 export const SelectEldritchKnightCantrip = CharacterOptions.selectAbilityOption('fighter/select-eldritch-knight-cantrip', {
   name: 'Eldritch Knight Cantrip',
-  filter: {
-    tags: [Spells.Spell, [Spells.Cantrip], [Wizard]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Cantrip], [Wizard]] },
   loadout: null,
 })
 
 export const SelectEldritchKnightSpellUpToLevel1 = CharacterOptions.selectAbilityOption('fighter/select-eldritch-knight-spell-up-to-level-1', {
   name: 'Eldritch Knight Spell',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1], [Wizard]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1], [Wizard]] },
   loadout: null,
 })
 
 export const SelectEldritchKnightSpellUpToLevel2 = CharacterOptions.selectAbilityOption('fighter/select-eldritch-knight-spell-up-to-level-2', {
   name: 'Eldritch Knight Spell',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Wizard]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2], [Wizard]] },
   loadout: null,
 })
 
 export const SelectEldritchKnightSpellUpToLevel3 = CharacterOptions.selectAbilityOption('fighter/select-eldritch-knight-spell-up-to-level-3', {
   name: 'Eldritch Knight Spell',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Wizard]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3], [Wizard]] },
   loadout: null,
 })
 
 export const SelectEldritchKnightSpellUpToLevel4 = CharacterOptions.selectAbilityOption('fighter/select-eldritch-knight-spell-up-to-level-4', {
   name: 'Eldritch Knight Spell',
-  filter: {
-    tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4], [Wizard]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Rank1, Spells.Rank2, Spells.Rank3, Spells.Rank4], [Wizard]] },
   loadout: null,
 })
 
@@ -718,9 +659,7 @@ export const EldritchKnightSpellcasting = Traits.defineTrait('fighter/eldritch-k
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(IntelligenceModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(IntelligenceModifier.variable), { combinability: SpellcastingAbility })
     ),
     CharacterEffects.modifyCharacteristic(ThirdCasterLevel, Attributes.modifier(Patches.sum(FighterLevel.variable))),
     CharacterEffects.gainTrait(ThirdCasterSlots),
@@ -869,46 +808,10 @@ export const PsiWarrior = Traits.defineTrait('fighter/psi-warrior', {
   effects: [
     CharacterEffects.gainResourcePool(PsiWarriorEnergyDice),
     CharacterEffects.progression(FighterLevel.variable, {
-      5: [
-        CharacterEffects.modifyResourcePool(
-          PsiWarriorEnergyDice,
-          Attributes.modifier(
-            Patches.patch<ResourcePool>({
-              size: Patches.sum(2),
-            })
-          )
-        ),
-      ],
-      9: [
-        CharacterEffects.modifyResourcePool(
-          PsiWarriorEnergyDice,
-          Attributes.modifier(
-            Patches.patch<ResourcePool>({
-              size: Patches.sum(2),
-            })
-          )
-        ),
-      ],
-      13: [
-        CharacterEffects.modifyResourcePool(
-          PsiWarriorEnergyDice,
-          Attributes.modifier(
-            Patches.patch<ResourcePool>({
-              size: Patches.sum(2),
-            })
-          )
-        ),
-      ],
-      17: [
-        CharacterEffects.modifyResourcePool(
-          PsiWarriorEnergyDice,
-          Attributes.modifier(
-            Patches.patch<ResourcePool>({
-              size: Patches.sum(2),
-            })
-          )
-        ),
-      ],
+      5: [CharacterEffects.modifyResourcePool(PsiWarriorEnergyDice, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(2) })))],
+      9: [CharacterEffects.modifyResourcePool(PsiWarriorEnergyDice, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(2) })))],
+      13: [CharacterEffects.modifyResourcePool(PsiWarriorEnergyDice, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(2) })))],
+      17: [CharacterEffects.modifyResourcePool(PsiWarriorEnergyDice, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(2) })))],
     }),
   ],
 })
@@ -917,24 +820,15 @@ export const ProtectiveField = Abilities.defineAbility('fighter/protective-field
   name: 'Protective Field',
   prerequisites: [Traits.traitPrerequisite(PsiWarrior)],
   costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Reactions,
-    },
-    {
-      cost: 1,
-      resource: PsiWarriorEnergyDice,
-    },
+    { cost: 1, resource: ActionEconomy.Reactions },
+    { cost: 1, resource: PsiWarriorEnergyDice },
   ],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
       trigger: {
         event: TriggerEvent.TakesDamage,
-        subject: {
-          targets: [ActionRelation.Origin, ActionRelation.Ally, ActionRelation.Enemy],
-          range: 30,
-        },
+        subject: { targets: [ActionRelation.Origin, ActionRelation.Ally, ActionRelation.Enemy], range: 30 },
         requirement: 'You can see the creature.',
       },
       effects: [
@@ -997,25 +891,11 @@ export const TelekineticMovement = Abilities.defineAbility('fighter/telekinetic-
   resource: {
     size: 1,
     refresh: [
-      {
-        period: GameTimeUnit.ShortRest,
-        amount: RelativeAmount.All,
-      },
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
+      { period: GameTimeUnit.ShortRest, amount: RelativeAmount.All },
+      { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -1033,12 +913,7 @@ export const TelekineticMovement = Abilities.defineAbility('fighter/telekinetic-
       name: 'Restore Telekinetic Movement',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-          resource: PsiWarriorEnergyDice,
-        },
-      ],
+      costs: [{ cost: 1, resource: PsiWarriorEnergyDice }],
     }),
   ],
 })
@@ -1049,25 +924,11 @@ export const PsiPoweredLeap = Abilities.defineAbility('fighter/psi-powered-leap'
   resource: {
     size: 1,
     refresh: [
-      {
-        period: GameTimeUnit.ShortRest,
-        amount: RelativeAmount.All,
-      },
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
+      { period: GameTimeUnit.ShortRest, amount: RelativeAmount.All },
+      { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You gain a Fly Speed equal to twice your Speed until the end of the current turn.',
@@ -1077,12 +938,7 @@ export const PsiPoweredLeap = Abilities.defineAbility('fighter/psi-powered-leap'
       name: 'Restore Psi-Powered Leap',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-          resource: PsiWarriorEnergyDice,
-        },
-      ],
+      costs: [{ cost: 1, resource: PsiWarriorEnergyDice }],
     }),
   ],
 })
@@ -1104,24 +960,8 @@ export const GuardedMind = Abilities.defineAbility('fighter/guarded-mind', {
 export const BulwarkOfForce = Abilities.defineAbility('fighter/bulwark-of-force', {
   name: 'Bulwark of Force',
   prerequisites: [Traits.traitPrerequisite(PsiWarrior), Traits.traitPrerequisite(Level15)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'This ends early if you are Incapacitated.',
@@ -1144,12 +984,7 @@ export const BulwarkOfForce = Abilities.defineAbility('fighter/bulwark-of-force'
       name: 'Restore Bulwark of Force',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-          resource: PsiWarriorEnergyDice,
-        },
-      ],
+      costs: [{ cost: 1, resource: PsiWarriorEnergyDice }],
     }),
   ],
 })
@@ -1157,24 +992,8 @@ export const BulwarkOfForce = Abilities.defineAbility('fighter/bulwark-of-force'
 export const TelekineticMaster = Abilities.defineAbility('fighter/telekinetic-master', {
   name: 'Telekinetic Master',
   prerequisites: [Traits.traitPrerequisite(PsiWarrior), Traits.traitPrerequisite(Level18)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Telekinesis',
@@ -1186,12 +1005,7 @@ export const TelekineticMaster = Abilities.defineAbility('fighter/telekinetic-ma
       name: 'Restore Telekinetic Master',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-          resource: PsiWarriorEnergyDice,
-        },
-      ],
+      costs: [{ cost: 1, resource: PsiWarriorEnergyDice }],
     }),
   ],
 })

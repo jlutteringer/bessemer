@@ -56,14 +56,8 @@ export const WrathOfTheWild = Abilities.defineAbility('ranger/wrath-of-the-wild'
         'You sprout unnatural growths, or your shadow twists around you. The transformation ends early if you have the Incapacitated condition, if you die, or if you end it (no action required).',
       class: ActionClass.Action,
       costs: [
-        {
-          cost: 1,
-          resource: BonusActions,
-        },
-        {
-          cost: 1,
-          resource: Ranger.FavoredEnemy.resource,
-        },
+        { cost: 1, resource: BonusActions },
+        { cost: 1, resource: Ranger.FavoredEnemy.resource },
       ],
       effects: [
         Actions.on(ActionRole.Self, [
@@ -75,10 +69,7 @@ export const WrathOfTheWild = Abilities.defineAbility('ranger/wrath-of-the-wild'
                 event: TriggerEvent.TurnStart,
                 effects: [
                   Actions.select({
-                    area: {
-                      type: AreaShape.Sphere,
-                      radius: 10,
-                    },
+                    area: { type: AreaShape.Sphere, radius: 10 },
                     targets: [ActionRelation.Enemy],
                     count: Maths.Infinity,
                     effects: [
@@ -86,13 +77,7 @@ export const WrathOfTheWild = Abilities.defineAbility('ranger/wrath-of-the-wild'
                         offense: PlayerCharacteristics.SpellSaveDC,
                         defense: WisdomSave,
                         defenderRolls: true,
-                        outcomes: {
-                          success: [
-                            Actions.condition(Frightened, {
-                              duration: Spells.untilStartOfYourNextTurn,
-                            }),
-                          ],
-                        },
+                        outcomes: { success: [Actions.condition(Frightened, { duration: Spells.untilStartOfYourNextTurn })] },
                       }),
                     ],
                   }),
@@ -104,39 +89,20 @@ export const WrathOfTheWild = Abilities.defineAbility('ranger/wrath-of-the-wild'
                 name: 'Prowling Retribution',
                 description: 'You make an **Opportunity Attack** against the creature that dealt the damage.',
                 class: ActionClass.Reaction,
-                costs: [
-                  {
-                    cost: 1,
-                    resource: Reactions,
-                  },
-                ],
+                costs: [{ cost: 1, resource: Reactions }],
                 trigger: {
                   event: TriggerEvent.TakesDamage,
-                  subject: {
-                    targets: [ActionRelation.Origin, ActionRelation.Ally],
-                  },
-                  object: {
-                    targets: [ActionRelation.Ally, ActionRelation.Enemy],
-                    range: 5,
-                  },
+                  subject: { targets: [ActionRelation.Origin, ActionRelation.Ally] },
+                  object: { targets: [ActionRelation.Ally, ActionRelation.Enemy], range: 5 },
                   requirement: 'The creature that dealt the damage is within 5 feet of you, and you can see it.',
                 },
-                effects: [
-                  Actions.on(ActionRole.Object, [
-                    Actions.useAttack({
-                      tags: [Melee],
-                    }),
-                  ]),
-                ],
+                effects: [Actions.on(ActionRole.Object, [Actions.useAttack({ tags: [Melee] })])],
               }),
             ],
           }),
         ]),
         Actions.select({
-          area: {
-            type: AreaShape.Sphere,
-            radius: 10,
-          },
+          area: { type: AreaShape.Sphere, radius: 10 },
           targets: [ActionRelation.Enemy],
           count: Maths.Infinity,
           effects: [
@@ -144,13 +110,7 @@ export const WrathOfTheWild = Abilities.defineAbility('ranger/wrath-of-the-wild'
               offense: PlayerCharacteristics.SpellSaveDC,
               defense: WisdomSave,
               defenderRolls: true,
-              outcomes: {
-                success: [
-                  Actions.condition(Frightened, {
-                    duration: Spells.untilStartOfYourNextTurn,
-                  }),
-                ],
-              },
+              outcomes: { success: [Actions.condition(Frightened, { duration: Spells.untilStartOfYourNextTurn })] },
             }),
           ],
         }),
@@ -200,14 +160,8 @@ export const RotAndViolence = Traits.defineTrait('ranger/rot-and-violence', {
                 'You sprout unnatural growths, or your shadow twists around you. The transformation ends early if you have the Incapacitated condition, if you die, or if you end it (no action required).',
               class: ActionClass.Action,
               costs: [
-                {
-                  cost: 1,
-                  resource: BonusActions,
-                },
-                {
-                  cost: 1,
-                  resource: Ranger.FavoredEnemy.resource,
-                },
+                { cost: 1, resource: BonusActions },
+                { cost: 1, resource: Ranger.FavoredEnemy.resource },
               ],
               effects: [
                 Actions.on(ActionRole.Self, [
@@ -224,10 +178,7 @@ export const RotAndViolence = Traits.defineTrait('ranger/rot-and-violence', {
                         event: TriggerEvent.TurnStart,
                         effects: [
                           Actions.select({
-                            area: {
-                              type: AreaShape.Sphere,
-                              radius: 10,
-                            },
+                            area: { type: AreaShape.Sphere, radius: 10 },
                             targets: [ActionRelation.Enemy],
                             count: Maths.Infinity,
                             effects: [
@@ -237,9 +188,7 @@ export const RotAndViolence = Traits.defineTrait('ranger/rot-and-violence', {
                                 defenderRolls: true,
                                 outcomes: {
                                   success: [
-                                    Actions.condition(Frightened, {
-                                      duration: Spells.untilStartOfYourNextTurn,
-                                    }),
+                                    Actions.condition(Frightened, { duration: Spells.untilStartOfYourNextTurn }),
                                     Actions.condition('Menacing Aura', {
                                       duration: Spells.untilStartOfYourNextTurn,
                                       effects: [CharacterEffects.descriptive("It can't regain Hit Points or take Reactions.")],
@@ -257,39 +206,20 @@ export const RotAndViolence = Traits.defineTrait('ranger/rot-and-violence', {
                         name: 'Prowling Retribution',
                         description: 'You make an **Opportunity Attack** against the creature that dealt the damage.',
                         class: ActionClass.Reaction,
-                        costs: [
-                          {
-                            cost: 1,
-                            resource: Reactions,
-                          },
-                        ],
+                        costs: [{ cost: 1, resource: Reactions }],
                         trigger: {
                           event: TriggerEvent.TakesDamage,
-                          subject: {
-                            targets: [ActionRelation.Origin, ActionRelation.Ally],
-                          },
-                          object: {
-                            targets: [ActionRelation.Ally, ActionRelation.Enemy],
-                            range: 5,
-                          },
+                          subject: { targets: [ActionRelation.Origin, ActionRelation.Ally] },
+                          object: { targets: [ActionRelation.Ally, ActionRelation.Enemy], range: 5 },
                           requirement: 'The creature that dealt the damage is within 5 feet of you, and you can see it.',
                         },
-                        effects: [
-                          Actions.on(ActionRole.Object, [
-                            Actions.useAttack({
-                              tags: [Melee],
-                            }),
-                          ]),
-                        ],
+                        effects: [Actions.on(ActionRole.Object, [Actions.useAttack({ tags: [Melee] })])],
                       }),
                     ],
                   }),
                 ]),
                 Actions.select({
-                  area: {
-                    type: AreaShape.Sphere,
-                    radius: 10,
-                  },
+                  area: { type: AreaShape.Sphere, radius: 10 },
                   targets: [ActionRelation.Enemy],
                   count: Maths.Infinity,
                   effects: [
@@ -299,9 +229,7 @@ export const RotAndViolence = Traits.defineTrait('ranger/rot-and-violence', {
                       defenderRolls: true,
                       outcomes: {
                         success: [
-                          Actions.condition(Frightened, {
-                            duration: Spells.untilStartOfYourNextTurn,
-                          }),
+                          Actions.condition(Frightened, { duration: Spells.untilStartOfYourNextTurn }),
                           Actions.condition('Menacing Aura', {
                             duration: Spells.untilStartOfYourNextTurn,
                             effects: [CharacterEffects.descriptive("It can't regain Hit Points or take Reactions.")],
@@ -338,15 +266,7 @@ export const AncientMight = Abilities.defineAbility('ranger/ancient-might', {
   name: 'Ancient Might',
   prerequisites: [Traits.traitPrerequisite(HollowWarden), Traits.traitPrerequisite(Ranger.Level15)],
   effects: [CharacterEffects.descriptive('**Timeless:** you have **Immunity** to the [Exhaustion](condition-tag:exhaustion) condition.')],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   triggers: [
     Actions.trigger({
       event: TriggerEvent.HitsWithAttack,
@@ -359,11 +279,7 @@ export const AncientMight = Abilities.defineAbility('ranger/ancient-might', {
       name: 'Persistent Wrath',
       description: 'You can restore your use of this by expending a level 4+ spell slot (no action required).',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1 }],
       trigger: {
         event: TriggerEvent.TakesDamage,
         requirement: "You are transformed by Wrath of the Wild, and the damage reduces you to 0 Hit Points and doesn't kill you outright.",
@@ -1075,34 +991,16 @@ export const WailsFromTheGrave = Abilities.defineAbility('rogue/wails-from-the-g
   universal: false,
   resource: {
     size: NumericExpressions.max([1, DexterityModifier.variable]),
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
+    refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
   actions: [
     Actions.action({
       name: 'Wails from the Grave',
       description: 'The second creature must be one you can see.',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-        },
-      ],
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        requirement: 'You deal Sneak Attack damage on your turn.',
-      },
-      effects: [
-        Actions.select({
-          from: ActionRole.Object,
-          range: 30,
-          effects: [Actions.damage(WailsDice, Necrotic)],
-        }),
-      ],
+      costs: [{ cost: 1 }],
+      trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You deal Sneak Attack damage on your turn.' },
+      effects: [Actions.select({ from: ActionRole.Object, range: 30, effects: [Actions.damage(WailsDice, Necrotic)] })],
     }),
   ],
 })
@@ -1122,66 +1020,25 @@ export const TokensOfTheDeparted = Traits.defineTrait('rogue/tokens-of-the-depar
               name: 'Wails from the Grave',
               description: 'The second creature must be one you can see.',
               class: ActionClass.Free,
-              costs: [
-                {
-                  cost: 1,
-                  resource: WailsFromTheGrave.resource,
-                },
-              ],
-              trigger: {
-                event: TriggerEvent.HitsWithAttack,
-                requirement: 'You deal Sneak Attack damage on your turn.',
-              },
-              effects: [
-                Actions.select({
-                  from: ActionRole.Object,
-                  range: 30,
-                  effects: [Actions.damage(WailsDice, Necrotic)],
-                }),
-              ],
+              costs: [{ cost: 1, resource: WailsFromTheGrave.resource }],
+              trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You deal Sneak Attack damage on your turn.' },
+              effects: [Actions.select({ from: ActionRole.Object, range: 30, effects: [Actions.damage(WailsDice, Necrotic)] })],
             }),
             Actions.action({
               name: "Death's Knell",
               description: 'The second creature must be one you can see.',
               class: ActionClass.Free,
               costs: [soulTrinket],
-              trigger: {
-                event: TriggerEvent.HitsWithAttack,
-                requirement: 'You deal Sneak Attack damage on your turn.',
-              },
-              effects: [
-                Actions.select({
-                  from: ActionRole.Object,
-                  range: 30,
-                  effects: [Actions.damage(WailsDice, Necrotic)],
-                }),
-              ],
+              trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You deal Sneak Attack damage on your turn.' },
+              effects: [Actions.select({ from: ActionRole.Object, range: 30, effects: [Actions.damage(WailsDice, Necrotic)] })],
             }),
           ]),
         })
       )
     ),
     CharacterEffects.progression(RogueLevel.variable, {
-      13: [
-        CharacterEffects.modifyResourcePool(
-          SoulTrinkets,
-          Attributes.modifier(
-            Patches.patch<ResourcePool>({
-              size: Patches.sum(1),
-            })
-          )
-        ),
-      ],
-      17: [
-        CharacterEffects.modifyResourcePool(
-          SoulTrinkets,
-          Attributes.modifier(
-            Patches.patch<ResourcePool>({
-              size: Patches.sum(1),
-            })
-          )
-        ),
-      ],
+      13: [CharacterEffects.modifyResourcePool(SoulTrinkets, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) })))],
+      17: [CharacterEffects.modifyResourcePool(SoulTrinkets, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) })))],
     }),
   ],
 })
@@ -1199,23 +1056,11 @@ export const DeathsFriend = Traits.defineTrait('rogue/deaths-friend', {
               name: 'Wails from the Grave',
               description: 'The second creature must be one you can see. You can deal the damage to both creatures.',
               class: ActionClass.Free,
-              costs: [
-                {
-                  cost: 1,
-                  resource: WailsFromTheGrave.resource,
-                },
-              ],
-              trigger: {
-                event: TriggerEvent.HitsWithAttack,
-                requirement: 'You deal Sneak Attack damage on your turn.',
-              },
+              costs: [{ cost: 1, resource: WailsFromTheGrave.resource }],
+              trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You deal Sneak Attack damage on your turn.' },
               effects: [
                 Actions.on(ActionRole.Object, [Actions.damage(WailsDice, Necrotic)]),
-                Actions.select({
-                  from: ActionRole.Object,
-                  range: 30,
-                  effects: [Actions.damage(WailsDice, Necrotic)],
-                }),
+                Actions.select({ from: ActionRole.Object, range: 30, effects: [Actions.damage(WailsDice, Necrotic)] }),
               ],
             }),
             Actions.action({
@@ -1223,17 +1068,10 @@ export const DeathsFriend = Traits.defineTrait('rogue/deaths-friend', {
               description: 'The second creature must be one you can see. You can deal the damage to both creatures.',
               class: ActionClass.Free,
               costs: [soulTrinket],
-              trigger: {
-                event: TriggerEvent.HitsWithAttack,
-                requirement: 'You deal Sneak Attack damage on your turn.',
-              },
+              trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You deal Sneak Attack damage on your turn.' },
               effects: [
                 Actions.on(ActionRole.Object, [Actions.damage(WailsDice, Necrotic)]),
-                Actions.select({
-                  from: ActionRole.Object,
-                  range: 30,
-                  effects: [Actions.damage(WailsDice, Necrotic)],
-                }),
+                Actions.select({ from: ActionRole.Object, range: 30, effects: [Actions.damage(WailsDice, Necrotic)] }),
               ],
             }),
           ]),
@@ -1272,24 +1110,13 @@ export const UseSoulTrinkets = Abilities.defineAbility('rogue/soul-trinkets', {
       description:
         'You destroy the trinket and immediately cast **Augury**, without spell components and with Constitution as the spellcasting modifier.\n\nIf you know the creature the trinket is associated with, you can instead ask its spirit one question. The spirit appears to you and answers as concisely as possible in a language it knew in life.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-        soulTrinket,
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }, soulTrinket],
     }),
     Actions.action({
       name: 'Gain a Soul Trinket',
       description: 'You claim a sliver of its departing spirit. The new trinket appears on your person.',
       class: ActionClass.Reaction,
-      costs: [
-        {
-          cost: 1,
-          resource: Reactions,
-        },
-      ],
+      costs: [{ cost: 1, resource: Reactions }],
       requirement: 'A creature you can see within 30 feet of you dies.',
       effects: [Actions.on(ActionRole.Self, [Actions.gainResource(SoulTrinkets, 1)])],
     }),
@@ -1302,25 +1129,11 @@ export const VoiceOfDeath = Abilities.defineAbility('rogue/voice-of-death', {
   resource: {
     size: 1,
     refresh: [
-      {
-        period: GameTimeUnit.ShortRest,
-        amount: RelativeAmount.All,
-      },
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
+      { period: GameTimeUnit.ShortRest, amount: RelativeAmount.All },
+      { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Speak with Dead',
@@ -1334,24 +1147,8 @@ export const VoiceOfDeath = Abilities.defineAbility('rogue/voice-of-death', {
 export const GhostWalk = Abilities.defineAbility('rogue/ghost-walk', {
   name: 'Ghost Walk',
   prerequisites: [Traits.traitPrerequisite(Phantom), Traits.traitPrerequisite(Rogue.Level13)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You can end the form early (no action required).',

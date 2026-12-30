@@ -98,12 +98,7 @@ export const AlustrielsMooncloak = Abilities.defineAbility('spell/alustriels-moo
       name: "Alustriel's Mooncloak",
       description: '**Components:** V, S, M (a moonstone worth 50+ GP)\n\nMoonlight fills a 20-foot Emanation originating from you with Dim Light.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Mooncloak', {
@@ -162,15 +157,8 @@ export const Backlash = Abilities.defineAbility('spell/backlash', {
       description:
         '**Range:** 60 feet · **Components:** V · **Duration:** Instantaneous\n\nThe save is optional, and only for a creature within range that dealt the damage.\n\n**Higher-Level Slot:** the damage reduction and the Force damage both increase by 1d6 per slot level above 4.',
       class: ActionClass.Reaction,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Reactions,
-        },
-      ],
-      trigger: {
-        event: TriggerEvent.TakesDamage,
-      },
+      costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+      trigger: { event: TriggerEvent.TakesDamage },
       effects: [
         Actions.modify(
           ModifyTarget.Damage,
@@ -202,9 +190,7 @@ const riftAttacks = Actions.select({
     Actions.test({
       offense: PlayerCharacteristics.SpellAttack,
       defense: PlayerCharacteristics.ArmorClass,
-      outcomes: {
-        success: [Actions.damage(RandomExpressions.dice(10, 6), Force)],
-      },
+      outcomes: { success: [Actions.damage(RandomExpressions.dice(10, 6), Force)] },
     }),
   ],
 })
@@ -219,12 +205,7 @@ export const BladeOfDisaster = Abilities.defineAbility('spell/blade-of-disaster'
       description:
         '**Components:** V, S\n\nYou create a blade-shaped planar rift, 3 feet long, that can harmlessly pass through any barrier, including a Wall of Force. You make up to two melee spell attacks with it, at the same target or different ones, and each is a Critical Hit on a roll of 18 or higher on the d20.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
       effects: [
         Actions.conjure({
           range: 60,
@@ -258,12 +239,7 @@ export const CacophonicShield = Abilities.defineAbility('spell/cacophonic-shield
       description:
         '**Components:** V, S\n\nReverberations fill a 10-foot Emanation around you. When you cast the spell, you can designate creatures that are unaffected by it.\n\n**Higher-Level Slot:** +1d6 damage per slot level above 3.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Cacophonic Shield', {
@@ -277,9 +253,7 @@ export const CacophonicShield = Abilities.defineAbility('spell/cacophonic-shield
             triggers: [
               Actions.trigger({
                 event: TriggerEvent.TurnEnd,
-                subject: {
-                  range: 10,
-                },
+                subject: { range: 10 },
                 effects: [
                   Actions.on(ActionRole.Subject, [
                     Actions.test({
@@ -289,9 +263,7 @@ export const CacophonicShield = Abilities.defineAbility('spell/cacophonic-shield
                       outcomes: {
                         success: [
                           Actions.damage(RandomExpressions.dice(3, 6), Thunder),
-                          Actions.condition(Deafened, {
-                            duration: untilStartOfYourNextTurn,
-                          }),
+                          Actions.condition(Deafened, { duration: untilStartOfYourNextTurn }),
                         ],
                         failure: [Actions.damage(Actions.half(TestDamage))],
                       },
@@ -356,12 +328,7 @@ export const ConjureConstructs = Abilities.defineAbility('spell/conjure-construc
       description:
         '**Components:** V, S, M (a brass cog)\n\nIntangible spirits appear as a Medium group of modrons or other Constructs in an unoccupied space you can see. You must be able to see the target of their effects.\n\n**Higher-Level Slot:** +1d6 damage and +1d6 Temporary Hit Points per slot level above 3.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.conjure({
           range: 60,
@@ -399,12 +366,7 @@ export const DeathArmor = Abilities.defineAbility('spell/death-armor', {
       name: 'Death Armor',
       description: '**Range:** Touch · **Components:** V, S, M (an onyx worth 50+ GP, which the spell consumes)',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -419,9 +381,7 @@ export const DeathArmor = Abilities.defineAbility('spell/death-armor', {
               triggers: [
                 Actions.trigger({
                   event: TriggerEvent.HitByAttack,
-                  source: {
-                    tags: [Melee],
-                  },
+                  source: { tags: [Melee] },
                   requirement: 'The attacker is within 5 feet.',
                   effects: [Actions.on(ActionRole.Object, [Actions.damage(RandomExpressions.dice(2, 4), Necrotic)])],
                 }),
@@ -444,12 +404,7 @@ export const DeryansHelpfulHomunculi = Abilities.defineAbility('spell/deryans-he
       description:
         "**Range:** Self · **Components:** V, S, M (powdered gemstones worth 100+ GP, which the spell consumes, and one set of Artisan's Tools with which you have proficiency) · **Duration:** 8 hours\n\nYou summon a group of helpful spirits that appear as homunculi or another Construct of your choice. They are intangible and invulnerable, and count as proficient in Arcana and with the Artisan's Tools you used to cast the spell.\n\nIf you are crafting an item, they function as a single assistant, halving the crafting time.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [],
     }),
   ],
@@ -465,12 +420,7 @@ export const Dirge = Abilities.defineAbility('spell/dirge', {
       description:
         '**Components:** V\n\nDeathly power fills a 60-foot Emanation around you. When you cast the spell, you can designate creatures that are unaffected by it.\n\n**Casting as a [Circle Spell](ability:circle-magic):** this takes at least two secondary casters, and the spell fails unless each expends a level 4+ spell slot. The duration becomes Concentration, up to 10 minutes. A creature that fails the save also gains 1 Exhaustion level. While it has any Exhaustion levels, finishing a Long Rest neither restores its lost Hit Points nor reduces its Exhaustion level.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Dirge', {
@@ -485,9 +435,7 @@ export const Dirge = Abilities.defineAbility('spell/dirge', {
             triggers: [
               Actions.trigger({
                 event: TriggerEvent.TurnEnd,
-                subject: {
-                  range: 60,
-                },
+                subject: { range: 60 },
                 effects: [
                   Actions.on(ActionRole.Subject, [
                     Actions.test({
@@ -518,10 +466,7 @@ const doomtideSave = Actions.test({
     success: [
       Actions.damage(RandomExpressions.dice(5, 6), Psychic),
       Actions.condition('Doomtide', {
-        duration: ActionDurations.rounds(1, {
-          boundary: TurnBoundary.TurnEnd,
-          of: ActionRole.Bearer,
-        }),
+        duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnEnd, of: ActionRole.Bearer }),
         effects: [CharacterEffects.descriptive('It subtracts 1d6 from its saving throws.')],
       }),
     ],
@@ -539,20 +484,12 @@ export const Doomtide = Abilities.defineAbility('spell/doomtide', {
       description:
         "**Components:** V, S, M (soot and a dried eel)\n\nThe inky fog is magical Darkness, and it moves 10 feet away from you at the start of each of your turns. Strong wind, such as from Gust of Wind, disperses it and ends the spell.\n\nThe ongoing save is made when the fog moves into a creature's space, or when a creature enters the fog or ends its turn there. A creature makes the save only once per turn.\n\n**Casting as a [Circle Spell](ability:circle-magic):** this takes at least five secondary casters, and the spell fails unless each expends a level 3+ spell slot. You must also provide a string of three black pearls from Pandemonium, which the spell consumes. The range becomes 1 mile, and the spell lasts until dispelled, without Concentration. It ends early if any of its casters contributes to another casting of Doomtide as a Circle spell.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.zone({
           name: 'the fog',
           range: 120,
-          area: {
-            type: AreaShape.Sphere,
-            radius: 20,
-          },
+          area: { type: AreaShape.Sphere, radius: 20 },
           duration: [Concentration, ActionDurations.minutes(1)],
           immediateEffects: [doomtideSave],
           ongoingEffects: [doomtideSave],
@@ -572,12 +509,7 @@ export const ElminstersEffulgentSpheres = Abilities.defineAbility('spell/elminst
       description:
         '**Components:** V, S, M (an opal worth 1,000+ GP)\n\nSix chromatic spheres orbit you, each represented by a stack. The spell ends early if you have none left.\n\n**Higher-Level Slot:** one more sphere per slot level above 6.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Effulgent Spheres', {
@@ -588,10 +520,7 @@ export const ElminstersEffulgentSpheres = Abilities.defineAbility('spell/elminst
                 name: 'Absorb Energy',
                 class: ActionClass.Reaction,
                 costs: reactionCost,
-                trigger: {
-                  event: TriggerEvent.TakesDamage,
-                  damageTypes: [Acid, Cold, Fire, Lightning, Thunder],
-                },
+                trigger: { event: TriggerEvent.TakesDamage, damageTypes: [Acid, Cold, Fire, Lightning, Thunder] },
                 effects: [
                   Actions.condition('Absorb Energy', {
                     duration: untilStartOfYourNextTurn,
@@ -613,9 +542,7 @@ export const ElminstersEffulgentSpheres = Abilities.defineAbility('spell/elminst
                       Actions.test({
                         offense: PlayerCharacteristics.SpellAttack,
                         defense: PlayerCharacteristics.ArmorClass,
-                        outcomes: {
-                          success: [Actions.damage(RandomExpressions.dice(3, 6), elementalChoice)],
-                        },
+                        outcomes: { success: [Actions.damage(RandomExpressions.dice(3, 6), elementalChoice)] },
                       }),
                     ],
                   }),
@@ -639,12 +566,7 @@ export const ElminstersElusion = Abilities.defineAbility('spell/elminsters-elusi
       name: "Elminster's Elusion",
       description: '**Components:** V, S',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition("Elminster's Elusion", {
@@ -690,12 +612,7 @@ export const HolyStarOfMystra = Abilities.defineAbility('spell/holy-star-of-myst
       description:
         '**Components:** V, S\n\nA glowing mote hovers above you, shedding Bright Light in a 5-foot radius and Dim Light for another 5 feet. The bolt it unleashes is a ranged spell attack.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Holy Star', {
@@ -740,19 +657,10 @@ export const LaeralsSilverLance = Abilities.defineAbility('spell/laerals-silver-
       description:
         '**Components:** V, S, M (a silver pin worth 250+ GP) · **Duration:** Instantaneous\n\nThe energy forms a Line 120 feet long and 5 feet wide, and affects only creatures of your choice.\n\n**Higher-Level Slot:** +1d10 damage per slot level above 3.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Line,
-            length: 120,
-            width: 5,
-          },
+          area: { type: AreaShape.Line, length: 120, width: 5 },
           targets: [ActionRelation.Enemy],
           effects: [
             Actions.test({
@@ -780,12 +688,7 @@ export const SimbulsSynostodweomer = Abilities.defineAbility('spell/simbuls-syno
       name: "Simbul's Synostodweomer",
       description: '**Range:** Touch · **Components:** V, S',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -807,10 +710,7 @@ export const SimbulsSynostodweomer = Abilities.defineAbility('spell/simbuls-syno
 })
 
 const elementalPulse = Actions.select({
-  area: {
-    type: AreaShape.Sphere,
-    radius: 15,
-  },
+  area: { type: AreaShape.Sphere, radius: 15 },
   targets: [ActionRelation.Enemy],
   effects: [
     Actions.test({
@@ -835,12 +735,7 @@ export const SongalsElementalSuffusion = Abilities.defineAbility('spell/songals-
       description:
         '**Components:** V, S, M (a pearl worth 100+ GP)\n\nWhen you cast the spell, choose Acid, Cold, Fire, Lightning, or Thunder for your Resistance. The pulse is an Emanation and affects only creatures of your choice.\n\n**Casting as a [Circle Spell](ability:circle-magic):** the spell fails unless each secondary caster expends a level 2+ spell slot. The casting time becomes 1 minute, and the duration becomes Concentration, up to 10 minutes. For each secondary caster, you can choose one additional creature, up to nine, which also gains the benefits of the spell for its duration.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Elemental Suffusion', {
@@ -849,12 +744,7 @@ export const SongalsElementalSuffusion = Abilities.defineAbility('spell/songals-
               CharacterEffects.descriptive('You have Resistance to the chosen damage type.'),
               CharacterEffects.descriptive('You have a Fly Speed of 30 feet and can hover.'),
             ],
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.TurnStart,
-                effects: [elementalPulse],
-              }),
-            ],
+            triggers: [Actions.trigger({ event: TriggerEvent.TurnStart, effects: [elementalPulse] })],
           }),
         ]),
         elementalPulse,
@@ -873,12 +763,7 @@ export const SpellfireFlare = Abilities.defineAbility('spell/spellfire-flare', {
       description:
         '**Components:** V, S · **Duration:** Instantaneous\n\nThis is a ranged spell attack. The target gains no benefit from Half Cover or Three-Quarters Cover against it.\n\n**Higher-Level Slot:** one more blast per slot level above 1, each at the same target or a different one, with a separate attack roll.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,
@@ -887,9 +772,7 @@ export const SpellfireFlare = Abilities.defineAbility('spell/spellfire-flare', {
             Actions.test({
               offense: PlayerCharacteristics.SpellAttack,
               defense: PlayerCharacteristics.ArmorClass,
-              outcomes: {
-                success: [Actions.damage(RandomExpressions.dice(2, 10), Radiant)],
-              },
+              outcomes: { success: [Actions.damage(RandomExpressions.dice(2, 10), Radiant)] },
             }),
           ],
         }),
@@ -918,21 +801,12 @@ export const SpellfireStorm = Abilities.defineAbility('spell/spellfire-storm', {
       description:
         "**Components:** V, S\n\nThe pillar is a Cylinder with a 20-foot radius and a height of 20 feet, filled with Bright Light. When you cast the spell, you can designate creatures that are unaffected by it.\n\nThe ongoing save is made when a creature enters the Cylinder for the first time on a turn or ends its turn there. A creature makes the save only once per turn.\n\nWhenever a creature in the Cylinder casts a spell, it makes a Constitution saving throw. On a failed save, the spell dissipates with no effect and the action, Bonus Action, or Reaction used to cast it is wasted, but any spell slot isn't expended.\n\n**Casting as a [Circle Spell](ability:circle-magic):** the spell fails unless each secondary caster expends a level 3+ spell slot. You must also provide a blue star sapphire worth 25,000+ GP, which the spell consumes. The range becomes 1 mile, and the spell no longer requires Concentration. It ends early if any of its casters contributes to another casting of Spellfire Storm as a Circle spell. The number of secondary casters sets the Cylinder's radius and height, and the duration:\n\n- **1–3:** 40 feet each, 1 hour\n- **4–6:** 60 feet each, 8 hours\n- **7 or more:** 100 feet each, 24 hours\n\n**Higher-Level Slot:** +1d10 damage per slot level above 4.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.zone({
           name: 'the pillar',
           range: 60,
-          area: {
-            type: AreaShape.Cylinder,
-            radius: 20,
-            height: 20,
-          },
+          area: { type: AreaShape.Cylinder, radius: 20, height: 20 },
           duration: [Concentration, ActionDurations.minutes(1)],
           immediateEffects: [spellfireStormSave],
           ongoingEffects: [spellfireStormSave],
@@ -952,12 +826,7 @@ export const SylunesViper = Abilities.defineAbility('spell/sylunes-viper', {
       description:
         '**Components:** V, S, M (a snake fang)\n\nA spectral snake encircles your body. The spell ends early if you have no Temporary Hit Points left.\n\n**Higher-Level Slot:** +5 Temporary Hit Points and +1d6 Venomous Bite damage per slot level above 3.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.gainResource(TemporaryHitPointResourcePool, 15),
@@ -980,12 +849,8 @@ export const SylunesViper = Abilities.defineAbility('spell/sylunes-viper', {
                         outcomes: {
                           success: [
                             Actions.damage(RandomExpressions.dice(1, 6), Force),
-                            Actions.condition(Poisoned, {
-                              duration: untilStartOfYourNextTurn,
-                            }),
-                            Actions.condition(Incapacitated, {
-                              duration: ActionDurations.while(Poisoned),
-                            }),
+                            Actions.condition(Poisoned, { duration: untilStartOfYourNextTurn }),
+                            Actions.condition(Incapacitated, { duration: ActionDurations.while(Poisoned) }),
                           ],
                         },
                       }),
@@ -1011,12 +876,7 @@ export const Wardaway = Abilities.defineAbility('spell/wardaway', {
       description:
         '**Components:** V, S, M (a miniature clay hand) · **Duration:** Instantaneous\n\nConstructs and Undead automatically succeed on the save.\n\n**Higher-Level Slot:** +2d4 damage per slot level above 1.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,

@@ -74,9 +74,7 @@ export const PaladinSpellcasting = Traits.defineTrait('paladin/spellcasting', {
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(CharismaModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(CharismaModifier.variable), { combinability: SpellcastingAbility })
     ),
     CharacterEffects.modifyCharacteristic(HalfCasterLevel, Attributes.modifier(Patches.sum(PaladinLevel.variable))),
     CharacterEffects.gainTrait(HalfCasterSlots),
@@ -101,12 +99,7 @@ export const LayOnHandsPool = ResourcePools.defineResourcePool('paladin/lay-on-h
   name: 'Lay On Hands',
   description: 'Hit Points you can restore with your blessed touch.',
   size: NumericExpressions.multiply([5, PaladinLevel.variable]),
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const CoreTraits = Traits.defineTrait('paladin/core-traits', {
@@ -158,12 +151,7 @@ export const Level1 = Traits.defineTrait('paladin/level-1', {
     CharacterEffects.gainTrait(PaladinSpellcasting),
     CharacterEffects.gainTrait(WeaponMastery),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Paladin, Spells.Rank1] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      count: 2,
-      filter: {
-        tags: [Spells.Spell, Paladin],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { count: 2, filter: { tags: [Spells.Spell, Paladin] } }),
   ],
 })
 
@@ -174,12 +162,7 @@ export const LayOnHands = Abilities.defineAbility('paladin/lay-on-hands', {
     Actions.action({
       name: 'Healing Touch',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -192,32 +175,15 @@ export const LayOnHands = Abilities.defineAbility('paladin/lay-on-hands', {
       name: 'Remove Poison',
       description: "You do this as part of the same Bonus Action, instead of or in addition to healing. These points don't also restore Hit Points.",
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 5,
-          resource: LayOnHandsPool,
-        },
-      ],
-      effects: [
-        Actions.select({
-          range: TouchRange,
-          targets: Spells.AnyCreature,
-          effects: [
-            Actions.end({
-              filter: [Poisoned],
-            }),
-          ],
-        }),
-      ],
+      costs: [{ cost: 5, resource: LayOnHandsPool }],
+      effects: [Actions.select({ range: TouchRange, targets: Spells.AnyCreature, effects: [Actions.end({ filter: [Poisoned] })] })],
     }),
   ],
 })
 
 export const SelectBlessedWarriorCantrip = CharacterOptions.selectAbilityOption('paladin/select-blessed-warrior-cantrip', {
   name: 'Blessed Warrior Cantrip',
-  filter: {
-    tags: [Spells.Spell, [Spells.Cantrip], [Cleric]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Cantrip], [Cleric]] },
   loadout: null,
 })
 
@@ -243,11 +209,7 @@ export const Level2 = Traits.defineTrait('paladin/level-2', {
     CharacterEffects.gainTrait(FightingStyleFeature),
     CharacterEffects.gainCharacterOption(SelectPaladinFightingStyle),
     CharacterEffects.gainAbility(Spells.DivineSmite),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Paladin],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Paladin] } }),
   ],
 })
 
@@ -255,24 +217,8 @@ export const PaladinsSmite = Abilities.defineAbility('paladin/paladins-smite', {
   name: "Paladin's Smite",
   description: 'You always have **Divine Smite** prepared.',
   prerequisites: [Traits.traitPrerequisite(Level2)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Divine Smite',
@@ -309,11 +255,7 @@ export const Level3 = Traits.defineTrait('paladin/level-3', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainTrait(ChannelDivinity),
     CharacterEffects.gainCharacterOption(SelectPaladinSubclass),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Paladin],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Paladin] } }),
   ],
 })
 
@@ -350,11 +292,7 @@ export const Level4 = Traits.defineTrait('paladin/level-4', {
     CharacterEffects.modifyCharacteristic(PaladinLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainCharacterOption(SelectFeat),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Paladin],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Paladin] } }),
   ],
 })
 
@@ -367,11 +305,7 @@ export const Level5 = Traits.defineTrait('paladin/level-5', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainAbility(Spells.FindSteed),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Paladin, Spells.Rank2] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Paladin],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Paladin] } }),
   ],
 })
 
@@ -385,24 +319,8 @@ export const FaithfulSteed = Abilities.defineAbility('paladin/faithful-steed', {
   name: 'Faithful Steed',
   description: 'You always have **Find Steed** prepared.',
   prerequisites: [Traits.traitPrerequisite(Level5)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Find Steed',
@@ -456,11 +374,7 @@ export const Level7 = Traits.defineTrait('paladin/level-7', {
   effects: [
     CharacterEffects.modifyCharacteristic(PaladinLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Paladin],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Paladin] } }),
   ],
 })
 
@@ -483,12 +397,7 @@ export const Level9 = Traits.defineTrait('paladin/level-9', {
     CharacterEffects.modifyCharacteristic(PaladinLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Paladin, Spells.Rank3] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      count: 2,
-      filter: {
-        tags: [Spells.Spell, Paladin],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { count: 2, filter: { tags: [Spells.Spell, Paladin] } }),
   ],
 })
 
@@ -497,13 +406,7 @@ const untilDamaged = [ActionDurations.minutes(1), ActionDurations.endsOn({ event
 export const AbjureFoes = Abilities.defineAbility('paladin/abjure-foes', {
   name: 'Abjure Foes',
   prerequisites: [Traits.traitPrerequisite(Level9)],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    channelDivinity,
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, channelDivinity],
   actions: [
     Actions.action({
       description: 'You present your Holy Symbol or weapon and overwhelm foes you can see with awe.',
@@ -564,19 +467,8 @@ export const Level11 = Traits.defineTrait('paladin/level-11', {
   effects: [
     CharacterEffects.modifyCharacteristic(PaladinLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
-    CharacterEffects.modifyResourcePool(
-      ChannelDivinityPool,
-      Attributes.modifier(
-        Patches.patch<ResourcePool>({
-          size: Patches.sum(1),
-        })
-      )
-    ),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Paladin],
-      },
-    }),
+    CharacterEffects.modifyResourcePool(ChannelDivinityPool, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Paladin] } }),
   ],
 })
 
@@ -611,11 +503,7 @@ export const Level13 = Traits.defineTrait('paladin/level-13', {
     CharacterEffects.modifyCharacteristic(PaladinLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Paladin, Spells.Rank4] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Paladin],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Paladin] } }),
   ],
 })
 
@@ -633,22 +521,12 @@ export const RestoringTouch = Traits.defineTrait('paladin/restoring-touch', {
               description:
                 "You do this as part of the same Bonus Action, on the same creature, any number of times. These points don't also restore Hit Points.",
               class: ActionClass.Free,
-              costs: [
-                {
-                  cost: 5,
-                  resource: LayOnHandsPool,
-                },
-              ],
+              costs: [{ cost: 5, resource: LayOnHandsPool }],
               effects: [
                 Actions.select({
                   range: TouchRange,
                   targets: Spells.AnyCreature,
-                  effects: [
-                    Actions.end({
-                      filter: [Blinded, Charmed, Deafened, Frightened, Paralyzed, Stunned],
-                      count: 1,
-                    }),
-                  ],
+                  effects: [Actions.end({ filter: [Blinded, Charmed, Deafened, Frightened, Paralyzed, Stunned], count: 1 })],
                 }),
               ],
             }),
@@ -677,11 +555,7 @@ export const Level15 = Traits.defineTrait('paladin/level-15', {
   effects: [
     CharacterEffects.modifyCharacteristic(PaladinLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Paladin],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Paladin] } }),
   ],
 })
 
@@ -704,12 +578,7 @@ export const Level17 = Traits.defineTrait('paladin/level-17', {
     CharacterEffects.modifyCharacteristic(PaladinLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Paladin, Spells.Rank5] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      count: 2,
-      filter: {
-        tags: [Spells.Spell, Paladin],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { count: 2, filter: { tags: [Spells.Spell, Paladin] } }),
   ],
 })
 
@@ -754,11 +623,7 @@ export const Level19 = Traits.defineTrait('paladin/level-19', {
     CharacterEffects.modifyCharacteristic(PaladinLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainCharacterOption(SelectEpicBoon),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Paladin],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Paladin] } }),
   ],
 })
 
@@ -848,24 +713,8 @@ export const SmiteOfProtection = Abilities.defineAbility('paladin/smite-of-prote
 export const HolyNimbus = Abilities.defineAbility('paladin/holy-nimbus', {
   name: 'Holy Nimbus',
   prerequisites: [Traits.traitPrerequisite(OathOfDevotion), Traits.traitPrerequisite(Level20)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -882,9 +731,7 @@ export const HolyNimbus = Abilities.defineAbility('paladin/holy-nimbus', {
             triggers: [
               Actions.trigger({
                 event: TriggerEvent.TurnStart,
-                subject: {
-                  targets: [ActionRelation.Enemy],
-                },
+                subject: { targets: [ActionRelation.Enemy] },
                 requirement: 'The enemy is in your Aura of Protection.',
                 effects: [
                   Actions.on(ActionRole.Subject, [
@@ -986,31 +833,15 @@ export const GloriousDefense = Abilities.defineAbility('paladin/glorious-defense
   prerequisites: [Traits.traitPrerequisite(OathOfGlory), Traits.traitPrerequisite(Level15)],
   resource: {
     size: AtLeastOneCharisma,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
+    refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Reactions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Reactions }, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
       trigger: {
         event: TriggerEvent.HitByAttack,
-        subject: {
-          targets: Spells.AnyCreature,
-          range: 10,
-        },
+        subject: { targets: Spells.AnyCreature, range: 10 },
         requirement: 'It is you or a creature you can see.',
       },
       effects: [
@@ -1025,24 +856,8 @@ export const GloriousDefense = Abilities.defineAbility('paladin/glorious-defense
 export const LivingLegend = Abilities.defineAbility('paladin/living-legend', {
   name: 'Living Legend',
   prerequisites: [Traits.traitPrerequisite(OathOfGlory), Traits.traitPrerequisite(Level20)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You can restore your use of this feature by expending a level 5 spell slot (no action required).',
@@ -1061,16 +876,8 @@ export const LivingLegend = Abilities.defineAbility('paladin/living-legend', {
               Actions.action({
                 name: 'Reroll Saving Throw',
                 class: ActionClass.Reaction,
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.Reactions,
-                  },
-                ],
-                trigger: {
-                  event: TriggerEvent.FailsTest,
-                  tests: [SavingThrow],
-                },
+                costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+                trigger: { event: TriggerEvent.FailsTest, tests: [SavingThrow] },
                 effects: [Actions.reroll()],
               }),
             ],
@@ -1109,23 +916,14 @@ export const OathOfTheAncients = Traits.defineTrait('paladin/oath-of-the-ancient
 export const NaturesWrath = Abilities.defineAbility('paladin/natures-wrath', {
   name: "Nature's Wrath",
   prerequisites: [Traits.traitPrerequisite(OathOfTheAncients)],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    channelDivinity,
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, channelDivinity],
   actions: [
     Actions.action({
       description: 'You conjure spectral vines, choosing which creatures you can see in the area they bind.',
       class: ActionClass.Action,
       effects: [
         Actions.select({
-          area: {
-            type: AreaShape.Sphere,
-            radius: 15,
-          },
+          area: { type: AreaShape.Sphere, radius: 15 },
           targets: [ActionRelation.Enemy],
           effects: [
             Actions.test({
@@ -1138,14 +936,8 @@ export const NaturesWrath = Abilities.defineAbility('paladin/natures-wrath', {
                     duration: [
                       ActionDurations.minutes(1),
                       ActionDurations.endsOn(
-                        {
-                          event: 'TurnEnd',
-                        },
-                        {
-                          offense: PlayerCharacteristics.SpellSaveDC,
-                          defense: StrengthSave,
-                          defenderRolls: true,
-                        }
+                        { event: 'TurnEnd' },
+                        { offense: PlayerCharacteristics.SpellSaveDC, defense: StrengthSave, defenderRolls: true }
                       ),
                     ],
                   }),
@@ -1173,20 +965,8 @@ export const UndyingSentinel = Abilities.defineAbility('paladin/undying-sentinel
   name: 'Undying Sentinel',
   prerequisites: [Traits.traitPrerequisite(OathOfTheAncients), Traits.traitPrerequisite(Level15)],
   effects: [CharacterEffects.descriptive("You can't be aged magically, and you cease visibly aging.")],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Free,
@@ -1207,24 +987,8 @@ export const UndyingSentinel = Abilities.defineAbility('paladin/undying-sentinel
 export const ElderChampion = Abilities.defineAbility('paladin/elder-champion', {
   name: 'Elder Champion',
   prerequisites: [Traits.traitPrerequisite(OathOfTheAncients), Traits.traitPrerequisite(Level20)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -1242,12 +1006,7 @@ export const ElderChampion = Abilities.defineAbility('paladin/elder-champion', {
                 'Whenever you cast a spell that has a casting time of an action, you can cast it using a Bonus Action instead.'
               ),
             ],
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.TurnStart,
-                effects: [Actions.gainResource(HitPointResourcePool, 10)],
-              }),
-            ],
+            triggers: [Actions.trigger({ event: TriggerEvent.TurnStart, effects: [Actions.gainResource(HitPointResourcePool, 10)] })],
           }),
         ]),
       ],
@@ -1336,24 +1095,8 @@ export const SoulOfVengeance = Abilities.defineAbility('paladin/soul-of-vengeanc
 export const AvengingAngel = Abilities.defineAbility('paladin/avenging-angel', {
   name: 'Avenging Angel',
   prerequisites: [Traits.traitPrerequisite(OathOfVengeance), Traits.traitPrerequisite(Level20)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -1367,9 +1110,7 @@ export const AvengingAngel = Abilities.defineAbility('paladin/avenging-angel', {
             triggers: [
               Actions.trigger({
                 event: TriggerEvent.TurnStart,
-                subject: {
-                  targets: [ActionRelation.Enemy],
-                },
+                subject: { targets: [ActionRelation.Enemy] },
                 requirement: 'The enemy is in your Aura of Protection.',
                 effects: [
                   Actions.on(ActionRole.Subject, [

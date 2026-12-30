@@ -42,12 +42,7 @@ const action = { cost: 1, resource: ActionEconomy.Actions }
 
 const wisdomUses = {
   size: NumericExpressions.max([1, WisdomModifier.variable]),
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -55,9 +50,7 @@ const wisdomUses = {
 
 export const SelectDruidCantrip = CharacterOptions.selectAbilityOption('druid/select-cantrip', {
   name: 'Druid Cantrip',
-  filter: {
-    tags: [Spells.Spell, [Spells.Cantrip], [Druid]],
-  },
+  filter: { tags: [Spells.Spell, [Spells.Cantrip], [Druid]] },
   loadout: null,
 })
 
@@ -68,20 +61,13 @@ export const DruidSpellcasting = Traits.defineTrait('druid/spellcasting', {
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(WisdomModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(WisdomModifier.variable), { combinability: SpellcastingAbility })
     ),
     CharacterEffects.modifyCharacteristic(FullCasterLevel, Attributes.modifier(Patches.sum(DruidLevel.variable))),
     CharacterEffects.gainTrait(FullCasterSlots),
     CharacterEffects.gainCharacterOption(SelectDruidCantrip, { count: 2 }),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Druid, Spells.Rank1] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      count: 4,
-      filter: {
-        tags: [Spells.Spell, Druid],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { count: 4, filter: { tags: [Spells.Spell, Druid] } }),
   ],
 })
 
@@ -192,11 +178,7 @@ export const Level2 = Traits.defineTrait('druid/level-2', {
   effects: [
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Druid],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Druid] } }),
   ],
 })
 
@@ -206,14 +188,8 @@ export const WildShape = Abilities.defineAbility('druid/wild-shape', {
   resource: {
     size: 2,
     refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-      {
-        period: GameTimeUnit.ShortRest,
-        amount: 1,
-      },
+      { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
+      { period: GameTimeUnit.ShortRest, amount: 1 },
     ],
   },
   actions: [
@@ -222,15 +198,7 @@ export const WildShape = Abilities.defineAbility('druid/wild-shape', {
       description:
         'You take a Beast form you know. The form ends early if you use Wild Shape again, have the [Incapacitated](condition-tag:incapacitated) condition, or die.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.gainResource(TemporaryHitPointResourcePool, DruidLevel.variable),
@@ -256,12 +224,7 @@ export const WildShape = Abilities.defineAbility('druid/wild-shape', {
               Actions.action({
                 name: 'Leave the Form',
                 class: ActionClass.Action,
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.BonusActions,
-                  },
-                ],
+                costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
                 effects: [Actions.expire()],
               }),
             ],
@@ -303,11 +266,7 @@ export const Level3 = Traits.defineTrait('druid/level-3', {
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Druid, Spells.Rank2] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Druid],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Druid] } }),
     CharacterEffects.gainCharacterOption(SelectDruidSubclass),
   ],
 })
@@ -321,11 +280,7 @@ export const Level4 = Traits.defineTrait('druid/level-4', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectFeat),
     CharacterEffects.gainCharacterOption(SelectDruidCantrip),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Druid],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Druid] } }),
     CharacterEffects.modifyAbility(
       BeastShapes,
       Attributes.modifier(
@@ -349,27 +304,14 @@ export const Level5 = Traits.defineTrait('druid/level-5', {
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Druid, Spells.Rank3] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      count: 2,
-      filter: {
-        tags: [Spells.Spell, Druid],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { count: 2, filter: { tags: [Spells.Spell, Druid] } }),
   ],
 })
 
 export const WildResurgence = Abilities.defineAbility('druid/wild-resurgence', {
   name: 'Wild Resurgence',
   prerequisites: [Traits.traitPrerequisite(Level5)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   actions: [
     Actions.action({
       name: 'Restore Wild Shape',
@@ -381,12 +323,7 @@ export const WildResurgence = Abilities.defineAbility('druid/wild-resurgence', {
     Actions.action({
       name: 'Restore a Spell Slot',
       class: ActionClass.Free,
-      costs: [
-        wildShapeUse,
-        {
-          cost: 1,
-        },
-      ],
+      costs: [wildShapeUse, { cost: 1 }],
       effects: [Actions.on(ActionRole.Self, [Actions.gainResource(SpellSlots1, 1)])],
     }),
   ],
@@ -399,19 +336,8 @@ export const Level6 = Traits.defineTrait('druid/level-6', {
   effects: [
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Druid],
-      },
-    }),
-    CharacterEffects.modifyResourcePool(
-      WildShape.resource,
-      Attributes.modifier(
-        Patches.patch<ResourcePool>({
-          size: Patches.sum(1),
-        })
-      )
-    ),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Druid] } }),
+    CharacterEffects.modifyResourcePool(WildShape.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
   ],
 })
 
@@ -465,11 +391,7 @@ export const Level7 = Traits.defineTrait('druid/level-7', {
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Druid, Spells.Rank4] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Druid],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Druid] } }),
     CharacterEffects.gainCharacterOption(SelectElementalFury),
   ],
 })
@@ -482,11 +404,7 @@ export const Level8 = Traits.defineTrait('druid/level-8', {
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectFeat),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Druid],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Druid] } }),
     CharacterEffects.modifyAbility(
       BeastShapes,
       Attributes.modifier(
@@ -510,12 +428,7 @@ export const Level9 = Traits.defineTrait('druid/level-9', {
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Druid, Spells.Rank5] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      count: 2,
-      filter: {
-        tags: [Spells.Spell, Druid],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { count: 2, filter: { tags: [Spells.Spell, Druid] } }),
   ],
 })
 
@@ -527,11 +440,7 @@ export const Level10 = Traits.defineTrait('druid/level-10', {
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectDruidCantrip),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Druid],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Druid] } }),
   ],
 })
 
@@ -543,11 +452,7 @@ export const Level11 = Traits.defineTrait('druid/level-11', {
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Druid, Spells.Rank6] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Druid],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Druid] } }),
   ],
 })
 
@@ -570,11 +475,7 @@ export const Level13 = Traits.defineTrait('druid/level-13', {
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Druid, Spells.Rank7] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Druid],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Druid] } }),
   ],
 })
 
@@ -635,11 +536,7 @@ export const Level15 = Traits.defineTrait('druid/level-15', {
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Druid, Spells.Rank8] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Druid],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Druid] } }),
     CharacterEffects.gainTrait(ImprovedElementalFury),
   ],
 })
@@ -663,19 +560,8 @@ export const Level17 = Traits.defineTrait('druid/level-17', {
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Druid, Spells.Rank9] }, PreparedSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Druid],
-      },
-    }),
-    CharacterEffects.modifyResourcePool(
-      WildShape.resource,
-      Attributes.modifier(
-        Patches.patch<ResourcePool>({
-          size: Patches.sum(1),
-        })
-      )
-    ),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Druid] } }),
+    CharacterEffects.modifyResourcePool(WildShape.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
   ],
 })
 
@@ -686,11 +572,7 @@ export const Level18 = Traits.defineTrait('druid/level-18', {
   effects: [
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Druid],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Druid] } }),
   ],
 })
 
@@ -712,11 +594,7 @@ export const Level19 = Traits.defineTrait('druid/level-19', {
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectEpicBoon),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Druid],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Druid] } }),
   ],
 })
 
@@ -727,11 +605,7 @@ export const Level20 = Traits.defineTrait('druid/level-20', {
   effects: [
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Druid],
-      },
-    }),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Druid] } }),
   ],
 })
 
@@ -742,26 +616,14 @@ export const Archdruid = Abilities.defineAbility('druid/archdruid', {
     CharacterEffects.descriptive('**Evergreen Wild Shape:** whenever you roll Initiative with no uses of Wild Shape left, you regain one.'),
     CharacterEffects.descriptive('**Longevity:** your body ages only one year for every ten that pass.'),
   ],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
   actions: [
     Actions.action({
       name: 'Nature Magician',
       description:
         'You convert any number of your unexpended uses of **Wild Shape** into a single spell slot, whose level is twice the number of uses.',
       class: ActionClass.Free,
-      costs: [
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1 }],
     }),
   ],
 })
@@ -887,10 +749,7 @@ export const LandsAid = Abilities.defineAbility('druid/lands-aid', {
       effects: [
         Actions.select({
           range: 60,
-          area: {
-            type: AreaShape.Sphere,
-            radius: 10,
-          },
+          area: { type: AreaShape.Sphere, radius: 10 },
           targets: [ActionRelation.Enemy],
           effects: [
             Actions.test({
@@ -936,10 +795,7 @@ export const CircleOfTheLand = Traits.defineTrait('druid/circle-of-the-land', {
                   effects: [
                     Actions.select({
                       range: 60,
-                      area: {
-                        type: AreaShape.Sphere,
-                        radius: 10,
-                      },
+                      area: { type: AreaShape.Sphere, radius: 10 },
                       targets: [ActionRelation.Enemy],
                       effects: [
                         Actions.test({
@@ -979,10 +835,7 @@ export const CircleOfTheLand = Traits.defineTrait('druid/circle-of-the-land', {
                   effects: [
                     Actions.select({
                       range: 60,
-                      area: {
-                        type: AreaShape.Sphere,
-                        radius: 10,
-                      },
+                      area: { type: AreaShape.Sphere, radius: 10 },
                       targets: [ActionRelation.Enemy],
                       effects: [
                         Actions.test({
@@ -1015,20 +868,8 @@ export const CircleOfTheLand = Traits.defineTrait('druid/circle-of-the-land', {
 export const NaturalRecoveryCasting = Abilities.defineAbility('druid/natural-recovery-casting', {
   name: 'Natural Recovery (Circle Spell)',
   prerequisites: [Traits.traitPrerequisite(CircleOfTheLand), Traits.traitPrerequisite(Level6)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       name: 'Cast a Circle Spell',
@@ -1042,20 +883,8 @@ export const NaturalRecoveryCasting = Abilities.defineAbility('druid/natural-rec
 export const NaturalRecoverySlots = Abilities.defineAbility('druid/natural-recovery-slots', {
   name: 'Natural Recovery (Spell Slots)',
   prerequisites: [Traits.traitPrerequisite(CircleOfTheLand), Traits.traitPrerequisite(Level6)],
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       name: 'Recover Spell Slots',
@@ -1091,21 +920,13 @@ export const NaturesSanctuary = Abilities.defineAbility('druid/natures-sanctuary
         Actions.zone({
           name: 'the sanctuary',
           range: 120,
-          area: {
-            type: AreaShape.Cube,
-            size: 15,
-          },
+          area: { type: AreaShape.Cube, size: 15 },
           duration: ActionDurations.minutes(1),
           actions: [
             Actions.action({
               name: 'Move the Sanctuary',
               class: ActionClass.Action,
-              costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.BonusActions,
-                },
-              ],
+              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
               effects: [Actions.descriptive('You move the Cube up to 60 feet to ground within 120 feet of you.')],
             }),
           ],
@@ -1133,15 +954,7 @@ export const CircleForms = Traits.defineTrait('druid/circle-forms', {
               description:
                 'You take a Beast form you know. The form ends early if you use Wild Shape again, have the [Incapacitated](condition-tag:incapacitated) condition, or die.',
               class: ActionClass.Action,
-              costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.BonusActions,
-                },
-                {
-                  cost: 1,
-                },
-              ],
+              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
               effects: [
                 Actions.on(ActionRole.Self, [
                   Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.multiply([DruidLevel.variable, 3])),
@@ -1168,12 +981,7 @@ export const CircleForms = Traits.defineTrait('druid/circle-forms', {
                       Actions.action({
                         name: 'Leave the Form',
                         class: ActionClass.Action,
-                        costs: [
-                          {
-                            cost: 1,
-                            resource: ActionEconomy.BonusActions,
-                          },
-                        ],
+                        costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
                         effects: [Actions.expire()],
                       }),
                     ],
@@ -1274,15 +1082,7 @@ export const MoonlightStep = Abilities.defineAbility('druid/moonlight-step', {
       description:
         'You reappear in an unoccupied space you can see, and have Advantage on the next attack roll you make before the end of this turn.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
       effects: [Actions.on(ActionRole.Self, [Actions.move(MovementType.Teleport, 30)])],
     }),
     Actions.action({
@@ -1306,10 +1106,7 @@ export const LunarForm = Abilities.defineAbility('druid/lunar-form', {
       name: 'Improved Lunar Radiance',
       description: 'You can use this once per turn.',
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.HitsWithAttack,
-        requirement: "You attacked with a Wild Shape form's attack.",
-      },
+      trigger: { event: TriggerEvent.HitsWithAttack, requirement: "You attacked with a Wild Shape form's attack." },
       effects: [Actions.on(ActionRole.Object, [Actions.damage(RandomExpressions.dice(2, 10), Radiant)])],
     }),
   ],
@@ -1332,13 +1129,7 @@ export const WrathOfTheSea = Abilities.defineAbility('druid/wrath-of-the-sea', {
       description:
         'You must be able to see a creature to choose it as the target. You can target one when you manifest the Emanation, and one with each later Bonus Action.\n\nIt ends early if you dismiss it (no action required), manifest it again, or have the [Incapacitated](condition-tag:incapacitated) condition.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-        wildShapeUse,
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, wildShapeUse],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Wrath of the Sea', {
@@ -1348,12 +1139,7 @@ export const WrathOfTheSea = Abilities.defineAbility('druid/wrath-of-the-sea', {
               Actions.action({
                 name: 'Lash with the Sea',
                 class: ActionClass.Action,
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.BonusActions,
-                  },
-                ],
+                costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
                 effects: [
                   Actions.select({
                     from: ActionRole.Bearer,
@@ -1428,13 +1214,7 @@ export const Stormborn = Traits.defineTrait('druid/stormborn', {
               description:
                 'You must be able to see a creature to choose it as the target. You can target one when you manifest the Emanation, and one with each later Bonus Action.\n\nIt ends early if you dismiss it (no action required), manifest it again, or have the [Incapacitated](condition-tag:incapacitated) condition.',
               class: ActionClass.Action,
-              costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.BonusActions,
-                },
-                wildShapeUse,
-              ],
+              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, wildShapeUse],
               effects: [
                 Actions.on(ActionRole.Self, [
                   Actions.condition('Wrath of the Sea', {
@@ -1448,12 +1228,7 @@ export const Stormborn = Traits.defineTrait('druid/stormborn', {
                       Actions.action({
                         name: 'Lash with the Sea',
                         class: ActionClass.Action,
-                        costs: [
-                          {
-                            cost: 1,
-                            resource: ActionEconomy.BonusActions,
-                          },
-                        ],
+                        costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
                         effects: [
                           Actions.select({
                             from: ActionRole.Bearer,
@@ -1517,13 +1292,7 @@ export const AquaticAffinity = Traits.defineTrait('druid/aquatic-affinity', {
               description:
                 'You must be able to see a creature to choose it as the target. You can target one when you manifest the Emanation, and one with each later Bonus Action.\n\nIt ends early if you dismiss it (no action required), manifest it again, or have the [Incapacitated](condition-tag:incapacitated) condition.',
               class: ActionClass.Action,
-              costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.BonusActions,
-                },
-                wildShapeUse,
-              ],
+              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, wildShapeUse],
               effects: [
                 Actions.on(ActionRole.Self, [
                   Actions.condition('Wrath of the Sea', {
@@ -1533,12 +1302,7 @@ export const AquaticAffinity = Traits.defineTrait('druid/aquatic-affinity', {
                       Actions.action({
                         name: 'Lash with the Sea',
                         class: ActionClass.Action,
-                        costs: [
-                          {
-                            cost: 1,
-                            resource: ActionEconomy.BonusActions,
-                          },
-                        ],
+                        costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
                         effects: [
                           Actions.select({
                             from: ActionRole.Bearer,
@@ -1616,12 +1380,7 @@ const giveSpray = Actions.select({
         Actions.action({
           name: 'Lash with the Sea',
           class: ActionClass.Action,
-          costs: [
-            {
-              cost: 1,
-              resource: ActionEconomy.BonusActions,
-            },
-          ],
+          costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
           effects: [
             Actions.select({
               from: ActionRole.Bearer,
@@ -1656,13 +1415,7 @@ export const OceanicGift = Abilities.defineAbility('druid/oceanic-gift', {
     Actions.action({
       name: 'Manifest around Another',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-        wildShapeUse,
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, wildShapeUse],
       effects: [giveSpray],
     }),
     Actions.action({
@@ -1670,14 +1423,8 @@ export const OceanicGift = Abilities.defineAbility('druid/oceanic-gift', {
       description: 'The Emanation also surrounds you, as with **Wrath of the Sea**.',
       class: ActionClass.Action,
       costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-        {
-          cost: 2,
-          resource: WildShape.resource,
-        },
+        { cost: 1, resource: ActionEconomy.BonusActions },
+        { cost: 2, resource: WildShape.resource },
       ],
       effects: [giveSpray],
     }),
@@ -1728,13 +1475,7 @@ export const StarryForm = Abilities.defineAbility('druid/starry-form', {
       description:
         'You take on this form rather than shape-shifting, and keep your game statistics. It ends early if you dismiss it (no action required), have the [Incapacitated](condition-tag:incapacitated) condition, or use this feature again.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.BonusActions,
-        },
-        wildShapeUse,
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, wildShapeUse],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Starry Form', {
@@ -1752,12 +1493,7 @@ export const StarryForm = Abilities.defineAbility('druid/starry-form', {
               Actions.action({
                 name: 'Archer: Luminous Arrow',
                 class: ActionClass.Action,
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.BonusActions,
-                  },
-                ],
+                costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
                 effects: [
                   Actions.descriptive(
                     'This is a ranged spell attack. You can also make it when you assume the form, as part of the same Bonus Action.'
@@ -1813,13 +1549,7 @@ export const TwinklingConstellations = Traits.defineTrait('druid/twinkling-const
               description:
                 'You take on this form rather than shape-shifting, and keep your game statistics. It ends early if you dismiss it (no action required), have the [Incapacitated](condition-tag:incapacitated) condition, or use this feature again.',
               class: ActionClass.Action,
-              costs: [
-                {
-                  cost: 1,
-                  resource: ActionEconomy.BonusActions,
-                },
-                wildShapeUse,
-              ],
+              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, wildShapeUse],
               effects: [
                 Actions.on(ActionRole.Self, [
                   Actions.condition('Starry Form', {
@@ -1837,12 +1567,7 @@ export const TwinklingConstellations = Traits.defineTrait('druid/twinkling-const
                       Actions.action({
                         name: 'Archer: Luminous Arrow',
                         class: ActionClass.Action,
-                        costs: [
-                          {
-                            cost: 1,
-                            resource: ActionEconomy.BonusActions,
-                          },
-                        ],
+                        costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
                         effects: [
                           Actions.descriptive(
                             'This is a ranged spell attack. You can also make it when you assume the form, as part of the same Bonus Action.'
@@ -1912,15 +1637,7 @@ export const CosmicOmen = Abilities.defineAbility('druid/cosmic-omen', {
       name: 'Weal (Even)',
       description: 'You add to the total.',
       class: ActionClass.Reaction,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Reactions,
-        },
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Reactions }, { cost: 1 }],
       requirement: 'A creature you can see within 30 feet of you is about to make a D20 Test.',
       effects: [Actions.modify(ModifyTarget.Roll, RandomExpressions.dice(1, 6))],
     }),
@@ -1928,15 +1645,7 @@ export const CosmicOmen = Abilities.defineAbility('druid/cosmic-omen', {
       name: 'Woe (Odd)',
       description: 'You subtract from the total.',
       class: ActionClass.Reaction,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Reactions,
-        },
-        {
-          cost: 1,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Reactions }, { cost: 1 }],
       requirement: 'A creature you can see within 30 feet of you is about to make a D20 Test.',
       effects: [Actions.modify(ModifyTarget.Roll, Actions.negative(RandomExpressions.dice(1, 6)))],
     }),

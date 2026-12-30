@@ -110,12 +110,7 @@ export const Gate = Abilities.defineAbility('spell/gate', {
       description:
         '**Components:** V, S, M (a diamond worth 5,000+ GP)\n\nThe portal links an unoccupied space you can see to a precise location on a different plane of existence, which is visible through it. It is a circular opening 5 to 20 feet in diameter, facing any direction you choose. It has a front and a back on each plane. Anything that moves through its front is instantly transported to the other plane, appearing in the unoccupied space nearest to the portal. Deities and other planar rulers can prevent such portals from opening in their presence or their domains.\n\nWhen you cast the spell, you can speak the name of a specific creature (not a pseudonym, title, or nickname). If it is on a different plane from yours, the portal opens next to it and transports it to the nearest unoccupied space on your side. You gain no special power over it, and it acts as the DM sees fit.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.zone({
           name: 'the portal',
@@ -223,12 +218,7 @@ export const MassHeal = Abilities.defineAbility('spell/mass-heal', {
       description:
         '**Components:** V, S · **Duration:** Instantaneous\n\nYou restore up to 700 Hit Points in total, divided as you choose among creatures you can see. You can be one of them.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,
@@ -238,9 +228,7 @@ export const MassHeal = Abilities.defineAbility('spell/mass-heal', {
               HitPointResourcePool,
               Expressions.descriptive<number>('its share of the', Expressions.variable<number>('mass-heal-share'))
             ),
-            Actions.end({
-              filter: [Blinded, Deafened, Poisoned],
-            }),
+            Actions.end({ filter: [Blinded, Deafened, Poisoned] }),
           ],
         }),
       ],
@@ -258,19 +246,11 @@ export const MeteorSwarm = Abilities.defineAbility('spell/meteor-swarm', {
       description:
         "**Range:** 1 mile · **Components:** V, S · **Duration:** Instantaneous\n\nChoose four different points you can see within range, each the center of its own Sphere. A creature in more than one Sphere is affected only once.\n\nA nonmagical object in the area that isn't being worn or carried also takes the damage, and starts burning if it's flammable.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: oneMile,
-          area: {
-            type: AreaShape.Sphere,
-            radius: 40,
-          },
+          area: { type: AreaShape.Sphere, radius: 40 },
           effects: [
             Actions.test({
               offense: PlayerCharacteristics.SpellSaveDC,
@@ -297,21 +277,14 @@ export const PowerWordHeal = Abilities.defineAbility('spell/power-word-heal', {
       name: 'Power Word Heal',
       description: '**Components:** V · **Duration:** Instantaneous\n\nYou must be able to see the target.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,
           targets: AnyCreature,
           effects: [
             allHitPoints,
-            Actions.end({
-              filter: [Charmed, Frightened, Paralyzed, Poisoned, Stunned],
-            }),
+            Actions.end({ filter: [Charmed, Frightened, Paralyzed, Poisoned, Stunned] }),
             Actions.descriptive('If it is Prone, it can use its Reaction to stand up.'),
           ],
         }),
@@ -329,12 +302,7 @@ export const PowerWordKill = Abilities.defineAbility('spell/power-word-kill', {
       name: 'Power Word Kill',
       description: '**Components:** V · **Duration:** Instantaneous\n\nYou must be able to see the target.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 60,
@@ -345,9 +313,7 @@ export const PowerWordKill = Abilities.defineAbility('spell/power-word-kill', {
                 Expressions.lessThanOrEqual(Actions.resourceAmount(HitPointResourcePool), 100)
               ),
               [Actions.descriptive('It dies.')],
-              {
-                otherwise: [Actions.damage(RandomExpressions.dice(12, 12), Psychic)],
-              }
+              { otherwise: [Actions.damage(RandomExpressions.dice(12, 12), Psychic)] }
             ),
           ],
         }),
@@ -366,12 +332,7 @@ export const PrismaticWall = Abilities.defineAbility('spell/prismatic-wall', {
       description:
         "**Components:** V, S\n\nA shimmering, opaque, vertical wall of light is centered on the point: up to 90 feet long, 30 feet high, and 1 inch thick, or a globe up to 30 feet in diameter. If you place it in a creature's space, the spell ends instantly without effect. It sheds Bright Light within 100 feet and Dim Light for 100 feet more.\n\nYou and creatures you designate when you cast the spell can pass through and be near the wall without harm.\n\nThe wall has AC 10 and seven layers. A creature that reaches into or passes through it does so one layer at a time, making a save for each. The layers can be destroyed one at a time, in order from red to violet, by the means given for each, and a destroyed layer is gone for the duration. Antimagic Field has no effect on the wall, and Dispel Magic can affect only the violet layer.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.zone({
           name: 'the wall',
@@ -383,9 +344,7 @@ export const PrismaticWall = Abilities.defineAbility('spell/prismatic-wall', {
               class: ActionClass.Free,
               trigger: {
                 event: TriggerEvent.TurnStart,
-                subject: {
-                  targets: ['Ally', 'Enemy'],
-                },
+                subject: { targets: ['Ally', 'Enemy'] },
                 requirement: 'It can see the wall and is within 20 feet of it. This also happens when it moves within 20 feet.',
               },
               effects: [
@@ -394,13 +353,7 @@ export const PrismaticWall = Abilities.defineAbility('spell/prismatic-wall', {
                     offense: PlayerCharacteristics.SpellSaveDC,
                     defense: ConstitutionSave,
                     defenderRolls: true,
-                    outcomes: {
-                      success: [
-                        Actions.condition(Blinded, {
-                          duration: ActionDurations.minutes(1),
-                        }),
-                      ],
-                    },
+                    outcomes: { success: [Actions.condition(Blinded, { duration: ActionDurations.minutes(1) })] },
                   }),
                 ]),
               ],
@@ -494,17 +447,13 @@ export const PrismaticWall = Abilities.defineAbility('spell/prismatic-wall', {
                     outcomes: {
                       success: [
                         Actions.condition(Blinded, {
-                          duration: ActionDurations.rounds(1, {
-                            boundary: TurnBoundary.TurnStart,
-                          }),
+                          duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart }),
                           endEffects: [
                             Actions.test({
                               offense: PlayerCharacteristics.SpellSaveDC,
                               defense: WisdomSave,
                               defenderRolls: true,
-                              outcomes: {
-                                success: [Actions.descriptive("It teleports to another plane of existence (DM's choice).")],
-                              },
+                              outcomes: { success: [Actions.descriptive("It teleports to another plane of existence (DM's choice).")] },
                             }),
                           ],
                         }),
@@ -531,12 +480,7 @@ export const Shapechange = Abilities.defineAbility('spell/shapechange', {
       description:
         '**Components:** V, S, M (a jade circlet worth 1,500+ GP)\n\nThe form must be a creature of a sort you have seen before, with a Challenge Rating no higher than your level or Challenge Rating, and not a Construct or an Undead.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.descriptive("When you shape-shift, you gain Temporary Hit Points equal to the form's Hit Points."),
@@ -555,12 +499,7 @@ export const Shapechange = Abilities.defineAbility('spell/shapechange', {
               Actions.action({
                 name: 'Change Form',
                 class: ActionClass.Action,
-                costs: [
-                  {
-                    cost: 1,
-                    resource: ActionEconomy.Actions,
-                  },
-                ],
+                costs: [{ cost: 1, resource: ActionEconomy.Actions }],
                 effects: [Actions.descriptive('You shape-shift into a different eligible form.')],
               }),
             ],
@@ -581,20 +520,12 @@ export const StormOfVengeance = Abilities.defineAbility('spell/storm-of-vengeanc
       description:
         '**Range:** 1 mile · **Components:** V, S\n\nA churning storm cloud spreads over the area, affecting what is beneath it. The turns below count from the one on which you cast the spell.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.zone({
           name: 'the storm',
           range: oneMile,
-          area: {
-            type: AreaShape.Sphere,
-            radius: 300,
-          },
+          area: { type: AreaShape.Sphere, radius: 300 },
           duration: [Duration.Concentration, ActionDurations.minutes(1)],
           immediateEffects: [
             Actions.test({
@@ -604,9 +535,7 @@ export const StormOfVengeance = Abilities.defineAbility('spell/storm-of-vengeanc
               outcomes: {
                 success: [
                   Actions.damage(RandomExpressions.dice(2, 6), Thunder),
-                  Actions.condition(Deafened, {
-                    duration: [Duration.Concentration, ActionDurations.minutes(1)],
-                  }),
+                  Actions.condition(Deafened, { duration: [Duration.Concentration, ActionDurations.minutes(1)] }),
                 ],
               },
             }),
@@ -615,17 +544,11 @@ export const StormOfVengeance = Abilities.defineAbility('spell/storm-of-vengeanc
             Actions.action({
               name: 'Turn 2: Acidic Rain',
               class: ActionClass.Free,
-              trigger: {
-                event: TriggerEvent.TurnStart,
-                subject: ActionRole.Self,
-              },
+              trigger: { event: TriggerEvent.TurnStart, subject: ActionRole.Self },
               effects: [
                 Actions.select({
                   from: ActionRole.Bearer,
-                  area: {
-                    type: AreaShape.Sphere,
-                    radius: 300,
-                  },
+                  area: { type: AreaShape.Sphere, radius: 300 },
                   types: [TargetType.Creature, TargetType.Object],
                   effects: [Actions.damage(RandomExpressions.dice(4, 6), Acid)],
                 }),
@@ -634,10 +557,7 @@ export const StormOfVengeance = Abilities.defineAbility('spell/storm-of-vengeanc
             Actions.action({
               name: 'Turn 3: Lightning',
               class: ActionClass.Free,
-              trigger: {
-                event: TriggerEvent.TurnStart,
-                subject: ActionRole.Self,
-              },
+              trigger: { event: TriggerEvent.TurnStart, subject: ActionRole.Self },
               effects: [
                 Actions.select({
                   from: ActionRole.Bearer,
@@ -661,17 +581,11 @@ export const StormOfVengeance = Abilities.defineAbility('spell/storm-of-vengeanc
             Actions.action({
               name: 'Turn 4: Hail',
               class: ActionClass.Free,
-              trigger: {
-                event: TriggerEvent.TurnStart,
-                subject: ActionRole.Self,
-              },
+              trigger: { event: TriggerEvent.TurnStart, subject: ActionRole.Self },
               effects: [
                 Actions.select({
                   from: ActionRole.Bearer,
-                  area: {
-                    type: AreaShape.Sphere,
-                    radius: 300,
-                  },
+                  area: { type: AreaShape.Sphere, radius: 300 },
                   types: [TargetType.Creature],
                   effects: [Actions.damage(RandomExpressions.dice(2, 6), Bludgeoning)],
                 }),
@@ -680,17 +594,11 @@ export const StormOfVengeance = Abilities.defineAbility('spell/storm-of-vengeanc
             Actions.action({
               name: 'Turns 5–10: Gusts and Freezing Rain',
               class: ActionClass.Free,
-              trigger: {
-                event: TriggerEvent.TurnStart,
-                subject: ActionRole.Self,
-              },
+              trigger: { event: TriggerEvent.TurnStart, subject: ActionRole.Self },
               effects: [
                 Actions.select({
                   from: ActionRole.Bearer,
-                  area: {
-                    type: AreaShape.Sphere,
-                    radius: 300,
-                  },
+                  area: { type: AreaShape.Sphere, radius: 300 },
                   types: [TargetType.Creature],
                   effects: [Actions.damage(RandomExpressions.dice(1, 6), Cold)],
                 }),
@@ -716,12 +624,7 @@ export const TimeStop = Abilities.defineAbility('spell/time-stop', {
       description:
         '**Range:** Self · **Components:** V · **Duration:** Instantaneous\n\nNo time passes for other creatures while you take 1d4 + 1 turns in a row, during which you can use actions and move as normal.\n\nThe spell ends if an action you use during this period, or an effect you create during it, affects a creature other than you or an object being worn or carried by someone else. It also ends if you move more than 1,000 feet from where you cast it.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [],
     }),
   ],
@@ -737,12 +640,7 @@ export const TruePolymorph = Abilities.defineAbility('spell/true-polymorph', {
       description:
         '**Components:** V, S, M (a drop of mercury, a dollop of gum arabic, and a wisp of smoke)\n\nYou must be able to see the target. An object must be nonmagical and neither worn nor carried. Only an unwilling creature makes the save.\n\nThe transformation ends early if the target dies or is destroyed. If you maintain Concentration for the full duration, it lasts until dispelled.',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.choose([
           {
@@ -871,19 +769,11 @@ export const Weird = Abilities.defineAbility('spell/weird', {
       name: 'Weird',
       description: '**Components:** V, S',
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.select({
           range: 120,
-          area: {
-            type: AreaShape.Sphere,
-            radius: 30,
-          },
+          area: { type: AreaShape.Sphere, radius: 30 },
           count: Maths.Infinity,
           effects: [
             Actions.test({
@@ -903,10 +793,7 @@ export const Weird = Abilities.defineAbility('spell/weird', {
                             offense: PlayerCharacteristics.SpellSaveDC,
                             defense: WisdomSave,
                             defenderRolls: true,
-                            outcomes: {
-                              success: [Actions.damage(RandomExpressions.dice(5, 10), Psychic)],
-                              failure: [Actions.expire()],
-                            },
+                            outcomes: { success: [Actions.damage(RandomExpressions.dice(5, 10), Psychic)], failure: [Actions.expire()] },
                           }),
                         ],
                       }),
@@ -933,12 +820,7 @@ export const Wish = Abilities.defineAbility('spell/wish', {
       description:
         "**Range:** Self · **Components:** V · **Duration:** Instantaneous\n\nYou alter reality by speaking aloud.\n\n**Reshaping reality:** state your wish to the DM as precisely as possible. The greater the wish, the likelier it is that something goes wrong: the spell might fail, achieve only part of what you want, or have an unforeseen consequence because of your wording. For example, wishing a villain dead might move you to a time when they no longer live, and wishing for a Legendary magic item or an Artifact might transport you to its owner. A wish that affects a whole community, region, or world is likely to attract powerful foes, and a god's servants might step in against one that affects their god. A wish that would undo the multiverse, threaten the City of Sigil, or affect the Lady of Pain fails.\n\n**Stress:** using Wish for anything other than duplicating a spell weakens you.\n\n- Until you finish a Long Rest, you take 1d10 Necrotic damage per level of each spell you cast. This damage can't be reduced or prevented in any way.\n- Your Strength score becomes 3 for 2d4 days. Each of those days that you spend resting, with nothing more than light activity, shortens the remaining time by 2 days.\n- There is a 33 percent chance that you can never cast Wish again.",
       class: ActionClass.Action,
-      costs: [
-        {
-          cost: 1,
-          resource: ActionEconomy.Actions,
-        },
-      ],
+      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
       effects: [
         Actions.choose([
           {

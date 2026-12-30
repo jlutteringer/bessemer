@@ -44,9 +44,7 @@ export const UnarmedStrike = Abilities.defineAbility('common/unarmed-strike', {
                       offense: StrengthSaveDC,
                       defense: StrengthSave,
                       defenderRolls: true,
-                      outcomes: {
-                        success: [Actions.condition(Grappled)],
-                      },
+                      outcomes: { success: [Actions.condition(Grappled)] },
                     }),
                   ],
                 },
@@ -56,16 +54,12 @@ export const UnarmedStrike = Abilities.defineAbility('common/unarmed-strike', {
                       offense: StrengthSaveDC,
                       defense: DexteritySave,
                       defenderRolls: true,
-                      outcomes: {
-                        success: [Actions.condition(Grappled)],
-                      },
+                      outcomes: { success: [Actions.condition(Grappled)] },
                     }),
                   ],
                 },
               ],
-              {
-                by: ActionRole.Target,
-              }
+              { by: ActionRole.Target }
             ),
           ],
         }),
@@ -89,19 +83,9 @@ export const UnarmedStrike = Abilities.defineAbility('common/unarmed-strike', {
                       defenderRolls: true,
                       outcomes: {
                         success: [
-                          Actions.choose(
-                            [
-                              {
-                                effects: [Actions.move(MovementType.Push, 5)],
-                              },
-                              {
-                                effects: [Actions.condition(Prone)],
-                              },
-                            ],
-                            {
-                              by: ActionRole.Self,
-                            }
-                          ),
+                          Actions.choose([{ effects: [Actions.move(MovementType.Push, 5)] }, { effects: [Actions.condition(Prone)] }], {
+                            by: ActionRole.Self,
+                          }),
                         ],
                       },
                     }),
@@ -115,40 +99,23 @@ export const UnarmedStrike = Abilities.defineAbility('common/unarmed-strike', {
                       defenderRolls: true,
                       outcomes: {
                         success: [
-                          Actions.choose(
-                            [
-                              {
-                                effects: [Actions.move(MovementType.Push, 5)],
-                              },
-                              {
-                                effects: [Actions.condition(Prone)],
-                              },
-                            ],
-                            {
-                              by: ActionRole.Self,
-                            }
-                          ),
+                          Actions.choose([{ effects: [Actions.move(MovementType.Push, 5)] }, { effects: [Actions.condition(Prone)] }], {
+                            by: ActionRole.Self,
+                          }),
                         ],
                       },
                     }),
                   ],
                 },
               ],
-              {
-                by: ActionRole.Target,
-              }
+              { by: ActionRole.Target }
             ),
           ],
         }),
       ],
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const OpportunityAttack = Abilities.defineAbility('common/opportunity-attack', {
@@ -184,12 +151,7 @@ export const Disengage = Abilities.defineAbility('common/disengage', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Dodge = Abilities.defineAbility('common/dodge', {
@@ -216,12 +178,7 @@ export const Help = Abilities.defineAbility('common/help', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Hide = Abilities.defineAbility('common/hide', {
@@ -233,12 +190,7 @@ export const Hide = Abilities.defineAbility('common/hide', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Influence = Abilities.defineAbility('common/influence', {
@@ -250,12 +202,7 @@ export const Influence = Abilities.defineAbility('common/influence', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Magic = Abilities.defineAbility('common/magic', {
@@ -267,12 +214,7 @@ export const Magic = Abilities.defineAbility('common/magic', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Ready = Abilities.defineAbility('common/ready', {
@@ -284,12 +226,7 @@ export const Ready = Abilities.defineAbility('common/ready', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Search = Abilities.defineAbility('common/search', {
@@ -301,12 +238,7 @@ export const Search = Abilities.defineAbility('common/search', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Study = Abilities.defineAbility('common/study', {
@@ -318,23 +250,13 @@ export const Study = Abilities.defineAbility('common/study', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const Utilize = Abilities.defineAbility('common/utilize', {
   name: 'Utilize',
   actions: [Actions.action({ description: 'Use a nonmagical object that needs an action to use.', class: ActionClass.Action })],
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
 })
 
 export const HitPointDice = Abilities.defineAbility('common/hit-point-dice', {

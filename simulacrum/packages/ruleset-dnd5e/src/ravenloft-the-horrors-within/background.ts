@@ -46,9 +46,7 @@ export const HauntedOnePlusOneToAll = Traits.defineTrait('background/haunted-one
 
 export const SelectHauntedOneAbilityScores = CharacterOptions.selectTraitOption('background/haunted-one/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [HauntedOnePlusTwoPlusOne, HauntedOnePlusOneToAll],
-  },
+  filter: { specificOptions: [HauntedOnePlusTwoPlusOne, HauntedOnePlusOneToAll] },
 })
 
 export const HauntedOne = Traits.defineTrait('background/haunted-one', {
@@ -102,9 +100,7 @@ export const InvestigatorPlusOneToAll = Traits.defineTrait('background/investiga
 
 export const SelectInvestigatorAbilityScores = CharacterOptions.selectTraitOption('background/investigator/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [InvestigatorPlusTwoPlusOne, InvestigatorPlusOneToAll],
-  },
+  filter: { specificOptions: [InvestigatorPlusTwoPlusOne, InvestigatorPlusOneToAll] },
 })
 
 export const Investigator = Traits.defineTrait('background/investigator', {
@@ -158,9 +154,7 @@ export const MistWandererPlusOneToAll = Traits.defineTrait('background/mist-wand
 
 export const SelectMistWandererAbilityScores = CharacterOptions.selectTraitOption('background/mist-wanderer/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [MistWandererPlusTwoPlusOne, MistWandererPlusOneToAll],
-  },
+  filter: { specificOptions: [MistWandererPlusTwoPlusOne, MistWandererPlusOneToAll] },
 })
 
 export const MistWanderer = Traits.defineTrait('background/mist-wanderer', {
@@ -222,9 +216,7 @@ export const SpiritMediumPlusOneToAll = Traits.defineTrait('background/spirit-me
 
 export const SelectSpiritMediumAbilityScores = CharacterOptions.selectTraitOption('background/spirit-medium/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [SpiritMediumPlusTwoPlusOne, SpiritMediumPlusOneToAll],
-  },
+  filter: { specificOptions: [SpiritMediumPlusTwoPlusOne, SpiritMediumPlusOneToAll] },
 })
 
 export const SpiritMedium = Traits.defineTrait('background/spirit-medium', {

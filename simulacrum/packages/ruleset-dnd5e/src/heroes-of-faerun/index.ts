@@ -422,9 +422,7 @@ export const HeroesOfFaerun: RulesetExtension = {
     ...AllFaerunMartialSubclassEntities,
     ...AllFaerunMagicSubclassEntities,
   ],
-  progressionTable: {
-    1: [CharacterEffects.gainLoadoutSlot(GearLoadout, { count: 5 })],
-  },
+  progressionTable: { 1: [CharacterEffects.gainLoadoutSlot(GearLoadout, { count: 5 })] },
   content: [
     CollegeOfTheMoonSection,
     Content.linkEntity(CollegeOfTheMoonSection, MoonsInspiration),

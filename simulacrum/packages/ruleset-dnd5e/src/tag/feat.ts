@@ -151,12 +151,7 @@ export const Crafter = Traits.defineTrait('feat/crafter', {
 
 export const BattleMedic = Abilities.defineAbility('feat/healer/battle-medic', {
   name: 'Battle Medic',
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-  ],
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
   actions: [
     Actions.action({
       description: "You take the Utilize action and expend one use of a Healer's Kit to tend to a creature.",
@@ -190,22 +185,12 @@ export const Healer = Traits.defineTrait('feat/healer', {
 export const LuckPoints = ResourcePools.defineResourcePool('feat/lucky/luck-points', {
   name: 'Luck Points',
   size: ProficiencyBonus.variable,
-  refresh: [
-    {
-      period: GameTimeUnit.LongRest,
-      amount: RelativeAmount.All,
-    },
-  ],
+  refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const SpendLuck = Abilities.defineAbility('feat/lucky/spend-luck', {
   name: 'Lucky',
-  costs: [
-    {
-      cost: 1,
-      resource: LuckPoints,
-    },
-  ],
+  costs: [{ cost: 1, resource: LuckPoints }],
   actions: [
     Actions.action({
       name: 'Advantage',
@@ -217,9 +202,7 @@ export const SpendLuck = Abilities.defineAbility('feat/lucky/spend-luck', {
       class: ActionClass.Free,
       trigger: {
         event: TriggerEvent.Attacks,
-        subject: {
-          targets: [ActionRelation.Ally, ActionRelation.Enemy],
-        },
+        subject: { targets: [ActionRelation.Ally, ActionRelation.Enemy] },
         object: ActionRole.Self,
       },
       effects: [Actions.descriptive('The attack roll has Disadvantage.')],
@@ -243,9 +226,7 @@ export const MagicInitiateIntelligence = Traits.defineTrait('feat/magic-initiate
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.IntelligenceModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.IntelligenceModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
@@ -257,9 +238,7 @@ export const MagicInitiateWisdom = Traits.defineTrait('feat/magic-initiate/spell
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.WisdomModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.WisdomModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
@@ -271,26 +250,20 @@ export const MagicInitiateCharisma = Traits.defineTrait('feat/magic-initiate/spe
   effects: [
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.CharismaModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.CharismaModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
 
 export const SelectMagicInitiateClericCantrip = CharacterOptions.selectAbilityOption('feat/magic-initiate-cleric/select-cantrip', {
   name: 'Cantrips',
-  filter: {
-    tags: [Spells.Spell, Spells.Cantrip, Cleric],
-  },
+  filter: { tags: [Spells.Spell, Spells.Cantrip, Cleric] },
   loadout: null,
 })
 
 export const SelectMagicInitiateClericSpell = CharacterOptions.selectAbilityOption('feat/magic-initiate-cleric/select-spell', {
   name: 'Level 1 Spell',
-  filter: {
-    tags: [Spells.Spell, Spells.Rank1, Cleric],
-  },
+  filter: { tags: [Spells.Spell, Spells.Rank1, Cleric] },
   loadout: null,
 })
 
@@ -298,28 +271,14 @@ export const SelectMagicInitiateClericSpellcastingAbility = CharacterOptions.sel
   'feat/magic-initiate-cleric/select-spellcasting-ability',
   {
     name: 'Spellcasting Ability',
-    filter: {
-      specificOptions: [MagicInitiateIntelligence, MagicInitiateWisdom, MagicInitiateCharisma],
-    },
+    filter: { specificOptions: [MagicInitiateIntelligence, MagicInitiateWisdom, MagicInitiateCharisma] },
   }
 )
 
 export const MagicInitiateClericCasting = Abilities.defineAbility('feat/magic-initiate-cleric/casting', {
   name: 'Magic Initiate (Cleric)',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -349,17 +308,13 @@ export const MagicInitiateCleric = Traits.defineTrait('feat/magic-initiate-cleri
 
 export const SelectMagicInitiateDruidCantrip = CharacterOptions.selectAbilityOption('feat/magic-initiate-druid/select-cantrip', {
   name: 'Cantrips',
-  filter: {
-    tags: [Spells.Spell, Spells.Cantrip, Druid],
-  },
+  filter: { tags: [Spells.Spell, Spells.Cantrip, Druid] },
   loadout: null,
 })
 
 export const SelectMagicInitiateDruidSpell = CharacterOptions.selectAbilityOption('feat/magic-initiate-druid/select-spell', {
   name: 'Level 1 Spell',
-  filter: {
-    tags: [Spells.Spell, Spells.Rank1, Druid],
-  },
+  filter: { tags: [Spells.Spell, Spells.Rank1, Druid] },
   loadout: null,
 })
 
@@ -367,28 +322,14 @@ export const SelectMagicInitiateDruidSpellcastingAbility = CharacterOptions.sele
   'feat/magic-initiate-druid/select-spellcasting-ability',
   {
     name: 'Spellcasting Ability',
-    filter: {
-      specificOptions: [MagicInitiateIntelligence, MagicInitiateWisdom, MagicInitiateCharisma],
-    },
+    filter: { specificOptions: [MagicInitiateIntelligence, MagicInitiateWisdom, MagicInitiateCharisma] },
   }
 )
 
 export const MagicInitiateDruidCasting = Abilities.defineAbility('feat/magic-initiate-druid/casting', {
   name: 'Magic Initiate (Druid)',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -418,17 +359,13 @@ export const MagicInitiateDruid = Traits.defineTrait('feat/magic-initiate-druid'
 
 export const SelectMagicInitiateWizardCantrip = CharacterOptions.selectAbilityOption('feat/magic-initiate-wizard/select-cantrip', {
   name: 'Cantrips',
-  filter: {
-    tags: [Spells.Spell, Spells.Cantrip, Wizard],
-  },
+  filter: { tags: [Spells.Spell, Spells.Cantrip, Wizard] },
   loadout: null,
 })
 
 export const SelectMagicInitiateWizardSpell = CharacterOptions.selectAbilityOption('feat/magic-initiate-wizard/select-spell', {
   name: 'Level 1 Spell',
-  filter: {
-    tags: [Spells.Spell, Spells.Rank1, Wizard],
-  },
+  filter: { tags: [Spells.Spell, Spells.Rank1, Wizard] },
   loadout: null,
 })
 
@@ -436,28 +373,14 @@ export const SelectMagicInitiateWizardSpellcastingAbility = CharacterOptions.sel
   'feat/magic-initiate-wizard/select-spellcasting-ability',
   {
     name: 'Spellcasting Ability',
-    filter: {
-      specificOptions: [MagicInitiateIntelligence, MagicInitiateWisdom, MagicInitiateCharisma],
-    },
+    filter: { specificOptions: [MagicInitiateIntelligence, MagicInitiateWisdom, MagicInitiateCharisma] },
   }
 )
 
 export const MagicInitiateWizardCasting = Abilities.defineAbility('feat/magic-initiate-wizard/casting', {
   name: 'Magic Initiate (Wizard)',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -536,9 +459,7 @@ export const TavernBrawlerPush = Abilities.defineAbility('feat/tavern-brawler/pu
       class: ActionClass.Free,
       trigger: {
         event: TriggerEvent.HitsWithAttack,
-        source: {
-          tags: [UnarmedAttack],
-        },
+        source: { tags: [UnarmedAttack] },
         requirement: 'The attack is part of the Attack action on your turn.',
       },
       effects: [Actions.on(ActionRole.Object, [Actions.move(MovementType.Push, 5)])],
@@ -619,9 +540,7 @@ export const Actor = Traits.defineTrait('feat/actor', {
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('feat/actor/ability-score', {
         name: 'Ability Score +1',
-        filter: {
-          specificOptions: [AbilityScoreIncreases.FeatCharismaPlusOne],
-        },
+        filter: { specificOptions: [AbilityScoreIncreases.FeatCharismaPlusOne] },
       })
     ),
     CharacterEffects.descriptive(
@@ -672,17 +591,13 @@ export const ChargeAttack = Abilities.defineAbility('feat/charger/charge-attack'
       class: ActionClass.Free,
       trigger: {
         event: TriggerEvent.HitsWithAttack,
-        source: {
-          tags: [Melee],
-        },
+        source: { tags: [Melee] },
         requirement:
           'The attack is part of the Attack action, and you moved at least 10 feet in a straight line toward the target immediately before it.',
       },
       effects: [
         Actions.choose([
-          {
-            effects: [Actions.on(ActionRole.Object, [Actions.damage(RandomExpressions.dice(1, 8))])],
-          },
+          { effects: [Actions.on(ActionRole.Object, [Actions.damage(RandomExpressions.dice(1, 8))])] },
           {
             effects: [
               Actions.on(ActionRole.Object, [
@@ -781,9 +696,7 @@ export const CrossbowExpert = Traits.defineTrait('feat/crossbow-expert', {
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('feat/crossbow-expert/ability-score', {
         name: 'Ability Score +1',
-        filter: {
-          specificOptions: [AbilityScoreIncreases.FeatDexterityPlusOne],
-        },
+        filter: { specificOptions: [AbilityScoreIncreases.FeatDexterityPlusOne] },
       })
     ),
     CharacterEffects.descriptive(
@@ -850,17 +763,12 @@ export const DefensiveDuelistParry = Abilities.defineAbility('feat/defensive-due
       class: ActionClass.Reaction,
       trigger: {
         event: TriggerEvent.HitByAttack,
-        source: {
-          tags: [Melee],
-        },
+        source: { tags: [Melee] },
         requirement: "You're holding a Finesse weapon.",
       },
       effects: [
         Actions.on(ActionRole.Self, [
-          Actions.condition('Parry', {
-            duration: untilStartOfNextTurn,
-            effects: [Actions.bonus(ArmorClass, ProficiencyBonus.variable)],
-          }),
+          Actions.condition('Parry', { duration: untilStartOfNextTurn, effects: [Actions.bonus(ArmorClass, ProficiencyBonus.variable)] }),
         ]),
       ],
     }),
@@ -874,9 +782,7 @@ export const DefensiveDuelist = Traits.defineTrait('feat/defensive-duelist', {
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('feat/defensive-duelist/ability-score', {
         name: 'Ability Score +1',
-        filter: {
-          specificOptions: [AbilityScoreIncreases.FeatDexterityPlusOne],
-        },
+        filter: { specificOptions: [AbilityScoreIncreases.FeatDexterityPlusOne] },
       })
     ),
     CharacterEffects.gainAbility(DefensiveDuelistParry),
@@ -930,13 +836,7 @@ export const DualWielder = Traits.defineTrait('feat/dual-wielder', {
 
 export const SpeedyRecovery = Abilities.defineAbility('feat/durable/speedy-recovery', {
   name: 'Speedy Recovery',
-  costs: [
-    ...bonusAction,
-    {
-      cost: 1,
-      resource: HitPointDice.resource,
-    },
-  ],
+  costs: [...bonusAction, { cost: 1, resource: HitPointDice.resource }],
   actions: [
     Actions.action({ description: 'You roll the Hit Point Die you expend and regain Hit Points equal to the roll.', class: ActionClass.Action }),
   ],
@@ -948,9 +848,7 @@ export const Durable = Traits.defineTrait('feat/durable', {
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('feat/durable/ability-score', {
         name: 'Ability Score +1',
-        filter: {
-          specificOptions: [AbilityScoreIncreases.FeatConstitutionPlusOne],
-        },
+        filter: { specificOptions: [AbilityScoreIncreases.FeatConstitutionPlusOne] },
       })
     ),
     CharacterEffects.descriptive('**Defy Death:** you have **Advantage** on Death Saving Throws.'),
@@ -1045,9 +943,7 @@ export const FeyTouchedIntelligence = Traits.defineTrait('feat/fey-touched/intel
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.Intelligence, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.IntelligenceModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.IntelligenceModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
@@ -1060,9 +956,7 @@ export const FeyTouchedWisdom = Traits.defineTrait('feat/fey-touched/wisdom', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.Wisdom, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.WisdomModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.WisdomModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
@@ -1075,48 +969,26 @@ export const FeyTouchedCharisma = Traits.defineTrait('feat/fey-touched/charisma'
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.Charisma, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.CharismaModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.CharismaModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
 
 export const SelectFeyTouchedAbilityScore = CharacterOptions.selectTraitOption('feat/fey-touched/ability-score', {
   name: 'Ability Score +1',
-  filter: {
-    specificOptions: [FeyTouchedIntelligence, FeyTouchedWisdom, FeyTouchedCharisma],
-  },
+  filter: { specificOptions: [FeyTouchedIntelligence, FeyTouchedWisdom, FeyTouchedCharisma] },
 })
 
 export const SelectFeyTouchedSpell = CharacterOptions.selectAbilityOption('feat/fey-touched/select-spell', {
   name: 'Fey Magic',
-  filter: {
-    tags: [Spells.Spell, Spells.Rank1, [Spells.Divination, Spells.Enchantment]],
-  },
+  filter: { tags: [Spells.Spell, Spells.Rank1, [Spells.Divination, Spells.Enchantment]] },
   loadout: null,
 })
 
 export const FeyMagicMistyStep = Abilities.defineAbility('feat/fey-touched/misty-step', {
   name: 'Fey Magic: Misty Step',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.BonusActions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Misty Step without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -1128,20 +1000,8 @@ export const FeyMagicMistyStep = Abilities.defineAbility('feat/fey-touched/misty
 
 export const FeyMagicSpell = Abilities.defineAbility('feat/fey-touched/spell', {
   name: 'Fey Magic: Level 1 Spell',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -1203,9 +1063,7 @@ export const HeavyWeaponMastery = Abilities.defineAbility('feat/great-weapon-mas
       class: ActionClass.Free,
       trigger: {
         event: TriggerEvent.HitsWithAttack,
-        source: {
-          tags: [WeaponAttack],
-        },
+        source: { tags: [WeaponAttack] },
         requirement: 'The weapon has the Heavy property, and the attack is part of the Attack action on your turn.',
       },
       effects: [Actions.on(ActionRole.Object, [Actions.damage(ProficiencyBonus.variable)])],
@@ -1233,9 +1091,7 @@ export const GreatWeaponMaster = Traits.defineTrait('feat/great-weapon-master', 
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('feat/great-weapon-master/ability-score', {
         name: 'Ability Score +1',
-        filter: {
-          specificOptions: [AbilityScoreIncreases.FeatStrengthPlusOne],
-        },
+        filter: { specificOptions: [AbilityScoreIncreases.FeatStrengthPlusOne] },
       })
     ),
     CharacterEffects.gainAbility(HeavyWeaponMastery),
@@ -1371,9 +1227,7 @@ export const InspiringLeaderCharisma = Traits.defineTrait('feat/inspiring-leader
 
 export const SelectInspiringLeaderAbilityScore = CharacterOptions.selectTraitOption('feat/inspiring-leader/ability-score', {
   name: 'Ability Score +1',
-  filter: {
-    specificOptions: [InspiringLeaderWisdom, InspiringLeaderCharisma],
-  },
+  filter: { specificOptions: [InspiringLeaderWisdom, InspiringLeaderCharisma] },
 })
 
 export const InspiringLeader = Traits.defineTrait('feat/inspiring-leader', {
@@ -1423,9 +1277,7 @@ export const KeenMind = Traits.defineTrait('feat/keen-mind', {
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('feat/keen-mind/ability-score', {
         name: 'Ability Score +1',
-        filter: {
-          specificOptions: [AbilityScoreIncreases.FeatIntelligencePlusOne],
-        },
+        filter: { specificOptions: [AbilityScoreIncreases.FeatIntelligencePlusOne] },
       })
     ),
     CharacterEffects.gainCharacterOption(SelectLoreKnowledge),
@@ -1463,21 +1315,11 @@ export const MageSlayerGuardedMind = Abilities.defineAbility('feat/mage-slayer/g
   resource: {
     size: 1,
     refresh: [
-      {
-        period: GameTimeUnit.ShortRest,
-        amount: RelativeAmount.All,
-      },
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
+      { period: GameTimeUnit.ShortRest, amount: RelativeAmount.All },
+      { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Free,
@@ -1555,12 +1397,7 @@ export const MediumArmorMaster = Traits.defineTrait('feat/medium-armor-master', 
         },
       })
     ),
-    CharacterEffects.modifyCharacteristic(
-      ArmorClass,
-      Attributes.modifier(Patches.sum(1), {
-        condition: IsDexterousWearer,
-      })
-    ),
+    CharacterEffects.modifyCharacteristic(ArmorClass, Attributes.modifier(Patches.sum(1), { condition: IsDexterousWearer })),
   ],
   name: 'Medium Armor Master',
   tags: [Feat],
@@ -1704,9 +1541,7 @@ export const BrewPoisonDexterity = Abilities.defineAbility('feat/poisoner/brew-p
             triggers: [
               Actions.trigger({
                 event: TriggerEvent.HitsWithAttack,
-                source: {
-                  tags: [WeaponAttack],
-                },
+                source: { tags: [WeaponAttack] },
                 requirement: 'You attack with the poisoned item and deal damage.',
                 effects: [
                   Actions.on(ActionRole.Object, [
@@ -1717,9 +1552,7 @@ export const BrewPoisonDexterity = Abilities.defineAbility('feat/poisoner/brew-p
                       outcomes: {
                         success: [
                           Actions.damage(RandomExpressions.dice(2, 8), Poison),
-                          Actions.condition(Poisoned, {
-                            duration: untilEndOfNextTurn,
-                          }),
+                          Actions.condition(Poisoned, { duration: untilEndOfNextTurn }),
                         ],
                       },
                     }),
@@ -1758,9 +1591,7 @@ export const BrewPoisonIntelligence = Abilities.defineAbility('feat/poisoner/bre
             triggers: [
               Actions.trigger({
                 event: TriggerEvent.HitsWithAttack,
-                source: {
-                  tags: [WeaponAttack],
-                },
+                source: { tags: [WeaponAttack] },
                 requirement: 'You attack with the poisoned item and deal damage.',
                 effects: [
                   Actions.on(ActionRole.Object, [
@@ -1771,9 +1602,7 @@ export const BrewPoisonIntelligence = Abilities.defineAbility('feat/poisoner/bre
                       outcomes: {
                         success: [
                           Actions.damage(RandomExpressions.dice(2, 8), Poison),
-                          Actions.condition(Poisoned, {
-                            duration: untilEndOfNextTurn,
-                          }),
+                          Actions.condition(Poisoned, { duration: untilEndOfNextTurn }),
                         ],
                       },
                     }),
@@ -1812,9 +1641,7 @@ export const PoisonerIntelligence = Traits.defineTrait('feat/poisoner/intelligen
 
 export const SelectPoisonerAbilityScore = CharacterOptions.selectTraitOption('feat/poisoner/ability-score', {
   name: 'Ability Score +1',
-  filter: {
-    specificOptions: [PoisonerDexterity, PoisonerIntelligence],
-  },
+  filter: { specificOptions: [PoisonerDexterity, PoisonerIntelligence] },
 })
 
 export const Poisoner = Traits.defineTrait('feat/poisoner', {
@@ -2053,9 +1880,7 @@ export const RitualCasterIntelligence = Traits.defineTrait('feat/ritual-caster/i
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.Intelligence, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.IntelligenceModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.IntelligenceModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
@@ -2068,9 +1893,7 @@ export const RitualCasterWisdom = Traits.defineTrait('feat/ritual-caster/wisdom'
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.Wisdom, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.WisdomModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.WisdomModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
@@ -2083,44 +1906,26 @@ export const RitualCasterCharisma = Traits.defineTrait('feat/ritual-caster/chari
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.Charisma, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.CharismaModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.CharismaModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
 
 export const SelectRitualCasterAbilityScore = CharacterOptions.selectTraitOption('feat/ritual-caster/ability-score', {
   name: 'Ability Score +1',
-  filter: {
-    specificOptions: [RitualCasterIntelligence, RitualCasterWisdom, RitualCasterCharisma],
-  },
+  filter: { specificOptions: [RitualCasterIntelligence, RitualCasterWisdom, RitualCasterCharisma] },
 })
 
 export const SelectRitualCasterSpell = CharacterOptions.selectAbilityOption('feat/ritual-caster/select-spell', {
   name: 'Ritual Spells',
-  filter: {
-    tags: [Spells.Spell, Spells.Rank1, Spells.Ritual],
-  },
+  filter: { tags: [Spells.Spell, Spells.Rank1, Spells.Ritual] },
   loadout: null,
 })
 
 export const QuickRitual = Abilities.defineAbility('feat/ritual-caster/quick-ritual', {
   name: 'Quick Ritual',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -2206,9 +2011,7 @@ export const ShadowTouchedIntelligence = Traits.defineTrait('feat/shadow-touched
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.Intelligence, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.IntelligenceModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.IntelligenceModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
@@ -2221,9 +2024,7 @@ export const ShadowTouchedWisdom = Traits.defineTrait('feat/shadow-touched/wisdo
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.Wisdom, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.WisdomModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.WisdomModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
@@ -2236,48 +2037,26 @@ export const ShadowTouchedCharisma = Traits.defineTrait('feat/shadow-touched/cha
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.Charisma, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.CharismaModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.CharismaModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
 
 export const SelectShadowTouchedAbilityScore = CharacterOptions.selectTraitOption('feat/shadow-touched/ability-score', {
   name: 'Ability Score +1',
-  filter: {
-    specificOptions: [ShadowTouchedIntelligence, ShadowTouchedWisdom, ShadowTouchedCharisma],
-  },
+  filter: { specificOptions: [ShadowTouchedIntelligence, ShadowTouchedWisdom, ShadowTouchedCharisma] },
 })
 
 export const SelectShadowTouchedSpell = CharacterOptions.selectAbilityOption('feat/shadow-touched/select-spell', {
   name: 'Shadow Magic',
-  filter: {
-    tags: [Spells.Spell, Spells.Rank1, [Spells.Illusion, Spells.Necromancy]],
-  },
+  filter: { tags: [Spells.Spell, Spells.Rank1, [Spells.Illusion, Spells.Necromancy]] },
   loadout: null,
 })
 
 export const ShadowMagicInvisibility = Abilities.defineAbility('feat/shadow-touched/invisibility', {
   name: 'Shadow Magic: Invisibility',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Invisibility without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -2289,20 +2068,8 @@ export const ShadowMagicInvisibility = Abilities.defineAbility('feat/shadow-touc
 
 export const ShadowMagicSpell = Abilities.defineAbility('feat/shadow-touched/spell', {
   name: 'Shadow Magic: Level 1 Spell',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -2335,9 +2102,7 @@ export const Sharpshooter = Traits.defineTrait('feat/sharpshooter', {
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('feat/sharpshooter/ability-score', {
         name: 'Ability Score +1',
-        filter: {
-          specificOptions: [AbilityScoreIncreases.FeatDexterityPlusOne],
-        },
+        filter: { specificOptions: [AbilityScoreIncreases.FeatDexterityPlusOne] },
       })
     ),
     CharacterEffects.descriptive('**Bypass Cover:** your ranged attacks with weapons ignore **Half Cover** and **Three-Quarters Cover**.'),
@@ -2363,9 +2128,7 @@ export const ShieldBash = Abilities.defineAbility('feat/shield-master/shield-bas
       class: ActionClass.Free,
       trigger: {
         event: TriggerEvent.HitsWithAttack,
-        source: {
-          tags: [WeaponAttack, Melee],
-        },
+        source: { tags: [WeaponAttack, Melee] },
         requirement: 'The attack is part of the Attack action, and the target is within 5 feet of you.',
       },
       effects: [
@@ -2376,19 +2139,7 @@ export const ShieldBash = Abilities.defineAbility('feat/shield-master/shield-bas
             defenderRolls: true,
             outcomes: {
               success: [
-                Actions.choose(
-                  [
-                    {
-                      effects: [Actions.move(MovementType.Push, 5)],
-                    },
-                    {
-                      effects: [Actions.condition(Prone)],
-                    },
-                  ],
-                  {
-                    by: ActionRole.Self,
-                  }
-                ),
+                Actions.choose([{ effects: [Actions.move(MovementType.Push, 5)] }, { effects: [Actions.condition(Prone)] }], { by: ActionRole.Self }),
               ],
             },
           }),
@@ -2419,9 +2170,7 @@ export const ShieldMaster = Traits.defineTrait('feat/shield-master', {
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('feat/shield-master/ability-score', {
         name: 'Ability Score +1',
-        filter: {
-          specificOptions: [AbilityScoreIncreases.FeatStrengthPlusOne],
-        },
+        filter: { specificOptions: [AbilityScoreIncreases.FeatStrengthPlusOne] },
       })
     ),
     CharacterEffects.gainAbility(ShieldBash),
@@ -2473,9 +2222,7 @@ export const Skulker = Traits.defineTrait('feat/skulker', {
     CharacterEffects.gainCharacterOption(
       CharacterOptions.selectTraitOption('feat/skulker/ability-score', {
         name: 'Ability Score +1',
-        filter: {
-          specificOptions: [AbilityScoreIncreases.FeatDexterityPlusOne],
-        },
+        filter: { specificOptions: [AbilityScoreIncreases.FeatDexterityPlusOne] },
       })
     ),
     CharacterEffects.descriptive('You have **Blindsight** with a range of 10 feet.'),
@@ -2505,10 +2252,7 @@ export const Hamstring = Abilities.defineAbility('feat/slasher/hamstring', {
       },
       effects: [
         Actions.on(ActionRole.Object, [
-          Actions.condition('Hamstring', {
-            duration: untilStartOfNextTurn,
-            effects: [Actions.bonus(MovementSpeed, -10)],
-          }),
+          Actions.condition('Hamstring', { duration: untilStartOfNextTurn, effects: [Actions.bonus(MovementSpeed, -10)] }),
         ]),
       ],
     }),
@@ -2605,19 +2349,9 @@ export const TelekineticShoveIntelligence = Abilities.defineAbility('feat/teleki
               defenderRolls: true,
               outcomes: {
                 success: [
-                  Actions.choose(
-                    [
-                      {
-                        effects: [Actions.move(MovementType.Pull, 5)],
-                      },
-                      {
-                        effects: [Actions.move(MovementType.Push, 5)],
-                      },
-                    ],
-                    {
-                      by: ActionRole.Self,
-                    }
-                  ),
+                  Actions.choose([{ effects: [Actions.move(MovementType.Pull, 5)] }, { effects: [Actions.move(MovementType.Push, 5)] }], {
+                    by: ActionRole.Self,
+                  }),
                 ],
               },
             }),
@@ -2646,19 +2380,9 @@ export const TelekineticShoveWisdom = Abilities.defineAbility('feat/telekinetic/
               defenderRolls: true,
               outcomes: {
                 success: [
-                  Actions.choose(
-                    [
-                      {
-                        effects: [Actions.move(MovementType.Pull, 5)],
-                      },
-                      {
-                        effects: [Actions.move(MovementType.Push, 5)],
-                      },
-                    ],
-                    {
-                      by: ActionRole.Self,
-                    }
-                  ),
+                  Actions.choose([{ effects: [Actions.move(MovementType.Pull, 5)] }, { effects: [Actions.move(MovementType.Push, 5)] }], {
+                    by: ActionRole.Self,
+                  }),
                 ],
               },
             }),
@@ -2687,19 +2411,9 @@ export const TelekineticShoveCharisma = Abilities.defineAbility('feat/telekineti
               defenderRolls: true,
               outcomes: {
                 success: [
-                  Actions.choose(
-                    [
-                      {
-                        effects: [Actions.move(MovementType.Pull, 5)],
-                      },
-                      {
-                        effects: [Actions.move(MovementType.Push, 5)],
-                      },
-                    ],
-                    {
-                      by: ActionRole.Self,
-                    }
-                  ),
+                  Actions.choose([{ effects: [Actions.move(MovementType.Pull, 5)] }, { effects: [Actions.move(MovementType.Push, 5)] }], {
+                    by: ActionRole.Self,
+                  }),
                 ],
               },
             }),
@@ -2719,9 +2433,7 @@ export const TelekineticIntelligence = Traits.defineTrait('feat/telekinetic/inte
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.Intelligence, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.IntelligenceModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.IntelligenceModifier.variable), { combinability: SpellcastingAbility })
     ),
     CharacterEffects.gainAbility(TelekineticShoveIntelligence),
   ],
@@ -2735,9 +2447,7 @@ export const TelekineticWisdom = Traits.defineTrait('feat/telekinetic/wisdom', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.Wisdom, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.WisdomModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.WisdomModifier.variable), { combinability: SpellcastingAbility })
     ),
     CharacterEffects.gainAbility(TelekineticShoveWisdom),
   ],
@@ -2751,9 +2461,7 @@ export const TelekineticCharisma = Traits.defineTrait('feat/telekinetic/charisma
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.Charisma, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.CharismaModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.CharismaModifier.variable), { combinability: SpellcastingAbility })
     ),
     CharacterEffects.gainAbility(TelekineticShoveCharisma),
   ],
@@ -2761,9 +2469,7 @@ export const TelekineticCharisma = Traits.defineTrait('feat/telekinetic/charisma
 
 export const SelectTelekineticAbilityScore = CharacterOptions.selectTraitOption('feat/telekinetic/ability-score', {
   name: 'Ability Score +1',
-  filter: {
-    specificOptions: [TelekineticIntelligence, TelekineticWisdom, TelekineticCharisma],
-  },
+  filter: { specificOptions: [TelekineticIntelligence, TelekineticWisdom, TelekineticCharisma] },
 })
 
 export const Telekinetic = Traits.defineTrait('feat/telekinetic', {
@@ -2787,9 +2493,7 @@ export const TelepathicIntelligence = Traits.defineTrait('feat/telepathic/intell
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.Intelligence, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.IntelligenceModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.IntelligenceModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
@@ -2802,9 +2506,7 @@ export const TelepathicWisdom = Traits.defineTrait('feat/telepathic/wisdom', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.Wisdom, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.WisdomModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.WisdomModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
@@ -2817,40 +2519,20 @@ export const TelepathicCharisma = Traits.defineTrait('feat/telepathic/charisma',
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.Charisma, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(
       PlayerCharacteristics.SpellcastingModifier,
-      Attributes.modifier(Patches.sum(PlayerCharacteristics.CharismaModifier.variable), {
-        combinability: SpellcastingAbility,
-      })
+      Attributes.modifier(Patches.sum(PlayerCharacteristics.CharismaModifier.variable), { combinability: SpellcastingAbility })
     ),
   ],
 })
 
 export const SelectTelepathicAbilityScore = CharacterOptions.selectTraitOption('feat/telepathic/ability-score', {
   name: 'Ability Score +1',
-  filter: {
-    specificOptions: [TelepathicIntelligence, TelepathicWisdom, TelepathicCharisma],
-  },
+  filter: { specificOptions: [TelepathicIntelligence, TelepathicWisdom, TelepathicCharisma] },
 })
 
 export const TelepathicDetectThoughts = Abilities.defineAbility('feat/telepathic/detect-thoughts', {
   name: 'Telepathic: Detect Thoughts',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-      resource: ActionEconomy.Actions,
-    },
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -2940,27 +2622,12 @@ export const WeaponMaster = Traits.defineTrait('feat/weapon-master', {
 
 export const PeerlessAim = Abilities.defineAbility('feat/boon-of-combat-prowess/peerless-aim', {
   name: 'Peerless Aim',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.Turn,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.Turn, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Free,
-      trigger: {
-        event: TriggerEvent.FailsTest,
-        tests: [AttackRoll],
-      },
+      trigger: { event: TriggerEvent.FailsTest, tests: [AttackRoll] },
       effects: [Actions.descriptive("The attack hits instead. You can't do this again until the start of your next turn.")],
     }),
   ],
@@ -3173,25 +2840,12 @@ export const ImproveFate = Abilities.defineAbility('feat/boon-of-fate/improve-fa
   resource: {
     size: 1,
     refresh: [
-      {
-        period: GameTimeUnit.Encounter,
-        amount: RelativeAmount.All,
-      },
-      {
-        period: GameTimeUnit.ShortRest,
-        amount: RelativeAmount.All,
-      },
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
+      { period: GameTimeUnit.Encounter, amount: RelativeAmount.All },
+      { period: GameTimeUnit.ShortRest, amount: RelativeAmount.All },
+      { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -3308,9 +2962,7 @@ export const BoonOfIrresistibleOffenseDexterity = Traits.defineTrait('feat/boon-
 
 export const SelectBoonOfIrresistibleOffenseAbilityScore = CharacterOptions.selectTraitOption('feat/boon-of-irresistible-offense/ability-score', {
   name: 'Ability Score +1',
-  filter: {
-    specificOptions: [BoonOfIrresistibleOffenseStrength, BoonOfIrresistibleOffenseDexterity],
-  },
+  filter: { specificOptions: [BoonOfIrresistibleOffenseStrength, BoonOfIrresistibleOffenseDexterity] },
 })
 
 export const BoonOfIrresistibleOffense = Traits.defineTrait('feat/boon-of-irresistible-offense', {
@@ -3325,20 +2977,8 @@ export const BoonOfIrresistibleOffense = Traits.defineTrait('feat/boon-of-irresi
 
 export const LastStand = Abilities.defineAbility('feat/boon-of-recovery/last-stand', {
   name: 'Last Stand',
-  resource: {
-    size: 1,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [{ cost: 1 }],
   actions: [
     Actions.action({
       description: 'When you would be reduced to 0 Hit Points, you drop to 1 Hit Point instead and regain Hit Points.',
@@ -3361,21 +3001,8 @@ export const LastStand = Abilities.defineAbility('feat/boon-of-recovery/last-sta
 
 export const RecoverVitality = Abilities.defineAbility('feat/boon-of-recovery/recover-vitality', {
   name: 'Recover Vitality',
-  resource: {
-    size: 10,
-    refresh: [
-      {
-        period: GameTimeUnit.LongRest,
-        amount: RelativeAmount.All,
-      },
-    ],
-  },
-  costs: [
-    ...bonusAction,
-    {
-      cost: 1,
-    },
-  ],
+  resource: { size: 10, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
+  costs: [...bonusAction, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -3611,13 +3238,7 @@ export const EscapeArtist = Abilities.defineAbility('feat/boon-of-speed/escape-a
     Actions.action({
       description: 'You take the Disengage action.',
       class: ActionClass.Action,
-      effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.end({
-            filter: [Grappled],
-          }),
-        ]),
-      ],
+      effects: [Actions.on(ActionRole.Self, [Actions.end({ filter: [Grappled] })])],
     }),
   ],
   universal: false,

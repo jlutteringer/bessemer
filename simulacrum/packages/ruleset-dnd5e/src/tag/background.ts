@@ -52,9 +52,7 @@ export const AcolytePlusOneToAll = Traits.defineTrait('background/acolyte/abilit
 
 export const SelectAcolyteAbilityScores = CharacterOptions.selectTraitOption('background/acolyte/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [AcolytePlusTwoPlusOne, AcolytePlusOneToAll],
-  },
+  filter: { specificOptions: [AcolytePlusTwoPlusOne, AcolytePlusOneToAll] },
 })
 
 export const Acolyte = Traits.defineTrait('background/acolyte', {
@@ -108,9 +106,7 @@ export const ArtisanPlusOneToAll = Traits.defineTrait('background/artisan/abilit
 
 export const SelectArtisanAbilityScores = CharacterOptions.selectTraitOption('background/artisan/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [ArtisanPlusTwoPlusOne, ArtisanPlusOneToAll],
-  },
+  filter: { specificOptions: [ArtisanPlusTwoPlusOne, ArtisanPlusOneToAll] },
 })
 
 export const Artisan = Traits.defineTrait('background/artisan', {
@@ -164,9 +160,7 @@ export const CharlatanPlusOneToAll = Traits.defineTrait('background/charlatan/ab
 
 export const SelectCharlatanAbilityScores = CharacterOptions.selectTraitOption('background/charlatan/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [CharlatanPlusTwoPlusOne, CharlatanPlusOneToAll],
-  },
+  filter: { specificOptions: [CharlatanPlusTwoPlusOne, CharlatanPlusOneToAll] },
 })
 
 export const Charlatan = Traits.defineTrait('background/charlatan', {
@@ -228,9 +222,7 @@ export const CriminalPlusOneToAll = Traits.defineTrait('background/criminal/abil
 
 export const SelectCriminalAbilityScores = CharacterOptions.selectTraitOption('background/criminal/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [CriminalPlusTwoPlusOne, CriminalPlusOneToAll],
-  },
+  filter: { specificOptions: [CriminalPlusTwoPlusOne, CriminalPlusOneToAll] },
 })
 
 export const Criminal = Traits.defineTrait('background/criminal', {
@@ -284,9 +276,7 @@ export const EntertainerPlusOneToAll = Traits.defineTrait('background/entertaine
 
 export const SelectEntertainerAbilityScores = CharacterOptions.selectTraitOption('background/entertainer/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [EntertainerPlusTwoPlusOne, EntertainerPlusOneToAll],
-  },
+  filter: { specificOptions: [EntertainerPlusTwoPlusOne, EntertainerPlusOneToAll] },
 })
 
 export const Entertainer = Traits.defineTrait('background/entertainer', {
@@ -340,9 +330,7 @@ export const FarmerPlusOneToAll = Traits.defineTrait('background/farmer/ability-
 
 export const SelectFarmerAbilityScores = CharacterOptions.selectTraitOption('background/farmer/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [FarmerPlusTwoPlusOne, FarmerPlusOneToAll],
-  },
+  filter: { specificOptions: [FarmerPlusTwoPlusOne, FarmerPlusOneToAll] },
 })
 
 export const Farmer = Traits.defineTrait('background/farmer', {
@@ -396,9 +384,7 @@ export const GuardPlusOneToAll = Traits.defineTrait('background/guard/ability-sc
 
 export const SelectGuardAbilityScores = CharacterOptions.selectTraitOption('background/guard/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [GuardPlusTwoPlusOne, GuardPlusOneToAll],
-  },
+  filter: { specificOptions: [GuardPlusTwoPlusOne, GuardPlusOneToAll] },
 })
 
 export const Guard = Traits.defineTrait('background/guard', {
@@ -452,9 +438,7 @@ export const GuidePlusOneToAll = Traits.defineTrait('background/guide/ability-sc
 
 export const SelectGuideAbilityScores = CharacterOptions.selectTraitOption('background/guide/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [GuidePlusTwoPlusOne, GuidePlusOneToAll],
-  },
+  filter: { specificOptions: [GuidePlusTwoPlusOne, GuidePlusOneToAll] },
 })
 
 export const Guide = Traits.defineTrait('background/guide', {
@@ -508,9 +492,7 @@ export const HermitPlusOneToAll = Traits.defineTrait('background/hermit/ability-
 
 export const SelectHermitAbilityScores = CharacterOptions.selectTraitOption('background/hermit/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [HermitPlusTwoPlusOne, HermitPlusOneToAll],
-  },
+  filter: { specificOptions: [HermitPlusTwoPlusOne, HermitPlusOneToAll] },
 })
 
 export const Hermit = Traits.defineTrait('background/hermit', {
@@ -572,9 +554,7 @@ export const MerchantPlusOneToAll = Traits.defineTrait('background/merchant/abil
 
 export const SelectMerchantAbilityScores = CharacterOptions.selectTraitOption('background/merchant/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [MerchantPlusTwoPlusOne, MerchantPlusOneToAll],
-  },
+  filter: { specificOptions: [MerchantPlusTwoPlusOne, MerchantPlusOneToAll] },
 })
 
 export const Merchant = Traits.defineTrait('background/merchant', {
@@ -628,9 +608,7 @@ export const NoblePlusOneToAll = Traits.defineTrait('background/noble/ability-sc
 
 export const SelectNobleAbilityScores = CharacterOptions.selectTraitOption('background/noble/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [NoblePlusTwoPlusOne, NoblePlusOneToAll],
-  },
+  filter: { specificOptions: [NoblePlusTwoPlusOne, NoblePlusOneToAll] },
 })
 
 export const Noble = Traits.defineTrait('background/noble', {
@@ -692,9 +670,7 @@ export const SagePlusOneToAll = Traits.defineTrait('background/sage/ability-scor
 
 export const SelectSageAbilityScores = CharacterOptions.selectTraitOption('background/sage/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [SagePlusTwoPlusOne, SagePlusOneToAll],
-  },
+  filter: { specificOptions: [SagePlusTwoPlusOne, SagePlusOneToAll] },
 })
 
 export const Sage = Traits.defineTrait('background/sage', {
@@ -748,9 +724,7 @@ export const SailorPlusOneToAll = Traits.defineTrait('background/sailor/ability-
 
 export const SelectSailorAbilityScores = CharacterOptions.selectTraitOption('background/sailor/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [SailorPlusTwoPlusOne, SailorPlusOneToAll],
-  },
+  filter: { specificOptions: [SailorPlusTwoPlusOne, SailorPlusOneToAll] },
 })
 
 export const Sailor = Traits.defineTrait('background/sailor', {
@@ -804,9 +778,7 @@ export const ScribePlusOneToAll = Traits.defineTrait('background/scribe/ability-
 
 export const SelectScribeAbilityScores = CharacterOptions.selectTraitOption('background/scribe/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [ScribePlusTwoPlusOne, ScribePlusOneToAll],
-  },
+  filter: { specificOptions: [ScribePlusTwoPlusOne, ScribePlusOneToAll] },
 })
 
 export const Scribe = Traits.defineTrait('background/scribe', {
@@ -860,9 +832,7 @@ export const SoldierPlusOneToAll = Traits.defineTrait('background/soldier/abilit
 
 export const SelectSoldierAbilityScores = CharacterOptions.selectTraitOption('background/soldier/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [SoldierPlusTwoPlusOne, SoldierPlusOneToAll],
-  },
+  filter: { specificOptions: [SoldierPlusTwoPlusOne, SoldierPlusOneToAll] },
 })
 
 export const Soldier = Traits.defineTrait('background/soldier', {
@@ -916,9 +886,7 @@ export const WayfarerPlusOneToAll = Traits.defineTrait('background/wayfarer/abil
 
 export const SelectWayfarerAbilityScores = CharacterOptions.selectTraitOption('background/wayfarer/ability-scores/select', {
   name: 'Ability Scores',
-  filter: {
-    specificOptions: [WayfarerPlusTwoPlusOne, WayfarerPlusOneToAll],
-  },
+  filter: { specificOptions: [WayfarerPlusTwoPlusOne, WayfarerPlusOneToAll] },
 })
 
 export const Wayfarer = Traits.defineTrait('background/wayfarer', {
