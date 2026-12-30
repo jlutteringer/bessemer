@@ -51,6 +51,7 @@ import { AllSkillProficiencies, SkillProficiency } from '@simulacrum/ruleset-khy
 import { SkillsContent } from '@simulacrum/ruleset-khydrian-drift/content/content-skills'
 import { CreaturesAndCharactersContent } from '@simulacrum/ruleset-khydrian-drift/content/content-creatures-and-characters'
 import { CombatContent } from '@simulacrum/ruleset-khydrian-drift/content/content-combat'
+import { EquipmentContent } from '@simulacrum/ruleset-khydrian-drift/content/content-equipment'
 import { AllConditions } from '@simulacrum/ruleset-khydrian-drift/condition'
 import { AllDamageTypes } from '@simulacrum/ruleset-khydrian-drift/damage-type'
 import { AllCreatureTypes } from '@simulacrum/ruleset-khydrian-drift/creature-type'
@@ -200,5 +201,5 @@ export const KhydrianDrift: Ruleset = {
     19: [CharacterEffects.gainCharacterOption(SelectAttributeIncrease), CharacterEffects.gainCharacterOption(SelectTraitOption)],
     20: [CharacterEffects.gainCharacterOption(SelectAttributeIncrease), CharacterEffects.gainCharacterOption(SelectTraitOption)],
   },
-  content: [...CreaturesAndCharactersContent, ...CombatContent, ...SkillsContent],
+  content: [...CreaturesAndCharactersContent, ...CombatContent, ...EquipmentContent, ...SkillsContent],
 }

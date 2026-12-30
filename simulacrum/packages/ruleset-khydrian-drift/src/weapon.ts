@@ -21,6 +21,18 @@ export const Melee = Tags.defineActionTag('melee', { name: 'Melee', description:
 
 export const Ranged = Tags.defineActionTag('ranged', { name: 'Ranged', description: 'An attack made against a creature at a distance.' })
 
+export const MeleeWeapon = Tags.defineAbilityTag('weapon/melee', {
+  name: 'Melee',
+  description:
+    'This weapon makes [melee attacks](content:combat/melee-attacks) against creatures within its reach, using your [Brawn](characteristic:brawn).',
+})
+
+export const RangedWeapon = Tags.defineAbilityTag('weapon/ranged', {
+  name: 'Ranged',
+  description:
+    'This weapon makes [ranged attacks](content:combat/ranged-attacks) against creatures at a distance, using your [Agility](characteristic:agility).',
+})
+
 export const OneHanded = Tags.defineAbilityTag('weapon/one-handed', {
   name: 'One-Handed',
   description: 'This weapon is wielded in one hand.',
@@ -31,14 +43,14 @@ export const TwoHanded = Tags.defineAbilityTag('weapon/two-handed', {
   description: 'This weapon requires two hands to wield.',
 })
 
-export const DualWield = Tags.defineAbilityTag('weapon/dual-wield', {
-  name: 'Dual Wield',
-  description: 'This weapon can be wielded alongside another Dual Wield weapon for [two-weapon fighting](content:combat/two-weapon-fighting).',
+export const Light = Tags.defineAbilityTag('weapon/light', {
+  name: 'Light',
+  description: 'This weapon can be wielded alongside another Light weapon for [two-weapon fighting](content:combat/two-weapon-fighting).',
 })
 
 export const Handgun = Abilities.defineAbility('weapon/handgun', {
   name: 'Handgun',
-  tags: [Weapon, OneHanded],
+  tags: [Weapon, RangedWeapon, OneHanded, Light],
   loadout: WeaponLoadout,
   actions: [
     Actions.attack({
@@ -58,7 +70,7 @@ export const Handgun = Abilities.defineAbility('weapon/handgun', {
 
 export const Dagger = Abilities.defineAbility('weapon/dagger', {
   name: 'Dagger',
-  tags: [Weapon, DualWield],
+  tags: [Weapon, MeleeWeapon, OneHanded, Light],
   loadout: WeaponLoadout,
   actions: [
     Actions.attack({
@@ -76,9 +88,89 @@ export const Dagger = Abilities.defineAbility('weapon/dagger', {
   costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
 })
 
+export const Saber = Abilities.defineAbility('weapon/saber', {
+  name: 'Saber',
+  tags: [Weapon, MeleeWeapon, OneHanded],
+  loadout: WeaponLoadout,
+  actions: [
+    Actions.attack({
+      name: 'Attack with Saber',
+      tags: [Melee],
+      class: ActionClass.Action,
+      range: RangeBand.Touch,
+      offense: BrawnAttackRating,
+      defense: ArmorClass,
+      dice: RandomExpressions.dice(1, 8),
+      damageType: Physical,
+      potency: BrawnPotency,
+    }),
+  ],
+  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
+})
+
+export const Claymore = Abilities.defineAbility('weapon/claymore', {
+  name: 'Claymore',
+  tags: [Weapon, MeleeWeapon, TwoHanded],
+  loadout: WeaponLoadout,
+  actions: [
+    Actions.attack({
+      name: 'Attack with Claymore',
+      tags: [Melee],
+      class: ActionClass.Action,
+      range: RangeBand.Touch,
+      offense: BrawnAttackRating,
+      defense: ArmorClass,
+      dice: RandomExpressions.dice(2, 6),
+      damageType: Physical,
+      potency: BrawnPotency,
+    }),
+  ],
+  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
+})
+
+export const Glaive = Abilities.defineAbility('weapon/glaive', {
+  name: 'Glaive',
+  tags: [Weapon, MeleeWeapon, TwoHanded],
+  loadout: WeaponLoadout,
+  actions: [
+    Actions.attack({
+      name: 'Attack with Glaive',
+      tags: [Melee],
+      class: ActionClass.Action,
+      range: 2,
+      offense: BrawnAttackRating,
+      defense: ArmorClass,
+      dice: RandomExpressions.dice(1, 10),
+      damageType: Physical,
+      potency: BrawnPotency,
+    }),
+  ],
+  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
+})
+
+export const GravityHammer = Abilities.defineAbility('weapon/gravity-hammer', {
+  name: 'Gravity Hammer',
+  tags: [Weapon, MeleeWeapon, TwoHanded],
+  loadout: WeaponLoadout,
+  actions: [
+    Actions.attack({
+      name: 'Attack with Gravity Hammer',
+      tags: [Melee],
+      class: ActionClass.Action,
+      range: RangeBand.Touch,
+      offense: BrawnAttackRating,
+      defense: ArmorClass,
+      dice: RandomExpressions.dice(4, 6),
+      damageType: Physical,
+      potency: BrawnPotency,
+    }),
+  ],
+  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
+})
+
 export const SubmachineGun = Abilities.defineAbility('weapon/submachine-gun', {
   name: 'Submachine Gun',
-  tags: [Weapon, OneHanded],
+  tags: [Weapon, RangedWeapon, OneHanded],
   loadout: WeaponLoadout,
   actions: [
     Actions.attack({
@@ -98,7 +190,7 @@ export const SubmachineGun = Abilities.defineAbility('weapon/submachine-gun', {
 
 export const HandCannon = Abilities.defineAbility('weapon/hand-cannon', {
   name: 'Hand Cannon',
-  tags: [Weapon, OneHanded],
+  tags: [Weapon, RangedWeapon, OneHanded],
   loadout: WeaponLoadout,
   actions: [
     Actions.attack({
@@ -118,7 +210,7 @@ export const HandCannon = Abilities.defineAbility('weapon/hand-cannon', {
 
 export const Carbine = Abilities.defineAbility('weapon/carbine', {
   name: 'Carbine',
-  tags: [Weapon, TwoHanded],
+  tags: [Weapon, RangedWeapon, TwoHanded],
   loadout: WeaponLoadout,
   actions: [
     Actions.attack({
@@ -138,7 +230,7 @@ export const Carbine = Abilities.defineAbility('weapon/carbine', {
 
 export const Shotgun = Abilities.defineAbility('weapon/shotgun', {
   name: 'Shotgun',
-  tags: [Weapon, TwoHanded],
+  tags: [Weapon, RangedWeapon, TwoHanded],
   loadout: WeaponLoadout,
   actions: [
     Actions.attack({
@@ -158,7 +250,7 @@ export const Shotgun = Abilities.defineAbility('weapon/shotgun', {
 
 export const SniperRifle = Abilities.defineAbility('weapon/sniper-rifle', {
   name: 'Sniper Rifle',
-  tags: [Weapon, TwoHanded],
+  tags: [Weapon, RangedWeapon, TwoHanded],
   loadout: WeaponLoadout,
   actions: [
     Actions.attack({
@@ -177,26 +269,6 @@ export const SniperRifle = Abilities.defineAbility('weapon/sniper-rifle', {
   costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
 })
 
-export const Bow = Abilities.defineAbility('weapon/bow', {
-  name: 'Bow',
-  tags: [Weapon, TwoHanded],
-  loadout: WeaponLoadout,
-  actions: [
-    Actions.attack({
-      name: 'Attack with Bow',
-      tags: [Ranged],
-      class: ActionClass.Action,
-      range: RangeBand.Long,
-      offense: AgilityAttackRating,
-      defense: ArmorClass,
-      dice: RandomExpressions.dice(1, 8),
-      damageType: Physical,
-      potency: AgilityPotency,
-    }),
-  ],
-  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
-})
+export const WeaponTags = [Weapon, MeleeWeapon, RangedWeapon, OneHanded, TwoHanded, Light, Melee, Ranged]
 
-export const WeaponTags = [Weapon, OneHanded, TwoHanded, DualWield, Melee, Ranged]
-
-export const Weapons = [Handgun, Dagger, SubmachineGun, HandCannon, Carbine, Shotgun, SniperRifle, Bow]
+export const Weapons = [Handgun, Dagger, Saber, Claymore, Glaive, GravityHammer, SubmachineGun, HandCannon, Carbine, Shotgun, SniperRifle]

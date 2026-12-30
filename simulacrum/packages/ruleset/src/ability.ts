@@ -1,4 +1,4 @@
-import { AbilityEffect } from '@simulacrum/ruleset/character-effect'
+import { AbilityEffect, CharacterEffectTypeEnum, GainLoadoutSlotEffect } from '@simulacrum/ruleset/character-effect'
 import * as ResourcePools from '@simulacrum/ruleset/resource-pool'
 import { ResourceCost, ResourceCostProps, ResourcePool, ResourcePoolDefinition } from '@simulacrum/ruleset/resource-pool'
 import { buildReference, RulesetEntity, RulesetEntityProps, RulesetEntityReference, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
@@ -21,7 +21,7 @@ export interface Ability extends RulesetEntity {
 
   tags: Array<AbilityTagReference>
   prerequisites: Array<Expression<boolean>>
-  effects: Array<AbilityEffect>
+  effects: Array<AbilityEffect | GainLoadoutSlotEffect>
   actions: Array<AbilityAction>
   triggers: Array<TriggeredAction>
   resource: ResourcePoolDefinition | null
@@ -35,7 +35,7 @@ export type AbilityAction = Action
 export type AbilityProps = RulesetEntityProps & {
   tags?: Array<AbilityTag>
   prerequisites?: Array<Expression<boolean>>
-  effects?: Array<AbilityEffect>
+  effects?: Array<AbilityEffect | GainLoadoutSlotEffect>
   actions?: Array<Action>
   triggers?: Array<TriggeredAction>
 
@@ -57,6 +57,11 @@ export const defineAbility = <P extends AbilityProps>(reference: string, props: 
   const resource = Objects.isNil(props.resource) ? null : ResourcePools.defineResourcePool(reference, { name: props.name, ...props.resource })
 
   const costs = props.costs ?? []
+
+  Assertions.assert(
+    !(props.effects ?? []).some((it) => it.type === CharacterEffectTypeEnum.GainLoadoutSlot && it.loadoutType === props.loadout?.id),
+    () => `Ability ${reference} grants the type of loadout slot it takes`
+  )
 
   return {
     id: buildReference(RulesetEntityType.Ability, reference),

@@ -190,7 +190,7 @@ test('Barreling Charge', () => {
     [
       '**2 Actions**',
       '**Target:** Self',
-      '  You stride your Speed feet.',
+      '  You stride up to your Speed feet.',
       "  During this Stride you can try to move through enemies' spaces. Roll one Athletics check and compare it to the Fortitude DC of each enemy whose space you try to enter: on a success you move through its space, on a failure your movement ends before you enter it.",
       'Then, **Target:** One enemy within range',
       '  You can make a Melee Weapon attack against the target.',
@@ -437,7 +437,7 @@ test('Floating Flame', () => {
       '    **Critical Failure:** Each of them takes double Fire damage.',
       '  **Sustain** · 1 Action',
       '  **Target:** Floating Flame',
-      '    Move Floating Flame 10 feet.',
+      '    Move Floating Flame up to 10 feet.',
       '    Each creature whose space it shared during its flight takes the same damage with the same save; roll the damage once each time you Sustain. A creature can take damage from Floating Flame only once per round.',
     ].join('\n')
   )

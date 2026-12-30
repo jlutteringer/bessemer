@@ -108,7 +108,7 @@ export const BreakingUpYourMove = Content.defineSection('combat/breaking-up-your
     name: 'Breaking Up Your Move',
     description: `You can break up your movement on your turn, using some of your speed before and after your action. For example, if you have a speed of 6, you can move 2, take your action, and then move 4.
 
-If you take an action that includes more than one weapon attack, you can break up your movement even further by moving between those attacks. For example, a Warblade who can make two attacks and who has a speed of 5 could move 2, make an attack, move 3 feet, and then attack again.`,
+If you take an action that includes more than one weapon attack, you can break up your movement even further by moving between those attacks. For example, a Warblade who can make two attacks and who has a speed of 5 could move 2, make an attack, move 3, and then attack again.`,
   },
 })
 
@@ -120,7 +120,7 @@ export const UsingDifferentSpeeds = Content.defineSection('combat/using-differen
 
 Whenever you switch, subtract the distance you’ve already moved from the new speed. The result determines how much farther you can move. If the result is 0 or less, you can’t use the new speed during the current move.
 
-For example, if you have a speed of 6 and a flying speed of 12 because you have a jetpack, you could fly 4, then walk 2, and then leap into the air to fly 30 feet more.`,
+For example, if you have a speed of 6 and a flying speed of 12 because you have a jetpack, you could fly 4, then walk 2, and then leap into the air to fly 6 more.`,
   },
 })
 
@@ -128,11 +128,11 @@ export const DifficultTerrain = Content.defineSection('combat/difficult-terrain'
   parent: MovementAndPosition,
   content: {
     name: 'Difficult Terrain',
-    description: `Combat rarely takes place in bare rooms or on featureless plains. Boulder-strewn caverns, briar-choked forests, treacherous staircases—the setting of a typical encounter contains difficult terrain.
+    description: `Combat rarely takes place in bare rooms or on featureless plains. Collapsed tunnels, crowded markets, rusted catwalks—the setting of a typical encounter contains difficult terrain.
 
 Every square of movement in difficult terrain costs 1 extra square. This rule is true even if multiple things in a space count as difficult terrain.
 
-Low furniture, rubble, undergrowth, steep stairs, snow, and shallow bogs are examples of difficult terrain. The space of another creature, whether hostile or not, also counts as difficult terrain.`,
+Low furniture, rubble, wreckage, steep stairs, snow, and shallow water are examples of difficult terrain. The space of another creature, whether hostile or not, also counts as difficult terrain.`,
   },
 })
 
@@ -144,9 +144,9 @@ export const BeingProne = Content.defineSection('combat/being-prone', {
 
 You can drop prone without using any of your speed. Standing up takes more effort; doing so costs an amount of movement equal to half your speed.
 
-For example, if your speed is 6 moves, you must spend 3 moves to stand up. You can’t stand up if you don’t have enough moves left or if your speed is 0.
+For example, if your speed is 6 squares, you must spend 3 squares of movement to stand up. You can’t stand up if you don’t have enough movement left or if your speed is 0.
 
-To move while prone, you must crawl or use magic such as teleportation. Every unit of movement while crawling costs 1 move. Crawling 1 unit in difficult terrain, therefore, costs 3 moves instead.`,
+To move while prone, you must crawl or use an ability such as teleportation. Each square you crawl costs 1 extra square of movement. Crawling 1 square in difficult terrain, therefore, costs 3 squares of movement.`,
   },
 })
 
@@ -156,26 +156,19 @@ export const InteractingWithObjects = Content.defineSection('combat/interacting-
     name: 'Interacting with Objects Around You',
     description: `Here are a few examples of the sorts of things you can do in tandem with your movement and action:
 
-- draw or sheathe a sword
+- draw or holster a weapon
 - open or close a door
-- withdraw a potion from your backpack
-- pick up a dropped axe
-- take a bauble from a table
-- remove a ring from your finger
-- stuff some food into your mouth
-- plant a banner in the ground
-- fish a few coins from your belt pouch
-- drink all the ale in a flagon
-- throw a lever or a switch
-- pull a torch from a sconce
-- take a book from a shelf you can reach
-- extinguish a small flame
-- don a mask
-- pull the hood of your cloak up and over your head
+- take a medpack out of your bag
+- pick up a dropped gun
+- grab a datapad from a table
+- swipe a keycard
+- press a button or throw a switch
+- turn off a light
+- put on a mask or a helmet
+- pull up the hood of your coat
 - put your ear to a door
-- kick a small stone
-- turn a key in a lock
-- tap the floor with a 10-foot pole
+- kick a small object
+- plug a cable into a port
 - hand an item to another character`,
   },
 })
@@ -184,7 +177,7 @@ export const MovingAroundOtherCreatures = Content.defineSection('combat/moving-a
   parent: MovementAndPosition,
   content: {
     name: 'Moving Around Other Creatures',
-    description: `You can move through a non hostile creature’s space. In contrast, you can move through a hostile creature’s space only if the creature is at least two sizes larger or smaller than you. Remember that another creature’s space is difficult terrain for you.
+    description: `You can move through a non-hostile creature’s space. In contrast, you can move through a hostile creature’s space only if the creature is at least two sizes larger or smaller than you. Remember that another creature’s space is difficult terrain for you.
 
 Whether a creature is a friend or an enemy, you can’t willingly end your move in its space.
 
@@ -206,7 +199,7 @@ export const FlyingMovement = Content.defineSection('combat/flying-movement', {
   parent: MovementAndPosition,
   content: {
     name: 'Flying Movement',
-    description: `Flying creatures enjoy many benefits of mobility, but they must also deal with the danger of falling. If a flying creature is knocked prone, has its speed reduced to 0, or is otherwise deprived of the ability to move, the creature falls, unless it has the ability to hover or it is being held aloft by magic, such as by the fly spell.`,
+    description: `Flying creatures enjoy many benefits of mobility, but they must also deal with the danger of falling. If a flying creature is knocked prone, has its speed reduced to 0, or is otherwise deprived of the ability to move, the creature falls, unless it has the ability to hover or something else is holding it aloft.`,
   },
 })
 
@@ -234,7 +227,7 @@ export const MajorActions = Content.defineSection('combat/major-actions', {
   parent: Combat,
   content: {
     name: 'Major Actions in Combat',
-    description: `When you take your major action on your turn, you can take one of the actions presented here, an action from one of your abilities, or an action that you improvise. Many monsters have action options of their own in their stat blocks.
+    description: `When you take your major action on your turn, you can take one of the actions presented here, an action from one of your abilities, or an action that you improvise. Many creatures have action options of their own in their stat blocks.
 
 When you describe an action not detailed elsewhere in the rules, the GM tells you whether that action is possible and what kind of roll you need to make, if any, to determine success or failure.`,
   },
@@ -244,7 +237,9 @@ export const BasicAttack = Content.defineSection('combat/basic-attack', {
   parent: MajorActions,
   content: {
     name: 'Basic Attack',
-    description: `The most common action to take in combat is the Attack action, whether you are swinging a sword, firing an arrow from a bow, or brawling with your fists.With this action, you make one melee or ranged Attack. See the [Making an Attack](content:combat/making-an-attack) section for the rules that govern attacks.Certain abilities allow you to make more than one attack with this action.`,
+    description: `The most common action to take in combat is a basic attack, whether you are swinging a saber, firing a carbine, or brawling with your fists. With this action, you make one melee or ranged attack. See [Making an Attack](content:combat/making-an-attack) for the rules that govern attacks.
+
+Certain abilities allow you to make more than one attack with this action.`,
   },
 })
 
@@ -252,7 +247,7 @@ export const UseAnAbility = Content.defineSection('combat/use-an-ability', {
   parent: MajorActions,
   content: {
     name: 'Use an Ability',
-    description: `Spellcasters such as wizards and clerics, as well as many Monsters, have access to Spells and can use them to great effect in combat. Each spell has a Casting Time, which specifies whether the caster must use an action, a Reaction, minutes, or even hours to cast the spell. Casting a Spell is, therefore, not necessarily an action. Most Spells do have a Casting Time of 1 action, so a spellcaster often uses his or her action in combat to cast such a spell.`,
+    description: `Many of your abilities give you actions you can take in combat. Each one lists what it costs to use, such as a [major action](resource-pool:major-action), a [minor action](resource-pool:minor-action), or a [reaction](content:combat/reaction), and often [stamina](content:creatures/stamina-points) as well. Using an ability is, therefore, not necessarily a major action. You can’t use an ability if you can’t pay its full cost.`,
   },
 })
 
@@ -270,7 +265,7 @@ export const Disengage = Content.defineSection('combat/disengage', {
   parent: MajorActions,
   content: {
     name: 'Disengage',
-    description: `If you take the Disengage action, your Movement doesn’t provoke Opportunity Attacks for the rest of the turn.`,
+    description: `If you take the Disengage action, your movement doesn’t provoke [opportunity attacks](content:combat/opportunity-attacks) for the rest of the turn.`,
   },
 })
 
@@ -278,7 +273,7 @@ export const Dodge = Content.defineSection('combat/dodge', {
   parent: MajorActions,
   content: {
     name: 'Dodge',
-    description: `When you take the Dodge action, you focus entirely on avoiding attacks. Until the start of your next turn, any Attack roll made against you has disadvantage if you can see the attacker, and you make Dexterity Saving Throws with advantage. You lose this benefit if you are Incapacitated (as explained in [Conditions](content:combat/conditions)) or if your speed drops to 0.`,
+    description: `When you take the Dodge action, you focus entirely on avoiding attacks. Until the start of your next turn, any attack roll made against you has disadvantage if you can see the attacker. You lose this benefit if you are [incapacitated](condition-tag:incapacitated) or if your speed drops to 0.`,
   },
 })
 
@@ -286,9 +281,9 @@ export const Help = Content.defineSection('combat/help', {
   parent: MajorActions,
   content: {
     name: 'Help',
-    description: `You can lend your aid to another creature in the completion of a task. When you take the help action, the creature you aid gains advantage on the next ability check it makes to perform the task you are helping with, provided that it makes the check before the start of your next turn.
+    description: `You can lend your aid to another creature in the completion of a task. When you take the help action, the creature you aid gains advantage on the next check it makes to perform the task you are helping with, provided that it makes the check before the start of your next turn.
 
-Alternatively, you can aid a friendly creature in attacking a creature within 5 feet of you. You feint, distract the target, or in some other way team up to make your ally’s attack more effective. If your ally attacks the target before your next turn, the first attack roll is made with advantage.`,
+Alternatively, you can aid a friendly creature in attacking a creature within 1 square of you. You feint, distract the target, or in some other way team up to make your ally’s attack more effective. If your ally attacks the target before your next turn, the first attack roll is made with advantage.`,
   },
 })
 
@@ -296,7 +291,7 @@ export const Hide = Content.defineSection('combat/hide', {
   parent: MajorActions,
   content: {
     name: 'Hide',
-    description: `When you take the Hide action, you make a Dexterity (Stealth) check in an attempt to hide, following the rules for Hiding. If you succeed, you gain certain benefits, as described in the [Unseen Attackers and Targets](content:combat/unseen-attackers-and-targets) section.`,
+    description: `When you take the Hide action, you make a [Stealth](characteristic:skill/stealth) check in an attempt to hide. If you succeed, you gain certain benefits, as described in the [Unseen Attackers and Targets](content:combat/unseen-attackers-and-targets) section.`,
   },
 })
 
@@ -304,13 +299,13 @@ export const Ready = Content.defineSection('combat/ready', {
   parent: MajorActions,
   content: {
     name: 'Ready',
-    description: `Sometimes you want to get the jump on a foe or wait for a particular circumstance before you act. To do so, you can take the Ready action on Your Turn, which lets you act using your Reaction before the start of your next turn.
+    description: `Sometimes you want to get the jump on a foe or wait for a particular circumstance before you act. To do so, you can take the Ready action on your turn, which lets you act using your [reaction](content:combat/reaction) before the start of your next turn.
 
-First, you decide what perceivable circumstance will trigger your Reaction. Then, you choose the action you will take in response to that trigger, or you choose to move up to your speed in response to it. Examples include “If the Cultist steps on the trapdoor, I’ll pull the lever that opens it,” and “If the Goblin steps next to me, I move away.”
+First, you decide what perceivable circumstance will trigger your reaction. Then, you choose the action you will take in response to that trigger, or you choose to move up to your speed in response to it. Examples include “If the guard steps onto the platform, I’ll pull the lever that drops it,” and “If the drone moves next to me, I move away.”
 
-When the trigger occurs, you can either take your Reaction right after the trigger finishes or ignore the trigger. Remember that you can take only one Reaction per round.
+When the trigger occurs, you can either take your reaction right after the trigger finishes or ignore the trigger. Remember that you can take only one reaction per round.
 
-When you ready a spell, you cast it as normal but hold its energy, which you release with your Reaction when the trigger occurs. To be readied, a spell must have a Casting Time of 1 action, and holding onto the spell’s magic requires Concentration. If your Concentration is broken, the spell dissipates without taking effect. For example, if you are concentrating on the *web* spell and ready *Magic Missile*, your *web* spell ends, and if you take damage before you release *Magic Missile* with your Reaction, your Concentration might be broken.`,
+When you ready an ability, you pay its costs when you ready it. If the trigger never occurs, or you ignore it, those costs are still spent.`,
   },
 })
 
@@ -318,7 +313,7 @@ export const Search = Content.defineSection('combat/search', {
   parent: MajorActions,
   content: {
     name: 'Search',
-    description: `When you take the Search action, you devote your attention to finding something. Depending on the Nature of your Search, the GM might have you make a Wisdom (Perception) check or an Intelligence (Investigation) check.`,
+    description: `When you take the Search action, you devote your attention to finding something. Depending on the nature of your search, the GM might have you make a [Vigilance](characteristic:skill/vigilance) check or an [Investigation](characteristic:skill/investigation) check.`,
   },
 })
 
@@ -326,7 +321,7 @@ export const UseAnObject = Content.defineSection('combat/use-an-object', {
   parent: MajorActions,
   content: {
     name: 'Use an Object',
-    description: `You normally interact with an object while doing something else, such as when you draw a sword as part of an Attack. When an object requires your action for its use, you take the Use an Object action. This action is also useful when you want to interact with more than one object on Your Turn.`,
+    description: `You normally interact with an object while doing something else, such as when you draw a weapon as part of an attack. When an object requires your action for its use, you take the Use an Object action. This action is also useful when you want to interact with more than one object on your turn.`,
   },
 })
 
@@ -356,11 +351,11 @@ export const ModifiersToTheRoll = Content.defineSection('combat/modifiers-to-the
   parent: AttackRolls,
   content: {
     name: 'Modifiers to the Roll',
-    description: `When a character makes an Attack roll, the two most Common Modifiers to the Roll are an ability modifier and the character’s Proficiency Bonus. When a monster makes an Attack roll, it uses whatever modifier is provided in its stat block.
+    description: `When a character makes an attack roll, they add the [attack rating](content:characters/attack-rating) the attack calls for. An attack rating combines one of the character’s attributes with their proficiency bonus. When any other creature makes an attack roll, it uses whatever modifier is provided in its stat block.
 
-**Ability Modifier**: The ability modifier used for a melee weapon attack is Brawn, and the ability modifier used for a ranged weapon attack is Agility. Weapons sometimes have properties which break this rule. Many abilities also require an attack roll. The ability modifier used for an ability is typically specified in the ability text.
+**Attribute**: Melee weapon attacks use [Brawn](characteristic:brawn), and ranged weapon attacks use [Agility](characteristic:agility). Many abilities also require an attack roll, and the ability’s text says which attribute it uses.
 
-**Proficiency Bonus**: You add your proficiency bonus to your attack roll when you attack using a weapon with which you have proficiency, as well as when you attack with an ability.`,
+**Proficiency Bonus**: Your [proficiency bonus](characteristic:proficiency-bonus) is already part of each of your attack ratings, so you don’t add it again.`,
   },
 })
 
@@ -390,7 +385,7 @@ export const RangedAttacks = Content.defineSection('combat/ranged-attacks', {
   parent: MakingAnAttack,
   content: {
     name: 'Ranged Attacks',
-    description: `When you make a ranged Attack, you fire a bow or a crossbow, hurl a Handaxe, or otherwise send projectiles to strike a foe at a distance. A monster might shoot spines from its tail. Many Spells also involve making a ranged Attack.`,
+    description: `When you make a ranged attack, you fire a gun, throw something, or otherwise send a projectile to strike a foe at a distance. Many abilities also involve making a ranged attack.`,
   },
 })
 
@@ -398,11 +393,9 @@ export const Range = Content.defineSection('combat/range', {
   parent: RangedAttacks,
   content: {
     name: 'Range',
-    description: `You can make Ranged Attacks only against Targets within a specified range.
+    description: `You can make a ranged attack only against a target within the attack’s range. You can’t attack a target beyond it.
 
-If a ranged Attack, such as one made with a spell, has a single range, you can’t Attack a target beyond this range.
-
-Some Ranged Attacks, such as those made with a Longbow or a Shortbow, have two ranges. The smaller number is the normal range, and the larger number is the long range. Your Attack roll has disadvantage when your target is beyond normal range, and you can’t Attack a target beyond the long range.`,
+Some weapons are also harder to use at certain distances. The [Sniper Rifle](ability:weapon/sniper-rifle), for example, has disadvantage on attacks against nearby targets.`,
   },
 })
 
@@ -410,7 +403,7 @@ export const RangedAttacksInCloseCombat = Content.defineSection('combat/ranged-a
   parent: RangedAttacks,
   content: {
     name: 'Ranged Attacks in Close Combat',
-    description: `Aiming a ranged Attack is more difficult when a foe is next to you. When you make a ranged Attack with a weapon, a spell, or some other means, you have disadvantage on the Attack roll if you are within 5 feet of a [Hostile](creature-tag:hostile) creature who can see you and who isn’t Incapacitated.`,
+    description: `Aiming a ranged attack is more difficult when a foe is next to you. When you make a ranged attack with a weapon, an ability, or some other means, you have disadvantage on the attack roll if you are within 1 square of a [Hostile](creature-tag:hostile) creature who can see you and who isn’t [incapacitated](condition-tag:incapacitated).`,
   },
 })
 
@@ -418,11 +411,11 @@ export const MeleeAttacks = Content.defineSection('combat/melee-attacks', {
   parent: MakingAnAttack,
   content: {
     name: 'Melee Attacks',
-    description: `Used in hand-to-hand combat, a melee Attack allows you to Attack a foe within your reach. A melee Attack typically uses a handheld weapon such as a sword, a Warhammer, or an axe. A typical monster makes a melee Attack when it strikes with its claws, horns, teeth, tentacles, or other body part. A few Spells also involve making a melee Attack.
+    description: `Used in hand-to-hand combat, a melee attack allows you to attack a foe within your reach. A melee attack typically uses a handheld weapon, such as a saber, a glaive, or a gravity hammer. Other creatures might strike with claws, teeth, or a mechanical limb. Many abilities also involve making a melee attack.
 
-Most creatures have a 5-foot reach and can thus Attack Targets within 5 feet of them when making a melee Attack. Certain creatures (typically those larger than Medium) have Melee Attacks with a greater reach than 5 feet, as noted in their descriptions.
+Most creatures have a reach of 1 square, and can attack targets within that distance when making a melee attack. Some weapons have a greater reach, as do certain creatures (typically those larger than Medium), as noted in their descriptions.
 
-Instead of using a weapon to make a melee weapon Attack, you can use an Unarmed Strike: a punch, kick, head-butt, or similar forceful blow (none of which count as weapons). On a hit, an Unarmed Strike deals bludgeoning damage equal to 1 + your Strength modifier. You are proficient with your unarmed strikes.`,
+Instead of using a weapon, you can make an unarmed strike: a punch, kick, head-butt, or similar forceful blow (none of which count as weapons). On a hit, an unarmed strike deals [Physical](damage-type:physical) damage equal to 1 + your [Brawn potency](characteristic:brawn-potency).`,
   },
 })
 
@@ -430,11 +423,11 @@ export const OpportunityAttacks = Content.defineSection('combat/opportunity-atta
   parent: MeleeAttacks,
   content: {
     name: 'Opportunity Attacks',
-    description: `In a fight, everyone is constantly watching for a chance to strike an enemy who is fleeing or passing by. Such a strike is called an opportunity Attack.
+    description: `In a fight, everyone is constantly watching for a chance to strike an enemy who is fleeing or passing by. Such a strike is called an opportunity attack.
 
-You can make an opportunity Attack when a [Hostile](creature-tag:hostile) creature that you can see moves out of your reach. To make the opportunity Attack, you use your Reaction to make one melee Attack against the provoking creature. The Attack occurs right before the creature leaves your reach.
+You can make an opportunity attack when a [Hostile](creature-tag:hostile) creature that you can see moves out of your reach. To make the opportunity attack, you use your [reaction](content:combat/reaction) to make one melee attack against the provoking creature. The attack occurs right before the creature leaves your reach.
 
-You can avoid provoking an opportunity Attack by taking the Disengage action. You also don’t provoke an opportunity Attack when you Teleport or when someone or something moves you without using your Movement, action, or Reaction. For example, you don’t provoke an opportunity Attack if an explosion hurls you out of a foe’s reach or if gravity causes you to fall past an enemy.`,
+You can avoid provoking an opportunity attack by taking the [Disengage](content:combat/disengage) action. You also don’t provoke an opportunity attack when you teleport or when someone or something moves you without using your movement, action, or reaction. For example, you don’t provoke an opportunity attack if an explosion hurls you out of a foe’s reach or if gravity causes you to fall past an enemy.`,
   },
 })
 
@@ -442,9 +435,7 @@ export const TwoWeaponFighting = Content.defineSection('combat/two-weapon-fighti
   parent: MeleeAttacks,
   content: {
     name: 'Two-Weapon Fighting',
-    description: `When you take the Attack action and Attack with a light melee weapon that you’re holding in one hand, you can use a Minor Action to Attack with a different light melee weapon that you’re holding in the other hand. You don’t add your ability modifier to the damage of the bonus Attack, unless that modifier is negative.
-
-If either weapon has the Thrown property, you can throw the weapon, instead of making a melee Attack with it.`,
+    description: `When you make a [basic attack](content:combat/basic-attack) with a [Light](ability-tag:weapon/light) weapon that you’re holding in one hand, you can use a [minor action](resource-pool:minor-action) to attack with a different Light weapon that you’re holding in the other hand. You don’t add your [potency](content:characters/potency) to the damage of the second attack, unless it is negative.`,
   },
 })
 
@@ -452,13 +443,13 @@ export const Grappling = Content.defineSection('combat/grappling', {
   parent: MeleeAttacks,
   content: {
     name: 'Grappling',
-    description: `When you want to grab a creature or wrestle with it, you can use the Attack action to make a Special melee Attack, a grapple. If you’re able to make multiple attacks with the Attack action, this Attack replaces one of them.
+    description: `When you want to grab a creature or wrestle with it, you can use your basic attack to make a special melee attack, a grapple. If you’re able to make multiple attacks with that action, this attack replaces one of them.
 
-The target of your grapple must be no more than one size larger than you and must be within your reach. Using at least one free hand, you try to seize the target by making a grapple check instead of an Attack roll: a Strength (Athletics) check contested by the target’s Strength (Athletics) or Dexterity (Acrobatics) check (the target chooses the ability to use). If you succeed, you subject the target to the Grappled condition (see [Conditions](content:combat/conditions)). The condition specifies the things that end it, and you can release the target whenever you like (no action required).
+The target of your grapple must be no more than one size larger than you and must be within your reach. Using at least one free hand, you try to seize the target by making a grapple check instead of an attack roll: an [Athletics](characteristic:skill/athletics) check contested by the target’s Athletics or [Coordination](characteristic:skill/coordination) check (the target chooses which to use). If you succeed, the target is [grappled](condition-tag:grappled). You can release the target whenever you like (no action required).
 
-**Escaping a Grapple**: A Grappled creature can use its action to escape. To do so, it must succeed on a Strength (Athletics) or Dexterity (Acrobatics) check contested by your Strength (Athletics) check.
+**Escaping a Grapple**: A grappled creature can use its major action to escape. To do so, it must succeed on an Athletics or Coordination check contested by your Athletics check.
 
-**Moving a Grappled Creature**: When you move, you can drag or carry the Grappled creature with you, but your speed is halved, unless the creature is two or more sizes smaller than you.`,
+**Moving a Grappled Creature**: When you move, you can drag or carry the grappled creature with you, but your speed is halved, unless the creature is two or more sizes smaller than you.`,
   },
 })
 
@@ -466,7 +457,7 @@ export const ContestsInCombat = Content.defineSection('combat/contests-in-combat
   parent: MakingAnAttack,
   content: {
     name: 'Contests in Combat',
-    description: `Battle often involves pitting your Prowess against that of your foe. Such a Challenge is represented by a contest. This section includes the most Common Contests that require an action in combat: Grappling and Shoving a Creature. The GM can use these Contests as models for improvising others.`,
+    description: `Battle often involves pitting your prowess against that of your foe. Such a challenge is represented by a contest. The most common contests that require an action in combat are [grappling](content:combat/grappling) and [shoving a creature](content:combat/shoving-a-creature). The GM can use these contests as models for improvising others.`,
   },
 })
 
@@ -474,9 +465,9 @@ export const ShovingACreature = Content.defineSection('combat/shoving-a-creature
   parent: ContestsInCombat,
   content: {
     name: 'Shoving a Creature',
-    description: `Using the Attack action, you can make a Special melee Attack to shove a creature, either to knock it prone or push it away from you. If you’re able to make multiple attacks with the Attack action, this Attack replaces one of them.
+    description: `You can use your basic attack to make a special melee attack to shove a creature, either to knock it [prone](condition-tag:prone) or push it away from you. If you’re able to make multiple attacks with that action, this attack replaces one of them.
 
-The target must be no more than one size larger than you and must be within your reach. Instead of Making an Attack roll, you make a Strength (Athletics) check contested by the target’s Strength (Athletics) or Dexterity (Acrobatics) check (the target chooses the ability to use). If you win the contest, you either knock the target prone or push it 5 feet away from you.`,
+The target must be no more than one size larger than you and must be within your reach. Instead of making an attack roll, you make an [Athletics](characteristic:skill/athletics) check contested by the target’s Athletics or [Coordination](characteristic:skill/coordination) check (the target chooses which to use). If you win the contest, you either knock the target prone or push it 1 square away from you.`,
   },
 })
 
@@ -500,7 +491,7 @@ export const DamageAndHealing = Content.defineSection('combat/damage-and-healing
   parent: Combat,
   content: {
     name: 'Damage and Healing',
-    description: `The [Vitality Pool](characteristic:vitality-pool) points represent a combination of physical and mental durability, the will to live, and luck. Creatures with a higher Vitality Pool points are more difficult to kill. Those with a lower Vitality Pool are more fragile.
+    description: `A creature’s [vitality pool](characteristic:vitality-pool) represents a combination of physical and mental durability, the will to live, and luck. Creatures with a larger vitality pool are more difficult to kill. Those with a smaller one are more fragile.
 
 There are three amounts that come into play when taking damage: vitality points, temporary vitality points, and [soak points](content:creatures/soak-points). Whenever a creature takes damage, soak points absorb damage first, then excess damage is absorbed by temporary vitality points, and then the remainder of the damage, if any, is finally removed from the vitality pool.`,
   },
@@ -598,9 +589,9 @@ export const DeathSavingThrows = Content.defineSection('combat/death-saving-thro
   parent: DroppingTo0VitalityPoints,
   content: {
     name: 'Death Saving Throws',
-    description: `Whenever you start your turn and are dying, you must make a special saving throw, called a death saving throw, to determine whether you creep closer to death or hang onto life. Unlike other saving throws, this one isn't tied to any ability score. You are in the hands of fate now, aided only by spells and features that improve your chances of succeeding on a saving throw.
+    description: `Whenever you start your turn and are dying, you must make a special roll, called a death saving throw, to determine whether you creep closer to death or hang onto life. This roll isn't tied to any attribute. You are in the hands of fate now, aided only by abilities that improve your chances.
 
-Roll a d20. If the roll is 10 or higher, you succeed. Otherwise, you fail. A success or failure has no effect by itself. On your third success, you become stable (see below). On your fourth failure, you die. The successes and failures don't need to be consecutive; keep track of both until you collect three of a kind. The number of successes is reset to zero when you regain any hit points or become stable. The number of failures is reset to zero after you finish a long rest.
+Roll a d20. If the roll is 10 or higher, you succeed. Otherwise, you fail. A success or failure has no effect by itself. On your third success, you become stable (see below). On your fourth failure, you die. The successes and failures don't need to be consecutive; keep track of both until you become stable or die. The number of successes is reset to zero when you regain any vitality points or become stable. The number of failures is reset to zero after you finish a long rest.
 
 When you make a death saving throw and roll a 1 on the d20, it counts as two failures. If you roll a 20 on the d20, you regain 1 vitality point.
 
@@ -614,9 +605,9 @@ export const StabilizingACreature = Content.defineSection('combat/stabilizing-a-
     name: 'Stabilizing a Creature',
     description: `The best way to save a dying creature with 0 vitality is to heal it. If healing is unavailable, the creature can at least be stabilized so that it is no longer dying and doesn’t need to continue to make death saving throws.
 
-You can use your action to administer first aid to an unconscious creature and attempt to stabilize it, which requires a successful DC 15 Medicine check.
+You can use your action to administer first aid to an unconscious creature and attempt to stabilize it, which requires a successful DC 15 [Medicine](characteristic:skill/medicine) check.
 
-A stable creature isn’t dying, and therefore doesn't make death saving throws, even though it has 0 hit points, but it does remain incapacitated. The creature stops being stable, and must start making death saving throws again, if it takes any damage. A stable creature that isn't healed regains 1 vitality point after 1d4 hours.`,
+A stable creature isn’t dying, and therefore doesn't make death saving throws, even though it has 0 vitality points, but it does remain incapacitated. The creature stops being stable, and must start making death saving throws again, if it takes any damage. A stable creature that isn't healed regains 1 vitality point after 1d4 hours.`,
   },
 })
 

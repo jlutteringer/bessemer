@@ -198,6 +198,8 @@ export type LoadoutGroup = {
   slots: number
   abilities: Array<Ability>
   selected: Array<Ability>
+  /** The abilities not chosen yet that fit an open slot. */
+  available: Array<Ability>
   /** How many slots are open that the character has an ability for. */
   remaining: number
 }
@@ -212,6 +214,9 @@ export const getLoadoutGroups = (sheet: CharacterSheet, ruleset: Ruleset): Array
       slots: slots.length,
       abilities,
       selected,
+      available: sheet.abilities
+        .filter((it) => !selected.some((other) => other.id === it.ability.id) && Objects.isPresent(Loadout.findOpenSlot(slots, it)))
+        .map((it) => it.ability),
       remaining: Math.min(slots.length, abilities.length) - selected.length,
     }
   })

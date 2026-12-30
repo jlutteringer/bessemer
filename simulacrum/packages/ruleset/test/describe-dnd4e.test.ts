@@ -458,7 +458,7 @@ test("Bigby's Icy Grasp", () => {
       '      If the target attempts to escape, the hand uses your Fortitude or Reflex defense.',
       '  **Move** · 1 Move Action',
       '  **Target:** Icy Hand',
-      '    Move Icy Hand 6 squares.',
+      '    Move Icy Hand up to 6 squares.',
       '  **Attack** · 1 Standard Action',
       '  **Target:** One creature that is Grabbed within 1 square of Icy Hand',
       "    The target's Grabbed ends.",
@@ -645,7 +645,7 @@ test('Attacks on the Run', () => {
     [
       '**1 Standard Action**',
       '**Target:** Self',
-      '  You can stride your Speed squares.',
+      '  You can stride up to your Speed squares.',
       '  You can make the attacks at any point during the move.',
       '  You choose one:',
       '    **Melee:** Against up to 2 creatures within range (the same creature can be chosen more than once):',
@@ -971,7 +971,7 @@ test('Command', () => {
       '  **Success:** The target is Dazed until the end of your next turn.',
       '    You can choose one:',
       '      **Prone:** The target is Prone.',
-      '      **Slide:** Slide the target 3 + Charisma Modifier squares.',
+      '      **Slide:** Slide the target up to 3 + Charisma Modifier squares.',
     ].join('\n')
   )
 })

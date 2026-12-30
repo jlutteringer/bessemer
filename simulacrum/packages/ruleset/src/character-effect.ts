@@ -2,7 +2,7 @@ import { Trait, TraitReference } from '@simulacrum/ruleset/trait'
 import { ResourcePoolDefinition, ResourcePoolReference } from '@simulacrum/ruleset/resource-pool'
 import { CharacterOption } from '@simulacrum/ruleset/character-option'
 import * as Abilities from '@simulacrum/ruleset/ability'
-import { Ability, AbilityPatchProps, AbilityReference } from '@simulacrum/ruleset/ability'
+import { Ability, AbilityFilter, AbilityFilterProps, AbilityPatchProps, AbilityReference } from '@simulacrum/ruleset/ability'
 import { Characteristic, CharacteristicReference } from '@simulacrum/ruleset/characteristic'
 import { Modifier } from '@simulacrum/ruleset/attribute'
 import { RichText } from '@bessemer/cornerstone/rich-text'
@@ -141,6 +141,7 @@ export const GainLoadoutSlot: CharacterEffectType<GainLoadoutSlotEffect> = { typ
 export type GainLoadoutSlotEffect = CharacterEffect & {
   type: typeof CharacterEffectTypeEnum.GainLoadoutSlot
   loadoutType: LoadoutTypeReference
+  filter: AbilityFilter
 }
 
 export const describe = (effect: CharacterEffect, ruleset: Ruleset): RichText | null => {
@@ -227,10 +228,11 @@ export const modifyResourcePool = (resourcePool: ResourcePoolDefinition, modifie
   }
 }
 
-export const gainLoadoutSlot = (loadoutType: LoadoutType): GainLoadoutSlotEffect => {
+export const gainLoadoutSlot = (loadoutType: LoadoutType, props: { filter?: AbilityFilterProps } = {}): GainLoadoutSlotEffect => {
   return {
     type: CharacterEffectTypeEnum.GainLoadoutSlot,
     loadoutType: loadoutType.id,
+    filter: Abilities.filter(props.filter ?? {}),
   }
 }
 

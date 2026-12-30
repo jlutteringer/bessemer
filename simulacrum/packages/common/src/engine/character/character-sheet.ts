@@ -9,7 +9,16 @@ import { CharacteristicReference, CharacteristicValue } from '@simulacrum/common
 import { ResourcePool, ResourcePoolReference, ResourcePoolValue } from '@simulacrum/common/engine/resource-pool'
 import { ExpressionContext, Expressions } from '@bessemer/cornerstone/expression'
 import { ExpressionEvaluator } from '@bessemer/cornerstone/expression/expression-evaluator'
-import { Abilities, Actions, Characteristics, CharacterEffects, ProgressionTables, ResourcePools, Traits } from '@simulacrum/common/engine/engine'
+import {
+  Abilities,
+  Actions,
+  Characteristics,
+  CharacterEffects,
+  Loadout,
+  ProgressionTables,
+  ResourcePools,
+  Traits,
+} from '@simulacrum/common/engine/engine'
 import { Arrays, Misc, Objects } from '@bessemer/cornerstone'
 import { Ruleset } from '@simulacrum/common/engine/ruleset'
 import { UnknownRecord } from 'type-fest'
@@ -35,18 +44,17 @@ const getAllEffects = (character: CharacterSheet, ruleset: Ruleset): Array<Chara
 }
 
 const evaluateLoadout = (character: CharacterSheet, ruleset: Ruleset): Array<LoadoutSlot> => {
-  const slots: Array<LoadoutSlot> = CharacterEffects.filter(getProgressionEffects(character, ruleset), CharacterEffects.GainLoadoutSlot).map(
-    (it) => ({
-      type: it.loadoutType,
-      ability: null,
-    })
-  )
+  const slots: Array<LoadoutSlot> = CharacterEffects.filter(getAllEffects(character, ruleset), CharacterEffects.GainLoadoutSlot).map((it) => ({
+    type: it.loadoutType,
+    filter: it.filter,
+    ability: null,
+  }))
 
   character.selectedAbilities.forEach((reference) => {
     const ability = character.abilities.find((it) => it.ability.id === reference)
     const isSlotted = slots.some((it) => it.ability === reference)
-    const slot = slots.find((it) => Objects.isNil(it.ability) && it.type === ability?.loadout)
-    if (Objects.isPresent(ability) && !isSlotted && Objects.isPresent(slot)) {
+    const slot = Objects.isNil(ability) || isSlotted ? null : Loadout.findOpenSlot(slots, ability)
+    if (Objects.isPresent(slot)) {
       slot.ability = reference
     }
   })
@@ -81,6 +89,10 @@ export const buildCharacterState = (character: CharacterRecord, progress: Charac
     },
     (first, second) => {
       if (!Arrays.equalWith(getUsableAbilities(first), getUsableAbilities(second), (first, second) => first === second)) {
+        return false
+      }
+
+      if (first.loadout.length !== second.loadout.length) {
         return false
       }
 

@@ -164,9 +164,12 @@ type Scope = {
   nameOf: (reference: string) => string
   /** The entity's name as a link, or as plain text when the ruleset doesn't have it. */
   linkTo: (entity: { id: string; name: string }) => string
+  /** The name of the entity a reference is to, as a link when the ruleset has it. */
+  linkReference: (reference: string) => string
   subject: Subject
   /** Damage in a used attack's outcomes adds to the attack's own. */
   extraDamage: boolean
+  /** The characteristic whose value is added as potency. */
   potency?: string
   /** The enclosing condition or zone, and the creature or place it is on. */
   condition?: string
@@ -189,7 +192,18 @@ const rootScope = (ruleset: Ruleset, conditions: ConditionDefinitions): Scope =>
     return ruleset.entities.some((it) => it.id === id) ? `[${name}](${id})` : name
   }
 
-  return { vocabulary: ruleset.vocabulary, definitionOf, nameOf: referenceName, linkTo, subject: You, extraDamage: false }
+  const linkReference = (reference: string): string => {
+    const name = ruleset.entities.find((it) => it.id === reference)?.name
+    if (Objects.isNil(name)) {
+      return referenceName(reference)
+    }
+
+    const scheme = reference.split(':')[0]
+    const shared = ruleset.entities.filter((it) => it.name === name && it.id.split(':')[0] === scheme).length > 1
+    return `[${shared ? referenceName(reference) : name}](${reference})`
+  }
+
+  return { vocabulary: ruleset.vocabulary, definitionOf, nameOf: referenceName, linkTo, linkReference, subject: You, extraDamage: false }
 }
 
 /** The scope with someone else as its subject. */
@@ -310,6 +324,10 @@ const referenceName = (reference: string): string => {
   return Strings.titleCase((reference.split(/[:/]/).pop() ?? reference).replace(/-/g, ' '))
 }
 
+const potencyName = ({ potency, linkReference }: Scope): string | null => {
+  return Objects.isNil(potency) ? null : linkReference(potency)
+}
+
 const conditionName = (condition: ConditionIdentity, scope: Scope): string => {
   return isConditionDefinition(condition) ? scope.definitionOf(condition).name : named(condition)
 }
@@ -390,7 +408,7 @@ const isComputed = (amount: Expression<number>): boolean => {
 }
 
 const SpecialVariables: Array<{ variable: Expression<unknown>; name: (scope: Scope) => string }> = [
-  { variable: Potency, name: (scope) => scope.potency ?? 'P' },
+  { variable: Potency, name: (scope) => potencyName(scope) ?? 'P' },
   { variable: TestDamage, name: () => 'the same' },
   { variable: TestDie, name: () => 'the die' },
   { variable: ActionCost, name: () => 'its current cost' },
@@ -412,7 +430,7 @@ Formatter.register(DescriptiveExpression, ({ description }) => description)
 
 Formatter.register(VariableExpression, ({ name }, _, scope) => {
   const special = SpecialVariables.find((it) => Expressions.getVariableName(it.variable) === name)
-  return Objects.isPresent(special) ? special.name(scope) : scope.nameOf(name)
+  return Objects.isPresent(special) ? special.name(scope) : scope.linkReference(name)
 })
 
 Formatter.register(RandomExpressions.DiceExpression, ({ count, sides }, map) => `${map(count)}d${sides}`)
@@ -476,10 +494,10 @@ Formatter.register(AmountExpression, ({ dice, potencyMultiplier, bonus }, map, s
     potencyMultiplier === 0
       ? null
       : potencyMultiplier === 1
-      ? scope.potency ?? 'P'
+      ? potencyName(scope) ?? 'P'
       : Objects.isNil(scope.potency)
       ? `${map(potencyMultiplier)}P`
-      : `${map(potencyMultiplier)} × ${scope.potency}`
+      : `${map(potencyMultiplier)} × ${potencyName(scope)}`
   return Arrays.fromNilable([Objects.isNil(dice) ? null : map(dice), potency, Objects.isNil(bonus) ? null : map(bonus)]).join(' + ')
 })
 
@@ -869,8 +887,8 @@ const describeDurationPart = (part: ActionDurationPart, scope: Scope): string =>
 
       const { offense, defense, defenderRolls } = part.test
       return defenderRolls
-        ? `until it succeeds on a ${scope.linkTo(defense)} save against your ${named(offense)}, made when ${when}`
-        : `until it beats your ${named(offense)} with its ${scope.linkTo(defense)}, made when ${when}`
+        ? `until it succeeds on a ${scope.linkTo(defense)} save against your ${scope.linkTo(offense)}, made when ${when}`
+        : `until it beats your ${scope.linkTo(offense)} with its ${scope.linkTo(defense)}, made when ${when}`
     }
     case ActionDurationType.Upkeep:
       return `until the end of your next turn, extended each time you use ${part.action.name ?? 'its upkeep action'}`
@@ -947,22 +965,27 @@ const describeAttack = (
     defense,
     attackBonus,
     roll,
-  }: { offense?: { name: string }; defense?: { id: string; name: string }; attackBonus?: Expression<number>; roll?: Expression<number> | null },
+  }: {
+    offense?: { id: string; name: string }
+    defense?: { id: string; name: string }
+    attackBonus?: Expression<number>
+    roll?: Expression<number> | null
+  },
   scope: Scope
 ): string => {
   const bonus = optional(attackBonus, (it) => `, with a bonus to the attack roll equal to ${formatExpression(it, scope)}`)
   const rolled = optional(roll, (it) => `, ${describeTestRoll(it, scope)}`)
-  return `${offense ? named(offense) : 'its usual attack'} vs. ${defense ? scope.linkTo(defense) : 'its usual defense'}${rolled}${bonus}`
+  return `${offense ? scope.linkTo(offense) : 'its usual attack'} vs. ${defense ? scope.linkTo(defense) : 'its usual defense'}${rolled}${bonus}`
 }
 
 /** The line for the roll itself: the attacker's attack, or the defender's save. */
 const describeTest = (
-  test: { offense: { name: string }; defense: { id: string; name: string }; defenderRolls: boolean; roll?: Expression<number> | null },
+  test: { offense: { id: string; name: string }; defense: { id: string; name: string }; defenderRolls: boolean; roll?: Expression<number> | null },
   scope: Scope,
   against: ActionRole | null = null
 ): Block => {
   return test.defenderRolls
-    ? block(`**${scope.linkTo(test.defense)} save** against your ${named(test.offense)}`)
+    ? block(`**${scope.linkTo(test.defense)} save** against your ${scope.linkTo(test.offense)}`)
     : block(`${describeAttack(test, scope)}${optional(against, (it) => ` of ${roleName(it, scope)}`)}`, [], 'Attack')
 }
 
@@ -995,7 +1018,7 @@ const describeOverrideDamage = ({ dice, potency, factor }: ActionOverrides, scop
   }
 
   const rolled = Objects.isNil(dice) ? 'ability damage dice' : `${formatExpression(dice, scope)}× ability damage dice`
-  const amount = `${rolled} + ${potency ? referenceName(potency.id) : 'its usual modifier'}`
+  const amount = `${rolled} + ${potency ? scope.linkReference(potency.id) : 'its usual modifier'}`
   return `${says(scope.subject, 'take')} ${scaled}${Objects.isNil(factor) ? amount : `(${amount})`} damage.`
 }
 
@@ -1123,7 +1146,7 @@ const describeWhen = ({ predicate, effects, otherwise }: ActionWhen, scope: Scop
 }
 
 const describeDamage = ({ amount, damageType, potency }: ActionDamage, scope: Scope): string => {
-  const typed = Objects.isPresent(damageType) && !ExpressionBuilders.isExpression(damageType) ? named(damageType) : ''
+  const typed = Objects.isPresent(damageType) && !ExpressionBuilders.isExpression(damageType) ? scope.linkTo(damageType) : ''
   const ofType = ExpressionBuilders.isExpression(damageType) ? `, of ${formatExpression(damageType, scope)}` : ''
   const withPotency = potency === 0 ? '' : ` (Potency ${formatSigned(potency, scope)})`
   const extra = scope.extraDamage && !Expressions.mentions(amount, TestDamage)
@@ -1139,11 +1162,15 @@ const describeMove = ({ movement, distance, destination }: ActionMove, scope: Sc
   const mover = subject.you ? `You ${movement.toLowerCase()}` : `${Strings.capitalize(movement)} ${subject.text}`
   const within = optional(destination, (it) => `within ${formatDistance(it.within, scope)} of ${roleName(it.of, scope)}`)
   if (Objects.isNil(distance)) {
-    return `${mover} to a space ${within === '' ? 'anywhere' : within}.`
+    return `${mover} to a space ${Strings.isEmpty(within) ? 'anywhere' : within}.`
   }
 
   const length = `${subject.you && isVariable(distance) ? 'your ' : ''}${formatDistance(distance, scope)}`
-  return within === '' ? `${mover} ${length}.` : `${mover} up to ${length}, ending ${within}.`
+  if (!Strings.isEmpty(within)) {
+    return `${mover} up to ${length}, ending ${within}.`
+  }
+
+  return `${mover} ${distance === 1 ? '' : 'up to '}${length}.`
 }
 
 const describeModify = ({ what, amount }: ActionModify, scope: Scope): string => {
@@ -1441,8 +1468,8 @@ const describeHeader = (action: Action, scope: Scope): Block => {
 }
 
 const describeAttackAction = (action: AttackAction, scope: Scope): Block => {
-  const potency = optional(action.potency, (it) => ` + ${referenceName(it.id)}`)
-  const damage = `The target takes ${formatExpression(action.dice, scope)}${potency} ${named(action.damageType)} damage.`
+  const potency = optional(action.potency, (it) => ` + ${scope.linkReference(it.id)}`)
+  const damage = `The target takes ${formatExpression(action.dice, scope)}${potency} ${scope.linkTo(action.damageType)} damage.`
   const target: Scope = about(scope, one('the target'))
   return block(
     `One creature${formatWithin(action.range, scope)}`,
@@ -1502,7 +1529,7 @@ const describeSteps = (effects: Array<ActionEffect>, scope: Scope, omitNamed = f
 }
 
 const describeResolution = (resolution: Resolution, scope: Scope, omitNamed = false): Array<Block> => {
-  const inner = Objects.isNil(resolution.potency) ? scope : { ...scope, potency: referenceName(resolution.potency.id) }
+  const inner = Objects.isNil(resolution.potency) ? scope : { ...scope, potency: resolution.potency.id }
   return describeSteps(resolution.effects, inner, omitNamed).filter((it) => body(it).trim() !== '')
 }
 
@@ -1551,7 +1578,7 @@ const referencedDefinitions = (
     value.forEach((it) => referencedDefinitions(it, scope, potency, found))
   } else if (Objects.isObject(value)) {
     const resolution = value as Partial<Resolution>
-    const applied = Objects.isPresent(resolution.effects) && Objects.isPresent(resolution.potency) ? referenceName(resolution.potency.id) : potency
+    const applied = Objects.isPresent(resolution.effects) && Objects.isPresent(resolution.potency) ? resolution.potency.id : potency
     Object.values(value).forEach((it) => referencedDefinitions(it, scope, applied, found))
   }
 
@@ -1589,18 +1616,8 @@ export const describeAction = (action: Action, ruleset: Ruleset, conditions: Con
 
 /** A scope whose names link to their entities. */
 const linkedScope = (ruleset: Ruleset): Scope => {
-  const nameOf = (reference: string): string => {
-    const name = ruleset.entities.find((it) => it.id === reference)?.name
-    if (Objects.isNil(name)) {
-      return referenceName(reference)
-    }
-
-    const scheme = reference.split(':')[0]
-    const shared = ruleset.entities.filter((it) => it.name === name && it.id.split(':')[0] === scheme).length > 1
-    return `[${shared ? referenceName(reference) : name}](${reference})`
-  }
-
-  return { ...rootScope(ruleset, {}), nameOf }
+  const scope = rootScope(ruleset, {})
+  return { ...scope, nameOf: scope.linkReference }
 }
 
 export const describeEffectCondition = (condition: Expression<boolean>, ruleset: Ruleset): RichText => {
@@ -1639,8 +1656,13 @@ const characterEffectText = (effect: CharacterEffect, scope: Scope): string | nu
   switch (effect.type) {
     case CharacterEffectTypeEnum.ModifyActionEffect:
       return describeActionEffectModifier(effect as ModifyActionEffectCharacterEffect, scope)
-    case CharacterEffectTypeEnum.GainLoadoutSlot:
-      return `+1 ${scope.nameOf((effect as GainLoadoutSlotEffect).loadoutType)} slot.`
+    case CharacterEffectTypeEnum.GainLoadoutSlot: {
+      const { loadoutType, filter } = effect as GainLoadoutSlotEffect
+      const only = [...filter.tags.map((group) => list(group.map(scope.nameOf))), list(filter.specificOptions.map(scope.nameOf))].filter(
+        (it) => !Strings.isEmpty(it)
+      )
+      return `+1 ${scope.nameOf(loadoutType)} slot${only.length === 0 ? '' : ` (${only.join(', ')} only)`}.`
+    }
     case CharacterEffectTypeEnum.ModifyResourcePool: {
       const { modifier, resourcePool } = effect as ModifyResourcePoolEffect
       const size = addedTo(modifier, 'size')

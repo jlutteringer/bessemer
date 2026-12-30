@@ -2,11 +2,26 @@
 
 import * as React from 'react'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Box, Card, CardActionArea, CardContent, Drawer, Fab, Grid, Link, List, ListItem, Theme, Typography, useMediaQuery } from '@mui/material'
+import {
+  Box,
+  Card,
+  CardActionArea,
+  CardContent,
+  Divider,
+  Drawer,
+  Fab,
+  Grid,
+  Link,
+  List,
+  ListItem,
+  Theme,
+  Typography,
+  useMediaQuery,
+} from '@mui/material'
 import MenuBookIcon from '@mui/icons-material/MenuBook'
 import { Arrays, Objects } from '@bessemer/cornerstone'
 import { ContentSection } from '@simulacrum/ruleset/content'
-import { RulesetEntityReference } from '@simulacrum/ruleset/ruleset-entity'
+import { RulesetEntity, RulesetEntityReference, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
 import { Ruleset } from '@simulacrum/common/engine/ruleset'
 import { RulesetSummary } from '@simulacrum/common/ruleset/ruleset'
 import { StandardPageHeader } from '@simulacrum/ui/layout/StandardPageHeader'
@@ -14,6 +29,7 @@ import { RulesetEntityContent } from '@simulacrum/ui/components/RulesetEntityCon
 import { RulesetContext, useRuleset } from '@simulacrum/ui/ruleset/use-ruleset'
 import { RulebookSearch } from '@simulacrum/ui/rulebook/RulebookSearch'
 import { Rulesets } from '@simulacrum/common/engine/engine'
+import { getValueCaption } from '@simulacrum/ui/character/builder/character-builder-model'
 
 type ContentNode = {
   section: ContentSection
@@ -172,13 +188,10 @@ export const RulebookReader = ({ ruleset }: { ruleset: Ruleset }) => {
         />
         {/* Leaves room at the bottom on small screens for the floating Contents button */}
         <Box sx={{ flex: 1, minWidth: 0, pb: { xs: 10, md: 0 } }}>
-          {tree.map((node) => (
-            <ContentSectionView
-              key={node.section.id}
-              node={node}
-              depth={0}
-            />
-          ))}
+          <ContentSections
+            nodes={tree}
+            depth={0}
+          />
         </Box>
       </Box>
     </RulesetContext.Provider>
@@ -337,6 +350,26 @@ const TableOfContents = ({
 
 const HeadingVariants = ['h4', 'h5', 'h6', 'subtitle2'] as const
 
+const ContentSections = ({ nodes, depth }: { nodes: Array<ContentNode>; depth: number }) => {
+  const ruleset = useRuleset()
+  const isAbility = (node: ContentNode | undefined) =>
+    Objects.isPresent(node) && Rulesets.isEntityType(Rulesets.getEntityById(node.section.id, ruleset), RulesetEntityType.Ability)
+
+  return (
+    <>
+      {nodes.map((node, index) => (
+        <React.Fragment key={node.section.id}>
+          {isAbility(node) && isAbility(nodes[index - 1]) && <Divider sx={{ my: 2 }} />}
+          <ContentSectionView
+            node={node}
+            depth={depth}
+          />
+        </React.Fragment>
+      ))}
+    </>
+  )
+}
+
 const ContentSectionView = ({ node, depth }: { node: ContentNode; depth: number }) => {
   const ruleset = useRuleset()
   const entity = Rulesets.getEntityById(node.section.id, ruleset)
@@ -353,14 +386,12 @@ const ContentSectionView = ({ node, depth }: { node: ContentNode; depth: number 
         >
           {name}
         </Typography>
+        <AbilityCaption entity={entity} />
         <RulesetEntityContent entity={entity} />
-        {node.children.map((child) => (
-          <ContentSectionView
-            key={child.section.id}
-            node={child}
-            depth={depth + 1}
-          />
-        ))}
+        <ContentSections
+          nodes={node.children}
+          depth={depth + 1}
+        />
       </>
     )
   }
@@ -378,15 +409,25 @@ const ContentSectionView = ({ node, depth }: { node: ContentNode; depth: number 
         {name}
       </Typography>
 
+      <AbilityCaption entity={entity} />
       <RulesetEntityContent entity={entity} />
 
-      {node.children.map((child) => (
-        <ContentSectionView
-          key={child.section.id}
-          node={child}
-          depth={depth + 1}
-        />
-      ))}
+      <ContentSections
+        nodes={node.children}
+        depth={depth + 1}
+      />
     </Box>
   )
+}
+
+const AbilityCaption = ({ entity }: { entity: RulesetEntity }) => {
+  const ruleset = useRuleset()
+  return Rulesets.isEntityType(entity, RulesetEntityType.Ability) && !Arrays.isEmpty(entity.tags) ? (
+    <Typography
+      variant="caption"
+      component="p"
+    >
+      {getValueCaption(entity, ruleset)}
+    </Typography>
+  ) : null
 }

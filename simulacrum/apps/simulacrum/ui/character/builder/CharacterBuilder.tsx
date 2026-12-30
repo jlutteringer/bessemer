@@ -238,7 +238,7 @@ const CharacterEditor = ({
           values: group.abilities,
           selected: group.selected,
           count: group.slots,
-          canAdd: (value) => group.selected.length < group.slots && !group.selected.some((it) => it.id === value.id),
+          canAdd: (value) => group.available.some((it) => it.id === value.id),
           onChange: (values) =>
             changeLoadout(
               group,

@@ -596,7 +596,7 @@ test('Passive effects', () => {
   ])
 })
 
-test('Conditions and defenses link to their rules', () => {
+test('Conditions, attack ratings and defenses link to their rules', () => {
   const ability = Abilities.defineAbility('test/links', {
     name: 'Links',
     actions: [
@@ -618,11 +618,11 @@ test('Conditions and defenses link to their rules', () => {
       }),
     ],
   })
-  const ruleset = { ...TestRuleset, entities: [ArmorClass, Stunned] }
+  const ruleset = { ...TestRuleset, entities: [AgilityAttackRating, ArmorClass, Stunned] }
 
   expect(toLines(Actions.describeBody(ability.actions[0]!, ruleset))).toEqual([
     '**Target:** One creature that is Burning within 8 squares',
-    '  **Attack:** Agility vs. [Armor Class](characteristic:armor-class)',
+    '  **Attack:** [Agility](characteristic:agility-attack-rating) vs. [Armor Class](characteristic:armor-class)',
     '  **Success:** The target is [Stunned](condition-tag:stunned) for 1 round.',
   ])
 })
