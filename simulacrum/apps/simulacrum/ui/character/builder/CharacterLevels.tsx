@@ -6,7 +6,7 @@ import { Accordion, AccordionDetails, AccordionSummary, Box, Button, Chip, Divid
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import { Arrays, Maps } from '@bessemer/cornerstone'
 import { CharacterSheet } from '@simulacrum/common/engine/character/character'
-import { CharacterOptionValue } from '@simulacrum/common/engine/character/character-option'
+import { CharacterOptionType, CharacterOptionValue } from '@simulacrum/common/engine/character/character-option'
 import { RulesetEntityInfo } from '@simulacrum/ui/components/RulesetEntityInfo'
 import { RulesetEntityPopover } from '@simulacrum/ui/components/RulesetEntityPopover'
 import { RuleLinkTrigger } from '@simulacrum/ui/components/SimulacrumRichText'
@@ -124,6 +124,8 @@ const ChoiceRow = ({ group, character, onChoose, onChange }: { group: ChoiceGrou
   const ruleset = useRuleset()
   const { option, choices, selected, remaining } = group
   const isMultiple = choices.length > 1
+  const isReplacement = option.type === CharacterOptionType.Replace
+  const action = isReplacement && Arrays.isEmpty(selected) ? 'Replace' : remaining > 0 ? 'Choose' : 'Change'
   const grants = Arrays.dedupeBy(
     selected.filter(isTrait).flatMap((it) => getGrants(it, group.level, character.traits, ruleset)),
     (it) => it.entity.id
@@ -151,7 +153,7 @@ const ChoiceRow = ({ group, character, onChoose, onChange }: { group: ChoiceGrou
                 trigger={
                   <Chip
                     clickable
-                    label={value.name}
+                    label={isReplacement ? `${choices[index]!.replaced?.name} → ${value.name}` : value.name}
                     onDelete={() =>
                       onChange(
                         group,
@@ -186,9 +188,9 @@ const ChoiceRow = ({ group, character, onChoose, onChange }: { group: ChoiceGrou
       <Button
         variant={remaining > 0 ? 'contained' : 'outlined'}
         onClick={() => onChoose(group)}
-        aria-label={`${remaining > 0 ? 'Choose' : 'Change'} ${option.name}, level ${group.level}`}
+        aria-label={isReplacement ? `${option.name}, level ${group.level}` : `${action} ${option.name}, level ${group.level}`}
       >
-        {remaining > 0 ? 'Choose' : 'Change'}
+        {action}
       </Button>
     </Box>
   )

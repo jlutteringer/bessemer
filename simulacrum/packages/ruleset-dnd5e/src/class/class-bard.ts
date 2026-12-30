@@ -86,6 +86,8 @@ export const SelectSpell = CharacterOptions.selectAbilityOption('bard/select-spe
   loadout: null,
 })
 
+export const ReplaceSpell = CharacterOptions.replaceOption('bard/replace-spell', { name: 'Replace a Bard Spell', option: SelectSpell })
+
 export const BardSpellcasting = Traits.defineTrait('bard/spellcasting', {
   name: 'Bard Spellcasting',
   description:
@@ -468,6 +470,7 @@ export const Level2 = Traits.defineTrait('bard/level-2', {
     CharacterEffects.gainCharacterOption(SelectExpertise, { count: 2 }),
     CharacterEffects.gainTrait(JackOfAllTrades),
     CharacterEffects.gainCharacterOption(SelectSpell),
+    CharacterEffects.gainCharacterOption(ReplaceSpell),
   ],
 })
 
@@ -480,6 +483,7 @@ export const Level3 = Traits.defineTrait('bard/level-3', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectBardSubclass),
     CharacterEffects.gainCharacterOption(SelectSpell),
+    CharacterEffects.gainCharacterOption(ReplaceSpell),
   ],
 })
 
@@ -493,6 +497,7 @@ export const Level4 = Traits.defineTrait('bard/level-4', {
     CharacterEffects.gainCharacterOption(SelectFeat),
     CharacterEffects.gainCharacterOption(SelectCantrip),
     CharacterEffects.gainCharacterOption(SelectSpell),
+    CharacterEffects.gainCharacterOption(ReplaceSpell),
   ],
 })
 
@@ -533,6 +538,7 @@ export const Level5 = Traits.defineTrait('bard/level-5', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainTrait(FontOfInspiration),
     CharacterEffects.gainCharacterOption(SelectSpell, { count: 2 }),
+    CharacterEffects.gainCharacterOption(ReplaceSpell),
   ],
 })
 
@@ -544,6 +550,7 @@ export const Level6 = Traits.defineTrait('bard/level-6', {
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectSpell),
+    CharacterEffects.gainCharacterOption(ReplaceSpell),
   ],
 })
 
@@ -555,6 +562,7 @@ export const Level7 = Traits.defineTrait('bard/level-7', {
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectSpell),
+    CharacterEffects.gainCharacterOption(ReplaceSpell),
   ],
 })
 
@@ -585,6 +593,7 @@ export const Level8 = Traits.defineTrait('bard/level-8', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectFeat),
     CharacterEffects.gainCharacterOption(SelectSpell),
+    CharacterEffects.gainCharacterOption(ReplaceSpell),
   ],
 })
 
@@ -597,6 +606,7 @@ export const Level9 = Traits.defineTrait('bard/level-9', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectExpertise, { count: 2 }),
     CharacterEffects.gainCharacterOption(SelectSpell, { count: 2 }),
+    CharacterEffects.gainCharacterOption(ReplaceSpell),
   ],
 })
 
@@ -617,6 +627,7 @@ export const Level10 = Traits.defineTrait('bard/level-10', {
     CharacterEffects.gainTrait(MagicalSecrets),
     CharacterEffects.gainCharacterOption(SelectCantrip),
     CharacterEffects.gainCharacterOption(SelectSpell),
+    CharacterEffects.gainCharacterOption(ReplaceSpell),
   ],
 })
 
@@ -628,6 +639,7 @@ export const Level11 = Traits.defineTrait('bard/level-11', {
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectSpell),
+    CharacterEffects.gainCharacterOption(ReplaceSpell),
   ],
 })
 
@@ -639,6 +651,7 @@ export const Level12 = Traits.defineTrait('bard/level-12', {
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectFeat),
+    CharacterEffects.gainCharacterOption(ReplaceSpell),
   ],
 })
 
@@ -650,6 +663,7 @@ export const Level13 = Traits.defineTrait('bard/level-13', {
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectSpell),
+    CharacterEffects.gainCharacterOption(ReplaceSpell),
   ],
 })
 
@@ -660,6 +674,7 @@ export const Level14 = Traits.defineTrait('bard/level-14', {
   effects: [
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
+    CharacterEffects.gainCharacterOption(ReplaceSpell),
   ],
 })
 
@@ -671,6 +686,7 @@ export const Level15 = Traits.defineTrait('bard/level-15', {
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectSpell),
+    CharacterEffects.gainCharacterOption(ReplaceSpell),
   ],
 })
 
@@ -682,6 +698,7 @@ export const Level16 = Traits.defineTrait('bard/level-16', {
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectFeat),
+    CharacterEffects.gainCharacterOption(ReplaceSpell),
   ],
 })
 
@@ -693,6 +710,7 @@ export const Level17 = Traits.defineTrait('bard/level-17', {
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectSpell),
+    CharacterEffects.gainCharacterOption(ReplaceSpell),
   ],
 })
 
@@ -704,6 +722,7 @@ export const Level18 = Traits.defineTrait('bard/level-18', {
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectSpell),
+    CharacterEffects.gainCharacterOption(ReplaceSpell),
   ],
 })
 
@@ -726,6 +745,7 @@ export const Level19 = Traits.defineTrait('bard/level-19', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectEpicBoon),
     CharacterEffects.gainCharacterOption(SelectSpell),
+    CharacterEffects.gainCharacterOption(ReplaceSpell),
   ],
 })
 
@@ -750,6 +770,7 @@ export const Level20 = Traits.defineTrait('bard/level-20', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainTrait(WordsOfCreation),
     CharacterEffects.gainCharacterOption(SelectSpell),
+    CharacterEffects.gainCharacterOption(ReplaceSpell),
   ],
 })
 

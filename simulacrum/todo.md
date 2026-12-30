@@ -11,7 +11,7 @@ engine can't express is written as text on the entity. Grouped by the missing ca
 - **Upcasting.** Nothing can depend on the slot used, so every "Higher-Level Slot" line is text, as are the summoned creatures' scaling statistics.
 - **One spellcasting ability per sheet.** The best modifier applies to every spell, which is wrong for multiclass casters and for species and feats that name their own (Fey-Touched, Magic Initiate, Innate Sorcery's bonus).
 - **Free castings aren't linked to the spell.** Each is a separate limited-use action (Mystic Arcanum, Fey-Touched, Hunter's Mark).
-- **Swapping on level-up.** An option keeps the filter of the level that gave it, so a spell learned at level 1 can't be replaced with a level 3 spell later, nor a Bard's with a Magical Secrets one. The same goes for magic item plans.
+- **Swapping traits on level-up.** `replaceOption` only covers abilities, so a Warlock can't swap an invocation, a Sorcerer a Metamagic option, or an Artificer a magic item plan. Losing a trait would also have to undo what it granted.
 - **Options hide abilities granted to a loadout**, even ones not in a slot. A Wizard who becomes a Warlock can't pick the cantrips both lists share; Cleric and Druid lists do the same to the Bard, Sorcerer and Warlock.
 - **Loadout slots fill in order, not by best fit**, so a general prepared-spell slot can take a spell meant for a filtered one (Spell Mastery). A slot can't have a default either.
 - **Changing a spell as it is cast** (Metamagic), Ritual-only casting, and several casters on one spell (Circle Magic).

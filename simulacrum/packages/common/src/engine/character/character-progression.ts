@@ -2,9 +2,8 @@ import { Objects } from '@bessemer/cornerstone'
 import { CharacterEffect, CharacterEffectSourceType } from '@simulacrum/common/engine/character-effect'
 import { ProgressionTable } from '@simulacrum/ruleset/progression-table'
 import { TraitReference } from '@simulacrum/common/engine/trait'
-import { CharacterChoice, CharacterOptionType } from '@simulacrum/common/engine/character/character-option'
-import { AbilityReference } from '@simulacrum/common/engine/ability'
-import { Abilities, CharacterEffects, Loadout, ProgressionTables, Traits } from '@simulacrum/common/engine/engine'
+import { CharacterChoice } from '@simulacrum/common/engine/character/character-option'
+import { Abilities, CharacterEffects, CharacterOptions, Loadout, ProgressionTables, Traits } from '@simulacrum/common/engine/engine'
 import { Ruleset } from '@simulacrum/common/engine/ruleset'
 
 export type CharacterProgress = {
@@ -14,22 +13,21 @@ export type CharacterProgress = {
 }
 
 export const buildEffectsTable = (level: number, progress: CharacterProgress, ruleset: Ruleset): ProgressionTable<CharacterEffect> => {
+  const selectedAbilities = CharacterOptions.getSelectedAbilities(ProgressionTables.capAtLevel(progress.choices, level))
+
   return ProgressionTables.mapRows(ProgressionTables.fromRecord(ruleset.progressionTable, level), (effects, rowLevel) => {
     const levelTraits = (progress.traits[rowLevel] ?? []).map((it) => Traits.getTraitById(it, ruleset))
-    const selectedAbilities = (progress.choices[rowLevel] ?? []).flatMap((choice) => {
-      if (choice.option.type !== CharacterOptionType.SelectAbility || Objects.isNil(choice.selection)) {
-        return []
-      }
-
-      const ability = Abilities.getAbilityById(choice.selection.selection as AbilityReference, ruleset)
-      const loadout = Objects.isNil(choice.option.loadout) ? choice.option.loadout : Loadout.getLoadoutTypeById(choice.option.loadout, ruleset)
-      return [CharacterEffects.gainAbility(ability, loadout)]
-    })
+    const gainedAbilities = selectedAbilities
+      .filter((it) => it.level === rowLevel)
+      .map(({ option, ability }) => {
+        const loadout = Objects.isNil(option.loadout) ? option.loadout : Loadout.getLoadoutTypeById(option.loadout, ruleset)
+        return CharacterEffects.gainAbility(Abilities.getAbilityById(ability, ruleset), loadout)
+      })
 
     return [
       ...CharacterEffects.sourceEffects(effects, { type: CharacterEffectSourceType.Ruleset }),
       ...levelTraits.flatMap((trait) => CharacterEffects.sourceEffects(trait.effects, { type: CharacterEffectSourceType.Trait, trait: trait.id })),
-      ...selectedAbilities,
+      ...gainedAbilities,
       ...(progress.conditionalEffects[rowLevel] ?? []),
     ]
   })

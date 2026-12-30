@@ -209,13 +209,11 @@ const walkCharacterOptions = (character: CharacterRecord, { reservedTraits, abil
           ...CharacterEffects.getGainedAbilities(effectsSoFar, abilities).map((it) => it.ability),
           ...universalAbilities.map((it) => it.id),
         ],
+        selectedAbilities: CharacterOptions.getSelectedAbilities(choices),
       }
       const choice = CharacterOptions.evaluateChoice(option, held, abilities, evaluator.evaluate, ruleset)
 
-      const match = Arrays.findWithIndex(
-        unmatchedSelections,
-        (it) => it.option === option.id && CharacterOptions.isAllowedValue(choice, it.selection)
-      )
+      const match = Arrays.findWithIndex(unmatchedSelections, (it) => CharacterOptions.isAllowedSelection(choice, it))
       const selection = Objects.isNil(match) ? null : unmatchedSelections.splice(match[1], 1)[0]!
       choices[level]!.push({ ...choice, selection })
 

@@ -639,6 +639,11 @@ export const SelectEldritchKnightSpell = CharacterOptions.selectAbilityOption('f
   loadout: null,
 })
 
+export const ReplaceEldritchKnightSpell = CharacterOptions.replaceOption('fighter/replace-eldritch-knight-spell', {
+  name: 'Replace an Eldritch Knight Spell',
+  option: SelectEldritchKnightSpell,
+})
+
 export const EldritchKnightSpellcasting = Traits.defineTrait('fighter/eldritch-knight-spellcasting', {
   name: 'Spellcasting',
   description:
@@ -653,16 +658,27 @@ export const EldritchKnightSpellcasting = Traits.defineTrait('fighter/eldritch-k
     CharacterEffects.gainCharacterOption(SelectEldritchKnightCantrip, { count: 2 }),
     CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell, { count: 3 }),
     CharacterEffects.progression(FighterLevel.variable, {
-      4: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell)],
-      7: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell)],
-      8: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell)],
-      10: [CharacterEffects.gainCharacterOption(SelectEldritchKnightCantrip), CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell)],
-      11: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell)],
-      13: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell)],
-      14: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell)],
-      16: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell)],
-      19: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell)],
-      20: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell)],
+      4: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell), CharacterEffects.gainCharacterOption(ReplaceEldritchKnightSpell)],
+      5: [CharacterEffects.gainCharacterOption(ReplaceEldritchKnightSpell)],
+      6: [CharacterEffects.gainCharacterOption(ReplaceEldritchKnightSpell)],
+      7: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell), CharacterEffects.gainCharacterOption(ReplaceEldritchKnightSpell)],
+      8: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell), CharacterEffects.gainCharacterOption(ReplaceEldritchKnightSpell)],
+      9: [CharacterEffects.gainCharacterOption(ReplaceEldritchKnightSpell)],
+      10: [
+        CharacterEffects.gainCharacterOption(SelectEldritchKnightCantrip),
+        CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell),
+        CharacterEffects.gainCharacterOption(ReplaceEldritchKnightSpell),
+      ],
+      11: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell), CharacterEffects.gainCharacterOption(ReplaceEldritchKnightSpell)],
+      12: [CharacterEffects.gainCharacterOption(ReplaceEldritchKnightSpell)],
+      13: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell), CharacterEffects.gainCharacterOption(ReplaceEldritchKnightSpell)],
+      14: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell), CharacterEffects.gainCharacterOption(ReplaceEldritchKnightSpell)],
+      15: [CharacterEffects.gainCharacterOption(ReplaceEldritchKnightSpell)],
+      16: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell), CharacterEffects.gainCharacterOption(ReplaceEldritchKnightSpell)],
+      17: [CharacterEffects.gainCharacterOption(ReplaceEldritchKnightSpell)],
+      18: [CharacterEffects.gainCharacterOption(ReplaceEldritchKnightSpell)],
+      19: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell), CharacterEffects.gainCharacterOption(ReplaceEldritchKnightSpell)],
+      20: [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpell), CharacterEffects.gainCharacterOption(ReplaceEldritchKnightSpell)],
     }),
   ],
 })

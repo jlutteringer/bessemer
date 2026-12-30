@@ -39,6 +39,7 @@ import { getValueCaption } from '@simulacrum/ui/character/builder/character-buil
 export type ValuePickerProps = {
   /** The option or loadout type being filled. */
   entity: RulesetEntity
+  title?: string
   values: Array<CharacterOptionValue>
   selected: Array<CharacterOptionValue>
   /** How many can be selected. With one, choosing replaces what's there and closes the picker. */
@@ -48,7 +49,7 @@ export type ValuePickerProps = {
   onClose: () => void
 }
 
-export const ValuePicker = ({ entity, values, selected, count, canAdd, onChange, onClose }: ValuePickerProps) => {
+export const ValuePicker = ({ entity, title = entity.name, values, selected, count, canAdd, onChange, onClose }: ValuePickerProps) => {
   const ruleset = useRuleset()
   const isMobile = useMediaQuery((theme: Theme) => theme.breakpoints.down('md'))
   const [search, setSearch] = useState('')
@@ -128,7 +129,7 @@ export const ValuePicker = ({ entity, values, selected, count, canAdd, onChange,
       }}
     >
       <DialogTitle sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-        {entity.name}
+        {title}
         {!isSingle && ` (${selected.length}/${count})`}
         {Objects.isPresent(entity.description) && <RulesetEntityInfo entity={entity} />}
         <IconButton
@@ -158,7 +159,7 @@ export const ValuePicker = ({ entity, values, selected, count, canAdd, onChange,
               onChange={(event) => setSearch(event.target.value)}
               onKeyDown={onSearchKeyDown}
               slotProps={{
-                htmlInput: { 'aria-label': `Search ${entity.name}` },
+                htmlInput: { 'aria-label': `Search ${title}` },
                 input: {
                   startAdornment: (
                     <InputAdornment position="start">

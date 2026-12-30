@@ -12,6 +12,7 @@ import { ValueOf } from 'type-fest'
 export const CharacterOptionType = {
   SelectTrait: 'SelectTrait',
   SelectAbility: 'SelectAbility',
+  Replace: 'Replace',
 } as const
 export type CharacterOptionType = ValueOf<typeof CharacterOptionType>
 
@@ -45,18 +46,26 @@ export type SelectAbilityOption = CharacterOptionBase & {
   loadout?: LoadoutTypeReference | null
 }
 
-export type CharacterOption = SelectTraitOption | SelectAbilityOption
+/** Optionally swaps something chosen through `option` for something else it offers. */
+export type ReplaceOption = CharacterOptionBase & {
+  type: typeof CharacterOptionType.Replace
+  option: SelectAbilityOption
+}
+
+export type CharacterOption = SelectTraitOption | SelectAbilityOption | ReplaceOption
 
 export type CharacterChoice = {
   option: CharacterOption
   selection: CharacterSelection | null
   values: Array<CharacterOptionValue>
   inactiveValues: Array<CharacterOptionValue>
+  replaceableValues: Array<CharacterOptionValue>
 }
 
 export type CharacterSelection = {
   option: CharacterOptionReference
   selection: CharacterOptionValueReference
+  replaces?: CharacterOptionValueReference
 }
 
 export type SelectTraitOptionProps = RulesetEntityProps & {
@@ -86,5 +95,19 @@ export const selectAbilityOption = (reference: string, props: SelectAbilityOptio
     type: CharacterOptionType.SelectAbility,
     filter: isProgressionFilter(props.filter) ? props.filter : Abilities.filter(props.filter),
     ...(props.loadout === undefined ? {} : { loadout: props.loadout?.id ?? null }),
+  }
+}
+
+export type ReplaceOptionProps = RulesetEntityProps & {
+  option: SelectAbilityOption
+}
+
+export const replaceOption = (reference: string, props: ReplaceOptionProps): ReplaceOption => {
+  return {
+    id: buildReference(RulesetEntityType.CharacterOption, reference),
+    name: props.name,
+    description: Objects.isNil(props.description) ? null : Tiptap.fromMarkdown(props.description),
+    type: CharacterOptionType.Replace,
+    option: props.option,
   }
 }

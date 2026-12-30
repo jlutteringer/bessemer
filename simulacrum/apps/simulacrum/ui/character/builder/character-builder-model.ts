@@ -1,5 +1,5 @@
 import { CharacterRecord, CharacterSheet } from '@simulacrum/common/engine/character/character'
-import { CharacterOption, CharacterOptionValue, CharacterSelection } from '@simulacrum/common/engine/character/character-option'
+import { CharacterOption, CharacterOptionType, CharacterOptionValue, CharacterSelection } from '@simulacrum/common/engine/character/character-option'
 import {
   Abilities,
   Tags,
@@ -31,7 +31,9 @@ export type CharacterOptionChoice = {
   level: number
   option: CharacterOption
   selection: CharacterOptionValue | null
+  replaced: CharacterOptionValue | null
   values: Array<CharacterOptionValue>
+  replaceableValues: Array<CharacterOptionValue>
 }
 
 /**
@@ -96,13 +98,14 @@ const resizeSelections = (selections: ProgressionTable<CharacterSelection>, leve
 
 /**
  * Fills a group of choices for the same option at the same level (e.g. the three weapon mastery choices) with `values`, replacing the
- * group's current selections. Values beyond the number of choices are ignored.
+ * group's current selections. Values beyond the number of choices are ignored. A replacement also needs what it `replaces`.
  */
 export const selectChoiceValues = (
   character: CharacterRecord,
   { level, option, choices }: ChoiceGroup,
   values: Array<CharacterOptionValue>,
-  ruleset: Ruleset
+  ruleset: Ruleset,
+  replaces?: CharacterOptionValue
 ): CharacterRecord => {
   const row = [...(character.selections[level] ?? [])]
 
@@ -113,7 +116,7 @@ export const selectChoiceValues = (
     }
   })
 
-  row.push(...values.slice(0, choices.length).map((value) => ({ option: option.id, selection: value.id })))
+  row.push(...values.slice(0, choices.length).map((value) => CharacterOptions.buildSelection(option, value, replaces)))
   return Characters.normalizeCharacter({ ...character, selections: { ...character.selections, [level]: row } }, ruleset)
 }
 
@@ -167,17 +170,21 @@ export type ChoiceGroup = {
   option: CharacterOption
   choices: Array<CharacterOptionChoice>
   selected: Array<CharacterOptionValue>
-  /** How many are still to be made, leaving out any that nothing qualifies for. */
+  /** How many are still to be made, leaving out any that nothing qualifies for and replacements, which are optional. */
   remaining: number
 }
 
 export const getChoiceGroups = (sheet: CharacterSheet): Array<ChoiceGroup> => {
-  const choices = ProgressionTables.getEntries(sheet.choices).map(([level, choice]) => ({
-    level,
-    option: choice.option,
-    selection: CharacterOptions.getSelectedValue(choice),
-    values: choice.values,
-  }))
+  const choices = ProgressionTables.getEntries(sheet.choices)
+    .filter(([_, choice]) => choice.option.type !== CharacterOptionType.Replace || !Arrays.isEmpty(choice.replaceableValues))
+    .map(([level, choice]) => ({
+      level,
+      option: choice.option,
+      selection: CharacterOptions.getSelectedValue(choice),
+      replaced: choice.replaceableValues.find((it) => it.id === choice.selection?.replaces) ?? null,
+      values: choice.values,
+      replaceableValues: choice.replaceableValues,
+    }))
 
   return [...Maps.groupBy(choices, (it) => `${it.level}/${it.option.id}`).entries()].map(([key, group]) => ({
     key,
@@ -185,7 +192,8 @@ export const getChoiceGroups = (sheet: CharacterSheet): Array<ChoiceGroup> => {
     option: group[0]!.option,
     choices: group,
     selected: Arrays.fromNilable(group.map((it) => it.selection)),
-    remaining: group.filter((it) => Objects.isNil(it.selection) && !Arrays.isEmpty(it.values)).length,
+    remaining: group.filter((it) => it.option.type !== CharacterOptionType.Replace && Objects.isNil(it.selection) && !Arrays.isEmpty(it.values))
+      .length,
   }))
 }
 

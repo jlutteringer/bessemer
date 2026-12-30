@@ -658,6 +658,11 @@ export const SelectArcaneTricksterSpell = CharacterOptions.selectAbilityOption('
   loadout: null,
 })
 
+export const ReplaceArcaneTricksterSpell = CharacterOptions.replaceOption('rogue/replace-arcane-trickster-spell', {
+  name: 'Replace an Arcane Trickster Spell',
+  option: SelectArcaneTricksterSpell,
+})
+
 export const ArcaneTricksterSpellcasting = Traits.defineTrait('rogue/arcane-trickster-spellcasting', {
   name: 'Spellcasting',
   description:
@@ -673,16 +678,27 @@ export const ArcaneTricksterSpellcasting = Traits.defineTrait('rogue/arcane-tric
     CharacterEffects.gainCharacterOption(SelectArcaneTricksterCantrip, { count: 2 }),
     CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell, { count: 3 }),
     CharacterEffects.progression(RogueLevel.variable, {
-      4: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell)],
-      7: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell)],
-      8: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell)],
-      10: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterCantrip), CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell)],
-      11: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell)],
-      13: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell)],
-      14: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell)],
-      16: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell)],
-      19: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell)],
-      20: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell)],
+      4: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell), CharacterEffects.gainCharacterOption(ReplaceArcaneTricksterSpell)],
+      5: [CharacterEffects.gainCharacterOption(ReplaceArcaneTricksterSpell)],
+      6: [CharacterEffects.gainCharacterOption(ReplaceArcaneTricksterSpell)],
+      7: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell), CharacterEffects.gainCharacterOption(ReplaceArcaneTricksterSpell)],
+      8: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell), CharacterEffects.gainCharacterOption(ReplaceArcaneTricksterSpell)],
+      9: [CharacterEffects.gainCharacterOption(ReplaceArcaneTricksterSpell)],
+      10: [
+        CharacterEffects.gainCharacterOption(SelectArcaneTricksterCantrip),
+        CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell),
+        CharacterEffects.gainCharacterOption(ReplaceArcaneTricksterSpell),
+      ],
+      11: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell), CharacterEffects.gainCharacterOption(ReplaceArcaneTricksterSpell)],
+      12: [CharacterEffects.gainCharacterOption(ReplaceArcaneTricksterSpell)],
+      13: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell), CharacterEffects.gainCharacterOption(ReplaceArcaneTricksterSpell)],
+      14: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell), CharacterEffects.gainCharacterOption(ReplaceArcaneTricksterSpell)],
+      15: [CharacterEffects.gainCharacterOption(ReplaceArcaneTricksterSpell)],
+      16: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell), CharacterEffects.gainCharacterOption(ReplaceArcaneTricksterSpell)],
+      17: [CharacterEffects.gainCharacterOption(ReplaceArcaneTricksterSpell)],
+      18: [CharacterEffects.gainCharacterOption(ReplaceArcaneTricksterSpell)],
+      19: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell), CharacterEffects.gainCharacterOption(ReplaceArcaneTricksterSpell)],
+      20: [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpell), CharacterEffects.gainCharacterOption(ReplaceArcaneTricksterSpell)],
     }),
   ],
 })
