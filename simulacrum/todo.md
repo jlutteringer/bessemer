@@ -15,7 +15,6 @@ engine can't express is written as text on the entity. Grouped by the missing ca
 - **Options hide abilities granted to a loadout**, even ones not in a slot. A Wizard who becomes a Warlock can't pick the cantrips both lists share; Cleric and Druid lists do the same to the Bard, Sorcerer and Warlock.
 - **Loadout slots fill in order, not by best fit**, so a general prepared-spell slot can take a spell meant for a filtered one (Spell Mastery). A slot can't have a default either.
 - **Changing a spell as it is cast** (Metamagic), Ritual-only casting, and several casters on one spell (Circle Magic).
-- **One character's spell list can't grow.** A feat that adds spells to your class's list changes the spells' tags on that sheet, which works for Cleric, Druid, Paladin, Ranger and Wizard and is text for the rest. `AbilityPatchProps` also leaves out `tags`, so the Eberron feats that do this need a cast.
 
 ### Rolls
 
@@ -27,6 +26,7 @@ engine can't express is written as text on the entity. Grouped by the missing ca
 - **Random results:** outcomes for odd and even, and remembering what was rolled (Spirits from Beyond).
 - **The triggering attack's damage:** adding to it (the smites), halving it (Uncanny Dodge), reusing its type or amount.
 - **Attacking without proficiency.** Weapon proficiency is a prerequisite, so a weapon can't be used without it.
+- **Tests don't say what kind they are.** Triggers refer to `SavingThrow`, `AbilityCheck` and `AttackRoll`, but no test is marked as one, so a rule about saving throws can't find them. The kind could also say who rolls, in place of `defenderRolls`.
 - **Several attacks in one action** (Extra Attack, Flurry of Blows) and replacing one of them (Breath Weapon).
 
 ### Triggers and limits
@@ -93,7 +93,6 @@ The ruleset is written with raw engine calls and no local helpers, so what repea
 - **Rulebook level tables.** The class sections' level tables are written by hand. They could be generated from the class level traits and the subclasses' `CharacterEffects.progression` rows.
 - **Always-prepared spells.** Each is a `gainAbility`, usually inside a `progression`. A way to gain a list of abilities by level would cover domain, oath, patron and circle spells.
 - **Spells by level.** "A spell of up to level N from this list" is a separate option for each N and each class.
-- **Saving throws.** Every one spells out the DC, `defenderRolls: true` and both outcomes (about 270), and half damage on a success another 110 times. A save with "half on success" built in would do.
 - **Costs and recharges.** Actions, Bonus Actions and Reactions (about 770) and "all uses on a Long Rest" (about 190) are written out in full each time.
 - **Dice that grow with level.** Each is a sum of conditional dice plus a hand-written description of the progression.
 - **Improving an ability.** A patch can't reach inside an action, so "the die becomes a d10" or "the range becomes 60 feet" repeats the whole action, its description included (Brutal Strike, Land's Aid, Hunter's Mark, Guidance).

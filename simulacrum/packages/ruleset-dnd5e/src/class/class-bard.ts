@@ -1062,7 +1062,6 @@ export const BeguilingMagic = Abilities.defineAbility('bard/beguiling-magic', {
                     }
                   ),
                 ],
-                failure: [],
               },
             }),
           ],
@@ -1198,7 +1197,6 @@ export const UnbreakableMajesty = Abilities.defineAbility('bard/unbreakable-maje
                       defenderRolls: true,
                       outcomes: {
                         success: [Actions.descriptive('The attack misses instead.')],
-                        failure: [],
                       },
                     }),
                   ]),

@@ -457,7 +457,6 @@ export const DeflectAttacks = Abilities.defineAbility('monk/deflect-attacks', {
                           ])
                         ),
                       ],
-                      failure: [],
                     },
                   }),
                   Actions.descriptive("You must be able to see the target. The damage has the attack's type."),
@@ -487,7 +486,6 @@ export const DeflectAttacks = Abilities.defineAbility('monk/deflect-attacks', {
                           ])
                         ),
                       ],
-                      failure: [],
                     },
                   }),
                   Actions.descriptive("You must be able to see the target, and it can't be behind Total Cover. The damage has the attack's type."),
@@ -886,7 +884,6 @@ export const DeflectEnergy = Traits.defineTrait('monk/deflect-energy', {
                                   ])
                                 ),
                               ],
-                              failure: [],
                             },
                           }),
                           Actions.descriptive("You must be able to see the target. The damage has the attack's type."),
@@ -916,7 +913,6 @@ export const DeflectEnergy = Traits.defineTrait('monk/deflect-energy', {
                                   ])
                                 ),
                               ],
-                              failure: [],
                             },
                           }),
                           Actions.descriptive(
@@ -1625,7 +1621,6 @@ export const ElementalAttunement = Abilities.defineAbility('monk/elemental-attun
                             }
                           ),
                         ],
-                        failure: [],
                       },
                     }),
                   ]),
@@ -1764,7 +1759,6 @@ export const OpenHandTechnique = Abilities.defineAbility('monk/open-hand-techniq
                     defenderRolls: true,
                     outcomes: {
                       success: [Actions.move(MovementType.Push, 15)],
-                      failure: [],
                     },
                   }),
                 ],
@@ -1778,7 +1772,6 @@ export const OpenHandTechnique = Abilities.defineAbility('monk/open-hand-techniq
                     defenderRolls: true,
                     outcomes: {
                       success: [Actions.condition(Prone)],
-                      failure: [],
                     },
                   }),
                 ],

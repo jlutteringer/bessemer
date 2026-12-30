@@ -792,7 +792,6 @@ export const BeastOfTheLand = Abilities.defineAbility('ranger/primal-companion/l
                               'If the beast moved at least 20 feet straight toward the target before the hit, the target takes an extra 1d6 damage of the same type, and has the [Prone](condition-tag:prone) condition if it is Large or smaller.'
                             ),
                           ],
-                          failure: [],
                         },
                       }),
                     ],
@@ -869,7 +868,6 @@ export const BeastOfTheSea = Abilities.defineAbility('ranger/primal-companion/se
                             Actions.condition(Grappled),
                             Actions.descriptive('The escape DC equals your spell save DC.'),
                           ],
-                          failure: [],
                         },
                       }),
                     ],
@@ -939,7 +937,6 @@ export const BeastOfTheSky = Abilities.defineAbility('ranger/primal-companion/sk
                         defense: PlayerCharacteristics.ArmorClass,
                         outcomes: {
                           success: [Actions.damage(NumericExpressions.sum([RandomExpressions.dice(1, 4), 3, YourWisdomModifier]), Slashing)],
-                          failure: [],
                         },
                       }),
                     ],
@@ -1188,7 +1185,6 @@ export const BeguilingTwist = Abilities.defineAbility('ranger/beguiling-twist', 
                     }
                   ),
                 ],
-                failure: [],
               },
             }),
           ],
@@ -1321,7 +1317,6 @@ const massFear = Actions.test({
         duration: Spells.untilStartOfYourNextTurn,
       }),
     ],
-    failure: [],
   },
 })
 

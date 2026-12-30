@@ -204,7 +204,6 @@ const riftAttacks = Actions.select({
       defense: PlayerCharacteristics.ArmorClass,
       outcomes: {
         success: [Actions.damage(RandomExpressions.dice(10, 6), Force)],
-        failure: [],
       },
     }),
   ],
@@ -616,7 +615,6 @@ export const ElminstersEffulgentSpheres = Abilities.defineAbility('spell/elminst
                         defense: PlayerCharacteristics.ArmorClass,
                         outcomes: {
                           success: [Actions.damage(RandomExpressions.dice(3, 6), elementalChoice)],
-                          failure: [],
                         },
                       }),
                     ],
@@ -677,7 +675,6 @@ const shiningBolt = Actions.select({
             Expressions.descriptive('your choice: Force or Radiant', Radiant) as Expression<DamageType>
           ),
         ],
-        failure: [],
       },
     }),
   ],
@@ -892,7 +889,6 @@ export const SpellfireFlare = Abilities.defineAbility('spell/spellfire-flare', {
               defense: PlayerCharacteristics.ArmorClass,
               outcomes: {
                 success: [Actions.damage(RandomExpressions.dice(2, 10), Radiant)],
-                failure: [],
               },
             }),
           ],
@@ -991,7 +987,6 @@ export const SylunesViper = Abilities.defineAbility('spell/sylunes-viper', {
                               duration: ActionDurations.while(Poisoned),
                             }),
                           ],
-                          failure: [],
                         },
                       }),
                     ],

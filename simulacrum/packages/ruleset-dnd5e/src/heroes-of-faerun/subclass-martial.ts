@@ -385,7 +385,6 @@ const maridsSurge = Actions.test({
   defenderRolls: true,
   outcomes: {
     success: [Actions.move(MovementType.Push, 15), Actions.condition(Prone)],
-    failure: [],
   },
 })
 
@@ -782,7 +781,6 @@ export const ChillingRetribution = Abilities.defineAbility('ranger/chilling-retr
                   effects: [CharacterEffects.descriptive('Its Speed is reduced to 0.')],
                 }),
               ],
-              failure: [],
             },
           }),
         ]),

@@ -75,7 +75,6 @@ export const HomunculusServant = Abilities.defineAbility('spell/homunculus-serva
                         defense: PlayerCharacteristics.ArmorClass,
                         outcomes: {
                           success: [Actions.damage(NumericExpressions.sum([RandomExpressions.dice(1, 6), 2]), Force)],
-                          failure: [],
                         },
                       }),
                     ],
@@ -102,7 +101,6 @@ export const HomunculusServant = Abilities.defineAbility('spell/homunculus-serva
                         defense: PlayerCharacteristics.ArmorClass,
                         outcomes: {
                           success: [Actions.damage(NumericExpressions.sum([RandomExpressions.dice(1, 6), 2]), Force)],
-                          failure: [],
                         },
                       }),
                     ],

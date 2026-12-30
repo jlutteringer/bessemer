@@ -401,7 +401,6 @@ export const DominateMonster = Abilities.defineAbility('spell/dominate-monster',
                     ],
                   }),
                 ],
-                failure: [],
               },
             }),
           ],
@@ -417,7 +416,6 @@ const tremor = Actions.test({
   defenderRolls: true,
   outcomes: {
     success: [Actions.condition(Prone), Actions.descriptive('Its Concentration is broken.')],
-    failure: [],
   },
 })
 
@@ -536,7 +534,6 @@ export const HolyAura = Abilities.defineAbility('spell/holy-aura', {
                               }),
                             }),
                           ],
-                          failure: [],
                         },
                       }),
                     ]),
@@ -877,7 +874,6 @@ export const Tsunami = Abilities.defineAbility('spell/tsunami', {
               defenderRolls: true,
               outcomes: {
                 success: [Actions.damage(RandomExpressions.dice(5, 10), Bludgeoning)],
-                failure: [],
               },
             }),
           ],
