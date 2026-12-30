@@ -168,7 +168,7 @@ export const Rage = Abilities.defineAbility('barbarian/rage', {
       { period: GameTimeUnit.ShortRest, amount: 1 },
     ],
   },
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Enter Rage',
@@ -182,7 +182,7 @@ export const Rage = Abilities.defineAbility('barbarian/rage', {
                 Actions.action({
                   name: 'Extend Rage',
                   class: ActionClass.Action,
-                  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+                  costs: [ActionEconomy.BonusActions],
                 })
               ),
               ActionDurations.minutes(10),
@@ -528,10 +528,7 @@ export const Level15 = Traits.defineTrait('barbarian/level-15', {
           actions: Patches.set([
             Actions.action({
               name: 'Enter Rage',
-              costs: [
-                { cost: 1, resource: ActionEconomy.BonusActions },
-                { cost: 1, resource: Rage.resource },
-              ],
+              costs: [ActionEconomy.BonusActions, Rage.resource],
               class: ActionClass.Action,
               requirement: "You aren't wearing Heavy armor.",
               effects: [
@@ -724,7 +721,7 @@ export const MindlessRage = Abilities.defineAbility('barbarian/mindless-rage', {
 export const Retaliation = Abilities.defineAbility('barbarian/retaliation', {
   name: 'Retaliation',
   prerequisites: [Traits.traitPrerequisite(PathOfTheBerserker), Traits.traitPrerequisite(Level10)],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
   actions: [
     Actions.action({
       description: 'The attack can use a weapon or an Unarmed Strike.',
@@ -739,7 +736,7 @@ export const IntimidatingPresence = Abilities.defineAbility('barbarian/intimidat
   name: 'Intimidating Presence',
   prerequisites: [Traits.traitPrerequisite(PathOfTheBerserker), Traits.traitPrerequisite(Level14)],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Action,
@@ -772,7 +769,7 @@ export const IntimidatingPresence = Abilities.defineAbility('barbarian/intimidat
       name: 'Restore Intimidating Presence',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: Rage.resource }],
+      costs: [Rage.resource],
     }),
   ],
 })
@@ -901,7 +898,7 @@ export const VitalityOfTheTree = Abilities.defineAbility('barbarian/vitality-of-
 export const BranchesOfTheTree = Abilities.defineAbility('barbarian/branches-of-the-tree', {
   name: 'Branches of the Tree',
   prerequisites: [Traits.traitPrerequisite(PathOfTheWorldTree), Traits.traitPrerequisite(Level6)],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
@@ -947,7 +944,7 @@ export const BatteringRoots = Abilities.defineAbility('barbarian/battering-roots
 export const TravelAlongTheTree = Abilities.defineAbility('barbarian/travel-along-the-tree', {
   name: 'Travel along the Tree',
   prerequisites: [Traits.traitPrerequisite(PathOfTheWorldTree), Traits.traitPrerequisite(Level14)],
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+  costs: [ActionEconomy.BonusActions],
   actions: [
     Actions.action({
       description:
@@ -971,7 +968,7 @@ export const WarriorOfTheGods = Abilities.defineAbility('barbarian/warrior-of-th
   name: 'Warrior of the Gods',
   universal: false,
   resource: { size: 4, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Heal Yourself',
@@ -1045,7 +1042,7 @@ export const ZealousPresence = Abilities.defineAbility('barbarian/zealous-presen
   name: 'Zealous Presence',
   prerequisites: [Traits.traitPrerequisite(PathOfTheZealot), Traits.traitPrerequisite(Level10)],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Action,
@@ -1066,7 +1063,7 @@ export const ZealousPresence = Abilities.defineAbility('barbarian/zealous-presen
       name: 'Restore Zealous Presence',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: Rage.resource }],
+      costs: [Rage.resource],
     }),
   ],
 })
@@ -1094,10 +1091,7 @@ export const RageOfTheGods = Abilities.defineAbility('barbarian/rage-of-the-gods
               Actions.action({
                 name: 'Revivification',
                 class: ActionClass.Reaction,
-                costs: [
-                  { cost: 1, resource: ActionEconomy.Reactions },
-                  { cost: 1, resource: Rage.resource },
-                ],
+                costs: [ActionEconomy.Reactions, Rage.resource],
                 trigger: {
                   event: TriggerEvent.TakesDamage,
                   subject: { targets: [ActionRelation.Origin, ActionRelation.Ally, ActionRelation.Enemy], range: 30 },

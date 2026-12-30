@@ -50,10 +50,7 @@ export const DivineMettle = Abilities.defineAbility('paladin/power/divine-mettle
     Actions.action({
       name: 'Channel Divinity: Divine Mettle',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.MinorActions },
-        { cost: 1, resource: ChannelDivinity },
-      ],
+      costs: [ActionEconomy.MinorActions, ChannelDivinity],
     }),
   ],
 })
@@ -72,10 +69,7 @@ export const DivineStrength = Abilities.defineAbility('paladin/power/divine-stre
     Actions.action({
       name: 'Channel Divinity: Divine Strength',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.MinorActions },
-        { cost: 1, resource: ChannelDivinity },
-      ],
+      costs: [ActionEconomy.MinorActions, ChannelDivinity],
     }),
   ],
 })
@@ -91,7 +85,7 @@ export const DivineChallenge = Abilities.defineAbility('paladin/power/divine-cha
     ),
   ],
   actions: [Actions.action({ name: 'Divine Challenge', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }],
+  costs: [ActionEconomy.MinorActions],
 })
 
 export const LayOnHands = Abilities.defineAbility('paladin/power/lay-on-hands', {
@@ -109,7 +103,7 @@ export const LayOnHands = Abilities.defineAbility('paladin/power/lay-on-hands', 
     size: NumericExpressions.max([1, WisdomModifier.variable]),
     refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const SelectSkill = CharacterOptions.selectTraitOption('paladin/select-skill', {

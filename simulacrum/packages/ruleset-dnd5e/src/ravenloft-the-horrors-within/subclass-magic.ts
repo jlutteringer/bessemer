@@ -48,8 +48,6 @@ const MovingThroughCreatures =
 // ---------------------------------------------------------------------------------------------------------------------
 // College of Spirits (Bard)
 
-const inspirationUse = { cost: 1, resource: Bard.BardicInspiration.resource }
-
 const BardicInspirationDie = Expressions.descriptive(
   '1 Bardic Inspiration die',
   NumericExpressions.sum([
@@ -95,7 +93,7 @@ export const Channeler = Traits.defineTrait('bard/channeler', {
               name: 'Guidance',
               description: '**Range:** Touch · **Components:** V, S\n\nThe target must be willing. Choose a skill when you cast the spell.',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+              costs: [ActionEconomy.Actions],
               effects: [
                 Actions.select({
                   range: 60,
@@ -135,13 +133,13 @@ export const SpiritsFromBeyond = Abilities.defineAbility('bard/spirits-from-beyo
       name: 'Controlled Channeling',
       description: 'You channel a spirit of your choice, whose number can be no higher than the highest number on your Bardic Inspiration die.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: BonusActions }, inspirationUse],
+      costs: [BonusActions, Bard.BardicInspiration.resource],
     }),
     Actions.action({
       name: 'Unleash Spirit',
       description: 'You must be able to see the target. The effect is that of one of the spirits you are channeling, which then departs.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.select({
           range: 30,
@@ -225,13 +223,13 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
                   description:
                     'You channel a spirit of your choice, whose number can be no higher than the highest number on your Bardic Inspiration die.',
                   class: ActionClass.Action,
-                  costs: [{ cost: 1, resource: BonusActions }, inspirationUse],
+                  costs: [BonusActions, Bard.BardicInspiration.resource],
                 }),
                 Actions.action({
                   name: 'Unleash Spirit',
                   description: 'You must be able to see the target. The effect is that of one of the spirits you are channeling, which then departs.',
                   class: ActionClass.Action,
-                  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+                  costs: [ActionEconomy.Actions],
                   effects: [
                     Actions.select({
                       range: 30,
@@ -375,13 +373,13 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
                   description:
                     'You channel a spirit of your choice, whose number can be no higher than the highest number on your Bardic Inspiration die.',
                   class: ActionClass.Action,
-                  costs: [{ cost: 1, resource: BonusActions }, inspirationUse],
+                  costs: [BonusActions, Bard.BardicInspiration.resource],
                 }),
                 Actions.action({
                   name: 'Unleash Spirit',
                   description: 'You must be able to see the target. The effect is that of one of the spirits you are channeling, which then departs.',
                   class: ActionClass.Action,
-                  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+                  costs: [ActionEconomy.Actions],
                   effects: [
                     Actions.select({
                       range: 30,
@@ -576,13 +574,13 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
                   description:
                     'You channel a spirit of your choice, whose number can be no higher than the highest number on your Bardic Inspiration die.',
                   class: ActionClass.Action,
-                  costs: [{ cost: 1, resource: BonusActions }, inspirationUse],
+                  costs: [BonusActions, Bard.BardicInspiration.resource],
                 }),
                 Actions.action({
                   name: 'Unleash Spirit',
                   description: 'You must be able to see the target. The effect is that of one of the spirits you are channeling, which then departs.',
                   class: ActionClass.Action,
-                  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+                  costs: [ActionEconomy.Actions],
                   effects: [
                     Actions.select({
                       range: 30,
@@ -821,7 +819,7 @@ export const SpiritualManifestation = Abilities.defineAbility('bard/spiritual-ma
   description: 'You always have the **Spirit Guardians** spell prepared.',
   prerequisites: [Traits.traitPrerequisite(CollegeOfSpirits), Traits.traitPrerequisite(Bard.Level6)],
   resource: oncePerLongRest,
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Spirit Guardians',
@@ -864,8 +862,6 @@ export const MysticalConnection = Abilities.defineAbility('bard/mystical-connect
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Grave Domain (Cleric)
-
-const channelDivinity = { cost: 1, resource: Cleric.ChannelDivinityPool }
 
 const NecroticOrRadiant = Expressions.descriptive('Necrotic or Radiant type (your choice)', Radiant) as Expression<DamageType>
 
@@ -929,7 +925,7 @@ export const CircleOfMortality = Abilities.defineAbility('cleric/circle-of-morta
     Actions.action({
       name: 'Spare the Dying',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: BonusActions }],
+      costs: [BonusActions],
       effects: [Actions.select({ range: Spells.SpareTheDyingRange, effects: [Actions.descriptive('It becomes Stable.')] })],
     }),
   ],
@@ -938,7 +934,7 @@ export const CircleOfMortality = Abilities.defineAbility('cleric/circle-of-morta
 export const PathToTheGrave = Abilities.defineAbility('cleric/path-to-the-grave', {
   name: 'Path to the Grave',
   prerequisites: [Traits.traitPrerequisite(GraveDomain)],
-  costs: [{ cost: 1, resource: BonusActions }, channelDivinity],
+  costs: [BonusActions, Cleric.ChannelDivinityPool],
   actions: [
     Actions.action({
       description: 'You present your Holy Symbol and curse a creature you can see.',
@@ -972,7 +968,7 @@ export const SentinelAtDeathsDoor = Abilities.defineAbility('cleric/sentinel-at-
     size: NumericExpressions.max([1, WisdomModifier.variable]),
     refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [{ cost: 1, resource: Reactions }, { cost: 1 }],
+  costs: [Reactions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
@@ -993,7 +989,7 @@ export const SentinelAtDeathsDoor = Abilities.defineAbility('cleric/sentinel-at-
 export const EnhancedNecromancy = Abilities.defineAbility('cleric/enhanced-necromancy', {
   name: 'Enhanced Necromancy',
   prerequisites: [Traits.traitPrerequisite(GraveDomain), Traits.traitPrerequisite(Cleric.Level17)],
-  costs: [channelDivinity],
+  costs: [Cleric.ChannelDivinityPool],
   actions: [
     Actions.action({
       class: ActionClass.Free,
@@ -1104,10 +1100,7 @@ export const BeastsOfIllOmen = Abilities.defineAbility('sorcerer/beasts-of-ill-o
       "Whenever you start casting **Summon Beast**, you can modify it so that it doesn't require Concentration. Its duration then becomes **1 minute** for that casting, and it ends early if you cast the spell again."
     ),
   ],
-  costs: [
-    { cost: 1, resource: BonusActions },
-    { cost: 3, resource: SorceryPoints },
-  ],
+  costs: [BonusActions, { cost: 3, resource: SorceryPoints }],
   actions: [
     Actions.action({
       name: 'Summon Beast',
@@ -1121,7 +1114,7 @@ export const BeastsOfIllOmen = Abilities.defineAbility('sorcerer/beasts-of-ill-o
 export const ShadowWalk = Abilities.defineAbility('sorcerer/shadow-walk', {
   name: 'Shadow Walk',
   prerequisites: [Traits.traitPrerequisite(ShadowSorcery), Traits.traitPrerequisite(Sorcerer.Level14)],
-  costs: [{ cost: 1, resource: BonusActions }],
+  costs: [BonusActions],
   actions: [
     Actions.action({
       description: 'You appear in an unoccupied space you can see that is also in Dim Light or Darkness.',
@@ -1199,7 +1192,7 @@ export const FormOfDread = Abilities.defineAbility('warlock/form-of-dread', {
     size: NumericExpressions.max([1, CharismaModifier.variable]),
     refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [{ cost: 1, resource: BonusActions }, { cost: 1 }],
+  costs: [BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -1353,7 +1346,7 @@ export const ReanimatedCompanion = Abilities.defineAbility('artificer/reanimated
       description:
         "You use Tinker's Tools or another type of Artisan's Tools with which you have proficiency. You can't do this while you have a companion.",
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
+      costs: [ActionEconomy.Actions, { cost: 1 }],
       effects: [
         Actions.conjure({
           range: 5,
@@ -1374,19 +1367,19 @@ export const ReanimatedCompanion = Abilities.defineAbility('artificer/reanimated
       name: 'Create Reanimated Companion with a Spell Slot',
       description: 'You expend a spell slot to create a companion in the same way without using this feature up.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
     }),
     Actions.action({
       name: 'Command Reanimated Companion',
       description: 'You command the companion to take an action.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: BonusActions }],
+      costs: [BonusActions],
     }),
     Actions.action({
       name: 'Dismiss Reanimated Companion',
       description: 'The companion collapses harmlessly, without triggering its Death Burst.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
     }),
   ],
 })
@@ -1405,10 +1398,7 @@ export const ImprovedReanimation = Traits.defineTrait('artificer/improved-reanim
               description:
                 "You use Tinker's Tools or another type of Artisan's Tools with which you have proficiency. You can't do this while you have a companion.",
               class: ActionClass.Action,
-              costs: [
-                { cost: 1, resource: ActionEconomy.Actions },
-                { cost: 1, resource: ReanimatedCompanion.resource },
-              ],
+              costs: [ActionEconomy.Actions, ReanimatedCompanion.resource],
               effects: [
                 Actions.conjure({
                   range: 5,
@@ -1431,19 +1421,19 @@ export const ImprovedReanimation = Traits.defineTrait('artificer/improved-reanim
               name: 'Create Reanimated Companion with a Spell Slot',
               description: 'You expend a spell slot to create a companion in the same way without using this feature up.',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+              costs: [ActionEconomy.Actions],
             }),
             Actions.action({
               name: 'Command Reanimated Companion',
               description: 'You command the companion to take an action.',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: BonusActions }],
+              costs: [BonusActions],
             }),
             Actions.action({
               name: 'Dismiss Reanimated Companion',
               description: 'The companion collapses harmlessly, without triggering its Death Burst.',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+              costs: [ActionEconomy.Actions],
             }),
           ]),
         })
@@ -1636,7 +1626,7 @@ export const FacilitatedRevival = Abilities.defineAbility('artificer/facilitated
 export const LifeTransfer = Abilities.defineAbility('artificer/life-transfer', {
   name: 'Life Transfer',
   prerequisites: [Traits.traitPrerequisite(Reanimator), Traits.traitPrerequisite(Artificer.Level15)],
-  costs: [{ cost: 1, resource: Reactions }],
+  costs: [Reactions],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,

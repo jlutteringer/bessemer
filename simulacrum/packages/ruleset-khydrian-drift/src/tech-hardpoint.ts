@@ -27,7 +27,7 @@ export const GrenadeBandolier = Abilities.defineAbility('hardpoint/grenade-bando
   name: 'Grenade Bandolier',
   loadout: SmallTechHardpoint,
   resource: { size: 3, refresh: [{ period: GameTimeUnit.Day, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MajorActions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Impact Grenade',
@@ -111,7 +111,7 @@ export const Medkit = Abilities.defineAbility('hardpoint/medkit', {
   name: 'Medkit',
   loadout: SmallTechHardpoint,
   resource: { size: 3, refresh: [{ period: GameTimeUnit.Day, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MajorActions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Action,
@@ -198,7 +198,7 @@ export const Flamethrower = Abilities.defineAbility('hardpoint/flamethrower', {
   name: 'Flamethrower',
   loadout: MediumTechHardpoint,
   resource: { size: 3, refresh: [{ period: GameTimeUnit.Day, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MajorActions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Action,

@@ -34,7 +34,7 @@ export const CarefulAttack = Abilities.defineAbility('ranger/power/careful-attac
     ),
   ],
   actions: [Actions.action({ name: 'Careful Attack', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const HitAndRun = Abilities.defineAbility('ranger/power/hit-and-run', {
@@ -49,7 +49,7 @@ export const HitAndRun = Abilities.defineAbility('ranger/power/hit-and-run', {
     ),
   ],
   actions: [Actions.action({ name: 'Hit and Run', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const NimbleStrike = Abilities.defineAbility('ranger/power/nimble-strike', {
@@ -64,7 +64,7 @@ export const NimbleStrike = Abilities.defineAbility('ranger/power/nimble-strike'
     ),
   ],
   actions: [Actions.action({ name: 'Nimble Strike', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const TwinStrike = Abilities.defineAbility('ranger/power/twin-strike', {
@@ -79,7 +79,7 @@ export const TwinStrike = Abilities.defineAbility('ranger/power/twin-strike', {
     ),
   ],
   actions: [Actions.action({ name: 'Twin Strike', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const DireWolverineStrike = Abilities.defineAbility('ranger/power/dire-wolverine-strike', {
@@ -95,7 +95,7 @@ export const DireWolverineStrike = Abilities.defineAbility('ranger/power/dire-wo
   ],
   actions: [Actions.action({ name: 'Dire Wolverine Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const EvasiveStrike = Abilities.defineAbility('ranger/power/evasive-strike', {
@@ -111,7 +111,7 @@ export const EvasiveStrike = Abilities.defineAbility('ranger/power/evasive-strik
   ],
   actions: [Actions.action({ name: 'Evasive Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const FoxsCunning = Abilities.defineAbility('ranger/power/foxs-cunning', {
@@ -128,7 +128,7 @@ export const FoxsCunning = Abilities.defineAbility('ranger/power/foxs-cunning', 
   ],
   actions: [Actions.action({ name: "Fox's Cunning", class: ActionClass.Reaction })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
+  costs: [ActionEconomy.ImmediateActions, { cost: 1 }],
 })
 
 export const TwoFangedStrike = Abilities.defineAbility('ranger/power/two-fanged-strike', {
@@ -144,7 +144,7 @@ export const TwoFangedStrike = Abilities.defineAbility('ranger/power/two-fanged-
   ],
   actions: [Actions.action({ name: 'Two-Fanged Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const HuntersBearTrap = Abilities.defineAbility('ranger/power/hunters-bear-trap', {
@@ -160,7 +160,7 @@ export const HuntersBearTrap = Abilities.defineAbility('ranger/power/hunters-bea
   ],
   actions: [Actions.action({ name: "Hunter's Bear Trap", class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const JawsOfTheWolf = Abilities.defineAbility('ranger/power/jaws-of-the-wolf', {
@@ -176,7 +176,7 @@ export const JawsOfTheWolf = Abilities.defineAbility('ranger/power/jaws-of-the-w
   ],
   actions: [Actions.action({ name: 'Jaws of the Wolf', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SplitTheTree = Abilities.defineAbility('ranger/power/split-the-tree', {
@@ -192,7 +192,7 @@ export const SplitTheTree = Abilities.defineAbility('ranger/power/split-the-tree
   ],
   actions: [Actions.action({ name: 'Split the Tree', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SuddenStrike = Abilities.defineAbility('ranger/power/sudden-strike', {
@@ -209,7 +209,7 @@ export const SuddenStrike = Abilities.defineAbility('ranger/power/sudden-strike'
   ],
   actions: [Actions.action({ name: 'Sudden Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const CrucialAdvice = Abilities.defineAbility('ranger/power/crucial-advice', {
@@ -225,7 +225,7 @@ export const CrucialAdvice = Abilities.defineAbility('ranger/power/crucial-advic
   ],
   actions: [Actions.action({ name: 'Crucial Advice', class: ActionClass.Reaction })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
+  costs: [ActionEconomy.ImmediateActions, { cost: 1 }],
 })
 
 export const UnbalancingParry = Abilities.defineAbility('ranger/power/unbalancing-parry', {
@@ -241,7 +241,7 @@ export const UnbalancingParry = Abilities.defineAbility('ranger/power/unbalancin
   ],
   actions: [Actions.action({ name: 'Unbalancing Parry', class: ActionClass.Reaction })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
+  costs: [ActionEconomy.ImmediateActions, { cost: 1 }],
 })
 
 export const YieldGround = Abilities.defineAbility('ranger/power/yield-ground', {
@@ -257,7 +257,7 @@ export const YieldGround = Abilities.defineAbility('ranger/power/yield-ground', 
   ],
   actions: [Actions.action({ name: 'Yield Ground', class: ActionClass.Reaction })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
+  costs: [ActionEconomy.ImmediateActions, { cost: 1 }],
 })
 
 export const CutAndRun = Abilities.defineAbility('ranger/power/cut-and-run', {
@@ -273,7 +273,7 @@ export const CutAndRun = Abilities.defineAbility('ranger/power/cut-and-run', {
   ],
   actions: [Actions.action({ name: 'Cut and Run', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const DisruptiveStrike = Abilities.defineAbility('ranger/power/disruptive-strike', {
@@ -289,7 +289,7 @@ export const DisruptiveStrike = Abilities.defineAbility('ranger/power/disruptive
   ],
   actions: [Actions.action({ name: 'Disruptive Strike', class: ActionClass.Interrupt })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
+  costs: [ActionEconomy.ImmediateActions, { cost: 1 }],
 })
 
 export const ShadowWaspStrike = Abilities.defineAbility('ranger/power/shadow-wasp-strike', {
@@ -305,7 +305,7 @@ export const ShadowWaspStrike = Abilities.defineAbility('ranger/power/shadow-was
   ],
   actions: [Actions.action({ name: 'Shadow Wasp Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const ThundertuskBoarStrike = Abilities.defineAbility('ranger/power/thundertusk-boar-strike', {
@@ -321,7 +321,7 @@ export const ThundertuskBoarStrike = Abilities.defineAbility('ranger/power/thund
   ],
   actions: [Actions.action({ name: 'Thundertusk Boar Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const ExcruciatingShot = Abilities.defineAbility('ranger/power/excruciating-shot', {
@@ -337,7 +337,7 @@ export const ExcruciatingShot = Abilities.defineAbility('ranger/power/excruciati
   ],
   actions: [Actions.action({ name: 'Excruciating Shot', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const FrenziedSkirmish = Abilities.defineAbility('ranger/power/frenzied-skirmish', {
@@ -354,7 +354,7 @@ export const FrenziedSkirmish = Abilities.defineAbility('ranger/power/frenzied-s
   ],
   actions: [Actions.action({ name: 'Frenzied Skirmish', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SplinteringShot = Abilities.defineAbility('ranger/power/splintering-shot', {
@@ -370,7 +370,7 @@ export const SplinteringShot = Abilities.defineAbility('ranger/power/splintering
   ],
   actions: [Actions.action({ name: 'Splintering Shot', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const TwoWolfPounce = Abilities.defineAbility('ranger/power/two-wolf-pounce', {
@@ -386,7 +386,7 @@ export const TwoWolfPounce = Abilities.defineAbility('ranger/power/two-wolf-poun
   ],
   actions: [Actions.action({ name: 'Two-Wolf Pounce', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const EvadeAmbush = Abilities.defineAbility('ranger/power/evade-ambush', {
@@ -418,7 +418,7 @@ export const SkilledCompanion = Abilities.defineAbility('ranger/power/skilled-co
   ],
   actions: [Actions.action({ name: 'Skilled Companion', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const WeaveThroughTheFray = Abilities.defineAbility('ranger/power/weave-through-the-fray', {
@@ -434,7 +434,7 @@ export const WeaveThroughTheFray = Abilities.defineAbility('ranger/power/weave-t
   ],
   actions: [Actions.action({ name: 'Weave through the Fray', class: ActionClass.Interrupt })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
+  costs: [ActionEconomy.ImmediateActions, { cost: 1 }],
 })
 
 export const ClawsOfTheGriffon = Abilities.defineAbility('ranger/power/claws-of-the-griffon', {
@@ -450,7 +450,7 @@ export const ClawsOfTheGriffon = Abilities.defineAbility('ranger/power/claws-of-
   ],
   actions: [Actions.action({ name: 'Claws of the Griffon', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const HawksTalon = Abilities.defineAbility('ranger/power/hawks-talon', {
@@ -466,7 +466,7 @@ export const HawksTalon = Abilities.defineAbility('ranger/power/hawks-talon', {
   ],
   actions: [Actions.action({ name: "Hawk's Talon", class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SpikesOfTheManticore = Abilities.defineAbility('ranger/power/spikes-of-the-manticore', {
@@ -482,7 +482,7 @@ export const SpikesOfTheManticore = Abilities.defineAbility('ranger/power/spikes
   ],
   actions: [Actions.action({ name: 'Spikes of the Manticore', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SweepingWhirlwind = Abilities.defineAbility('ranger/power/sweeping-whirlwind', {
@@ -498,7 +498,7 @@ export const SweepingWhirlwind = Abilities.defineAbility('ranger/power/sweeping-
   ],
   actions: [Actions.action({ name: 'Sweeping Whirlwind', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const AttacksOnTheRun = Abilities.defineAbility('ranger/power/attacks-on-the-run', {
@@ -514,7 +514,7 @@ export const AttacksOnTheRun = Abilities.defineAbility('ranger/power/attacks-on-
   ],
   actions: [Actions.action({ name: 'Attacks on the Run', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const CloseQuartersShot = Abilities.defineAbility('ranger/power/close-quarters-shot', {
@@ -531,7 +531,7 @@ export const CloseQuartersShot = Abilities.defineAbility('ranger/power/close-qua
   ],
   actions: [Actions.action({ name: 'Close Quarters Shot', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SprayOfArrows = Abilities.defineAbility('ranger/power/spray-of-arrows', {
@@ -547,7 +547,7 @@ export const SprayOfArrows = Abilities.defineAbility('ranger/power/spray-of-arro
   ],
   actions: [Actions.action({ name: 'Spray of Arrows', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SwirlingLeavesOfSteel = Abilities.defineAbility('ranger/power/swirling-leaves-of-steel', {
@@ -563,7 +563,7 @@ export const SwirlingLeavesOfSteel = Abilities.defineAbility('ranger/power/swirl
   ],
   actions: [Actions.action({ name: 'Swirling Leaves of Steel', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const ExpeditiousStride = Abilities.defineAbility('ranger/power/expeditious-stride', {
@@ -579,7 +579,7 @@ export const ExpeditiousStride = Abilities.defineAbility('ranger/power/expeditio
   ],
   actions: [Actions.action({ name: 'Expeditious Stride', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const OpenTheRange = Abilities.defineAbility('ranger/power/open-the-range', {
@@ -595,7 +595,7 @@ export const OpenTheRange = Abilities.defineAbility('ranger/power/open-the-range
   ],
   actions: [Actions.action({ name: 'Open the Range', class: ActionClass.Interrupt })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
+  costs: [ActionEconomy.ImmediateActions, { cost: 1 }],
 })
 
 export const UndauntedStride = Abilities.defineAbility('ranger/power/undaunted-stride', {
@@ -611,7 +611,7 @@ export const UndauntedStride = Abilities.defineAbility('ranger/power/undaunted-s
   ],
   actions: [Actions.action({ name: 'Undaunted Stride', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const AllRangerPowers = [

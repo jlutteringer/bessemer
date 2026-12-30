@@ -77,7 +77,7 @@ export const CrossbowAceAction = Abilities.defineAbility('feat/crossbow-ace/acti
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const HuntedShot = Traits.defineTrait('feat/hunted-shot', {
@@ -100,7 +100,7 @@ export const HuntedShotAction = Abilities.defineAbility('feat/hunted-shot/action
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const InitiateWarden = Traits.defineTrait('feat/initiate-warden', {
@@ -159,7 +159,7 @@ export const TwinTakedownAction = Abilities.defineAbility('feat/twin-takedown/ac
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const AnimalEmpathy = Traits.defineTrait('feat/animal-empathy', {
@@ -230,7 +230,7 @@ export const QuickDrawAction = Abilities.defineAbility('feat/quick-draw/action',
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const AdvancedWarden = Traits.defineTrait('feat/advanced-warden', {
@@ -274,7 +274,7 @@ export const DisruptPreyAction = Abilities.defineAbility('feat/disrupt-prey/acti
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const FarShot = Traits.defineTrait('feat/far-shot', {
@@ -313,7 +313,7 @@ export const RunningReloadAction = Abilities.defineAbility('feat/running-reload/
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const ScoutsWarning = Traits.defineTrait('feat/scouts-warning', {
@@ -402,7 +402,7 @@ export const SkirmishStrikeAction = Abilities.defineAbility('feat/skirmish-strik
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const SnapShot = Traits.defineTrait('feat/snap-shot', {
@@ -442,7 +442,7 @@ export const DeadlyAimAction = Abilities.defineAbility('feat/deadly-aim/action',
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const HazardFinder = Traits.defineTrait('feat/hazard-finder', {
@@ -482,7 +482,7 @@ export const WardensBoonAction = Abilities.defineAbility('feat/wardens-boon/acti
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Camouflage = Traits.defineTrait('feat/camouflage', {

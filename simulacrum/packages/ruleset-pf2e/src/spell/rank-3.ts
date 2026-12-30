@@ -314,7 +314,7 @@ export const Hypercognition = Abilities.defineAbility('spell/hypercognition', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Hypnotize = Abilities.defineAbility('spell/hypnotize', {

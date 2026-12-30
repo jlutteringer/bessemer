@@ -115,7 +115,7 @@ export const UnarmedStrike = Abilities.defineAbility('common/unarmed-strike', {
       ],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const OpportunityAttack = Abilities.defineAbility('common/opportunity-attack', {
@@ -127,7 +127,7 @@ export const OpportunityAttack = Abilities.defineAbility('common/opportunity-att
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const Dash = Abilities.defineAbility('common/dash', {
@@ -140,7 +140,7 @@ export const Dash = Abilities.defineAbility('common/dash', {
       effects: [Actions.on(ActionRole.Self, [Actions.move(MovementType.Stride, PlayerCharacteristics.MovementSpeed.variable)])],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Disengage = Abilities.defineAbility('common/disengage', {
@@ -151,7 +151,7 @@ export const Disengage = Abilities.defineAbility('common/disengage', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Dodge = Abilities.defineAbility('common/dodge', {
@@ -166,7 +166,7 @@ export const Dodge = Abilities.defineAbility('common/dodge', {
       ],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Help = Abilities.defineAbility('common/help', {
@@ -178,7 +178,7 @@ export const Help = Abilities.defineAbility('common/help', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Hide = Abilities.defineAbility('common/hide', {
@@ -190,7 +190,7 @@ export const Hide = Abilities.defineAbility('common/hide', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Influence = Abilities.defineAbility('common/influence', {
@@ -202,7 +202,7 @@ export const Influence = Abilities.defineAbility('common/influence', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Magic = Abilities.defineAbility('common/magic', {
@@ -214,7 +214,7 @@ export const Magic = Abilities.defineAbility('common/magic', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Ready = Abilities.defineAbility('common/ready', {
@@ -226,7 +226,7 @@ export const Ready = Abilities.defineAbility('common/ready', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Search = Abilities.defineAbility('common/search', {
@@ -238,7 +238,7 @@ export const Search = Abilities.defineAbility('common/search', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Study = Abilities.defineAbility('common/study', {
@@ -250,13 +250,13 @@ export const Study = Abilities.defineAbility('common/study', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Utilize = Abilities.defineAbility('common/utilize', {
   name: 'Utilize',
   actions: [Actions.action({ description: 'Use a nonmagical object that needs an action to use.', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const HitPointDice = Abilities.defineAbility('common/hit-point-dice', {

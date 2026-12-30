@@ -207,7 +207,7 @@ export const BattleMedicineAction = Abilities.defineAbility('feat/battle-medicin
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const CatFall = Traits.defineTrait('feat/cat-fall', {
@@ -589,7 +589,7 @@ export const RecognizeSpellAction = Abilities.defineAbility('feat/recognize-spel
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const SchooledInSecrets = Traits.defineTrait('feat/schooled-in-secrets', {
@@ -755,7 +755,7 @@ export const TrickMagicItemAction = Abilities.defineAbility('feat/trick-magic-it
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const UnderwaterMarauder = Traits.defineTrait('feat/underwater-marauder', {

@@ -262,7 +262,7 @@ export const BardicInspiration = Abilities.defineAbility('bard/bardic-inspiratio
       description:
         'Your Bardic Inspiration die is a d6, a d8 from Bard level 5, a d10 from level 10, and a d12 from level 15. The creature you inspire must be able to see or hear you, and can have only one of these dice at a time.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+      costs: [ActionEconomy.BonusActions, { cost: 1 }],
       effects: [
         Actions.select({
           range: 60,
@@ -281,8 +281,6 @@ export const BardicInspiration = Abilities.defineAbility('bard/bardic-inspiratio
     }),
   ],
 })
-
-const inspirationUse = { cost: 1, resource: BardicInspiration.resource }
 
 // The Boon of Skill adds the Proficiency Bonus itself, without the proficiency traits
 const ProficientInAllSkills = 'trait:feat/boon-of-skill' as TraitReference
@@ -630,7 +628,7 @@ export const Level7 = Traits.defineTrait('bard/level-7', {
 export const Countercharm = Abilities.defineAbility('bard/countercharm', {
   name: 'Countercharm',
   prerequisites: [Traits.traitPrerequisite(Level7)],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
@@ -856,7 +854,7 @@ export const DazzlingFootwork = Traits.defineTrait('bard/dazzling-footwork', {
             Actions.attack({
               name: 'Damage (Dazzling Footwork)',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+              costs: [ActionEconomy.Actions],
               tags: [UnarmedAttack, Melee],
               range: 5,
               offense: FinesseAttack,
@@ -882,7 +880,7 @@ export const CollegeOfDance = Traits.defineTrait('bard/college-of-dance', {
 export const InspiringMovement = Abilities.defineAbility('bard/inspiring-movement', {
   name: 'Inspiring Movement',
   prerequisites: [Traits.traitPrerequisite(CollegeOfDance), Traits.traitPrerequisite(Level6)],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }, inspirationUse],
+  costs: [ActionEconomy.Reactions, BardicInspiration.resource],
   actions: [
     Actions.action({
       description: 'None of this movement provokes Opportunity Attacks.',
@@ -912,7 +910,7 @@ export const InspiringMovement = Abilities.defineAbility('bard/inspiring-movemen
 export const TandemFootwork = Abilities.defineAbility('bard/tandem-footwork', {
   name: 'Tandem Footwork',
   prerequisites: [Traits.traitPrerequisite(CollegeOfDance), Traits.traitPrerequisite(Level6)],
-  costs: [inspirationUse],
+  costs: [BardicInspiration.resource],
   actions: [
     Actions.action({
       description: 'You roll your Bardic Inspiration die once for everyone. Your allies must be able to see or hear you.',
@@ -999,7 +997,7 @@ export const BeguilingMagic = Abilities.defineAbility('bard/beguiling-magic', {
       name: 'Restore Beguiling Magic',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [inspirationUse],
+      costs: [BardicInspiration.resource],
     }),
   ],
 })
@@ -1007,7 +1005,7 @@ export const BeguilingMagic = Abilities.defineAbility('bard/beguiling-magic', {
 export const MantleOfInspiration = Abilities.defineAbility('bard/mantle-of-inspiration', {
   name: 'Mantle of Inspiration',
   prerequisites: [Traits.traitPrerequisite(CollegeOfGlamour)],
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, inspirationUse],
+  costs: [ActionEconomy.BonusActions, BardicInspiration.resource],
   actions: [
     Actions.action({
       description: 'You roll the die once for all the creatures you choose.',
@@ -1036,7 +1034,7 @@ export const MantleOfMajesty = Abilities.defineAbility('bard/mantle-of-majesty',
       name: 'Assume Mantle of Majesty',
       description: 'You cast **Command** without expending a spell slot, and take on an unearthly appearance.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+      costs: [ActionEconomy.BonusActions, { cost: 1 }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Mantle of Majesty', {
@@ -1067,7 +1065,7 @@ export const UnbreakableMajesty = Abilities.defineAbility('bard/unbreakable-maje
       { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'This ends early if you have the Incapacitated condition.',
@@ -1134,7 +1132,7 @@ export const CollegeOfLore = Traits.defineTrait('bard/college-of-lore', {
 export const CuttingWords = Abilities.defineAbility('bard/cutting-words', {
   name: 'Cutting Words',
   prerequisites: [Traits.traitPrerequisite(CollegeOfLore)],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }, inspirationUse],
+  costs: [ActionEconomy.Reactions, BardicInspiration.resource],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
@@ -1150,7 +1148,7 @@ export const CuttingWords = Abilities.defineAbility('bard/cutting-words', {
 export const PeerlessSkill = Abilities.defineAbility('bard/peerless-skill', {
   name: 'Peerless Skill',
   prerequisites: [Traits.traitPrerequisite(CollegeOfLore), Traits.traitPrerequisite(Level14)],
-  costs: [inspirationUse],
+  costs: [BardicInspiration.resource],
   actions: [
     Actions.action({
       description: "If you still fail, the use of Bardic Inspiration isn't expended.",
@@ -1209,7 +1207,7 @@ export const ExtraAttack = Abilities.defineAbility('bard/extra-attack', {
 export const BattleMagic = Abilities.defineAbility('bard/battle-magic', {
   name: 'Battle Magic',
   prerequisites: [Traits.traitPrerequisite(CollegeOfValor), Traits.traitPrerequisite(Level14)],
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+  costs: [ActionEconomy.BonusActions],
   actions: [
     Actions.action({
       class: ActionClass.Action,

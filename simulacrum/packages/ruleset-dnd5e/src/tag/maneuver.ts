@@ -75,7 +75,7 @@ export const Ambush = Abilities.defineAbility('maneuver/ambush', {
     Actions.action({
       description: "When you make a Dexterity (Stealth) check or an Initiative roll, add the die to it. You can't do so while Incapacitated.",
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: SuperiorityDice }],
+      costs: [SuperiorityDice],
       effects: [],
     }),
   ],
@@ -90,7 +90,7 @@ export const BaitAndSwitch = Abilities.defineAbility('maneuver/bait-and-switch',
       description:
         "Swap places with a willing creature within 5 feet of you that isn't Incapacitated, spending at least 5 feet of movement. This doesn't provoke Opportunity Attacks. You or that creature, as you choose, gains the bonus.",
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: SuperiorityDice }],
+      costs: [SuperiorityDice],
       effects: [
         Actions.choose([
           { effects: [Actions.on(ActionRole.Self, [armorClassBonus])] },
@@ -110,7 +110,7 @@ export const CommandersStrike = Abilities.defineAbility('maneuver/commanders-str
       description:
         'When you take the Attack action on your turn, give up one of your attacks to direct a willing companion who can see or hear you. It can immediately use its Reaction to make one attack with a weapon or an Unarmed Strike, adding the die to the damage on a hit.',
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: SuperiorityDice }],
+      costs: [SuperiorityDice],
       effects: [],
     }),
   ],
@@ -124,7 +124,7 @@ export const CommandingPresence = Abilities.defineAbility('maneuver/commanding-p
     Actions.action({
       description: 'When you make a Charisma (Intimidation, Performance, or Persuasion) check, add the die to it.',
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: SuperiorityDice }],
+      costs: [SuperiorityDice],
       effects: [],
     }),
   ],
@@ -137,7 +137,7 @@ export const DisarmingAttack = Abilities.defineAbility('maneuver/disarming-attac
   actions: [
     Actions.action({
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: SuperiorityDice }],
+      costs: [SuperiorityDice],
       trigger: onHit,
       effects: [
         Actions.on(ActionRole.Object, [
@@ -163,7 +163,7 @@ export const DistractingStrike = Abilities.defineAbility('maneuver/distracting-s
   actions: [
     Actions.action({
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: SuperiorityDice }],
+      costs: [SuperiorityDice],
       trigger: onHit,
       effects: [
         Actions.on(ActionRole.Object, [
@@ -183,10 +183,7 @@ export const EvasiveFootwork = Abilities.defineAbility('maneuver/evasive-footwor
     Actions.action({
       description: 'You take the Disengage action.',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.BonusActions },
-        { cost: 1, resource: SuperiorityDice },
-      ],
+      costs: [ActionEconomy.BonusActions, SuperiorityDice],
       effects: [Actions.on(ActionRole.Self, [armorClassBonus])],
     }),
   ],
@@ -199,10 +196,7 @@ export const FeintingAttack = Abilities.defineAbility('maneuver/feinting-attack'
   actions: [
     Actions.action({
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.BonusActions },
-        { cost: 1, resource: SuperiorityDice },
-      ],
+      costs: [ActionEconomy.BonusActions, SuperiorityDice],
       effects: [
         Actions.select({
           range: 5,
@@ -222,7 +216,7 @@ export const GoadingAttack = Abilities.defineAbility('maneuver/goading-attack', 
   actions: [
     Actions.action({
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: SuperiorityDice }],
+      costs: [SuperiorityDice],
       trigger: onHit,
       effects: [
         Actions.on(ActionRole.Object, [
@@ -250,10 +244,7 @@ export const LungingAttack = Abilities.defineAbility('maneuver/lunging-attack', 
       description:
         'You take the Dash action. If you move at least 5 feet in a straight line right before hitting with a melee attack of the Attack action this turn, add the die to its damage.',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.BonusActions },
-        { cost: 1, resource: SuperiorityDice },
-      ],
+      costs: [ActionEconomy.BonusActions, SuperiorityDice],
       effects: [],
     }),
   ],
@@ -268,7 +259,7 @@ export const ManeuveringAttack = Abilities.defineAbility('maneuver/maneuvering-a
       description:
         'Choose a willing creature who can see or hear you. It can use its Reaction to move up to half its Speed without provoking an Opportunity Attack from the target.',
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: SuperiorityDice }],
+      costs: [SuperiorityDice],
       trigger: onHit,
       effects: [Actions.on(ActionRole.Object, [extraDamage])],
     }),
@@ -282,7 +273,7 @@ export const MenacingAttack = Abilities.defineAbility('maneuver/menacing-attack'
   actions: [
     Actions.action({
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: SuperiorityDice }],
+      costs: [SuperiorityDice],
       trigger: onHit,
       effects: [
         Actions.on(ActionRole.Object, [
@@ -306,10 +297,7 @@ export const Parry = Abilities.defineAbility('maneuver/parry', {
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
-      costs: [
-        { cost: 1, resource: ActionEconomy.Reactions },
-        { cost: 1, resource: SuperiorityDice },
-      ],
+      costs: [ActionEconomy.Reactions, SuperiorityDice],
       trigger: { event: TriggerEvent.TakesDamage, source: { tags: [Melee] } },
       effects: [Actions.modify(ModifyTarget.Damage, Actions.negative(NumericExpressions.sum([SuperiorityDie, FinesseModifier.variable])))],
     }),
@@ -323,7 +311,7 @@ export const PrecisionAttack = Abilities.defineAbility('maneuver/precision-attac
   actions: [
     Actions.action({
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: SuperiorityDice }],
+      costs: [SuperiorityDice],
       trigger: { event: TriggerEvent.FailsTest, tests: [AttackRoll] },
       effects: [Actions.modify(ModifyTarget.Roll, SuperiorityDie)],
     }),
@@ -337,7 +325,7 @@ export const PushingAttack = Abilities.defineAbility('maneuver/pushing-attack', 
   actions: [
     Actions.action({
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: SuperiorityDice }],
+      costs: [SuperiorityDice],
       trigger: onHit,
       effects: [
         Actions.on(ActionRole.Object, [
@@ -363,10 +351,7 @@ export const Rally = Abilities.defineAbility('maneuver/rally', {
     Actions.action({
       description: 'The ally must be able to see or hear you.',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.BonusActions },
-        { cost: 1, resource: SuperiorityDice },
-      ],
+      costs: [ActionEconomy.BonusActions, SuperiorityDice],
       effects: [
         Actions.select({
           range: 30,
@@ -393,10 +378,7 @@ export const Riposte = Abilities.defineAbility('maneuver/riposte', {
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
-      costs: [
-        { cost: 1, resource: ActionEconomy.Reactions },
-        { cost: 1, resource: SuperiorityDice },
-      ],
+      costs: [ActionEconomy.Reactions, SuperiorityDice],
       trigger: { event: TriggerEvent.MissedByAttack, source: { tags: [Melee] } },
       effects: [Actions.on(ActionRole.Object, [Actions.useAttack({ tags: [Melee] }, { damageBonus: SuperiorityDie })])],
     }),
@@ -411,7 +393,7 @@ export const SweepingAttack = Abilities.defineAbility('maneuver/sweeping-attack'
     Actions.action({
       description: 'The second creature must be within your reach. The damage has the same type as the original attack.',
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: SuperiorityDice }],
+      costs: [SuperiorityDice],
       trigger: { event: TriggerEvent.HitsWithAttack, source: { tags: [Melee] } },
       effects: [
         Actions.select({
@@ -432,7 +414,7 @@ export const TacticalAssessment = Abilities.defineAbility('maneuver/tactical-ass
     Actions.action({
       description: 'When you make an Intelligence (History or Investigation) check or a Wisdom (Insight) check, add the die to it.',
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: SuperiorityDice }],
+      costs: [SuperiorityDice],
       effects: [],
     }),
   ],
@@ -445,7 +427,7 @@ export const TripAttack = Abilities.defineAbility('maneuver/trip-attack', {
   actions: [
     Actions.action({
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: SuperiorityDice }],
+      costs: [SuperiorityDice],
       trigger: onHit,
       effects: [
         Actions.on(ActionRole.Object, [

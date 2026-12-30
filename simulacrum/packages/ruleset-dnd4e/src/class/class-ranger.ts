@@ -50,7 +50,7 @@ export const HuntersQuarryPower = Abilities.defineAbility('ranger/power/hunters-
     ),
   ],
   actions: [Actions.action({ name: "Hunter's Quarry", class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }],
+  costs: [ActionEconomy.MinorActions],
 })
 
 export const PrimeShot = Traits.defineTrait('ranger/prime-shot', {

@@ -1,6 +1,5 @@
 import { Abilities, ActionDurations, Actions, CharacterEffects, Creatures, Loadout, Tags, Traits } from '@simulacrum/ruleset'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
-import { ResourceCostProps } from '@simulacrum/ruleset/resource-pool'
 import { RulesetEntity } from '@simulacrum/ruleset/ruleset-entity'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import * as ActionEconomy from '@simulacrum/ruleset-dnd5e/action-economy'
@@ -31,10 +30,6 @@ export const Vehicle = Tags.defineAbilityTag('gear/vehicle', { name: 'Vehicle' }
 
 export const TravelService = Tags.defineAbilityTag('gear/travel-service', { name: 'Travel Service' })
 
-const actionCost: Array<ResourceCostProps> = [{ cost: 1, resource: ActionEconomy.Actions }]
-
-const bonusActionCost: Array<ResourceCostProps> = [{ cost: 1, resource: ActionEconomy.BonusActions }]
-
 // ---------------------------------------------------------------------------------------------------------------------
 // Adventuring gear
 
@@ -44,7 +39,7 @@ export const AdventurersRing = Abilities.defineAbility('gear/adventurers-ring', 
       'While its cover is open, the ring produces a flame that creates no heat and consumes no fuel. It sheds Bright Light in a 20-foot radius and Dim Light for another 20 feet.'
     ),
   ],
-  costs: bonusActionCost,
+  costs: [ActionEconomy.BonusActions],
   actions: [
     Actions.action({
       name: 'Open or Close the Cover',
@@ -61,7 +56,7 @@ export const BrightFungalCloak = Abilities.defineAbility('gear/bright-fungal-clo
   effects: [
     CharacterEffects.descriptive('While unfurled, the cloak you wear sheds Bright Light in a 5-foot radius and Dim Light for another 5 feet.'),
   ],
-  costs: bonusActionCost,
+  costs: [ActionEconomy.BonusActions],
   actions: [
     Actions.action({
       name: 'Furl or Unfurl',
@@ -154,7 +149,7 @@ export const WarmFungalClothing = Abilities.defineAbility('gear/warm-fungal-clot
 
 export const Windskiff = Abilities.defineAbility('gear/windskiff', {
   resource: { size: 3, refresh: [{ period: GameTimeUnit.Day, amount: RelativeAmount.All }] },
-  costs: [...actionCost, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Transform',
@@ -279,7 +274,7 @@ export const SledDog = Abilities.defineAbility('gear/sled-dog', {
 // Travel and vehicles
 
 export const BlackCoachRide = Abilities.defineAbility('gear/black-coach-ride', {
-  costs: actionCost,
+  costs: [ActionEconomy.Actions],
   actions: [
     Actions.action({
       name: 'Turn the Combination Dial',

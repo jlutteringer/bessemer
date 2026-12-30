@@ -65,7 +65,7 @@ export const Handgun = Abilities.defineAbility('weapon/handgun', {
       potency: AgilityPotency,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
+  costs: [ActionEconomy.MajorActions],
 })
 
 export const Dagger = Abilities.defineAbility('weapon/dagger', {
@@ -85,7 +85,7 @@ export const Dagger = Abilities.defineAbility('weapon/dagger', {
       potency: BrawnPotency,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
+  costs: [ActionEconomy.MajorActions],
 })
 
 export const Saber = Abilities.defineAbility('weapon/saber', {
@@ -105,7 +105,7 @@ export const Saber = Abilities.defineAbility('weapon/saber', {
       potency: BrawnPotency,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
+  costs: [ActionEconomy.MajorActions],
 })
 
 export const Claymore = Abilities.defineAbility('weapon/claymore', {
@@ -125,7 +125,7 @@ export const Claymore = Abilities.defineAbility('weapon/claymore', {
       potency: BrawnPotency,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
+  costs: [ActionEconomy.MajorActions],
 })
 
 export const Glaive = Abilities.defineAbility('weapon/glaive', {
@@ -145,7 +145,7 @@ export const Glaive = Abilities.defineAbility('weapon/glaive', {
       potency: BrawnPotency,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
+  costs: [ActionEconomy.MajorActions],
 })
 
 export const GravityHammer = Abilities.defineAbility('weapon/gravity-hammer', {
@@ -165,7 +165,7 @@ export const GravityHammer = Abilities.defineAbility('weapon/gravity-hammer', {
       potency: BrawnPotency,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
+  costs: [ActionEconomy.MajorActions],
 })
 
 export const SubmachineGun = Abilities.defineAbility('weapon/submachine-gun', {
@@ -185,7 +185,7 @@ export const SubmachineGun = Abilities.defineAbility('weapon/submachine-gun', {
       potency: AgilityPotency,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
+  costs: [ActionEconomy.MajorActions],
 })
 
 export const HandCannon = Abilities.defineAbility('weapon/hand-cannon', {
@@ -205,7 +205,7 @@ export const HandCannon = Abilities.defineAbility('weapon/hand-cannon', {
       potency: AgilityPotency,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
+  costs: [ActionEconomy.MajorActions],
 })
 
 export const Carbine = Abilities.defineAbility('weapon/carbine', {
@@ -225,7 +225,7 @@ export const Carbine = Abilities.defineAbility('weapon/carbine', {
       potency: AgilityPotency,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
+  costs: [ActionEconomy.MajorActions],
 })
 
 export const Shotgun = Abilities.defineAbility('weapon/shotgun', {
@@ -245,7 +245,7 @@ export const Shotgun = Abilities.defineAbility('weapon/shotgun', {
       potency: AgilityPotency,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
+  costs: [ActionEconomy.MajorActions],
 })
 
 export const SniperRifle = Abilities.defineAbility('weapon/sniper-rifle', {
@@ -266,7 +266,7 @@ export const SniperRifle = Abilities.defineAbility('weapon/sniper-rifle', {
       potency: AgilityPotency,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.MajorActions }],
+  costs: [ActionEconomy.MajorActions],
 })
 
 export const WeaponTags = [Weapon, MeleeWeapon, RangedWeapon, OneHanded, TwoHanded, Light, Melee, Ranged]

@@ -28,10 +28,7 @@ export const BackInTheFight = Abilities.defineAbility('combat/back-in-the-fight'
     Actions.action({
       name: 'Back in the Fight',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.MajorActions },
-        { cost: StaminaCost.Medium, resource: Stamina },
-      ],
+      costs: [ActionEconomy.MajorActions, { cost: StaminaCost.Medium, resource: Stamina }],
       effects: [
         Actions.select({
           range: RangeBand.Touch,
@@ -50,10 +47,7 @@ export const Blackjack = Abilities.defineAbility('combat/blackjack', {
     Actions.action({
       name: 'Blackjack',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.MajorActions },
-        { cost: StaminaCost.Medium, resource: Stamina },
-      ],
+      costs: [ActionEconomy.MajorActions, { cost: StaminaCost.Medium, resource: Stamina }],
       effects: [
         Actions.select({
           range: Actions.AttackRange,
@@ -77,10 +71,7 @@ export const Tumble = Abilities.defineAbility('combat/tumble', {
     Actions.action({
       name: 'Tumble',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.MinorActions },
-        { cost: StaminaCost.Low, resource: Stamina },
-      ],
+      costs: [ActionEconomy.MinorActions, { cost: StaminaCost.Low, resource: Stamina }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Tumbling', {
@@ -105,10 +96,7 @@ export const ActionSurge = Abilities.defineAbility('combat/action-surge', {
     Actions.action({
       name: 'Action Surge',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.MinorActions },
-        { cost: StaminaCost.High, resource: Stamina },
-      ],
+      costs: [ActionEconomy.MinorActions, { cost: StaminaCost.High, resource: Stamina }],
       effects: [Actions.on(ActionRole.Self, [Actions.gainResource(ActionEconomy.MajorActions, 1)])],
     }),
   ],
@@ -121,10 +109,7 @@ export const ExploitWeakness = Abilities.defineAbility('combat/exploit-weakness'
   actions: [
     Actions.action({
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.MajorActions },
-        { cost: StaminaCost.Medium, resource: Stamina },
-      ],
+      costs: [ActionEconomy.MajorActions, { cost: StaminaCost.Medium, resource: Stamina }],
       potency: AgilityPotency,
       effects: [
         Actions.select({

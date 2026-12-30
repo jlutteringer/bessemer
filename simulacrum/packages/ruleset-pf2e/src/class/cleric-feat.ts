@@ -79,7 +79,7 @@ export const PremonitionOfAvoidanceAction = Abilities.defineAbility('feat/premon
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const CommunalHealing = Traits.defineTrait('feat/communal-healing', {
@@ -126,7 +126,7 @@ export const RapidResponseAction = Abilities.defineAbility('feat/rapid-response/
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const SapLife = Traits.defineTrait('feat/sap-life', {
@@ -206,7 +206,7 @@ export const DivineInfusionAction = Abilities.defineAbility('feat/divine-infusio
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const RaiseSymbol = Traits.defineTrait('feat/raise-symbol', {
@@ -229,7 +229,7 @@ export const RaiseSymbolAction = Abilities.defineAbility('feat/raise-symbol/acti
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const RestorativeStrike = Traits.defineTrait('feat/restorative-strike', {
@@ -284,7 +284,7 @@ export const CastDownAction = Abilities.defineAbility('feat/cast-down/action', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const DivineRebuttal = Traits.defineTrait('feat/divine-rebuttal', {
@@ -307,7 +307,7 @@ export const DivineRebuttalAction = Abilities.defineAbility('feat/divine-rebutta
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const DivineWeapon = Traits.defineTrait('feat/divine-weapon', {
@@ -386,7 +386,7 @@ export const MartyrAction = Abilities.defineAbility('feat/martyr/action', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const RestorativeChannel = Traits.defineTrait('feat/restorative-channel', {
@@ -419,7 +419,7 @@ export const SanctifyArmamentAction = Abilities.defineAbility('feat/sanctify-arm
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const SurgingFocus = Traits.defineTrait('feat/surging-focus', {
@@ -472,7 +472,7 @@ export const ZealousRushAction = Abilities.defineAbility('feat/zealous-rush/acti
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const CastigatingWeapon = Traits.defineTrait('feat/castigating-weapon', {
@@ -505,7 +505,7 @@ export const HeroicRecoveryAction = Abilities.defineAbility('feat/heroic-recover
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const ReplenishmentOfWar = Traits.defineTrait('feat/replenishment-of-war', {

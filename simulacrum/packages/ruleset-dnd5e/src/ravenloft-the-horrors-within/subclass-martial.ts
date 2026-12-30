@@ -55,10 +55,7 @@ export const WrathOfTheWild = Abilities.defineAbility('ranger/wrath-of-the-wild'
       description:
         'You sprout unnatural growths, or your shadow twists around you. The transformation ends early if you have the Incapacitated condition, if you die, or if you end it (no action required).',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: BonusActions },
-        { cost: 1, resource: Ranger.FavoredEnemy.resource },
-      ],
+      costs: [BonusActions, Ranger.FavoredEnemy.resource],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Wrath of the Wild', {
@@ -89,7 +86,7 @@ export const WrathOfTheWild = Abilities.defineAbility('ranger/wrath-of-the-wild'
                 name: 'Prowling Retribution',
                 description: 'You make an **Opportunity Attack** against the creature that dealt the damage.',
                 class: ActionClass.Reaction,
-                costs: [{ cost: 1, resource: Reactions }],
+                costs: [Reactions],
                 trigger: {
                   event: TriggerEvent.TakesDamage,
                   subject: { targets: [ActionRelation.Origin, ActionRelation.Ally] },
@@ -159,10 +156,7 @@ export const RotAndViolence = Traits.defineTrait('ranger/rot-and-violence', {
               description:
                 'You sprout unnatural growths, or your shadow twists around you. The transformation ends early if you have the Incapacitated condition, if you die, or if you end it (no action required).',
               class: ActionClass.Action,
-              costs: [
-                { cost: 1, resource: BonusActions },
-                { cost: 1, resource: Ranger.FavoredEnemy.resource },
-              ],
+              costs: [BonusActions, Ranger.FavoredEnemy.resource],
               effects: [
                 Actions.on(ActionRole.Self, [
                   Actions.condition('Wrath of the Wild', {
@@ -206,7 +200,7 @@ export const RotAndViolence = Traits.defineTrait('ranger/rot-and-violence', {
                         name: 'Prowling Retribution',
                         description: 'You make an **Opportunity Attack** against the creature that dealt the damage.',
                         class: ActionClass.Reaction,
-                        costs: [{ cost: 1, resource: Reactions }],
+                        costs: [Reactions],
                         trigger: {
                           event: TriggerEvent.TakesDamage,
                           subject: { targets: [ActionRelation.Origin, ActionRelation.Ally] },
@@ -976,8 +970,6 @@ export const SoulTrinkets = ResourcePools.defineResourcePool('rogue/soul-trinket
   refresh: [],
 })
 
-const soulTrinket = { cost: 1, resource: SoulTrinkets }
-
 const WailsDice = RandomExpressions.dice(
   Expressions.descriptive(
     '(half your number of Sneak Attack dice, rounded up)',
@@ -1020,7 +1012,7 @@ export const TokensOfTheDeparted = Traits.defineTrait('rogue/tokens-of-the-depar
               name: 'Wails from the Grave',
               description: 'The second creature must be one you can see.',
               class: ActionClass.Free,
-              costs: [{ cost: 1, resource: WailsFromTheGrave.resource }],
+              costs: [WailsFromTheGrave.resource],
               trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You deal Sneak Attack damage on your turn.' },
               effects: [Actions.select({ from: ActionRole.Object, range: 30, effects: [Actions.damage(WailsDice, Necrotic)] })],
             }),
@@ -1028,7 +1020,7 @@ export const TokensOfTheDeparted = Traits.defineTrait('rogue/tokens-of-the-depar
               name: "Death's Knell",
               description: 'The second creature must be one you can see.',
               class: ActionClass.Free,
-              costs: [soulTrinket],
+              costs: [SoulTrinkets],
               trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You deal Sneak Attack damage on your turn.' },
               effects: [Actions.select({ from: ActionRole.Object, range: 30, effects: [Actions.damage(WailsDice, Necrotic)] })],
             }),
@@ -1056,7 +1048,7 @@ export const DeathsFriend = Traits.defineTrait('rogue/deaths-friend', {
               name: 'Wails from the Grave',
               description: 'The second creature must be one you can see. You can deal the damage to both creatures.',
               class: ActionClass.Free,
-              costs: [{ cost: 1, resource: WailsFromTheGrave.resource }],
+              costs: [WailsFromTheGrave.resource],
               trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You deal Sneak Attack damage on your turn.' },
               effects: [
                 Actions.on(ActionRole.Object, [Actions.damage(WailsDice, Necrotic)]),
@@ -1067,7 +1059,7 @@ export const DeathsFriend = Traits.defineTrait('rogue/deaths-friend', {
               name: "Death's Knell",
               description: 'The second creature must be one you can see. You can deal the damage to both creatures.',
               class: ActionClass.Free,
-              costs: [soulTrinket],
+              costs: [SoulTrinkets],
               trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You deal Sneak Attack damage on your turn.' },
               effects: [
                 Actions.on(ActionRole.Object, [Actions.damage(WailsDice, Necrotic)]),
@@ -1110,13 +1102,13 @@ export const UseSoulTrinkets = Abilities.defineAbility('rogue/soul-trinkets', {
       description:
         'You destroy the trinket and immediately cast **Augury**, without spell components and with Constitution as the spellcasting modifier.\n\nIf you know the creature the trinket is associated with, you can instead ask its spirit one question. The spirit appears to you and answers as concisely as possible in a language it knew in life.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }, soulTrinket],
+      costs: [ActionEconomy.Actions, SoulTrinkets],
     }),
     Actions.action({
       name: 'Gain a Soul Trinket',
       description: 'You claim a sliver of its departing spirit. The new trinket appears on your person.',
       class: ActionClass.Reaction,
-      costs: [{ cost: 1, resource: Reactions }],
+      costs: [Reactions],
       requirement: 'A creature you can see within 30 feet of you dies.',
       effects: [Actions.on(ActionRole.Self, [Actions.gainResource(SoulTrinkets, 1)])],
     }),
@@ -1133,7 +1125,7 @@ export const VoiceOfDeath = Abilities.defineAbility('rogue/voice-of-death', {
       { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Speak with Dead',
@@ -1148,7 +1140,7 @@ export const GhostWalk = Abilities.defineAbility('rogue/ghost-walk', {
   name: 'Ghost Walk',
   prerequisites: [Traits.traitPrerequisite(Phantom), Traits.traitPrerequisite(Rogue.Level13)],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: BonusActions }, { cost: 1 }],
+  costs: [BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You can end the form early (no action required).',
@@ -1177,7 +1169,7 @@ export const GhostWalk = Abilities.defineAbility('rogue/ghost-walk', {
       name: 'Restore Ghost Walk',
       description: 'You destroy a soul trinket to regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [soulTrinket],
+      costs: [SoulTrinkets],
     }),
   ],
 })

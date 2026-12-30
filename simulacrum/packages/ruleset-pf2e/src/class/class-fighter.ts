@@ -242,7 +242,7 @@ export const ReactiveStrikeAction = Abilities.defineAbility('fighter/reactive-st
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const FighterShieldBlock = Traits.defineTrait('fighter/shield-block', {

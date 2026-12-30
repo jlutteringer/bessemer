@@ -230,7 +230,7 @@ export const EnergizedFontAction = Abilities.defineAbility('ancestry/gnome/energ
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const ProjectPersonaAction = Abilities.defineAbility('ancestry/gnome/project-persona/action', {
@@ -245,7 +245,7 @@ export const ProjectPersonaAction = Abilities.defineAbility('ancestry/gnome/proj
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const CautiousCuriosity = Traits.defineTrait('ancestry/gnome/cautious-curiosity', {
@@ -292,7 +292,7 @@ export const LifeLeapAction = Abilities.defineAbility('ancestry/gnome/life-leap/
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const AllGnomeEntities = [

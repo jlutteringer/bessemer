@@ -182,8 +182,6 @@ export const Level1 = Traits.defineTrait('sorcerer/level-1', {
   ],
 })
 
-const action = { cost: 1, resource: ActionEconomy.Actions }
-
 const oncePerLongRest = { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] }
 
 export const InnateSorcery = Abilities.defineAbility('sorcerer/innate-sorcery', {
@@ -195,7 +193,7 @@ export const InnateSorcery = Abilities.defineAbility('sorcerer/innate-sorcery', 
       name: 'Unleash Innate Sorcery',
       description: 'Both benefits apply only to your **Sorcerer** spells.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+      costs: [ActionEconomy.BonusActions, { cost: 1 }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Innate Sorcery', {
@@ -241,10 +239,7 @@ export const FontOfMagic = Abilities.defineAbility('sorcerer/font-of-magic', {
       name: 'Create Level 1 Spell Slot',
       description: 'Spell slots you create with this feature vanish when you finish a Long Rest.',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.BonusActions },
-        { cost: 2, resource: SorceryPoints },
-      ],
+      costs: [ActionEconomy.BonusActions, { cost: 2, resource: SorceryPoints }],
       effects: [Actions.on(ActionRole.Self, [Actions.gainResource(SpellSlots1, 1)])],
     }),
   ],
@@ -266,10 +261,7 @@ export const Level3 = Traits.defineTrait('sorcerer/level-3', {
             Actions.action({
               name: 'Create Level 2 Spell Slot',
               class: ActionClass.Action,
-              costs: [
-                { cost: 1, resource: ActionEconomy.BonusActions },
-                { cost: 3, resource: SorceryPoints },
-              ],
+              costs: [ActionEconomy.BonusActions, { cost: 3, resource: SorceryPoints }],
               effects: [Actions.on(ActionRole.Self, [Actions.gainResource(SpellSlots2, 1)])],
             }),
           ]),
@@ -308,10 +300,7 @@ export const Level5 = Traits.defineTrait('sorcerer/level-5', {
             Actions.action({
               name: 'Create Level 3 Spell Slot',
               class: ActionClass.Action,
-              costs: [
-                { cost: 1, resource: ActionEconomy.BonusActions },
-                { cost: 5, resource: SorceryPoints },
-              ],
+              costs: [ActionEconomy.BonusActions, { cost: 5, resource: SorceryPoints }],
               effects: [Actions.on(ActionRole.Self, [Actions.gainResource(SpellSlots3, 1)])],
             }),
           ]),
@@ -366,10 +355,7 @@ export const SorceryIncarnate = Traits.defineTrait('sorcerer/sorcery-incarnate',
             Actions.action({
               name: 'Sorcery Incarnate',
               class: ActionClass.Action,
-              costs: [
-                { cost: 1, resource: ActionEconomy.BonusActions },
-                { cost: 2, resource: SorceryPoints },
-              ],
+              costs: [ActionEconomy.BonusActions, { cost: 2, resource: SorceryPoints }],
               requirement: 'You have no uses of Innate Sorcery left.',
               effects: [
                 Actions.on(ActionRole.Self, [
@@ -411,10 +397,7 @@ export const Level7 = Traits.defineTrait('sorcerer/level-7', {
             Actions.action({
               name: 'Create Level 4 Spell Slot',
               class: ActionClass.Action,
-              costs: [
-                { cost: 1, resource: ActionEconomy.BonusActions },
-                { cost: 6, resource: SorceryPoints },
-              ],
+              costs: [ActionEconomy.BonusActions, { cost: 6, resource: SorceryPoints }],
               effects: [Actions.on(ActionRole.Self, [Actions.gainResource(SpellSlots4, 1)])],
             }),
           ]),
@@ -452,10 +435,7 @@ export const Level9 = Traits.defineTrait('sorcerer/level-9', {
             Actions.action({
               name: 'Create Level 5 Spell Slot',
               class: ActionClass.Action,
-              costs: [
-                { cost: 1, resource: ActionEconomy.BonusActions },
-                { cost: 7, resource: SorceryPoints },
-              ],
+              costs: [ActionEconomy.BonusActions, { cost: 7, resource: SorceryPoints }],
               effects: [Actions.on(ActionRole.Self, [Actions.gainResource(SpellSlots5, 1)])],
             }),
           ]),
@@ -633,7 +613,7 @@ export const AberrantSorcery = Traits.defineTrait('sorcerer/aberrant-sorcery', {
 export const TelepathicSpeech = Abilities.defineAbility('sorcerer/telepathic-speech', {
   name: 'Telepathic Speech',
   prerequisites: [Traits.traitPrerequisite(AberrantSorcery)],
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+  costs: [ActionEconomy.BonusActions],
   actions: [
     Actions.action({
       description: 'You must be able to see the creature. The connection ends early if you use this to connect with a different creature.',
@@ -679,10 +659,7 @@ export const PsychicDefenses = Abilities.defineAbility('sorcerer/psychic-defense
 export const RevelationInFlesh = Abilities.defineAbility('sorcerer/revelation-in-flesh', {
   name: 'Revelation in Flesh',
   prerequisites: [Traits.traitPrerequisite(AberrantSorcery), Traits.traitPrerequisite(Level14)],
-  costs: [
-    { cost: 1, resource: ActionEconomy.BonusActions },
-    { cost: 1, resource: SorceryPoints },
-  ],
+  costs: [ActionEconomy.BonusActions, SorceryPoints],
   actions: [
     Actions.action({
       description: 'You can spend more than 1 Sorcery Point, gaining a different one of these benefits for each point you spend.',
@@ -737,7 +714,7 @@ export const WarpingImplosion = Abilities.defineAbility('sorcerer/warping-implos
   name: 'Warping Implosion',
   prerequisites: [Traits.traitPrerequisite(AberrantSorcery), Traits.traitPrerequisite(Level18)],
   resource: oncePerLongRest,
-  costs: [action, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Implode',
@@ -806,7 +783,7 @@ export const RestoreBalance = Abilities.defineAbility('sorcerer/restore-balance'
     size: NumericExpressions.max([1, CharismaModifier.variable]),
     refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }, { cost: 1 }],
+  costs: [ActionEconomy.Reactions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
@@ -819,7 +796,7 @@ export const RestoreBalance = Abilities.defineAbility('sorcerer/restore-balance'
 export const BastionOfLaw = Abilities.defineAbility('sorcerer/bastion-of-law', {
   name: 'Bastion of Law',
   prerequisites: [Traits.traitPrerequisite(ClockworkSorcery), Traits.traitPrerequisite(Level6)],
-  costs: [action, { cost: 1, resource: SorceryPoints }],
+  costs: [ActionEconomy.Actions, SorceryPoints],
   actions: [
     Actions.action({
       description:
@@ -849,7 +826,7 @@ export const TranceOfOrder = Abilities.defineAbility('sorcerer/trance-of-order',
   name: 'Trance of Order',
   prerequisites: [Traits.traitPrerequisite(ClockworkSorcery), Traits.traitPrerequisite(Level14)],
   resource: oncePerLongRest,
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Enter Trance',
@@ -879,7 +856,7 @@ export const ClockworkCavalcade = Abilities.defineAbility('sorcerer/clockwork-ca
   name: 'Clockwork Cavalcade',
   prerequisites: [Traits.traitPrerequisite(ClockworkSorcery), Traits.traitPrerequisite(Level18)],
   resource: oncePerLongRest,
-  costs: [action, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Summon Cavalcade',
@@ -1016,7 +993,7 @@ export const DragonWings = Abilities.defineAbility('sorcerer/dragon-wings', {
   name: 'Dragon Wings',
   prerequisites: [Traits.traitPrerequisite(DraconicSorcery), Traits.traitPrerequisite(Level14)],
   resource: oncePerLongRest,
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Manifest Wings',
@@ -1050,7 +1027,7 @@ export const DragonCompanion = Abilities.defineAbility('sorcerer/dragon-companio
     ),
   ],
   resource: oncePerLongRest,
-  costs: [action, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Summon Dragon',
@@ -1103,10 +1080,7 @@ export const TidesOfChaos = Abilities.defineAbility('sorcerer/tides-of-chaos', {
 export const BendLuck = Abilities.defineAbility('sorcerer/bend-luck', {
   name: 'Bend Luck',
   prerequisites: [Traits.traitPrerequisite(WildMagicSorcery), Traits.traitPrerequisite(Level6)],
-  costs: [
-    { cost: 1, resource: ActionEconomy.Reactions },
-    { cost: 1, resource: SorceryPoints },
-  ],
+  costs: [ActionEconomy.Reactions, SorceryPoints],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,

@@ -286,7 +286,7 @@ export const OrcFerocityAction = Abilities.defineAbility('ancestry/orc/orc-feroc
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const OrcSuperstitionAction = Abilities.defineAbility('ancestry/orc/orc-superstition/action', {
@@ -301,7 +301,7 @@ export const OrcSuperstitionAction = Abilities.defineAbility('ancestry/orc/orc-s
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const PervasiveSuperstition = Traits.defineTrait('ancestry/orc/pervasive-superstition', {

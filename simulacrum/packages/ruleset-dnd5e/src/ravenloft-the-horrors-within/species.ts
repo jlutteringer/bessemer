@@ -35,8 +35,6 @@ const proficiencyBonusPerLongRest = {
   refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 }
 
-const bonusActionUse = [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }]
-
 // ---------------------------------------------------------------------------------------------------------------------
 // Dhampir
 
@@ -95,7 +93,7 @@ export const VampiricBite = Abilities.defineAbility('species/dhampir/vampiric-bi
     Actions.attack({
       name: 'Bite',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       tags: [UnarmedAttack, Melee],
       range: 5,
       offense: MeleeAttack,
@@ -157,10 +155,7 @@ export const HexMagic = Traits.defineTrait('species/hexblood/hex-magic', {
               description:
                 'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
               class: 'Action',
-              costs: [
-                { cost: 1, resource: ActionEconomy.Actions },
-                { cost: 1, resource: HexMagicDisguiseSelf },
-              ],
+              costs: [ActionEconomy.Actions, HexMagicDisguiseSelf],
             }),
           ]),
         })
@@ -178,10 +173,7 @@ export const HexMagic = Traits.defineTrait('species/hexblood/hex-magic', {
               description:
                 'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
               class: 'Action',
-              costs: [
-                { cost: 1, resource: ActionEconomy.BonusActions },
-                { cost: 1, resource: HexMagicHex },
-              ],
+              costs: [ActionEconomy.BonusActions, HexMagicHex],
             }),
           ]),
         })
@@ -203,13 +195,11 @@ export const Hexblood = Traits.defineTrait('species/hexblood', {
   ],
 })
 
-const magicAction = [{ cost: 1, resource: ActionEconomy.Actions }]
-
 export const EerieToken = Abilities.defineAbility('species/hexblood/eerie-token', {
   name: 'Eerie Token',
   prerequisites: [Traits.traitPrerequisite(Hexblood)],
   resource: oncePerLongRest,
-  costs: bonusActionUse,
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Create Token',
@@ -221,13 +211,13 @@ export const EerieToken = Abilities.defineAbility('species/hexblood/eerie-token'
       name: 'Distant Message',
       description: 'You send a telepathic message of 25 words or fewer to a creature holding or carrying the token.',
       class: ActionClass.Action,
-      costs: magicAction,
+      costs: [ActionEconomy.Actions],
       requirement: 'You are within 10 miles of the token.',
     }),
     Actions.action({
       name: 'Remote Viewing',
       class: ActionClass.Action,
-      costs: magicAction,
+      costs: [ActionEconomy.Actions],
       requirement: 'You are within 10 miles of the token.',
       effects: [
         Actions.on(ActionRole.Self, [
@@ -280,7 +270,7 @@ export const Howl = Abilities.defineAbility('species/lupin/howl', {
   name: 'Howl',
   prerequisites: [Traits.traitPrerequisite(Lupin)],
   resource: proficiencyBonusPerLongRest,
-  costs: bonusActionUse,
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Action,

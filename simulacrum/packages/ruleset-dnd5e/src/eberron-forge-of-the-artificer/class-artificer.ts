@@ -107,8 +107,6 @@ export const ArcaneArmorAttack: Characteristic = Characteristics.defineCharacter
   baseValue: NumericExpressions.sum([IntelligenceModifier.variable, ProficiencyBonus.variable]),
 })
 
-const action = { cost: 1, resource: ActionEconomy.Actions }
-
 const onLongRest: ResourcePool['refresh'] = [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }]
 
 const oncePerLongRest: ResourcePool = { size: 1, refresh: onLongRest }
@@ -325,7 +323,7 @@ export const TinkersMagic = Abilities.defineAbility('artificer/tinkers-magic', {
   prerequisites: [Traits.traitPrerequisite(Level1)],
   effects: [CharacterEffects.descriptive('You know the **Mending** cantrip.')],
   resource: intelligenceUses,
-  costs: [action, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Create an Item',
@@ -422,7 +420,7 @@ export const Level6 = Traits.defineTrait('artificer/level-6', {
 export const ChargeMagicItem = Abilities.defineAbility('artificer/charge-magic-item', {
   name: 'Charge Magic Item',
   prerequisites: [Traits.traitPrerequisite(Level6)],
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+  costs: [ActionEconomy.BonusActions],
   actions: [
     Actions.action({
       description:
@@ -436,7 +434,7 @@ export const DrainMagicItem = Abilities.defineAbility('artificer/drain-magic-ite
   name: 'Drain Magic Item',
   prerequisites: [Traits.traitPrerequisite(Level6)],
   resource: oncePerLongRest,
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -458,7 +456,7 @@ export const TransmuteMagicItem = Abilities.defineAbility('artificer/transmute-m
   name: 'Transmute Magic Item',
   prerequisites: [Traits.traitPrerequisite(Level6)],
   resource: oncePerLongRest,
-  costs: [action, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -483,7 +481,7 @@ export const FlashOfGenius = Abilities.defineAbility('artificer/flash-of-genius'
   name: 'Flash of Genius',
   prerequisites: [Traits.traitPrerequisite(Level7)],
   resource: intelligenceUses,
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }, { cost: 1 }],
+  costs: [ActionEconomy.Reactions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
@@ -571,7 +569,7 @@ export const SpellStoringItem = Abilities.defineAbility('artificer/spell-storing
       description:
         "Any creature holding the object can do this. It produces the spell's effect, using your spellcasting ability modifier, and has to concentrate if the spell requires Concentration. The object can't be used this way again until the start of that creature's next turn.",
       class: ActionClass.Action,
-      costs: [action, { cost: 1 }],
+      costs: [ActionEconomy.Actions, { cost: 1 }],
     }),
   ],
 })
@@ -788,14 +786,14 @@ export const ExperimentalElixir = Abilities.defineAbility('artificer/experimenta
       name: 'Produce an Additional Elixir',
       description: "Holding Alchemist's Supplies, you expend a spell slot to produce another elixir, choosing its effect instead of rolling.",
       class: ActionClass.Action,
-      costs: [action],
+      costs: [ActionEconomy.Actions],
     }),
     Actions.action({
       name: 'Drink or Administer an Elixir',
       description:
         'Any creature that has the elixir can do this. The effect is the one the elixir was made with, by its number on the d6; on a 6, you choose it from the others when you produce the elixir.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+      costs: [ActionEconomy.BonusActions, { cost: 1 }],
       effects: [
         Actions.select({
           range: 5,
@@ -873,14 +871,14 @@ export const Alchemist = Traits.defineTrait('artificer/alchemist', {
                   description:
                     "Holding Alchemist's Supplies, you expend a spell slot to produce another elixir, choosing its effect instead of rolling.",
                   class: ActionClass.Action,
-                  costs: [action],
+                  costs: [ActionEconomy.Actions],
                 }),
                 Actions.action({
                   name: 'Drink or Administer an Elixir',
                   description:
                     'Any creature that has the elixir can do this. The effect is the one the elixir was made with, by its number on the d6; on a 6, you choose it from the others when you produce the elixir.',
                   class: ActionClass.Action,
-                  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+                  costs: [ActionEconomy.BonusActions, { cost: 1 }],
                   effects: [
                     Actions.select({
                       range: 5,
@@ -962,14 +960,14 @@ export const Alchemist = Traits.defineTrait('artificer/alchemist', {
                   description:
                     "Holding Alchemist's Supplies, you expend a spell slot to produce another elixir, choosing its effect instead of rolling.",
                   class: ActionClass.Action,
-                  costs: [action],
+                  costs: [ActionEconomy.Actions],
                 }),
                 Actions.action({
                   name: 'Drink or Administer an Elixir',
                   description:
                     'Any creature that has the elixir can do this. The effect is the one the elixir was made with, by its number on the d6; on a 6, you choose it from the others when you produce the elixir.',
                   class: ActionClass.Action,
-                  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+                  costs: [ActionEconomy.BonusActions, { cost: 1 }],
                   effects: [
                     Actions.select({
                       range: 5,
@@ -1056,7 +1054,7 @@ export const RestorativeReagents = Abilities.defineAbility('artificer/restorativ
       name: 'Lesser Restoration',
       description: "You need neither a spell slot nor to have the spell prepared, but must use Alchemist's Supplies as the Spellcasting Focus.",
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+      costs: [ActionEconomy.BonusActions, { cost: 1 }],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -1095,7 +1093,7 @@ export const ChemicalMastery = Abilities.defineAbility('artificer/chemical-maste
       description:
         "You need no spell slot or Material components, nor to have the spell prepared, but must use Alchemist's Supplies as the Spellcasting Focus.",
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
+      costs: [ActionEconomy.Actions, { cost: 1 }],
       effects: [],
     }),
   ],
@@ -1145,7 +1143,7 @@ export const Dreadnaught = Abilities.defineAbility('artificer/armor-model/dreadn
       name: 'Attack with Force Demolisher',
       description: 'A Simple Melee weapon with the Reach property.',
       class: ActionClass.Action,
-      costs: [action],
+      costs: [ActionEconomy.Actions],
       tags: [WeaponAttack, Melee],
       range: 10,
       offense: ArcaneArmorAttack,
@@ -1165,7 +1163,7 @@ export const Dreadnaught = Abilities.defineAbility('artificer/armor-model/dreadn
     Actions.action({
       name: 'Giant Stature',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+      costs: [ActionEconomy.BonusActions, { cost: 1 }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Giant Stature', {
@@ -1192,7 +1190,7 @@ export const Guardian = Abilities.defineAbility('artificer/armor-model/guardian'
       name: 'Attack with Thunder Pulse',
       description: 'A Simple Melee weapon.',
       class: ActionClass.Action,
-      costs: [action],
+      costs: [ActionEconomy.Actions],
       tags: [WeaponAttack, Melee],
       range: 5,
       offense: ArcaneArmorAttack,
@@ -1213,7 +1211,7 @@ export const Guardian = Abilities.defineAbility('artificer/armor-model/guardian'
       name: 'Defensive Field',
       description: 'You lose these Temporary Hit Points if you doff the armor.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+      costs: [ActionEconomy.BonusActions],
       requirement: 'You are Bloodied.',
       effects: [Actions.on(ActionRole.Self, [Actions.gainResource(TemporaryHitPointResourcePool, ArtificerLevel.variable)])],
     }),
@@ -1235,7 +1233,7 @@ export const Infiltrator = Abilities.defineAbility('artificer/armor-model/infilt
       name: 'Attack with Lightning Launcher',
       description: 'A Simple Ranged weapon. Attacks beyond 90 feet, up to 300 feet, have Disadvantage.',
       class: ActionClass.Action,
-      costs: [action],
+      costs: [ActionEconomy.Actions],
       tags: [WeaponAttack, Ranged],
       range: 90,
       offense: ArcaneArmorAttack,
@@ -1267,7 +1265,7 @@ export const ImprovedArmorer = Traits.defineTrait('artificer/improved-armorer', 
               name: 'Attack with Force Demolisher',
               description: 'A Simple Melee weapon with the Reach property.',
               class: ActionClass.Action,
-              costs: [action],
+              costs: [ActionEconomy.Actions],
               tags: [WeaponAttack, Melee],
               range: 10,
               offense: ArcaneArmorAttack,
@@ -1287,7 +1285,7 @@ export const ImprovedArmorer = Traits.defineTrait('artificer/improved-armorer', 
             Actions.action({
               name: 'Giant Stature',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+              costs: [ActionEconomy.BonusActions, { cost: 1 }],
               effects: [
                 Actions.on(ActionRole.Self, [
                   Actions.condition('Giant Stature', {
@@ -1315,7 +1313,7 @@ export const ImprovedArmorer = Traits.defineTrait('artificer/improved-armorer', 
               name: 'Attack with Thunder Pulse',
               description: 'A Simple Melee weapon.',
               class: ActionClass.Action,
-              costs: [action],
+              costs: [ActionEconomy.Actions],
               tags: [WeaponAttack, Melee],
               range: 5,
               offense: ArcaneArmorAttack,
@@ -1336,7 +1334,7 @@ export const ImprovedArmorer = Traits.defineTrait('artificer/improved-armorer', 
               name: 'Defensive Field',
               description: 'You lose these Temporary Hit Points if you doff the armor.',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+              costs: [ActionEconomy.BonusActions],
               requirement: 'You are Bloodied.',
               effects: [Actions.on(ActionRole.Self, [Actions.gainResource(TemporaryHitPointResourcePool, ArtificerLevel.variable)])],
             }),
@@ -1353,7 +1351,7 @@ export const ImprovedArmorer = Traits.defineTrait('artificer/improved-armorer', 
               name: 'Attack with Lightning Launcher',
               description: 'A Simple Ranged weapon. Attacks beyond 90 feet, up to 300 feet, have Disadvantage.',
               class: ActionClass.Action,
-              costs: [action],
+              costs: [ActionEconomy.Actions],
               tags: [WeaponAttack, Ranged],
               range: 90,
               offense: ArcaneArmorAttack,
@@ -1385,7 +1383,7 @@ export const PerfectedArmor = Traits.defineTrait('artificer/perfected-armor', {
               name: 'Attack with Force Demolisher',
               description: 'A Simple Melee weapon with the Reach property.',
               class: ActionClass.Action,
-              costs: [action],
+              costs: [ActionEconomy.Actions],
               tags: [WeaponAttack, Melee],
               range: 10,
               offense: ArcaneArmorAttack,
@@ -1405,7 +1403,7 @@ export const PerfectedArmor = Traits.defineTrait('artificer/perfected-armor', {
             Actions.action({
               name: 'Giant Stature',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+              costs: [ActionEconomy.BonusActions, { cost: 1 }],
               effects: [
                 Actions.on(ActionRole.Self, [
                   Actions.condition('Giant Stature', {
@@ -1434,7 +1432,7 @@ export const PerfectedArmor = Traits.defineTrait('artificer/perfected-armor', {
               name: 'Attack with Thunder Pulse',
               description: 'A Simple Melee weapon.',
               class: ActionClass.Action,
-              costs: [action],
+              costs: [ActionEconomy.Actions],
               tags: [WeaponAttack, Melee],
               range: 5,
               offense: ArcaneArmorAttack,
@@ -1455,7 +1453,7 @@ export const PerfectedArmor = Traits.defineTrait('artificer/perfected-armor', {
               name: 'Defensive Field',
               description: 'You lose these Temporary Hit Points if you doff the armor.',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+              costs: [ActionEconomy.BonusActions],
               requirement: 'You are Bloodied.',
               effects: [Actions.on(ActionRole.Self, [Actions.gainResource(TemporaryHitPointResourcePool, ArtificerLevel.variable)])],
             }),
@@ -1472,7 +1470,7 @@ export const PerfectedArmor = Traits.defineTrait('artificer/perfected-armor', {
               name: 'Attack with Lightning Launcher',
               description: 'A Simple Ranged weapon. Attacks beyond 90 feet, up to 300 feet, have Disadvantage.',
               class: ActionClass.Action,
-              costs: [action],
+              costs: [ActionEconomy.Actions],
               tags: [WeaponAttack, Ranged],
               range: 90,
               offense: ArcaneArmorAttack,
@@ -1530,7 +1528,7 @@ export const Armorer = Traits.defineTrait('artificer/armorer', {
 export const ArcaneArmor = Abilities.defineAbility('artificer/arcane-armor', {
   name: 'Arcane Armor',
   prerequisites: [Traits.traitPrerequisite(Armorer)],
-  costs: [action],
+  costs: [ActionEconomy.Actions],
   actions: [
     Actions.action({
       name: 'Create Arcane Armor',
@@ -1557,7 +1555,7 @@ export const PerfectedGuardian = Abilities.defineAbility('artificer/perfected-gu
   name: 'Perfected Armor (Guardian)',
   prerequisites: [Traits.traitPrerequisite(PerfectedArmor), Abilities.abilityPrerequisite(Guardian)],
   resource: intelligenceUses,
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }, { cost: 1 }],
+  costs: [ActionEconomy.Reactions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
@@ -1591,7 +1589,7 @@ export const PerfectedInfiltrator = Abilities.defineAbility('artificer/perfected
   name: 'Perfected Armor (Infiltrator)',
   prerequisites: [Traits.traitPrerequisite(PerfectedArmor), Abilities.abilityPrerequisite(Infiltrator)],
   resource: intelligenceUses,
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You gain a Fly Speed equal to twice your Speed until the end of the current turn.',
@@ -1635,7 +1633,7 @@ export const EldritchCannon = Abilities.defineAbility('artificer/eldritch-cannon
       description:
         "Using Smith's Tools or Woodcarver's Tools, you create a Small or Tiny cannon in an unoccupied space on a horizontal surface. You decide what it looks like, whether you carry it, and otherwise whether it has legs or wheels. You can't create one while you already have one.",
       class: ActionClass.Action,
-      costs: [action, { cost: 1 }],
+      costs: [ActionEconomy.Actions, { cost: 1 }],
       effects: [
         Actions.conjure({
           range: 5,
@@ -1654,7 +1652,7 @@ export const EldritchCannon = Abilities.defineAbility('artificer/eldritch-cannon
                 name: 'Activate Cannon',
                 description: 'The cannon can move before or after the option you choose.',
                 class: ActionClass.Action,
-                costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+                costs: [ActionEconomy.BonusActions],
                 requirement: 'You are within 60 feet of the cannon.',
                 effects: [
                   Actions.on(ActionRole.Bearer, [Actions.move(MovementType.Move, 15)]),
@@ -1736,7 +1734,7 @@ export const EldritchCannon = Abilities.defineAbility('artificer/eldritch-cannon
       name: 'Create Eldritch Cannon with a Spell Slot',
       description: 'You expend a spell slot to create a cannon in the same way without using this feature up.',
       class: ActionClass.Action,
-      costs: [action],
+      costs: [ActionEconomy.Actions],
     }),
   ],
 })
@@ -1756,7 +1754,7 @@ export const ExplosiveCannon = Traits.defineTrait('artificer/explosive-cannon', 
               description:
                 "Using Smith's Tools or Woodcarver's Tools, you create a Small or Tiny cannon in an unoccupied space on a horizontal surface. You decide what it looks like, whether you carry it, and otherwise whether it has legs or wheels. You can't create one while you already have one.",
               class: ActionClass.Action,
-              costs: [action, { cost: 1 }],
+              costs: [ActionEconomy.Actions, { cost: 1 }],
               effects: [
                 Actions.conjure({
                   range: 5,
@@ -1775,7 +1773,7 @@ export const ExplosiveCannon = Traits.defineTrait('artificer/explosive-cannon', 
                         name: 'Activate Cannon',
                         description: 'The cannon can move before or after the option you choose.',
                         class: ActionClass.Action,
-                        costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+                        costs: [ActionEconomy.BonusActions],
                         requirement: 'You are within 60 feet of the cannon.',
                         effects: [
                           Actions.on(ActionRole.Bearer, [Actions.move(MovementType.Move, 15)]),
@@ -1854,7 +1852,7 @@ export const ExplosiveCannon = Traits.defineTrait('artificer/explosive-cannon', 
                       Actions.action({
                         name: 'Detonate',
                         class: ActionClass.Reaction,
-                        costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+                        costs: [ActionEconomy.Reactions],
                         trigger: {
                           event: TriggerEvent.TakesDamage,
                           subject: ActionRole.Bearer,
@@ -1888,7 +1886,7 @@ export const ExplosiveCannon = Traits.defineTrait('artificer/explosive-cannon', 
               name: 'Create Eldritch Cannon with a Spell Slot',
               description: 'You expend a spell slot to create a cannon in the same way without using this feature up.',
               class: ActionClass.Action,
-              costs: [action],
+              costs: [ActionEconomy.Actions],
             }),
           ]),
         })
@@ -2019,7 +2017,7 @@ export const SteelDefender = Abilities.defineAbility('artificer/steel-defender',
               Actions.action({
                 name: 'Force-Empowered Rend',
                 class: ActionClass.Action,
-                costs: [action],
+                costs: [ActionEconomy.Actions],
                 tags: [Melee],
                 effects: [
                   Actions.select({
@@ -2041,7 +2039,7 @@ export const SteelDefender = Abilities.defineAbility('artificer/steel-defender',
                 name: 'Repair (3/Day)',
                 description: 'Instead of itself, the defender can repair a Construct or an object it can see within 5 feet.',
                 class: ActionClass.Action,
-                costs: [action],
+                costs: [ActionEconomy.Actions],
                 effects: [
                   Actions.on(ActionRole.Bearer, [
                     Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(2, 8), IntelligenceModifier.variable])),
@@ -2051,7 +2049,7 @@ export const SteelDefender = Abilities.defineAbility('artificer/steel-defender',
               Actions.action({
                 name: 'Deflect Attack',
                 class: ActionClass.Reaction,
-                costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+                costs: [ActionEconomy.Reactions],
                 trigger: {
                   event: TriggerEvent.Attacks,
                   subject: { targets: [ActionRelation.Ally, ActionRelation.Enemy], range: 5 },
@@ -2068,14 +2066,14 @@ export const SteelDefender = Abilities.defineAbility('artificer/steel-defender',
       name: 'Command Steel Defender',
       description: 'You command the defender to take an action.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+      costs: [ActionEconomy.BonusActions],
     }),
     Actions.action({
       name: 'Restore Steel Defender',
       description:
         'You expend a spell slot and touch the defender, which must have died within the last hour. It returns to life after 1 minute with all its Hit Points.',
       class: ActionClass.Action,
-      costs: [action],
+      costs: [ActionEconomy.Actions],
     }),
   ],
 })
@@ -2203,7 +2201,7 @@ export const ImprovedDefender = Traits.defineTrait('artificer/improved-defender'
                       Actions.action({
                         name: 'Force-Empowered Rend',
                         class: ActionClass.Action,
-                        costs: [action],
+                        costs: [ActionEconomy.Actions],
                         tags: [Melee],
                         effects: [
                           Actions.select({
@@ -2227,7 +2225,7 @@ export const ImprovedDefender = Traits.defineTrait('artificer/improved-defender'
                         name: 'Repair (3/Day)',
                         description: 'Instead of itself, the defender can repair a Construct or an object it can see within 5 feet.',
                         class: ActionClass.Action,
-                        costs: [action],
+                        costs: [ActionEconomy.Actions],
                         effects: [
                           Actions.on(ActionRole.Bearer, [
                             Actions.gainResource(
@@ -2240,7 +2238,7 @@ export const ImprovedDefender = Traits.defineTrait('artificer/improved-defender'
                       Actions.action({
                         name: 'Deflect Attack',
                         class: ActionClass.Reaction,
-                        costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+                        costs: [ActionEconomy.Reactions],
                         trigger: {
                           event: TriggerEvent.Attacks,
                           subject: { targets: [ActionRelation.Ally, ActionRelation.Enemy], range: 5 },
@@ -2262,14 +2260,14 @@ export const ImprovedDefender = Traits.defineTrait('artificer/improved-defender'
               name: 'Command Steel Defender',
               description: 'You command the defender to take an action.',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+              costs: [ActionEconomy.BonusActions],
             }),
             Actions.action({
               name: 'Restore Steel Defender',
               description:
                 'You expend a spell slot and touch the defender, which must have died within the last hour. It returns to life after 1 minute with all its Hit Points.',
               class: ActionClass.Action,
-              costs: [action],
+              costs: [ActionEconomy.Actions],
             }),
           ]),
         })
@@ -2382,7 +2380,7 @@ export const IlluminatedCartography = Abilities.defineAbility('artificer/illumin
       name: 'Faerie Fire',
       description: 'You need no spell slot. The affected creatures are outlined as if in ink.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
+      costs: [ActionEconomy.Actions, { cost: 1 }],
       effects: [
         Actions.select({
           range: 60,

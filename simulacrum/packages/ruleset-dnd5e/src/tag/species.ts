@@ -49,10 +49,6 @@ const proficiencyBonusPerLongRest = {
   refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 }
 
-const bonusActionUse = [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }]
-
-const reactionUse = [{ cost: 1, resource: ActionEconomy.Reactions }, { cost: 1 }]
-
 export const Species = Tags.defineTraitTag('species', { name: 'Species' })
 
 export const SelectSpecies = CharacterOptions.selectTraitOption('species/select', {
@@ -174,7 +170,7 @@ export const HealingHands = Abilities.defineAbility('species/aasimar/healing-han
   name: 'Healing Hands',
   prerequisites: [Traits.traitPrerequisite(Aasimar)],
   resource: oncePerLongRest,
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Use Healing Hands',
@@ -195,7 +191,7 @@ export const CelestialRevelation = Abilities.defineAbility('species/aasimar/cele
   description: 'You transform, choosing one of the options each time. You can end the transformation early (no action required).',
   prerequisites: [Traits.traitPrerequisite(Aasimar), Expressions.greaterThanOrEqual(CharacterValues.Level, 3)],
   resource: oncePerLongRest,
-  costs: bonusActionUse,
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Heavenly Wings',
@@ -749,7 +745,7 @@ export const DraconicFlight = Abilities.defineAbility('species/dragonborn/dracon
   name: 'Draconic Flight',
   prerequisites: [Traits.traitPrerequisite(Dragonborn), Expressions.greaterThanOrEqual(CharacterValues.Level, 5)],
   resource: oncePerLongRest,
-  costs: bonusActionUse,
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Action,
@@ -798,7 +794,7 @@ export const Stonecunning = Abilities.defineAbility('species/dwarf/stonecunning'
   name: 'Stonecunning',
   prerequisites: [Traits.traitPrerequisite(Dwarf)],
   resource: proficiencyBonusPerLongRest,
-  costs: bonusActionUse,
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Action,
@@ -873,10 +869,7 @@ export const Drow = Traits.defineTrait('species/elf/drow', {
                   description:
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Action',
-                  costs: [
-                    { cost: 1, resource: ActionEconomy.Actions },
-                    { cost: 1, resource: DrowLevel3Spell },
-                  ],
+                  costs: [ActionEconomy.Actions, DrowLevel3Spell],
                 }),
               ]),
             })
@@ -896,10 +889,7 @@ export const Drow = Traits.defineTrait('species/elf/drow', {
                   description:
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Action',
-                  costs: [
-                    { cost: 1, resource: ActionEconomy.Actions },
-                    { cost: 1, resource: DrowLevel5Spell },
-                  ],
+                  costs: [ActionEconomy.Actions, DrowLevel5Spell],
                 }),
               ]),
             })
@@ -950,10 +940,7 @@ export const HighElf = Traits.defineTrait('species/elf/high-elf', {
                   description:
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Action',
-                  costs: [
-                    { cost: 1, resource: ActionEconomy.Actions },
-                    { cost: 1, resource: HighElfLevel3Spell },
-                  ],
+                  costs: [ActionEconomy.Actions, HighElfLevel3Spell],
                 }),
               ]),
             })
@@ -973,10 +960,7 @@ export const HighElf = Traits.defineTrait('species/elf/high-elf', {
                   description:
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Action',
-                  costs: [
-                    { cost: 1, resource: ActionEconomy.BonusActions },
-                    { cost: 1, resource: HighElfLevel5Spell },
-                  ],
+                  costs: [ActionEconomy.BonusActions, HighElfLevel5Spell],
                 }),
               ]),
             })
@@ -1021,10 +1005,7 @@ export const WoodElf = Traits.defineTrait('species/elf/wood-elf', {
                   description:
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Action',
-                  costs: [
-                    { cost: 1, resource: ActionEconomy.Actions },
-                    { cost: 1, resource: WoodElfLevel3Spell },
-                  ],
+                  costs: [ActionEconomy.Actions, WoodElfLevel3Spell],
                 }),
               ]),
             })
@@ -1044,10 +1025,7 @@ export const WoodElf = Traits.defineTrait('species/elf/wood-elf', {
                   description:
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Action',
-                  costs: [
-                    { cost: 1, resource: ActionEconomy.Actions },
-                    { cost: 1, resource: WoodElfLevel5Spell },
-                  ],
+                  costs: [ActionEconomy.Actions, WoodElfLevel5Spell],
                 }),
               ]),
             })
@@ -1129,10 +1107,7 @@ export const ForestGnome = Traits.defineTrait('species/gnome/forest-gnome', {
               description:
                 'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
               class: 'Action',
-              costs: [
-                { cost: 1, resource: ActionEconomy.Actions },
-                { cost: 1, resource: ForestGnomeSpeakWithAnimals },
-              ],
+              costs: [ActionEconomy.Actions, ForestGnomeSpeakWithAnimals],
             }),
           ]),
         })
@@ -1201,7 +1176,7 @@ export const CloudsJaunt = Abilities.defineAbility('species/goliath/clouds-jaunt
   name: "Cloud's Jaunt",
   universal: false,
   resource: proficiencyBonusPerLongRest,
-  costs: bonusActionUse,
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You must be able to see the unoccupied space you teleport to.',
@@ -1262,7 +1237,7 @@ export const StonesEndurance = Abilities.defineAbility('species/goliath/stones-e
   name: "Stone's Endurance",
   universal: false,
   resource: proficiencyBonusPerLongRest,
-  costs: reactionUse,
+  costs: [ActionEconomy.Reactions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
@@ -1278,7 +1253,7 @@ export const StormsThunder = Abilities.defineAbility('species/goliath/storms-thu
   name: "Storm's Thunder",
   universal: false,
   resource: proficiencyBonusPerLongRest,
-  costs: reactionUse,
+  costs: [ActionEconomy.Reactions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
@@ -1349,7 +1324,7 @@ export const LargeForm = Abilities.defineAbility('species/goliath/large-form', {
   name: 'Large Form',
   prerequisites: [Traits.traitPrerequisite(Goliath), Expressions.greaterThanOrEqual(CharacterValues.Level, 5)],
   resource: oncePerLongRest,
-  costs: bonusActionUse,
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You need to be in a big enough space. You can end the transformation early (no action required).',
@@ -1462,7 +1437,7 @@ export const AdrenalineRush = Abilities.defineAbility('species/orc/adrenaline-ru
       { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: bonusActionUse,
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You take the Dash action.',
@@ -1530,10 +1505,7 @@ export const Abyssal = Traits.defineTrait('species/tiefling/abyssal', {
                   description:
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Action',
-                  costs: [
-                    { cost: 1, resource: ActionEconomy.Actions },
-                    { cost: 1, resource: AbyssalLevel3Spell },
-                  ],
+                  costs: [ActionEconomy.Actions, AbyssalLevel3Spell],
                 }),
               ]),
             })
@@ -1553,10 +1525,7 @@ export const Abyssal = Traits.defineTrait('species/tiefling/abyssal', {
                   description:
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Action',
-                  costs: [
-                    { cost: 1, resource: ActionEconomy.Actions },
-                    { cost: 1, resource: AbyssalLevel5Spell },
-                  ],
+                  costs: [ActionEconomy.Actions, AbyssalLevel5Spell],
                 }),
               ]),
             })
@@ -1601,10 +1570,7 @@ export const Chthonic = Traits.defineTrait('species/tiefling/chthonic', {
                   description:
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Action',
-                  costs: [
-                    { cost: 1, resource: ActionEconomy.Actions },
-                    { cost: 1, resource: ChthonicLevel3Spell },
-                  ],
+                  costs: [ActionEconomy.Actions, ChthonicLevel3Spell],
                 }),
               ]),
             })
@@ -1624,10 +1590,7 @@ export const Chthonic = Traits.defineTrait('species/tiefling/chthonic', {
                   description:
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Action',
-                  costs: [
-                    { cost: 1, resource: ActionEconomy.Actions },
-                    { cost: 1, resource: ChthonicLevel5Spell },
-                  ],
+                  costs: [ActionEconomy.Actions, ChthonicLevel5Spell],
                 }),
               ]),
             })
@@ -1672,10 +1635,7 @@ export const Infernal = Traits.defineTrait('species/tiefling/infernal', {
                   description:
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Reaction',
-                  costs: [
-                    { cost: 1, resource: ActionEconomy.Reactions },
-                    { cost: 1, resource: InfernalLevel3Spell },
-                  ],
+                  costs: [ActionEconomy.Reactions, InfernalLevel3Spell],
                 }),
               ]),
             })
@@ -1695,10 +1655,7 @@ export const Infernal = Traits.defineTrait('species/tiefling/infernal', {
                   description:
                     'The spell has its usual effects, at its lowest level. You can also cast it with any spell slots you have of a high enough level.',
                   class: 'Action',
-                  costs: [
-                    { cost: 1, resource: ActionEconomy.Actions },
-                    { cost: 1, resource: InfernalLevel5Spell },
-                  ],
+                  costs: [ActionEconomy.Actions, InfernalLevel5Spell],
                 }),
               ]),
             })

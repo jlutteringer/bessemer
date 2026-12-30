@@ -93,7 +93,6 @@ The ruleset is written with raw engine calls and no local helpers, so what repea
 - **Rulebook level tables.** The class sections' level tables are written by hand. They could be generated from the class level traits and the subclasses' `CharacterEffects.progression` rows.
 - **Always-prepared spells.** Each is a `gainAbility`, usually inside a `progression`. A way to gain a list of abilities by level would cover domain, oath, patron and circle spells.
 - **Spells by level.** "A spell of up to level N from this list" is a separate option for each N and each class.
-- **Costs and recharges.** Actions, Bonus Actions and Reactions (about 770) and "all uses on a Long Rest" (about 190) are written out in full each time.
 - **Dice that grow with level.** Each is a sum of conditional dice plus a hand-written description of the progression.
 - **Improving an ability.** A patch can't reach inside an action, so "the die becomes a d10" or "the range becomes 60 feet" repeats the whole action, its description included (Brutal Strike, Land's Aid, Hunter's Mark, Guidance).
 - **Spell lines.** Components, and any range or duration the generated text doesn't state, are text at the top of each spell action's description. Components as data would remove them.

@@ -4,7 +4,6 @@ import { NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/exp
 import { ActionRole, MovementType, TriggerEvent } from '@simulacrum/ruleset/action'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { Characteristic } from '@simulacrum/ruleset/characteristic'
-import { ResourceCostProps } from '@simulacrum/ruleset/resource-pool'
 import { RulesetEntity } from '@simulacrum/ruleset/ruleset-entity'
 import * as ActionEconomy from '@simulacrum/ruleset-dnd5e/action-economy'
 import { CharacteristicGroups, PlayerCharacteristics } from '@simulacrum/ruleset-dnd5e/characteristic'
@@ -58,10 +57,6 @@ const proficiencyBonusPerLongRest = {
   size: ProficiencyBonus.variable,
   refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 }
-
-const action: Array<ResourceCostProps> = [{ cost: 1, resource: ActionEconomy.Actions }]
-
-const reactionUse: Array<ResourceCostProps> = [{ cost: 1, resource: ActionEconomy.Reactions }, { cost: 1 }]
 
 const language = "you know one more language of your choice from the language tables in the Player's Handbook."
 
@@ -147,7 +142,7 @@ export const SpiritWhispersAugury = Abilities.defineAbility('feat/gathered-whisp
 export const UnearthlyScream = Abilities.defineAbility('feat/gathered-whispers/unearthly-scream', {
   name: 'Unearthly Scream',
   resource: proficiencyBonusPerLongRest,
-  costs: reactionUse,
+  costs: [ActionEconomy.Reactions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
@@ -273,7 +268,7 @@ export const MistWalk = Abilities.defineAbility('feat/mist-walker/mist-walk', {
   name: 'Mist Walk',
   description: 'You must be able to see the unoccupied space you teleport to.',
   resource: proficiencyBonusPerLongRest,
-  costs: reactionUse,
+  costs: [ActionEconomy.Reactions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'When Damaged',
@@ -342,7 +337,7 @@ export const SelectSecondSkinSpellcastingAbility = CharacterOptions.selectTraitO
 export const AlternateForm = Abilities.defineAbility('feat/second-skin/alternate-form', {
   name: 'Alternate Form',
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [...action, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -454,7 +449,7 @@ export const SelectSecondMindProficiency = CharacterOptions.selectTraitOption('f
 export const SustainedSymbiosis = Abilities.defineAbility('feat/symbiotic-being/sustained-symbiosis', {
   name: 'Sustained Symbiosis',
   resource: proficiencyBonusPerLongRest,
-  costs: [...reactionUse, { cost: 1, resource: HitPointDice.resource }],
+  costs: [ActionEconomy.Reactions, { cost: 1 }, HitPointDice.resource],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
@@ -530,7 +525,7 @@ export const SymbioticBeing = Traits.defineTrait('feat/symbiotic-being', {
 export const BorrowedEyesBeastSense = Abilities.defineAbility('feat/watchers/beast-sense', {
   name: 'Borrowed Eyes: Beast Sense',
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [...action, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Beast Sense without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -543,7 +538,7 @@ export const BorrowedEyesBeastSense = Abilities.defineAbility('feat/watchers/bea
 export const BorrowedEyesSpeakWithAnimals = Abilities.defineAbility('feat/watchers/speak-with-animals', {
   name: 'Borrowed Eyes: Speak with Animals',
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [...action, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Speak with Animals without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',

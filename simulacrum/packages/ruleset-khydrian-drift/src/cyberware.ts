@@ -45,10 +45,7 @@ export const KineticLimbs = Abilities.defineAbility('cyberware/kinetic-limbs', {
     Actions.action({
       name: 'Piston Leap',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.MajorActions },
-        { cost: StaminaCost.Medium, resource: Stamina },
-      ],
+      costs: [ActionEconomy.MajorActions, { cost: StaminaCost.Medium, resource: Stamina }],
       potency: BrawnPotency,
       effects: [
         Actions.on(ActionRole.Self, [
@@ -84,10 +81,7 @@ export const ConcealedWeapon = Abilities.defineAbility('cyberware/concealed-weap
     Actions.action({
       name: 'Ambush',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.MajorActions },
-        { cost: StaminaCost.Medium, resource: Stamina },
-      ],
+      costs: [ActionEconomy.MajorActions, { cost: StaminaCost.Medium, resource: Stamina }],
       requirement: "You attack with your concealed weapon, and the target hasn't taken a turn in this combat.",
       effects: [
         Actions.select({

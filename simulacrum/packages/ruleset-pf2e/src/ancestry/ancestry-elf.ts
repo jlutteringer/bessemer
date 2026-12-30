@@ -264,7 +264,7 @@ export const ElfStepAction = Abilities.defineAbility('ancestry/elf/elf-step/acti
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const AllElfEntities = [

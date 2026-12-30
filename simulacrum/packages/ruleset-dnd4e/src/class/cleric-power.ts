@@ -35,7 +35,7 @@ export const LanceOfFaith = Abilities.defineAbility('cleric/power/lance-of-faith
     ),
   ],
   actions: [Actions.action({ name: 'Lance of Faith', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const PriestsShield = Abilities.defineAbility('cleric/power/priests-shield', {
@@ -50,7 +50,7 @@ export const PriestsShield = Abilities.defineAbility('cleric/power/priests-shiel
     ),
   ],
   actions: [Actions.action({ name: "Priest's Shield", class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const RighteousBrand = Abilities.defineAbility('cleric/power/righteous-brand', {
@@ -66,7 +66,7 @@ export const RighteousBrand = Abilities.defineAbility('cleric/power/righteous-br
     ),
   ],
   actions: [Actions.action({ name: 'Righteous Brand', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const SacredFlame = Abilities.defineAbility('cleric/power/sacred-flame', {
@@ -82,7 +82,7 @@ export const SacredFlame = Abilities.defineAbility('cleric/power/sacred-flame', 
     ),
   ],
   actions: [Actions.action({ name: 'Sacred Flame', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const CauseFear = Abilities.defineAbility('cleric/power/cause-fear', {
@@ -98,7 +98,7 @@ export const CauseFear = Abilities.defineAbility('cleric/power/cause-fear', {
   ],
   actions: [Actions.action({ name: 'Cause Fear', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const DivineGlow = Abilities.defineAbility('cleric/power/divine-glow', {
@@ -115,7 +115,7 @@ export const DivineGlow = Abilities.defineAbility('cleric/power/divine-glow', {
   ],
   actions: [Actions.action({ name: 'Divine Glow', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const HealingStrike = Abilities.defineAbility('cleric/power/healing-strike', {
@@ -132,7 +132,7 @@ export const HealingStrike = Abilities.defineAbility('cleric/power/healing-strik
   ],
   actions: [Actions.action({ name: 'Healing Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const WrathfulThunder = Abilities.defineAbility('cleric/power/wrathful-thunder', {
@@ -148,7 +148,7 @@ export const WrathfulThunder = Abilities.defineAbility('cleric/power/wrathful-th
   ],
   actions: [Actions.action({ name: 'Wrathful Thunder', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const AvengingFlame = Abilities.defineAbility('cleric/power/avenging-flame', {
@@ -164,7 +164,7 @@ export const AvengingFlame = Abilities.defineAbility('cleric/power/avenging-flam
   ],
   actions: [Actions.action({ name: 'Avenging Flame', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const BeaconOfHope = Abilities.defineAbility('cleric/power/beacon-of-hope', {
@@ -181,7 +181,7 @@ export const BeaconOfHope = Abilities.defineAbility('cleric/power/beacon-of-hope
   ],
   actions: [Actions.action({ name: 'Beacon of Hope', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const CascadeOfLight = Abilities.defineAbility('cleric/power/cascade-of-light', {
@@ -197,7 +197,7 @@ export const CascadeOfLight = Abilities.defineAbility('cleric/power/cascade-of-l
   ],
   actions: [Actions.action({ name: 'Cascade of Light', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const GuardianOfFaith = Abilities.defineAbility('cleric/power/guardian-of-faith', {
@@ -214,7 +214,7 @@ export const GuardianOfFaith = Abilities.defineAbility('cleric/power/guardian-of
   ],
   actions: [Actions.action({ name: 'Guardian of Faith', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const Bless = Abilities.defineAbility('cleric/power/bless', {
@@ -230,7 +230,7 @@ export const Bless = Abilities.defineAbility('cleric/power/bless', {
   ],
   actions: [Actions.action({ name: 'Bless', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const CureLightWounds = Abilities.defineAbility('cleric/power/cure-light-wounds', {
@@ -247,7 +247,7 @@ export const CureLightWounds = Abilities.defineAbility('cleric/power/cure-light-
   ],
   actions: [Actions.action({ name: 'Cure Light Wounds', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const DivineAid = Abilities.defineAbility('cleric/power/divine-aid', {
@@ -263,7 +263,7 @@ export const DivineAid = Abilities.defineAbility('cleric/power/divine-aid', {
   ],
   actions: [Actions.action({ name: 'Divine Aid', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const Sanctuary = Abilities.defineAbility('cleric/power/sanctuary', {
@@ -279,7 +279,7 @@ export const Sanctuary = Abilities.defineAbility('cleric/power/sanctuary', {
   ],
   actions: [Actions.action({ name: 'Sanctuary', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const ShieldOfFaith = Abilities.defineAbility('cleric/power/shield-of-faith', {
@@ -295,7 +295,7 @@ export const ShieldOfFaith = Abilities.defineAbility('cleric/power/shield-of-fai
   ],
   actions: [Actions.action({ name: 'Shield of Faith', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const BlazingBeacon = Abilities.defineAbility('cleric/power/blazing-beacon', {
@@ -312,7 +312,7 @@ export const BlazingBeacon = Abilities.defineAbility('cleric/power/blazing-beaco
   ],
   actions: [Actions.action({ name: 'Blazing Beacon', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const Command = Abilities.defineAbility('cleric/power/command', {
@@ -329,7 +329,7 @@ export const Command = Abilities.defineAbility('cleric/power/command', {
   ],
   actions: [Actions.action({ name: 'Command', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const DauntingLight = Abilities.defineAbility('cleric/power/daunting-light', {
@@ -345,7 +345,7 @@ export const DauntingLight = Abilities.defineAbility('cleric/power/daunting-ligh
   ],
   actions: [Actions.action({ name: 'Daunting Light', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SplitTheSky = Abilities.defineAbility('cleric/power/split-the-sky', {
@@ -362,7 +362,7 @@ export const SplitTheSky = Abilities.defineAbility('cleric/power/split-the-sky',
   ],
   actions: [Actions.action({ name: 'Split the Sky', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const ConsecratedGround = Abilities.defineAbility('cleric/power/consecrated-ground', {
@@ -379,7 +379,7 @@ export const ConsecratedGround = Abilities.defineAbility('cleric/power/consecrat
   ],
   actions: [Actions.action({ name: 'Consecrated Ground', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const RuneOfPeace = Abilities.defineAbility('cleric/power/rune-of-peace', {
@@ -395,7 +395,7 @@ export const RuneOfPeace = Abilities.defineAbility('cleric/power/rune-of-peace',
   ],
   actions: [Actions.action({ name: 'Rune of Peace', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SpiritualWeapon = Abilities.defineAbility('cleric/power/spiritual-weapon', {
@@ -412,7 +412,7 @@ export const SpiritualWeapon = Abilities.defineAbility('cleric/power/spiritual-w
   ],
   actions: [Actions.action({ name: 'Spiritual Weapon', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const WeaponOfTheGods = Abilities.defineAbility('cleric/power/weapon-of-the-gods', {
@@ -428,7 +428,7 @@ export const WeaponOfTheGods = Abilities.defineAbility('cleric/power/weapon-of-t
   ],
   actions: [Actions.action({ name: 'Weapon of the Gods', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const BastionOfHealth = Abilities.defineAbility('cleric/power/bastion-of-health', {
@@ -444,7 +444,7 @@ export const BastionOfHealth = Abilities.defineAbility('cleric/power/bastion-of-
   ],
   actions: [Actions.action({ name: 'Bastion of Health', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const CureSeriousWounds = Abilities.defineAbility('cleric/power/cure-serious-wounds', {
@@ -461,7 +461,7 @@ export const CureSeriousWounds = Abilities.defineAbility('cleric/power/cure-seri
   ],
   actions: [Actions.action({ name: 'Cure Serious Wounds', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const DivineVigor = Abilities.defineAbility('cleric/power/divine-vigor', {
@@ -477,7 +477,7 @@ export const DivineVigor = Abilities.defineAbility('cleric/power/divine-vigor', 
   ],
   actions: [Actions.action({ name: 'Divine Vigor', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const HolyLantern = Abilities.defineAbility('cleric/power/holy-lantern', {
@@ -492,7 +492,7 @@ export const HolyLantern = Abilities.defineAbility('cleric/power/holy-lantern', 
     ),
   ],
   actions: [Actions.action({ name: 'Holy Lantern', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const AweStrike = Abilities.defineAbility('cleric/power/awe-strike', {
@@ -508,7 +508,7 @@ export const AweStrike = Abilities.defineAbility('cleric/power/awe-strike', {
   ],
   actions: [Actions.action({ name: 'Awe Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const BreakTheSpirit = Abilities.defineAbility('cleric/power/break-the-spirit', {
@@ -524,7 +524,7 @@ export const BreakTheSpirit = Abilities.defineAbility('cleric/power/break-the-sp
   ],
   actions: [Actions.action({ name: 'Break the Spirit', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SearingLight = Abilities.defineAbility('cleric/power/searing-light', {
@@ -541,7 +541,7 @@ export const SearingLight = Abilities.defineAbility('cleric/power/searing-light'
   ],
   actions: [Actions.action({ name: 'Searing Light', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const StrengthenTheFaithful = Abilities.defineAbility('cleric/power/strengthen-the-faithful', {
@@ -558,7 +558,7 @@ export const StrengthenTheFaithful = Abilities.defineAbility('cleric/power/stren
   ],
   actions: [Actions.action({ name: 'Strengthen the Faithful', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const AstralDefenders = Abilities.defineAbility('cleric/power/astral-defenders', {
@@ -575,7 +575,7 @@ export const AstralDefenders = Abilities.defineAbility('cleric/power/astral-defe
   ],
   actions: [Actions.action({ name: 'Astral Defenders', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const BladeBarrier = Abilities.defineAbility('cleric/power/blade-barrier', {
@@ -591,7 +591,7 @@ export const BladeBarrier = Abilities.defineAbility('cleric/power/blade-barrier'
   ],
   actions: [Actions.action({ name: 'Blade Barrier', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const DivinePower = Abilities.defineAbility('cleric/power/divine-power', {
@@ -608,7 +608,7 @@ export const DivinePower = Abilities.defineAbility('cleric/power/divine-power', 
   ],
   actions: [Actions.action({ name: 'Divine Power', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const FlameStrike = Abilities.defineAbility('cleric/power/flame-strike', {
@@ -624,7 +624,7 @@ export const FlameStrike = Abilities.defineAbility('cleric/power/flame-strike', 
   ],
   actions: [Actions.action({ name: 'Flame Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const AstralRefuge = Abilities.defineAbility('cleric/power/astral-refuge', {
@@ -641,7 +641,7 @@ export const AstralRefuge = Abilities.defineAbility('cleric/power/astral-refuge'
   ],
   actions: [Actions.action({ name: 'Astral Refuge', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const KnightsOfUnyieldingValor = Abilities.defineAbility('cleric/power/knights-of-unyielding-valor', {
@@ -657,7 +657,7 @@ export const KnightsOfUnyieldingValor = Abilities.defineAbility('cleric/power/kn
   ],
   actions: [Actions.action({ name: 'Knights of Unyielding Valor', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const MassCureLightWounds = Abilities.defineAbility('cleric/power/mass-cure-light-wounds', {
@@ -673,7 +673,7 @@ export const MassCureLightWounds = Abilities.defineAbility('cleric/power/mass-cu
   ],
   actions: [Actions.action({ name: 'Mass Cure Light Wounds', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const ShieldingWord = Abilities.defineAbility('cleric/power/shielding-word', {
@@ -689,7 +689,7 @@ export const ShieldingWord = Abilities.defineAbility('cleric/power/shielding-wor
   ],
   actions: [Actions.action({ name: 'Shielding Word', class: ActionClass.Interrupt })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
+  costs: [ActionEconomy.ImmediateActions, { cost: 1 }],
 })
 
 export const AllClericPowers = [

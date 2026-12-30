@@ -235,7 +235,7 @@ export const GoblinScuttleAction = Abilities.defineAbility('ancestry/goblin/gobl
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const GoblinSongAction = Abilities.defineAbility('ancestry/goblin/goblin-song/action', {
@@ -250,7 +250,7 @@ export const GoblinSongAction = Abilities.defineAbility('ancestry/goblin/goblin-
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const KneecapAction = Abilities.defineAbility('ancestry/goblin/kneecap/action', {
@@ -265,7 +265,7 @@ export const KneecapAction = Abilities.defineAbility('ancestry/goblin/kneecap/ac
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const CaveClimber = Traits.defineTrait('ancestry/goblin/cave-climber', {
@@ -305,7 +305,7 @@ export const ClingAction = Abilities.defineAbility('ancestry/goblin/cling/action
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const AllGoblinEntities = [

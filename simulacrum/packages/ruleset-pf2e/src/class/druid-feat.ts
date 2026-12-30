@@ -143,7 +143,7 @@ export const WidenSpellAction = Abilities.defineAbility('feat/widen-spell/action
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const CallOfTheWild = Traits.defineTrait('feat/call-of-the-wild', {
@@ -217,7 +217,7 @@ export const FormControlAction = Abilities.defineAbility('feat/form-control/acti
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const LeshyFamiliarSecrets = Traits.defineTrait('feat/leshy-familiar-secrets', {
@@ -259,7 +259,7 @@ export const SnowdriftSpellAction = Abilities.defineAbility('feat/snowdrift-spel
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const CurrentSpell = Traits.defineTrait('feat/current-spell', {
@@ -282,7 +282,7 @@ export const CurrentSpellAction = Abilities.defineAbility('feat/current-spell/ac
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const GrownOfOak = Traits.defineTrait('feat/grown-of-oak', {
@@ -347,7 +347,7 @@ export const StormRetributionAction = Abilities.defineAbility('feat/storm-retrib
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const DeimaticDisplay = Traits.defineTrait('feat/deimatic-display', {
@@ -371,7 +371,7 @@ export const DeimaticDisplayAction = Abilities.defineAbility('feat/deimatic-disp
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const FerociousShape = Traits.defineTrait('feat/ferocious-shape', {
@@ -412,7 +412,7 @@ export const FloralRestorationAction = Abilities.defineAbility('feat/floral-rest
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const IncredibleCompanionDruid = Traits.defineTrait('feat/incredible-companion-druid', {
@@ -497,7 +497,7 @@ export const HealingTransformationAction = Abilities.defineAbility('feat/healing
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const OverwhelmingEnergy = Traits.defineTrait('feat/overwhelming-energy', {
@@ -520,7 +520,7 @@ export const OverwhelmingEnergyAction = Abilities.defineAbility('feat/overwhelmi
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const PlantShape = Traits.defineTrait('feat/plant-shape', {
@@ -582,7 +582,7 @@ export const ThunderclapSpellAction = Abilities.defineAbility('feat/thunderclap-
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const AllDruidFeatEntities = [

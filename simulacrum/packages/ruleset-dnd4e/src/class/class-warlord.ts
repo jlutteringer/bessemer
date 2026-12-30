@@ -62,7 +62,7 @@ export const InspiringWord = Abilities.defineAbility('warlord/power/inspiring-wo
   ],
   actions: [Actions.action({ name: 'Inspiring Word', class: ActionClass.Action })],
   resource: { size: 2, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const SelectSkill = CharacterOptions.selectTraitOption('warlord/select-skill', {

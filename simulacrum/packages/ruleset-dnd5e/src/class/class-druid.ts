@@ -38,8 +38,6 @@ import { ResourcePool } from '@simulacrum/ruleset/resource-pool'
 
 const { Arcana, ConstitutionSave, DruidLevel, FullCasterLevel, Nature, Wisdom, WisdomModifier } = PlayerCharacteristics
 
-const action = { cost: 1, resource: ActionEconomy.Actions }
-
 const wisdomUses = {
   size: NumericExpressions.max([1, WisdomModifier.variable]),
   refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
@@ -198,7 +196,7 @@ export const WildShape = Abilities.defineAbility('druid/wild-shape', {
       description:
         'You take a Beast form you know. The form ends early if you use Wild Shape again, have the [Incapacitated](condition-tag:incapacitated) condition, or die.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+      costs: [ActionEconomy.BonusActions, { cost: 1 }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.gainResource(TemporaryHitPointResourcePool, DruidLevel.variable),
@@ -224,7 +222,7 @@ export const WildShape = Abilities.defineAbility('druid/wild-shape', {
               Actions.action({
                 name: 'Leave the Form',
                 class: ActionClass.Action,
-                costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+                costs: [ActionEconomy.BonusActions],
                 effects: [Actions.expire()],
               }),
             ],
@@ -234,8 +232,6 @@ export const WildShape = Abilities.defineAbility('druid/wild-shape', {
     }),
   ],
 })
-
-const wildShapeUse = { cost: 1, resource: WildShape.resource }
 
 export const BeastShapes = Abilities.defineAbility('druid/beast-shapes', {
   name: 'Beast Shapes',
@@ -253,8 +249,13 @@ export const WildCompanion = Abilities.defineAbility('druid/wild-companion', {
     'You cast **Find Familiar** without Material components, summoning a nature spirit in animal form. The familiar is Fey and disappears when you finish a Long Rest.',
   prerequisites: [Traits.traitPrerequisite(Level2)],
   actions: [
-    Actions.action({ name: 'Cast with Wild Shape', class: ActionClass.Action, costs: [action, wildShapeUse] }),
-    Actions.action({ name: 'Cast with a Spell Slot', description: 'You expend a spell slot.', class: ActionClass.Action, costs: [action] }),
+    Actions.action({ name: 'Cast with Wild Shape', class: ActionClass.Action, costs: [ActionEconomy.Actions, WildShape.resource] }),
+    Actions.action({
+      name: 'Cast with a Spell Slot',
+      description: 'You expend a spell slot.',
+      class: ActionClass.Action,
+      costs: [ActionEconomy.Actions],
+    }),
   ],
 })
 
@@ -323,7 +324,7 @@ export const WildResurgence = Abilities.defineAbility('druid/wild-resurgence', {
     Actions.action({
       name: 'Restore a Spell Slot',
       class: ActionClass.Free,
-      costs: [wildShapeUse, { cost: 1 }],
+      costs: [WildShape.resource, { cost: 1 }],
       effects: [Actions.on(ActionRole.Self, [Actions.gainResource(SpellSlots1, 1)])],
     }),
   ],
@@ -745,7 +746,7 @@ export const LandsAid = Abilities.defineAbility('druid/lands-aid', {
     Actions.action({
       description: 'Flowers and thorns appear for a moment. You choose which creatures in the Sphere they harm, and heal one creature in it.',
       class: ActionClass.Action,
-      costs: [action, wildShapeUse],
+      costs: [ActionEconomy.Actions, WildShape.resource],
       effects: [
         Actions.select({
           range: 60,
@@ -791,7 +792,7 @@ export const CircleOfTheLand = Traits.defineTrait('druid/circle-of-the-land', {
                   description:
                     'Flowers and thorns appear for a moment. You choose which creatures in the Sphere they harm, and heal one creature in it.',
                   class: ActionClass.Action,
-                  costs: [action, wildShapeUse],
+                  costs: [ActionEconomy.Actions, WildShape.resource],
                   effects: [
                     Actions.select({
                       range: 60,
@@ -831,7 +832,7 @@ export const CircleOfTheLand = Traits.defineTrait('druid/circle-of-the-land', {
                   description:
                     'Flowers and thorns appear for a moment. You choose which creatures in the Sphere they harm, and heal one creature in it.',
                   class: ActionClass.Action,
-                  costs: [action, wildShapeUse],
+                  costs: [ActionEconomy.Actions, WildShape.resource],
                   effects: [
                     Actions.select({
                       range: 60,
@@ -915,7 +916,7 @@ export const NaturesSanctuary = Abilities.defineAbility('druid/natures-sanctuary
       description:
         "Spectral trees and vines appear on the ground. While in the area, you and your allies have Half Cover, and your allies have the current Resistance of your **Nature's Ward**. This ends early if you have the [Incapacitated](condition-tag:incapacitated) condition or die.",
       class: ActionClass.Action,
-      costs: [action, wildShapeUse],
+      costs: [ActionEconomy.Actions, WildShape.resource],
       effects: [
         Actions.zone({
           name: 'the sanctuary',
@@ -926,7 +927,7 @@ export const NaturesSanctuary = Abilities.defineAbility('druid/natures-sanctuary
             Actions.action({
               name: 'Move the Sanctuary',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+              costs: [ActionEconomy.BonusActions],
               effects: [Actions.descriptive('You move the Cube up to 60 feet to ground within 120 feet of you.')],
             }),
           ],
@@ -954,7 +955,7 @@ export const CircleForms = Traits.defineTrait('druid/circle-forms', {
               description:
                 'You take a Beast form you know. The form ends early if you use Wild Shape again, have the [Incapacitated](condition-tag:incapacitated) condition, or die.',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+              costs: [ActionEconomy.BonusActions, { cost: 1 }],
               effects: [
                 Actions.on(ActionRole.Self, [
                   Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.multiply([DruidLevel.variable, 3])),
@@ -981,7 +982,7 @@ export const CircleForms = Traits.defineTrait('druid/circle-forms', {
                       Actions.action({
                         name: 'Leave the Form',
                         class: ActionClass.Action,
-                        costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+                        costs: [ActionEconomy.BonusActions],
                         effects: [Actions.expire()],
                       }),
                     ],
@@ -1082,7 +1083,7 @@ export const MoonlightStep = Abilities.defineAbility('druid/moonlight-step', {
       description:
         'You reappear in an unoccupied space you can see, and have Advantage on the next attack roll you make before the end of this turn.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+      costs: [ActionEconomy.BonusActions, { cost: 1 }],
       effects: [Actions.on(ActionRole.Self, [Actions.move(MovementType.Teleport, 30)])],
     }),
     Actions.action({
@@ -1129,7 +1130,7 @@ export const WrathOfTheSea = Abilities.defineAbility('druid/wrath-of-the-sea', {
       description:
         'You must be able to see a creature to choose it as the target. You can target one when you manifest the Emanation, and one with each later Bonus Action.\n\nIt ends early if you dismiss it (no action required), manifest it again, or have the [Incapacitated](condition-tag:incapacitated) condition.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, wildShapeUse],
+      costs: [ActionEconomy.BonusActions, WildShape.resource],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Wrath of the Sea', {
@@ -1139,7 +1140,7 @@ export const WrathOfTheSea = Abilities.defineAbility('druid/wrath-of-the-sea', {
               Actions.action({
                 name: 'Lash with the Sea',
                 class: ActionClass.Action,
-                costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+                costs: [ActionEconomy.BonusActions],
                 effects: [
                   Actions.select({
                     from: ActionRole.Bearer,
@@ -1214,7 +1215,7 @@ export const Stormborn = Traits.defineTrait('druid/stormborn', {
               description:
                 'You must be able to see a creature to choose it as the target. You can target one when you manifest the Emanation, and one with each later Bonus Action.\n\nIt ends early if you dismiss it (no action required), manifest it again, or have the [Incapacitated](condition-tag:incapacitated) condition.',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, wildShapeUse],
+              costs: [ActionEconomy.BonusActions, WildShape.resource],
               effects: [
                 Actions.on(ActionRole.Self, [
                   Actions.condition('Wrath of the Sea', {
@@ -1228,7 +1229,7 @@ export const Stormborn = Traits.defineTrait('druid/stormborn', {
                       Actions.action({
                         name: 'Lash with the Sea',
                         class: ActionClass.Action,
-                        costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+                        costs: [ActionEconomy.BonusActions],
                         effects: [
                           Actions.select({
                             from: ActionRole.Bearer,
@@ -1292,7 +1293,7 @@ export const AquaticAffinity = Traits.defineTrait('druid/aquatic-affinity', {
               description:
                 'You must be able to see a creature to choose it as the target. You can target one when you manifest the Emanation, and one with each later Bonus Action.\n\nIt ends early if you dismiss it (no action required), manifest it again, or have the [Incapacitated](condition-tag:incapacitated) condition.',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, wildShapeUse],
+              costs: [ActionEconomy.BonusActions, WildShape.resource],
               effects: [
                 Actions.on(ActionRole.Self, [
                   Actions.condition('Wrath of the Sea', {
@@ -1302,7 +1303,7 @@ export const AquaticAffinity = Traits.defineTrait('druid/aquatic-affinity', {
                       Actions.action({
                         name: 'Lash with the Sea',
                         class: ActionClass.Action,
-                        costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+                        costs: [ActionEconomy.BonusActions],
                         effects: [
                           Actions.select({
                             from: ActionRole.Bearer,
@@ -1380,7 +1381,7 @@ const giveSpray = Actions.select({
         Actions.action({
           name: 'Lash with the Sea',
           class: ActionClass.Action,
-          costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+          costs: [ActionEconomy.BonusActions],
           effects: [
             Actions.select({
               from: ActionRole.Bearer,
@@ -1415,17 +1416,14 @@ export const OceanicGift = Abilities.defineAbility('druid/oceanic-gift', {
     Actions.action({
       name: 'Manifest around Another',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, wildShapeUse],
+      costs: [ActionEconomy.BonusActions, WildShape.resource],
       effects: [giveSpray],
     }),
     Actions.action({
       name: 'Manifest around Both of You',
       description: 'The Emanation also surrounds you, as with **Wrath of the Sea**.',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.BonusActions },
-        { cost: 2, resource: WildShape.resource },
-      ],
+      costs: [ActionEconomy.BonusActions, { cost: 2, resource: WildShape.resource }],
       effects: [giveSpray],
     }),
   ],
@@ -1443,7 +1441,7 @@ export const StarMapCasting = Abilities.defineAbility('druid/star-map', {
       name: 'Guiding Bolt',
       description: 'While holding the map, you cast **Guiding Bolt** without expending a spell slot.',
       class: ActionClass.Action,
-      costs: [action, { cost: 1 }],
+      costs: [ActionEconomy.Actions, { cost: 1 }],
     }),
     Actions.action({
       name: 'Replace the Map',
@@ -1475,7 +1473,7 @@ export const StarryForm = Abilities.defineAbility('druid/starry-form', {
       description:
         'You take on this form rather than shape-shifting, and keep your game statistics. It ends early if you dismiss it (no action required), have the [Incapacitated](condition-tag:incapacitated) condition, or use this feature again.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, wildShapeUse],
+      costs: [ActionEconomy.BonusActions, WildShape.resource],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Starry Form', {
@@ -1493,7 +1491,7 @@ export const StarryForm = Abilities.defineAbility('druid/starry-form', {
               Actions.action({
                 name: 'Archer: Luminous Arrow',
                 class: ActionClass.Action,
-                costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+                costs: [ActionEconomy.BonusActions],
                 effects: [
                   Actions.descriptive(
                     'This is a ranged spell attack. You can also make it when you assume the form, as part of the same Bonus Action.'
@@ -1549,7 +1547,7 @@ export const TwinklingConstellations = Traits.defineTrait('druid/twinkling-const
               description:
                 'You take on this form rather than shape-shifting, and keep your game statistics. It ends early if you dismiss it (no action required), have the [Incapacitated](condition-tag:incapacitated) condition, or use this feature again.',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, wildShapeUse],
+              costs: [ActionEconomy.BonusActions, WildShape.resource],
               effects: [
                 Actions.on(ActionRole.Self, [
                   Actions.condition('Starry Form', {
@@ -1567,7 +1565,7 @@ export const TwinklingConstellations = Traits.defineTrait('druid/twinkling-const
                       Actions.action({
                         name: 'Archer: Luminous Arrow',
                         class: ActionClass.Action,
-                        costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+                        costs: [ActionEconomy.BonusActions],
                         effects: [
                           Actions.descriptive(
                             'This is a ranged spell attack. You can also make it when you assume the form, as part of the same Bonus Action.'
@@ -1637,7 +1635,7 @@ export const CosmicOmen = Abilities.defineAbility('druid/cosmic-omen', {
       name: 'Weal (Even)',
       description: 'You add to the total.',
       class: ActionClass.Reaction,
-      costs: [{ cost: 1, resource: ActionEconomy.Reactions }, { cost: 1 }],
+      costs: [ActionEconomy.Reactions, { cost: 1 }],
       requirement: 'A creature you can see within 30 feet of you is about to make a D20 Test.',
       effects: [Actions.modify(ModifyTarget.Roll, RandomExpressions.dice(1, 6))],
     }),
@@ -1645,7 +1643,7 @@ export const CosmicOmen = Abilities.defineAbility('druid/cosmic-omen', {
       name: 'Woe (Odd)',
       description: 'You subtract from the total.',
       class: ActionClass.Reaction,
-      costs: [{ cost: 1, resource: ActionEconomy.Reactions }, { cost: 1 }],
+      costs: [ActionEconomy.Reactions, { cost: 1 }],
       requirement: 'A creature you can see within 30 feet of you is about to make a D20 Test.',
       effects: [Actions.modify(ModifyTarget.Roll, Actions.negative(RandomExpressions.dice(1, 6)))],
     }),

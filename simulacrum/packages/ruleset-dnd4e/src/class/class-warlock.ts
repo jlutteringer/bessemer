@@ -78,7 +78,7 @@ export const EldritchBlast = Abilities.defineAbility('warlock/power/eldritch-bla
     ),
   ],
   actions: [Actions.action({ name: 'Eldritch Blast', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const Warlock = Traits.defineTrait('warlock', {
@@ -131,7 +131,7 @@ export const DireRadiance = Abilities.defineAbility('warlock/power/dire-radiance
     ),
   ],
   actions: [Actions.action({ name: 'Dire Radiance', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const Eyebite = Abilities.defineAbility('warlock/power/eyebite', {
@@ -147,7 +147,7 @@ export const Eyebite = Abilities.defineAbility('warlock/power/eyebite', {
     ),
   ],
   actions: [Actions.action({ name: 'Eyebite', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const HellishRebuke = Abilities.defineAbility('warlock/power/hellish-rebuke', {
@@ -163,7 +163,7 @@ export const HellishRebuke = Abilities.defineAbility('warlock/power/hellish-rebu
     ),
   ],
   actions: [Actions.action({ name: 'Hellish Rebuke', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const MistyStep = Traits.defineTrait('warlock/pact-boon/misty-step', {

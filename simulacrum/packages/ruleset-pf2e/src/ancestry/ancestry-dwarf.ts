@@ -76,7 +76,7 @@ export const CallOnAncientBlood = Abilities.defineAbility('heritage/ancient-bloo
     "**Trigger** You attempt a saving throw against a magical effect, but you haven't rolled yet.\n\nYour ancestors' innate resistance to magic surges, before slowly ebbing down. You gain a +1 circumstance bonus until the end of this turn. This bonus also applies to the triggering save.",
   prerequisites: [Traits.traitPrerequisite(AncientBloodedDwarf)],
   actions: [Actions.action({ name: 'Call on Ancient Blood', class: ActionClass.Reaction })],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const SelectDwarfHeritage = CharacterOptions.selectTraitOption('ancestry/dwarf/select-heritage', {
@@ -276,7 +276,7 @@ export const EchoesInStoneAction = Abilities.defineAbility('ancestry/dwarf/echoe
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const StoneBonesAction = Abilities.defineAbility('ancestry/dwarf/stone-bones/action', {
@@ -291,7 +291,7 @@ export const StoneBonesAction = Abilities.defineAbility('ancestry/dwarf/stone-bo
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const AllDwarfEntities = [

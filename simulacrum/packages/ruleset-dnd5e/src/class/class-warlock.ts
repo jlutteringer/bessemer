@@ -578,7 +578,7 @@ const castMistyStep = Actions.action({
   name: 'Misty Step',
   description: 'You cast the spell without expending a spell slot.',
   class: ActionClass.Action,
-  costs: [{ cost: 1, resource: BonusActions }, { cost: 1 }],
+  costs: [BonusActions, { cost: 1 }],
   effects: [teleport],
 })
 
@@ -682,7 +682,7 @@ export const MistyEscape = Traits.defineTrait('warlock/misty-escape', {
               name: 'Misty Escape',
               description: 'You cast **Misty Step** as a Reaction. You can expend a spell slot instead of a use of this feature.',
               class: ActionClass.Reaction,
-              costs: [{ cost: 1, resource: Reactions }, { cost: 1 }],
+              costs: [Reactions, { cost: 1 }],
               trigger: { event: TriggerEvent.TakesDamage },
               effects: [teleport],
             }),
@@ -715,7 +715,7 @@ export const BeguilingDefenses = Abilities.defineAbility('warlock/beguiling-defe
   prerequisites: [Traits.traitPrerequisite(ArchfeyPatron), Traits.traitPrerequisite(Level10)],
   resource: oncePerLongRest,
   effects: [CharacterEffects.descriptive('You are immune to the [Charmed](condition-tag:charmed) condition.')],
-  costs: [{ cost: 1, resource: Reactions }, { cost: 1 }],
+  costs: [Reactions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Turn the Attack',
@@ -737,7 +737,7 @@ export const BeguilingDefenses = Abilities.defineAbility('warlock/beguiling-defe
       name: 'Restore Beguiling Defenses',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: PactMagicSlots }],
+      costs: [PactMagicSlots],
     }),
   ],
 })
@@ -789,7 +789,7 @@ export const HealingLight = Abilities.defineAbility('warlock/healing-light', {
     size: NumericExpressions.sum([1, WarlockLevel.variable]),
     refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [{ cost: 1, resource: BonusActions }, { cost: 1 }],
+  costs: [BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Heal',
@@ -1081,7 +1081,7 @@ export const HurlThroughHell = Abilities.defineAbility('warlock/hurl-through-hel
       name: 'Restore Hurl Through Hell',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: PactMagicSlots }],
+      costs: [PactMagicSlots],
     }),
   ],
 })
@@ -1119,7 +1119,7 @@ export const GreatOldOnePatron = Traits.defineTrait('warlock/great-old-one-patro
 export const AwakenedMind = Abilities.defineAbility('warlock/awakened-mind', {
   name: 'Awakened Mind',
   prerequisites: [Traits.traitPrerequisite(GreatOldOnePatron)],
-  costs: [{ cost: 1, resource: BonusActions }],
+  costs: [BonusActions],
   actions: [
     Actions.action({
       description: 'You must be able to see the creature. The connection ends early if you use this feature to connect with a different creature.',
@@ -1199,7 +1199,7 @@ export const ClairvoyantCombatant = Abilities.defineAbility('warlock/clairvoyant
       name: 'Restore Clairvoyant Combatant',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: PactMagicSlots }],
+      costs: [PactMagicSlots],
     }),
   ],
 })

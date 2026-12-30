@@ -34,7 +34,7 @@ export const BolsteringStrike = Abilities.defineAbility('paladin/power/bolsterin
     ),
   ],
   actions: [Actions.action({ name: 'Bolstering Strike', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const EnfeeblingStrike = Abilities.defineAbility('paladin/power/enfeebling-strike', {
@@ -49,7 +49,7 @@ export const EnfeeblingStrike = Abilities.defineAbility('paladin/power/enfeeblin
     ),
   ],
   actions: [Actions.action({ name: 'Enfeebling Strike', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const HolyStrike = Abilities.defineAbility('paladin/power/holy-strike', {
@@ -64,7 +64,7 @@ export const HolyStrike = Abilities.defineAbility('paladin/power/holy-strike', {
     ),
   ],
   actions: [Actions.action({ name: 'Holy Strike', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const ValiantStrike = Abilities.defineAbility('paladin/power/valiant-strike', {
@@ -79,7 +79,7 @@ export const ValiantStrike = Abilities.defineAbility('paladin/power/valiant-stri
     ),
   ],
   actions: [Actions.action({ name: 'Valiant Strike', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const FearsomeSmite = Abilities.defineAbility('paladin/power/fearsome-smite', {
@@ -95,7 +95,7 @@ export const FearsomeSmite = Abilities.defineAbility('paladin/power/fearsome-smi
   ],
   actions: [Actions.action({ name: 'Fearsome Smite', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const PiercingSmite = Abilities.defineAbility('paladin/power/piercing-smite', {
@@ -111,7 +111,7 @@ export const PiercingSmite = Abilities.defineAbility('paladin/power/piercing-smi
   ],
   actions: [Actions.action({ name: 'Piercing Smite', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const RadiantSmite = Abilities.defineAbility('paladin/power/radiant-smite', {
@@ -128,7 +128,7 @@ export const RadiantSmite = Abilities.defineAbility('paladin/power/radiant-smite
   ],
   actions: [Actions.action({ name: 'Radiant Smite', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const ShieldingSmite = Abilities.defineAbility('paladin/power/shielding-smite', {
@@ -144,7 +144,7 @@ export const ShieldingSmite = Abilities.defineAbility('paladin/power/shielding-s
   ],
   actions: [Actions.action({ name: 'Shielding Smite', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const OnPainOfDeath = Abilities.defineAbility('paladin/power/on-pain-of-death', {
@@ -160,7 +160,7 @@ export const OnPainOfDeath = Abilities.defineAbility('paladin/power/on-pain-of-d
   ],
   actions: [Actions.action({ name: 'On Pain of Death', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const PaladinsJudgment = Abilities.defineAbility('paladin/power/paladins-judgment', {
@@ -176,7 +176,7 @@ export const PaladinsJudgment = Abilities.defineAbility('paladin/power/paladins-
   ],
   actions: [Actions.action({ name: "Paladin's Judgment", class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const RadiantDelirium = Abilities.defineAbility('paladin/power/radiant-delirium', {
@@ -192,7 +192,7 @@ export const RadiantDelirium = Abilities.defineAbility('paladin/power/radiant-de
   ],
   actions: [Actions.action({ name: 'Radiant Delirium', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const AstralSpeech = Abilities.defineAbility('paladin/power/astral-speech', {
@@ -208,7 +208,7 @@ export const AstralSpeech = Abilities.defineAbility('paladin/power/astral-speech
   ],
   actions: [Actions.action({ name: 'Astral Speech', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const MartyrsBlessing = Abilities.defineAbility('paladin/power/martyrs-blessing', {
@@ -224,7 +224,7 @@ export const MartyrsBlessing = Abilities.defineAbility('paladin/power/martyrs-bl
   ],
   actions: [Actions.action({ name: "Martyr's Blessing", class: ActionClass.Interrupt })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
+  costs: [ActionEconomy.ImmediateActions, { cost: 1 }],
 })
 
 export const SacredCircle = Abilities.defineAbility('paladin/power/sacred-circle', {
@@ -241,7 +241,7 @@ export const SacredCircle = Abilities.defineAbility('paladin/power/sacred-circle
   ],
   actions: [Actions.action({ name: 'Sacred Circle', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const ArcingSmite = Abilities.defineAbility('paladin/power/arcing-smite', {
@@ -257,7 +257,7 @@ export const ArcingSmite = Abilities.defineAbility('paladin/power/arcing-smite',
   ],
   actions: [Actions.action({ name: 'Arcing Smite', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const InvigoratingSmite = Abilities.defineAbility('paladin/power/invigorating-smite', {
@@ -273,7 +273,7 @@ export const InvigoratingSmite = Abilities.defineAbility('paladin/power/invigora
   ],
   actions: [Actions.action({ name: 'Invigorating Smite', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const RighteousSmite = Abilities.defineAbility('paladin/power/righteous-smite', {
@@ -289,7 +289,7 @@ export const RighteousSmite = Abilities.defineAbility('paladin/power/righteous-s
   ],
   actions: [Actions.action({ name: 'Righteous Smite', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const StaggeringSmite = Abilities.defineAbility('paladin/power/staggering-smite', {
@@ -305,7 +305,7 @@ export const StaggeringSmite = Abilities.defineAbility('paladin/power/staggering
   ],
   actions: [Actions.action({ name: 'Staggering Smite', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const HallowedCircle = Abilities.defineAbility('paladin/power/hallowed-circle', {
@@ -322,7 +322,7 @@ export const HallowedCircle = Abilities.defineAbility('paladin/power/hallowed-ci
   ],
   actions: [Actions.action({ name: 'Hallowed Circle', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const MartyrsRetribution = Abilities.defineAbility('paladin/power/martyrs-retribution', {
@@ -338,7 +338,7 @@ export const MartyrsRetribution = Abilities.defineAbility('paladin/power/martyrs
   ],
   actions: [Actions.action({ name: "Martyr's Retribution", class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SignOfVulnerability = Abilities.defineAbility('paladin/power/sign-of-vulnerability', {
@@ -354,7 +354,7 @@ export const SignOfVulnerability = Abilities.defineAbility('paladin/power/sign-o
   ],
   actions: [Actions.action({ name: 'Sign of Vulnerability', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const DivineBodyguard = Abilities.defineAbility('paladin/power/divine-bodyguard', {
@@ -370,7 +370,7 @@ export const DivineBodyguard = Abilities.defineAbility('paladin/power/divine-bod
   ],
   actions: [Actions.action({ name: 'Divine Bodyguard', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const OneHeartOneMind = Abilities.defineAbility('paladin/power/one-heart-one-mind', {
@@ -386,7 +386,7 @@ export const OneHeartOneMind = Abilities.defineAbility('paladin/power/one-heart-
   ],
   actions: [Actions.action({ name: 'One Heart, One Mind', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const WrathOfTheGods = Abilities.defineAbility('paladin/power/wrath-of-the-gods', {
@@ -402,7 +402,7 @@ export const WrathOfTheGods = Abilities.defineAbility('paladin/power/wrath-of-th
   ],
   actions: [Actions.action({ name: 'Wrath of the Gods', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const BeckonFoe = Abilities.defineAbility('paladin/power/beckon-foe', {
@@ -418,7 +418,7 @@ export const BeckonFoe = Abilities.defineAbility('paladin/power/beckon-foe', {
   ],
   actions: [Actions.action({ name: 'Beckon Foe', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const BenignTransposition = Abilities.defineAbility('paladin/power/benign-transposition', {
@@ -434,7 +434,7 @@ export const BenignTransposition = Abilities.defineAbility('paladin/power/benign
   ],
   actions: [Actions.action({ name: 'Benign Transposition', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const DivineReverence = Abilities.defineAbility('paladin/power/divine-reverence', {
@@ -450,7 +450,7 @@ export const DivineReverence = Abilities.defineAbility('paladin/power/divine-rev
   ],
   actions: [Actions.action({ name: 'Divine Reverence', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const ThunderSmite = Abilities.defineAbility('paladin/power/thunder-smite', {
@@ -466,7 +466,7 @@ export const ThunderSmite = Abilities.defineAbility('paladin/power/thunder-smite
   ],
   actions: [Actions.action({ name: 'Thunder Smite', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const CrownOfGlory = Abilities.defineAbility('paladin/power/crown-of-glory', {
@@ -482,7 +482,7 @@ export const CrownOfGlory = Abilities.defineAbility('paladin/power/crown-of-glor
   ],
   actions: [Actions.action({ name: 'Crown of Glory', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const OneStandsAlone = Abilities.defineAbility('paladin/power/one-stands-alone', {
@@ -498,7 +498,7 @@ export const OneStandsAlone = Abilities.defineAbility('paladin/power/one-stands-
   ],
   actions: [Actions.action({ name: 'One Stands Alone', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const RadiantPulse = Abilities.defineAbility('paladin/power/radiant-pulse', {
@@ -514,7 +514,7 @@ export const RadiantPulse = Abilities.defineAbility('paladin/power/radiant-pulse
   ],
   actions: [Actions.action({ name: 'Radiant Pulse', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const CleansingSpirit = Abilities.defineAbility('paladin/power/cleansing-spirit', {
@@ -531,7 +531,7 @@ export const CleansingSpirit = Abilities.defineAbility('paladin/power/cleansing-
   ],
   actions: [Actions.action({ name: 'Cleansing Spirit', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const NobleShield = Abilities.defineAbility('paladin/power/noble-shield', {
@@ -548,7 +548,7 @@ export const NobleShield = Abilities.defineAbility('paladin/power/noble-shield',
   ],
   actions: [Actions.action({ name: 'Noble Shield', class: ActionClass.Interrupt })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
+  costs: [ActionEconomy.ImmediateActions, { cost: 1 }],
 })
 
 export const TurnTheTide = Abilities.defineAbility('paladin/power/turn-the-tide', {
@@ -565,7 +565,7 @@ export const TurnTheTide = Abilities.defineAbility('paladin/power/turn-the-tide'
   ],
   actions: [Actions.action({ name: 'Turn the Tide', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const AllPaladinPowers = [

@@ -15,7 +15,6 @@ import { Patches } from '@bessemer/cornerstone'
 import { Expression, Expressions, NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
 import { ActionRelation, ActionRole, ModifyTarget, MovementType, TouchRange, TriggerEvent, TurnBoundary } from '@simulacrum/ruleset/action'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
-import { ResourceCostProps } from '@simulacrum/ruleset/resource-pool'
 import { TraitReference } from '@simulacrum/ruleset/trait'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import * as ActionEconomy from '@simulacrum/ruleset-dnd5e/action-economy'
@@ -88,10 +87,6 @@ const Spellcasting = Expressions.or([
 // The Warlock's trait goes by id, because classes import feats
 const SpellcastingOrPactMagic = Expressions.or([Spellcasting, Traits.traitPrerequisite('trait:warlock/pact-magic' as TraitReference)])
 
-const bonusAction: Array<ResourceCostProps> = [{ cost: 1, resource: ActionEconomy.BonusActions }]
-
-const reaction: Array<ResourceCostProps> = [{ cost: 1, resource: ActionEconomy.Reactions }]
-
 const untilStartOfNextTurn = ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart })
 
 const untilEndOfNextTurn = ActionDurations.rounds(1, { boundary: TurnBoundary.TurnEnd })
@@ -151,7 +146,7 @@ export const Crafter = Traits.defineTrait('feat/crafter', {
 
 export const BattleMedic = Abilities.defineAbility('feat/healer/battle-medic', {
   name: 'Battle Medic',
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
   actions: [
     Actions.action({
       description: "You take the Utilize action and expend one use of a Healer's Kit to tend to a creature.",
@@ -190,7 +185,7 @@ export const LuckPoints = ResourcePools.defineResourcePool('feat/lucky/luck-poin
 
 export const SpendLuck = Abilities.defineAbility('feat/lucky/spend-luck', {
   name: 'Lucky',
-  costs: [{ cost: 1, resource: LuckPoints }],
+  costs: [LuckPoints],
   actions: [
     Actions.action({
       name: 'Advantage',
@@ -664,7 +659,7 @@ export const BolsteringTreats = Abilities.defineAbility('feat/chef/bolstering-tr
       name: 'Eat a Treat',
       description: 'Any creature can do this with one of your treats, gaining the same amount.',
       class: ActionClass.Action,
-      costs: bonusAction,
+      costs: [ActionEconomy.BonusActions],
       effects: [Actions.on(ActionRole.Self, [Actions.gainResource(TemporaryHitPointResourcePool, ProficiencyBonus.variable)])],
     }),
   ],
@@ -756,7 +751,7 @@ export const Crusher = Traits.defineTrait('feat/crusher', {
 
 export const DefensiveDuelistParry = Abilities.defineAbility('feat/defensive-duelist/parry', {
   name: 'Parry',
-  costs: reaction,
+  costs: [ActionEconomy.Reactions],
   actions: [
     Actions.action({
       description: 'The bonus applies only against melee attacks. It includes the triggering attack, which might then miss you.',
@@ -797,7 +792,7 @@ export const DefensiveDuelist = Traits.defineTrait('feat/defensive-duelist', {
 
 export const EnhancedDualWielding = Abilities.defineAbility('feat/dual-wielder/enhanced-dual-wielding', {
   name: 'Enhanced Dual Wielding',
-  costs: bonusAction,
+  costs: [ActionEconomy.BonusActions],
   actions: [
     Actions.action({
       description:
@@ -836,7 +831,7 @@ export const DualWielder = Traits.defineTrait('feat/dual-wielder', {
 
 export const SpeedyRecovery = Abilities.defineAbility('feat/durable/speedy-recovery', {
   name: 'Speedy Recovery',
-  costs: [...bonusAction, { cost: 1, resource: HitPointDice.resource }],
+  costs: [ActionEconomy.BonusActions, HitPointDice.resource],
   actions: [
     Actions.action({ description: 'You roll the Hit Point Die you expend and regain Hit Points equal to the roll.', class: ActionClass.Action }),
   ],
@@ -988,7 +983,7 @@ export const SelectFeyTouchedSpell = CharacterOptions.selectAbilityOption('feat/
 export const FeyMagicMistyStep = Abilities.defineAbility('feat/fey-touched/misty-step', {
   name: 'Fey Magic: Misty Step',
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Misty Step without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -1074,7 +1069,7 @@ export const HeavyWeaponMastery = Abilities.defineAbility('feat/great-weapon-mas
 
 export const Hew = Abilities.defineAbility('feat/great-weapon-master/hew', {
   name: 'Hew',
-  costs: bonusAction,
+  costs: [ActionEconomy.BonusActions],
   actions: [
     Actions.action({
       description:
@@ -1265,7 +1260,7 @@ export const SelectLoreKnowledge = CharacterOptions.selectTraitOption('feat/keen
 
 export const QuickStudy = Abilities.defineAbility('feat/keen-mind/quick-study', {
   name: 'Quick Study',
-  costs: bonusAction,
+  costs: [ActionEconomy.BonusActions],
   actions: [Actions.action({ description: 'You take the Study action.', class: ActionClass.Action })],
   universal: false,
 })
@@ -1467,7 +1462,7 @@ export const SelectKeenObserver = CharacterOptions.selectTraitOption('feat/obser
 
 export const QuickSearch = Abilities.defineAbility('feat/observant/quick-search', {
   name: 'Quick Search',
-  costs: bonusAction,
+  costs: [ActionEconomy.BonusActions],
   actions: [Actions.action({ description: 'You take the Search action.', class: ActionClass.Action })],
   universal: false,
 })
@@ -1533,7 +1528,7 @@ export const BrewPoisonDexterity = Abilities.defineAbility('feat/poisoner/brew-p
       name: 'Apply Poison',
       description: 'You apply a dose to a weapon or piece of ammunition.',
       class: ActionClass.Action,
-      costs: bonusAction,
+      costs: [ActionEconomy.BonusActions],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Poisoned Weapon', {
@@ -1583,7 +1578,7 @@ export const BrewPoisonIntelligence = Abilities.defineAbility('feat/poisoner/bre
       name: 'Apply Poison',
       description: 'You apply a dose to a weapon or piece of ammunition.',
       class: ActionClass.Action,
-      costs: bonusAction,
+      costs: [ActionEconomy.BonusActions],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Poisoned Weapon', {
@@ -1657,7 +1652,7 @@ export const Poisoner = Traits.defineTrait('feat/poisoner', {
 
 export const PoleStrike = Abilities.defineAbility('feat/polearm-master/pole-strike', {
   name: 'Pole Strike',
-  costs: bonusAction,
+  costs: [ActionEconomy.BonusActions],
   actions: [
     Actions.attack({
       description:
@@ -1677,7 +1672,7 @@ export const PoleStrike = Abilities.defineAbility('feat/polearm-master/pole-stri
 
 export const ReactiveStrike = Abilities.defineAbility('feat/polearm-master/reactive-strike', {
   name: 'Reactive Strike',
-  costs: reaction,
+  costs: [ActionEconomy.Reactions],
   actions: [
     Actions.action({
       description:
@@ -1966,7 +1961,7 @@ export const RitualCaster = Traits.defineTrait('feat/ritual-caster', {
 
 export const Guardian = Abilities.defineAbility('feat/sentinel/guardian', {
   name: 'Guardian',
-  costs: reaction,
+  costs: [ActionEconomy.Reactions],
   actions: [
     Actions.action({
       description:
@@ -2056,7 +2051,7 @@ export const SelectShadowTouchedSpell = CharacterOptions.selectAbilityOption('fe
 export const ShadowMagicInvisibility = Abilities.defineAbility('feat/shadow-touched/invisibility', {
   name: 'Shadow Magic: Invisibility',
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You cast Invisibility without a spell slot. You can also cast it with any spell slots you have of the appropriate level.',
@@ -2153,7 +2148,7 @@ export const ShieldBash = Abilities.defineAbility('feat/shield-master/shield-bas
 export const InterposeShield = Abilities.defineAbility('feat/shield-master/interpose-shield', {
   name: 'Interpose Shield',
   prerequisites: [IsWieldingShield],
-  costs: reaction,
+  costs: [ActionEconomy.Reactions],
   actions: [
     Actions.action({
       description:
@@ -2334,7 +2329,7 @@ export const SpellSniper = Traits.defineTrait('feat/spell-sniper', {
 
 export const TelekineticShoveIntelligence = Abilities.defineAbility('feat/telekinetic/telekinetic-shove/intelligence', {
   name: 'Telekinetic Shove',
-  costs: bonusAction,
+  costs: [ActionEconomy.BonusActions],
   actions: [
     Actions.action({
       description: 'You must be able to see the target.',
@@ -2365,7 +2360,7 @@ export const TelekineticShoveIntelligence = Abilities.defineAbility('feat/teleki
 
 export const TelekineticShoveWisdom = Abilities.defineAbility('feat/telekinetic/telekinetic-shove/wisdom', {
   name: 'Telekinetic Shove',
-  costs: bonusAction,
+  costs: [ActionEconomy.BonusActions],
   actions: [
     Actions.action({
       description: 'You must be able to see the target.',
@@ -2396,7 +2391,7 @@ export const TelekineticShoveWisdom = Abilities.defineAbility('feat/telekinetic/
 
 export const TelekineticShoveCharisma = Abilities.defineAbility('feat/telekinetic/telekinetic-shove/charisma', {
   name: 'Telekinetic Shove',
-  costs: bonusAction,
+  costs: [ActionEconomy.BonusActions],
   actions: [
     Actions.action({
       description: 'You must be able to see the target.',
@@ -2532,7 +2527,7 @@ export const SelectTelepathicAbilityScore = CharacterOptions.selectTraitOption('
 export const TelepathicDetectThoughts = Abilities.defineAbility('feat/telepathic/detect-thoughts', {
   name: 'Telepathic: Detect Thoughts',
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -2562,7 +2557,7 @@ export const Telepathic = Traits.defineTrait('feat/telepathic', {
 
 export const ReactiveSpell = Abilities.defineAbility('feat/war-caster/reactive-spell', {
   name: 'Reactive Spell',
-  costs: reaction,
+  costs: [ActionEconomy.Reactions],
   actions: [
     Actions.action({
       description:
@@ -2704,7 +2699,7 @@ export const EnergyResistanceLoadout = Loadout.defineLoadoutType('energy-resista
 
 export const EnergyRedirection = Abilities.defineAbility('feat/boon-of-energy-resistance/energy-redirection', {
   name: 'Energy Redirection',
-  costs: reaction,
+  costs: [ActionEconomy.Reactions],
   actions: [
     Actions.action({
       description: "The damage is of the same type as the damage you took. You must be able to see the target, which can't be behind Total Cover.",
@@ -3002,7 +2997,7 @@ export const LastStand = Abilities.defineAbility('feat/boon-of-recovery/last-sta
 export const RecoverVitality = Abilities.defineAbility('feat/boon-of-recovery/recover-vitality', {
   name: 'Recover Vitality',
   resource: { size: 10, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [...bonusAction, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -3233,7 +3228,7 @@ export const BoonOfSkill = Traits.defineTrait('feat/boon-of-skill', {
 
 export const EscapeArtist = Abilities.defineAbility('feat/boon-of-speed/escape-artist', {
   name: 'Escape Artist',
-  costs: bonusAction,
+  costs: [ActionEconomy.BonusActions],
   actions: [
     Actions.action({
       description: 'You take the Disengage action.',
@@ -3294,7 +3289,7 @@ export const BoonOfSpellRecall = Traits.defineTrait('feat/boon-of-spell-recall',
 
 export const MergeWithShadows = Abilities.defineAbility('feat/boon-of-the-night-spirit/merge-with-shadows', {
   name: 'Merge with Shadows',
-  costs: bonusAction,
+  costs: [ActionEconomy.BonusActions],
   actions: [
     Actions.action({
       description: 'The condition ends on you immediately after you take an action, a Bonus Action, or a Reaction.',

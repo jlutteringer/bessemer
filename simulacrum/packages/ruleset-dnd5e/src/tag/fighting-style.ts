@@ -90,7 +90,7 @@ export const InterceptionReaction = Abilities.defineAbility('fighting-style/inte
       ],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const Interception = Traits.defineTrait('fighting-style/interception', {
@@ -117,7 +117,7 @@ export const ProtectionReaction = Abilities.defineAbility('fighting-style/protec
       },
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const Protection = Traits.defineTrait('fighting-style/protection', {

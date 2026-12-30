@@ -44,7 +44,7 @@ export const HardLanding = Abilities.defineAbility('cybernetics/hard-landing', {
       ],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const ClosedLoopCirculation = Traits.defineTrait('cybernetics/closed-loop-circulation', {

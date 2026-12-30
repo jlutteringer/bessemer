@@ -47,7 +47,7 @@ export type AbilityProps = RulesetEntityProps & {
 }
 
 /** An action's costs are explicit: one with none of its own takes the ability's. */
-const resolveAction = (action: Action, defaultCosts: Array<ResourceCostProps>): AbilityAction => {
+const resolveAction = (action: Action, defaultCosts: Array<ResourceCost>): AbilityAction => {
   return action.costs.length === 0 ? { ...action, costs: defaultCosts } : action
 }
 
@@ -56,7 +56,7 @@ type DefinedAbility<P extends AbilityProps> = Ability & (P extends { resource: R
 export const defineAbility = <P extends AbilityProps>(reference: string, props: P): DefinedAbility<P> => {
   const resource = Objects.isNil(props.resource) ? null : ResourcePools.defineResourcePool(reference, { name: props.name, ...props.resource })
 
-  const costs = props.costs ?? []
+  const costs = ResourcePools.resolveCosts(props.costs ?? [])
 
   Assertions.assert(
     !(props.effects ?? []).some((it) => it.type === CharacterEffectTypeEnum.GainLoadoutSlot && it.loadoutType === props.loadout?.id),

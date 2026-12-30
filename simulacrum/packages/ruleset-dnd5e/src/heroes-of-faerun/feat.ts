@@ -13,7 +13,6 @@ import { Patches } from '@bessemer/cornerstone'
 import { Expression, Expressions, NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
 import { ActionRelation, ActionRole, ModifyTarget, TriggerEvent } from '@simulacrum/ruleset/action'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
-import { ResourceCostProps } from '@simulacrum/ruleset/resource-pool'
 import { RulesetEntity } from '@simulacrum/ruleset/ruleset-entity'
 import { AreaShape } from '@simulacrum/ruleset/targeting'
 import { TraitReference } from '@simulacrum/ruleset/trait'
@@ -67,12 +66,6 @@ const proficiencyBonusPerLongRest = {
   refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 }
 
-const action: Array<ResourceCostProps> = [{ cost: 1, resource: ActionEconomy.Actions }]
-
-const bonusAction: Array<ResourceCostProps> = [{ cost: 1, resource: ActionEconomy.BonusActions }]
-
-const reaction: Array<ResourceCostProps> = [{ cost: 1, resource: ActionEconomy.Reactions }]
-
 // ---------------------------------------------------------------------------------------------------------------------
 // Origin feats
 
@@ -93,7 +86,7 @@ const terrify = Actions.select({
 
 export const DragonsTerror = Abilities.defineAbility('feat/cult-of-the-dragon-initiate/dragons-terror', {
   name: "Dragon's Terror",
-  costs: action,
+  costs: [ActionEconomy.Actions],
   actions: [Actions.action({ class: ActionClass.Action, effects: [terrify] })],
   universal: false,
 })
@@ -214,7 +207,7 @@ export const MagicAbsorption = Abilities.defineAbility('feat/spellfire-spark/mag
 export const SpellfireFlame = Abilities.defineAbility('feat/spellfire-spark/spellfire-flame', {
   name: 'Spellfire Flame',
   resource: proficiencyBonusPerLongRest,
-  costs: [...bonusAction, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [Actions.action({ description: 'You cast [Sacred Flame](ability:spell/sacred-flame).', class: ActionClass.Action })],
   universal: false,
 })
@@ -240,7 +233,7 @@ export const SpellfireSpark = Traits.defineTrait('feat/spellfire-spark', {
 
 export const StandAsOne = Abilities.defineAbility('feat/tyro-of-the-gauntlet/stand-as-one', {
   name: 'Stand as One',
-  costs: reaction,
+  costs: [ActionEconomy.Reactions],
   actions: [
     Actions.action({
       description: "When an ally within 5 feet of you who isn't Incapacitated would be pushed or pulled by an effect, you prevent it.",
@@ -416,7 +409,7 @@ export const SelectDragonscarredResistance = CharacterOptions.selectTraitOption(
 
 export const FearsomePower = Abilities.defineAbility('feat/dragonscarred/fearsome-power', {
   name: 'Fearsome Power',
-  costs: bonusAction,
+  costs: [ActionEconomy.BonusActions],
   actions: [
     Actions.action({
       description: "You use Dragon's Terror as a Bonus Action.",
@@ -494,7 +487,7 @@ export const SelectEnclaveMagicAbilityScore = CharacterOptions.selectTraitOption
 export const EnclaveMagicBeastSense = Abilities.defineAbility('feat/enclave-magic/beast-sense', {
   name: 'Two Hearts, One Mind',
   resource: oncePerLongRest,
-  costs: [...action, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -662,7 +655,7 @@ export const SelectGenieMagicAbilityScore = CharacterOptions.selectTraitOption('
 export const WishMagic = Abilities.defineAbility('feat/genie-magic/wish-magic', {
   name: 'Wish Magic',
   resource: oncePerLongRest,
-  costs: [...action, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -706,7 +699,7 @@ export const HarperTeamwork = Traits.defineTrait('feat/harper-teamwork', {
 export const StandardBearer = Abilities.defineAbility('feat/lordly-resolve/standard-bearer', {
   name: 'Standard Bearer',
   resource: oncePerLongRest,
-  costs: [...bonusAction, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'The targets must be able to see you.',
@@ -754,7 +747,7 @@ export const LordlyResolve = Traits.defineTrait('feat/lordly-resolve', {
 export const MythalWardIntelligence = Abilities.defineAbility('feat/mythal-touched/mythal-ward/intelligence', {
   name: 'Mythal Ward',
   resource: proficiencyBonusPerLongRest,
-  costs: [...reaction, { cost: 1 }],
+  costs: [ActionEconomy.Reactions, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -768,7 +761,7 @@ export const MythalWardIntelligence = Abilities.defineAbility('feat/mythal-touch
 export const MythalWardWisdom = Abilities.defineAbility('feat/mythal-touched/mythal-ward/wisdom', {
   name: 'Mythal Ward',
   resource: proficiencyBonusPerLongRest,
-  costs: [...reaction, { cost: 1 }],
+  costs: [ActionEconomy.Reactions, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -782,7 +775,7 @@ export const MythalWardWisdom = Abilities.defineAbility('feat/mythal-touched/myt
 export const MythalWardCharisma = Abilities.defineAbility('feat/mythal-touched/mythal-ward/charisma', {
   name: 'Mythal Ward',
   resource: proficiencyBonusPerLongRest,
-  costs: [...reaction, { cost: 1 }],
+  costs: [ActionEconomy.Reactions, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -863,7 +856,7 @@ export const OrdersResilience = Traits.defineTrait('feat/orders-resilience', {
 export const EncourageAllyStrength = Abilities.defineAbility('feat/purple-dragon-commandant/encourage-ally/strength', {
   name: 'Encourage Ally',
   resource: proficiencyBonusPerLongRest,
-  costs: [...bonusAction, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You must be able to see the ally.',
@@ -888,7 +881,7 @@ export const EncourageAllyStrength = Abilities.defineAbility('feat/purple-dragon
 export const EncourageAllyDexterity = Abilities.defineAbility('feat/purple-dragon-commandant/encourage-ally/dexterity', {
   name: 'Encourage Ally',
   resource: proficiencyBonusPerLongRest,
-  costs: [...bonusAction, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You must be able to see the ally.',
@@ -950,7 +943,7 @@ export const PurpleDragonCommandant = Traits.defineTrait('feat/purple-dragon-com
 
 export const FueledSpellfire = Abilities.defineAbility('feat/spellfire-adept/fueled-spellfire', {
   name: 'Fueled Spellfire',
-  costs: [{ cost: 1, resource: HitPointDice.resource }],
+  costs: [HitPointDice.resource],
   actions: [
     Actions.action({
       description:
@@ -1011,7 +1004,7 @@ export const StreetJustice = Traits.defineTrait('feat/street-justice', {
 
 export const Retaliate = Abilities.defineAbility('feat/zhentarim-tactics/retaliate', {
   name: 'Retaliate',
-  costs: reaction,
+  costs: [ActionEconomy.Reactions],
   actions: [
     Actions.action({
       description: 'You make an Opportunity Attack against the attacker immediately after it hits you.',
@@ -1466,7 +1459,7 @@ export const BoonOfExquisiteRadiance = Traits.defineTrait('feat/boon-of-exquisit
 export const Shapechanger = Abilities.defineAbility('feat/boon-of-fluid-forms/shapechanger', {
   name: 'Shapechanger',
   resource: oncePerLongRest,
-  costs: [...action, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You take the form of a Beast, Humanoid, or Monstrosity with a Challenge Rating of 10 or lower.',
@@ -1489,7 +1482,7 @@ export const Shapechanger = Abilities.defineAbility('feat/boon-of-fluid-forms/sh
               Actions.action({
                 name: 'Return to True Form',
                 class: ActionClass.Action,
-                costs: action,
+                costs: [ActionEconomy.Actions],
                 effects: [Actions.expire()],
               }),
             ],
@@ -1592,7 +1585,7 @@ export const BoonOfPoisonMastery = Traits.defineTrait('feat/boon-of-poison-maste
 export const InspireDance = Abilities.defineAbility('feat/boon-of-revelry/inspire-dance', {
   name: 'Inspire Dance',
   resource: oncePerLongRest,
-  costs: [...action, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -1634,7 +1627,7 @@ export const BoonOfRevelry = Traits.defineTrait('feat/boon-of-revelry', {
 export const FleeFools = Abilities.defineAbility('feat/boon-of-terror/flee-fools', {
   name: 'Flee, Fools!',
   resource: oncePerRest,
-  costs: [...reaction, { cost: 1 }],
+  costs: [ActionEconomy.Reactions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
@@ -1697,7 +1690,7 @@ export const BoonOfTerror = Traits.defineTrait('feat/boon-of-terror', {
 
 export const DaylightPresence = Abilities.defineAbility('feat/boon-of-the-bright-sun/daylight-presence', {
   name: 'Daylight Presence',
-  costs: bonusAction,
+  costs: [ActionEconomy.BonusActions],
   actions: [
     Actions.action({
       class: ActionClass.Action,
@@ -1784,7 +1777,7 @@ export const BoonOfTheFuriousStorm = Traits.defineTrait('feat/boon-of-the-furiou
 export const SiphonLife = Abilities.defineAbility('feat/boon-of-the-soul-drinker/siphon-life', {
   name: 'Siphon Life',
   resource: oncePerRest,
-  costs: [...reaction, { cost: 1 }],
+  costs: [ActionEconomy.Reactions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You can use this when an enemy within 120 feet of you is reduced to 0 Hit Points.',

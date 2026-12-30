@@ -41,10 +41,7 @@ export const Fly = Abilities.defineAbility('khydral/fly', {
   actions: [
     Actions.action({
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.MajorActions },
-        { cost: StaminaCost.Medium, resource: Stamina },
-      ],
+      costs: [ActionEconomy.MajorActions, { cost: StaminaCost.Medium, resource: Stamina }],
       effects: [
         Actions.select({
           range: RangeBand.Touch,
@@ -78,10 +75,7 @@ export const TimeDilation = Abilities.defineAbility('khydral/time-dilation', {
     Actions.action({
       name: 'Time Dilation',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.MajorActions },
-        { cost: StaminaCost.High, resource: Stamina },
-      ],
+      costs: [ActionEconomy.MajorActions, { cost: StaminaCost.High, resource: Stamina }],
       effects: [
         Actions.select({
           range: RangeBand.Long,
@@ -125,10 +119,7 @@ export const Rewind = Abilities.defineAbility('khydral/rewind', {
     Actions.action({
       name: 'Rewind',
       class: ActionClass.Reaction,
-      costs: [
-        { cost: 1, resource: ActionEconomy.Reactions },
-        { cost: StaminaCost.High, resource: Stamina },
-      ],
+      costs: [ActionEconomy.Reactions, { cost: StaminaCost.High, resource: Stamina }],
       trigger: {
         event: TriggerEvent.HitByAttack,
         subject: { targets: [ActionRelation.Origin, ActionRelation.Ally, ActionRelation.Enemy], range: RangeBand.Long },

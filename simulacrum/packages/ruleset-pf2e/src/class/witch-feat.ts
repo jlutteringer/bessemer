@@ -67,7 +67,7 @@ export const CounterspellAction = Abilities.defineAbility('feat/counterspell/act
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const WitchsArmamentsEldritchNails = Traits.defineTrait('feat/witchs-armaments/eldritch-nails', {
@@ -133,7 +133,7 @@ export const ConcealSpellAction = Abilities.defineAbility('feat/conceal-spell/ac
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const FamiliarsLanguage = Traits.defineTrait('feat/familiars-language', {
@@ -173,7 +173,7 @@ export const SympatheticStrikeAction = Abilities.defineAbility('feat/sympathetic
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const CeremonialKnife = Traits.defineTrait('feat/ceremonial-knife', {

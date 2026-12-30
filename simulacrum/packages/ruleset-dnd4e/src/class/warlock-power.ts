@@ -35,7 +35,7 @@ export const DiabolicGrasp = Abilities.defineAbility('warlock/power/diabolic-gra
   ],
   actions: [Actions.action({ name: 'Diabolic Grasp', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const DreadfulWord = Abilities.defineAbility('warlock/power/dreadful-word', {
@@ -51,7 +51,7 @@ export const DreadfulWord = Abilities.defineAbility('warlock/power/dreadful-word
   ],
   actions: [Actions.action({ name: 'Dreadful Word', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const VampiricEmbrace = Abilities.defineAbility('warlock/power/vampiric-embrace', {
@@ -67,7 +67,7 @@ export const VampiricEmbrace = Abilities.defineAbility('warlock/power/vampiric-e
   ],
   actions: [Actions.action({ name: 'Vampiric Embrace', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const Witchfire = Abilities.defineAbility('warlock/power/witchfire', {
@@ -84,7 +84,7 @@ export const Witchfire = Abilities.defineAbility('warlock/power/witchfire', {
   ],
   actions: [Actions.action({ name: 'Witchfire', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const ArmorOfAgathys = Abilities.defineAbility('warlock/power/armor-of-agathys', {
@@ -101,7 +101,7 @@ export const ArmorOfAgathys = Abilities.defineAbility('warlock/power/armor-of-ag
   ],
   actions: [Actions.action({ name: 'Armor of Agathys', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const CurseOfTheDarkDream = Abilities.defineAbility('warlock/power/curse-of-the-dark-dream', {
@@ -118,7 +118,7 @@ export const CurseOfTheDarkDream = Abilities.defineAbility('warlock/power/curse-
   ],
   actions: [Actions.action({ name: 'Curse of the Dark Dream', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const DreadStar = Abilities.defineAbility('warlock/power/dread-star', {
@@ -135,7 +135,7 @@ export const DreadStar = Abilities.defineAbility('warlock/power/dread-star', {
   ],
   actions: [Actions.action({ name: 'Dread Star', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const FlamesOfPhlegethos = Abilities.defineAbility('warlock/power/flames-of-phlegethos', {
@@ -152,7 +152,7 @@ export const FlamesOfPhlegethos = Abilities.defineAbility('warlock/power/flames-
   ],
   actions: [Actions.action({ name: 'Flames of Phlegethos', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const BeguilingTongue = Abilities.defineAbility('warlock/power/beguiling-tongue', {
@@ -168,7 +168,7 @@ export const BeguilingTongue = Abilities.defineAbility('warlock/power/beguiling-
   ],
   actions: [Actions.action({ name: 'Beguiling Tongue', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const EtherealStride = Abilities.defineAbility('warlock/power/ethereal-stride', {
@@ -185,7 +185,7 @@ export const EtherealStride = Abilities.defineAbility('warlock/power/ethereal-st
   ],
   actions: [Actions.action({ name: 'Ethereal Stride', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MoveActions }, { cost: 1 }],
+  costs: [ActionEconomy.MoveActions, { cost: 1 }],
 })
 
 export const FiendishResilience = Abilities.defineAbility('warlock/power/fiendish-resilience', {
@@ -202,7 +202,7 @@ export const FiendishResilience = Abilities.defineAbility('warlock/power/fiendis
   ],
   actions: [Actions.action({ name: 'Fiendish Resilience', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const ShadowVeil = Abilities.defineAbility('warlock/power/shadow-veil', {
@@ -218,7 +218,7 @@ export const ShadowVeil = Abilities.defineAbility('warlock/power/shadow-veil', {
   ],
   actions: [Actions.action({ name: 'Shadow Veil', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const EldritchRain = Abilities.defineAbility('warlock/power/eldritch-rain', {
@@ -234,7 +234,7 @@ export const EldritchRain = Abilities.defineAbility('warlock/power/eldritch-rain
   ],
   actions: [Actions.action({ name: 'Eldritch Rain', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const FieryBolt = Abilities.defineAbility('warlock/power/fiery-bolt', {
@@ -250,7 +250,7 @@ export const FieryBolt = Abilities.defineAbility('warlock/power/fiery-bolt', {
   ],
   actions: [Actions.action({ name: 'Fiery Bolt', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const FrigidDarkness = Abilities.defineAbility('warlock/power/frigid-darkness', {
@@ -267,7 +267,7 @@ export const FrigidDarkness = Abilities.defineAbility('warlock/power/frigid-dark
   ],
   actions: [Actions.action({ name: 'Frigid Darkness', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const OtherwindStride = Abilities.defineAbility('warlock/power/otherwind-stride', {
@@ -284,7 +284,7 @@ export const OtherwindStride = Abilities.defineAbility('warlock/power/otherwind-
   ],
   actions: [Actions.action({ name: 'Otherwind Stride', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const AvernianEruption = Abilities.defineAbility('warlock/power/avernian-eruption', {
@@ -301,7 +301,7 @@ export const AvernianEruption = Abilities.defineAbility('warlock/power/avernian-
   ],
   actions: [Actions.action({ name: 'Avernian Eruption', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const CrownOfMadness = Abilities.defineAbility('warlock/power/crown-of-madness', {
@@ -318,7 +318,7 @@ export const CrownOfMadness = Abilities.defineAbility('warlock/power/crown-of-ma
   ],
   actions: [Actions.action({ name: 'Crown of Madness', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const CurseOfTheBloodyFangs = Abilities.defineAbility('warlock/power/curse-of-the-bloody-fangs', {
@@ -335,7 +335,7 @@ export const CurseOfTheBloodyFangs = Abilities.defineAbility('warlock/power/curs
   ],
   actions: [Actions.action({ name: 'Curse of the Bloody Fangs', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const HungerOfHadar = Abilities.defineAbility('warlock/power/hunger-of-hadar', {
@@ -352,7 +352,7 @@ export const HungerOfHadar = Abilities.defineAbility('warlock/power/hunger-of-ha
   ],
   actions: [Actions.action({ name: 'Hunger of Hadar', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const DarkOnesOwnLuck = Abilities.defineAbility('warlock/power/dark-ones-own-luck', {
@@ -385,7 +385,7 @@ export const FeySwitch = Abilities.defineAbility('warlock/power/fey-switch', {
   ],
   actions: [Actions.action({ name: 'Fey Switch', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MoveActions }, { cost: 1 }],
+  costs: [ActionEconomy.MoveActions, { cost: 1 }],
 })
 
 export const ShroudOfBlackSteel = Abilities.defineAbility('warlock/power/shroud-of-black-steel', {
@@ -402,7 +402,7 @@ export const ShroudOfBlackSteel = Abilities.defineAbility('warlock/power/shroud-
   ],
   actions: [Actions.action({ name: 'Shroud of Black Steel', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const SpiderClimb = Abilities.defineAbility('warlock/power/spider-climb', {
@@ -418,7 +418,7 @@ export const SpiderClimb = Abilities.defineAbility('warlock/power/spider-climb',
   ],
   actions: [Actions.action({ name: 'Spider Climb', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MoveActions }, { cost: 1 }],
+  costs: [ActionEconomy.MoveActions, { cost: 1 }],
 })
 
 export const HowlOfDoom = Abilities.defineAbility('warlock/power/howl-of-doom', {
@@ -435,7 +435,7 @@ export const HowlOfDoom = Abilities.defineAbility('warlock/power/howl-of-doom', 
   ],
   actions: [Actions.action({ name: 'Howl of Doom', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const InfernalMoonCurse = Abilities.defineAbility('warlock/power/infernal-moon-curse', {
@@ -452,7 +452,7 @@ export const InfernalMoonCurse = Abilities.defineAbility('warlock/power/infernal
   ],
   actions: [Actions.action({ name: 'Infernal Moon Curse', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const MireTheMind = Abilities.defineAbility('warlock/power/mire-the-mind', {
@@ -468,7 +468,7 @@ export const MireTheMind = Abilities.defineAbility('warlock/power/mire-the-mind'
   ],
   actions: [Actions.action({ name: 'Mire the Mind', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SignOfIllOmen = Abilities.defineAbility('warlock/power/sign-of-ill-omen', {
@@ -485,7 +485,7 @@ export const SignOfIllOmen = Abilities.defineAbility('warlock/power/sign-of-ill-
   ],
   actions: [Actions.action({ name: 'Sign of Ill Omen', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const CurseOfTheBlackFrost = Abilities.defineAbility('warlock/power/curse-of-the-black-frost', {
@@ -502,7 +502,7 @@ export const CurseOfTheBlackFrost = Abilities.defineAbility('warlock/power/curse
   ],
   actions: [Actions.action({ name: 'Curse of the Black Frost', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const IronSpikeOfDis = Abilities.defineAbility('warlock/power/iron-spike-of-dis', {
@@ -519,7 +519,7 @@ export const IronSpikeOfDis = Abilities.defineAbility('warlock/power/iron-spike-
   ],
   actions: [Actions.action({ name: 'Iron Spike of Dis', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SummonsOfKhirad = Abilities.defineAbility('warlock/power/summons-of-khirad', {
@@ -536,7 +536,7 @@ export const SummonsOfKhirad = Abilities.defineAbility('warlock/power/summons-of
   ],
   actions: [Actions.action({ name: 'Summons of Khirad', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const ThiefOfFiveFates = Abilities.defineAbility('warlock/power/thief-of-five-fates', {
@@ -553,7 +553,7 @@ export const ThiefOfFiveFates = Abilities.defineAbility('warlock/power/thief-of-
   ],
   actions: [Actions.action({ name: 'Thief of Five Fates', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const AmbassadorImp = Abilities.defineAbility('warlock/power/ambassador-imp', {
@@ -569,7 +569,7 @@ export const AmbassadorImp = Abilities.defineAbility('warlock/power/ambassador-i
   ],
   actions: [Actions.action({ name: 'Ambassador Imp', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const ShadowForm = Abilities.defineAbility('warlock/power/shadow-form', {
@@ -585,7 +585,7 @@ export const ShadowForm = Abilities.defineAbility('warlock/power/shadow-form', {
   ],
   actions: [Actions.action({ name: 'Shadow Form', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const ShieldingShades = Abilities.defineAbility('warlock/power/shielding-shades', {
@@ -601,7 +601,7 @@ export const ShieldingShades = Abilities.defineAbility('warlock/power/shielding-
   ],
   actions: [Actions.action({ name: 'Shielding Shades', class: ActionClass.Reaction })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
+  costs: [ActionEconomy.ImmediateActions, { cost: 1 }],
 })
 
 export const WarlocksLeap = Abilities.defineAbility('warlock/power/warlocks-leap', {
@@ -618,7 +618,7 @@ export const WarlocksLeap = Abilities.defineAbility('warlock/power/warlocks-leap
   ],
   actions: [Actions.action({ name: "Warlock's Leap", class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MoveActions }, { cost: 1 }],
+  costs: [ActionEconomy.MoveActions, { cost: 1 }],
 })
 
 export const AllWarlockPowers = [

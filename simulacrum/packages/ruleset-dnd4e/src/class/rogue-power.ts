@@ -35,7 +35,7 @@ export const DeftStrike = Abilities.defineAbility('rogue/power/deft-strike', {
     ),
   ],
   actions: [Actions.action({ name: 'Deft Strike', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const PiercingStrike = Abilities.defineAbility('rogue/power/piercing-strike', {
@@ -50,7 +50,7 @@ export const PiercingStrike = Abilities.defineAbility('rogue/power/piercing-stri
     ),
   ],
   actions: [Actions.action({ name: 'Piercing Strike', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const RiposteStrike = Abilities.defineAbility('rogue/power/riposte-strike', {
@@ -65,7 +65,7 @@ export const RiposteStrike = Abilities.defineAbility('rogue/power/riposte-strike
     ),
   ],
   actions: [Actions.action({ name: 'Riposte Strike', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const SlyFlourish = Abilities.defineAbility('rogue/power/sly-flourish', {
@@ -80,7 +80,7 @@ export const SlyFlourish = Abilities.defineAbility('rogue/power/sly-flourish', {
     ),
   ],
   actions: [Actions.action({ name: 'Sly Flourish', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const DazingStrike = Abilities.defineAbility('rogue/power/dazing-strike', {
@@ -96,7 +96,7 @@ export const DazingStrike = Abilities.defineAbility('rogue/power/dazing-strike',
   ],
   actions: [Actions.action({ name: 'Dazing Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const KingsCastle = Abilities.defineAbility('rogue/power/kings-castle', {
@@ -112,7 +112,7 @@ export const KingsCastle = Abilities.defineAbility('rogue/power/kings-castle', {
   ],
   actions: [Actions.action({ name: "King's Castle", class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const PositioningStrike = Abilities.defineAbility('rogue/power/positioning-strike', {
@@ -128,7 +128,7 @@ export const PositioningStrike = Abilities.defineAbility('rogue/power/positionin
   ],
   actions: [Actions.action({ name: 'Positioning Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const TorturousStrike = Abilities.defineAbility('rogue/power/torturous-strike', {
@@ -144,7 +144,7 @@ export const TorturousStrike = Abilities.defineAbility('rogue/power/torturous-st
   ],
   actions: [Actions.action({ name: 'Torturous Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const BlindingBarrage = Abilities.defineAbility('rogue/power/blinding-barrage', {
@@ -160,7 +160,7 @@ export const BlindingBarrage = Abilities.defineAbility('rogue/power/blinding-bar
   ],
   actions: [Actions.action({ name: 'Blinding Barrage', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const EasyTarget = Abilities.defineAbility('rogue/power/easy-target', {
@@ -176,7 +176,7 @@ export const EasyTarget = Abilities.defineAbility('rogue/power/easy-target', {
   ],
   actions: [Actions.action({ name: 'Easy Target', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const TrickStrike = Abilities.defineAbility('rogue/power/trick-strike', {
@@ -192,7 +192,7 @@ export const TrickStrike = Abilities.defineAbility('rogue/power/trick-strike', {
   ],
   actions: [Actions.action({ name: 'Trick Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const FleetingGhost = Abilities.defineAbility('rogue/power/fleeting-ghost', {
@@ -207,7 +207,7 @@ export const FleetingGhost = Abilities.defineAbility('rogue/power/fleeting-ghost
     ),
   ],
   actions: [Actions.action({ name: 'Fleeting Ghost', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.MoveActions }],
+  costs: [ActionEconomy.MoveActions],
 })
 
 export const GreatLeap = Abilities.defineAbility('rogue/power/great-leap', {
@@ -222,7 +222,7 @@ export const GreatLeap = Abilities.defineAbility('rogue/power/great-leap', {
     ),
   ],
   actions: [Actions.action({ name: 'Great Leap', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.MoveActions }],
+  costs: [ActionEconomy.MoveActions],
 })
 
 export const MasterOfDeceit = Abilities.defineAbility('rogue/power/master-of-deceit', {
@@ -254,7 +254,7 @@ export const QuickFingers = Abilities.defineAbility('rogue/power/quick-fingers',
   ],
   actions: [Actions.action({ name: 'Quick Fingers', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const Tumble = Abilities.defineAbility('rogue/power/tumble', {
@@ -270,7 +270,7 @@ export const Tumble = Abilities.defineAbility('rogue/power/tumble', {
   ],
   actions: [Actions.action({ name: 'Tumble', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MoveActions }, { cost: 1 }],
+  costs: [ActionEconomy.MoveActions, { cost: 1 }],
 })
 
 export const BaitAndSwitch = Abilities.defineAbility('rogue/power/bait-and-switch', {
@@ -286,7 +286,7 @@ export const BaitAndSwitch = Abilities.defineAbility('rogue/power/bait-and-switc
   ],
   actions: [Actions.action({ name: 'Bait and Switch', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SetupStrike = Abilities.defineAbility('rogue/power/setup-strike', {
@@ -302,7 +302,7 @@ export const SetupStrike = Abilities.defineAbility('rogue/power/setup-strike', {
   ],
   actions: [Actions.action({ name: 'Setup Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const ToppleOver = Abilities.defineAbility('rogue/power/topple-over', {
@@ -318,7 +318,7 @@ export const ToppleOver = Abilities.defineAbility('rogue/power/topple-over', {
   ],
   actions: [Actions.action({ name: 'Topple Over', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const TrickstersBlade = Abilities.defineAbility('rogue/power/tricksters-blade', {
@@ -334,7 +334,7 @@ export const TrickstersBlade = Abilities.defineAbility('rogue/power/tricksters-b
   ],
   actions: [Actions.action({ name: "Trickster's Blade", class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const CleverRiposte = Abilities.defineAbility('rogue/power/clever-riposte', {
@@ -350,7 +350,7 @@ export const CleverRiposte = Abilities.defineAbility('rogue/power/clever-riposte
   ],
   actions: [Actions.action({ name: 'Clever Riposte', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const DeepCut = Abilities.defineAbility('rogue/power/deep-cut', {
@@ -366,7 +366,7 @@ export const DeepCut = Abilities.defineAbility('rogue/power/deep-cut', {
   ],
   actions: [Actions.action({ name: 'Deep Cut', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const WalkingWounded = Abilities.defineAbility('rogue/power/walking-wounded', {
@@ -382,7 +382,7 @@ export const WalkingWounded = Abilities.defineAbility('rogue/power/walking-wound
   ],
   actions: [Actions.action({ name: 'Walking Wounded', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const Chameleon = Abilities.defineAbility('rogue/power/chameleon', {
@@ -397,7 +397,7 @@ export const Chameleon = Abilities.defineAbility('rogue/power/chameleon', {
     ),
   ],
   actions: [Actions.action({ name: 'Chameleon', class: ActionClass.Interrupt })],
-  costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }],
+  costs: [ActionEconomy.ImmediateActions],
 })
 
 export const IgnobleEscape = Abilities.defineAbility('rogue/power/ignoble-escape', {
@@ -413,7 +413,7 @@ export const IgnobleEscape = Abilities.defineAbility('rogue/power/ignoble-escape
   ],
   actions: [Actions.action({ name: 'Ignoble Escape', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MoveActions }, { cost: 1 }],
+  costs: [ActionEconomy.MoveActions, { cost: 1 }],
 })
 
 export const MobMentality = Abilities.defineAbility('rogue/power/mob-mentality', {
@@ -429,7 +429,7 @@ export const MobMentality = Abilities.defineAbility('rogue/power/mob-mentality',
   ],
   actions: [Actions.action({ name: 'Mob Mentality', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const NimbleClimb = Abilities.defineAbility('rogue/power/nimble-climb', {
@@ -444,7 +444,7 @@ export const NimbleClimb = Abilities.defineAbility('rogue/power/nimble-climb', {
     ),
   ],
   actions: [Actions.action({ name: 'Nimble Climb', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.MoveActions }],
+  costs: [ActionEconomy.MoveActions],
 })
 
 export const SlipperyMind = Abilities.defineAbility('rogue/power/slippery-mind', {
@@ -460,7 +460,7 @@ export const SlipperyMind = Abilities.defineAbility('rogue/power/slippery-mind',
   ],
   actions: [Actions.action({ name: 'Slippery Mind', class: ActionClass.Interrupt })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
+  costs: [ActionEconomy.ImmediateActions, { cost: 1 }],
 })
 
 export const CloudOfSteel = Abilities.defineAbility('rogue/power/cloud-of-steel', {
@@ -476,7 +476,7 @@ export const CloudOfSteel = Abilities.defineAbility('rogue/power/cloud-of-steel'
   ],
   actions: [Actions.action({ name: 'Cloud of Steel', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const ImperilingStrike = Abilities.defineAbility('rogue/power/imperiling-strike', {
@@ -492,7 +492,7 @@ export const ImperilingStrike = Abilities.defineAbility('rogue/power/imperiling-
   ],
   actions: [Actions.action({ name: 'Imperiling Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const RoguesLuck = Abilities.defineAbility('rogue/power/rogues-luck', {
@@ -508,7 +508,7 @@ export const RoguesLuck = Abilities.defineAbility('rogue/power/rogues-luck', {
   ],
   actions: [Actions.action({ name: "Rogue's Luck", class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SandInTheEyes = Abilities.defineAbility('rogue/power/sand-in-the-eyes', {
@@ -524,7 +524,7 @@ export const SandInTheEyes = Abilities.defineAbility('rogue/power/sand-in-the-ey
   ],
   actions: [Actions.action({ name: 'Sand in the Eyes', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const CrimsonEdge = Abilities.defineAbility('rogue/power/crimson-edge', {
@@ -540,7 +540,7 @@ export const CrimsonEdge = Abilities.defineAbility('rogue/power/crimson-edge', {
   ],
   actions: [Actions.action({ name: 'Crimson Edge', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const DeadlyPositioning = Abilities.defineAbility('rogue/power/deadly-positioning', {
@@ -556,7 +556,7 @@ export const DeadlyPositioning = Abilities.defineAbility('rogue/power/deadly-pos
   ],
   actions: [Actions.action({ name: 'Deadly Positioning', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const Knockout = Abilities.defineAbility('rogue/power/knockout', {
@@ -572,7 +572,7 @@ export const Knockout = Abilities.defineAbility('rogue/power/knockout', {
   ],
   actions: [Actions.action({ name: 'Knockout', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const CertainFreedom = Abilities.defineAbility('rogue/power/certain-freedom', {
@@ -588,7 +588,7 @@ export const CertainFreedom = Abilities.defineAbility('rogue/power/certain-freed
   ],
   actions: [Actions.action({ name: 'Certain Freedom', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MoveActions }, { cost: 1 }],
+  costs: [ActionEconomy.MoveActions, { cost: 1 }],
 })
 
 export const CloseQuarters = Abilities.defineAbility('rogue/power/close-quarters', {
@@ -604,7 +604,7 @@ export const CloseQuarters = Abilities.defineAbility('rogue/power/close-quarters
   ],
   actions: [Actions.action({ name: 'Close Quarters', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MoveActions }, { cost: 1 }],
+  costs: [ActionEconomy.MoveActions, { cost: 1 }],
 })
 
 export const DangerousTheft = Abilities.defineAbility('rogue/power/dangerous-theft', {
@@ -635,7 +635,7 @@ export const ShadowStride = Abilities.defineAbility('rogue/power/shadow-stride',
     ),
   ],
   actions: [Actions.action({ name: 'Shadow Stride', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.MoveActions }],
+  costs: [ActionEconomy.MoveActions],
 })
 
 export const AllRoguePowers = [

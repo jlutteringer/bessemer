@@ -58,7 +58,7 @@ export const EnergyAblationAction = Abilities.defineAbility('feat/energy-ablatio
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const NonlethalSpell = Traits.defineTrait('feat/nonlethal-spell', {
@@ -82,7 +82,7 @@ export const NonlethalSpellAction = Abilities.defineAbility('feat/nonlethal-spel
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const BespellStrikes = Traits.defineTrait('feat/bespell-strikes', {
@@ -130,7 +130,7 @@ export const CallWizardlyToolsAction = Abilities.defineAbility('feat/call-wizard
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const LinkedFocus = Traits.defineTrait('feat/linked-focus', {
@@ -163,7 +163,7 @@ export const SpellProtectionArrayAction = Abilities.defineAbility('feat/spell-pr
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const ConvincingIllusion = Traits.defineTrait('feat/convincing-illusion', {
@@ -188,7 +188,7 @@ export const ConvincingIllusionAction = Abilities.defineAbility('feat/convincing
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const ExplosiveArrival = Traits.defineTrait('feat/explosive-arrival', {
@@ -272,7 +272,7 @@ export const BondConservationAction = Abilities.defineAbility('feat/bond-conserv
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const FormRetention = Traits.defineTrait('feat/form-retention', {

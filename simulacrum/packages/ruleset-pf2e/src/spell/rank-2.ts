@@ -108,7 +108,7 @@ export const BloodVendetta = Abilities.defineAbility('spell/blood-vendetta', {
       effects: [Actions.select({ range: 30 })],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const Blur = Abilities.defineAbility('spell/blur', {

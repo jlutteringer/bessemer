@@ -66,8 +66,6 @@ const BardicInspirationDie = Expressions.descriptive(
   ])
 ) as Expression<number>
 
-const inspirationUse = { cost: 1, resource: Bard.BardicInspiration.resource }
-
 export const SelectPrimalLoreCantrip = CharacterOptions.selectAbilityOption('bard/select-primal-lore-cantrip', {
   name: 'Primal Lore Cantrip',
   filter: { tags: [Spells.Spell, [Spells.Cantrip], [Druid]] },
@@ -134,7 +132,7 @@ export const MoonsInspiration = Abilities.defineAbility('bard/moons-inspiration'
       name: 'Lunar Vitality',
       description: 'You can use this once per turn. The target is the creature you healed.',
       class: ActionClass.Free,
-      costs: [inspirationUse],
+      costs: [Bard.BardicInspiration.resource],
       requirement: 'You restore Hit Points to a creature with a spell.',
       effects: [
         Actions.select({
@@ -203,8 +201,6 @@ export const EventidesSplendor = Abilities.defineAbility('bard/eventides-splendo
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Knowledge Domain (Cleric)
-
-const channelDivinity = { cost: 1, resource: Cleric.ChannelDivinityPool }
 
 export const KnowledgeDomainSpells = Traits.defineTrait('cleric/knowledge-domain-spells', {
   name: 'Knowledge Domain Spells',
@@ -307,7 +303,7 @@ export const KnowledgeDomain = Traits.defineTrait('cleric/knowledge-domain', {
 export const MindMagic = Abilities.defineAbility('cleric/mind-magic', {
   name: 'Mind Magic',
   prerequisites: [Traits.traitPrerequisite(KnowledgeDomain)],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }, channelDivinity],
+  costs: [ActionEconomy.Actions, Cleric.ChannelDivinityPool],
   actions: [
     Actions.action({
       description:
@@ -325,7 +321,7 @@ export const DivineForeknowledge = Abilities.defineAbility('cleric/divine-forekn
     Actions.action({
       name: 'Glimpse the Future',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: BonusActions }, { cost: 1 }],
+      costs: [BonusActions, { cost: 1 }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Divine Foreknowledge', {
@@ -502,7 +498,7 @@ export const CrownOfSpellfire = Abilities.defineAbility('sorcerer/crown-of-spell
       description:
         "You can use this once per turn, and can expend more Hit Point Dice at once, up to your **Charisma modifier** (minimum of one die). Roll them and reduce the attack's damage by the total.",
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: HitPointDice.resource }],
+      costs: [HitPointDice.resource],
       trigger: { event: TriggerEvent.HitByAttack, requirement: 'Your Crown of Spellfire is active.' },
     }),
     Actions.action({
@@ -550,7 +546,7 @@ export const Bladesong = Abilities.defineAbility('wizard/bladesong', {
     size: AtLeastOneIntelligence,
     refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [{ cost: 1, resource: BonusActions }, { cost: 1 }],
+  costs: [BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -593,7 +589,7 @@ export const BladesingerExtraAttack = Abilities.defineAbility('wizard/extra-atta
 export const SongOfDefense = Abilities.defineAbility('wizard/song-of-defense', {
   name: 'Song of Defense',
   prerequisites: [Traits.traitPrerequisite(Bladesinger), Traits.traitPrerequisite(Wizard.Level10)],
-  costs: [{ cost: 1, resource: Reactions }],
+  costs: [Reactions],
   actions: [
     Actions.action({
       description: "Expend a spell slot to reduce the damage by **5 × the slot's level**.",
@@ -606,7 +602,7 @@ export const SongOfDefense = Abilities.defineAbility('wizard/song-of-defense', {
 export const SongOfVictory = Abilities.defineAbility('wizard/song-of-victory', {
   name: 'Song of Victory',
   prerequisites: [Traits.traitPrerequisite(Bladesinger), Traits.traitPrerequisite(Wizard.Level14)],
-  costs: [{ cost: 1, resource: BonusActions }],
+  costs: [BonusActions],
   actions: [
     Actions.action({
       class: ActionClass.Action,

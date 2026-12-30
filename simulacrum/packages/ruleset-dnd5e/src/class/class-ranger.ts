@@ -61,8 +61,6 @@ const {
   WisdomSave,
 } = PlayerCharacteristics
 
-const action = { cost: 1, resource: ActionEconomy.Actions }
-
 const wisdomUses = {
   size: NumericExpressions.max([1, WisdomModifier.variable]),
   refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
@@ -121,7 +119,7 @@ export const FavoredEnemy = Abilities.defineAbility('ranger/favored-enemy', {
       name: "Hunter's Mark",
       description: "You cast **Hunter's Mark** without expending a spell slot.",
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+      costs: [ActionEconomy.BonusActions, { cost: 1 }],
     }),
   ],
 })
@@ -363,7 +361,7 @@ export const Tireless = Abilities.defineAbility('ranger/tireless', {
     Actions.action({
       name: 'Gain Temporary Hit Points',
       class: ActionClass.Action,
-      costs: [action, { cost: 1 }],
+      costs: [ActionEconomy.Actions, { cost: 1 }],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.gainResource(
@@ -431,7 +429,7 @@ export const NaturesVeil = Abilities.defineAbility('ranger/natures-veil', {
   name: "Nature's Veil",
   prerequisites: [Traits.traitPrerequisite(Level14)],
   resource: wisdomUses,
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Action,
@@ -523,7 +521,7 @@ export const FoeSlayer = Traits.defineTrait('ranger/foe-slayer', {
               description:
                 "**Components:** V\n\nYou must be able to see the target. The extra damage is part of the attack's damage.\n\n**Higher-Level Slot:** Your Concentration can last longer: up to 8 hours with a level 3–4 slot, or 24 hours with level 5+.",
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+              costs: [ActionEconomy.BonusActions],
               effects: [
                 Actions.select({
                   range: 90,
@@ -542,7 +540,7 @@ export const FoeSlayer = Traits.defineTrait('ranger/foe-slayer', {
                         Actions.action({
                           name: 'Move the Mark',
                           class: ActionClass.Action,
-                          costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+                          costs: [ActionEconomy.BonusActions],
                           effects: [
                             Actions.descriptive(
                               'If the target has dropped to 0 Hit Points, you move the mark to a new creature you can see within range.'
@@ -637,7 +635,7 @@ export const BeastOfTheLand = Abilities.defineAbility('ranger/primal-companion/l
                 name: "Beast's Strike",
                 class: ActionClass.Action,
                 tags: [Melee],
-                costs: [action],
+                costs: [ActionEconomy.Actions],
                 effects: [
                   Actions.select({
                     from: ActionRole.Bearer,
@@ -717,7 +715,7 @@ export const BeastOfTheSea = Abilities.defineAbility('ranger/primal-companion/se
                 name: "Beast's Strike",
                 class: ActionClass.Action,
                 tags: [Melee],
-                costs: [action],
+                costs: [ActionEconomy.Actions],
                 effects: [
                   Actions.select({
                     from: ActionRole.Bearer,
@@ -793,7 +791,7 @@ export const BeastOfTheSky = Abilities.defineAbility('ranger/primal-companion/sk
                 name: "Beast's Strike",
                 class: ActionClass.Action,
                 tags: [Melee],
-                costs: [action],
+                costs: [ActionEconomy.Actions],
                 effects: [
                   Actions.select({
                     from: ActionRole.Bearer,
@@ -835,14 +833,14 @@ export const CommandBeast = Abilities.defineAbility('ranger/primal-companion', {
       name: 'Command the Beast',
       description: 'The beast takes an action in its stat block or some other action.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+      costs: [ActionEconomy.BonusActions],
     }),
     Actions.action({
       name: 'Restore the Beast',
       description:
         'You touch the beast, which must have died within the last hour, and expend a spell slot. It returns to life after 1 minute with all its Hit Points.',
       class: ActionClass.Action,
-      costs: [action],
+      costs: [ActionEconomy.Actions],
     }),
   ],
 })
@@ -978,7 +976,7 @@ export const BeguilingTwist = Abilities.defineAbility('ranger/beguiling-twist', 
       name: 'Redirect the Magic',
       description: 'The target must be a different creature from the one that succeeded, and one you can see.',
       class: ActionClass.Reaction,
-      costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+      costs: [ActionEconomy.Reactions],
       requirement:
         'You or a creature you can see within 120 feet of you succeeds on a saving throw to avoid or end the Charmed or Frightened condition.',
       effects: [
@@ -1047,7 +1045,7 @@ export const FeyReinforcements = Abilities.defineAbility('ranger/fey-reinforceme
       name: 'Summon Fey',
       description: 'You cast **Summon Fey** without expending a spell slot.',
       class: ActionClass.Action,
-      costs: [action, { cost: 1 }],
+      costs: [ActionEconomy.Actions, { cost: 1 }],
     }),
   ],
 })
@@ -1066,7 +1064,7 @@ export const MistyWanderer = Abilities.defineAbility('ranger/misty-wanderer', {
       name: 'Misty Step',
       description: 'You cast **Misty Step** without expending a spell slot.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+      costs: [ActionEconomy.BonusActions, { cost: 1 }],
     }),
   ],
 })
@@ -1213,7 +1211,7 @@ export const UmbralSight = Abilities.defineAbility('ranger/umbral-sight', {
 export const ShadowyDodge = Abilities.defineAbility('ranger/shadowy-dodge', {
   name: 'Shadowy Dodge',
   prerequisites: [Traits.traitPrerequisite(GloomStalker), Traits.traitPrerequisite(Level15)],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
   actions: [
     Actions.action({
       description: 'The attack roll has Disadvantage. Whether the attack hits or misses, you can then teleport to an unoccupied space you can see.',
@@ -1324,7 +1322,7 @@ export const SuperiorHuntersPrey = Abilities.defineAbility('ranger/superior-hunt
 export const SuperiorHuntersDefense = Abilities.defineAbility('ranger/superior-hunters-defense', {
   name: "Superior Hunter's Defense",
   prerequisites: [Traits.traitPrerequisite(Hunter), Traits.traitPrerequisite(Level15)],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,

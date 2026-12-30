@@ -161,8 +161,6 @@ export const ChannelDivinityPool = ResourcePools.defineResourcePool('cleric/chan
   ],
 })
 
-const channelDivinity = { cost: 1, resource: ChannelDivinityPool }
-
 export const ChannelDivinity = Traits.defineTrait('cleric/channel-divinity', {
   name: 'Channel Divinity',
   description:
@@ -203,7 +201,7 @@ const DivineSparkAmount = NumericExpressions.sum([
 export const DivineSpark = Abilities.defineAbility('cleric/divine-spark', {
   name: 'Divine Spark',
   prerequisites: [Traits.traitPrerequisite(Level2)],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }, channelDivinity],
+  costs: [ActionEconomy.Actions, ChannelDivinityPool],
   actions: [
     Actions.action({
       description: 'You point your Holy Symbol at another creature you can see.',
@@ -249,7 +247,7 @@ export const TurnUndead = Abilities.defineAbility('cleric/turn-undead', {
     Actions.action({
       description: turnUndeadText,
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }, channelDivinity],
+      costs: [ActionEconomy.Actions, ChannelDivinityPool],
       effects: [
         Actions.select({
           area: { type: AreaShape.Sphere, radius: 30 },
@@ -322,7 +320,7 @@ export const SearUndead = Traits.defineTrait('cleric/sear-undead', {
             Actions.action({
               description: `${turnUndeadText} Dealing the damage is optional. You roll it once for all targets, and it doesn't end the effect.`,
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.Actions }, channelDivinity],
+              costs: [ActionEconomy.Actions, ChannelDivinityPool],
               effects: [
                 Actions.select({
                   area: { type: AreaShape.Sphere, radius: 30 },
@@ -442,7 +440,7 @@ export const DivineIntervention = Abilities.defineAbility('cleric/divine-interve
   name: 'Divine Intervention',
   prerequisites: [Traits.traitPrerequisite(Level10)],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Call for Aid',
@@ -634,10 +632,7 @@ export const GreaterDivineIntervention = Traits.defineTrait('cleric/greater-divi
               description:
                 "You cast **Wish** as part of this action, without a spell slot or Material components. You then can't use Divine Intervention again until you finish **2d4 Long Rests**.",
               class: ActionClass.Action,
-              costs: [
-                { cost: 1, resource: ActionEconomy.Actions },
-                { cost: 1, resource: DivineIntervention.resource },
-              ],
+              costs: [ActionEconomy.Actions, DivineIntervention.resource],
             }),
           ]),
         })
@@ -697,7 +692,7 @@ export const DiscipleOfLife = Abilities.defineAbility('cleric/disciple-of-life',
 export const PreserveLife = Abilities.defineAbility('cleric/preserve-life', {
   name: 'Preserve Life',
   prerequisites: [Traits.traitPrerequisite(LifeDomain)],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }, channelDivinity],
+  costs: [ActionEconomy.Actions, ChannelDivinityPool],
   actions: [
     Actions.action({
       description:
@@ -758,7 +753,7 @@ export const WardingFlare = Abilities.defineAbility('cleric/warding-flare', {
   name: 'Warding Flare',
   universal: false,
   resource: { size: AtLeastOneWisdom, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }, { cost: 1 }],
+  costs: [ActionEconomy.Reactions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'Light flares before the attack hits or misses.',
@@ -811,10 +806,7 @@ export const ImprovedWardingFlare = Traits.defineTrait('cleric/improved-warding-
                   ),
                 ]),
               ],
-              costs: [
-                { cost: 1, resource: ActionEconomy.Reactions },
-                { cost: 1, resource: WardingFlare.resource },
-              ],
+              costs: [ActionEconomy.Reactions, WardingFlare.resource],
             }),
           ]),
         })
@@ -837,7 +829,7 @@ export const LightDomain = Traits.defineTrait('cleric/light-domain', {
 export const RadianceOfTheDawn = Abilities.defineAbility('cleric/radiance-of-the-dawn', {
   name: 'Radiance of the Dawn',
   prerequisites: [Traits.traitPrerequisite(LightDomain)],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }, channelDivinity],
+  costs: [ActionEconomy.Actions, ChannelDivinityPool],
   actions: [
     Actions.action({
       description:
@@ -868,7 +860,7 @@ export const CoronaOfLight = Abilities.defineAbility('cleric/corona-of-light', {
   name: 'Corona of Light',
   prerequisites: [Traits.traitPrerequisite(LightDomain), Traits.traitPrerequisite(Level17)],
   resource: { size: AtLeastOneWisdom, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You can end the effect early (no action required).',
@@ -919,7 +911,7 @@ export const TrickeryDomain = Traits.defineTrait('cleric/trickery-domain', {
 export const BlessingOfTheTrickster = Abilities.defineAbility('cleric/blessing-of-the-trickster', {
   name: 'Blessing of the Trickster',
   prerequisites: [Traits.traitPrerequisite(TrickeryDomain)],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
   actions: [
     Actions.action({
       description: 'The target must be willing. The blessing ends early if you use this feature again.',
@@ -943,7 +935,7 @@ export const BlessingOfTheTrickster = Abilities.defineAbility('cleric/blessing-o
 export const InvokeDuplicity = Abilities.defineAbility('cleric/invoke-duplicity', {
   name: 'Invoke Duplicity',
   prerequisites: [Traits.traitPrerequisite(TrickeryDomain)],
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, channelDivinity],
+  costs: [ActionEconomy.BonusActions, ChannelDivinityPool],
   actions: [
     Actions.action({
       name: 'Create Illusion',
@@ -968,7 +960,7 @@ export const InvokeDuplicity = Abilities.defineAbility('cleric/invoke-duplicity'
       name: 'Move Illusion',
       description: 'You move the illusion up to 30 feet to an unoccupied space you can see within 120 feet of you.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+      costs: [ActionEconomy.BonusActions],
     }),
   ],
 })
@@ -1030,14 +1022,14 @@ export const GuidedStrike = Abilities.defineAbility('cleric/guided-strike', {
     Actions.action({
       name: 'Guide Your Strike',
       class: ActionClass.Free,
-      costs: [channelDivinity],
+      costs: [ChannelDivinityPool],
       trigger: { event: TriggerEvent.FailsTest, tests: [AttackRoll] },
       effects: [Actions.modify(ModifyTarget.Roll, 10)],
     }),
     Actions.action({
       name: "Guide Another's Strike",
       class: ActionClass.Reaction,
-      costs: [{ cost: 1, resource: ActionEconomy.Reactions }, channelDivinity],
+      costs: [ActionEconomy.Reactions, ChannelDivinityPool],
       trigger: {
         event: TriggerEvent.FailsTest,
         subject: { targets: [ActionRelation.Ally, ActionRelation.Enemy], range: 30 },
@@ -1058,7 +1050,7 @@ export const WarPriest = Abilities.defineAbility('cleric/war-priest', {
       { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Action,
@@ -1076,12 +1068,12 @@ export const WarGodsBlessing = Abilities.defineAbility('cleric/war-gods-blessing
     Actions.action({
       name: 'Shield of Faith',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, channelDivinity],
+      costs: [ActionEconomy.BonusActions, ChannelDivinityPool],
     }),
     Actions.action({
       name: 'Spiritual Weapon',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, channelDivinity],
+      costs: [ActionEconomy.BonusActions, ChannelDivinityPool],
     }),
   ],
 })

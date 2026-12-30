@@ -16,7 +16,7 @@ export const MeleeBasicAttack = Abilities.defineAbility('common/melee-basic-atta
     ),
   ],
   actions: [Actions.action({ name: 'Melee Basic Attack', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const RangedBasicAttack = Abilities.defineAbility('common/ranged-basic-attack', {
@@ -29,7 +29,7 @@ export const RangedBasicAttack = Abilities.defineAbility('common/ranged-basic-at
     ),
   ],
   actions: [Actions.action({ name: 'Ranged Basic Attack', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const SecondWind = Abilities.defineAbility('common/second-wind', {
@@ -43,7 +43,7 @@ export const SecondWind = Abilities.defineAbility('common/second-wind', {
   ],
   actions: [Actions.action({ name: 'Second Wind', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 // Shared by every class with the Channel Divinity class feature (cleric, paladin)

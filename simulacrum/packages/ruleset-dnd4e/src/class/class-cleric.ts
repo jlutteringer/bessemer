@@ -32,7 +32,7 @@ export const DivineFortune = Abilities.defineAbility('cleric/feature/divine-fort
       '**Cleric Feature**\n\n**Encounter** ✦ Divine\n\n**Free Action** · Personal\n\n**Effect:** You gain a +1 bonus to your next attack roll or saving throw before the end of your next turn.'
     ),
   ],
-  actions: [Actions.action({ name: 'Channel Divinity: Divine Fortune', class: ActionClass.Free, costs: [{ cost: 1, resource: ChannelDivinity }] })],
+  actions: [Actions.action({ name: 'Channel Divinity: Divine Fortune', class: ActionClass.Free, costs: [ChannelDivinity] })],
 })
 
 export const TurnUndead = Abilities.defineAbility('cleric/feature/turn-undead', {
@@ -49,10 +49,7 @@ export const TurnUndead = Abilities.defineAbility('cleric/feature/turn-undead', 
     Actions.action({
       name: 'Channel Divinity: Turn Undead',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.StandardActions },
-        { cost: 1, resource: ChannelDivinity },
-      ],
+      costs: [ActionEconomy.StandardActions, ChannelDivinity],
     }),
   ],
 })
@@ -85,7 +82,7 @@ export const HealingWord = Abilities.defineAbility('cleric/feature/healing-word'
   ],
   actions: [Actions.action({ name: 'Healing Word', class: ActionClass.Action })],
   resource: { size: 2, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const RitualCasting = Traits.defineTrait('cleric/ritual-casting', {

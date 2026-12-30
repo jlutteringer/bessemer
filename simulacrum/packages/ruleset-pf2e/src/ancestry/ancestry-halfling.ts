@@ -266,7 +266,7 @@ export const StepLivelyAction = Abilities.defineAbility('ancestry/halfling/step-
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const DanceUnderfoot = Traits.defineTrait('ancestry/halfling/dance-underfoot', {

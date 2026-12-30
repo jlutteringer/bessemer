@@ -30,7 +30,7 @@ export const CombatAssessmentAction = Abilities.defineAbility('feat/combat-asses
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const CombatAssessment = Traits.defineTrait('feat/combat-assessment', {
@@ -76,7 +76,7 @@ export const ExactingStrikeAction = Abilities.defineAbility('feat/exacting-strik
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const ExactingStrike = Traits.defineTrait('feat/exacting-strike', {
@@ -99,7 +99,7 @@ export const PointBlankStanceAction = Abilities.defineAbility('feat/point-blank-
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const PointBlankStance = Traits.defineTrait('feat/point-blank-stance', {
@@ -122,7 +122,7 @@ export const ReactiveShieldAction = Abilities.defineAbility('feat/reactive-shiel
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const ReactiveShield = Traits.defineTrait('feat/reactive-shield', {
@@ -145,7 +145,7 @@ export const SnaggingStrikeAction = Abilities.defineAbility('feat/snagging-strik
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const SnaggingStrike = Traits.defineTrait('feat/snagging-strike', {
@@ -236,7 +236,7 @@ export const AssistingShotAction = Abilities.defineAbility('feat/assisting-shot/
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const AssistingShot = Traits.defineTrait('feat/assisting-shot', {
@@ -259,7 +259,7 @@ export const BladeBrakeAction = Abilities.defineAbility('feat/blade-brake/action
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const BladeBrake = Traits.defineTrait('feat/blade-brake', {
@@ -282,7 +282,7 @@ export const BrutishShoveAction = Abilities.defineAbility('feat/brutish-shove/ac
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const BrutishShove = Traits.defineTrait('feat/brutish-shove', {
@@ -305,7 +305,7 @@ export const CombatGrabAction = Abilities.defineAbility('feat/combat-grab/action
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const CombatGrab = Traits.defineTrait('feat/combat-grab', {
@@ -328,7 +328,7 @@ export const DuelingParryAction = Abilities.defineAbility('feat/dueling-parry/ac
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const DuelingParry = Traits.defineTrait('feat/dueling-parry', {
@@ -374,7 +374,7 @@ export const LightningSwapAction = Abilities.defineAbility('feat/lightning-swap/
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const LightningSwap = Traits.defineTrait('feat/lightning-swap', {
@@ -397,7 +397,7 @@ export const LungeAction = Abilities.defineAbility('feat/lunge/action', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Lunge = Traits.defineTrait('feat/lunge', {
@@ -443,7 +443,7 @@ export const SleekRepositionAction = Abilities.defineAbility('feat/sleek-reposit
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const SleekReposition = Traits.defineTrait('feat/sleek-reposition', {
@@ -514,7 +514,7 @@ export const DualHandedAssaultAction = Abilities.defineAbility('feat/dual-handed
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const DualHandedAssault = Traits.defineTrait('feat/dual-handed-assault', {
@@ -569,7 +569,7 @@ export const QuickReversalAction = Abilities.defineAbility('feat/quick-reversal/
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const QuickReversal = Traits.defineTrait('feat/quick-reversal', {
@@ -648,7 +648,7 @@ export const TwinParryAction = Abilities.defineAbility('feat/twin-parry/action',
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const TwinParry = Traits.defineTrait('feat/twin-parry', {
@@ -679,7 +679,7 @@ export const AdvantageousAssaultAction = Abilities.defineAbility('feat/advantage
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const AdvantageousAssault = Traits.defineTrait('feat/advantageous-assault', {
@@ -702,7 +702,7 @@ export const DazingBlowAction = Abilities.defineAbility('feat/dazing-blow/action
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const DazingBlow = Traits.defineTrait('feat/dazing-blow', {
@@ -726,7 +726,7 @@ export const DisarmingStanceAction = Abilities.defineAbility('feat/disarming-sta
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const DisarmingStance = Traits.defineTrait('feat/disarming-stance', {
@@ -759,7 +759,7 @@ export const GuardiansDeflectionAction = Abilities.defineAbility('feat/guardians
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const GuardiansDeflection = Traits.defineTrait('feat/guardians-deflection', {
@@ -813,7 +813,7 @@ export const RicochetStanceAction = Abilities.defineAbility('feat/ricochet-stanc
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const RicochetStance = Traits.defineTrait('feat/ricochet-stance', {
@@ -836,7 +836,7 @@ export const ShatterDefensesAction = Abilities.defineAbility('feat/shatter-defen
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const ShatterDefenses = Traits.defineTrait('feat/shatter-defenses', {
@@ -894,7 +894,7 @@ export const DuelingRiposteAction = Abilities.defineAbility('feat/dueling-ripost
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const DuelingRiposte = Traits.defineTrait('feat/dueling-riposte', {
@@ -964,7 +964,7 @@ export const MobileShotStanceAction = Abilities.defineAbility('feat/mobile-shot-
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const MobileShotStance = Traits.defineTrait('feat/mobile-shot-stance', {
@@ -1058,7 +1058,7 @@ export const CertainStrikeAction = Abilities.defineAbility('feat/certain-strike/
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const CertainStrike = Traits.defineTrait('feat/certain-strike', {
@@ -1090,7 +1090,7 @@ export const CutFromTheAirAction = Abilities.defineAbility('feat/cut-from-the-ai
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const CutFromTheAir = Traits.defineTrait('feat/cut-from-the-air', {
@@ -1137,7 +1137,7 @@ export const DisarmingTwistAction = Abilities.defineAbility('feat/disarming-twis
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const DisarmingTwist = Traits.defineTrait('feat/disarming-twist', {
@@ -1161,7 +1161,7 @@ export const DisruptiveStanceAction = Abilities.defineAbility('feat/disruptive-s
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const DisruptiveStance = Traits.defineTrait('feat/disruptive-stance', {
@@ -1215,7 +1215,7 @@ export const MirrorShieldAction = Abilities.defineAbility('feat/mirror-shield/ac
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const MirrorShield = Traits.defineTrait('feat/mirror-shield', {
@@ -1255,7 +1255,7 @@ export const TwinRiposteAction = Abilities.defineAbility('feat/twin-riposte/acti
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const TwinRiposte = Traits.defineTrait('feat/twin-riposte', {

@@ -81,10 +81,7 @@ export const LivingBomb = Abilities.defineAbility('technology/living-bomb', {
   actions: [
     Actions.action({
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.MajorActions },
-        { cost: StaminaCost.Medium, resource: Stamina },
-      ],
+      costs: [ActionEconomy.MajorActions, { cost: StaminaCost.Medium, resource: Stamina }],
       potency: IntelligencePotency,
       effects: [
         Actions.select({
@@ -111,10 +108,7 @@ export const AcidSplash = Abilities.defineAbility('technology/acid-splash', {
   actions: [
     Actions.action({
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.MajorActions },
-        { cost: StaminaCost.Medium, resource: Stamina },
-      ],
+      costs: [ActionEconomy.MajorActions, { cost: StaminaCost.Medium, resource: Stamina }],
       potency: IntelligencePotency,
       effects: [
         Actions.select({
@@ -144,10 +138,7 @@ export const Cauterize = Abilities.defineAbility('technology/cauterize', {
   actions: [
     Actions.action({
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.MinorActions },
-        { cost: StaminaCost.Medium, resource: Stamina },
-      ],
+      costs: [ActionEconomy.MinorActions, { cost: StaminaCost.Medium, resource: Stamina }],
       effects: [
         Actions.select({
           range: RangeBand.Touch,
@@ -169,10 +160,7 @@ export const Combustion = Abilities.defineAbility('technology/combustion', {
   actions: [
     Actions.action({
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.MinorActions },
-        { cost: StaminaCost.Medium, resource: Stamina },
-      ],
+      costs: [ActionEconomy.MinorActions, { cost: StaminaCost.Medium, resource: Stamina }],
       effects: [
         Actions.select({
           range: RangeBand.Medium,
@@ -191,10 +179,7 @@ export const GoutOfFlame = Abilities.defineAbility('technology/gout-of-flame', {
   actions: [
     Actions.action({
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.MajorActions },
-        { cost: StaminaCost.Medium, resource: Stamina },
-      ],
+      costs: [ActionEconomy.MajorActions, { cost: StaminaCost.Medium, resource: Stamina }],
       potency: IntelligencePotency,
       effects: [
         Actions.select({
@@ -222,10 +207,7 @@ export const Overload = Abilities.defineAbility('technology/overload', {
   actions: [
     Actions.action({
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.MajorActions },
-        { cost: StaminaCost.Medium, resource: Stamina },
-      ],
+      costs: [ActionEconomy.MajorActions, { cost: StaminaCost.Medium, resource: Stamina }],
       potency: IntelligencePotency,
       effects: [
         Actions.select({
@@ -243,10 +225,7 @@ export const Overload = Abilities.defineAbility('technology/overload', {
     Actions.action({
       name: 'Mechanical Overload',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.MajorActions },
-        { cost: StaminaCost.Medium, resource: Stamina },
-      ],
+      costs: [ActionEconomy.MajorActions, { cost: StaminaCost.Medium, resource: Stamina }],
       potency: IntelligencePotency,
       effects: [
         Actions.select({
@@ -274,10 +253,7 @@ export const ChainLightning = Abilities.defineAbility('technology/chain-lightnin
   actions: [
     Actions.action({
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.MajorActions },
-        { cost: StaminaCost.VeryHigh, resource: Stamina },
-      ],
+      costs: [ActionEconomy.MajorActions, { cost: StaminaCost.VeryHigh, resource: Stamina }],
       potency: IntelligencePotency,
       effects: [
         Actions.select({
@@ -321,10 +297,7 @@ export const Incinerate = Abilities.defineAbility('technology/incinerate', {
   actions: [
     Actions.action({
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.MajorActions },
-        { cost: StaminaCost.Medium, resource: Stamina },
-      ],
+      costs: [ActionEconomy.MajorActions, { cost: StaminaCost.Medium, resource: Stamina }],
       potency: IntelligencePotency,
       effects: [
         Actions.select({
@@ -382,10 +355,7 @@ export const ScorchingRay = Abilities.defineAbility('technology/scorching-ray', 
   actions: [
     Actions.action({
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.MajorActions },
-        { cost: StaminaCost.High, resource: Stamina },
-      ],
+      costs: [ActionEconomy.MajorActions, { cost: StaminaCost.High, resource: Stamina }],
       potency: IntelligencePotency,
       effects: [
         Actions.select({
@@ -408,10 +378,7 @@ export const LightningRail = Abilities.defineAbility('technology/lightning-rail'
   actions: [
     Actions.action({
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.MajorActions },
-        { cost: StaminaCost.High, resource: Stamina },
-      ],
+      costs: [ActionEconomy.MajorActions, { cost: StaminaCost.High, resource: Stamina }],
       potency: IntelligencePotency,
       effects: [
         Actions.select({

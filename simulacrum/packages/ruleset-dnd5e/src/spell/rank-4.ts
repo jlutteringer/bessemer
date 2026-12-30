@@ -75,7 +75,7 @@ export const ArcaneEye = Abilities.defineAbility('spell/arcane-eye', {
       name: 'Arcane Eye',
       description: '**Components:** V, S, M (a bit of bat fur)',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.conjure({
           range: 30,
@@ -93,7 +93,7 @@ export const ArcaneEye = Abilities.defineAbility('spell/arcane-eye', {
               Actions.action({
                 name: 'Move the Eye',
                 class: ActionClass.Action,
-                costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+                costs: [ActionEconomy.BonusActions],
                 effects: [Actions.on(ActionRole.Bearer, [Actions.move(MovementType.Move, 30)])],
               }),
             ],
@@ -113,7 +113,7 @@ export const AuraOfLife = Abilities.defineAbility('spell/aura-of-life', {
       name: 'Aura of Life',
       description: '**Components:** V\n\nThe aura is a 30-foot Emanation.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.condition('Aura of Life', {
           duration: [Duration.Concentration, ActionDurations.minutes(10)],
@@ -145,7 +145,7 @@ export const AuraOfPurity = Abilities.defineAbility('spell/aura-of-purity', {
       name: 'Aura of Purity',
       description: '**Components:** V\n\nThe aura is a 30-foot Emanation.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.condition('Aura of Purity', {
           duration: [Duration.Concentration, ActionDurations.minutes(10)],
@@ -171,7 +171,7 @@ export const Banishment = Abilities.defineAbility('spell/banishment', {
       description:
         '**Components:** V, S, M (a pentacle)\n\nYou must be able to see the target.\n\n**Higher-Level Slot:** One additional target per slot level above 4.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.select({
           range: 30,
@@ -212,7 +212,7 @@ export const Blight = Abilities.defineAbility('spell/blight', {
       description:
         "**Components:** V, S · **Duration:** Instantaneous\n\nYou must be able to see the target. A Plant creature automatically fails the save.\n\nYou can instead target a nonmagical plant that isn't a creature, such as a tree or shrub. It withers and dies without a save.\n\n**Higher-Level Slot:** +1d8 damage per slot level above 4.",
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.select({
           range: 30,
@@ -243,7 +243,7 @@ export const CharmMonster = Abilities.defineAbility('spell/charm-monster', {
       description:
         '**Components:** V, S\n\nYou must be able to see the target, which has Advantage on the save if you or your allies are fighting it.\n\n**Higher-Level Slot:** One additional target per slot level above 4.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.select({
           range: 30,
@@ -278,7 +278,7 @@ export const Compulsion = Abilities.defineAbility('spell/compulsion', {
       name: 'Compulsion',
       description: '**Components:** V, S\n\nYou must be able to see the targets.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.select({
           range: 30,
@@ -300,7 +300,7 @@ export const Compulsion = Abilities.defineAbility('spell/compulsion', {
             Actions.action({
               name: 'Compel',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+              costs: [ActionEconomy.BonusActions],
               effects: [
                 Actions.descriptive(
                   'You designate a direction horizontal to you. On its next turn, each target Charmed by the spell must use as much of its movement as possible to move that way, taking the safest route. After moving in this way, it repeats the save, ending the spell on itself on a success.'
@@ -324,7 +324,7 @@ export const Confusion = Abilities.defineAbility('spell/confusion', {
       description:
         "**Components:** V, S, M (three nut shells) · **Duration:** Concentration, up to 1 minute\n\nThe 1d10 roll determines what a confused target does on its turn:\n\n- **1:** It takes no action and uses all its movement to move in a random direction (1d4: north, east, south, or west).\n- **2–6:** It doesn't move or take actions.\n- **7–8:** It doesn't move, and it takes the Attack action to make one melee attack against a random creature within reach. If there is none, it takes no action.\n- **9–10:** It chooses its behavior.\n\n**Higher-Level Slot:** +5 feet to the radius per slot level above 4.",
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.select({
           range: 90,
@@ -373,7 +373,7 @@ export const ConjureMinorElementals = Abilities.defineAbility('spell/conjure-min
       description:
         '**Components:** V, S\n\nElemental spirits flit around you in a 15-foot Emanation. You choose the damage type when you make each attack.\n\n**Higher-Level Slot:** +2d8 damage per slot level above 4.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.condition('Conjure Minor Elementals', {
           duration: [Duration.Concentration, ActionDurations.minutes(10)],
@@ -408,7 +408,7 @@ export const ConjureWoodlandBeings = Abilities.defineAbility('spell/conjure-wood
       description:
         '**Components:** V, S\n\nNature spirits flit around you in a 10-foot Emanation. You can also force the save when the Emanation enters the space of a creature you can see, or when such a creature enters the Emanation. A creature makes the save only once per turn.\n\n**Higher-Level Slot:** +1d8 damage per slot level above 5.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.condition('Conjure Woodland Beings', {
           duration: [Duration.Concentration, ActionDurations.minutes(10)],
@@ -436,7 +436,7 @@ export const ConjureWoodlandBeings = Abilities.defineAbility('spell/conjure-wood
             Actions.action({
               name: 'Disengage',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+              costs: [ActionEconomy.BonusActions],
               effects: [Actions.descriptive('You take the Disengage action.')],
             }),
           ],
@@ -456,7 +456,7 @@ export const ControlWater = Abilities.defineAbility('spell/control-water', {
       description:
         '**Range:** 300 feet · **Components:** V, S, M (a mixture of water and dust)\n\nYou control the water in a Cube up to 100 feet on a side. An effect lasts until you choose a different one or the spell ends.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.choose([
           {
@@ -519,7 +519,7 @@ export const ControlWater = Abilities.defineAbility('spell/control-water', {
             Actions.action({
               name: 'Change the Water',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+              costs: [ActionEconomy.Actions],
               effects: [Actions.descriptive('On a later turn, you repeat the same effect or choose a different one.')],
             }),
           ],
@@ -538,7 +538,7 @@ export const DeathWard = Abilities.defineAbility('spell/death-ward', {
       name: 'Death Ward',
       description: '**Range:** Touch · **Components:** V, S',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -570,7 +570,7 @@ export const DimensionDoor = Abilities.defineAbility('spell/dimension-door', {
       description:
         '**Range:** 500 feet · **Components:** V · **Duration:** Instantaneous\n\nYou arrive exactly at a spot you can see, visualize, or describe by distance and direction. A passenger must be willing and within 5 feet of you when you teleport.\n\nIf you or your passenger would arrive in a space occupied by a creature or completely filled by objects, you and any passenger each take 4d6 Force damage, and the teleportation fails.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.move(MovementType.Teleport, 500),
         Actions.choose(
@@ -601,7 +601,7 @@ export const DivinationSpell = Abilities.defineAbility('spell/divination', {
       description:
         "**Range:** Self · **Components:** V, S, M (incense worth 25+ GP, which the spell consumes) · **Duration:** Instantaneous\n\nAsk a god or a god's servants one question about a specific goal, event, or activity to occur within 7 days. The DM gives a truthful reply, perhaps a short phrase or cryptic rhyme. It doesn't account for circumstances that might change the answer, such as other spells being cast.\n\nEach casting after the first before you finish a Long Rest has a cumulative 25 percent chance of getting no answer.",
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [],
     }),
   ],
@@ -620,7 +620,7 @@ export const DominateBeast = Abilities.defineAbility('spell/dominate-beast', {
       description:
         '**Components:** V, S · **Duration:** Concentration, up to 1 minute\n\nYou must be able to see the target, which has Advantage on the first save if you or your allies are fighting it.\n\n**Higher-Level Slot:** Your Concentration can last up to 10 minutes with a level 5 slot, 1 hour with a level 6 slot, or 8 hours with a level 7+ slot.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.select({
           range: 60,
@@ -669,7 +669,7 @@ const tentacleSave = Actions.test({
           Actions.action({
             name: 'Break Free',
             class: ActionClass.Action,
-            costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+            costs: [ActionEconomy.Actions],
             effects: [Actions.descriptive('A successful Strength (Athletics) check against your spell save DC ends the condition.')],
           }),
         ],
@@ -688,7 +688,7 @@ export const EvardsBlackTentacles = Abilities.defineAbility('spell/evards-black-
       description:
         '**Components:** V, S, M (a tentacle)\n\nThe tentacles fill a 20-foot square on ground that you can see, which is Difficult Terrain. The ongoing save is made by a creature that enters the area or ends its turn there, and only once per turn.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.zone({
           name: 'the tentacles',
@@ -730,7 +730,7 @@ export const FireShield = Abilities.defineAbility('spell/fire-shield', {
       description:
         '**Components:** V, S, M (a bit of phosphorus or a firefly)\n\nFlames wreathe your body, shedding Bright Light in a 10-foot radius and Dim Light for another 10 feet.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.choose([
           {
@@ -782,7 +782,7 @@ export const FountOfMoonlight = Abilities.defineAbility('spell/fount-of-moonligh
       name: 'Fount of Moonlight',
       description: '**Components:** V, S\n\nYour body sheds Bright Light in a 20-foot radius and Dim Light for another 20 feet.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.condition('Fount of Moonlight', {
           duration: [Duration.Concentration, ActionDurations.minutes(10)],
@@ -798,7 +798,7 @@ export const FountOfMoonlight = Abilities.defineAbility('spell/fount-of-moonligh
             Actions.action({
               name: 'Blinding Light',
               class: ActionClass.Reaction,
-              costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+              costs: [ActionEconomy.Reactions],
               trigger: {
                 event: TriggerEvent.TakesDamage,
                 requirement: 'The damage is from a creature you can see within 60 feet of yourself.',
@@ -831,7 +831,7 @@ export const FreedomOfMovement = Abilities.defineAbility('spell/freedom-of-movem
       description:
         '**Range:** Touch · **Components:** V, S, M (a leather strap)\n\nThe target must be willing.\n\n**Higher-Level Slot:** One additional target per slot level above 4.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -866,7 +866,7 @@ export const GiantInsect = Abilities.defineAbility('spell/giant-insect', {
       description:
         "**Components:** V, S\n\nChoose a centipede, spider, or wasp when you cast the spell. The creature is an ally to you and your allies. It shares your Initiative count, takes its turn right after yours, and obeys your verbal commands (no action required). Without any, it takes the Dodge action and moves only to avoid danger. It disappears when it drops to 0 Hit Points or the spell ends.\n\n**Higher-Level Slot:** The insect's AC and the Piercing damage of Poison Jab and Bludgeoning damage of Web Bolt increase by 1, and its Hit Points by 10, per slot level above 4. It makes three attacks from level 6 and four from level 8.",
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.conjure({
           range: 60,
@@ -896,7 +896,7 @@ export const GiantInsect = Abilities.defineAbility('spell/giant-insect', {
               Actions.action({
                 name: 'Poison Jab',
                 class: ActionClass.Action,
-                costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+                costs: [ActionEconomy.Actions],
                 tags: [Melee],
                 effects: [
                   Actions.select({
@@ -920,7 +920,7 @@ export const GiantInsect = Abilities.defineAbility('spell/giant-insect', {
               Actions.action({
                 name: 'Web Bolt (Spider only)',
                 class: ActionClass.Action,
-                costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+                costs: [ActionEconomy.Actions],
                 tags: [Ranged],
                 effects: [
                   Actions.select({
@@ -944,7 +944,7 @@ export const GiantInsect = Abilities.defineAbility('spell/giant-insect', {
               Actions.action({
                 name: 'Venomous Spew (Centipede only)',
                 class: ActionClass.Action,
-                costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+                costs: [ActionEconomy.BonusActions],
                 effects: [
                   Actions.select({
                     from: ActionRole.Bearer,
@@ -984,7 +984,7 @@ export const GraspingVine = Abilities.defineAbility('spell/grasping-vine', {
       description:
         '**Components:** V, S\n\nThe vine sprouts from a surface in a space that you can see. It can grapple only one creature at a time, and you can make it release a creature (no action required).\n\n**Higher-Level Slot:** The vine can grapple one more creature at a time per slot level above 4.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+      costs: [ActionEconomy.BonusActions],
       effects: [
         Actions.conjure({
           range: 60,
@@ -995,7 +995,7 @@ export const GraspingVine = Abilities.defineAbility('spell/grasping-vine', {
               Actions.action({
                 name: 'Lash',
                 class: ActionClass.Action,
-                costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+                costs: [ActionEconomy.BonusActions],
                 tags: [Melee],
                 effects: [
                   Actions.select({
@@ -1042,7 +1042,7 @@ export const GreaterInvisibility = Abilities.defineAbility('spell/greater-invisi
       name: 'Greater Invisibility',
       description: '**Range:** Touch · **Components:** V, S',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -1064,7 +1064,7 @@ export const GuardianOfFaith = Abilities.defineAbility('spell/guardian-of-faith'
       description:
         '**Components:** V\n\nThe guardian appears in a space you can see, in a form that suits your deity or pantheon. An enemy also makes the save when it moves to a space within 10 feet of the guardian for the first time on a turn.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.conjure({
           range: 30,
@@ -1137,7 +1137,7 @@ export const IceStorm = Abilities.defineAbility('spell/ice-storm', {
       description:
         '**Components:** V, S, M (a mitten) · **Duration:** Instantaneous\n\nThe Cylinder has a 20-foot radius and is 40 feet high. The ground in it is Difficult Terrain until the end of your next turn.\n\n**Higher-Level Slot:** +1d10 Bludgeoning damage per slot level above 4.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.select({
           range: 300,
@@ -1169,7 +1169,7 @@ export const LeomundsSecretChest = Abilities.defineAbility('spell/leomunds-secre
       description:
         '**Range:** Touch · **Components:** V, S, M (a chest, 3 feet by 2 feet by 2 feet, constructed from rare materials worth 5,000+ GP, and a Tiny replica of the chest made from the same materials worth 50+ GP) · **Duration:** Until dispelled\n\nTouch the chest and its replica to hide the chest and its contents on the Ethereal Plane. It can hold up to 12 cubic feet of nonliving material.\n\nAfter 60 days, there is a cumulative 5 percent chance at the end of each day that the spell ends. It also ends if you cast it again or the replica is destroyed. If the chest is on the Ethereal Plane at that point, it stays there for you or someone else to find.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.condition("Leomund's Secret Chest", {
           duration: ActionDurations.unlimited(),
@@ -1177,7 +1177,7 @@ export const LeomundsSecretChest = Abilities.defineAbility('spell/leomunds-secre
             Actions.action({
               name: 'Recall the Chest',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+              costs: [ActionEconomy.Actions],
               effects: [
                 Actions.descriptive(
                   'While the chest is on the Ethereal Plane, you touch the replica. The chest appears in an unoccupied space on the ground within 5 feet of you.'
@@ -1187,7 +1187,7 @@ export const LeomundsSecretChest = Abilities.defineAbility('spell/leomunds-secre
             Actions.action({
               name: 'Send the Chest Back',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+              costs: [ActionEconomy.Actions],
               effects: [Actions.descriptive('You touch the chest and the replica to return the chest to the Ethereal Plane.')],
             }),
           ],
@@ -1207,7 +1207,7 @@ export const LocateCreature = Abilities.defineAbility('spell/locate-creature', {
       description:
         "**Components:** V, S, M (fur from a bloodhound)\n\nDescribe or name a creature familiar to you. It can be a specific creature you know or the nearest one of a kind you have seen up close (within 30 feet) at least once.\n\nThe spell doesn't locate a creature that is in a different form, such as under a Flesh to Stone or Polymorph spell, or one with any thickness of lead blocking a direct path between you.",
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.condition('Locate Creature', {
           duration: [Duration.Concentration, ActionDurations.hours(1)],
@@ -1232,7 +1232,7 @@ export const MordenkainensFaithfulHound = Abilities.defineAbility('spell/mordenk
       description:
         '**Components:** V, S, M (a silver whistle)\n\nThe hound appears in a space you can see. The spell ends early if you and the hound are more than 300 feet apart.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.conjure({
           range: 30,
@@ -1269,7 +1269,7 @@ export const MordenkainensFaithfulHound = Abilities.defineAbility('spell/mordenk
               Actions.action({
                 name: 'Move the Hound',
                 class: ActionClass.Action,
-                costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+                costs: [ActionEconomy.Actions],
                 effects: [Actions.on(ActionRole.Bearer, [Actions.move(MovementType.Move, 30)])],
               }),
             ],
@@ -1314,7 +1314,7 @@ export const OtilukesResilientSphere = Abilities.defineAbility('spell/otilukes-r
       description:
         '**Components:** V, S, M (a glass sphere)\n\nThe target must be Large or smaller. Only an unwilling creature makes the save; anything else is enclosed automatically.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.select({
           range: 30,
@@ -1343,7 +1343,7 @@ export const OtilukesResilientSphere = Abilities.defineAbility('spell/otilukes-r
                       Actions.action({
                         name: 'Roll the Sphere',
                         class: ActionClass.Action,
-                        costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+                        costs: [ActionEconomy.Actions],
                         effects: [
                           Actions.descriptive(
                             "The enclosed creature pushes against the walls, rolling the sphere at up to half the creature's Speed."
@@ -1372,7 +1372,7 @@ export const PhantasmalKiller = Abilities.defineAbility('spell/phantasmal-killer
       description:
         '**Components:** V, S · **Duration:** Concentration, up to 1 minute\n\nYou must be able to see the target. Only it sees the illusion of its deepest fears.\n\n**Higher-Level Slot:** +1d10 damage per slot level above 4.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.select({
           range: 120,
@@ -1417,7 +1417,7 @@ export const Polymorph = Abilities.defineAbility('spell/polymorph', {
       description:
         "**Components:** V, S, M (a caterpillar cocoon)\n\nYou must be able to see the target. Choose any Beast with a Challenge Rating no higher than the target's (or than its level, if it has no Challenge Rating).",
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.select({
           range: 60,
@@ -1465,7 +1465,7 @@ export const StaggeringSmite = Abilities.defineAbility('spell/staggering-smite',
       description:
         '**Range:** Self · **Components:** V · **Duration:** Instantaneous\n\nThe damage is extra damage from the attack. You cast the spell immediately after the hit.\n\n**Higher-Level Slot:** +1d6 damage per slot level above 4.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+      costs: [ActionEconomy.BonusActions],
       trigger: {
         event: TriggerEvent.HitsWithAttack,
         requirement: 'You hit a creature with a Melee weapon or an Unarmed Strike.',
@@ -1495,7 +1495,7 @@ export const StoneShape = Abilities.defineAbility('spell/stone-shape', {
       description:
         "**Range:** Touch · **Components:** V, S, M (soft clay) · **Duration:** Instantaneous\n\nTouch a stone object of Medium size or smaller, or a section of stone no more than 5 feet in any dimension, and form it into any shape you like. You could make a weapon, statue, or coffer, open a small passage through a wall 5 feet thick, or seal a stone door shut.\n\nThe object can have up to two hinges and a latch, but finer mechanical detail isn't possible.",
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [],
     }),
   ],
@@ -1510,7 +1510,7 @@ export const Stoneskin = Abilities.defineAbility('spell/stoneskin', {
       name: 'Stoneskin',
       description: '**Range:** Touch · **Components:** V, S, M (diamond dust worth 100+ GP, which the spell consumes)\n\nThe target must be willing.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -1537,7 +1537,7 @@ export const SummonAberration = Abilities.defineAbility('spell/summon-aberration
       description:
         "**Components:** V, S, M (a pickled tentacle and an eyeball in a platinum-inlaid vial worth 400+ GP)\n\nChoose Beholderkin, Mind Flayer, or Slaad when you cast the spell. The creature is an ally to you and your allies. It shares your Initiative count, takes its turn right after yours, and obeys your verbal commands (no action required). Without any, it takes the Dodge action and moves only to avoid danger. It disappears when it drops to 0 Hit Points or the spell ends.\n\n**Higher-Level Slot:** The spirit's AC and the damage of its attacks (not Whispering Aura) increase by 1, and its Hit Points by 10, per slot level above 4. It makes three attacks from level 6 and four from level 8.",
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.conjure({
           range: 90,
@@ -1600,7 +1600,7 @@ export const SummonAberration = Abilities.defineAbility('spell/summon-aberration
               Actions.action({
                 name: 'Claw (Slaad only)',
                 class: ActionClass.Action,
-                costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+                costs: [ActionEconomy.Actions],
                 tags: [Melee],
                 effects: [
                   Actions.select({
@@ -1624,7 +1624,7 @@ export const SummonAberration = Abilities.defineAbility('spell/summon-aberration
               Actions.action({
                 name: 'Eye Ray (Beholderkin only)',
                 class: ActionClass.Action,
-                costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+                costs: [ActionEconomy.Actions],
                 tags: [Ranged],
                 effects: [
                   Actions.select({
@@ -1643,7 +1643,7 @@ export const SummonAberration = Abilities.defineAbility('spell/summon-aberration
               Actions.action({
                 name: 'Psychic Slam (Mind Flayer only)',
                 class: ActionClass.Action,
-                costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+                costs: [ActionEconomy.Actions],
                 tags: [Melee],
                 effects: [
                   Actions.select({
@@ -1677,7 +1677,7 @@ export const SummonConstruct = Abilities.defineAbility('spell/summon-construct',
       description:
         "**Components:** V, S, M (a lockbox worth 400+ GP)\n\nChoose Clay, Metal, or Stone when you cast the spell. The creature is an ally to you and your allies. It shares your Initiative count, takes its turn right after yours, and obeys your verbal commands (no action required). Without any, it takes the Dodge action and moves only to avoid danger. It disappears when it drops to 0 Hit Points or the spell ends.\n\n**Higher-Level Slot:** The spirit's AC and Slam damage increase by 1, and its Hit Points by 15, per slot level above 4. It makes three attacks from level 6 and four from level 8.",
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.conjure({
           range: 90,
@@ -1741,7 +1741,7 @@ export const SummonConstruct = Abilities.defineAbility('spell/summon-construct',
               Actions.action({
                 name: 'Slam',
                 class: ActionClass.Action,
-                costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+                costs: [ActionEconomy.Actions],
                 tags: [Melee],
                 effects: [
                   Actions.select({
@@ -1762,7 +1762,7 @@ export const SummonConstruct = Abilities.defineAbility('spell/summon-construct',
               Actions.action({
                 name: 'Berserk Lashing (Clay only)',
                 class: ActionClass.Reaction,
-                costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+                costs: [ActionEconomy.Reactions],
                 trigger: {
                   event: TriggerEvent.TakesDamage,
                   subject: ActionRole.Bearer,
@@ -1792,7 +1792,7 @@ export const SummonElemental = Abilities.defineAbility('spell/summon-elemental',
       description:
         "**Components:** V, S, M (air, a pebble, ash, and water inside a gold-inlaid vial worth 400+ GP)\n\nChoose Air, Earth, Fire, or Water when you cast the spell. The creature is an ally to you and your allies. It shares your Initiative count, takes its turn right after yours, and obeys your verbal commands (no action required). Without any, it takes the Dodge action and moves only to avoid danger. It disappears when it drops to 0 Hit Points or the spell ends.\n\n**Higher-Level Slot:** The spirit's AC and Slam damage increase by 1, and its Hit Points by 10, per slot level above 4. It makes three attacks from level 6 and four from level 8.",
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.conjure({
           range: 90,
@@ -1828,7 +1828,7 @@ export const SummonElemental = Abilities.defineAbility('spell/summon-elemental',
               Actions.action({
                 name: 'Slam',
                 class: ActionClass.Action,
-                costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+                costs: [ActionEconomy.Actions],
                 tags: [Melee],
                 effects: [
                   Actions.select({
@@ -1872,7 +1872,7 @@ export const VitriolicSphere = Abilities.defineAbility('spell/vitriolic-sphere',
       description:
         '**Components:** V, S, M (a drop of bile) · **Duration:** Instantaneous\n\n**Higher-Level Slot:** +2d4 initial damage per slot level above 4.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.select({
           range: 150,
@@ -1910,7 +1910,7 @@ export const WallOfFire = Abilities.defineAbility('spell/wall-of-fire', {
       description:
         '**Components:** V, S, M (a piece of charcoal)\n\nThe wall stands on a solid surface, is opaque, and is up to 60 feet long, 20 feet high, and 1 foot thick. It can instead be a ring up to 20 feet in diameter, 20 feet high, and 1 foot thick.\n\nYou choose one side of the wall when you cast the spell. The ongoing damage applies to a creature that ends its turn within 10 feet of that side or inside the wall, or that enters the wall for the first time on a turn. The other side deals no damage.\n\n**Higher-Level Slot:** +1d8 damage per slot level above 4.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       effects: [
         Actions.zone({
           name: 'the wall',

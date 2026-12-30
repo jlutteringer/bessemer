@@ -58,7 +58,7 @@ export const HomunculusServant = Abilities.defineAbility('spell/homunculus-serva
               Actions.action({
                 name: 'Force Strike (Melee)',
                 class: ActionClass.Action,
-                costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+                costs: [ActionEconomy.Actions],
                 tags: [Melee],
                 effects: [
                   Actions.select({
@@ -77,7 +77,7 @@ export const HomunculusServant = Abilities.defineAbility('spell/homunculus-serva
               Actions.action({
                 name: 'Force Strike (Ranged)',
                 class: ActionClass.Action,
-                costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+                costs: [ActionEconomy.Actions],
                 tags: [Ranged],
                 effects: [
                   Actions.select({
@@ -96,7 +96,7 @@ export const HomunculusServant = Abilities.defineAbility('spell/homunculus-serva
               Actions.action({
                 name: 'Channel Magic',
                 class: ActionClass.Reaction,
-                costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+                costs: [ActionEconomy.Reactions],
                 trigger: {
                   event: TriggerEvent.UsesAction,
                   subject: ActionRole.Creator,

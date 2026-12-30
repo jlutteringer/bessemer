@@ -35,7 +35,7 @@ export const Cleave = Abilities.defineAbility('fighter/power/cleave', {
     ),
   ],
   actions: [Actions.action({ name: 'Cleave', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const ReapingStrike = Abilities.defineAbility('fighter/power/reaping-strike', {
@@ -50,7 +50,7 @@ export const ReapingStrike = Abilities.defineAbility('fighter/power/reaping-stri
     ),
   ],
   actions: [Actions.action({ name: 'Reaping Strike', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const SureStrike = Abilities.defineAbility('fighter/power/sure-strike', {
@@ -65,7 +65,7 @@ export const SureStrike = Abilities.defineAbility('fighter/power/sure-strike', {
     ),
   ],
   actions: [Actions.action({ name: 'Sure Strike', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const TideOfIron = Abilities.defineAbility('fighter/power/tide-of-iron', {
@@ -80,7 +80,7 @@ export const TideOfIron = Abilities.defineAbility('fighter/power/tide-of-iron', 
     ),
   ],
   actions: [Actions.action({ name: 'Tide of Iron', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const CoveringAttack = Abilities.defineAbility('fighter/power/covering-attack', {
@@ -97,7 +97,7 @@ export const CoveringAttack = Abilities.defineAbility('fighter/power/covering-at
   ],
   actions: [Actions.action({ name: 'Covering Attack', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const PassingAttack = Abilities.defineAbility('fighter/power/passing-attack', {
@@ -113,7 +113,7 @@ export const PassingAttack = Abilities.defineAbility('fighter/power/passing-atta
   ],
   actions: [Actions.action({ name: 'Passing Attack', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SpinningSweep = Abilities.defineAbility('fighter/power/spinning-sweep', {
@@ -130,7 +130,7 @@ export const SpinningSweep = Abilities.defineAbility('fighter/power/spinning-swe
   ],
   actions: [Actions.action({ name: 'Spinning Sweep', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SteelSerpentStrike = Abilities.defineAbility('fighter/power/steel-serpent-strike', {
@@ -147,7 +147,7 @@ export const SteelSerpentStrike = Abilities.defineAbility('fighter/power/steel-s
   ],
   actions: [Actions.action({ name: 'Steel Serpent Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const BruteStrike = Abilities.defineAbility('fighter/power/brute-strike', {
@@ -163,7 +163,7 @@ export const BruteStrike = Abilities.defineAbility('fighter/power/brute-strike',
   ],
   actions: [Actions.action({ name: 'Brute Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const ComebackStrike = Abilities.defineAbility('fighter/power/comeback-strike', {
@@ -179,7 +179,7 @@ export const ComebackStrike = Abilities.defineAbility('fighter/power/comeback-st
   ],
   actions: [Actions.action({ name: 'Comeback Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const VillainsMenace = Abilities.defineAbility('fighter/power/villains-menace', {
@@ -195,7 +195,7 @@ export const VillainsMenace = Abilities.defineAbility('fighter/power/villains-me
   ],
   actions: [Actions.action({ name: "Villain's Menace", class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const BoundlessEndurance = Abilities.defineAbility('fighter/power/boundless-endurance', {
@@ -211,7 +211,7 @@ export const BoundlessEndurance = Abilities.defineAbility('fighter/power/boundle
   ],
   actions: [Actions.action({ name: 'Boundless Endurance', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const GetOverHere = Abilities.defineAbility('fighter/power/get-over-here', {
@@ -227,7 +227,7 @@ export const GetOverHere = Abilities.defineAbility('fighter/power/get-over-here'
   ],
   actions: [Actions.action({ name: 'Get Over Here', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MoveActions }, { cost: 1 }],
+  costs: [ActionEconomy.MoveActions, { cost: 1 }],
 })
 
 export const NoOpening = Abilities.defineAbility('fighter/power/no-opening', {
@@ -243,7 +243,7 @@ export const NoOpening = Abilities.defineAbility('fighter/power/no-opening', {
   ],
   actions: [Actions.action({ name: 'No Opening', class: ActionClass.Interrupt })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
+  costs: [ActionEconomy.ImmediateActions, { cost: 1 }],
 })
 
 export const Unstoppable = Abilities.defineAbility('fighter/power/unstoppable', {
@@ -259,7 +259,7 @@ export const Unstoppable = Abilities.defineAbility('fighter/power/unstoppable', 
   ],
   actions: [Actions.action({ name: 'Unstoppable', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const ArmorPiercingThrust = Abilities.defineAbility('fighter/power/armor-piercing-thrust', {
@@ -275,7 +275,7 @@ export const ArmorPiercingThrust = Abilities.defineAbility('fighter/power/armor-
   ],
   actions: [Actions.action({ name: 'Armor-Piercing Thrust', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const CrushingBlow = Abilities.defineAbility('fighter/power/crushing-blow', {
@@ -291,7 +291,7 @@ export const CrushingBlow = Abilities.defineAbility('fighter/power/crushing-blow
   ],
   actions: [Actions.action({ name: 'Crushing Blow', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const DanceOfSteel = Abilities.defineAbility('fighter/power/dance-of-steel', {
@@ -307,7 +307,7 @@ export const DanceOfSteel = Abilities.defineAbility('fighter/power/dance-of-stee
   ],
   actions: [Actions.action({ name: 'Dance of Steel', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const PreciseStrike = Abilities.defineAbility('fighter/power/precise-strike', {
@@ -323,7 +323,7 @@ export const PreciseStrike = Abilities.defineAbility('fighter/power/precise-stri
   ],
   actions: [Actions.action({ name: 'Precise Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const RainOfBlows = Abilities.defineAbility('fighter/power/rain-of-blows', {
@@ -339,7 +339,7 @@ export const RainOfBlows = Abilities.defineAbility('fighter/power/rain-of-blows'
   ],
   actions: [Actions.action({ name: 'Rain of Blows', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SweepingBlow = Abilities.defineAbility('fighter/power/sweeping-blow', {
@@ -355,7 +355,7 @@ export const SweepingBlow = Abilities.defineAbility('fighter/power/sweeping-blow
   ],
   actions: [Actions.action({ name: 'Sweeping Blow', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const CrackTheShell = Abilities.defineAbility('fighter/power/crack-the-shell', {
@@ -371,7 +371,7 @@ export const CrackTheShell = Abilities.defineAbility('fighter/power/crack-the-sh
   ],
   actions: [Actions.action({ name: 'Crack the Shell', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const DizzyingBlow = Abilities.defineAbility('fighter/power/dizzying-blow', {
@@ -387,7 +387,7 @@ export const DizzyingBlow = Abilities.defineAbility('fighter/power/dizzying-blow
   ],
   actions: [Actions.action({ name: 'Dizzying Blow', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const RainOfSteel = Abilities.defineAbility('fighter/power/rain-of-steel', {
@@ -403,7 +403,7 @@ export const RainOfSteel = Abilities.defineAbility('fighter/power/rain-of-steel'
   ],
   actions: [Actions.action({ name: 'Rain of Steel', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const BattleAwareness = Abilities.defineAbility('fighter/power/battle-awareness', {
@@ -435,7 +435,7 @@ export const DefensiveTraining = Abilities.defineAbility('fighter/power/defensiv
   ],
   actions: [Actions.action({ name: 'Defensive Training', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const Unbreakable = Abilities.defineAbility('fighter/power/unbreakable', {
@@ -451,7 +451,7 @@ export const Unbreakable = Abilities.defineAbility('fighter/power/unbreakable', 
   ],
   actions: [Actions.action({ name: 'Unbreakable', class: ActionClass.Reaction })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
+  costs: [ActionEconomy.ImmediateActions, { cost: 1 }],
 })
 
 export const ComeAndGetIt = Abilities.defineAbility('fighter/power/come-and-get-it', {
@@ -467,7 +467,7 @@ export const ComeAndGetIt = Abilities.defineAbility('fighter/power/come-and-get-
   ],
   actions: [Actions.action({ name: 'Come and Get It', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const GriffonsWrath = Abilities.defineAbility('fighter/power/griffons-wrath', {
@@ -484,7 +484,7 @@ export const GriffonsWrath = Abilities.defineAbility('fighter/power/griffons-wra
   ],
   actions: [Actions.action({ name: "Griffon's Wrath", class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const IronBulwark = Abilities.defineAbility('fighter/power/iron-bulwark', {
@@ -501,7 +501,7 @@ export const IronBulwark = Abilities.defineAbility('fighter/power/iron-bulwark',
   ],
   actions: [Actions.action({ name: 'Iron Bulwark', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const RecklessStrike = Abilities.defineAbility('fighter/power/reckless-strike', {
@@ -517,7 +517,7 @@ export const RecklessStrike = Abilities.defineAbility('fighter/power/reckless-st
   ],
   actions: [Actions.action({ name: 'Reckless Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SuddenSurge = Abilities.defineAbility('fighter/power/sudden-surge', {
@@ -533,7 +533,7 @@ export const SuddenSurge = Abilities.defineAbility('fighter/power/sudden-surge',
   ],
   actions: [Actions.action({ name: 'Sudden Surge', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const ShiftTheBattlefield = Abilities.defineAbility('fighter/power/shift-the-battlefield', {
@@ -549,7 +549,7 @@ export const ShiftTheBattlefield = Abilities.defineAbility('fighter/power/shift-
   ],
   actions: [Actions.action({ name: 'Shift the Battlefield', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const ThicketOfBlades = Abilities.defineAbility('fighter/power/thicket-of-blades', {
@@ -565,7 +565,7 @@ export const ThicketOfBlades = Abilities.defineAbility('fighter/power/thicket-of
   ],
   actions: [Actions.action({ name: 'Thicket of Blades', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const VictoriousSurge = Abilities.defineAbility('fighter/power/victorious-surge', {
@@ -581,7 +581,7 @@ export const VictoriousSurge = Abilities.defineAbility('fighter/power/victorious
   ],
   actions: [Actions.action({ name: 'Victorious Surge', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const IntoTheFray = Abilities.defineAbility('fighter/power/into-the-fray', {
@@ -597,7 +597,7 @@ export const IntoTheFray = Abilities.defineAbility('fighter/power/into-the-fray'
   ],
   actions: [Actions.action({ name: 'Into the Fray', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const LastDitchEvasion = Abilities.defineAbility('fighter/power/last-ditch-evasion', {
@@ -613,7 +613,7 @@ export const LastDitchEvasion = Abilities.defineAbility('fighter/power/last-ditc
   ],
   actions: [Actions.action({ name: 'Last Ditch Evasion', class: ActionClass.Interrupt })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
+  costs: [ActionEconomy.ImmediateActions, { cost: 1 }],
 })
 
 export const StalwartGuard = Abilities.defineAbility('fighter/power/stalwart-guard', {
@@ -629,7 +629,7 @@ export const StalwartGuard = Abilities.defineAbility('fighter/power/stalwart-gua
   ],
   actions: [Actions.action({ name: 'Stalwart Guard', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const AllFighterPowers = [

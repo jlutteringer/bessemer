@@ -93,8 +93,6 @@ export const GroupRecovery = Abilities.defineAbility('fighter/group-recovery', {
   ],
 })
 
-const groupRecoveryUse = [{ cost: 1, resource: GroupRecovery.resource }]
-
 export const TeamTactics = Traits.defineTrait('fighter/team-tactics', {
   name: 'Team Tactics',
   description: 'The allies you choose with **Group Recovery** also have Advantage on D20 Tests until the start of your next turn.',
@@ -118,7 +116,7 @@ export const TeamTactics = Traits.defineTrait('fighter/team-tactics', {
                   ],
                 }),
               ],
-              costs: groupRecoveryUse,
+              costs: [GroupRecovery.resource],
             }),
           ]),
         })
@@ -184,7 +182,7 @@ export const InspiringCommander = Traits.defineTrait('fighter/inspiring-commande
                   ],
                 }),
               ],
-              costs: groupRecoveryUse,
+              costs: [GroupRecovery.resource],
             }),
           ]),
         })
@@ -250,10 +248,7 @@ export const Banneret = Traits.defineTrait('fighter/banneret', {
 export const SharedResilience = Abilities.defineAbility('fighter/shared-resilience', {
   name: 'Shared Resilience',
   prerequisites: [Traits.traitPrerequisite(Banneret), Traits.traitPrerequisite(Fighter.Level15)],
-  costs: [
-    { cost: 1, resource: Reactions },
-    { cost: 1, resource: Fighter.Indomitable.resource },
-  ],
+  costs: [Reactions, Fighter.Indomitable.resource],
   actions: [
     Actions.action({
       description: 'The ally must use the new roll.',
@@ -332,7 +327,7 @@ export const ElementalSmite = Abilities.defineAbility('paladin/elemental-smite',
   name: 'Elemental Smite',
   description: 'You invoke one of these effects immediately after you cast **Divine Smite**.',
   prerequisites: [Traits.traitPrerequisite(OathOfTheNobleGenies)],
-  costs: [{ cost: 1, resource: Paladin.ChannelDivinityPool }],
+  costs: [Paladin.ChannelDivinityPool],
   actions: [
     Actions.action({
       name: "Dao's Crush",
@@ -413,7 +408,7 @@ export const ElementalRebuke = Abilities.defineAbility('paladin/elemental-rebuke
     size: AtLeastOneCharisma,
     refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [{ cost: 1, resource: Reactions }, { cost: 1 }],
+  costs: [Reactions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
@@ -445,7 +440,7 @@ export const NobleScion = Abilities.defineAbility('paladin/noble-scion', {
   name: 'Noble Scion',
   prerequisites: [Traits.traitPrerequisite(OathOfTheNobleGenies), Traits.traitPrerequisite(Paladin.Level20)],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: BonusActions }, { cost: 1 }],
+  costs: [BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -460,7 +455,7 @@ export const NobleScion = Abilities.defineAbility('paladin/noble-scion', {
               Actions.action({
                 name: 'Minor Wish',
                 class: ActionClass.Reaction,
-                costs: [{ cost: 1, resource: Reactions }],
+                costs: [Reactions],
                 trigger: {
                   event: TriggerEvent.FailsTest,
                   subject: { targets: [ActionRelation.Origin, ActionRelation.Ally] },
@@ -573,7 +568,7 @@ export const FortifyingSoul = Abilities.defineAbility('ranger/fortifying-soul', 
   name: 'Fortifying Soul',
   prerequisites: [Traits.traitPrerequisite(WinterWalker), Traits.traitPrerequisite(Ranger.Level7)],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You must be able to see the creatures.',
@@ -602,7 +597,7 @@ export const ChillingRetribution = Abilities.defineAbility('ranger/chilling-retr
   name: 'Chilling Retribution',
   prerequisites: [Traits.traitPrerequisite(WinterWalker), Traits.traitPrerequisite(Ranger.Level11)],
   resource: wisdomUses,
-  costs: [{ cost: 1, resource: Reactions }, { cost: 1 }],
+  costs: [Reactions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
@@ -748,7 +743,7 @@ export const Bloodthirst = Abilities.defineAbility('rogue/bloodthirst', {
     size: NumericExpressions.max([1, IntelligenceModifier.variable]),
     refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [{ cost: 1, resource: Reactions }, { cost: 1 }],
+  costs: [Reactions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You teleport to an unoccupied space you can see, and can then make one melee attack.',

@@ -39,7 +39,7 @@ export const BreathOfLife = Abilities.defineAbility('spell/breath-of-life', {
       effects: [Actions.select({ range: 60 })],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const ControlWater = Abilities.defineAbility('spell/control-water', {

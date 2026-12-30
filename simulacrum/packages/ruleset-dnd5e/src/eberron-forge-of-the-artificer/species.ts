@@ -59,7 +59,7 @@ export const Changeling = Traits.defineTrait('species/changeling', {
 export const ShapeShifter = Abilities.defineAbility('species/changeling/shape-shifter', {
   name: 'Shape-Shifter',
   prerequisites: [Traits.traitPrerequisite(Changeling)],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
   actions: [
     Actions.action({
       name: 'Shape-Shift',
@@ -384,7 +384,7 @@ export const MindLink = Abilities.defineAbility('species/kalashtar/mind-link', {
   name: 'Mind Link',
   prerequisites: [Traits.traitPrerequisite(Kalashtar)],
   effects: [CharacterEffects.descriptive('You have **telepathy** with a range of **10 feet × your level**.')],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
   actions: [
     Actions.action({
       name: 'Share Telepathy',
@@ -1112,7 +1112,7 @@ export const BeasthideShifting = Abilities.defineAbility('species/shifter/shifti
     size: ProficiencyBonus.variable,
     refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Shift',
@@ -1145,7 +1145,7 @@ export const LongtoothShifting = Abilities.defineAbility('species/shifter/shifti
     size: ProficiencyBonus.variable,
     refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Shift',
@@ -1164,7 +1164,7 @@ export const LongtoothShifting = Abilities.defineAbility('species/shifter/shifti
       description:
         "You can use this while you're shifted, on turns after the one on which you shifted. It is an Unarmed Strike, and you can have it deal its normal damage instead.",
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+      costs: [ActionEconomy.BonusActions],
       tags: [UnarmedAttack, Melee],
       range: 5,
       offense: MeleeAttack,
@@ -1190,7 +1190,7 @@ export const SwiftstrideShifting = Abilities.defineAbility('species/shifter/shif
     size: ProficiencyBonus.variable,
     refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Shift',
@@ -1207,7 +1207,7 @@ export const SwiftstrideShifting = Abilities.defineAbility('species/shifter/shif
       name: 'Swift Step',
       description: "This movement doesn't provoke Opportunity Attacks.",
       class: ActionClass.Reaction,
-      costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+      costs: [ActionEconomy.Reactions],
       requirement: "You're shifted.",
       trigger: {
         event: TriggerEvent.TurnEnd,
@@ -1232,7 +1232,7 @@ export const WildhuntShifting = Abilities.defineAbility('species/shifter/shiftin
     size: ProficiencyBonus.variable,
     refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Shift',

@@ -186,7 +186,7 @@ export const Level1 = Traits.defineTrait('monk/level-1', {
             Actions.attack({
               name: 'Damage (Martial Arts)',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+              costs: [ActionEconomy.Actions],
               tags: [UnarmedAttack, Melee],
               range: 5,
               offense: FinesseAttack,
@@ -220,7 +220,7 @@ export const MartialArts = Abilities.defineAbility('monk/martial-arts', {
     Actions.attack({
       name: 'Bonus Unarmed Strike',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+      costs: [ActionEconomy.BonusActions],
       tags: [UnarmedAttack, Melee],
       range: 5,
       offense: FinesseAttack,
@@ -272,10 +272,7 @@ export const FlurryOfBlows = Abilities.defineAbility('monk/flurry-of-blows', {
   actions: [
     Actions.action({
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.BonusActions },
-        { cost: 1, resource: FocusPoints },
-      ],
+      costs: [ActionEconomy.BonusActions, FocusPoints],
       effects: [Actions.descriptive('You make **two** Unarmed Strikes.')],
     }),
   ],
@@ -288,16 +285,13 @@ export const PatientDefense = Abilities.defineAbility('monk/patient-defense', {
     Actions.action({
       name: 'Disengage',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+      costs: [ActionEconomy.BonusActions],
       effects: [Actions.descriptive('You take the Disengage action.')],
     }),
     Actions.action({
       name: 'Disengage and Dodge',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.BonusActions },
-        { cost: 1, resource: FocusPoints },
-      ],
+      costs: [ActionEconomy.BonusActions, FocusPoints],
       effects: [Actions.descriptive('You take both the Disengage and the Dodge actions.')],
     }),
   ],
@@ -310,16 +304,13 @@ export const StepOfTheWind = Abilities.defineAbility('monk/step-of-the-wind', {
     Actions.action({
       name: 'Dash',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+      costs: [ActionEconomy.BonusActions],
       effects: [Actions.descriptive('You take the Dash action.')],
     }),
     Actions.action({
       name: 'Disengage and Dash',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.BonusActions },
-        { cost: 1, resource: FocusPoints },
-      ],
+      costs: [ActionEconomy.BonusActions, FocusPoints],
       effects: [Actions.descriptive('You take both the Disengage and Dash actions, and your jump distance is doubled for the turn.')],
     }),
   ],
@@ -361,7 +352,7 @@ export const DeflectAttacks = Abilities.defineAbility('monk/deflect-attacks', {
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
-      costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+      costs: [ActionEconomy.Reactions],
       trigger: { event: TriggerEvent.HitByAttack, damageTypes: [Bludgeoning, Piercing, Slashing] },
       effects: [
         Actions.modify(
@@ -373,7 +364,7 @@ export const DeflectAttacks = Abilities.defineAbility('monk/deflect-attacks', {
     Actions.action({
       name: 'Redirect Attack',
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: FocusPoints }],
+      costs: [FocusPoints],
       requirement: 'You reduced the damage to 0.',
       effects: [
         Actions.choose([
@@ -455,7 +446,7 @@ export const Level4 = Traits.defineTrait('monk/level-4', {
 export const SlowFall = Abilities.defineAbility('monk/slow-fall', {
   name: 'Slow Fall',
   prerequisites: [Traits.traitPrerequisite(Level4)],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
@@ -484,7 +475,7 @@ export const ExtraAttack = Abilities.defineAbility('monk/extra-attack', {
 export const StunningStrike = Abilities.defineAbility('monk/stunning-strike', {
   name: 'Stunning Strike',
   prerequisites: [Traits.traitPrerequisite(Level5)],
-  costs: [{ cost: 1, resource: FocusPoints }],
+  costs: [FocusPoints],
   actions: [
     Actions.action({
       description: 'You can use this once per turn.',
@@ -598,10 +589,7 @@ export const HeightenedFocus = Traits.defineTrait('monk/heightened-focus', {
           actions: Patches.set([
             Actions.action({
               class: ActionClass.Action,
-              costs: [
-                { cost: 1, resource: ActionEconomy.BonusActions },
-                { cost: 1, resource: FocusPoints },
-              ],
+              costs: [ActionEconomy.BonusActions, FocusPoints],
               effects: [Actions.descriptive('You make **three** Unarmed Strikes.')],
             }),
           ]),
@@ -616,16 +604,13 @@ export const HeightenedFocus = Traits.defineTrait('monk/heightened-focus', {
             Actions.action({
               name: 'Disengage',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+              costs: [ActionEconomy.BonusActions],
               effects: [Actions.descriptive('You take the Disengage action.')],
             }),
             Actions.action({
               name: 'Disengage and Dodge',
               class: ActionClass.Action,
-              costs: [
-                { cost: 1, resource: ActionEconomy.BonusActions },
-                { cost: 1, resource: FocusPoints },
-              ],
+              costs: [ActionEconomy.BonusActions, FocusPoints],
               effects: [
                 Actions.descriptive('You take both the Disengage and the Dodge actions.'),
                 Actions.on(ActionRole.Self, [
@@ -648,16 +633,13 @@ export const HeightenedFocus = Traits.defineTrait('monk/heightened-focus', {
             Actions.action({
               name: 'Dash',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+              costs: [ActionEconomy.BonusActions],
               effects: [Actions.descriptive('You take the Dash action.')],
             }),
             Actions.action({
               name: 'Disengage and Dash',
               class: ActionClass.Action,
-              costs: [
-                { cost: 1, resource: ActionEconomy.BonusActions },
-                { cost: 1, resource: FocusPoints },
-              ],
+              costs: [ActionEconomy.BonusActions, FocusPoints],
               effects: [
                 Actions.descriptive('You take both the Disengage and Dash actions, and your jump distance is doubled for the turn.'),
                 Actions.descriptive(
@@ -728,7 +710,7 @@ export const DeflectEnergy = Traits.defineTrait('monk/deflect-energy', {
           actions: Patches.set([
             Actions.action({
               class: ActionClass.Reaction,
-              costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+              costs: [ActionEconomy.Reactions],
               trigger: { event: TriggerEvent.HitByAttack, damageTypes: [] },
               effects: [
                 Actions.modify(
@@ -740,7 +722,7 @@ export const DeflectEnergy = Traits.defineTrait('monk/deflect-energy', {
             Actions.action({
               name: 'Redirect Attack',
               class: ActionClass.Free,
-              costs: [{ cost: 1, resource: FocusPoints }],
+              costs: [FocusPoints],
               requirement: 'You reduced the damage to 0.',
               effects: [
                 Actions.choose([
@@ -901,7 +883,7 @@ export const Level14 = Traits.defineTrait('monk/level-14', {
 export const DisciplinedSurvivor = Abilities.defineAbility('monk/disciplined-survivor', {
   name: 'Disciplined Survivor',
   prerequisites: [Traits.traitPrerequisite(Level14)],
-  costs: [{ cost: 1, resource: FocusPoints }],
+  costs: [FocusPoints],
   actions: [
     Actions.action({
       class: ActionClass.Free,
@@ -1027,7 +1009,7 @@ export const HandOfHarm = Abilities.defineAbility('monk/hand-of-harm', {
     Actions.action({
       description: 'You can use this once per turn.',
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: FocusPoints }],
+      costs: [FocusPoints],
       trigger: {
         event: TriggerEvent.HitsWithAttack,
         source: { tags: [UnarmedAttack] },
@@ -1046,10 +1028,7 @@ export const HandOfHealing = Abilities.defineAbility('monk/hand-of-healing', {
       description:
         'When you use your **Flurry of Blows**, you can replace one of the Unarmed Strikes with a use of this feature, without expending a Focus Point for the healing.',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.Actions },
-        { cost: 1, resource: FocusPoints },
-      ],
+      costs: [ActionEconomy.Actions, FocusPoints],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -1082,7 +1061,7 @@ export const PhysiciansTouch = Traits.defineTrait('monk/physicians-touch', {
             Actions.action({
               description: 'You can use this once per turn.',
               class: ActionClass.Free,
-              costs: [{ cost: 1, resource: FocusPoints }],
+              costs: [FocusPoints],
               trigger: {
                 event: TriggerEvent.HitsWithAttack,
                 source: { tags: [UnarmedAttack] },
@@ -1108,10 +1087,7 @@ export const PhysiciansTouch = Traits.defineTrait('monk/physicians-touch', {
               description:
                 'When you use your **Flurry of Blows**, you can replace one of the Unarmed Strikes with a use of this feature, without expending a Focus Point for the healing.',
               class: ActionClass.Action,
-              costs: [
-                { cost: 1, resource: ActionEconomy.Actions },
-                { cost: 1, resource: FocusPoints },
-              ],
+              costs: [ActionEconomy.Actions, FocusPoints],
               effects: [
                 Actions.select({
                   range: TouchRange,
@@ -1178,7 +1154,7 @@ export const HandOfUltimateMercy = Abilities.defineAbility('monk/hand-of-ultimat
   name: 'Hand of Ultimate Mercy',
   prerequisites: [Traits.traitPrerequisite(WarriorOfMercy), Traits.traitPrerequisite(Level17)],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 5, resource: FocusPoints }, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 5, resource: FocusPoints }, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -1213,10 +1189,7 @@ export const ShadowArts = Traits.defineTrait('monk/shadow-arts', {
             Actions.action({
               name: 'Darkness (Shadow Arts)',
               class: ActionClass.Action,
-              costs: [
-                { cost: 1, resource: ActionEconomy.Actions },
-                { cost: 1, resource: FocusPoints },
-              ],
+              costs: [ActionEconomy.Actions, FocusPoints],
               effects: [
                 Actions.descriptive(
                   'You cast the spell without spell components, and you can see within its area. While it persists, you can move its area of Darkness to a space within 60 feet of you at the start of each of your turns.'
@@ -1246,7 +1219,7 @@ export const WarriorOfShadow = Traits.defineTrait('monk/warrior-of-shadow', {
 export const ShadowStep = Abilities.defineAbility('monk/shadow-step', {
   name: 'Shadow Step',
   prerequisites: [Traits.traitPrerequisite(WarriorOfShadow), Traits.traitPrerequisite(Level6)],
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+  costs: [ActionEconomy.BonusActions],
   actions: [
     Actions.action({
       class: ActionClass.Action,
@@ -1266,7 +1239,7 @@ export const ShadowStep = Abilities.defineAbility('monk/shadow-step', {
 export const ImprovedShadowStep = Abilities.defineAbility('monk/improved-shadow-step', {
   name: 'Improved Shadow Step',
   prerequisites: [Traits.traitPrerequisite(WarriorOfShadow), Traits.traitPrerequisite(Level11)],
-  costs: [{ cost: 1, resource: FocusPoints }],
+  costs: [FocusPoints],
   actions: [
     Actions.action({
       class: ActionClass.Free,
@@ -1283,10 +1256,7 @@ export const ImprovedShadowStep = Abilities.defineAbility('monk/improved-shadow-
 export const CloakOfShadows = Abilities.defineAbility('monk/cloak-of-shadows', {
   name: 'Cloak of Shadows',
   prerequisites: [Traits.traitPrerequisite(WarriorOfShadow), Traits.traitPrerequisite(Level17)],
-  costs: [
-    { cost: 1, resource: ActionEconomy.Actions },
-    { cost: 3, resource: FocusPoints },
-  ],
+  costs: [ActionEconomy.Actions, { cost: 3, resource: FocusPoints }],
   actions: [
     Actions.action({
       class: ActionClass.Action,
@@ -1330,7 +1300,7 @@ export const WarriorOfTheElements = Traits.defineTrait('monk/warrior-of-the-elem
 export const ElementalAttunement = Abilities.defineAbility('monk/elemental-attunement', {
   name: 'Elemental Attunement',
   prerequisites: [Traits.traitPrerequisite(WarriorOfTheElements)],
-  costs: [{ cost: 1, resource: FocusPoints }],
+  costs: [FocusPoints],
   actions: [
     Actions.action({
       class: ActionClass.Free,
@@ -1379,10 +1349,7 @@ export const ElementalAttunement = Abilities.defineAbility('monk/elemental-attun
 export const ElementalBurst = Abilities.defineAbility('monk/elemental-burst', {
   name: 'Elemental Burst',
   prerequisites: [Traits.traitPrerequisite(WarriorOfTheElements), Traits.traitPrerequisite(Level6)],
-  costs: [
-    { cost: 1, resource: ActionEconomy.Actions },
-    { cost: 2, resource: FocusPoints },
-  ],
+  costs: [ActionEconomy.Actions, { cost: 2, resource: FocusPoints }],
   actions: [
     Actions.action({
       description: `Choose the damage type: ${ElementTypes}.`,
@@ -1512,7 +1479,7 @@ export const WholenessOfBody = Abilities.defineAbility('monk/wholeness-of-body',
     size: NumericExpressions.max([1, WisdomModifier.variable]),
     refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Action,
@@ -1560,7 +1527,7 @@ export const QuiveringPalm = Abilities.defineAbility('monk/quivering-palm', {
       description:
         'When you take the Attack action on your turn, you can instead forgo one of the attacks to do this. You and the target must be on the same plane of existence.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       requirement: 'The target is affected by your Quivering Palm.',
       effects: [
         Actions.select({

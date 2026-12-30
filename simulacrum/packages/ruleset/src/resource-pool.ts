@@ -39,12 +39,14 @@ export interface ResourcePoolDefinition extends RulesetEntity, ResourcePool {
 
 export type ResourceCost = {
   cost: Expression<number>
-  resource?: ResourcePoolReference
+  resource?: ResourcePoolDefinition
 }
 
-export type ResourceCostProps = {
-  cost: Expression<number>
-  resource?: ResourcePoolDefinition
+/** A pool on its own costs one of it. */
+export type ResourceCostProps = ResourceCost | ResourcePoolDefinition
+
+export const resolveCosts = (costs: Array<ResourceCostProps>): Array<ResourceCost> => {
+  return costs.map((it) => ('cost' in it ? it : { cost: 1, resource: it }))
 }
 
 export const defineResourcePool = (reference: string, props: ResourcePoolProps): ResourcePoolDefinition => {

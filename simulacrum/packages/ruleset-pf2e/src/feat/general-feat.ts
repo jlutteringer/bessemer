@@ -187,7 +187,7 @@ export const ShieldBlockAction = Abilities.defineAbility('feat/shield-block/acti
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const Toughness = Traits.defineTrait('feat/toughness', {

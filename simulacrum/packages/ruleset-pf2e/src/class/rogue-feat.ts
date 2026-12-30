@@ -27,7 +27,7 @@ export const NimbleDodgeAction = Abilities.defineAbility('feat/nimble-dodge/acti
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const OverextendingFeint = Traits.defineTrait('feat/overextending-feint', {
@@ -61,7 +61,7 @@ export const PlantEvidenceAction = Abilities.defineAbility('feat/plant-evidence/
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const TrapFinder = Traits.defineTrait('feat/trap-finder', {
@@ -126,7 +126,7 @@ export const YoureNextAction = Abilities.defineAbility('feat/youre-next/action',
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const BrutalBeating = Traits.defineTrait('feat/brutal-beating', {
@@ -160,7 +160,7 @@ export const CleverGambitAction = Abilities.defineAbility('feat/clever-gambit/ac
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const DistractingFeint = Traits.defineTrait('feat/distracting-feint', {
@@ -251,7 +251,7 @@ export const HeadStompAction = Abilities.defineAbility('feat/head-stomp/action',
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Mug = Traits.defineTrait('feat/mug', {
@@ -299,7 +299,7 @@ export const PoisonWeaponAction = Abilities.defineAbility('feat/poison-weapon/ac
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Predictable = Traits.defineTrait('feat/predictable', {
@@ -323,7 +323,7 @@ export const PredictableAction = Abilities.defineAbility('feat/predictable/actio
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const ReactivePursuit = Traits.defineTrait('feat/reactive-pursuit', {
@@ -347,7 +347,7 @@ export const ReactivePursuitAction = Abilities.defineAbility('feat/reactive-purs
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const Sabotage = Traits.defineTrait('feat/sabotage', {
@@ -371,7 +371,7 @@ export const SabotageAction = Abilities.defineAbility('feat/sabotage/action', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const ScoundrelsSurprise = Traits.defineTrait('feat/scoundrels-surprise', {
@@ -395,7 +395,7 @@ export const ScoundrelsSurpriseAction = Abilities.defineAbility('feat/scoundrels
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const TheHarderTheyFallRogue = Traits.defineTrait('feat/the-harder-they-fall-rogue', {
@@ -436,7 +436,7 @@ export const AnalyzeWeaknessAction = Abilities.defineAbility('feat/analyze-weakn
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const AnticipateAmbush = Traits.defineTrait('feat/anticipate-ambush', {
@@ -525,7 +525,7 @@ export const TwistTheKnifeAction = Abilities.defineAbility('feat/twist-the-knife
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const WatchYourBack = Traits.defineTrait('feat/watch-your-back', {
@@ -550,7 +550,7 @@ export const WatchYourBackAction = Abilities.defineAbility('feat/watch-your-back
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Bullseye = Traits.defineTrait('feat/bullseye', {
@@ -574,7 +574,7 @@ export const BullseyeAction = Abilities.defineAbility('feat/bullseye/action', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const DelayTrap = Traits.defineTrait('feat/delay-trap', {
@@ -598,7 +598,7 @@ export const DelayTrapAction = Abilities.defineAbility('feat/delay-trap/action',
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const ImprovedPoisonWeapon = Traits.defineTrait('feat/improved-poison-weapon', {
@@ -648,7 +648,7 @@ export const OpportuneBackstabAction = Abilities.defineAbility('feat/opportune-b
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const PredictivePurchaseRogue = Traits.defineTrait('feat/predictive-purchase-rogue', {
@@ -680,7 +680,7 @@ export const RicochetStanceRogueAction = Abilities.defineAbility('feat/ricochet-
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Sidestep = Traits.defineTrait('feat/sidestep', {
@@ -704,7 +704,7 @@ export const SidestepAction = Abilities.defineAbility('feat/sidestep/action', {
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const SlyStriker = Traits.defineTrait('feat/sly-striker', {

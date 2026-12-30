@@ -130,7 +130,7 @@ export const HuntPreyAction = Abilities.defineAbility('ranger/hunt-prey/action',
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const HuntersEdgeFeature = Traits.defineTrait('ranger/hunters-edge', {

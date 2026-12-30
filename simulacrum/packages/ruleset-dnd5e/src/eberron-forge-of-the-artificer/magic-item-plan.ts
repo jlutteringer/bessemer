@@ -183,7 +183,7 @@ export const ItemManifoldTool = Abilities.defineAbility('artificer/item/manifold
     }),
   ],
   effects: [CharacterEffects.descriptive('You have proficiency with the tool in any form it takes.')],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const PlanManifoldTool = Traits.defineTrait('artificer/plan/manifold-tool', {
@@ -461,7 +461,7 @@ export const ItemBootsOfTheWindingPath = Abilities.defineAbility('artificer/item
     }),
   ],
   effects: [],
-  costs: [{ cost: 1, resource: BonusActions }],
+  costs: [BonusActions],
 })
 
 export const PlanBootsOfTheWindingPath = Traits.defineTrait('artificer/plan/boots-of-the-winding-path', {
@@ -527,12 +527,12 @@ export const ItemDazzlingWeapon = Abilities.defineAbility('artificer/item/dazzli
       description:
         'While holding the weapon, you make it shed Bright Light in a 30-foot radius and Dim Light for an additional 30 feet, or put it out.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: BonusActions }],
+      costs: [BonusActions],
     }),
     Actions.action({
       name: 'Dazzle',
       class: ActionClass.Reaction,
-      costs: [{ cost: 1, resource: Reactions }, { cost: 1 }],
+      costs: [Reactions, { cost: 1 }],
       trigger: { event: TriggerEvent.HitByAttack },
       effects: [
         Actions.on(ActionRole.Object, [
@@ -673,7 +673,7 @@ export const ItemMindSharpener = Abilities.defineAbility('artificer/item/mind-sh
     }),
   ],
   effects: [],
-  costs: [{ cost: 1, resource: Reactions }, { cost: 1 }],
+  costs: [Reactions, { cost: 1 }],
   resource: { size: 4, refresh: [{ period: GameTimeUnit.Day, amount: RandomExpressions.dice(1, 4) }] },
 })
 
@@ -750,7 +750,7 @@ export const ItemRepulsionShield = Abilities.defineAbility('artificer/item/repul
       Attributes.modifier(Patches.sum(1), { condition: IsWieldingShield, combinability: MagicShield })
     ),
   ],
-  costs: [{ cost: 1, resource: Reactions }, { cost: 1 }],
+  costs: [Reactions, { cost: 1 }],
   resource: { size: 4, refresh: [{ period: GameTimeUnit.Day, amount: RandomExpressions.dice(1, 4) }] },
 })
 
@@ -842,7 +842,7 @@ export const ItemSpellRefuelingRing = Abilities.defineAbility('artificer/item/sp
     }),
   ],
   effects: [],
-  costs: [{ cost: 1, resource: BonusActions }, { cost: 1 }],
+  costs: [BonusActions, { cost: 1 }],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.Day, amount: RelativeAmount.All }] },
 })
 

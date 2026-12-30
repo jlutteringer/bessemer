@@ -130,7 +130,7 @@ export const SecondWind = Abilities.defineAbility('fighter/second-wind', {
       { period: GameTimeUnit.ShortRest, amount: 1 },
     ],
   },
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Use Second Wind',
@@ -156,7 +156,7 @@ export const TacticalMind = Traits.defineTrait('fighter/tactical-mind', {
               name: 'Tactical Mind',
               description: "When you fail an ability check, roll **1d10** and add it to the check. If it still fails, the use isn't expended.",
               class: ActionClass.Free,
-              costs: [{ cost: 1, resource: SecondWind.resource }],
+              costs: [SecondWind.resource],
             }),
           ]),
         })
@@ -514,7 +514,7 @@ export const KnowYourEnemy = Abilities.defineAbility('fighter/know-your-enemy', 
   name: 'Know Your Enemy',
   prerequisites: [Traits.traitPrerequisite(BattleMaster), Traits.traitPrerequisite(Level7)],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Action,
@@ -531,7 +531,7 @@ export const KnowYourEnemy = Abilities.defineAbility('fighter/know-your-enemy', 
       name: 'Restore Know Your Enemy',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: SuperiorityDice }],
+      costs: [SuperiorityDice],
     }),
   ],
 })
@@ -695,7 +695,7 @@ export const WarBond = Abilities.defineAbility('fighter/war-bond', {
   description:
     "Over 1 hour, which can be during a Short Rest, you bond with a weapon in your reach, unless another Fighter is bonded to it or someone else is attuned to it. You can't be disarmed of a bonded weapon unless you're Incapacitated. You can have two bonded weapons.",
   prerequisites: [Traits.traitPrerequisite(EldritchKnight)],
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+  costs: [ActionEconomy.BonusActions],
   actions: [
     Actions.action({
       name: 'Summon Weapon',
@@ -819,10 +819,7 @@ export const PsiWarrior = Traits.defineTrait('fighter/psi-warrior', {
 export const ProtectiveField = Abilities.defineAbility('fighter/protective-field', {
   name: 'Protective Field',
   prerequisites: [Traits.traitPrerequisite(PsiWarrior)],
-  costs: [
-    { cost: 1, resource: ActionEconomy.Reactions },
-    { cost: 1, resource: PsiWarriorEnergyDice },
-  ],
+  costs: [ActionEconomy.Reactions, PsiWarriorEnergyDice],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
@@ -844,7 +841,7 @@ export const ProtectiveField = Abilities.defineAbility('fighter/protective-field
 export const PsionicStrike = Abilities.defineAbility('fighter/psionic-strike', {
   name: 'Psionic Strike',
   prerequisites: [Traits.traitPrerequisite(PsiWarrior)],
-  costs: [{ cost: 1, resource: PsiWarriorEnergyDice }],
+  costs: [PsiWarriorEnergyDice],
   actions: [
     Actions.action({
       description: 'You can use this once on each of your turns, right after dealing damage to a target within 30 feet of you with a weapon.',
@@ -895,7 +892,7 @@ export const TelekineticMovement = Abilities.defineAbility('fighter/telekinetic-
       { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -913,7 +910,7 @@ export const TelekineticMovement = Abilities.defineAbility('fighter/telekinetic-
       name: 'Restore Telekinetic Movement',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: PsiWarriorEnergyDice }],
+      costs: [PsiWarriorEnergyDice],
     }),
   ],
 })
@@ -928,7 +925,7 @@ export const PsiPoweredLeap = Abilities.defineAbility('fighter/psi-powered-leap'
       { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You gain a Fly Speed equal to twice your Speed until the end of the current turn.',
@@ -938,7 +935,7 @@ export const PsiPoweredLeap = Abilities.defineAbility('fighter/psi-powered-leap'
       name: 'Restore Psi-Powered Leap',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: PsiWarriorEnergyDice }],
+      costs: [PsiWarriorEnergyDice],
     }),
   ],
 })
@@ -947,7 +944,7 @@ export const GuardedMind = Abilities.defineAbility('fighter/guarded-mind', {
   name: 'Guarded Mind',
   prerequisites: [Traits.traitPrerequisite(PsiWarrior), Traits.traitPrerequisite(Level10)],
   effects: [CharacterEffects.descriptive('You have **Resistance** to Psychic damage.')],
-  costs: [{ cost: 1, resource: PsiWarriorEnergyDice }],
+  costs: [PsiWarriorEnergyDice],
   actions: [
     Actions.action({
       class: ActionClass.Free,
@@ -961,7 +958,7 @@ export const BulwarkOfForce = Abilities.defineAbility('fighter/bulwark-of-force'
   name: 'Bulwark of Force',
   prerequisites: [Traits.traitPrerequisite(PsiWarrior), Traits.traitPrerequisite(Level15)],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'This ends early if you are Incapacitated.',
@@ -984,7 +981,7 @@ export const BulwarkOfForce = Abilities.defineAbility('fighter/bulwark-of-force'
       name: 'Restore Bulwark of Force',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: PsiWarriorEnergyDice }],
+      costs: [PsiWarriorEnergyDice],
     }),
   ],
 })
@@ -993,7 +990,7 @@ export const TelekineticMaster = Abilities.defineAbility('fighter/telekinetic-ma
   name: 'Telekinetic Master',
   prerequisites: [Traits.traitPrerequisite(PsiWarrior), Traits.traitPrerequisite(Level18)],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Telekinesis',
@@ -1005,7 +1002,7 @@ export const TelekineticMaster = Abilities.defineAbility('fighter/telekinetic-ma
       name: 'Restore Telekinetic Master',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: PsiWarriorEnergyDice }],
+      costs: [PsiWarriorEnergyDice],
     }),
   ],
 })

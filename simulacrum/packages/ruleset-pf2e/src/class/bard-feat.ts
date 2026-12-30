@@ -97,7 +97,7 @@ export const ReachSpellAction = Abilities.defineAbility('feat/reach-spell/action
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const VersatilePerformance = Traits.defineTrait('feat/versatile-performance', {
@@ -158,7 +158,7 @@ export const EmotionalPushAction = Abilities.defineAbility('feat/emotional-push/
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const EsotericPolymath = Traits.defineTrait('feat/esoteric-polymath', {
@@ -262,7 +262,7 @@ export const CombatReadingAction = Abilities.defineAbility('feat/combat-reading/
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const CourageousAdvance = Traits.defineTrait('feat/courageous-advance', {
@@ -286,7 +286,7 @@ export const CourageousAdvanceAction = Abilities.defineAbility('feat/courageous-
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const InTune = Traits.defineTrait('feat/in-tune', {
@@ -310,7 +310,7 @@ export const InTuneAction = Abilities.defineAbility('feat/in-tune/action', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const MelodiousSpell = Traits.defineTrait('feat/melodious-spell', {
@@ -333,7 +333,7 @@ export const MelodiousSpellAction = Abilities.defineAbility('feat/melodious-spel
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const RallyingAnthem = Traits.defineTrait('feat/rallying-anthem', {
@@ -399,7 +399,7 @@ export const DefensiveCoordinationAction = Abilities.defineAbility('feat/defensi
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const DirgeOfDoom = Traits.defineTrait('feat/dirge-of-doom', {
@@ -431,7 +431,7 @@ export const EducateAlliesAction = Abilities.defineAbility('feat/educate-allies/
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const Harmonize = Traits.defineTrait('feat/harmonize', {
@@ -455,7 +455,7 @@ export const HarmonizeAction = Abilities.defineAbility('feat/harmonize/action', 
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const SongOfMarching = Traits.defineTrait('feat/song-of-marching', {
@@ -494,7 +494,7 @@ export const AccompanyAction = Abilities.defineAbility('feat/accompany/action', 
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const CallAndResponse = Traits.defineTrait('feat/call-and-response', {
@@ -517,7 +517,7 @@ export const CallAndResponseAction = Abilities.defineAbility('feat/call-and-resp
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const EclecticSkill = Traits.defineTrait('feat/eclectic-skill', {
@@ -571,7 +571,7 @@ export const ReflexiveCourageAction = Abilities.defineAbility('feat/reflexive-co
       class: ActionClass.Reaction,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const Soulsight = Traits.defineTrait('feat/soulsight', {
@@ -611,7 +611,7 @@ export const CourageousAssaultAction = Abilities.defineAbility('feat/courageous-
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const HouseOfImaginaryWalls = Traits.defineTrait('feat/house-of-imaginary-walls', {
@@ -687,7 +687,7 @@ export const UnusualCompositionAction = Abilities.defineAbility('feat/unusual-co
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const AllBardFeatEntities = [

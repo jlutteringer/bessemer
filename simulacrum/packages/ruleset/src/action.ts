@@ -7,7 +7,8 @@ import * as Descriptions from '@simulacrum/ruleset/describe'
 import { ActionTag, TestTag, ConditionTag, CreatureTag, TagFilterProps, ZoneTag } from '@simulacrum/ruleset/tag'
 import { DamageType, Potency } from '@simulacrum/ruleset/damage'
 import { AbilityEffect } from '@simulacrum/ruleset/character-effect'
-import { ResourceCostProps, ResourcePool, ResourcePoolDefinition, ResourcePoolReference } from '@simulacrum/ruleset/resource-pool'
+import * as ResourcePools from '@simulacrum/ruleset/resource-pool'
+import { ResourceCost, ResourceCostProps, ResourcePool, ResourcePoolDefinition, ResourcePoolReference } from '@simulacrum/ruleset/resource-pool'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { Expression, ExpressionBuilders, ExpressionResult, Expressions, NumericExpressions } from '@bessemer/cornerstone/expression'
 import * as ActionDurations from '@simulacrum/ruleset/action-duration'
@@ -365,7 +366,7 @@ export type ActionBase = {
   annotation: string | null
   class: ActionClass
   tags: Array<ActionTag>
-  costs: Array<ResourceCostProps>
+  costs: Array<ResourceCost>
 }
 
 const actionBase = (props: ActionBaseProps): ActionBase => {
@@ -375,7 +376,7 @@ const actionBase = (props: ActionBaseProps): ActionBase => {
     annotation: props.annotation ?? null,
     class: props.class,
     tags: props.tags ?? [],
-    costs: props.costs ?? [],
+    costs: ResourcePools.resolveCosts(props.costs ?? []),
   }
 }
 

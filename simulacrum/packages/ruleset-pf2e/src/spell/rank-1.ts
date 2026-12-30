@@ -21,7 +21,7 @@ export const AirBubble = Abilities.defineAbility('spell/air-bubble', {
       effects: [Actions.select({ range: 60 })],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const Alarm = Abilities.defineAbility('spell/alarm', {
@@ -337,7 +337,7 @@ export const GentleLanding = Abilities.defineAbility('spell/gentle-landing', {
       effects: [Actions.select({ range: 60 })],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
 })
 
 export const GoblinPox = Abilities.defineAbility('spell/goblin-pox', {
@@ -573,7 +573,7 @@ export const Jump = Abilities.defineAbility('spell/jump', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Lock = Abilities.defineAbility('spell/lock', {
@@ -683,7 +683,7 @@ export const PetCache = Abilities.defineAbility('spell/pet-cache', {
       effects: [Actions.select({ range: 0 })],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const PhantasmalMinion = Abilities.defineAbility('spell/phantasmal-minion', {
@@ -996,7 +996,7 @@ export const SureStrike = Abilities.defineAbility('spell/sure-strike', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Tailwind = Abilities.defineAbility('spell/tailwind', {

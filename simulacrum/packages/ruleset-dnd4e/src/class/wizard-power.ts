@@ -35,7 +35,7 @@ export const GhostSound = Abilities.defineAbility('wizard/power/ghost-sound', {
     ),
   ],
   actions: [Actions.action({ name: 'Ghost Sound', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const Light = Abilities.defineAbility('wizard/power/light', {
@@ -50,7 +50,7 @@ export const Light = Abilities.defineAbility('wizard/power/light', {
     ),
   ],
   actions: [Actions.action({ name: 'Light', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }],
+  costs: [ActionEconomy.MinorActions],
 })
 
 export const MageHand = Abilities.defineAbility('wizard/power/mage-hand', {
@@ -64,7 +64,7 @@ export const MageHand = Abilities.defineAbility('wizard/power/mage-hand', {
     ),
   ],
   actions: [Actions.action({ name: 'Mage Hand', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }],
+  costs: [ActionEconomy.MinorActions],
 })
 
 export const Prestidigitation = Abilities.defineAbility('wizard/power/prestidigitation', {
@@ -79,7 +79,7 @@ export const Prestidigitation = Abilities.defineAbility('wizard/power/prestidigi
     ),
   ],
   actions: [Actions.action({ name: 'Prestidigitation', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const CloudOfDaggers = Abilities.defineAbility('wizard/power/cloud-of-daggers', {
@@ -94,7 +94,7 @@ export const CloudOfDaggers = Abilities.defineAbility('wizard/power/cloud-of-dag
     ),
   ],
   actions: [Actions.action({ name: 'Cloud of Daggers', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const MagicMissile = Abilities.defineAbility('wizard/power/magic-missile', {
@@ -109,7 +109,7 @@ export const MagicMissile = Abilities.defineAbility('wizard/power/magic-missile'
     ),
   ],
   actions: [Actions.action({ name: 'Magic Missile', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const RayOfFrost = Abilities.defineAbility('wizard/power/ray-of-frost', {
@@ -124,7 +124,7 @@ export const RayOfFrost = Abilities.defineAbility('wizard/power/ray-of-frost', {
     ),
   ],
   actions: [Actions.action({ name: 'Ray of Frost', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const ScorchingBurst = Abilities.defineAbility('wizard/power/scorching-burst', {
@@ -139,7 +139,7 @@ export const ScorchingBurst = Abilities.defineAbility('wizard/power/scorching-bu
     ),
   ],
   actions: [Actions.action({ name: 'Scorching Burst', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const Thunderwave = Abilities.defineAbility('wizard/power/thunderwave', {
@@ -154,7 +154,7 @@ export const Thunderwave = Abilities.defineAbility('wizard/power/thunderwave', {
     ),
   ],
   actions: [Actions.action({ name: 'Thunderwave', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const BurningHands = Abilities.defineAbility('wizard/power/burning-hands', {
@@ -170,7 +170,7 @@ export const BurningHands = Abilities.defineAbility('wizard/power/burning-hands'
   ],
   actions: [Actions.action({ name: 'Burning Hands', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const ChillStrike = Abilities.defineAbility('wizard/power/chill-strike', {
@@ -186,7 +186,7 @@ export const ChillStrike = Abilities.defineAbility('wizard/power/chill-strike', 
   ],
   actions: [Actions.action({ name: 'Chill Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const ForceOrb = Abilities.defineAbility('wizard/power/force-orb', {
@@ -203,7 +203,7 @@ export const ForceOrb = Abilities.defineAbility('wizard/power/force-orb', {
   ],
   actions: [Actions.action({ name: 'Force Orb', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const IcyTerrain = Abilities.defineAbility('wizard/power/icy-terrain', {
@@ -219,7 +219,7 @@ export const IcyTerrain = Abilities.defineAbility('wizard/power/icy-terrain', {
   ],
   actions: [Actions.action({ name: 'Icy Terrain', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const RayOfEnfeeblement = Abilities.defineAbility('wizard/power/ray-of-enfeeblement', {
@@ -236,7 +236,7 @@ export const RayOfEnfeeblement = Abilities.defineAbility('wizard/power/ray-of-en
   ],
   actions: [Actions.action({ name: 'Ray of Enfeeblement', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const AcidArrow = Abilities.defineAbility('wizard/power/acid-arrow', {
@@ -252,7 +252,7 @@ export const AcidArrow = Abilities.defineAbility('wizard/power/acid-arrow', {
   ],
   actions: [Actions.action({ name: 'Acid Arrow', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const FlamingSphere = Abilities.defineAbility('wizard/power/flaming-sphere', {
@@ -268,7 +268,7 @@ export const FlamingSphere = Abilities.defineAbility('wizard/power/flaming-spher
   ],
   actions: [Actions.action({ name: 'Flaming Sphere', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const FreezingCloud = Abilities.defineAbility('wizard/power/freezing-cloud', {
@@ -284,7 +284,7 @@ export const FreezingCloud = Abilities.defineAbility('wizard/power/freezing-clou
   ],
   actions: [Actions.action({ name: 'Freezing Cloud', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const Sleep = Abilities.defineAbility('wizard/power/sleep', {
@@ -300,7 +300,7 @@ export const Sleep = Abilities.defineAbility('wizard/power/sleep', {
   ],
   actions: [Actions.action({ name: 'Sleep', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const ExpeditiousRetreat = Abilities.defineAbility('wizard/power/expeditious-retreat', {
@@ -316,7 +316,7 @@ export const ExpeditiousRetreat = Abilities.defineAbility('wizard/power/expediti
   ],
   actions: [Actions.action({ name: 'Expeditious Retreat', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MoveActions }, { cost: 1 }],
+  costs: [ActionEconomy.MoveActions, { cost: 1 }],
 })
 
 export const FeatherFall = Abilities.defineAbility('wizard/power/feather-fall', {
@@ -348,7 +348,7 @@ export const Jump = Abilities.defineAbility('wizard/power/jump', {
   ],
   actions: [Actions.action({ name: 'Jump', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MoveActions }, { cost: 1 }],
+  costs: [ActionEconomy.MoveActions, { cost: 1 }],
 })
 
 export const Shield = Abilities.defineAbility('wizard/power/shield', {
@@ -364,7 +364,7 @@ export const Shield = Abilities.defineAbility('wizard/power/shield', {
   ],
   actions: [Actions.action({ name: 'Shield', class: ActionClass.Interrupt })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
+  costs: [ActionEconomy.ImmediateActions, { cost: 1 }],
 })
 
 export const ColorSpray = Abilities.defineAbility('wizard/power/color-spray', {
@@ -380,7 +380,7 @@ export const ColorSpray = Abilities.defineAbility('wizard/power/color-spray', {
   ],
   actions: [Actions.action({ name: 'Color Spray', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const FireShroud = Abilities.defineAbility('wizard/power/fire-shroud', {
@@ -396,7 +396,7 @@ export const FireShroud = Abilities.defineAbility('wizard/power/fire-shroud', {
   ],
   actions: [Actions.action({ name: 'Fire Shroud', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const IcyRays = Abilities.defineAbility('wizard/power/icy-rays', {
@@ -412,7 +412,7 @@ export const IcyRays = Abilities.defineAbility('wizard/power/icy-rays', {
   ],
   actions: [Actions.action({ name: 'Icy Rays', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const ShockSphere = Abilities.defineAbility('wizard/power/shock-sphere', {
@@ -429,7 +429,7 @@ export const ShockSphere = Abilities.defineAbility('wizard/power/shock-sphere', 
   ],
   actions: [Actions.action({ name: 'Shock Sphere', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const BigbysIcyGrasp = Abilities.defineAbility('wizard/power/bigbys-icy-grasp', {
@@ -445,7 +445,7 @@ export const BigbysIcyGrasp = Abilities.defineAbility('wizard/power/bigbys-icy-g
   ],
   actions: [Actions.action({ name: "Bigby's Icy Grasp", class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const Fireball = Abilities.defineAbility('wizard/power/fireball', {
@@ -461,7 +461,7 @@ export const Fireball = Abilities.defineAbility('wizard/power/fireball', {
   ],
   actions: [Actions.action({ name: 'Fireball', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const StinkingCloud = Abilities.defineAbility('wizard/power/stinking-cloud', {
@@ -477,7 +477,7 @@ export const StinkingCloud = Abilities.defineAbility('wizard/power/stinking-clou
   ],
   actions: [Actions.action({ name: 'Stinking Cloud', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const Web = Abilities.defineAbility('wizard/power/web', {
@@ -493,7 +493,7 @@ export const Web = Abilities.defineAbility('wizard/power/web', {
   ],
   actions: [Actions.action({ name: 'Web', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const DimensionDoor = Abilities.defineAbility('wizard/power/dimension-door', {
@@ -509,7 +509,7 @@ export const DimensionDoor = Abilities.defineAbility('wizard/power/dimension-doo
   ],
   actions: [Actions.action({ name: 'Dimension Door', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MoveActions }, { cost: 1 }],
+  costs: [ActionEconomy.MoveActions, { cost: 1 }],
 })
 
 export const DisguiseSelf = Abilities.defineAbility('wizard/power/disguise-self', {
@@ -525,7 +525,7 @@ export const DisguiseSelf = Abilities.defineAbility('wizard/power/disguise-self'
   ],
   actions: [Actions.action({ name: 'Disguise Self', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const DispelMagic = Abilities.defineAbility('wizard/power/dispel-magic', {
@@ -541,7 +541,7 @@ export const DispelMagic = Abilities.defineAbility('wizard/power/dispel-magic', 
   ],
   actions: [Actions.action({ name: 'Dispel Magic', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const Invisibility = Abilities.defineAbility('wizard/power/invisibility', {
@@ -557,7 +557,7 @@ export const Invisibility = Abilities.defineAbility('wizard/power/invisibility',
   ],
   actions: [Actions.action({ name: 'Invisibility', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const Levitate = Abilities.defineAbility('wizard/power/levitate', {
@@ -573,7 +573,7 @@ export const Levitate = Abilities.defineAbility('wizard/power/levitate', {
   ],
   actions: [Actions.action({ name: 'Levitate', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MoveActions }, { cost: 1 }],
+  costs: [ActionEconomy.MoveActions, { cost: 1 }],
 })
 
 export const WallOfFog = Abilities.defineAbility('wizard/power/wall-of-fog', {
@@ -589,7 +589,7 @@ export const WallOfFog = Abilities.defineAbility('wizard/power/wall-of-fog', {
   ],
   actions: [Actions.action({ name: 'Wall of Fog', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const FireBurst = Abilities.defineAbility('wizard/power/fire-burst', {
@@ -605,7 +605,7 @@ export const FireBurst = Abilities.defineAbility('wizard/power/fire-burst', {
   ],
   actions: [Actions.action({ name: 'Fire Burst', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const LightningBolt = Abilities.defineAbility('wizard/power/lightning-bolt', {
@@ -621,7 +621,7 @@ export const LightningBolt = Abilities.defineAbility('wizard/power/lightning-bol
   ],
   actions: [Actions.action({ name: 'Lightning Bolt', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SpectralRam = Abilities.defineAbility('wizard/power/spectral-ram', {
@@ -638,7 +638,7 @@ export const SpectralRam = Abilities.defineAbility('wizard/power/spectral-ram', 
   ],
   actions: [Actions.action({ name: 'Spectral Ram', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const WintersWrath = Abilities.defineAbility('wizard/power/winters-wrath', {
@@ -654,7 +654,7 @@ export const WintersWrath = Abilities.defineAbility('wizard/power/winters-wrath'
   ],
   actions: [Actions.action({ name: "Winter's Wrath", class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const IceStorm = Abilities.defineAbility('wizard/power/ice-storm', {
@@ -670,7 +670,7 @@ export const IceStorm = Abilities.defineAbility('wizard/power/ice-storm', {
   ],
   actions: [Actions.action({ name: 'Ice Storm', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const LightningSerpent = Abilities.defineAbility('wizard/power/lightning-serpent', {
@@ -686,7 +686,7 @@ export const LightningSerpent = Abilities.defineAbility('wizard/power/lightning-
   ],
   actions: [Actions.action({ name: 'Lightning Serpent', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const MordenkainensSword = Abilities.defineAbility('wizard/power/mordenkainens-sword', {
@@ -702,7 +702,7 @@ export const MordenkainensSword = Abilities.defineAbility('wizard/power/mordenka
   ],
   actions: [Actions.action({ name: "Mordenkainen's Sword", class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const WallOfFire = Abilities.defineAbility('wizard/power/wall-of-fire', {
@@ -718,7 +718,7 @@ export const WallOfFire = Abilities.defineAbility('wizard/power/wall-of-fire', {
   ],
   actions: [Actions.action({ name: 'Wall of Fire', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const ArcaneGate = Abilities.defineAbility('wizard/power/arcane-gate', {
@@ -734,7 +734,7 @@ export const ArcaneGate = Abilities.defineAbility('wizard/power/arcane-gate', {
   ],
   actions: [Actions.action({ name: 'Arcane Gate', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const Blur = Abilities.defineAbility('wizard/power/blur', {
@@ -750,7 +750,7 @@ export const Blur = Abilities.defineAbility('wizard/power/blur', {
   ],
   actions: [Actions.action({ name: 'Blur', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const MirrorImage = Abilities.defineAbility('wizard/power/mirror-image', {
@@ -766,7 +766,7 @@ export const MirrorImage = Abilities.defineAbility('wizard/power/mirror-image', 
   ],
   actions: [Actions.action({ name: 'Mirror Image', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const Resistance = Abilities.defineAbility('wizard/power/resistance', {
@@ -782,7 +782,7 @@ export const Resistance = Abilities.defineAbility('wizard/power/resistance', {
   ],
   actions: [Actions.action({ name: 'Resistance', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const AllWizardPowers = [

@@ -176,7 +176,7 @@ export const Level2 = Traits.defineTrait('rogue/level-2', {
 export const CunningAction = Abilities.defineAbility('rogue/cunning-action', {
   name: 'Cunning Action',
   prerequisites: [Traits.traitPrerequisite(Level2)],
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+  costs: [ActionEconomy.BonusActions],
   actions: [
     Actions.action({
       class: ActionClass.Action,
@@ -202,7 +202,7 @@ export const SteadyAim = Abilities.defineAbility('rogue/steady-aim', {
   actions: [
     Actions.action({
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+      costs: [ActionEconomy.BonusActions],
       requirement: "You haven't moved this turn.",
       effects: [
         Actions.descriptive('You have Advantage on your next attack roll on the current turn. Your Speed is then 0 until the end of the turn.'),
@@ -295,7 +295,7 @@ export const CunningStrike = Abilities.defineAbility('rogue/cunning-strike', {
 export const UncannyDodge = Abilities.defineAbility('rogue/uncanny-dodge', {
   name: 'Uncanny Dodge',
   prerequisites: [Traits.traitPrerequisite(Level5)],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
@@ -716,13 +716,13 @@ export const MageHandLegerdemain = Traits.defineTrait('rogue/mage-hand-legerdema
             Actions.action({
               name: 'Mage Hand (Legerdemain)',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+              costs: [ActionEconomy.BonusActions],
               effects: [Actions.descriptive('You can make the hand Invisible.')],
             }),
             Actions.action({
               name: 'Control the Hand (Legerdemain)',
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+              costs: [ActionEconomy.BonusActions],
               effects: [Actions.descriptive('You can make Dexterity (Sleight of Hand) checks through the hand.')],
             }),
           ]),
@@ -763,7 +763,7 @@ export const SpellThief = Abilities.defineAbility('rogue/spell-thief', {
   name: 'Spell Thief',
   prerequisites: [Traits.traitPrerequisite(ArcaneTrickster), Traits.traitPrerequisite(Level17)],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }, { cost: 1 }],
+  costs: [ActionEconomy.Reactions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'The use is expended only if you steal a spell.',
@@ -817,7 +817,7 @@ export const InfiltrationExpertise = Traits.defineTrait('rogue/infiltration-expe
           actions: Patches.set([
             Actions.action({
               class: ActionClass.Action,
-              costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+              costs: [ActionEconomy.BonusActions],
               requirement: "You haven't moved this turn.",
               effects: [Actions.descriptive('You have Advantage on your next attack roll on the current turn.')],
             }),
@@ -957,7 +957,7 @@ export const Soulknife = Traits.defineTrait('rogue/soulknife', {
 export const PsiBolsteredKnack = Abilities.defineAbility('rogue/psi-bolstered-knack', {
   name: 'Psi-Bolstered Knack',
   prerequisites: [Traits.traitPrerequisite(Soulknife)],
-  costs: [{ cost: 1, resource: SoulknifeEnergyDice }],
+  costs: [SoulknifeEnergyDice],
   actions: [
     Actions.action({
       description: 'The die is expended only if the check then succeeds.',
@@ -997,16 +997,13 @@ export const PsychicWhispers = Abilities.defineAbility('rogue/psychic-whispers',
     Actions.action({
       name: 'First Use',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
+      costs: [ActionEconomy.Actions, { cost: 1 }],
       effects: [usePsychicWhispers],
     }),
     Actions.action({
       name: 'Later Uses',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.Actions },
-        { cost: 1, resource: SoulknifeEnergyDice },
-      ],
+      costs: [ActionEconomy.Actions, SoulknifeEnergyDice],
       effects: [usePsychicWhispers],
     }),
   ],
@@ -1026,7 +1023,7 @@ export const PsychicBlades = Abilities.defineAbility('rogue/psychic-blades', {
     Actions.attack({
       name: 'Attack with a Psychic Blade',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       tags: [WeaponAttack, Melee],
       range: 5,
       offense: FinesseAttack,
@@ -1038,7 +1035,7 @@ export const PsychicBlades = Abilities.defineAbility('rogue/psychic-blades', {
     Actions.attack({
       name: 'Throw a Psychic Blade',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+      costs: [ActionEconomy.Actions],
       tags: [WeaponAttack, Ranged],
       range: 60,
       offense: FinesseAttack,
@@ -1050,7 +1047,7 @@ export const PsychicBlades = Abilities.defineAbility('rogue/psychic-blades', {
     Actions.attack({
       name: 'Attack with a Second Blade',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+      costs: [ActionEconomy.BonusActions],
       tags: [WeaponAttack, Melee],
       range: 5,
       offense: FinesseAttack,
@@ -1062,7 +1059,7 @@ export const PsychicBlades = Abilities.defineAbility('rogue/psychic-blades', {
     Actions.attack({
       name: 'Throw a Second Blade',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+      costs: [ActionEconomy.BonusActions],
       tags: [WeaponAttack, Ranged],
       range: 60,
       offense: FinesseAttack,
@@ -1081,7 +1078,7 @@ export const SoulBlades = Abilities.defineAbility('rogue/soul-blades', {
     Actions.action({
       name: 'Homing Strikes',
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: SoulknifeEnergyDice }],
+      costs: [SoulknifeEnergyDice],
       trigger: {
         event: TriggerEvent.FailsTest,
         tests: [AttackRoll],
@@ -1092,10 +1089,7 @@ export const SoulBlades = Abilities.defineAbility('rogue/soul-blades', {
     Actions.action({
       name: 'Psychic Teleportation',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.BonusActions },
-        { cost: 1, resource: SoulknifeEnergyDice },
-      ],
+      costs: [ActionEconomy.BonusActions, SoulknifeEnergyDice],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.descriptive(
@@ -1112,7 +1106,7 @@ export const PsychicVeil = Abilities.defineAbility('rogue/psychic-veil', {
   name: 'Psychic Veil',
   prerequisites: [Traits.traitPrerequisite(Soulknife), Traits.traitPrerequisite(Level13)],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Action,
@@ -1133,7 +1127,7 @@ export const PsychicVeil = Abilities.defineAbility('rogue/psychic-veil', {
       name: 'Restore Psychic Veil',
       description: 'You regain an expended use of this feature.',
       class: ActionClass.Free,
-      costs: [{ cost: 1, resource: SoulknifeEnergyDice }],
+      costs: [SoulknifeEnergyDice],
     }),
   ],
 })
@@ -1217,7 +1211,7 @@ export const Thief = Traits.defineTrait('rogue/thief', {
 export const FastHands = Abilities.defineAbility('rogue/fast-hands', {
   name: 'Fast Hands',
   prerequisites: [Traits.traitPrerequisite(Thief)],
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+  costs: [ActionEconomy.BonusActions],
   actions: [
     Actions.action({
       name: 'Sleight of Hand',

@@ -19,7 +19,7 @@ export const Allegro = Abilities.defineAbility('spell/allegro', {
       effects: [Actions.select({ range: 30 })],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const CausticBlast = Abilities.defineAbility('spell/caustic-blast', {
@@ -55,7 +55,7 @@ export const ClingingIce = Abilities.defineAbility('spell/clinging-ice', {
       effects: [Actions.select({ range: 30 })],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const CourageousAnthem = Abilities.defineAbility('spell/courageous-anthem', {
@@ -72,7 +72,7 @@ export const CourageousAnthem = Abilities.defineAbility('spell/courageous-anthem
       effects: [Actions.select({ area: { type: AreaShape.Sphere, radius: 60 } })],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Daze = Abilities.defineAbility('spell/daze', {
@@ -135,7 +135,7 @@ export const DirgeOfDoom = Abilities.defineAbility('spell/dirge-of-doom', {
       effects: [Actions.select({ area: { type: AreaShape.Sphere, radius: 30 } })],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const DiscernSecrets = Abilities.defineAbility('spell/discern-secrets', {
@@ -152,7 +152,7 @@ export const DiscernSecrets = Abilities.defineAbility('spell/discern-secrets', {
       effects: [Actions.select({ range: 30 })],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const DivineLance = Abilities.defineAbility('spell/divine-lance', {
@@ -206,7 +206,7 @@ export const EvilEye = Abilities.defineAbility('spell/evil-eye', {
       effects: [Actions.select({ range: 30 })],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Figment = Abilities.defineAbility('spell/figment', {
@@ -310,7 +310,7 @@ export const Guidance = Abilities.defineAbility('spell/guidance', {
       effects: [Actions.select({ range: 30 })],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const HouseOfImaginaryWalls = Abilities.defineAbility('spell/house-of-imaginary-walls', {
@@ -326,7 +326,7 @@ export const HouseOfImaginaryWalls = Abilities.defineAbility('spell/house-of-ima
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Ignition = Abilities.defineAbility('spell/ignition', {
@@ -400,7 +400,7 @@ export const Message = Abilities.defineAbility('spell/message', {
       effects: [Actions.select({ range: 120 })],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const NudgeFate = Abilities.defineAbility('spell/nudge-fate', {
@@ -417,7 +417,7 @@ export const NudgeFate = Abilities.defineAbility('spell/nudge-fate', {
       effects: [Actions.select({ range: 30 })],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Prestidigitation = Abilities.defineAbility('spell/prestidigitation', {
@@ -453,7 +453,7 @@ export const RallyingAnthem = Abilities.defineAbility('spell/rallying-anthem', {
       effects: [Actions.select({ area: { type: AreaShape.Sphere, radius: 60 } })],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const ReadAura = Abilities.defineAbility('spell/read-aura', {
@@ -489,7 +489,7 @@ export const Shield = Abilities.defineAbility('spell/shield', {
       class: ActionClass.Action,
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const ShroudOfNight = Abilities.defineAbility('spell/shroud-of-night', {
@@ -506,7 +506,7 @@ export const ShroudOfNight = Abilities.defineAbility('spell/shroud-of-night', {
       effects: [Actions.select({ range: 30 })],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Sigil = Abilities.defineAbility('spell/sigil', {
@@ -542,7 +542,7 @@ export const SongOfMarching = Abilities.defineAbility('spell/song-of-marching', 
       effects: [Actions.select({ area: { type: AreaShape.Sphere, radius: 60 } })],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const SongOfStrength = Abilities.defineAbility('spell/song-of-strength', {
@@ -559,7 +559,7 @@ export const SongOfStrength = Abilities.defineAbility('spell/song-of-strength', 
       effects: [Actions.select({ area: { type: AreaShape.Sphere, radius: 60 } })],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const Stabilize = Abilities.defineAbility('spell/stabilize', {
@@ -595,7 +595,7 @@ export const StokeTheHeart = Abilities.defineAbility('spell/stoke-the-heart', {
       effects: [Actions.select({ range: 30 })],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const SummonInstrument = Abilities.defineAbility('spell/summon-instrument', {
@@ -687,7 +687,7 @@ export const TripleTime = Abilities.defineAbility('spell/triple-time', {
       effects: [Actions.select({ area: { type: AreaShape.Sphere, radius: 60 } })],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const UpliftingOverture = Abilities.defineAbility('spell/uplifting-overture', {
@@ -704,7 +704,7 @@ export const UpliftingOverture = Abilities.defineAbility('spell/uplifting-overtu
       effects: [Actions.select({ range: 60 })],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const VitalityLash = Abilities.defineAbility('spell/vitality-lash', {
@@ -759,7 +759,7 @@ export const WildingWord = Abilities.defineAbility('spell/wilding-word', {
       effects: [Actions.select({ range: 30 })],
     }),
   ],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }],
+  costs: [ActionEconomy.Actions],
 })
 
 export const AllCantrips = [

@@ -162,7 +162,7 @@ export const LayOnHands = Abilities.defineAbility('paladin/lay-on-hands', {
     Actions.action({
       name: 'Healing Touch',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+      costs: [ActionEconomy.BonusActions],
       effects: [
         Actions.select({
           range: TouchRange,
@@ -218,7 +218,7 @@ export const PaladinsSmite = Abilities.defineAbility('paladin/paladins-smite', {
   description: 'You always have **Divine Smite** prepared.',
   prerequisites: [Traits.traitPrerequisite(Level2)],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Divine Smite',
@@ -236,8 +236,6 @@ export const ChannelDivinityPool = ResourcePools.defineResourcePool('paladin/cha
     { period: GameTimeUnit.ShortRest, amount: 1 },
   ],
 })
-
-const channelDivinity = { cost: 1, resource: ChannelDivinityPool }
 
 export const ChannelDivinity = Traits.defineTrait('paladin/channel-divinity', {
   name: 'Channel Divinity',
@@ -262,7 +260,7 @@ export const Level3 = Traits.defineTrait('paladin/level-3', {
 export const DivineSense = Abilities.defineAbility('paladin/divine-sense', {
   name: 'Divine Sense',
   prerequisites: [Traits.traitPrerequisite(Level3)],
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, channelDivinity],
+  costs: [ActionEconomy.BonusActions, ChannelDivinityPool],
   actions: [
     Actions.action({
       description: 'The effect ends early if you have the Incapacitated condition.',
@@ -320,7 +318,7 @@ export const FaithfulSteed = Abilities.defineAbility('paladin/faithful-steed', {
   description: 'You always have **Find Steed** prepared.',
   prerequisites: [Traits.traitPrerequisite(Level5)],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }, { cost: 1 }],
+  costs: [ActionEconomy.Actions, { cost: 1 }],
   actions: [
     Actions.action({
       name: 'Find Steed',
@@ -406,7 +404,7 @@ const untilDamaged = [ActionDurations.minutes(1), ActionDurations.endsOn({ event
 export const AbjureFoes = Abilities.defineAbility('paladin/abjure-foes', {
   name: 'Abjure Foes',
   prerequisites: [Traits.traitPrerequisite(Level9)],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }, channelDivinity],
+  costs: [ActionEconomy.Actions, ChannelDivinityPool],
   actions: [
     Actions.action({
       description: 'You present your Holy Symbol or weapon and overwhelm foes you can see with awe.',
@@ -671,7 +669,7 @@ export const SacredWeapon = Abilities.defineAbility('paladin/sacred-weapon', {
         "You imbue one Melee weapon you are holding with positive energy. The effect ends early if you use this feature again, if you aren't carrying the weapon, or if you end it (no action required).",
       class: ActionClass.Free,
       requirement: 'You are taking the Attack action.',
-      costs: [channelDivinity],
+      costs: [ChannelDivinityPool],
       effects: [
         Actions.on(ActionRole.Self, [
           Actions.condition('Sacred Weapon', {
@@ -714,7 +712,7 @@ export const HolyNimbus = Abilities.defineAbility('paladin/holy-nimbus', {
   name: 'Holy Nimbus',
   prerequisites: [Traits.traitPrerequisite(OathOfDevotion), Traits.traitPrerequisite(Level20)],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -788,7 +786,7 @@ export const OathOfGlory = Traits.defineTrait('paladin/oath-of-glory', {
 export const InspiringSmite = Abilities.defineAbility('paladin/inspiring-smite', {
   name: 'Inspiring Smite',
   prerequisites: [Traits.traitPrerequisite(OathOfGlory)],
-  costs: [channelDivinity],
+  costs: [ChannelDivinityPool],
   actions: [
     Actions.action({
       description: 'You divide Temporary Hit Points equal to **2d8 + your Paladin level** among the targets however you like.',
@@ -809,7 +807,7 @@ export const InspiringSmite = Abilities.defineAbility('paladin/inspiring-smite',
 export const PeerlessAthlete = Abilities.defineAbility('paladin/peerless-athlete', {
   name: 'Peerless Athlete',
   prerequisites: [Traits.traitPrerequisite(OathOfGlory)],
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, channelDivinity],
+  costs: [ActionEconomy.BonusActions, ChannelDivinityPool],
   actions: [
     Actions.action({
       class: ActionClass.Action,
@@ -835,7 +833,7 @@ export const GloriousDefense = Abilities.defineAbility('paladin/glorious-defense
     size: AtLeastOneCharisma,
     refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
   },
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }, { cost: 1 }],
+  costs: [ActionEconomy.Reactions, { cost: 1 }],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
@@ -857,7 +855,7 @@ export const LivingLegend = Abilities.defineAbility('paladin/living-legend', {
   name: 'Living Legend',
   prerequisites: [Traits.traitPrerequisite(OathOfGlory), Traits.traitPrerequisite(Level20)],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'You can restore your use of this feature by expending a level 5 spell slot (no action required).',
@@ -876,7 +874,7 @@ export const LivingLegend = Abilities.defineAbility('paladin/living-legend', {
               Actions.action({
                 name: 'Reroll Saving Throw',
                 class: ActionClass.Reaction,
-                costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+                costs: [ActionEconomy.Reactions],
                 trigger: { event: TriggerEvent.FailsTest, tests: [SavingThrow] },
                 effects: [Actions.reroll()],
               }),
@@ -916,7 +914,7 @@ export const OathOfTheAncients = Traits.defineTrait('paladin/oath-of-the-ancient
 export const NaturesWrath = Abilities.defineAbility('paladin/natures-wrath', {
   name: "Nature's Wrath",
   prerequisites: [Traits.traitPrerequisite(OathOfTheAncients)],
-  costs: [{ cost: 1, resource: ActionEconomy.Actions }, channelDivinity],
+  costs: [ActionEconomy.Actions, ChannelDivinityPool],
   actions: [
     Actions.action({
       description: 'You conjure spectral vines, choosing which creatures you can see in the area they bind.',
@@ -988,7 +986,7 @@ export const ElderChampion = Abilities.defineAbility('paladin/elder-champion', {
   name: 'Elder Champion',
   prerequisites: [Traits.traitPrerequisite(OathOfTheAncients), Traits.traitPrerequisite(Level20)],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       description:
@@ -1046,7 +1044,7 @@ export const VowOfEnmity = Abilities.defineAbility('paladin/vow-of-enmity', {
     Actions.action({
       class: ActionClass.Free,
       requirement: 'You are taking the Attack action.',
-      costs: [channelDivinity],
+      costs: [ChannelDivinityPool],
       effects: [
         Actions.select({
           range: 30,
@@ -1077,7 +1075,7 @@ export const RelentlessAvenger = Abilities.defineAbility('paladin/relentless-ave
 export const SoulOfVengeance = Abilities.defineAbility('paladin/soul-of-vengeance', {
   name: 'Soul of Vengeance',
   prerequisites: [Traits.traitPrerequisite(OathOfVengeance), Traits.traitPrerequisite(Level15)],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
   actions: [
     Actions.action({
       description: 'You use this immediately after the attack hits or misses, and the creature must be within range of your attack.',
@@ -1096,7 +1094,7 @@ export const AvengingAngel = Abilities.defineAbility('paladin/avenging-angel', {
   name: 'Avenging Angel',
   prerequisites: [Traits.traitPrerequisite(OathOfVengeance), Traits.traitPrerequisite(Level20)],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       description:

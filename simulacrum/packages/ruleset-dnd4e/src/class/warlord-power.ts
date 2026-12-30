@@ -34,7 +34,7 @@ export const CommandersStrike = Abilities.defineAbility('warlord/power/commander
     ),
   ],
   actions: [Actions.action({ name: "Commander's Strike", class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const FuriousSmash = Abilities.defineAbility('warlord/power/furious-smash', {
@@ -50,7 +50,7 @@ export const FuriousSmash = Abilities.defineAbility('warlord/power/furious-smash
     ),
   ],
   actions: [Actions.action({ name: 'Furious Smash', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const VipersStrike = Abilities.defineAbility('warlord/power/vipers-strike', {
@@ -65,7 +65,7 @@ export const VipersStrike = Abilities.defineAbility('warlord/power/vipers-strike
     ),
   ],
   actions: [Actions.action({ name: "Viper's Strike", class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const WolfPackTactics = Abilities.defineAbility('warlord/power/wolf-pack-tactics', {
@@ -80,7 +80,7 @@ export const WolfPackTactics = Abilities.defineAbility('warlord/power/wolf-pack-
     ),
   ],
   actions: [Actions.action({ name: 'Wolf Pack Tactics', class: ActionClass.Action })],
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }],
+  costs: [ActionEconomy.StandardActions],
 })
 
 export const GuardingAttack = Abilities.defineAbility('warlord/power/guarding-attack', {
@@ -97,7 +97,7 @@ export const GuardingAttack = Abilities.defineAbility('warlord/power/guarding-at
   ],
   actions: [Actions.action({ name: 'Guarding Attack', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const HammerAndAnvil = Abilities.defineAbility('warlord/power/hammer-and-anvil', {
@@ -113,7 +113,7 @@ export const HammerAndAnvil = Abilities.defineAbility('warlord/power/hammer-and-
   ],
   actions: [Actions.action({ name: 'Hammer and Anvil', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const LeafOnTheWind = Abilities.defineAbility('warlord/power/leaf-on-the-wind', {
@@ -129,7 +129,7 @@ export const LeafOnTheWind = Abilities.defineAbility('warlord/power/leaf-on-the-
   ],
   actions: [Actions.action({ name: 'Leaf on the Wind', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const WarlordsFavor = Abilities.defineAbility('warlord/power/warlords-favor', {
@@ -145,7 +145,7 @@ export const WarlordsFavor = Abilities.defineAbility('warlord/power/warlords-fav
   ],
   actions: [Actions.action({ name: "Warlord's Favor", class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const BastionOfDefense = Abilities.defineAbility('warlord/power/bastion-of-defense', {
@@ -161,7 +161,7 @@ export const BastionOfDefense = Abilities.defineAbility('warlord/power/bastion-o
   ],
   actions: [Actions.action({ name: 'Bastion of Defense', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const LeadTheAttack = Abilities.defineAbility('warlord/power/lead-the-attack', {
@@ -177,7 +177,7 @@ export const LeadTheAttack = Abilities.defineAbility('warlord/power/lead-the-att
   ],
   actions: [Actions.action({ name: 'Lead the Attack', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const PinTheFoe = Abilities.defineAbility('warlord/power/pin-the-foe', {
@@ -193,7 +193,7 @@ export const PinTheFoe = Abilities.defineAbility('warlord/power/pin-the-foe', {
   ],
   actions: [Actions.action({ name: 'Pin the Foe', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const WhiteRavenOnslaught = Abilities.defineAbility('warlord/power/white-raven-onslaught', {
@@ -210,7 +210,7 @@ export const WhiteRavenOnslaught = Abilities.defineAbility('warlord/power/white-
   ],
   actions: [Actions.action({ name: 'White Raven Onslaught', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const AidTheInjured = Abilities.defineAbility('warlord/power/aid-the-injured', {
@@ -226,7 +226,7 @@ export const AidTheInjured = Abilities.defineAbility('warlord/power/aid-the-inju
   ],
   actions: [Actions.action({ name: 'Aid the Injured', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const CrescendoOfViolence = Abilities.defineAbility('warlord/power/crescendo-of-violence', {
@@ -242,7 +242,7 @@ export const CrescendoOfViolence = Abilities.defineAbility('warlord/power/cresce
   ],
   actions: [Actions.action({ name: 'Crescendo of Violence', class: ActionClass.Reaction })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
+  costs: [ActionEconomy.ImmediateActions, { cost: 1 }],
 })
 
 export const KnightsMove = Abilities.defineAbility('warlord/power/knights-move', {
@@ -258,7 +258,7 @@ export const KnightsMove = Abilities.defineAbility('warlord/power/knights-move',
   ],
   actions: [Actions.action({ name: "Knight's Move", class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MoveActions }, { cost: 1 }],
+  costs: [ActionEconomy.MoveActions, { cost: 1 }],
 })
 
 export const ShakeItOff = Abilities.defineAbility('warlord/power/shake-it-off', {
@@ -274,7 +274,7 @@ export const ShakeItOff = Abilities.defineAbility('warlord/power/shake-it-off', 
   ],
   actions: [Actions.action({ name: 'Shake It Off', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const HoldTheLine = Abilities.defineAbility('warlord/power/hold-the-line', {
@@ -290,7 +290,7 @@ export const HoldTheLine = Abilities.defineAbility('warlord/power/hold-the-line'
   ],
   actions: [Actions.action({ name: 'Hold the Line', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const InspiringWarCry = Abilities.defineAbility('warlord/power/inspiring-war-cry', {
@@ -307,7 +307,7 @@ export const InspiringWarCry = Abilities.defineAbility('warlord/power/inspiring-
   ],
   actions: [Actions.action({ name: 'Inspiring War Cry', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SteelMonsoon = Abilities.defineAbility('warlord/power/steel-monsoon', {
@@ -324,7 +324,7 @@ export const SteelMonsoon = Abilities.defineAbility('warlord/power/steel-monsoon
   ],
   actions: [Actions.action({ name: 'Steel Monsoon', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const WarlordsStrike = Abilities.defineAbility('warlord/power/warlords-strike', {
@@ -340,7 +340,7 @@ export const WarlordsStrike = Abilities.defineAbility('warlord/power/warlords-st
   ],
   actions: [Actions.action({ name: "Warlord's Strike", class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const StandTheFallen = Abilities.defineAbility('warlord/power/stand-the-fallen', {
@@ -357,7 +357,7 @@ export const StandTheFallen = Abilities.defineAbility('warlord/power/stand-the-f
   ],
   actions: [Actions.action({ name: 'Stand the Fallen', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const TurningPoint = Abilities.defineAbility('warlord/power/turning-point', {
@@ -373,7 +373,7 @@ export const TurningPoint = Abilities.defineAbility('warlord/power/turning-point
   ],
   actions: [Actions.action({ name: 'Turning Point', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const VillainsNightmare = Abilities.defineAbility('warlord/power/villains-nightmare', {
@@ -389,7 +389,7 @@ export const VillainsNightmare = Abilities.defineAbility('warlord/power/villains
   ],
   actions: [Actions.action({ name: "Villain's Nightmare", class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const GuideTheCharge = Abilities.defineAbility('warlord/power/guide-the-charge', {
@@ -405,7 +405,7 @@ export const GuideTheCharge = Abilities.defineAbility('warlord/power/guide-the-c
   ],
   actions: [Actions.action({ name: 'Guide the Charge', class: ActionClass.Interrupt })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
+  costs: [ActionEconomy.ImmediateActions, { cost: 1 }],
 })
 
 export const InspiringReaction = Abilities.defineAbility('warlord/power/inspiring-reaction', {
@@ -421,7 +421,7 @@ export const InspiringReaction = Abilities.defineAbility('warlord/power/inspirin
   ],
   actions: [Actions.action({ name: 'Inspiring Reaction', class: ActionClass.Reaction })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
+  costs: [ActionEconomy.ImmediateActions, { cost: 1 }],
 })
 
 export const QuickStep = Abilities.defineAbility('warlord/power/quick-step', {
@@ -437,7 +437,7 @@ export const QuickStep = Abilities.defineAbility('warlord/power/quick-step', {
   ],
   actions: [Actions.action({ name: 'Quick Step', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const StandTough = Abilities.defineAbility('warlord/power/stand-tough', {
@@ -453,7 +453,7 @@ export const StandTough = Abilities.defineAbility('warlord/power/stand-tough', {
   ],
   actions: [Actions.action({ name: 'Stand Tough', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const LionsRoar = Abilities.defineAbility('warlord/power/lions-roar', {
@@ -470,7 +470,7 @@ export const LionsRoar = Abilities.defineAbility('warlord/power/lions-roar', {
   ],
   actions: [Actions.action({ name: "Lion's Roar", class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SunderArmor = Abilities.defineAbility('warlord/power/sunder-armor', {
@@ -486,7 +486,7 @@ export const SunderArmor = Abilities.defineAbility('warlord/power/sunder-armor',
   ],
   actions: [Actions.action({ name: 'Sunder Armor', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SurpriseAttack = Abilities.defineAbility('warlord/power/surprise-attack', {
@@ -502,7 +502,7 @@ export const SurpriseAttack = Abilities.defineAbility('warlord/power/surprise-at
   ],
   actions: [Actions.action({ name: 'Surprise Attack', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const SurroundFoe = Abilities.defineAbility('warlord/power/surround-foe', {
@@ -518,7 +518,7 @@ export const SurroundFoe = Abilities.defineAbility('warlord/power/surround-foe',
   ],
   actions: [Actions.action({ name: 'Surround Foe', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.ShortRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const IronDragonCharge = Abilities.defineAbility('warlord/power/iron-dragon-charge', {
@@ -535,7 +535,7 @@ export const IronDragonCharge = Abilities.defineAbility('warlord/power/iron-drag
   ],
   actions: [Actions.action({ name: 'Iron Dragon Charge', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const KnockThemDown = Abilities.defineAbility('warlord/power/knock-them-down', {
@@ -551,7 +551,7 @@ export const KnockThemDown = Abilities.defineAbility('warlord/power/knock-them-d
   ],
   actions: [Actions.action({ name: 'Knock Them Down', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const WhiteRavenStrike = Abilities.defineAbility('warlord/power/white-raven-strike', {
@@ -567,7 +567,7 @@ export const WhiteRavenStrike = Abilities.defineAbility('warlord/power/white-rav
   ],
   actions: [Actions.action({ name: 'White Raven Strike', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const DefensiveRally = Abilities.defineAbility('warlord/power/defensive-rally', {
@@ -583,7 +583,7 @@ export const DefensiveRally = Abilities.defineAbility('warlord/power/defensive-r
   ],
   actions: [Actions.action({ name: 'Defensive Rally', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.StandardActions }, { cost: 1 }],
+  costs: [ActionEconomy.StandardActions, { cost: 1 }],
 })
 
 export const EaseSuffering = Abilities.defineAbility('warlord/power/ease-suffering', {
@@ -599,7 +599,7 @@ export const EaseSuffering = Abilities.defineAbility('warlord/power/ease-sufferi
   ],
   actions: [Actions.action({ name: 'Ease Suffering', class: ActionClass.Action })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.MinorActions }, { cost: 1 }],
+  costs: [ActionEconomy.MinorActions, { cost: 1 }],
 })
 
 export const TacticalShift = Abilities.defineAbility('warlord/power/tactical-shift', {
@@ -615,7 +615,7 @@ export const TacticalShift = Abilities.defineAbility('warlord/power/tactical-shi
   ],
   actions: [Actions.action({ name: 'Tactical Shift', class: ActionClass.Interrupt })],
   resource: { size: 1, refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }] },
-  costs: [{ cost: 1, resource: ActionEconomy.ImmediateActions }, { cost: 1 }],
+  costs: [ActionEconomy.ImmediateActions, { cost: 1 }],
 })
 
 export const AllWarlordPowers = [

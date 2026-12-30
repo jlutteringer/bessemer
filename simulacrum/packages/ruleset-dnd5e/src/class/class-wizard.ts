@@ -758,7 +758,7 @@ export const ArcaneWard = Abilities.defineAbility('wizard/arcane-ward', {
       name: 'Restore the Ward',
       description: 'You expend a spell slot, and the ward regains Hit Points equal to **twice its level**.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+      costs: [ActionEconomy.BonusActions],
     }),
   ],
 })
@@ -766,7 +766,7 @@ export const ArcaneWard = Abilities.defineAbility('wizard/arcane-ward', {
 export const ProjectedWard = Abilities.defineAbility('wizard/projected-ward', {
   name: 'Projected Ward',
   prerequisites: [Traits.traitPrerequisite(Abjurer), Traits.traitPrerequisite(Level6)],
-  costs: [{ cost: 1, resource: ActionEconomy.Reactions }],
+  costs: [ActionEconomy.Reactions],
   actions: [
     Actions.action({
       class: ActionClass.Reaction,
@@ -797,7 +797,7 @@ export const SpellBreaker = Abilities.defineAbility('wizard/spell-breaker', {
       name: 'Dispel Magic',
       description: 'You cast the spell as a Bonus Action.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+      costs: [ActionEconomy.BonusActions],
     }),
   ],
 })
@@ -986,7 +986,7 @@ export const TheThirdEye = Abilities.defineAbility('wizard/the-third-eye', {
       { period: GameTimeUnit.LongRest, amount: RelativeAmount.All },
     ],
   },
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }, { cost: 1 }],
+  costs: [ActionEconomy.BonusActions, { cost: 1 }],
   actions: [
     Actions.action({
       description: 'The benefit lasts until you start a Short or Long Rest.',
@@ -1341,7 +1341,7 @@ export const ImprovedIllusions = Abilities.defineAbility('wizard/improved-illusi
       name: 'Minor Illusion',
       description: 'You cast the cantrip as a Bonus Action. However you cast it, you can create both a sound and an image with a single casting.',
       class: ActionClass.Action,
-      costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+      costs: [ActionEconomy.BonusActions],
     }),
   ],
 })
@@ -1359,19 +1359,13 @@ export const PhantasmalCreatures = Abilities.defineAbility('wizard/phantasmal-cr
       name: 'Summon Beast',
       description: 'You cast the Illusion version of the spell without expending a spell slot. The creature has half its normal Hit Points.',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.Actions },
-        { cost: 1, resource: PhantasmalSummonBeast },
-      ],
+      costs: [ActionEconomy.Actions, PhantasmalSummonBeast],
     }),
     Actions.action({
       name: 'Summon Fey',
       description: 'You cast the Illusion version of the spell without expending a spell slot. The creature has half its normal Hit Points.',
       class: ActionClass.Action,
-      costs: [
-        { cost: 1, resource: ActionEconomy.Actions },
-        { cost: 1, resource: PhantasmalSummonFey },
-      ],
+      costs: [ActionEconomy.Actions, PhantasmalSummonFey],
     }),
   ],
 })
@@ -1392,7 +1386,7 @@ export const IllusorySelf = Abilities.defineAbility('wizard/illusory-self', {
       description:
         'An illusory duplicate of you appears between you and the attacker. The attack automatically misses, then the illusion dissipates.',
       class: ActionClass.Reaction,
-      costs: [{ cost: 1, resource: ActionEconomy.Reactions }, { cost: 1 }],
+      costs: [ActionEconomy.Reactions, { cost: 1 }],
       trigger: { event: TriggerEvent.HitByAttack },
     }),
     Actions.action({
@@ -1406,7 +1400,7 @@ export const IllusorySelf = Abilities.defineAbility('wizard/illusory-self', {
 export const IllusoryReality = Abilities.defineAbility('wizard/illusory-reality', {
   name: 'Illusory Reality',
   prerequisites: [Traits.traitPrerequisite(Illusionist), Traits.traitPrerequisite(Level14)],
-  costs: [{ cost: 1, resource: ActionEconomy.BonusActions }],
+  costs: [ActionEconomy.BonusActions],
   actions: [
     Actions.action({
       description:
