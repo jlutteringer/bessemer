@@ -118,40 +118,31 @@ export const SpellRepertoire = Traits.defineTrait('bard/spell-repertoire', {
     "The collection of spells you can cast is called your spell repertoire. At 1st level, you learn two 1st-rank occult spells of your choice and five occult cantrips of your choice. You choose these from the common spells from the [occult](trait:spellcasting/occult-spell-list) list or from other occult spells to which you have access. You can cast any spell in your spell repertoire by using a spell slot of an appropriate spell rank.\n\nYou add to this spell repertoire as you increase in level. Each time you get a spell slot (see the Bard Spells per Day table), you add a spell to your spell repertoire of the same rank. At 2nd level, you select another 1st-rank spell; at 3rd level, you select two 2nd-rank spells, and so on. When you add spells, you might add a higher-rank version of a spell you already have, so you can cast a heightened version of that spell.\n\nThough you gain them at the same rate, your spell slots and the spells in your spell repertoire are separate. If a feat or other ability adds a spell to your spell repertoire, it wouldn't give you another spell slot, and vice versa.\n\n**Swapping Spells In Your Repertoire**\n\nAs you gain new spells in your repertoire, you might want to replace some of the spells you previously learned. Each time you gain a level and learn new spells, you can swap out one of your old spells for a different spell of the same rank. This spell can be a cantrip. You can also swap out spells by retraining during [downtime](content:playing-the-game/retraining).",
   tags: [ClassFeature],
   effects: [
-    CharacterEffects.gainCharacterOption(SelectBardCantrip),
-    CharacterEffects.gainCharacterOption(SelectBardCantrip),
-    CharacterEffects.gainCharacterOption(SelectBardCantrip),
-    CharacterEffects.gainCharacterOption(SelectBardCantrip),
-    CharacterEffects.gainCharacterOption(SelectBardCantrip),
-    CharacterEffects.gainCharacterOption(SelectBardSpellRank1),
-    CharacterEffects.gainCharacterOption(SelectBardSpellRank1),
+    CharacterEffects.gainCharacterOption(SelectBardCantrip, { count: 5 }),
+    CharacterEffects.gainCharacterOption(SelectBardSpellRank1, { count: 2 }),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 2), [
       CharacterEffects.gainCharacterOption(SelectBardSpellRank1),
     ]),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
-      CharacterEffects.gainCharacterOption(SelectBardSpellRank2),
-      CharacterEffects.gainCharacterOption(SelectBardSpellRank2),
+      CharacterEffects.gainCharacterOption(SelectBardSpellRank2, { count: 2 }),
     ]),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 4), [
       CharacterEffects.gainCharacterOption(SelectBardSpellRank2),
     ]),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
-      CharacterEffects.gainCharacterOption(SelectBardSpellRank3),
-      CharacterEffects.gainCharacterOption(SelectBardSpellRank3),
+      CharacterEffects.gainCharacterOption(SelectBardSpellRank3, { count: 2 }),
     ]),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 6), [
       CharacterEffects.gainCharacterOption(SelectBardSpellRank3),
     ]),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [
-      CharacterEffects.gainCharacterOption(SelectBardSpellRank4),
-      CharacterEffects.gainCharacterOption(SelectBardSpellRank4),
+      CharacterEffects.gainCharacterOption(SelectBardSpellRank4, { count: 2 }),
     ]),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 8), [
       CharacterEffects.gainCharacterOption(SelectBardSpellRank4),
     ]),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [
-      CharacterEffects.gainCharacterOption(SelectBardSpellRank5),
-      CharacterEffects.gainCharacterOption(SelectBardSpellRank5),
+      CharacterEffects.gainCharacterOption(SelectBardSpellRank5, { count: 2 }),
     ]),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 10), [
       CharacterEffects.gainCharacterOption(SelectBardSpellRank5),

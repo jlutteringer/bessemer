@@ -61,12 +61,7 @@ export const WeaponMastery = Traits.defineTrait('fighter/weapon-mastery', {
   name: 'Weapon Mastery',
   description:
     'You can use the mastery properties of the kinds of Simple or Martial weapons you choose. Whenever you finish a Long Rest, you can change one of those choices.',
-  effects: Array.from(
-    {
-      length: 3,
-    },
-    () => CharacterEffects.gainLoadoutSlot(WeaponMasteryLoadout, {})
-  ),
+  effects: [CharacterEffects.gainLoadoutSlot(WeaponMasteryLoadout, { count: 3 })],
 })
 
 export const FighterSubclass = Tags.defineTraitTag('fighter/subclass', { name: 'Fighter Subclass' })
@@ -90,8 +85,7 @@ export const CoreTraits = Traits.defineTrait('fighter/core-traits', {
     CharacterEffects.gainTrait(Proficiencies.MediumArmor),
     CharacterEffects.gainTrait(Proficiencies.HeavyArmor),
     CharacterEffects.gainTrait(Proficiencies.Shields),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
+    CharacterEffects.gainCharacterOption(SelectSkillProficiency, { count: 2 }),
   ],
 })
 
@@ -524,9 +518,7 @@ export const CombatSuperiority = Traits.defineTrait('fighter/combat-superiority'
     'You learn maneuvers fueled by Superiority Dice. You can use only one maneuver per attack. Each time you learn new maneuvers, you can replace one you know with a different one.',
   effects: [
     CharacterEffects.gainResourcePool(SuperiorityDice),
-    CharacterEffects.gainCharacterOption(SelectManeuver),
-    CharacterEffects.gainCharacterOption(SelectManeuver),
-    CharacterEffects.gainCharacterOption(SelectManeuver),
+    CharacterEffects.gainCharacterOption(SelectManeuver, { count: 3 }),
     CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [
       CharacterEffects.modifyResourcePool(
         SuperiorityDice,
@@ -536,13 +528,9 @@ export const CombatSuperiority = Traits.defineTrait('fighter/combat-superiority'
           })
         )
       ),
-      CharacterEffects.gainCharacterOption(SelectManeuver),
-      CharacterEffects.gainCharacterOption(SelectManeuver),
+      CharacterEffects.gainCharacterOption(SelectManeuver, { count: 2 }),
     ]),
-    CharacterEffects.conditional(Traits.traitPrerequisite(Level10), [
-      CharacterEffects.gainCharacterOption(SelectManeuver),
-      CharacterEffects.gainCharacterOption(SelectManeuver),
-    ]),
+    CharacterEffects.conditional(Traits.traitPrerequisite(Level10), [CharacterEffects.gainCharacterOption(SelectManeuver, { count: 2 })]),
     CharacterEffects.conditional(Traits.traitPrerequisite(Level15), [
       CharacterEffects.modifyResourcePool(
         SuperiorityDice,
@@ -552,8 +540,7 @@ export const CombatSuperiority = Traits.defineTrait('fighter/combat-superiority'
           })
         )
       ),
-      CharacterEffects.gainCharacterOption(SelectManeuver),
-      CharacterEffects.gainCharacterOption(SelectManeuver),
+      CharacterEffects.gainCharacterOption(SelectManeuver, { count: 2 }),
     ]),
   ],
 })
@@ -733,11 +720,8 @@ export const EldritchKnightSpellcasting = Traits.defineTrait('fighter/eldritch-k
     ),
     CharacterEffects.modifyCharacteristic(ThirdCasterLevel, Attributes.modifier(Patches.sum(FighterLevel.variable))),
     CharacterEffects.gainTrait(ThirdCasterSlots),
-    CharacterEffects.gainCharacterOption(SelectEldritchKnightCantrip),
-    CharacterEffects.gainCharacterOption(SelectEldritchKnightCantrip),
-    CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel1),
-    CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel1),
-    CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel1),
+    CharacterEffects.gainCharacterOption(SelectEldritchKnightCantrip, { count: 2 }),
+    CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel1, { count: 3 }),
     CharacterEffects.conditional(Traits.traitPrerequisite(Level4), [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel1)]),
     CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel2)]),
     CharacterEffects.conditional(Traits.traitPrerequisite(Level8), [CharacterEffects.gainCharacterOption(SelectEldritchKnightSpellUpToLevel2)]),

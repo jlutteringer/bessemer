@@ -159,7 +159,7 @@ export const EnhancedFamiliar = Traits.defineTrait('feat/enhanced-familiar', {
   description:
     '*Animist, Druid, Magus, Sorcerer, Thaumaturge, Witch, Wizard*\n\n**Prerequisites** a familiar\n\nYou infuse your familiar with additional primal energy, increasing its abilities. You can select four familiar or master abilities each day, instead of two.\n\n**Special** [Witch] Add the bonus familiar abilities you gain for being a witch to this amount. [Wizard] If your arcane thesis is improved familiar attunement, your familiar’s base number of familiar abilities, before adding any extra abilities from the arcane thesis, is four.',
   tags: [Feat, ClassFeat, DruidFeat, WitchFeat, WizardFeat, FeatLevel2],
-  effects: [CharacterEffects.gainCharacterOption(SelectFamiliarAbility), CharacterEffects.gainCharacterOption(SelectFamiliarAbility)],
+  effects: [CharacterEffects.gainCharacterOption(SelectFamiliarAbility, { count: 2 })],
 })
 
 export const PoisonResistance = Traits.defineTrait('feat/poison-resistance', {

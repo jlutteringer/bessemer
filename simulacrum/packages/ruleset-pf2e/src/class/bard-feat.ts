@@ -123,13 +123,9 @@ export const CantripExpansion = Traits.defineTrait('feat/cantrip-expansion', {
     '*Bard, Cleric, Magus, Oracle, Psychic, Sorcerer, Witch, Wizard*\n\nStudy broadens your range of simple spells.\n\n**Prepared Caster (Cleric, Wizard, etc.)**: You can prepare two additional cantrips each day.\n\n**Spontaneous Caster (Bard, Sorcerer, etc.)**: Add two additional cantrips from your spell list to your repertoire.',
   tags: [Feat, ClassFeat, BardFeat, ClericFeat, WitchFeat, WizardFeat, FeatLevel2],
   effects: [
-    CharacterEffects.conditional(Traits.traitPrerequisite(SpellRepertoire), [
-      CharacterEffects.gainCharacterOption(SelectBardCantrip),
-      CharacterEffects.gainCharacterOption(SelectBardCantrip),
-    ]),
+    CharacterEffects.conditional(Traits.traitPrerequisite(SpellRepertoire), [CharacterEffects.gainCharacterOption(SelectBardCantrip, { count: 2 })]),
     CharacterEffects.conditional(Expressions.not(Traits.traitPrerequisite(SpellRepertoire)), [
-      CharacterEffects.gainLoadoutSlot(CantripLoadout),
-      CharacterEffects.gainLoadoutSlot(CantripLoadout),
+      CharacterEffects.gainLoadoutSlot(CantripLoadout, { count: 2 }),
     ]),
   ],
 })

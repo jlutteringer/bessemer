@@ -133,13 +133,14 @@ const walkCharacterOptions = (character: CharacterRecord, reservedTraits: Progre
   }
 
   const visit = (effects: Array<CharacterEffect>, level: number, unmatchedSelections: Array<CharacterSelection>) => {
-    CharacterEffects.filter(effects, CharacterEffects.GainCharacterOption).forEach(({ option }) => {
+    const options = CharacterEffects.filter(effects, CharacterEffects.GainCharacterOption).flatMap((it) => Arrays.repeat(it.option, it.count))
+    options.forEach((option) => {
       const evaluate = getEvaluatorSoFar(level)
       const universalAbilities = Abilities.getAbilities(ruleset).filter((it) => it.universal && it.prerequisites.every(evaluate))
       const held = {
         traits: [...ProgressionTables.getValues(traits), ...ProgressionTables.getValues(reservedTraits)],
         abilities: [
-          ...getGrantedAbilities(CharacterProgression.buildEffectsTable(level, { traits, choices, conditionalEffects }, ruleset)),
+          ...getGrantedAbilities(CharacterProgression.buildEffectsTable(level, { traits, choices, conditionalEffects }, ruleset), ruleset),
           ...universalAbilities.map((it) => it.id),
         ],
       }
@@ -230,8 +231,8 @@ const buildLazyExpressionContext = (
   return { variables }
 }
 
-const getGrantedAbilities = (effects: ProgressionTable<CharacterEffect>): Array<AbilityReference> => {
-  return CharacterEffects.filter(ProgressionTables.getValues(effects), CharacterEffects.GainAbility).map((it) => it.ability)
+const getGrantedAbilities = (effects: ProgressionTable<CharacterEffect>, ruleset: Ruleset): Array<AbilityReference> => {
+  return CharacterEffects.getGainedAbilities(ProgressionTables.getValues(effects), ruleset).map((it) => it.ability)
 }
 
 const getSelections = (choices: ProgressionTable<CharacterChoice>): ProgressionTable<CharacterSelection> => {

@@ -292,11 +292,7 @@ export const SelectBlessingOfKnowledge = CharacterOptions.selectTraitOption('cle
 export const BlessingsOfKnowledge = Traits.defineTrait('cleric/blessings-of-knowledge', {
   name: 'Blessings of Knowledge',
   description: "Your studies give you one type of **Artisan's Tools** and mastery of **two** fields of lore.",
-  effects: [
-    CharacterEffects.gainCharacterOption(SelectArtisansTools),
-    CharacterEffects.gainCharacterOption(SelectBlessingOfKnowledge),
-    CharacterEffects.gainCharacterOption(SelectBlessingOfKnowledge),
-  ],
+  effects: [CharacterEffects.gainCharacterOption(SelectArtisansTools), CharacterEffects.gainCharacterOption(SelectBlessingOfKnowledge, { count: 2 })],
 })
 
 export const SelectUnfetteredMindSave = CharacterOptions.selectTraitOption('cleric/select-unfettered-mind-save', {

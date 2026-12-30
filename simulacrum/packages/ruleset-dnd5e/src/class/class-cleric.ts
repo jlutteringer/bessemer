@@ -78,9 +78,7 @@ export const ClericSpellcasting = Traits.defineTrait('cleric/spellcasting', {
     ),
     CharacterEffects.modifyCharacteristic(FullCasterLevel, Attributes.modifier(Patches.sum(ClericLevel.variable))),
     CharacterEffects.gainTrait(FullCasterSlots),
-    CharacterEffects.gainCharacterOption(SelectCantrip),
-    CharacterEffects.gainCharacterOption(SelectCantrip),
-    CharacterEffects.gainCharacterOption(SelectCantrip),
+    CharacterEffects.gainCharacterOption(SelectCantrip, { count: 3 }),
   ],
 })
 
@@ -124,8 +122,7 @@ export const CoreTraits = Traits.defineTrait('cleric/core-traits', {
     CharacterEffects.gainTrait(Proficiencies.LightArmor),
     CharacterEffects.gainTrait(Proficiencies.MediumArmor),
     CharacterEffects.gainTrait(Proficiencies.Shields),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
+    CharacterEffects.gainCharacterOption(SelectSkillProficiency, { count: 2 }),
   ],
 })
 
@@ -154,32 +151,13 @@ export const Level1 = Traits.defineTrait('cleric/level-1', {
     ),
     CharacterEffects.gainTrait(ClericSpellcasting),
     CharacterEffects.gainCharacterOption(SelectDivineOrder),
-    CharacterEffects.gainAbility(Spells.Bane, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Bless, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Command, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.CreateOrDestroyWater, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.CureWounds, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DetectEvilAndGood, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DetectMagic, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DetectPoisonAndDisease, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.GuidingBolt, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.HealingWord, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.InflictWounds, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ProtectionFromEvilAndGood, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.PurifyFoodAndDrink, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Sanctuary, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ShieldOfFaith, PreparedSpellLoadout),
-    ...Array.from(
-      {
-        length: 4,
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Cleric, Spells.Rank1] }, PreparedSpellLoadout),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
+      count: 4,
+      filter: {
+        tags: [Spells.Spell, Cleric],
       },
-      () =>
-        CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-          filter: {
-            tags: [Spells.Spell, Cleric],
-          },
-        })
-    ),
+    }),
   ],
 })
 
@@ -353,23 +331,7 @@ export const Level3 = Traits.defineTrait('cleric/level-3', {
     CharacterEffects.modifyCharacteristic(ClericLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectClericSubclass),
-    CharacterEffects.gainAbility(Spells.Aid, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Augury, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.BlindnessDeafness, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.CalmEmotions, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ContinualFlame, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.EnhanceAbility, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FindTraps, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.GentleRepose, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.HoldPerson, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.LesserRestoration, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.LocateObject, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.PrayerOfHealing, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ProtectionFromPoison, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Silence, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SpiritualWeapon, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.WardingBond, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ZoneOfTruth, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Cleric, Spells.Rank2] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
       filter: {
         tags: [Spells.Spell, Cleric],
@@ -475,33 +437,9 @@ export const Level5 = Traits.defineTrait('cleric/level-5', {
     CharacterEffects.modifyCharacteristic(ClericLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainTrait(SearUndead),
-    CharacterEffects.gainAbility(Spells.AnimateDead, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.AuraOfVitality, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.BeaconOfHope, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.BestowCurse, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Clairvoyance, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.CreateFoodAndWater, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Daylight, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DispelMagic, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FeignDeath, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.GlyphOfWarding, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.MagicCircle, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.MassHealingWord, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.MeldIntoStone, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ProtectionFromEnergy, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.RemoveCurse, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Revivify, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Sending, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SpeakWithDead, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SpiritGuardians, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Tongues, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.WaterWalk, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Cleric, Spells.Rank3] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Cleric],
-      },
-    }),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
+      count: 2,
       filter: {
         tags: [Spells.Spell, Cleric],
       },
@@ -547,16 +485,7 @@ export const Level7 = Traits.defineTrait('cleric/level-7', {
     CharacterEffects.modifyCharacteristic(ClericLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectBlessedStrikes),
-    CharacterEffects.gainAbility(Spells.AuraOfLife, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.AuraOfPurity, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Banishment, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ControlWater, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DeathWard, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DivinationSpell, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FreedomOfMovement, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.GuardianOfFaith, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.LocateCreature, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.StoneShape, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Cleric, Spells.Rank4] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
       filter: {
         tags: [Spells.Spell, Cleric],
@@ -588,27 +517,9 @@ export const Level9 = Traits.defineTrait('cleric/level-9', {
   effects: [
     CharacterEffects.modifyCharacteristic(ClericLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainAbility(Spells.CircleOfPower, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Commune, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Contagion, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DispelEvilAndGood, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FlameStrike, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Geas, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.GreaterRestoration, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Hallow, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.InsectPlague, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.LegendLore, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.MassCureWounds, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.PlanarBinding, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.RaiseDead, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Scrying, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SummonCelestial, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Cleric, Spells.Rank5] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Cleric],
-      },
-    }),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
+      count: 2,
       filter: {
         tags: [Spells.Spell, Cleric],
       },
@@ -670,17 +581,7 @@ export const Level11 = Traits.defineTrait('cleric/level-11', {
   effects: [
     CharacterEffects.modifyCharacteristic(ClericLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainAbility(Spells.BladeBarrier, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.CreateUndead, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FindThePath, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Forbiddance, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Harm, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Heal, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.HeroesFeast, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.PlanarAlly, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Sunbeam, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.TrueSeeing, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.WordOfRecall, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Cleric, Spells.Rank6] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
       filter: {
         tags: [Spells.Spell, Cleric],
@@ -707,15 +608,7 @@ export const Level13 = Traits.defineTrait('cleric/level-13', {
   effects: [
     CharacterEffects.modifyCharacteristic(ClericLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainAbility(Spells.ConjureCelestial, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DivineWord, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Etherealness, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FireStorm, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.PlaneShift, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.PowerWordFortify, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Regenerate, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Resurrection, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Symbol, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Cleric, Spells.Rank7] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
       filter: {
         tags: [Spells.Spell, Cleric],
@@ -806,11 +699,7 @@ export const Level15 = Traits.defineTrait('cleric/level-15', {
   effects: [
     CharacterEffects.modifyCharacteristic(ClericLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainAbility(Spells.AntimagicField, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ControlWeather, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Earthquake, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.HolyAura, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Sunburst, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Cleric, Spells.Rank8] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
       filter: {
         tags: [Spells.Spell, Cleric],
@@ -837,11 +726,7 @@ export const Level17 = Traits.defineTrait('cleric/level-17', {
   effects: [
     CharacterEffects.modifyCharacteristic(ClericLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainAbility(Spells.AstralProjection, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Gate, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.MassHeal, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.PowerWordHeal, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.TrueResurrection, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Cleric, Spells.Rank9] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
       filter: {
         tags: [Spells.Spell, Cleric],

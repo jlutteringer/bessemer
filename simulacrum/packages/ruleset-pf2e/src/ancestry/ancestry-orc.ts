@@ -118,8 +118,7 @@ export const Orc = Traits.defineTrait('ancestry/orc', {
   effects: [
     CharacterEffects.modifyCharacteristic(HitPoints, Attributes.modifier(Patches.sum(10))),
     CharacterEffects.modifyCharacteristic(Speed, Attributes.modifier(Patches.sum(25))),
-    CharacterEffects.gainCharacterOption(SelectAncestryBoost),
-    CharacterEffects.gainCharacterOption(SelectAncestryBoost),
+    CharacterEffects.gainCharacterOption(SelectAncestryBoost, { count: 2 }),
     CharacterEffects.gainTrait(Darkvision),
     CharacterEffects.gainCharacterOption(SelectOrcHeritage),
     CharacterEffects.gainCharacterOption(SelectOrcFeat1),

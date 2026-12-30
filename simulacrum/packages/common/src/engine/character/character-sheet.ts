@@ -44,11 +44,9 @@ const getAllEffects = (character: CharacterSheet, ruleset: Ruleset): Array<Chara
 }
 
 const evaluateLoadout = (character: CharacterSheet, ruleset: Ruleset): Array<LoadoutSlot> => {
-  const slots: Array<LoadoutSlot> = CharacterEffects.filter(getAllEffects(character, ruleset), CharacterEffects.GainLoadoutSlot).map((it) => ({
-    type: it.loadoutType,
-    filter: it.filter,
-    ability: null,
-  }))
+  const slots: Array<LoadoutSlot> = CharacterEffects.filter(getAllEffects(character, ruleset), CharacterEffects.GainLoadoutSlot).flatMap((it) =>
+    Arrays.makeBy(it.count, () => ({ type: it.loadoutType, filter: it.filter, ability: null }))
+  )
 
   character.selectedAbilities.forEach((reference) => {
     const ability = character.abilities.find((it) => it.ability.id === reference)
@@ -133,18 +131,17 @@ const buildInitialCharacteristics = (character: CharacterRecord, ruleset: Rulese
 
 const evaluateCharacterAbilities = (character: CharacterSheet, evaluator: ExpressionEvaluator, ruleset: Ruleset): Array<AbilityState> => {
   const effects = getProgressionEffects(character, ruleset)
-  const gainAbilityEffects = CharacterEffects.filter(effects, CharacterEffects.GainAbility)
+  const gainedAbilities = CharacterEffects.getGainedAbilities(effects, ruleset)
   const modifyActionEffects = CharacterEffects.filter(getAllEffects(character, ruleset), CharacterEffects.ModifyActionEffect)
   const universalAbilities = Abilities.getAbilities(ruleset)
     .filter((it) => it.universal)
     .map((it) => it.id)
-  const abilities = Abilities.getAbilitiesByIds(
-    Arrays.dedupe([...gainAbilityEffects.map((it) => it.ability), ...universalAbilities]),
-    ruleset
-  ).filter((it) => it.prerequisites.every(evaluator.evaluate))
+  const abilities = Abilities.getAbilitiesByIds(Arrays.dedupe([...gainedAbilities.map((it) => it.ability), ...universalAbilities]), ruleset).filter(
+    (it) => it.prerequisites.every(evaluator.evaluate)
+  )
 
   return abilities.map((ability) => {
-    const loadouts = gainAbilityEffects.filter((it) => it.ability === ability.id).map((it) => it.loadout)
+    const loadouts = gainedAbilities.filter((it) => it.ability === ability.id).map((it) => it.loadout)
     const loadout = Arrays.isEmpty(loadouts) ? ability.loadout : loadouts.includes(null) ? null : loadouts[0]!
     const modifiers = CharacterEffects.getModifiers(effects, CharacterEffects.ModifyAbility, (it) => it.ability === ability.id) as Array<
       Modifier<Ability>

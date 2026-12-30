@@ -105,7 +105,7 @@ export const WeaponMastery = Traits.defineTrait('barbarian/weapon-mastery', {
   name: 'Weapon Mastery',
   description:
     'You can use the mastery properties of the kinds of Simple or Martial **Melee** weapons you choose. Whenever you finish a Long Rest, you can change one of those choices.',
-  effects: [CharacterEffects.gainLoadoutSlot(WeaponMasteryLoadout, {}), CharacterEffects.gainLoadoutSlot(WeaponMasteryLoadout, {})],
+  effects: [CharacterEffects.gainLoadoutSlot(WeaponMasteryLoadout, { count: 2 })],
 })
 
 export const BarbarianSubclass = Tags.defineTraitTag('barbarian/subclass', { name: 'Barbarian Subclass' })
@@ -128,8 +128,7 @@ export const CoreTraits = Traits.defineTrait('barbarian/core-traits', {
     CharacterEffects.gainTrait(Proficiencies.LightArmor),
     CharacterEffects.gainTrait(Proficiencies.MediumArmor),
     CharacterEffects.gainTrait(Proficiencies.Shields),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
+    CharacterEffects.gainCharacterOption(SelectSkillProficiency, { count: 2 }),
   ],
 })
 

@@ -117,8 +117,7 @@ export const EchoingSoul = Traits.defineTrait('feat/echoing-soul', {
     'Echoes of a past or alternate life reach you, bringing skills and memories that threaten to overtake you.\n\n**Prerequisite:** Ravenloft campaign',
   tags: [DarkGift],
   effects: [
-    CharacterEffects.gainCharacterOption(SelectChanneledProwessProficiency),
-    CharacterEffects.gainCharacterOption(SelectChanneledProwessProficiency),
+    CharacterEffects.gainCharacterOption(SelectChanneledProwessProficiency, { count: 2 }),
     CharacterEffects.gainCharacterOption(SelectChanneledProwessExpertise),
     CharacterEffects.descriptive(
       '**Channeled Prowess:** you gain proficiency in two skills of your choice, and Expertise in one skill you have proficiency in. Whenever you finish a Long Rest, you can change which skill has this Expertise.'

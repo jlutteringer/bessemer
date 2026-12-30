@@ -1,4 +1,4 @@
-import { CharacterEffects, Content, Traits } from '@simulacrum/ruleset'
+import { CharacterEffects, Content } from '@simulacrum/ruleset'
 import { RulesetExtension, RulesetExtensionReference, RulesetReference } from '@simulacrum/ruleset/ruleset'
 import {
   SpellSlotsSection,
@@ -230,20 +230,16 @@ import { Level1 } from '@simulacrum/ruleset-dnd5e/class/class-barbarian'
 import { Trait } from '@simulacrum/ruleset/trait'
 import * as ClassBard from '@simulacrum/ruleset-dnd5e/class/class-bard'
 import * as ClassCleric from '@simulacrum/ruleset-dnd5e/class/class-cleric'
-import { Level3, Level5, Level7, Level11, Level15 } from '@simulacrum/ruleset-dnd5e/class/class-cleric'
 import * as ClassDruid from '@simulacrum/ruleset-dnd5e/class/class-druid'
-import { Level9 } from '@simulacrum/ruleset-dnd5e/class/class-druid'
 import * as ClassFighter from '@simulacrum/ruleset-dnd5e/class/class-fighter'
 import * as ClassMonk from '@simulacrum/ruleset-dnd5e/class/class-monk'
 import * as ClassPaladin from '@simulacrum/ruleset-dnd5e/class/class-paladin'
 import * as ClassRanger from '@simulacrum/ruleset-dnd5e/class/class-ranger'
-import { Level17 } from '@simulacrum/ruleset-dnd5e/class/class-ranger'
 import * as ClassRogue from '@simulacrum/ruleset-dnd5e/class/class-rogue'
 import * as ClassSorcerer from '@simulacrum/ruleset-dnd5e/class/class-sorcerer'
 import * as ClassWarlock from '@simulacrum/ruleset-dnd5e/class/class-warlock'
 import * as ClassWizard from '@simulacrum/ruleset-dnd5e/class/class-wizard'
 import { OriginFeatsSection, GeneralFeatsSection, EpicBoonFeatsSection } from '@simulacrum/ruleset-dnd5e/content/content-feats'
-import { PreparedSpellLoadout } from '@simulacrum/ruleset-dnd5e/loadout'
 import { BackgroundsSection } from '@simulacrum/ruleset-dnd5e/content/content-character-origins'
 
 export const BarbarianSubclassesSection = Content.defineSection('classes/barbarian/subclasses', {
@@ -427,30 +423,7 @@ export const HeroesOfFaerun: RulesetExtension = {
     ...AllFaerunMagicSubclassEntities,
   ],
   progressionTable: {
-    1: [
-      CharacterEffects.conditional(Traits.traitPrerequisite(ClassCleric.Level1), [CharacterEffects.gainAbility(Wardaway, PreparedSpellLoadout)]),
-      CharacterEffects.conditional(Traits.traitPrerequisite(Level3), [CharacterEffects.gainAbility(DeryansHelpfulHomunculi, PreparedSpellLoadout)]),
-      CharacterEffects.conditional(Traits.traitPrerequisite(Level5), [CharacterEffects.gainAbility(LaeralsSilverLance, PreparedSpellLoadout)]),
-      CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [CharacterEffects.gainAbility(Doomtide, PreparedSpellLoadout)]),
-      CharacterEffects.conditional(Traits.traitPrerequisite(Level11), [CharacterEffects.gainAbility(Dirge, PreparedSpellLoadout)]),
-      CharacterEffects.conditional(Traits.traitPrerequisite(Level15), [CharacterEffects.gainAbility(HolyStarOfMystra, PreparedSpellLoadout)]),
-      CharacterEffects.conditional(Traits.traitPrerequisite(ClassDruid.Level5), [CharacterEffects.gainAbility(SylunesViper, PreparedSpellLoadout)]),
-      CharacterEffects.conditional(Traits.traitPrerequisite(Level9), [
-        CharacterEffects.gainAbility(AlustrielsMooncloak, PreparedSpellLoadout),
-        CharacterEffects.gainAbility(SongalsElementalSuffusion, PreparedSpellLoadout),
-      ]),
-      CharacterEffects.conditional(Traits.traitPrerequisite(ClassDruid.Level11), [
-        CharacterEffects.gainAbility(ElminstersEffulgentSpheres, PreparedSpellLoadout),
-      ]),
-      CharacterEffects.conditional(Traits.traitPrerequisite(ClassPaladin.Level1), [CharacterEffects.gainAbility(Wardaway, PreparedSpellLoadout)]),
-      CharacterEffects.conditional(Traits.traitPrerequisite(Level17), [CharacterEffects.gainAbility(AlustrielsMooncloak, PreparedSpellLoadout)]),
-      ...Array.from(
-        {
-          length: 5,
-        },
-        () => CharacterEffects.gainLoadoutSlot(GearLoadout)
-      ),
-    ],
+    1: [CharacterEffects.gainLoadoutSlot(GearLoadout, { count: 5 })],
   },
   content: [
     CollegeOfTheMoonSection,

@@ -21,6 +21,7 @@ export const CharacterEffectTypeEnum = {
   GainCharacteristic: 'GainCharacteristic',
   ModifyCharacteristic: 'ModifyCharacteristic',
   GainAbility: 'GainAbility',
+  GainAbilities: 'GainAbilities',
   ModifyAbility: 'ModifyAbility',
   GainResourcePool: 'GainResourcePool',
   ModifyResourcePool: 'ModifyResourcePool',
@@ -61,6 +62,7 @@ export const GainCharacterOption: CharacterEffectType<GainCharacterOptionEffect>
 export type GainCharacterOptionEffect = CharacterEffect & {
   type: typeof CharacterEffectTypeEnum.GainCharacterOption
   option: CharacterOption
+  count: number
 }
 
 export const Conditional: CharacterEffectType<ConditionalEffect> = { type: CharacterEffectTypeEnum.Conditional }
@@ -105,6 +107,14 @@ export type GainAbilityEffect = CharacterEffect & {
   loadout: LoadoutTypeReference | null
 }
 
+export const GainAbilities: CharacterEffectType<GainAbilitiesEffect> = { type: CharacterEffectTypeEnum.GainAbilities }
+
+export type GainAbilitiesEffect = CharacterEffect & {
+  type: typeof CharacterEffectTypeEnum.GainAbilities
+  filter: AbilityFilter
+  loadout: LoadoutTypeReference | null
+}
+
 export const GainResourcePool: CharacterEffectType<GainResourcePoolEffect> = { type: CharacterEffectTypeEnum.GainResourcePool }
 
 export type GainResourcePoolEffect = CharacterEffect & {
@@ -142,6 +152,7 @@ export type GainLoadoutSlotEffect = CharacterEffect & {
   type: typeof CharacterEffectTypeEnum.GainLoadoutSlot
   loadoutType: LoadoutTypeReference
   filter: AbilityFilter
+  count: number
 }
 
 export const describe = (effect: CharacterEffect, ruleset: Ruleset): RichText | null => {
@@ -159,10 +170,11 @@ export const descriptive = (description: string): DescriptiveEffect => {
   }
 }
 
-export const gainCharacterOption = (option: CharacterOption): GainCharacterOptionEffect => {
+export const gainCharacterOption = (option: CharacterOption, props: { count?: number } = {}): GainCharacterOptionEffect => {
   return {
     type: CharacterEffectTypeEnum.GainCharacterOption,
     option,
+    count: props.count ?? 1,
   }
 }
 
@@ -187,6 +199,15 @@ export const gainAbility = (ability: Ability, loadout?: LoadoutType | null): Gai
     name: `Gain Ability: ${ability.name}`,
     ability: ability.id,
     loadout: loadout === undefined ? ability.loadout : loadout?.id ?? null,
+  }
+}
+
+/** Gains every ability in the ruleset, extensions included, that matches the filter by the tags it was defined with. */
+export const gainAbilities = (filter: AbilityFilterProps, loadout: LoadoutType | null): GainAbilitiesEffect => {
+  return {
+    type: CharacterEffectTypeEnum.GainAbilities,
+    filter: Abilities.filter(filter),
+    loadout: loadout?.id ?? null,
   }
 }
 
@@ -228,11 +249,12 @@ export const modifyResourcePool = (resourcePool: ResourcePoolDefinition, modifie
   }
 }
 
-export const gainLoadoutSlot = (loadoutType: LoadoutType, props: { filter?: AbilityFilterProps } = {}): GainLoadoutSlotEffect => {
+export const gainLoadoutSlot = (loadoutType: LoadoutType, props: { filter?: AbilityFilterProps; count?: number } = {}): GainLoadoutSlotEffect => {
   return {
     type: CharacterEffectTypeEnum.GainLoadoutSlot,
     loadoutType: loadoutType.id,
     filter: Abilities.filter(props.filter ?? {}),
+    count: props.count ?? 1,
   }
 }
 

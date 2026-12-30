@@ -150,14 +150,8 @@ export const SorcererSpellcasting = Traits.defineTrait('sorcerer/spellcasting', 
     ),
     CharacterEffects.modifyCharacteristic(FullCasterLevel, Attributes.modifier(Patches.sum(SorcererLevel.variable))),
     CharacterEffects.gainTrait(FullCasterSlots),
-    ...Array.from(
-      {
-        length: 4,
-      },
-      () => CharacterEffects.gainCharacterOption(SelectCantrip)
-    ),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel1),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel1),
+    CharacterEffects.gainCharacterOption(SelectCantrip, { count: 4 }),
+    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel1, { count: 2 }),
   ],
 })
 
@@ -177,8 +171,7 @@ export const CoreTraits = Traits.defineTrait('sorcerer/core-traits', {
     CharacterEffects.gainTrait(SavingThrowProficiencies.Constitution),
     CharacterEffects.gainTrait(SavingThrowProficiencies.Charisma),
     CharacterEffects.gainTrait(Proficiencies.SimpleWeapons),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
+    CharacterEffects.gainCharacterOption(SelectSkillProficiency, { count: 2 }),
   ],
 })
 
@@ -247,7 +240,7 @@ export const MetamagicFeature = Traits.defineTrait('sorcerer/metamagic', {
   name: 'Metamagic',
   description:
     "You can spend Sorcery Points to alter spells as you cast them, using only one Metamagic option per spell unless the option says otherwise. Whenever you gain a Sorcerer level, you can replace one of your options with one you don't know.",
-  effects: [CharacterEffects.gainCharacterOption(SelectMetamagic), CharacterEffects.gainCharacterOption(SelectMetamagic)],
+  effects: [CharacterEffects.gainCharacterOption(SelectMetamagic, { count: 2 })],
 })
 
 export const Level2 = Traits.defineTrait('sorcerer/level-2', {
@@ -259,8 +252,7 @@ export const Level2 = Traits.defineTrait('sorcerer/level-2', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainResourcePool(SorceryPoints),
     CharacterEffects.gainTrait(MetamagicFeature),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel1),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel1),
+    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel1, { count: 2 }),
   ],
 })
 
@@ -324,8 +316,7 @@ export const Level3 = Traits.defineTrait('sorcerer/level-3', {
         })
       )
     ),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel2),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel2),
+    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel2, { count: 2 }),
   ],
 })
 
@@ -373,8 +364,7 @@ export const Level5 = Traits.defineTrait('sorcerer/level-5', {
         })
       )
     ),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel3),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel3),
+    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel3, { count: 2 }),
   ],
 })
 
@@ -540,8 +530,7 @@ export const Level9 = Traits.defineTrait('sorcerer/level-9', {
         })
       )
     ),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel5),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel5),
+    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel5, { count: 2 }),
   ],
 })
 
@@ -552,8 +541,7 @@ export const Level10 = Traits.defineTrait('sorcerer/level-10', {
   effects: [
     CharacterEffects.modifyCharacteristic(SorcererLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
-    CharacterEffects.gainCharacterOption(SelectMetamagic),
-    CharacterEffects.gainCharacterOption(SelectMetamagic),
+    CharacterEffects.gainCharacterOption(SelectMetamagic, { count: 2 }),
     CharacterEffects.gainCharacterOption(SelectCantrip),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel5),
   ],
@@ -631,8 +619,7 @@ export const Level17 = Traits.defineTrait('sorcerer/level-17', {
   effects: [
     CharacterEffects.modifyCharacteristic(SorcererLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
-    CharacterEffects.gainCharacterOption(SelectMetamagic),
-    CharacterEffects.gainCharacterOption(SelectMetamagic),
+    CharacterEffects.gainCharacterOption(SelectMetamagic, { count: 2 }),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel9),
   ],
 })

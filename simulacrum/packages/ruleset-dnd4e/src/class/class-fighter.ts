@@ -72,11 +72,8 @@ export const Fighter = Traits.defineTrait('fighter', {
     CharacterEffects.gainTrait(Armor.ScaleProficiency),
     CharacterEffects.gainTrait(Armor.LightShieldProficiency),
     CharacterEffects.gainTrait(Armor.HeavyShieldProficiency),
-    CharacterEffects.gainCharacterOption(SelectSkill),
-    CharacterEffects.gainCharacterOption(SelectSkill),
-    CharacterEffects.gainCharacterOption(SelectSkill),
-    CharacterEffects.gainCharacterOption(Powers.SelectAtWillAttack),
-    CharacterEffects.gainCharacterOption(Powers.SelectAtWillAttack),
+    CharacterEffects.gainCharacterOption(SelectSkill, { count: 3 }),
+    CharacterEffects.gainCharacterOption(Powers.SelectAtWillAttack, { count: 2 }),
     CharacterEffects.gainCharacterOption(Powers.SelectEncounterAttack1),
     CharacterEffects.gainCharacterOption(Powers.SelectDailyAttack1),
     // A human gains training in one additional skill from its class skill list

@@ -38,11 +38,7 @@ export const MountedSystems = Traits.defineTrait('technology/mounted-systems', {
     '*"Furbish the spears, and put on the brigandines."*\n\nChop shops along every freight corridor will weld a hardpoint mount to anything that walks in with cash, and corporate armorers do the same work with better tolerances and a non-disclosure agreement. Either way the result is the same: a second rig fixed to your frame, ready to take whatever module the next job calls for.',
   tags: [TechnologyArchetype],
   prerequisites: [Traits.traitPrerequisite(FutureWarfare)],
-  effects: [
-    CharacterEffects.gainLoadoutSlot(SmallTechHardpoint),
-    CharacterEffects.gainLoadoutSlot(SmallTechHardpoint),
-    CharacterEffects.gainLoadoutSlot(MediumTechHardpoint),
-  ],
+  effects: [CharacterEffects.gainLoadoutSlot(SmallTechHardpoint, { count: 2 }), CharacterEffects.gainLoadoutSlot(MediumTechHardpoint)],
 })
 
 export const WeaponsPlatform = Traits.defineTrait('technology/weapons-platform', {

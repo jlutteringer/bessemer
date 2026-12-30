@@ -74,37 +74,14 @@ export const DruidSpellcasting = Traits.defineTrait('druid/spellcasting', {
     ),
     CharacterEffects.modifyCharacteristic(FullCasterLevel, Attributes.modifier(Patches.sum(DruidLevel.variable))),
     CharacterEffects.gainTrait(FullCasterSlots),
-    CharacterEffects.gainCharacterOption(SelectDruidCantrip),
-    CharacterEffects.gainCharacterOption(SelectDruidCantrip),
-    CharacterEffects.gainAbility(Spells.AnimalFriendship, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.CharmPerson, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.CreateOrDestroyWater, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.CureWounds, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DetectMagic, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DetectPoisonAndDisease, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Entangle, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FaerieFire, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FogCloud, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Goodberry, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.HealingWord, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.IceKnife, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Jump, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Longstrider, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ProtectionFromEvilAndGood, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.PurifyFoodAndDrink, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SpeakWithAnimals, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Thunderwave, PreparedSpellLoadout),
-    ...Array.from(
-      {
-        length: 4,
+    CharacterEffects.gainCharacterOption(SelectDruidCantrip, { count: 2 }),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Druid, Spells.Rank1] }, PreparedSpellLoadout),
+    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
+      count: 4,
+      filter: {
+        tags: [Spells.Spell, Druid],
       },
-      () =>
-        CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-          filter: {
-            tags: [Spells.Spell, Druid],
-          },
-        })
-    ),
+    }),
   ],
 })
 
@@ -179,8 +156,7 @@ export const CoreTraits = Traits.defineTrait('druid/core-traits', {
     CharacterEffects.gainTrait(Proficiencies.LightArmor),
     CharacterEffects.gainTrait(Proficiencies.Shields),
     CharacterEffects.gainTrait(HerbalismKit),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
+    CharacterEffects.gainCharacterOption(SelectSkillProficiency, { count: 2 }),
   ],
 })
 
@@ -326,29 +302,7 @@ export const Level3 = Traits.defineTrait('druid/level-3', {
   effects: [
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainAbility(Spells.Aid, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.AnimalMessenger, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Augury, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Barkskin, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.BeastSense, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ContinualFlame, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Darkvision, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.EnhanceAbility, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.EnlargeReduce, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FindTraps, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FlameBlade, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FlamingSphere, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.GustOfWind, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.HeatMetal, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.HoldPerson, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.LesserRestoration, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.LocateAnimalsOrPlants, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.LocateObject, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Moonbeam, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.PassWithoutTrace, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ProtectionFromPoison, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SpikeGrowth, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SummonBeast, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Druid, Spells.Rank2] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
       filter: {
         tags: [Spells.Spell, Druid],
@@ -394,29 +348,9 @@ export const Level5 = Traits.defineTrait('druid/level-5', {
   effects: [
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainAbility(Spells.AuraOfVitality, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.CallLightning, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ConjureAnimals, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Daylight, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DispelMagic, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ElementalWeapon, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FeignDeath, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.MeldIntoStone, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.PlantGrowth, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ProtectionFromEnergy, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Revivify, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SleetStorm, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SpeakWithPlants, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SummonFey, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.WaterBreathing, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.WaterWalk, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.WindWall, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Druid, Spells.Rank3] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Druid],
-      },
-    }),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
+      count: 2,
       filter: {
         tags: [Spells.Spell, Druid],
       },
@@ -530,27 +464,7 @@ export const Level7 = Traits.defineTrait('druid/level-7', {
   effects: [
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainAbility(Spells.Blight, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.CharmMonster, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Confusion, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ConjureMinorElementals, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ConjureWoodlandBeings, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ControlWater, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DivinationSpell, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DominateBeast, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FireShield, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FountOfMoonlight, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FreedomOfMovement, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.GiantInsect, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.GraspingVine, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.HallucinatoryTerrain, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.IceStorm, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.LocateCreature, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Polymorph, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.StoneShape, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Stoneskin, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SummonElemental, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.WallOfFire, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Druid, Spells.Rank4] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
       filter: {
         tags: [Spells.Spell, Druid],
@@ -595,27 +509,9 @@ export const Level9 = Traits.defineTrait('druid/level-9', {
   effects: [
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainAbility(Spells.AntilifeShell, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Awaken, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.CommuneWithNature, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ConeOfCold, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ConjureElemental, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Contagion, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Geas, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.GreaterRestoration, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.InsectPlague, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.MassCureWounds, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.PlanarBinding, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Reincarnate, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Scrying, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.TreeStride, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.WallOfStone, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Druid, Spells.Rank5] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Druid],
-      },
-    }),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
+      count: 2,
       filter: {
         tags: [Spells.Spell, Druid],
       },
@@ -646,16 +542,7 @@ export const Level11 = Traits.defineTrait('druid/level-11', {
   effects: [
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainAbility(Spells.ConjureFey, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FindThePath, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FleshToStone, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Heal, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.HeroesFeast, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.MoveEarth, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Sunbeam, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.TransportViaPlants, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.WallOfThorns, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.WindWalk, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Druid, Spells.Rank6] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
       filter: {
         tags: [Spells.Spell, Druid],
@@ -682,12 +569,7 @@ export const Level13 = Traits.defineTrait('druid/level-13', {
   effects: [
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainAbility(Spells.FireStorm, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.MirageArcane, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.PlaneShift, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Regenerate, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ReverseGravity, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Symbol, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Druid, Spells.Rank7] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
       filter: {
         tags: [Spells.Spell, Druid],
@@ -752,14 +634,7 @@ export const Level15 = Traits.defineTrait('druid/level-15', {
   effects: [
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainAbility(Spells.AnimalShapes, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.AntipathySympathy, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Befuddlement, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ControlWeather, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Earthquake, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.IncendiaryCloud, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Sunburst, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Tsunami, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Druid, Spells.Rank8] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
       filter: {
         tags: [Spells.Spell, Druid],
@@ -787,10 +662,7 @@ export const Level17 = Traits.defineTrait('druid/level-17', {
   effects: [
     CharacterEffects.modifyCharacteristic(DruidLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainAbility(Spells.Foresight, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Shapechange, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.StormOfVengeance, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.TrueResurrection, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Druid, Spells.Rank9] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
       filter: {
         tags: [Spells.Spell, Druid],

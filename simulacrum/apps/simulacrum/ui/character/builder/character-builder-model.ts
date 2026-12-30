@@ -231,7 +231,7 @@ export const getGrants = (
 ): Array<{ entity: Trait | Ability; level: number }> => {
   const traits = getGrantedTraits(trait, heldTraits, ruleset)
   const abilities = [{ trait, level }, ...traits].flatMap((granted) =>
-    CharacterEffects.filter(granted.trait.effects, CharacterEffects.GainAbility)
+    CharacterEffects.getGainedAbilities(granted.trait.effects, ruleset)
       .filter((it) => Objects.isNil(it.loadout))
       .map((it) => ({ entity: Abilities.getAbilityById(it.ability, ruleset), level: granted.level }))
   )

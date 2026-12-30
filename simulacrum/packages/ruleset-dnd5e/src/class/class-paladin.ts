@@ -87,7 +87,7 @@ export const WeaponMastery = Traits.defineTrait('paladin/weapon-mastery', {
   name: 'Weapon Mastery',
   description:
     'You can use the mastery properties of the kinds of weapons you choose, with which you must have proficiency. Whenever you finish a Long Rest, you can change those choices.',
-  effects: [CharacterEffects.gainLoadoutSlot(WeaponMasteryLoadout, {}), CharacterEffects.gainLoadoutSlot(WeaponMasteryLoadout, {})],
+  effects: [CharacterEffects.gainLoadoutSlot(WeaponMasteryLoadout, { count: 2 })],
 })
 
 export const PaladinSubclass = Tags.defineTraitTag('paladin/subclass', { name: 'Paladin Subclass' })
@@ -123,8 +123,7 @@ export const CoreTraits = Traits.defineTrait('paladin/core-traits', {
     CharacterEffects.gainTrait(Proficiencies.MediumArmor),
     CharacterEffects.gainTrait(Proficiencies.HeavyArmor),
     CharacterEffects.gainTrait(Proficiencies.Shields),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
+    CharacterEffects.gainCharacterOption(SelectSkillProficiency, { count: 2 }),
   ],
 })
 
@@ -158,28 +157,9 @@ export const Level1 = Traits.defineTrait('paladin/level-1', {
     CharacterEffects.gainResourcePool(LayOnHandsPool),
     CharacterEffects.gainTrait(PaladinSpellcasting),
     CharacterEffects.gainTrait(WeaponMastery),
-    CharacterEffects.gainAbility(Spells.Bless, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Command, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.CompelledDuel, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.CureWounds, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DetectEvilAndGood, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DetectMagic, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DetectPoisonAndDisease, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DivineFavor, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DivineSmite, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Heroism, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ProtectionFromEvilAndGood, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.PurifyFoodAndDrink, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SearingSmite, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ShieldOfFaith, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ThunderousSmite, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.WrathfulSmite, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Paladin, Spells.Rank1] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Paladin],
-      },
-    }),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
+      count: 2,
       filter: {
         tags: [Spells.Spell, Paladin],
       },
@@ -245,7 +225,7 @@ export const BlessedWarrior = Traits.defineTrait('paladin/blessed-warrior', {
   name: 'Blessed Warrior',
   description:
     'You learn two Cleric cantrips, which count as Paladin spells for you and use **Charisma** as their spellcasting ability. Whenever you gain a Paladin level, you can replace one of them with another Cleric cantrip.',
-  effects: [CharacterEffects.gainCharacterOption(SelectBlessedWarriorCantrip), CharacterEffects.gainCharacterOption(SelectBlessedWarriorCantrip)],
+  effects: [CharacterEffects.gainCharacterOption(SelectBlessedWarriorCantrip, { count: 2 })],
 })
 
 export const SelectPaladinFightingStyle = CharacterOptions.selectTraitOption('paladin/select-fighting-style', {
@@ -386,17 +366,7 @@ export const Level5 = Traits.defineTrait('paladin/level-5', {
     CharacterEffects.modifyCharacteristic(PaladinLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainAbility(Spells.FindSteed, null),
-    CharacterEffects.gainAbility(Spells.Aid, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FindSteed, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.GentleRepose, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.LesserRestoration, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.LocateObject, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.MagicWeapon, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.PrayerOfHealing, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ProtectionFromPoison, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ShiningSmite, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.WardingBond, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ZoneOfTruth, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Paladin, Spells.Rank2] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
       filter: {
         tags: [Spells.Spell, Paladin],
@@ -512,22 +482,9 @@ export const Level9 = Traits.defineTrait('paladin/level-9', {
   effects: [
     CharacterEffects.modifyCharacteristic(PaladinLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
-    CharacterEffects.gainAbility(Spells.AuraOfVitality, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.BlindingSmite, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.CreateFoodAndWater, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.CrusadersMantle, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Daylight, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DispelMagic, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ElementalWeapon, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.MagicCircle, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.RemoveCurse, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Revivify, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Paladin, Spells.Rank3] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Paladin],
-      },
-    }),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
+      count: 2,
       filter: {
         tags: [Spells.Spell, Paladin],
       },
@@ -654,12 +611,7 @@ export const Level13 = Traits.defineTrait('paladin/level-13', {
   effects: [
     CharacterEffects.modifyCharacteristic(PaladinLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
-    CharacterEffects.gainAbility(Spells.AuraOfLife, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.AuraOfPurity, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Banishment, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DeathWard, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.LocateCreature, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.StaggeringSmite, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Paladin, Spells.Rank4] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
       filter: {
         tags: [Spells.Spell, Paladin],
@@ -752,20 +704,9 @@ export const Level17 = Traits.defineTrait('paladin/level-17', {
   effects: [
     CharacterEffects.modifyCharacteristic(PaladinLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
-    CharacterEffects.gainAbility(Spells.BanishingSmite, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.CircleOfPower, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DestructiveWave, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DispelEvilAndGood, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Geas, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.GreaterRestoration, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.RaiseDead, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SummonCelestial, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Paladin, Spells.Rank5] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Paladin],
-      },
-    }),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
+      count: 2,
       filter: {
         tags: [Spells.Spell, Paladin],
       },

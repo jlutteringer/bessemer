@@ -88,8 +88,7 @@ export const Human = Traits.defineTrait('ancestry/human', {
   effects: [
     CharacterEffects.modifyCharacteristic(HitPoints, Attributes.modifier(Patches.sum(8))),
     CharacterEffects.modifyCharacteristic(Speed, Attributes.modifier(Patches.sum(25))),
-    CharacterEffects.gainCharacterOption(SelectAncestryBoost),
-    CharacterEffects.gainCharacterOption(SelectAncestryBoost),
+    CharacterEffects.gainCharacterOption(SelectAncestryBoost, { count: 2 }),
     CharacterEffects.gainCharacterOption(SelectHumanHeritage),
     CharacterEffects.gainCharacterOption(SelectHumanFeat1),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [CharacterEffects.gainCharacterOption(SelectHumanFeat5)]),
@@ -143,7 +142,7 @@ export const NaturalSkill = Traits.defineTrait('ancestry/human/natural-skill', {
   description:
     '*Human*\n\nYour ingenuity allows you to learn a wide variety of skills. You gain the trained proficiency rank in two skills of your choice.',
   tags: [Feat, AncestryFeat, HumanFeat, FeatLevel1],
-  effects: [CharacterEffects.gainCharacterOption(SelectTrainedSkill), CharacterEffects.gainCharacterOption(SelectTrainedSkill)],
+  effects: [CharacterEffects.gainCharacterOption(SelectTrainedSkill, { count: 2 })],
 })
 
 export const UnconventionalWeaponry = Traits.defineTrait('ancestry/human/unconventional-weaponry', {

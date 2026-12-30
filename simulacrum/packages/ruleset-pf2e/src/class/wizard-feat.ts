@@ -25,7 +25,7 @@ export const Familiar = Traits.defineTrait('feat/familiar', {
   description:
     '*Magus, Sorcerer, Thaumaturge, Wizard*\n\nYou make a pact with a creature that serves you and assists your spellcasting. You gain a familiar.',
   tags: [Feat, ClassFeat, WizardFeat, FeatLevel1],
-  effects: [CharacterEffects.gainCharacterOption(SelectFamiliarAbility), CharacterEffects.gainCharacterOption(SelectFamiliarAbility)],
+  effects: [CharacterEffects.gainCharacterOption(SelectFamiliarAbility, { count: 2 })],
 })
 
 export const SpellbookProdigy = Traits.defineTrait('feat/spellbook-prodigy', {

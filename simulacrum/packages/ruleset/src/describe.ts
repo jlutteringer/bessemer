@@ -1657,11 +1657,11 @@ const characterEffectText = (effect: CharacterEffect, scope: Scope): string | nu
     case CharacterEffectTypeEnum.ModifyActionEffect:
       return describeActionEffectModifier(effect as ModifyActionEffectCharacterEffect, scope)
     case CharacterEffectTypeEnum.GainLoadoutSlot: {
-      const { loadoutType, filter } = effect as GainLoadoutSlotEffect
+      const { loadoutType, filter, count } = effect as GainLoadoutSlotEffect
       const only = [...filter.tags.map((group) => list(group.map(scope.nameOf))), list(filter.specificOptions.map(scope.nameOf))].filter(
         (it) => !Strings.isEmpty(it)
       )
-      return `+1 ${scope.nameOf(loadoutType)} slot${only.length === 0 ? '' : ` (${only.join(', ')} only)`}.`
+      return `+${count} ${scope.nameOf(loadoutType)} ${count === 1 ? 'slot' : 'slots'}${only.length === 0 ? '' : ` (${only.join(', ')} only)`}.`
     }
     case CharacterEffectTypeEnum.ModifyResourcePool: {
       const { modifier, resourcePool } = effect as ModifyResourcePoolEffect

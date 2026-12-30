@@ -158,8 +158,7 @@ export const CoreTraits = Traits.defineTrait('warlock/core-traits', {
     CharacterEffects.gainTrait(SavingThrowProficiencies.Charisma),
     CharacterEffects.gainTrait(Proficiencies.SimpleWeapons),
     CharacterEffects.gainTrait(Proficiencies.LightArmor),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
+    CharacterEffects.gainCharacterOption(SelectSkillProficiency, { count: 2 }),
   ],
 })
 
@@ -187,8 +186,7 @@ export const Level1 = Traits.defineTrait('warlock/level-1', {
     gainInvocation,
     gainCantrip,
     gainCantrip,
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel1),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel1),
+    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel1, { count: 2 }),
   ],
 })
 

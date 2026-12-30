@@ -158,8 +158,7 @@ export const CoreTraits = Traits.defineTrait('monk/core-traits', {
     CharacterEffects.gainTrait(SavingThrowProficiencies.Dexterity),
     CharacterEffects.gainTrait(Proficiencies.SimpleWeapons),
     CharacterEffects.gainTrait(Proficiencies.LightMartialWeapons),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
+    CharacterEffects.gainCharacterOption(SelectSkillProficiency, { count: 2 }),
     CharacterEffects.gainCharacterOption(SelectToolProficiency),
   ],
 })

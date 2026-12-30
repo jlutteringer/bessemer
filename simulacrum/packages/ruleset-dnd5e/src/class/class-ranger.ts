@@ -89,26 +89,9 @@ export const RangerSpellcasting = Traits.defineTrait('ranger/spellcasting', {
     ),
     CharacterEffects.modifyCharacteristic(HalfCasterLevel, Attributes.modifier(Patches.sum(RangerLevel.variable))),
     CharacterEffects.gainTrait(HalfCasterSlots),
-    CharacterEffects.gainAbility(Spells.Alarm, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.AnimalFriendship, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.CureWounds, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DetectMagic, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DetectPoisonAndDisease, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.EnsnaringStrike, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Entangle, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FogCloud, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Goodberry, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.HailOfThorns, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.HuntersMark, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Jump, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Longstrider, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SpeakWithAnimals, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Ranger, Spells.Rank1] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Ranger],
-      },
-    }),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
+      count: 2,
       filter: {
         tags: [Spells.Spell, Ranger],
       },
@@ -181,7 +164,7 @@ export const WeaponMastery = Traits.defineTrait('ranger/weapon-mastery', {
   name: 'Weapon Mastery',
   description:
     'You can use the mastery properties of the kinds of weapons you choose, which must be ones you have proficiency with. Whenever you finish a Long Rest, you can change those choices.',
-  effects: [CharacterEffects.gainLoadoutSlot(WeaponMasteryLoadout, {}), CharacterEffects.gainLoadoutSlot(WeaponMasteryLoadout, {})],
+  effects: [CharacterEffects.gainLoadoutSlot(WeaponMasteryLoadout, { count: 2 })],
 })
 
 export const RangerSubclass = Tags.defineTraitTag('ranger/subclass', { name: 'Ranger Subclass' })
@@ -204,9 +187,7 @@ export const CoreTraits = Traits.defineTrait('ranger/core-traits', {
     CharacterEffects.gainTrait(Proficiencies.LightArmor),
     CharacterEffects.gainTrait(Proficiencies.MediumArmor),
     CharacterEffects.gainTrait(Proficiencies.Shields),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
+    CharacterEffects.gainCharacterOption(SelectSkillProficiency, { count: 3 }),
   ],
 })
 
@@ -271,7 +252,7 @@ export const DruidicWarrior = Traits.defineTrait('ranger/druidic-warrior', {
   description:
     'You learn two Druid cantrips, which count as Ranger spells for you and use **Wisdom**. Whenever you gain a Ranger level, you can replace one of them with another Druid cantrip.',
   tags: [RangerFightingStyle],
-  effects: [CharacterEffects.gainCharacterOption(SelectDruidicWarriorCantrip), CharacterEffects.gainCharacterOption(SelectDruidicWarriorCantrip)],
+  effects: [CharacterEffects.gainCharacterOption(SelectDruidicWarriorCantrip, { count: 2 })],
 })
 
 export const Level2 = Traits.defineTrait('ranger/level-2', {
@@ -331,24 +312,7 @@ export const Level5 = Traits.defineTrait('ranger/level-5', {
   effects: [
     CharacterEffects.modifyCharacteristic(RangerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
-    CharacterEffects.gainAbility(Spells.Aid, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.AnimalMessenger, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Barkskin, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.BeastSense, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.CordonOfArrows, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Darkvision, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.EnhanceAbility, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FindTraps, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.GustOfWind, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.LesserRestoration, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.LocateAnimalsOrPlants, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.LocateObject, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.MagicWeapon, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.PassWithoutTrace, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ProtectionFromPoison, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Silence, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SpikeGrowth, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SummonBeast, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Ranger, Spells.Rank2] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
       filter: {
         tags: [Spells.Spell, Ranger],
@@ -428,30 +392,10 @@ export const Level9 = Traits.defineTrait('ranger/level-9', {
   effects: [
     CharacterEffects.modifyCharacteristic(RangerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
-    CharacterEffects.gainCharacterOption(SelectExpertise),
-    CharacterEffects.gainCharacterOption(SelectExpertise),
-    CharacterEffects.gainAbility(Spells.ConjureAnimals, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ConjureBarrage, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Daylight, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DispelMagic, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ElementalWeapon, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.LightningArrow, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.MeldIntoStone, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Nondetection, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.PlantGrowth, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ProtectionFromEnergy, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Revivify, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SpeakWithPlants, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SummonFey, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.WaterBreathing, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.WaterWalk, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.WindWall, PreparedSpellLoadout),
+    CharacterEffects.gainCharacterOption(SelectExpertise, { count: 2 }),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Ranger, Spells.Rank3] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Ranger],
-      },
-    }),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
+      count: 2,
       filter: {
         tags: [Spells.Spell, Ranger],
       },
@@ -539,13 +483,7 @@ export const Level13 = Traits.defineTrait('ranger/level-13', {
   effects: [
     CharacterEffects.modifyCharacteristic(RangerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
-    CharacterEffects.gainAbility(Spells.ConjureWoodlandBeings, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.DominateBeast, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.FreedomOfMovement, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.GraspingVine, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.LocateCreature, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.Stoneskin, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SummonElemental, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Ranger, Spells.Rank4] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
       filter: {
         tags: [Spells.Spell, Ranger],
@@ -638,18 +576,9 @@ export const Level17 = Traits.defineTrait('ranger/level-17', {
   effects: [
     CharacterEffects.modifyCharacteristic(RangerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
-    CharacterEffects.gainAbility(Spells.CommuneWithNature, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.ConjureVolley, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.GreaterRestoration, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SteelWindStrike, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.SwiftQuiver, PreparedSpellLoadout),
-    CharacterEffects.gainAbility(Spells.TreeStride, PreparedSpellLoadout),
+    CharacterEffects.gainAbilities({ tags: [Spells.Spell, Ranger, Spells.Rank5] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
-      filter: {
-        tags: [Spells.Spell, Ranger],
-      },
-    }),
-    CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, {
+      count: 2,
       filter: {
         tags: [Spells.Spell, Ranger],
       },

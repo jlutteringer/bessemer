@@ -88,7 +88,7 @@ export const WeaponMastery = Traits.defineTrait('rogue/weapon-mastery', {
   name: 'Weapon Mastery',
   description:
     'You can use the mastery properties of the kinds of weapons you choose, which must be ones you have proficiency with. Whenever you finish a Long Rest, you can change those choices.',
-  effects: [CharacterEffects.gainLoadoutSlot(WeaponMasteryLoadout, {}), CharacterEffects.gainLoadoutSlot(WeaponMasteryLoadout, {})],
+  effects: [CharacterEffects.gainLoadoutSlot(WeaponMasteryLoadout, { count: 2 })],
 })
 
 export const RogueSubclass = Tags.defineTraitTag('rogue/subclass', { name: 'Rogue Subclass' })
@@ -111,10 +111,7 @@ export const CoreTraits = Traits.defineTrait('rogue/core-traits', {
     CharacterEffects.gainTrait(Proficiencies.LightMartialWeapons),
     CharacterEffects.gainTrait(Proficiencies.LightArmor),
     CharacterEffects.gainTrait(ThievesTools),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
-    CharacterEffects.gainCharacterOption(SelectSkillProficiency),
+    CharacterEffects.gainCharacterOption(SelectSkillProficiency, { count: 4 }),
   ],
 })
 
@@ -138,8 +135,7 @@ export const Level1 = Traits.defineTrait('rogue/level-1', {
         CharacterEffects.gainCharacterOption(SelectSkillProficiency),
       ]
     ),
-    CharacterEffects.gainCharacterOption(SelectExpertise),
-    CharacterEffects.gainCharacterOption(SelectExpertise),
+    CharacterEffects.gainCharacterOption(SelectExpertise, { count: 2 }),
     CharacterEffects.gainTrait(ThievesCant),
     CharacterEffects.gainTrait(WeaponMastery),
   ],
@@ -343,8 +339,7 @@ export const Level6 = Traits.defineTrait('rogue/level-6', {
   effects: [
     CharacterEffects.modifyCharacteristic(RogueLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainCharacterOption(SelectExpertise),
-    CharacterEffects.gainCharacterOption(SelectExpertise),
+    CharacterEffects.gainCharacterOption(SelectExpertise, { count: 2 }),
   ],
 })
 
@@ -747,11 +742,8 @@ export const ArcaneTricksterSpellcasting = Traits.defineTrait('rogue/arcane-tric
     CharacterEffects.modifyCharacteristic(ThirdCasterLevel, Attributes.modifier(Patches.sum(RogueLevel.variable))),
     CharacterEffects.gainTrait(ThirdCasterSlots),
     CharacterEffects.gainAbility(Spells.MageHand),
-    CharacterEffects.gainCharacterOption(SelectArcaneTricksterCantrip),
-    CharacterEffects.gainCharacterOption(SelectArcaneTricksterCantrip),
-    CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel1),
-    CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel1),
-    CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel1),
+    CharacterEffects.gainCharacterOption(SelectArcaneTricksterCantrip, { count: 2 }),
+    CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel1, { count: 3 }),
     CharacterEffects.conditional(Traits.traitPrerequisite(Level4), [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel1)]),
     CharacterEffects.conditional(Traits.traitPrerequisite(Level7), [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel2)]),
     CharacterEffects.conditional(Traits.traitPrerequisite(Level8), [CharacterEffects.gainCharacterOption(SelectArcaneTricksterSpellUpToLevel2)]),

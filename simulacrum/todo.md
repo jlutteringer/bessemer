@@ -90,8 +90,8 @@ engine can't express is written as text on the entity. Grouped by the missing ca
 
 The ruleset is written with raw engine calls and no local helpers, so what repeats is what the engine makes us repeat. Counts are lines in the source.
 
-- **Class progression.** Everything a level or subclass gives later is a `CharacterEffects.conditional` on a level trait (about 590). A level table on a trait would replace them, and the hand-written level tables in the rulebook's class sections could be generated from it.
-- **Gaining several of something.** A count on `gainLoadoutSlot` (about 160) and `gainCharacterOption` (about 780) would remove runs of identical lines and the `Array.from` calls.
+- **Class progression.** Subclass and feature traits wrap what they give later in `CharacterEffects.conditional` on a class level trait (270 places). A level table on a trait would replace the wrappers, and the hand-written level tables in the rulebook's class sections could be generated from it. About 250 more, in the Dragonmark feats, are one per class and spell.
+- **Spell lists.** `gainAbilities` covers the classes' own lists. Two sets of spells are still gained by name: the Artificer's (80), because an extension can't tag the base ruleset's spells, and the Dragonmark feats' (about 350), because they add a spell to a class list on one character's sheet and `gainAbilities` only sees the tags a spell was defined with.
 - **Always-prepared spells.** Each is a `gainAbility`, usually inside a level conditional. A way to gain a list of abilities by level would cover domain, oath, patron and circle spells.
 - **Spells by level.** "A spell of up to level N from this list" is a separate option for each N and each class.
 - **Saving throws.** Every one spells out the DC, `defenderRolls: true` and both outcomes (about 270), and half damage on a success another 110 times. A save with "half on success" built in would do.

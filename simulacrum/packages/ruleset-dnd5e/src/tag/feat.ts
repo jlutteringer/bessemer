@@ -141,9 +141,7 @@ export const FastCrafting = Abilities.defineAbility('feat/crafter/fast-crafting'
 
 export const Crafter = Traits.defineTrait('feat/crafter', {
   effects: [
-    CharacterEffects.gainCharacterOption(SelectCrafterTools),
-    CharacterEffects.gainCharacterOption(SelectCrafterTools),
-    CharacterEffects.gainCharacterOption(SelectCrafterTools),
+    CharacterEffects.gainCharacterOption(SelectCrafterTools, { count: 3 }),
     CharacterEffects.descriptive('**Discount:** you get a **20 percent** discount on any nonmagical item you buy.'),
     CharacterEffects.gainAbility(FastCrafting),
   ],
@@ -336,8 +334,7 @@ export const MagicInitiateClericCasting = Abilities.defineAbility('feat/magic-in
 export const MagicInitiateCleric = Traits.defineTrait('feat/magic-initiate-cleric', {
   description: 'You can take this feat again for each of the other spell lists: Cleric, Druid, and Wizard.',
   effects: [
-    CharacterEffects.gainCharacterOption(SelectMagicInitiateClericCantrip),
-    CharacterEffects.gainCharacterOption(SelectMagicInitiateClericCantrip),
+    CharacterEffects.gainCharacterOption(SelectMagicInitiateClericCantrip, { count: 2 }),
     CharacterEffects.gainCharacterOption(SelectMagicInitiateClericSpell),
     CharacterEffects.gainCharacterOption(SelectMagicInitiateClericSpellcastingAbility),
     CharacterEffects.descriptive('**Level 1 Spell:** you always have the level 1 Cleric spell you chose prepared.'),
@@ -406,8 +403,7 @@ export const MagicInitiateDruidCasting = Abilities.defineAbility('feat/magic-ini
 export const MagicInitiateDruid = Traits.defineTrait('feat/magic-initiate-druid', {
   description: 'You can take this feat again for each of the other spell lists: Cleric, Druid, and Wizard.',
   effects: [
-    CharacterEffects.gainCharacterOption(SelectMagicInitiateDruidCantrip),
-    CharacterEffects.gainCharacterOption(SelectMagicInitiateDruidCantrip),
+    CharacterEffects.gainCharacterOption(SelectMagicInitiateDruidCantrip, { count: 2 }),
     CharacterEffects.gainCharacterOption(SelectMagicInitiateDruidSpell),
     CharacterEffects.gainCharacterOption(SelectMagicInitiateDruidSpellcastingAbility),
     CharacterEffects.descriptive('**Level 1 Spell:** you always have the level 1 Druid spell you chose prepared.'),
@@ -476,8 +472,7 @@ export const MagicInitiateWizardCasting = Abilities.defineAbility('feat/magic-in
 export const MagicInitiateWizard = Traits.defineTrait('feat/magic-initiate-wizard', {
   description: 'You can take this feat again for each of the other spell lists: Cleric, Druid, and Wizard.',
   effects: [
-    CharacterEffects.gainCharacterOption(SelectMagicInitiateWizardCantrip),
-    CharacterEffects.gainCharacterOption(SelectMagicInitiateWizardCantrip),
+    CharacterEffects.gainCharacterOption(SelectMagicInitiateWizardCantrip, { count: 2 }),
     CharacterEffects.gainCharacterOption(SelectMagicInitiateWizardSpell),
     CharacterEffects.gainCharacterOption(SelectMagicInitiateWizardSpellcastingAbility),
     CharacterEffects.descriptive('**Level 1 Spell:** you always have the level 1 Wizard spell you chose prepared.'),
@@ -505,12 +500,7 @@ export const EncouragingSong = Abilities.defineAbility('feat/musician/encouragin
 
 export const Musician = Traits.defineTrait('feat/musician', {
   description: 'A practiced musician whose songs lift the spirits of allies.',
-  effects: [
-    CharacterEffects.gainCharacterOption(Tools.SelectMusicalInstrument),
-    CharacterEffects.gainCharacterOption(Tools.SelectMusicalInstrument),
-    CharacterEffects.gainCharacterOption(Tools.SelectMusicalInstrument),
-    CharacterEffects.gainAbility(EncouragingSong),
-  ],
+  effects: [CharacterEffects.gainCharacterOption(Tools.SelectMusicalInstrument, { count: 3 }), CharacterEffects.gainAbility(EncouragingSong)],
   name: 'Musician',
   tags: [OriginFeat],
 })
@@ -533,11 +523,7 @@ export const SelectSkilledProficiency = CharacterOptions.selectTraitOption('feat
 export const Skilled = Traits.defineTrait('feat/skilled', {
   description: 'You gain proficiency in any combination of three skills or tools. You can take this feat more than once.',
   repeatable: true,
-  effects: [
-    CharacterEffects.gainCharacterOption(SelectSkilledProficiency),
-    CharacterEffects.gainCharacterOption(SelectSkilledProficiency),
-    CharacterEffects.gainCharacterOption(SelectSkilledProficiency),
-  ],
+  effects: [CharacterEffects.gainCharacterOption(SelectSkilledProficiency, { count: 3 })],
   name: 'Skilled',
   tags: [OriginFeat],
 })
@@ -2149,8 +2135,7 @@ export const QuickRitual = Abilities.defineAbility('feat/ritual-caster/quick-rit
 export const RitualCaster = Traits.defineTrait('feat/ritual-caster', {
   effects: [
     CharacterEffects.gainCharacterOption(SelectRitualCasterAbilityScore),
-    CharacterEffects.gainCharacterOption(SelectRitualCasterSpell),
-    CharacterEffects.gainCharacterOption(SelectRitualCasterSpell),
+    CharacterEffects.gainCharacterOption(SelectRitualCasterSpell, { count: 2 }),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
       CharacterEffects.gainCharacterOption(SelectRitualCasterSpell),
     ]),
@@ -3106,8 +3091,7 @@ export const BoonOfEnergyResistance = Traits.defineTrait('feat/boon-of-energy-re
         },
       })
     ),
-    CharacterEffects.gainLoadoutSlot(EnergyResistanceLoadout),
-    CharacterEffects.gainLoadoutSlot(EnergyResistanceLoadout),
+    CharacterEffects.gainLoadoutSlot(EnergyResistanceLoadout, { count: 2 }),
     CharacterEffects.gainAbility(EnergyRedirection),
   ],
   name: 'Boon of Energy Resistance',

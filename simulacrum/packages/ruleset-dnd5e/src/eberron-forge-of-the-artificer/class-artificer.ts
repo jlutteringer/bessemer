@@ -253,8 +253,7 @@ export const Level1 = Traits.defineTrait('artificer/level-1', {
     CharacterEffects.gainAbility(Spells.ThornWhip, ArtificerCantripLoadout),
     CharacterEffects.gainAbility(Spells.Thunderclap, ArtificerCantripLoadout),
     CharacterEffects.gainAbility(Spells.TrueStrike, ArtificerCantripLoadout),
-    CharacterEffects.gainLoadoutSlot(ArtificerCantripLoadout, {}),
-    CharacterEffects.gainLoadoutSlot(ArtificerCantripLoadout, {}),
+    CharacterEffects.gainLoadoutSlot(ArtificerCantripLoadout, { count: 2 }),
     CharacterEffects.gainAbility(Spells.Alarm, ArtificerSpellLoadout),
     CharacterEffects.gainAbility(Spells.CureWounds, ArtificerSpellLoadout),
     CharacterEffects.gainAbility(Spells.DetectMagic, ArtificerSpellLoadout),
@@ -269,8 +268,7 @@ export const Level1 = Traits.defineTrait('artificer/level-1', {
     CharacterEffects.gainAbility(Spells.Longstrider, ArtificerSpellLoadout),
     CharacterEffects.gainAbility(Spells.PurifyFoodAndDrink, ArtificerSpellLoadout),
     CharacterEffects.gainAbility(Spells.Sanctuary, ArtificerSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, {}),
-    CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, {}),
+    CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, { count: 2 }),
     CharacterEffects.gainAbility(Spells.Mending, null),
   ],
 })
@@ -298,12 +296,8 @@ export const Level2 = Traits.defineTrait('artificer/level-2', {
   effects: [
     CharacterEffects.modifyCharacteristic(ArtificerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainCharacterOption(SelectLevel2Plan),
-    CharacterEffects.gainCharacterOption(SelectLevel2Plan),
-    CharacterEffects.gainCharacterOption(SelectLevel2Plan),
-    CharacterEffects.gainCharacterOption(SelectLevel2Plan),
-    CharacterEffects.gainLoadoutSlot(ReplicatedItemLoadout, {}),
-    CharacterEffects.gainLoadoutSlot(ReplicatedItemLoadout, {}),
+    CharacterEffects.gainCharacterOption(SelectLevel2Plan, { count: 4 }),
+    CharacterEffects.gainLoadoutSlot(ReplicatedItemLoadout, { count: 2 }),
     CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, {}),
   ],
 })
@@ -537,8 +531,7 @@ export const Level9 = Traits.defineTrait('artificer/level-9', {
     CharacterEffects.gainAbility(Spells.Revivify, ArtificerSpellLoadout),
     CharacterEffects.gainAbility(Spells.WaterBreathing, ArtificerSpellLoadout),
     CharacterEffects.gainAbility(Spells.WaterWalk, ArtificerSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, {}),
-    CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, {}),
+    CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, { count: 2 }),
   ],
 })
 
@@ -712,8 +705,7 @@ export const Level17 = Traits.defineTrait('artificer/level-17', {
     CharacterEffects.gainAbility(Spells.Creation, ArtificerSpellLoadout),
     CharacterEffects.gainAbility(Spells.GreaterRestoration, ArtificerSpellLoadout),
     CharacterEffects.gainAbility(Spells.WallOfStone, ArtificerSpellLoadout),
-    CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, {}),
-    CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, {}),
+    CharacterEffects.gainLoadoutSlot(ArtificerSpellLoadout, { count: 2 }),
   ],
 })
 

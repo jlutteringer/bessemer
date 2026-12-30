@@ -143,11 +143,8 @@ export const PactOfTheTome = Traits.defineTrait('eldritch-invocation/pact-of-the
   description:
     "At the end of a Short or Long Rest, you can conjure a **Book of Shadows** in your hand, which only you can read. When it appears, choose three cantrips and two level 1 Ritual spells, from any class's spell list, that you don't already have prepared. You can choose differently each time.\n\nWhile the book is on your person, you have those spells prepared as **Warlock spells**, and you can use the book as a Spellcasting Focus. It disappears if you conjure another or die.",
   effects: [
-    CharacterEffects.gainCharacterOption(SelectBookOfShadowsCantrip),
-    CharacterEffects.gainCharacterOption(SelectBookOfShadowsCantrip),
-    CharacterEffects.gainCharacterOption(SelectBookOfShadowsCantrip),
-    CharacterEffects.gainCharacterOption(SelectBookOfShadowsRitual),
-    CharacterEffects.gainCharacterOption(SelectBookOfShadowsRitual),
+    CharacterEffects.gainCharacterOption(SelectBookOfShadowsCantrip, { count: 3 }),
+    CharacterEffects.gainCharacterOption(SelectBookOfShadowsRitual, { count: 2 }),
   ],
   name: 'Pact of the Tome',
   tags: [EldritchInvocation],

@@ -176,14 +176,8 @@ export const BardSpellcasting = Traits.defineTrait('bard/spellcasting', {
     ),
     CharacterEffects.modifyCharacteristic(FullCasterLevel, Attributes.modifier(Patches.sum(BardLevel.variable))),
     CharacterEffects.gainTrait(FullCasterSlots),
-    CharacterEffects.gainCharacterOption(SelectCantrip),
-    CharacterEffects.gainCharacterOption(SelectCantrip),
-    ...Array.from(
-      {
-        length: 4,
-      },
-      () => CharacterEffects.gainCharacterOption(SelectSpellUpToLevel1)
-    ),
+    CharacterEffects.gainCharacterOption(SelectCantrip, { count: 2 }),
+    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel1, { count: 4 }),
   ],
 })
 
@@ -204,18 +198,8 @@ export const CoreTraits = Traits.defineTrait('bard/core-traits', {
     CharacterEffects.gainTrait(SavingThrowProficiencies.Charisma),
     CharacterEffects.gainTrait(Proficiencies.SimpleWeapons),
     CharacterEffects.gainTrait(Proficiencies.LightArmor),
-    ...Array.from(
-      {
-        length: 3,
-      },
-      () => CharacterEffects.gainCharacterOption(SelectSkillProficiency)
-    ),
-    ...Array.from(
-      {
-        length: 3,
-      },
-      () => CharacterEffects.gainCharacterOption(SelectMusicalInstrument)
-    ),
+    CharacterEffects.gainCharacterOption(SelectSkillProficiency, { count: 3 }),
+    CharacterEffects.gainCharacterOption(SelectMusicalInstrument, { count: 3 }),
   ],
 })
 
@@ -575,8 +559,7 @@ export const Level2 = Traits.defineTrait('bard/level-2', {
   effects: [
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainCharacterOption(SelectExpertise),
-    CharacterEffects.gainCharacterOption(SelectExpertise),
+    CharacterEffects.gainCharacterOption(SelectExpertise, { count: 2 }),
     CharacterEffects.gainTrait(JackOfAllTrades),
     CharacterEffects.gainCharacterOption(SelectSpellUpToLevel1),
   ],
@@ -643,8 +626,7 @@ export const Level5 = Traits.defineTrait('bard/level-5', {
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainTrait(FontOfInspiration),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel3),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel3),
+    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel3, { count: 2 }),
   ],
 })
 
@@ -715,10 +697,8 @@ export const Level9 = Traits.defineTrait('bard/level-9', {
   effects: [
     CharacterEffects.modifyCharacteristic(BardLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
-    CharacterEffects.gainCharacterOption(SelectExpertise),
-    CharacterEffects.gainCharacterOption(SelectExpertise),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel5),
-    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel5),
+    CharacterEffects.gainCharacterOption(SelectExpertise, { count: 2 }),
+    CharacterEffects.gainCharacterOption(SelectSpellUpToLevel5, { count: 2 }),
   ],
 })
 
@@ -1237,12 +1217,7 @@ export const UnbreakableMajesty = Abilities.defineAbility('bard/unbreakable-maje
 
 export const BonusProficiencies = Traits.defineTrait('bard/bonus-proficiencies', {
   name: 'Bonus Proficiencies',
-  effects: Array.from(
-    {
-      length: 3,
-    },
-    () => CharacterEffects.gainCharacterOption(SelectSkillProficiency)
-  ),
+  effects: [CharacterEffects.gainCharacterOption(SelectSkillProficiency, { count: 3 })],
 })
 
 export const SelectMagicalDiscovery = CharacterOptions.selectAbilityOption('bard/select-magical-discovery', {
@@ -1256,7 +1231,7 @@ export const MagicalDiscoveries = Traits.defineTrait('bard/magical-discoveries',
   name: 'Magical Discoveries',
   description:
     'You always have the chosen spells prepared. Each must be a cantrip or of a level for which you have Bard spell slots. Whenever you gain a Bard level, you can replace one of them with another **Cleric**, **Druid**, or **Wizard** spell that meets these requirements.',
-  effects: [CharacterEffects.gainCharacterOption(SelectMagicalDiscovery), CharacterEffects.gainCharacterOption(SelectMagicalDiscovery)],
+  effects: [CharacterEffects.gainCharacterOption(SelectMagicalDiscovery, { count: 2 })],
 })
 
 export const CollegeOfLore = Traits.defineTrait('bard/college-of-lore', {

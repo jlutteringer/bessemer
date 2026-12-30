@@ -206,7 +206,7 @@ export const IncredibleFamiliar = Traits.defineTrait('feat/incredible-familiar',
     '*Thaumaturge, Witch*\n\n**Prerequisites** [Enhanced Familiar](trait:feat/enhanced-familiar)\n\nYour familiar is imbued with even more magic than other familiars. You can select a base of six familiar or master abilities each day, instead of four.\n\n**Special** Add the bonus familiar abilities you gain for being a witch to this amount.',
   tags: [Feat, ClassFeat, WitchFeat, FeatLevel8],
   prerequisites: [Traits.traitPrerequisite(EnhancedFamiliar)],
-  effects: [CharacterEffects.gainCharacterOption(SelectFamiliarAbility), CharacterEffects.gainCharacterOption(SelectFamiliarAbility)],
+  effects: [CharacterEffects.gainCharacterOption(SelectFamiliarAbility, { count: 2 })],
 })
 
 export const Murksight = Traits.defineTrait('feat/murksight', {

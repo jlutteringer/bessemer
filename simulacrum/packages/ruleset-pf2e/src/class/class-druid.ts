@@ -90,13 +90,8 @@ export const DruidSpellcasting = Traits.defineTrait('druid/druid-spellcasting', 
   tags: [ClassFeature],
   effects: [
     CharacterEffects.gainTrait(PrimalSpellList),
-    CharacterEffects.gainLoadoutSlot(CantripLoadout),
-    CharacterEffects.gainLoadoutSlot(CantripLoadout),
-    CharacterEffects.gainLoadoutSlot(CantripLoadout),
-    CharacterEffects.gainLoadoutSlot(CantripLoadout),
-    CharacterEffects.gainLoadoutSlot(CantripLoadout),
-    CharacterEffects.gainLoadoutSlot(SpellRank1Loadout),
-    CharacterEffects.gainLoadoutSlot(SpellRank1Loadout),
+    CharacterEffects.gainLoadoutSlot(CantripLoadout, { count: 5 }),
+    CharacterEffects.gainLoadoutSlot(SpellRank1Loadout, { count: 2 }),
   ],
 })
 
@@ -188,8 +183,7 @@ export const Druid = Traits.defineTrait('druid', {
     CharacterEffects.modifyCharacteristic(Reflex, Attributes.modifier(Patches.sum(Trained), { combinability: Proficiency })),
     CharacterEffects.modifyCharacteristic(Will, Attributes.modifier(Patches.sum(Expert), { combinability: Proficiency })),
     CharacterEffects.gainTrait(TrainedNature),
-    CharacterEffects.gainCharacterOption(SelectTrainedSkill),
-    CharacterEffects.gainCharacterOption(SelectTrainedSkill),
+    CharacterEffects.gainCharacterOption(SelectTrainedSkill, { count: 2 }),
     CharacterEffects.modifyCharacteristic(SimpleWeapons, Attributes.modifier(Patches.sum(Trained), { combinability: Proficiency })),
     CharacterEffects.modifyCharacteristic(UnarmedAttacks, Attributes.modifier(Patches.sum(Trained), { combinability: Proficiency })),
     CharacterEffects.modifyCharacteristic(LightArmor, Attributes.modifier(Patches.sum(Trained), { combinability: Proficiency })),
@@ -213,8 +207,7 @@ export const Druid = Traits.defineTrait('druid', {
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
       CharacterEffects.gainTrait(DruidPerceptionExpertise),
       CharacterEffects.gainTrait(DruidFortitudeExpertise),
-      CharacterEffects.gainLoadoutSlot(SpellRank2Loadout),
-      CharacterEffects.gainLoadoutSlot(SpellRank2Loadout),
+      CharacterEffects.gainLoadoutSlot(SpellRank2Loadout, { count: 2 }),
     ]),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 4), [
       CharacterEffects.gainCharacterOption(SelectDruidFeat4),
@@ -222,8 +215,7 @@ export const Druid = Traits.defineTrait('druid', {
     ]),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 5), [
       CharacterEffects.gainTrait(DruidReflexExpertise),
-      CharacterEffects.gainLoadoutSlot(SpellRank3Loadout),
-      CharacterEffects.gainLoadoutSlot(SpellRank3Loadout),
+      CharacterEffects.gainLoadoutSlot(SpellRank3Loadout, { count: 2 }),
     ]),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 6), [
       CharacterEffects.gainCharacterOption(SelectDruidFeat6),
@@ -231,16 +223,14 @@ export const Druid = Traits.defineTrait('druid', {
     ]),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 7), [
       CharacterEffects.gainTrait(DruidExpertSpellcaster),
-      CharacterEffects.gainLoadoutSlot(SpellRank4Loadout),
-      CharacterEffects.gainLoadoutSlot(SpellRank4Loadout),
+      CharacterEffects.gainLoadoutSlot(SpellRank4Loadout, { count: 2 }),
     ]),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 8), [
       CharacterEffects.gainCharacterOption(SelectDruidFeat8),
       CharacterEffects.gainLoadoutSlot(SpellRank4Loadout),
     ]),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 9), [
-      CharacterEffects.gainLoadoutSlot(SpellRank5Loadout),
-      CharacterEffects.gainLoadoutSlot(SpellRank5Loadout),
+      CharacterEffects.gainLoadoutSlot(SpellRank5Loadout, { count: 2 }),
     ]),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 10), [
       CharacterEffects.gainCharacterOption(SelectDruidFeat10),

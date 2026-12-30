@@ -73,8 +73,7 @@ export const ArsGrammatica = Traits.defineTrait('wizard/arcane-school/ars-gramma
     CharacterEffects.gainResourcePool(FocusPoints),
     CharacterEffects.gainLoadoutSlot(CantripLoadout),
     CharacterEffects.gainLoadoutSlot(SpellRank1Loadout),
-    CharacterEffects.gainCharacterOption(SelectArsGrammaticaCurriculumRank1),
-    CharacterEffects.gainCharacterOption(SelectArsGrammaticaCurriculumRank1),
+    CharacterEffects.gainCharacterOption(SelectArsGrammaticaCurriculumRank1, { count: 2 }),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
       CharacterEffects.gainLoadoutSlot(SpellRank2Loadout),
       CharacterEffects.gainCharacterOption(SelectArsGrammaticaCurriculumRank2),
@@ -134,8 +133,7 @@ export const BattleMagic = Traits.defineTrait('wizard/arcane-school/battle-magic
     CharacterEffects.gainResourcePool(FocusPoints),
     CharacterEffects.gainLoadoutSlot(CantripLoadout),
     CharacterEffects.gainLoadoutSlot(SpellRank1Loadout),
-    CharacterEffects.gainCharacterOption(SelectBattleMagicCurriculumRank1),
-    CharacterEffects.gainCharacterOption(SelectBattleMagicCurriculumRank1),
+    CharacterEffects.gainCharacterOption(SelectBattleMagicCurriculumRank1, { count: 2 }),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
       CharacterEffects.gainLoadoutSlot(SpellRank2Loadout),
       CharacterEffects.gainCharacterOption(SelectBattleMagicCurriculumRank2),
@@ -210,8 +208,7 @@ export const CivicWizardry = Traits.defineTrait('wizard/arcane-school/civic-wiza
     CharacterEffects.gainResourcePool(FocusPoints),
     CharacterEffects.gainLoadoutSlot(CantripLoadout),
     CharacterEffects.gainLoadoutSlot(SpellRank1Loadout),
-    CharacterEffects.gainCharacterOption(SelectCivicWizardryCurriculumRank1),
-    CharacterEffects.gainCharacterOption(SelectCivicWizardryCurriculumRank1),
+    CharacterEffects.gainCharacterOption(SelectCivicWizardryCurriculumRank1, { count: 2 }),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
       CharacterEffects.gainLoadoutSlot(SpellRank2Loadout),
       CharacterEffects.gainCharacterOption(SelectCivicWizardryCurriculumRank2),
@@ -271,8 +268,7 @@ export const Mentalism = Traits.defineTrait('wizard/arcane-school/mentalism', {
     CharacterEffects.gainResourcePool(FocusPoints),
     CharacterEffects.gainLoadoutSlot(CantripLoadout),
     CharacterEffects.gainLoadoutSlot(SpellRank1Loadout),
-    CharacterEffects.gainCharacterOption(SelectMentalismCurriculumRank1),
-    CharacterEffects.gainCharacterOption(SelectMentalismCurriculumRank1),
+    CharacterEffects.gainCharacterOption(SelectMentalismCurriculumRank1, { count: 2 }),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
       CharacterEffects.gainLoadoutSlot(SpellRank2Loadout),
       CharacterEffects.gainCharacterOption(SelectMentalismCurriculumRank2),
@@ -332,8 +328,7 @@ export const ProteanForm = Traits.defineTrait('wizard/arcane-school/protean-form
     CharacterEffects.gainResourcePool(FocusPoints),
     CharacterEffects.gainLoadoutSlot(CantripLoadout),
     CharacterEffects.gainLoadoutSlot(SpellRank1Loadout),
-    CharacterEffects.gainCharacterOption(SelectProteanFormCurriculumRank1),
-    CharacterEffects.gainCharacterOption(SelectProteanFormCurriculumRank1),
+    CharacterEffects.gainCharacterOption(SelectProteanFormCurriculumRank1, { count: 2 }),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
       CharacterEffects.gainLoadoutSlot(SpellRank2Loadout),
       CharacterEffects.gainCharacterOption(SelectProteanFormCurriculumRank2),
@@ -418,8 +413,7 @@ export const Boundary = Traits.defineTrait('wizard/arcane-school/boundary', {
     CharacterEffects.gainResourcePool(FocusPoints),
     CharacterEffects.gainLoadoutSlot(CantripLoadout),
     CharacterEffects.gainLoadoutSlot(SpellRank1Loadout),
-    CharacterEffects.gainCharacterOption(SelectBoundaryCurriculumRank1),
-    CharacterEffects.gainCharacterOption(SelectBoundaryCurriculumRank1),
+    CharacterEffects.gainCharacterOption(SelectBoundaryCurriculumRank1, { count: 2 }),
     CharacterEffects.conditional(Expressions.greaterThanOrEqual(CharacterValues.Level, 3), [
       CharacterEffects.gainLoadoutSlot(SpellRank2Loadout),
       CharacterEffects.gainCharacterOption(SelectBoundaryCurriculumRank2),
