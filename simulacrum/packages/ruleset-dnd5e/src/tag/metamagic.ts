@@ -14,6 +14,8 @@ export const SelectMetamagic = CharacterOptions.selectAbilityOption('metamagic/s
   filter: { tags: [Metamagic] },
 })
 
+export const ReplaceMetamagic = CharacterOptions.replaceOption('metamagic/replace', { name: 'Replace a Metamagic Option', option: SelectMetamagic })
+
 export const SorceryPoints = ResourcePools.defineResourcePool('metamagic/sorcery-points', {
   name: 'Sorcery Points',
   description: 'You can never have more of these than your Sorcerer level.',

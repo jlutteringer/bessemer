@@ -59,7 +59,7 @@ import {
   Level6Plan,
   Level10Plan,
   Level14Plan,
-  MagicItemPlan,
+  ReplicatedItem,
   SelectArmorPlan,
 } from '@simulacrum/ruleset-dnd5e/eberron-forge-of-the-artificer/magic-item-plan'
 import { Artificer } from '@simulacrum/ruleset-dnd5e/eberron-forge-of-the-artificer/spell'
@@ -293,14 +293,19 @@ export const CoreTraits = Traits.defineTrait('artificer/core-traits', {
   ],
 })
 
-export const SelectMagicItemPlan = CharacterOptions.selectTraitOption('artificer/select-magic-item-plan', {
+export const SelectMagicItemPlan = CharacterOptions.selectAbilityOption('artificer/select-magic-item-plan', {
   name: 'Plans Known',
-  filter: Traits.progressionFilter(ArtificerLevel.variable, {
-    2: [{ tags: [MagicItemPlan, Level2Plan] }],
-    6: [{ tags: [MagicItemPlan, Level6Plan] }],
-    10: [{ tags: [MagicItemPlan, Level10Plan] }],
-    14: [{ tags: [MagicItemPlan, Level14Plan] }],
+  filter: Abilities.progressionFilter(ArtificerLevel.variable, {
+    2: [{ tags: [ReplicatedItem, Level2Plan] }],
+    6: [{ tags: [ReplicatedItem, Level6Plan] }],
+    10: [{ tags: [ReplicatedItem, Level10Plan] }],
+    14: [{ tags: [ReplicatedItem, Level14Plan] }],
   }),
+})
+
+export const ReplaceMagicItemPlan = CharacterOptions.replaceOption('artificer/replace-magic-item-plan', {
+  name: 'Replace a Plan',
+  option: SelectMagicItemPlan,
 })
 
 export const Level1 = Traits.defineTrait('artificer/level-1', {
@@ -389,6 +394,7 @@ export const Level3 = Traits.defineTrait('artificer/level-3', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectArtificerSubclass),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Artificer] } }),
+    CharacterEffects.gainCharacterOption(ReplaceMagicItemPlan),
   ],
 })
 
@@ -401,6 +407,7 @@ export const Level4 = Traits.defineTrait('artificer/level-4', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectFeat),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Artificer] } }),
+    CharacterEffects.gainCharacterOption(ReplaceMagicItemPlan),
   ],
 })
 
@@ -413,6 +420,7 @@ export const Level5 = Traits.defineTrait('artificer/level-5', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Artificer, Spells.Rank2] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Artificer] } }),
+    CharacterEffects.gainCharacterOption(ReplaceMagicItemPlan),
   ],
 })
 
@@ -425,6 +433,7 @@ export const Level6 = Traits.defineTrait('artificer/level-6', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectMagicItemPlan),
     CharacterEffects.gainLoadoutSlot(ReplicatedItemLoadout, {}),
+    CharacterEffects.gainCharacterOption(ReplaceMagicItemPlan),
   ],
 })
 
@@ -485,6 +494,7 @@ export const Level7 = Traits.defineTrait('artificer/level-7', {
     CharacterEffects.modifyCharacteristic(ArtificerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Artificer] } }),
+    CharacterEffects.gainCharacterOption(ReplaceMagicItemPlan),
   ],
 })
 
@@ -515,6 +525,7 @@ export const Level8 = Traits.defineTrait('artificer/level-8', {
     CharacterEffects.modifyCharacteristic(ArtificerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectFeat),
+    CharacterEffects.gainCharacterOption(ReplaceMagicItemPlan),
   ],
 })
 
@@ -527,6 +538,7 @@ export const Level9 = Traits.defineTrait('artificer/level-9', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Artificer, Spells.Rank3] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { count: 2, filter: { tags: [Spells.Spell, Artificer] } }),
+    CharacterEffects.gainCharacterOption(ReplaceMagicItemPlan),
   ],
 })
 
@@ -540,6 +552,7 @@ export const Level10 = Traits.defineTrait('artificer/level-10', {
     CharacterEffects.gainCharacterOption(SelectMagicItemPlan),
     CharacterEffects.gainLoadoutSlot(ReplicatedItemLoadout, {}),
     CharacterEffects.gainLoadoutSlot(CantripLoadout, { filter: { tags: [Spells.Spell, Artificer] } }),
+    CharacterEffects.gainCharacterOption(ReplaceMagicItemPlan),
   ],
 })
 
@@ -557,6 +570,7 @@ export const Level11 = Traits.defineTrait('artificer/level-11', {
     CharacterEffects.modifyCharacteristic(ArtificerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Artificer] } }),
+    CharacterEffects.gainCharacterOption(ReplaceMagicItemPlan),
   ],
 })
 
@@ -593,6 +607,7 @@ export const Level12 = Traits.defineTrait('artificer/level-12', {
     CharacterEffects.modifyCharacteristic(ArtificerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectFeat),
+    CharacterEffects.gainCharacterOption(ReplaceMagicItemPlan),
   ],
 })
 
@@ -605,6 +620,7 @@ export const Level13 = Traits.defineTrait('artificer/level-13', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Artificer, Spells.Rank4] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Artificer] } }),
+    CharacterEffects.gainCharacterOption(ReplaceMagicItemPlan),
   ],
 })
 
@@ -639,6 +655,7 @@ export const Level14 = Traits.defineTrait('artificer/level-14', {
     CharacterEffects.gainCharacterOption(SelectMagicItemPlan),
     CharacterEffects.gainLoadoutSlot(ReplicatedItemLoadout, {}),
     CharacterEffects.gainLoadoutSlot(CantripLoadout, { filter: { tags: [Spells.Spell, Artificer] } }),
+    CharacterEffects.gainCharacterOption(ReplaceMagicItemPlan),
   ],
 })
 
@@ -650,6 +667,7 @@ export const Level15 = Traits.defineTrait('artificer/level-15', {
     CharacterEffects.modifyCharacteristic(ArtificerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Artificer] } }),
+    CharacterEffects.gainCharacterOption(ReplaceMagicItemPlan),
   ],
 })
 
@@ -661,6 +679,7 @@ export const Level16 = Traits.defineTrait('artificer/level-16', {
     CharacterEffects.modifyCharacteristic(ArtificerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectFeat),
+    CharacterEffects.gainCharacterOption(ReplaceMagicItemPlan),
   ],
 })
 
@@ -673,6 +692,7 @@ export const Level17 = Traits.defineTrait('artificer/level-17', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainAbilities({ tags: [Spells.Spell, Artificer, Spells.Rank5] }, PreparedSpellLoadout),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { count: 2, filter: { tags: [Spells.Spell, Artificer] } }),
+    CharacterEffects.gainCharacterOption(ReplaceMagicItemPlan),
   ],
 })
 
@@ -694,6 +714,7 @@ export const Level18 = Traits.defineTrait('artificer/level-18', {
     ),
     CharacterEffects.gainCharacterOption(SelectMagicItemPlan),
     CharacterEffects.gainLoadoutSlot(ReplicatedItemLoadout, {}),
+    CharacterEffects.gainCharacterOption(ReplaceMagicItemPlan),
   ],
 })
 
@@ -706,6 +727,7 @@ export const Level19 = Traits.defineTrait('artificer/level-19', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectEpicBoon),
     CharacterEffects.gainLoadoutSlot(PreparedSpellLoadout, { filter: { tags: [Spells.Spell, Artificer] } }),
+    CharacterEffects.gainCharacterOption(ReplaceMagicItemPlan),
   ],
 })
 
@@ -716,6 +738,7 @@ export const Level20 = Traits.defineTrait('artificer/level-20', {
   effects: [
     CharacterEffects.modifyCharacteristic(ArtificerLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
+    CharacterEffects.gainCharacterOption(ReplaceMagicItemPlan),
   ],
 })
 

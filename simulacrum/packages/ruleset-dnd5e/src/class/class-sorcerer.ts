@@ -26,7 +26,7 @@ import * as Spells from '@simulacrum/ruleset-dnd5e/spell/spell'
 import { FullCasterSlots, SpellSlots1, SpellSlots2, SpellSlots3, SpellSlots4, SpellSlots5 } from '@simulacrum/ruleset-dnd5e/spellcasting'
 import { Class, Sorcerer } from '@simulacrum/ruleset-dnd5e/tag'
 import { SelectEpicBoon, SelectFeat } from '@simulacrum/ruleset-dnd5e/tag/feat'
-import { AllMetamagicEntities, SelectMetamagic, SorceryPoints } from '@simulacrum/ruleset-dnd5e/tag/metamagic'
+import { AllMetamagicEntities, ReplaceMetamagic, SelectMetamagic, SorceryPoints } from '@simulacrum/ruleset-dnd5e/tag/metamagic'
 import * as SavingThrowProficiencies from '@simulacrum/ruleset-dnd5e/tag/saving-throw-proficiency'
 import * as SkillProficiencies from '@simulacrum/ruleset-dnd5e/tag/skill-proficiency'
 import { RoundingMode } from '@bessemer/cornerstone/math'
@@ -217,6 +217,7 @@ export const Level3 = Traits.defineTrait('sorcerer/level-3', {
     ),
     CharacterEffects.gainCharacterOption(SelectSpell, { count: 2 }),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceMetamagic),
   ],
 })
 
@@ -231,6 +232,7 @@ export const Level4 = Traits.defineTrait('sorcerer/level-4', {
     CharacterEffects.gainCharacterOption(SelectCantrip),
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceMetamagic),
   ],
 })
 
@@ -258,6 +260,7 @@ export const Level5 = Traits.defineTrait('sorcerer/level-5', {
     ),
     CharacterEffects.gainCharacterOption(SelectSpell, { count: 2 }),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceMetamagic),
   ],
 })
 
@@ -292,6 +295,7 @@ export const Level6 = Traits.defineTrait('sorcerer/level-6', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceMetamagic),
   ],
 })
 
@@ -357,6 +361,7 @@ export const Level7 = Traits.defineTrait('sorcerer/level-7', {
     ),
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceMetamagic),
   ],
 })
 
@@ -370,6 +375,7 @@ export const Level8 = Traits.defineTrait('sorcerer/level-8', {
     CharacterEffects.gainCharacterOption(SelectFeat),
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceMetamagic),
   ],
 })
 
@@ -397,6 +403,7 @@ export const Level9 = Traits.defineTrait('sorcerer/level-9', {
     ),
     CharacterEffects.gainCharacterOption(SelectSpell, { count: 2 }),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceMetamagic),
   ],
 })
 
@@ -411,6 +418,7 @@ export const Level10 = Traits.defineTrait('sorcerer/level-10', {
     CharacterEffects.gainCharacterOption(SelectCantrip),
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceMetamagic),
   ],
 })
 
@@ -423,6 +431,7 @@ export const Level11 = Traits.defineTrait('sorcerer/level-11', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceMetamagic),
   ],
 })
 
@@ -435,6 +444,7 @@ export const Level12 = Traits.defineTrait('sorcerer/level-12', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainCharacterOption(SelectFeat),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceMetamagic),
   ],
 })
 
@@ -447,6 +457,7 @@ export const Level13 = Traits.defineTrait('sorcerer/level-13', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceMetamagic),
   ],
 })
 
@@ -458,6 +469,7 @@ export const Level14 = Traits.defineTrait('sorcerer/level-14', {
     CharacterEffects.modifyCharacteristic(SorcererLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceMetamagic),
   ],
 })
 
@@ -470,6 +482,7 @@ export const Level15 = Traits.defineTrait('sorcerer/level-15', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceMetamagic),
   ],
 })
 
@@ -482,6 +495,7 @@ export const Level16 = Traits.defineTrait('sorcerer/level-16', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainCharacterOption(SelectFeat),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceMetamagic),
   ],
 })
 
@@ -495,6 +509,7 @@ export const Level17 = Traits.defineTrait('sorcerer/level-17', {
     CharacterEffects.gainCharacterOption(SelectMetamagic, { count: 2 }),
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceMetamagic),
   ],
 })
 
@@ -507,6 +522,7 @@ export const Level18 = Traits.defineTrait('sorcerer/level-18', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceMetamagic),
   ],
 })
 
@@ -520,6 +536,7 @@ export const Level19 = Traits.defineTrait('sorcerer/level-19', {
     CharacterEffects.gainCharacterOption(SelectEpicBoon),
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceMetamagic),
   ],
 })
 
@@ -532,6 +549,7 @@ export const Level20 = Traits.defineTrait('sorcerer/level-20', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(4))),
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceMetamagic),
   ],
 })
 

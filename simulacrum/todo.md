@@ -11,7 +11,7 @@ engine can't express is written as text on the entity. Grouped by the missing ca
 - **Upcasting.** Nothing can depend on the slot used, so every "Higher-Level Slot" line is text, as are the summoned creatures' scaling statistics.
 - **One spellcasting ability per sheet.** The best modifier applies to every spell, which is wrong for multiclass casters and for species and feats that name their own (Fey-Touched, Magic Initiate, Innate Sorcery's bonus).
 - **Free castings aren't linked to the spell.** Each is a separate limited-use action (Mystic Arcanum, Fey-Touched, Hunter's Mark).
-- **Swapping traits on level-up.** `replaceOption` only covers abilities, so a Warlock can't swap an invocation, a Sorcerer a Metamagic option, or an Artificer a magic item plan. Losing a trait would also have to undo what it granted.
+- **Swapping invocations on level-up.** `replaceOption` only covers abilities, and some invocations have to be traits: they modify a cantrip, offer more choices, or give a feat. Losing one would also have to undo what it granted. An Armorer's extra plan can't be swapped either, since it would share the one swap per level with the other plans.
 - **Options hide abilities granted to a loadout**, even ones not in a slot. A Wizard who becomes a Warlock can't pick the cantrips both lists share; Cleric and Druid lists do the same to the Bard, Sorcerer and Warlock.
 - **Loadout slots fill in order, not by best fit**, so a general prepared-spell slot can take a spell meant for a filtered one (Spell Mastery). A slot can't have a default either.
 - **Changing a spell as it is cast** (Metamagic), Ritual-only casting, and several casters on one spell (Circle Magic).
@@ -56,7 +56,7 @@ engine can't express is written as text on the entity. Grouped by the missing ca
 - **`modifyCharacteristic` is ignored** on an ability that isn't in a loadout slot, without any warning.
 - **Zero-value characteristics show**, so every character lists levels in all the classes.
 - **Prerequisites aren't shown** when an option is unavailable.
-- **Equipment:** no cost, weight, or carrying capacity, no adventuring gear, mounts or vehicles as items, no magic item model, and no bonus to one specific weapon (Sacred Weapon, a +1 weapon).
+- **Equipment:** no cost, weight, or carrying capacity, no adventuring gear, mounts or vehicles as items, no magic item model, and no bonus to one specific weapon (Sacred Weapon, a +1 weapon). The Artificer's Common Magic Item, Uncommon Wondrous Item and Rare Wondrous Item plans stand in for any such item, so each can only be learned once.
 - **Replacing a stat block** (Wild Shape, Polymorph).
 
 ### Areas and creatures
