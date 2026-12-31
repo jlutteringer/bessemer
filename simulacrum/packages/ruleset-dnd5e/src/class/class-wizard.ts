@@ -592,7 +592,7 @@ export const Abjurer = Traits.defineTrait('wizard/abjurer', {
     CharacterEffects.gainTrait(AbjurationSavant),
     CharacterEffects.gainResourcePool(ArcaneWardHitPoints),
     CharacterEffects.progression(WizardLevel.variable, {
-      10: [CharacterEffects.gainAbility(Spells.Counterspell), CharacterEffects.gainAbility(Spells.DispelMagic)],
+      10: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Counterspell, Spells.DispelMagic] })],
     }),
   ],
 })
@@ -933,8 +933,7 @@ export const Illusionist = Traits.defineTrait('wizard/illusionist', {
     CharacterEffects.gainAbility(Spells.MinorIllusion),
     CharacterEffects.progression(WizardLevel.variable, {
       6: [
-        CharacterEffects.gainAbility(Spells.SummonBeast),
-        CharacterEffects.gainAbility(Spells.SummonFey),
+        CharacterEffects.gainAbilities({ specificOptions: [Spells.SummonBeast, Spells.SummonFey] }),
         CharacterEffects.gainResourcePool(PhantasmalSummonBeast),
         CharacterEffects.gainResourcePool(PhantasmalSummonFey),
       ],

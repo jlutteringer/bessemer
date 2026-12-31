@@ -216,7 +216,7 @@ export const gainAbility = (ability: Ability, loadout?: LoadoutType | null): Gai
 }
 
 /** Gains every ability in the ruleset, extensions included, that matches the filter by the tags it has for the character. */
-export const gainAbilities = (filter: AbilityFilterProps, loadout: LoadoutType | null): GainAbilitiesEffect => {
+export const gainAbilities = (filter: AbilityFilterProps, loadout: LoadoutType | null = null): GainAbilitiesEffect => {
   return {
     type: CharacterEffectTypeEnum.GainAbilities,
     filter: Abilities.filter(filter),

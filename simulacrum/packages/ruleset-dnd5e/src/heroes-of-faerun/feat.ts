@@ -129,7 +129,7 @@ export const EmeraldEnclaveFledgling = Traits.defineTrait('feat/emerald-enclave-
     CharacterEffects.gainAbility(Spells.SpeakWithAnimals),
     CharacterEffects.gainCharacterOption(SelectEmeraldEnclaveSpellcastingAbility),
     CharacterEffects.descriptive(
-      '**Speak with Animals:** you always have that spell prepared, and can cast it with any spell slots you have. When you cast it as a Ritual, its duration is **8 hours**.'
+      '**Speak with Animals:** you can cast it with any spell slots you have. When you cast it as a Ritual, its duration is **8 hours**.'
     ),
     CharacterEffects.descriptive(
       "**Tag Team:** when you take the Help action, you can switch places with a willing ally within 5 feet of you as part of it, unless the ally is Incapacitated. This movement doesn't provoke Opportunity Attacks."
@@ -220,7 +220,7 @@ export const SelectSpellfireSparkSpellcastingAbility = CharacterOptions.selectTr
 })
 
 export const SpellfireSpark = Traits.defineTrait('feat/spellfire-spark', {
-  description: 'You know the Sacred Flame cantrip, can sometimes cast it as a Bonus Action, and absorb a little of the magic that harms you.',
+  description: 'You can sometimes cast Sacred Flame as a Bonus Action, and absorb a little of the magic that harms you.',
   effects: [
     CharacterEffects.gainAbility(MagicAbsorption),
     CharacterEffects.gainAbility(Spells.SacredFlame),
@@ -316,7 +316,6 @@ export const SelectColdCasterAbilityScore = CharacterOptions.selectTraitOption('
 
 export const ColdCasterRayOfFrost = Traits.defineTrait('feat/cold-caster/ray-of-frost', {
   name: 'Ray of Frost',
-  description: 'You know the Ray of Frost cantrip.',
   effects: [CharacterEffects.gainAbility(Spells.RayOfFrost)],
 })
 
@@ -503,7 +502,7 @@ export const EnclaveMagic = Traits.defineTrait('feat/enclave-magic', {
     CharacterEffects.gainCharacterOption(SelectEnclaveMagicAbilityScore),
     CharacterEffects.descriptive('**Friend to Animals:** you have **Advantage** on ability checks when you take the Influence action with Beasts.'),
     CharacterEffects.gainAbility(Spells.BeastSense),
-    CharacterEffects.descriptive('You always have **Beast Sense** prepared. Your spellcasting ability for it is the ability this feat increased.'),
+    CharacterEffects.descriptive('Your spellcasting ability for **Beast Sense** is the ability this feat increased.'),
     CharacterEffects.gainAbility(EnclaveMagicBeastSense),
   ],
   name: 'Enclave Magic',
@@ -1610,7 +1609,7 @@ export const BoonOfRevelry = Traits.defineTrait('feat/boon-of-revelry', {
     ),
     CharacterEffects.gainAbility(Spells.OttosIrresistibleDance),
     CharacterEffects.descriptive(
-      "You always have **Otto's Irresistible Dance** prepared. When you cast it, it requires no spell components, and taking damage doesn't break your Concentration on it."
+      "When you cast **Otto's Irresistible Dance**, it requires no spell components, and taking damage doesn't break your Concentration on it."
     ),
     CharacterEffects.gainAbility(InspireDance),
     CharacterEffects.descriptive(

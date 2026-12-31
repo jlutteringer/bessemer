@@ -91,7 +91,6 @@ engine can't express is written as text on the entity. Grouped by the missing ca
 The ruleset is written with raw engine calls and no local helpers, so what repeats is what the engine makes us repeat. Counts are lines in the source.
 
 - **Rulebook level tables.** The class sections' level tables are written by hand. They could be generated from the class level traits and the subclasses' `CharacterEffects.progression` rows.
-- **Always-prepared spells.** Each is a `gainAbility`, usually inside a `progression`. A way to gain a list of abilities by level would cover domain, oath, patron and circle spells.
 - **Improving an ability** reaches inside an action by path (`Patches.at`), but some cases still repeat more than they change. An item can't be inserted at a position or removed from a list, so the list is repeated (Persistent Rage, Greater Brutal Strike, Death's Friend, Misty Escape). An action's description can only be replaced whole (Spirits from Beyond). A `Patches.set` amount that uses a characteristic shows as a number on the sheet, so those set the whole effect to keep the formula.
 - **Spell lines.** Components, and any range or duration the generated text doesn't state, are text at the top of each spell action's description. Components as data would remove them.
 - **Free castings** repeat the spell's casting time in a second action.

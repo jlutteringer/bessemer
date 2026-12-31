@@ -59,7 +59,7 @@ const BardicInspirationDie = Expressions.descriptive(
 export const Channeler = Traits.defineTrait('bard/channeler', {
   name: 'Channeler',
   effects: [
-    CharacterEffects.descriptive('**Guiding Whispers:** you know the **Guidance** cantrip, which has a range of **60 feet** when you cast it.'),
+    CharacterEffects.descriptive('**Guiding Whispers:** **Guidance** has a range of **60 feet** when you cast it.'),
     CharacterEffects.gainAbility(Spells.Guidance),
     CharacterEffects.modifyAbility(Spells.Guidance, Attributes.modifier(Patches.at('actions[0].effects[0].range', Patches.set(60)))),
     CharacterEffects.descriptive(
@@ -444,17 +444,16 @@ const NecroticOrRadiant = Expressions.descriptive('Necrotic or Radiant type (you
 
 export const GraveDomainSpells = Traits.defineTrait('cleric/grave-domain-spells', {
   name: 'Grave Domain Spells',
-  description: "You always have your domain's spells prepared. They count as Cleric spells for you, but not against the number you can prepare.",
   effects: [
-    CharacterEffects.gainAbility(Spells.DetectEvilAndGood),
-    CharacterEffects.gainAbility(Spells.FalseLife),
-    CharacterEffects.gainAbility(Spells.GentleRepose),
-    CharacterEffects.gainAbility(Spells.RayOfEnfeeblement),
-    CharacterEffects.gainAbility(Spells.SpareTheDying),
     CharacterEffects.progression(ClericLevel.variable, {
-      5: [CharacterEffects.gainAbility(Spells.Revivify), CharacterEffects.gainAbility(Spells.VampiricTouch)],
-      7: [CharacterEffects.gainAbility(Spells.Blight), CharacterEffects.gainAbility(Spells.DeathWard)],
-      9: [CharacterEffects.gainAbility(Spells.DispelEvilAndGood), CharacterEffects.gainAbility(Spells.RaiseDead)],
+      3: [
+        CharacterEffects.gainAbilities({
+          specificOptions: [Spells.DetectEvilAndGood, Spells.FalseLife, Spells.GentleRepose, Spells.RayOfEnfeeblement, Spells.SpareTheDying],
+        }),
+      ],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Revivify, Spells.VampiricTouch] })],
+      7: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Blight, Spells.DeathWard] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.DispelEvilAndGood, Spells.RaiseDead] })],
     }),
   ],
 })
@@ -604,17 +603,12 @@ export const KeeperOfSouls = Abilities.defineAbility('cleric/keeper-of-souls', {
 
 export const ShadowSpells = Traits.defineTrait('sorcerer/shadow-spells', {
   name: 'Shadow Spells',
-  description:
-    'You always have certain spells prepared, with more at Sorcerer levels 5, 7, and 9. They count as Sorcerer spells, but not against the number you can prepare.',
   effects: [
-    CharacterEffects.gainAbility(Spells.Bane),
-    CharacterEffects.gainAbility(Spells.Darkness),
-    CharacterEffects.gainAbility(Spells.InflictWounds),
-    CharacterEffects.gainAbility(Spells.PassWithoutTrace),
     CharacterEffects.progression(PlayerCharacteristics.SorcererLevel.variable, {
-      5: [CharacterEffects.gainAbility(Spells.HungerOfHadar), CharacterEffects.gainAbility(Spells.Nondetection)],
-      7: [CharacterEffects.gainAbility(Spells.GreaterInvisibility), CharacterEffects.gainAbility(Spells.PhantasmalKiller)],
-      9: [CharacterEffects.gainAbility(Spells.Contagion), CharacterEffects.gainAbility(Spells.Creation)],
+      3: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Bane, Spells.Darkness, Spells.InflictWounds, Spells.PassWithoutTrace] })],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.HungerOfHadar, Spells.Nondetection] })],
+      7: [CharacterEffects.gainAbilities({ specificOptions: [Spells.GreaterInvisibility, Spells.PhantasmalKiller] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Contagion, Spells.Creation] })],
     }),
   ],
 })
@@ -723,17 +717,12 @@ export const UmbralForm = Abilities.defineAbility('sorcerer/umbral-form', {
 
 export const UndeadPatronSpells = Traits.defineTrait('warlock/undead-patron-spells', {
   name: 'Undead Spells',
-  description:
-    'Your patron ensures that you always have these spells prepared. They count as Warlock spells, but not against the number you can prepare.',
   effects: [
-    CharacterEffects.gainAbility(Spells.Bane),
-    CharacterEffects.gainAbility(Spells.BlindnessDeafness),
-    CharacterEffects.gainAbility(Spells.PhantasmalForce),
-    CharacterEffects.gainAbility(Spells.RayOfSickness),
     CharacterEffects.progression(WarlockLevel.variable, {
-      5: [CharacterEffects.gainAbility(Spells.SpeakWithDead), CharacterEffects.gainAbility(Spells.SummonUndead)],
-      7: [CharacterEffects.gainAbility(Spells.GreaterInvisibility), CharacterEffects.gainAbility(Spells.PhantasmalKiller)],
-      9: [CharacterEffects.gainAbility(Spells.AntilifeShell), CharacterEffects.gainAbility(Spells.Cloudkill)],
+      3: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Bane, Spells.BlindnessDeafness, Spells.PhantasmalForce, Spells.RayOfSickness] })],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.SpeakWithDead, Spells.SummonUndead] })],
+      7: [CharacterEffects.gainAbilities({ specificOptions: [Spells.GreaterInvisibility, Spells.PhantasmalKiller] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.AntilifeShell, Spells.Cloudkill] })],
     }),
   ],
 })
@@ -863,19 +852,13 @@ export const SuperiorDread = Abilities.defineAbility('warlock/superior-dread', {
 
 export const ReanimatorSpells = Traits.defineTrait('artificer/reanimator-spells', {
   name: 'Reanimator Spells',
-  description:
-    'You always have these spells prepared.\n\n**Artificer level 3:** False Life, Spare the Dying, Witch Bolt\n\n**Artificer level 5:** Blindness/Deafness, Enhance Ability\n\n**Artificer level 9:** Animate Dead, Lightning Bolt\n\n**Artificer level 13:** Blight, Death Ward\n\n**Artificer level 17:** Antilife Shell, Raise Dead',
   effects: [
     CharacterEffects.progression(Artificer.ArtificerLevel.variable, {
-      3: [
-        CharacterEffects.gainAbility(Spells.FalseLife),
-        CharacterEffects.gainAbility(Spells.SpareTheDying),
-        CharacterEffects.gainAbility(Spells.WitchBolt),
-      ],
-      5: [CharacterEffects.gainAbility(Spells.BlindnessDeafness), CharacterEffects.gainAbility(Spells.EnhanceAbility)],
-      9: [CharacterEffects.gainAbility(Spells.AnimateDead), CharacterEffects.gainAbility(Spells.LightningBolt)],
-      13: [CharacterEffects.gainAbility(Spells.Blight), CharacterEffects.gainAbility(Spells.DeathWard)],
-      17: [CharacterEffects.gainAbility(Spells.AntilifeShell), CharacterEffects.gainAbility(Spells.RaiseDead)],
+      3: [CharacterEffects.gainAbilities({ specificOptions: [Spells.FalseLife, Spells.SpareTheDying, Spells.WitchBolt] })],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.BlindnessDeafness, Spells.EnhanceAbility] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.AnimateDead, Spells.LightningBolt] })],
+      13: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Blight, Spells.DeathWard] })],
+      17: [CharacterEffects.gainAbilities({ specificOptions: [Spells.AntilifeShell, Spells.RaiseDead] })],
     }),
   ],
 })

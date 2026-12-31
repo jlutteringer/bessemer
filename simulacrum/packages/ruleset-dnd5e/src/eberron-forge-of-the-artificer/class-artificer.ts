@@ -779,15 +779,13 @@ export const AlchemistToolsOfTheTrade = Traits.defineTrait('artificer/alchemist-
 
 export const AlchemistSpells = Traits.defineTrait('artificer/alchemist-spells', {
   name: 'Alchemist Spells',
-  description:
-    "You always have these spells prepared.\n\n**Artificer level 3:** Healing Word, Ray of Sickness\n\n**Artificer level 5:** Flaming Sphere, Melf's Acid Arrow\n\n**Artificer level 9:** Gaseous Form, Mass Healing Word\n\n**Artificer level 13:** Death Ward, Vitriolic Sphere\n\n**Artificer level 17:** Cloudkill, Raise Dead",
   effects: [
     CharacterEffects.progression(ArtificerLevel.variable, {
-      3: [CharacterEffects.gainAbility(Spells.HealingWord), CharacterEffects.gainAbility(Spells.RayOfSickness)],
-      5: [CharacterEffects.gainAbility(Spells.FlamingSphere), CharacterEffects.gainAbility(Spells.MelfsAcidArrow)],
-      9: [CharacterEffects.gainAbility(Spells.GaseousForm), CharacterEffects.gainAbility(Spells.MassHealingWord)],
-      13: [CharacterEffects.gainAbility(Spells.DeathWard), CharacterEffects.gainAbility(Spells.VitriolicSphere)],
-      17: [CharacterEffects.gainAbility(Spells.Cloudkill), CharacterEffects.gainAbility(Spells.RaiseDead)],
+      3: [CharacterEffects.gainAbilities({ specificOptions: [Spells.HealingWord, Spells.RayOfSickness] })],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.FlamingSphere, Spells.MelfsAcidArrow] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.GaseousForm, Spells.MassHealingWord] })],
+      13: [CharacterEffects.gainAbilities({ specificOptions: [Spells.DeathWard, Spells.VitriolicSphere] })],
+      17: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Cloudkill, Spells.RaiseDead] })],
     }),
   ],
 })
@@ -1002,15 +1000,13 @@ export const ArmorerToolsOfTheTrade = Traits.defineTrait('artificer/armorer-tool
 
 export const ArmorerSpells = Traits.defineTrait('artificer/armorer-spells', {
   name: 'Armorer Spells',
-  description:
-    'You always have these spells prepared.\n\n**Artificer level 3:** Magic Missile, Thunderwave\n\n**Artificer level 5:** Mirror Image, Shatter\n\n**Artificer level 9:** Hypnotic Pattern, Lightning Bolt\n\n**Artificer level 13:** Fire Shield, Greater Invisibility\n\n**Artificer level 17:** Passwall, Wall of Force',
   effects: [
     CharacterEffects.progression(ArtificerLevel.variable, {
-      3: [CharacterEffects.gainAbility(Spells.MagicMissile), CharacterEffects.gainAbility(Spells.Thunderwave)],
-      5: [CharacterEffects.gainAbility(Spells.MirrorImage), CharacterEffects.gainAbility(Spells.Shatter)],
-      9: [CharacterEffects.gainAbility(Spells.HypnoticPattern), CharacterEffects.gainAbility(Spells.LightningBolt)],
-      13: [CharacterEffects.gainAbility(Spells.FireShield), CharacterEffects.gainAbility(Spells.GreaterInvisibility)],
-      17: [CharacterEffects.gainAbility(Spells.Passwall), CharacterEffects.gainAbility(Spells.WallOfForce)],
+      3: [CharacterEffects.gainAbilities({ specificOptions: [Spells.MagicMissile, Spells.Thunderwave] })],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.MirrorImage, Spells.Shatter] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.HypnoticPattern, Spells.LightningBolt] })],
+      13: [CharacterEffects.gainAbilities({ specificOptions: [Spells.FireShield, Spells.GreaterInvisibility] })],
+      17: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Passwall, Spells.WallOfForce] })],
     }),
   ],
 })
@@ -1312,15 +1308,13 @@ export const ArtilleristToolsOfTheTrade = Traits.defineTrait('artificer/artiller
 
 export const ArtilleristSpells = Traits.defineTrait('artificer/artillerist-spells', {
   name: 'Artillerist Spells',
-  description:
-    'You always have these spells prepared.\n\n**Artificer level 3:** Shield, Thunderwave\n\n**Artificer level 5:** Scorching Ray, Shatter\n\n**Artificer level 9:** Fireball, Wind Wall\n\n**Artificer level 13:** Ice Storm, Wall of Fire\n\n**Artificer level 17:** Cone of Cold, Wall of Force',
   effects: [
     CharacterEffects.progression(ArtificerLevel.variable, {
-      3: [CharacterEffects.gainAbility(Spells.Shield), CharacterEffects.gainAbility(Spells.Thunderwave)],
-      5: [CharacterEffects.gainAbility(Spells.ScorchingRay), CharacterEffects.gainAbility(Spells.Shatter)],
-      9: [CharacterEffects.gainAbility(Spells.Fireball), CharacterEffects.gainAbility(Spells.WindWall)],
-      13: [CharacterEffects.gainAbility(Spells.IceStorm), CharacterEffects.gainAbility(Spells.WallOfFire)],
-      17: [CharacterEffects.gainAbility(Spells.ConeOfCold), CharacterEffects.gainAbility(Spells.WallOfForce)],
+      3: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Shield, Spells.Thunderwave] })],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.ScorchingRay, Spells.Shatter] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Fireball, Spells.WindWall] })],
+      13: [CharacterEffects.gainAbilities({ specificOptions: [Spells.IceStorm, Spells.WallOfFire] })],
+      17: [CharacterEffects.gainAbilities({ specificOptions: [Spells.ConeOfCold, Spells.WallOfForce] })],
     }),
   ],
 })
@@ -1571,15 +1565,13 @@ export const BattleSmithToolsOfTheTrade = Traits.defineTrait('artificer/battle-s
 
 export const BattleSmithSpells = Traits.defineTrait('artificer/battle-smith-spells', {
   name: 'Battle Smith Spells',
-  description:
-    'You always have these spells prepared.\n\n**Artificer level 3:** Heroism, Shield\n\n**Artificer level 5:** Shining Smite, Warding Bond\n\n**Artificer level 9:** Aura of Vitality, Conjure Barrage\n\n**Artificer level 13:** Aura of Purity, Fire Shield\n\n**Artificer level 17:** Banishing Smite, Mass Cure Wounds',
   effects: [
     CharacterEffects.progression(ArtificerLevel.variable, {
-      3: [CharacterEffects.gainAbility(Spells.Heroism), CharacterEffects.gainAbility(Spells.Shield)],
-      5: [CharacterEffects.gainAbility(Spells.ShiningSmite), CharacterEffects.gainAbility(Spells.WardingBond)],
-      9: [CharacterEffects.gainAbility(Spells.AuraOfVitality), CharacterEffects.gainAbility(Spells.ConjureBarrage)],
-      13: [CharacterEffects.gainAbility(Spells.AuraOfPurity), CharacterEffects.gainAbility(Spells.FireShield)],
-      17: [CharacterEffects.gainAbility(Spells.BanishingSmite), CharacterEffects.gainAbility(Spells.MassCureWounds)],
+      3: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Heroism, Spells.Shield] })],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.ShiningSmite, Spells.WardingBond] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.AuraOfVitality, Spells.ConjureBarrage] })],
+      13: [CharacterEffects.gainAbilities({ specificOptions: [Spells.AuraOfPurity, Spells.FireShield] })],
+      17: [CharacterEffects.gainAbilities({ specificOptions: [Spells.BanishingSmite, Spells.MassCureWounds] })],
     }),
   ],
 })
@@ -1802,19 +1794,13 @@ export const CartographerToolsOfTheTrade = Traits.defineTrait('artificer/cartogr
 
 export const CartographerSpells = Traits.defineTrait('artificer/cartographer-spells', {
   name: 'Cartographer Spells',
-  description:
-    'You always have these spells prepared.\n\n**Artificer level 3:** Faerie Fire, Guiding Bolt, Healing Word\n\n**Artificer level 5:** Locate Object, Mind Spike\n\n**Artificer level 9:** Call Lightning, Clairvoyance\n\n**Artificer level 13:** Banishment, Locate Creature\n\n**Artificer level 17:** Scrying, Teleportation Circle',
   effects: [
     CharacterEffects.progression(ArtificerLevel.variable, {
-      3: [
-        CharacterEffects.gainAbility(Spells.FaerieFire),
-        CharacterEffects.gainAbility(Spells.GuidingBolt),
-        CharacterEffects.gainAbility(Spells.HealingWord),
-      ],
-      5: [CharacterEffects.gainAbility(Spells.LocateObject), CharacterEffects.gainAbility(Spells.MindSpike)],
-      9: [CharacterEffects.gainAbility(Spells.CallLightning), CharacterEffects.gainAbility(Spells.Clairvoyance)],
-      13: [CharacterEffects.gainAbility(Spells.Banishment), CharacterEffects.gainAbility(Spells.LocateCreature)],
-      17: [CharacterEffects.gainAbility(Spells.Scrying), CharacterEffects.gainAbility(Spells.TeleportationCircle)],
+      3: [CharacterEffects.gainAbilities({ specificOptions: [Spells.FaerieFire, Spells.GuidingBolt, Spells.HealingWord] })],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.LocateObject, Spells.MindSpike] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.CallLightning, Spells.Clairvoyance] })],
+      13: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Banishment, Spells.LocateCreature] })],
+      17: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Scrying, Spells.TeleportationCircle] })],
     }),
   ],
 })

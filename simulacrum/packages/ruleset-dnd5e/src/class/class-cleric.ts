@@ -633,16 +633,12 @@ export const Level20 = Traits.defineTrait('cleric/level-20', {
 
 export const LifeDomainSpells = Traits.defineTrait('cleric/life-domain-spells', {
   name: 'Life Domain Spells',
-  description: "You always have your domain's spells prepared. They count as Cleric spells for you, but not against the number you can prepare.",
   effects: [
-    CharacterEffects.gainAbility(Spells.Aid),
-    CharacterEffects.gainAbility(Spells.Bless),
-    CharacterEffects.gainAbility(Spells.CureWounds),
-    CharacterEffects.gainAbility(Spells.LesserRestoration),
     CharacterEffects.progression(ClericLevel.variable, {
-      5: [CharacterEffects.gainAbility(Spells.MassHealingWord), CharacterEffects.gainAbility(Spells.Revivify)],
-      7: [CharacterEffects.gainAbility(Spells.AuraOfLife), CharacterEffects.gainAbility(Spells.DeathWard)],
-      9: [CharacterEffects.gainAbility(Spells.GreaterRestoration), CharacterEffects.gainAbility(Spells.MassCureWounds)],
+      3: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Aid, Spells.Bless, Spells.CureWounds, Spells.LesserRestoration] })],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.MassHealingWord, Spells.Revivify] })],
+      7: [CharacterEffects.gainAbilities({ specificOptions: [Spells.AuraOfLife, Spells.DeathWard] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.GreaterRestoration, Spells.MassCureWounds] })],
     }),
   ],
 })
@@ -710,16 +706,12 @@ export const SupremeHealing = Abilities.defineAbility('cleric/supreme-healing', 
 
 export const LightDomainSpells = Traits.defineTrait('cleric/light-domain-spells', {
   name: 'Light Domain Spells',
-  description: "You always have your domain's spells prepared. They count as Cleric spells for you, but not against the number you can prepare.",
   effects: [
-    CharacterEffects.gainAbility(Spells.BurningHands),
-    CharacterEffects.gainAbility(Spells.FaerieFire),
-    CharacterEffects.gainAbility(Spells.ScorchingRay),
-    CharacterEffects.gainAbility(Spells.SeeInvisibility),
     CharacterEffects.progression(ClericLevel.variable, {
-      5: [CharacterEffects.gainAbility(Spells.Daylight), CharacterEffects.gainAbility(Spells.Fireball)],
-      7: [CharacterEffects.gainAbility(Spells.ArcaneEye), CharacterEffects.gainAbility(Spells.WallOfFire)],
-      9: [CharacterEffects.gainAbility(Spells.FlameStrike), CharacterEffects.gainAbility(Spells.Scrying)],
+      3: [CharacterEffects.gainAbilities({ specificOptions: [Spells.BurningHands, Spells.FaerieFire, Spells.ScorchingRay, Spells.SeeInvisibility] })],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Daylight, Spells.Fireball] })],
+      7: [CharacterEffects.gainAbilities({ specificOptions: [Spells.ArcaneEye, Spells.WallOfFire] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.FlameStrike, Spells.Scrying] })],
     }),
   ],
 })
@@ -845,16 +837,14 @@ export const CoronaOfLight = Abilities.defineAbility('cleric/corona-of-light', {
 
 export const TrickeryDomainSpells = Traits.defineTrait('cleric/trickery-domain-spells', {
   name: 'Trickery Domain Spells',
-  description: "You always have your domain's spells prepared. They count as Cleric spells for you, but not against the number you can prepare.",
   effects: [
-    CharacterEffects.gainAbility(Spells.CharmPerson),
-    CharacterEffects.gainAbility(Spells.DisguiseSelf),
-    CharacterEffects.gainAbility(Spells.Invisibility),
-    CharacterEffects.gainAbility(Spells.PassWithoutTrace),
     CharacterEffects.progression(ClericLevel.variable, {
-      5: [CharacterEffects.gainAbility(Spells.HypnoticPattern), CharacterEffects.gainAbility(Spells.Nondetection)],
-      7: [CharacterEffects.gainAbility(Spells.Confusion), CharacterEffects.gainAbility(Spells.DimensionDoor)],
-      9: [CharacterEffects.gainAbility(Spells.DominatePerson), CharacterEffects.gainAbility(Spells.ModifyMemory)],
+      3: [
+        CharacterEffects.gainAbilities({ specificOptions: [Spells.CharmPerson, Spells.DisguiseSelf, Spells.Invisibility, Spells.PassWithoutTrace] }),
+      ],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.HypnoticPattern, Spells.Nondetection] })],
+      7: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Confusion, Spells.DimensionDoor] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.DominatePerson, Spells.ModifyMemory] })],
     }),
   ],
 })
@@ -949,16 +939,14 @@ export const ImprovedDuplicity = Abilities.defineAbility('cleric/improved-duplic
 
 export const WarDomainSpells = Traits.defineTrait('cleric/war-domain-spells', {
   name: 'War Domain Spells',
-  description: "You always have your domain's spells prepared. They count as Cleric spells for you, but not against the number you can prepare.",
   effects: [
-    CharacterEffects.gainAbility(Spells.GuidingBolt),
-    CharacterEffects.gainAbility(Spells.MagicWeapon),
-    CharacterEffects.gainAbility(Spells.ShieldOfFaith),
-    CharacterEffects.gainAbility(Spells.SpiritualWeapon),
     CharacterEffects.progression(ClericLevel.variable, {
-      5: [CharacterEffects.gainAbility(Spells.CrusadersMantle), CharacterEffects.gainAbility(Spells.SpiritGuardians)],
-      7: [CharacterEffects.gainAbility(Spells.FireShield), CharacterEffects.gainAbility(Spells.FreedomOfMovement)],
-      9: [CharacterEffects.gainAbility(Spells.HoldMonster), CharacterEffects.gainAbility(Spells.SteelWindStrike)],
+      3: [
+        CharacterEffects.gainAbilities({ specificOptions: [Spells.GuidingBolt, Spells.MagicWeapon, Spells.ShieldOfFaith, Spells.SpiritualWeapon] }),
+      ],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.CrusadersMantle, Spells.SpiritGuardians] })],
+      7: [CharacterEffects.gainAbilities({ specificOptions: [Spells.FireShield, Spells.FreedomOfMovement] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.HoldMonster, Spells.SteelWindStrike] })],
     }),
   ],
 })

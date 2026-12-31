@@ -638,15 +638,13 @@ export const Level20 = Traits.defineTrait('paladin/level-20', {
 
 export const OathOfDevotionSpells = Traits.defineTrait('paladin/oath-of-devotion-spells', {
   name: 'Oath of Devotion Spells',
-  description: "You always have your oath's spells prepared. They count as Paladin spells for you, but not against the number you can prepare.",
   effects: [
-    CharacterEffects.gainAbility(Spells.ProtectionFromEvilAndGood),
-    CharacterEffects.gainAbility(Spells.ShieldOfFaith),
     CharacterEffects.progression(PaladinLevel.variable, {
-      5: [CharacterEffects.gainAbility(Spells.Aid), CharacterEffects.gainAbility(Spells.ZoneOfTruth)],
-      9: [CharacterEffects.gainAbility(Spells.BeaconOfHope), CharacterEffects.gainAbility(Spells.DispelMagic)],
-      13: [CharacterEffects.gainAbility(Spells.FreedomOfMovement), CharacterEffects.gainAbility(Spells.GuardianOfFaith)],
-      17: [CharacterEffects.gainAbility(Spells.Commune), CharacterEffects.gainAbility(Spells.FlameStrike)],
+      3: [CharacterEffects.gainAbilities({ specificOptions: [Spells.ProtectionFromEvilAndGood, Spells.ShieldOfFaith] })],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Aid, Spells.ZoneOfTruth] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.BeaconOfHope, Spells.DispelMagic] })],
+      13: [CharacterEffects.gainAbilities({ specificOptions: [Spells.FreedomOfMovement, Spells.GuardianOfFaith] })],
+      17: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Commune, Spells.FlameStrike] })],
     }),
   ],
 })
@@ -742,15 +740,13 @@ export const HolyNimbus = Abilities.defineAbility('paladin/holy-nimbus', {
 
 export const OathOfGlorySpells = Traits.defineTrait('paladin/oath-of-glory-spells', {
   name: 'Oath of Glory Spells',
-  description: "You always have your oath's spells prepared. They count as Paladin spells for you, but not against the number you can prepare.",
   effects: [
-    CharacterEffects.gainAbility(Spells.GuidingBolt),
-    CharacterEffects.gainAbility(Spells.Heroism),
     CharacterEffects.progression(PaladinLevel.variable, {
-      5: [CharacterEffects.gainAbility(Spells.EnhanceAbility), CharacterEffects.gainAbility(Spells.MagicWeapon)],
-      9: [CharacterEffects.gainAbility(Spells.Haste), CharacterEffects.gainAbility(Spells.ProtectionFromEnergy)],
-      13: [CharacterEffects.gainAbility(Spells.Compulsion), CharacterEffects.gainAbility(Spells.FreedomOfMovement)],
-      17: [CharacterEffects.gainAbility(Spells.LegendLore), CharacterEffects.gainAbility(Spells.YolandesRegalPresence)],
+      3: [CharacterEffects.gainAbilities({ specificOptions: [Spells.GuidingBolt, Spells.Heroism] })],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.EnhanceAbility, Spells.MagicWeapon] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Haste, Spells.ProtectionFromEnergy] })],
+      13: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Compulsion, Spells.FreedomOfMovement] })],
+      17: [CharacterEffects.gainAbilities({ specificOptions: [Spells.LegendLore, Spells.YolandesRegalPresence] })],
     }),
   ],
 })
@@ -879,15 +875,13 @@ export const LivingLegend = Abilities.defineAbility('paladin/living-legend', {
 
 export const OathOfTheAncientsSpells = Traits.defineTrait('paladin/oath-of-the-ancients-spells', {
   name: 'Oath of the Ancients Spells',
-  description: "You always have your oath's spells prepared. They count as Paladin spells for you, but not against the number you can prepare.",
   effects: [
-    CharacterEffects.gainAbility(Spells.EnsnaringStrike),
-    CharacterEffects.gainAbility(Spells.SpeakWithAnimals),
     CharacterEffects.progression(PaladinLevel.variable, {
-      5: [CharacterEffects.gainAbility(Spells.MistyStep), CharacterEffects.gainAbility(Spells.Moonbeam)],
-      9: [CharacterEffects.gainAbility(Spells.PlantGrowth), CharacterEffects.gainAbility(Spells.ProtectionFromEnergy)],
-      13: [CharacterEffects.gainAbility(Spells.IceStorm), CharacterEffects.gainAbility(Spells.Stoneskin)],
-      17: [CharacterEffects.gainAbility(Spells.CommuneWithNature), CharacterEffects.gainAbility(Spells.TreeStride)],
+      3: [CharacterEffects.gainAbilities({ specificOptions: [Spells.EnsnaringStrike, Spells.SpeakWithAnimals] })],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.MistyStep, Spells.Moonbeam] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.PlantGrowth, Spells.ProtectionFromEnergy] })],
+      13: [CharacterEffects.gainAbilities({ specificOptions: [Spells.IceStorm, Spells.Stoneskin] })],
+      17: [CharacterEffects.gainAbilities({ specificOptions: [Spells.CommuneWithNature, Spells.TreeStride] })],
     }),
   ],
 })
@@ -1001,15 +995,13 @@ export const ElderChampion = Abilities.defineAbility('paladin/elder-champion', {
 
 export const OathOfVengeanceSpells = Traits.defineTrait('paladin/oath-of-vengeance-spells', {
   name: 'Oath of Vengeance Spells',
-  description: "You always have your oath's spells prepared. They count as Paladin spells for you, but not against the number you can prepare.",
   effects: [
-    CharacterEffects.gainAbility(Spells.Bane),
-    CharacterEffects.gainAbility(Spells.HuntersMark),
     CharacterEffects.progression(PaladinLevel.variable, {
-      5: [CharacterEffects.gainAbility(Spells.HoldPerson), CharacterEffects.gainAbility(Spells.MistyStep)],
-      9: [CharacterEffects.gainAbility(Spells.Haste), CharacterEffects.gainAbility(Spells.ProtectionFromEnergy)],
-      13: [CharacterEffects.gainAbility(Spells.Banishment), CharacterEffects.gainAbility(Spells.DimensionDoor)],
-      17: [CharacterEffects.gainAbility(Spells.HoldMonster), CharacterEffects.gainAbility(Spells.Scrying)],
+      3: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Bane, Spells.HuntersMark] })],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.HoldPerson, Spells.MistyStep] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Haste, Spells.ProtectionFromEnergy] })],
+      13: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Banishment, Spells.DimensionDoor] })],
+      17: [CharacterEffects.gainAbilities({ specificOptions: [Spells.HoldMonster, Spells.Scrying] })],
     }),
   ],
 })

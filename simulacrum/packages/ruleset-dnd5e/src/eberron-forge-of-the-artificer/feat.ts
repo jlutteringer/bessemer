@@ -277,10 +277,9 @@ export const MarkOfDetection = Traits.defineTrait('feat/mark-of-detection', {
     CharacterEffects.gainAbility(DeductiveIntuition),
     CharacterEffects.gainCharacterOption(SelectDragonmarkSpellcastingAbility),
     CharacterEffects.descriptive(
-      '**Magical Detection:** You always have Detect Magic and Detect Poison and Disease prepared. From character level 3, you always have See Invisibility prepared. You can cast each of these spells once per Long Rest without a spell slot.'
+      '**Magical Detection:** You can cast Detect Magic, Detect Poison and Disease, and See Invisibility once each per Long Rest without a spell slot.'
     ),
-    CharacterEffects.gainAbility(Spells.DetectMagic),
-    CharacterEffects.gainAbility(Spells.DetectPoisonAndDisease),
+    CharacterEffects.gainAbilities({ specificOptions: [Spells.DetectMagic, Spells.DetectPoisonAndDisease] }),
     CharacterEffects.gainAbility(DetectMagic),
     CharacterEffects.gainAbility(DetectPoisonAndDisease),
     CharacterEffects.progression(CharacterValues.Level, {
@@ -372,9 +371,7 @@ export const MarkOfFinding = Traits.defineTrait('feat/mark-of-finding', {
   effects: [
     CharacterEffects.gainAbility(HuntersIntuition),
     CharacterEffects.gainCharacterOption(SelectDragonmarkSpellcastingAbility),
-    CharacterEffects.descriptive(
-      "**Finder's Magic:** You always have Hunter's Mark prepared. From character level 3, you always have Locate Object prepared. You can cast each of these spells once per Long Rest without a spell slot."
-    ),
+    CharacterEffects.descriptive("**Finder's Magic:** You can cast Hunter's Mark and Locate Object once each per Long Rest without a spell slot."),
     CharacterEffects.gainAbility(Spells.HuntersMark),
     CharacterEffects.gainAbility(HuntersMark),
     CharacterEffects.progression(CharacterValues.Level, {
@@ -467,10 +464,9 @@ export const MarkOfHandling = Traits.defineTrait('feat/mark-of-handling', {
     CharacterEffects.gainAbility(WildIntuition),
     CharacterEffects.gainCharacterOption(SelectDragonmarkSpellcastingAbility),
     CharacterEffects.descriptive(
-      '**Primal Connection:** You always have Animal Friendship and Speak with Animals prepared. You can cast each of these spells once per Long Rest without a spell slot.'
+      '**Primal Connection:** You can cast Animal Friendship and Speak with Animals once each per Long Rest without a spell slot.'
     ),
-    CharacterEffects.gainAbility(Spells.AnimalFriendship),
-    CharacterEffects.gainAbility(Spells.SpeakWithAnimals),
+    CharacterEffects.gainAbilities({ specificOptions: [Spells.AnimalFriendship, Spells.SpeakWithAnimals] }),
     CharacterEffects.gainAbility(AnimalFriendship),
     CharacterEffects.gainAbility(SpeakWithAnimals),
     CharacterEffects.progression(CharacterValues.Level, {
@@ -566,9 +562,7 @@ export const MarkOfHealing = Traits.defineTrait('feat/mark-of-healing', {
   effects: [
     CharacterEffects.gainAbility(MedicalIntuition),
     CharacterEffects.gainCharacterOption(SelectDragonmarkSpellcastingAbility),
-    CharacterEffects.descriptive(
-      '**Healing Touch:** You always have Cure Wounds prepared. From character level 3, you always have Lesser Restoration prepared. You can cast each of these spells once per Long Rest without a spell slot.'
-    ),
+    CharacterEffects.descriptive('**Healing Touch:** You can cast Cure Wounds and Lesser Restoration once each per Long Rest without a spell slot.'),
     CharacterEffects.gainAbility(Spells.CureWounds),
     CharacterEffects.gainAbility(CureWounds),
     CharacterEffects.progression(CharacterValues.Level, {
@@ -675,10 +669,9 @@ export const MarkOfHospitality = Traits.defineTrait('feat/mark-of-hospitality', 
     CharacterEffects.gainAbility(EverHospitable),
     CharacterEffects.gainCharacterOption(SelectDragonmarkSpellcastingAbility),
     CharacterEffects.descriptive(
-      "**Innkeeper's Magic:** You always have Purify Food and Drink and Unseen Servant prepared. From character level 3, you always have Calm Emotions prepared. You can cast each of these spells once per Long Rest without a spell slot."
+      "**Innkeeper's Magic:** You can cast Purify Food and Drink, Unseen Servant, and Calm Emotions once each per Long Rest without a spell slot."
     ),
-    CharacterEffects.gainAbility(Spells.PurifyFoodAndDrink),
-    CharacterEffects.gainAbility(Spells.UnseenServant),
+    CharacterEffects.gainAbilities({ specificOptions: [Spells.PurifyFoodAndDrink, Spells.UnseenServant] }),
     CharacterEffects.gainAbility(PurifyFoodAndDrink),
     CharacterEffects.gainAbility(UnseenServant),
     CharacterEffects.progression(CharacterValues.Level, {
@@ -757,11 +750,8 @@ export const MarkOfMaking = Traits.defineTrait('feat/mark-of-making', {
   effects: [
     CharacterEffects.gainAbility(ArtisansIntuition),
     CharacterEffects.gainCharacterOption(SelectDragonmarkSpellcastingAbility),
-    CharacterEffects.descriptive(
-      '**Spellsmith:** You know the Mending cantrip. You always have Magic Weapon prepared. You can cast it once per Long Rest without a spell slot.'
-    ),
-    CharacterEffects.gainAbility(Spells.Mending),
-    CharacterEffects.gainAbility(Spells.MagicWeapon),
+    CharacterEffects.descriptive('**Spellsmith:** You can cast Magic Weapon once per Long Rest without a spell slot.'),
+    CharacterEffects.gainAbilities({ specificOptions: [Spells.Mending, Spells.MagicWeapon] }),
     CharacterEffects.gainAbility(MagicWeapon),
     CharacterEffects.descriptive(
       "**Spells of the Mark:** if you have the Spellcasting or Pact Magic feature, these spells are added to that feature's spell list.\n\n- **Level 1:** Identify, Tenser's Floating Disk\n- **Level 2:** Continual Flame, Spiritual Weapon\n- **Level 3:** Conjure Barrage, Elemental Weapon\n- **Level 4:** Fabricate, Stone Shape\n- **Level 5:** Creation"
@@ -836,9 +826,7 @@ export const MarkOfPassage = Traits.defineTrait('feat/mark-of-passage', {
   effects: [
     CharacterEffects.gainAbility(IntuitiveMotion),
     CharacterEffects.gainCharacterOption(SelectDragonmarkSpellcastingAbility),
-    CharacterEffects.descriptive(
-      '**Magical Passage:** You always have Misty Step prepared. You can cast it once per Long Rest without a spell slot.'
-    ),
+    CharacterEffects.descriptive('**Magical Passage:** You can cast Misty Step once per Long Rest without a spell slot.'),
     CharacterEffects.gainAbility(Spells.MistyStep),
     CharacterEffects.gainAbility(MistyStep),
     CharacterEffects.modifyCharacteristic(MovementSpeed, Attributes.modifier(Patches.sum(5))),
@@ -930,10 +918,9 @@ export const MarkOfScribing = Traits.defineTrait('feat/mark-of-scribing', {
     CharacterEffects.gainAbility(GiftedScribe),
     CharacterEffects.gainCharacterOption(SelectDragonmarkSpellcastingAbility),
     CharacterEffects.descriptive(
-      "**Scribe's Insight:** You know the Message cantrip. You always have Comprehend Languages prepared. From character level 3, you always have Magic Mouth prepared. You can cast each of these spells once per Long Rest without a spell slot."
+      "**Scribe's Insight:** You can cast Comprehend Languages and Magic Mouth once each per Long Rest without a spell slot."
     ),
-    CharacterEffects.gainAbility(Spells.Message),
-    CharacterEffects.gainAbility(Spells.ComprehendLanguages),
+    CharacterEffects.gainAbilities({ specificOptions: [Spells.Message, Spells.ComprehendLanguages] }),
     CharacterEffects.gainAbility(ComprehendLanguages),
     CharacterEffects.progression(CharacterValues.Level, {
       3: [CharacterEffects.gainAbility(Spells.MagicMouth), CharacterEffects.gainAbility(MagicMouth)],
@@ -1032,7 +1019,7 @@ export const MarkOfSentinel = Traits.defineTrait('feat/mark-of-sentinel', {
   effects: [
     CharacterEffects.gainAbility(SentinelsIntuition),
     CharacterEffects.gainCharacterOption(SelectDragonmarkSpellcastingAbility),
-    CharacterEffects.descriptive("**Guardian's Shield:** You always have Shield prepared. You can cast it once per Long Rest without a spell slot."),
+    CharacterEffects.descriptive("**Guardian's Shield:** You can cast Shield once per Long Rest without a spell slot."),
     CharacterEffects.gainAbility(Spells.Shield),
     CharacterEffects.gainAbility(Shield),
     CharacterEffects.gainAbility(VigilantGuardian),
@@ -1109,11 +1096,8 @@ export const MarkOfShadow = Traits.defineTrait('feat/mark-of-shadow', {
   effects: [
     CharacterEffects.gainAbility(CunningIntuition),
     CharacterEffects.gainCharacterOption(SelectDragonmarkSpellcastingAbility),
-    CharacterEffects.descriptive(
-      '**Shape Shadows:** You know the Minor Illusion cantrip. You always have Invisibility prepared. You can cast it once per Long Rest without a spell slot.'
-    ),
-    CharacterEffects.gainAbility(Spells.MinorIllusion),
-    CharacterEffects.gainAbility(Spells.Invisibility),
+    CharacterEffects.descriptive('**Shape Shadows:** You can cast Invisibility once per Long Rest without a spell slot.'),
+    CharacterEffects.gainAbilities({ specificOptions: [Spells.MinorIllusion, Spells.Invisibility] }),
     CharacterEffects.gainAbility(Invisibility),
     CharacterEffects.descriptive(
       "**Spells of the Mark:** if you have the Spellcasting or Pact Magic feature, these spells are added to that feature's spell list.\n\n- **Level 1:** Disguise Self, Silent Image\n- **Level 2:** Darkness, Pass without Trace\n- **Level 3:** Clairvoyance, Major Image\n- **Level 4:** Greater Invisibility, Hallucinatory Terrain\n- **Level 5:** Mislead"
@@ -1188,9 +1172,7 @@ export const MarkOfStorm = Traits.defineTrait('feat/mark-of-storm', {
   effects: [
     CharacterEffects.gainAbility(WindwrightsIntuition),
     CharacterEffects.gainCharacterOption(SelectDragonmarkSpellcastingAbility),
-    CharacterEffects.descriptive(
-      '**Storm Magic:** You know the Thunderclap cantrip. From character level 3, you always have Gust of Wind prepared. You can cast it once per Long Rest without a spell slot.'
-    ),
+    CharacterEffects.descriptive('**Storm Magic:** You can cast Gust of Wind once per Long Rest without a spell slot.'),
     CharacterEffects.gainAbility(Spells.Thunderclap),
     CharacterEffects.progression(CharacterValues.Level, {
       3: [CharacterEffects.gainAbility(Spells.GustOfWind), CharacterEffects.gainAbility(GustOfWind)],
@@ -1297,10 +1279,9 @@ export const MarkOfWarding = Traits.defineTrait('feat/mark-of-warding', {
     CharacterEffects.gainAbility(WardersIntuition),
     CharacterEffects.gainCharacterOption(SelectDragonmarkSpellcastingAbility),
     CharacterEffects.descriptive(
-      '**Wards and Seals:** You always have Alarm and Mage Armor prepared. From character level 3, you always have Arcane Lock prepared. You can cast each of these spells once per Long Rest without a spell slot.'
+      '**Wards and Seals:** You can cast Alarm, Mage Armor, and Arcane Lock once each per Long Rest without a spell slot.'
     ),
-    CharacterEffects.gainAbility(Spells.Alarm),
-    CharacterEffects.gainAbility(Spells.MageArmor),
+    CharacterEffects.gainAbilities({ specificOptions: [Spells.Alarm, Spells.MageArmor] }),
     CharacterEffects.gainAbility(Alarm),
     CharacterEffects.gainAbility(MageArmor),
     CharacterEffects.progression(CharacterValues.Level, {
@@ -2173,136 +2154,184 @@ export const PotentDragonmark = Traits.defineTrait('feat/potent-dragonmark', {
     CharacterEffects.gainCharacterOption(SelectPotentDragonmarkAbilityScore),
     CharacterEffects.descriptive('**Dragonmark Preparation:** you always have the spells on your Spells of the Mark list (if any) prepared.'),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfDetection), [
-      CharacterEffects.gainAbility(Spells.DetectEvilAndGood),
-      CharacterEffects.gainAbility(Spells.Identify),
-      CharacterEffects.gainAbility(Spells.DetectThoughts),
-      CharacterEffects.gainAbility(Spells.FindTraps),
-      CharacterEffects.gainAbility(Spells.Clairvoyance),
-      CharacterEffects.gainAbility(Spells.Nondetection),
-      CharacterEffects.gainAbility(Spells.ArcaneEye),
-      CharacterEffects.gainAbility(Spells.DivinationSpell),
-      CharacterEffects.gainAbility(Spells.LegendLore),
+      CharacterEffects.gainAbilities({
+        specificOptions: [
+          Spells.DetectEvilAndGood,
+          Spells.Identify,
+          Spells.DetectThoughts,
+          Spells.FindTraps,
+          Spells.Clairvoyance,
+          Spells.Nondetection,
+          Spells.ArcaneEye,
+          Spells.DivinationSpell,
+          Spells.LegendLore,
+        ],
+      }),
     ]),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfFinding), [
-      CharacterEffects.gainAbility(Spells.FaerieFire),
-      CharacterEffects.gainAbility(Spells.Longstrider),
-      CharacterEffects.gainAbility(Spells.LocateAnimalsOrPlants),
-      CharacterEffects.gainAbility(Spells.MindSpike),
-      CharacterEffects.gainAbility(Spells.Clairvoyance),
-      CharacterEffects.gainAbility(Spells.SpeakWithPlants),
-      CharacterEffects.gainAbility(Spells.DivinationSpell),
-      CharacterEffects.gainAbility(Spells.LocateCreature),
-      CharacterEffects.gainAbility(Spells.CommuneWithNature),
+      CharacterEffects.gainAbilities({
+        specificOptions: [
+          Spells.FaerieFire,
+          Spells.Longstrider,
+          Spells.LocateAnimalsOrPlants,
+          Spells.MindSpike,
+          Spells.Clairvoyance,
+          Spells.SpeakWithPlants,
+          Spells.DivinationSpell,
+          Spells.LocateCreature,
+          Spells.CommuneWithNature,
+        ],
+      }),
     ]),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfHandling), [
-      CharacterEffects.gainAbility(Spells.Command),
-      CharacterEffects.gainAbility(Spells.FindFamiliar),
-      CharacterEffects.gainAbility(Spells.BeastSense),
-      CharacterEffects.gainAbility(Spells.CalmEmotions),
-      CharacterEffects.gainAbility(Spells.BeaconOfHope),
-      CharacterEffects.gainAbility(Spells.ConjureAnimals),
-      CharacterEffects.gainAbility(Spells.AuraOfLife),
-      CharacterEffects.gainAbility(Spells.DominateBeast),
-      CharacterEffects.gainAbility(Spells.Awaken),
+      CharacterEffects.gainAbilities({
+        specificOptions: [
+          Spells.Command,
+          Spells.FindFamiliar,
+          Spells.BeastSense,
+          Spells.CalmEmotions,
+          Spells.BeaconOfHope,
+          Spells.ConjureAnimals,
+          Spells.AuraOfLife,
+          Spells.DominateBeast,
+          Spells.Awaken,
+        ],
+      }),
     ]),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfHealing), [
-      CharacterEffects.gainAbility(Spells.FalseLife),
-      CharacterEffects.gainAbility(Spells.HealingWord),
-      CharacterEffects.gainAbility(Spells.ArcaneVigor),
-      CharacterEffects.gainAbility(Spells.PrayerOfHealing),
-      CharacterEffects.gainAbility(Spells.AuraOfVitality),
-      CharacterEffects.gainAbility(Spells.MassHealingWord),
-      CharacterEffects.gainAbility(Spells.AuraOfLife),
-      CharacterEffects.gainAbility(Spells.AuraOfPurity),
-      CharacterEffects.gainAbility(Spells.GreaterRestoration),
+      CharacterEffects.gainAbilities({
+        specificOptions: [
+          Spells.FalseLife,
+          Spells.HealingWord,
+          Spells.ArcaneVigor,
+          Spells.PrayerOfHealing,
+          Spells.AuraOfVitality,
+          Spells.MassHealingWord,
+          Spells.AuraOfLife,
+          Spells.AuraOfPurity,
+          Spells.GreaterRestoration,
+        ],
+      }),
     ]),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfHospitality), [
-      CharacterEffects.gainAbility(Spells.Goodberry),
-      CharacterEffects.gainAbility(Spells.Sleep),
-      CharacterEffects.gainAbility(Spells.Aid),
-      CharacterEffects.gainAbility(Spells.EnhanceAbility),
-      CharacterEffects.gainAbility(Spells.CreateFoodAndWater),
-      CharacterEffects.gainAbility(Spells.LeomundsTinyHut),
-      CharacterEffects.gainAbility(Spells.AuraOfPurity),
-      CharacterEffects.gainAbility(Spells.MordenkainensPrivateSanctum),
-      CharacterEffects.gainAbility(Spells.Hallow),
+      CharacterEffects.gainAbilities({
+        specificOptions: [
+          Spells.Goodberry,
+          Spells.Sleep,
+          Spells.Aid,
+          Spells.EnhanceAbility,
+          Spells.CreateFoodAndWater,
+          Spells.LeomundsTinyHut,
+          Spells.AuraOfPurity,
+          Spells.MordenkainensPrivateSanctum,
+          Spells.Hallow,
+        ],
+      }),
     ]),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfMaking), [
-      CharacterEffects.gainAbility(Spells.Identify),
-      CharacterEffects.gainAbility(Spells.TensersFloatingDisk),
-      CharacterEffects.gainAbility(Spells.ContinualFlame),
-      CharacterEffects.gainAbility(Spells.SpiritualWeapon),
-      CharacterEffects.gainAbility(Spells.ConjureBarrage),
-      CharacterEffects.gainAbility(Spells.ElementalWeapon),
-      CharacterEffects.gainAbility(Spells.Fabricate),
-      CharacterEffects.gainAbility(Spells.StoneShape),
-      CharacterEffects.gainAbility(Spells.Creation),
+      CharacterEffects.gainAbilities({
+        specificOptions: [
+          Spells.Identify,
+          Spells.TensersFloatingDisk,
+          Spells.ContinualFlame,
+          Spells.SpiritualWeapon,
+          Spells.ConjureBarrage,
+          Spells.ElementalWeapon,
+          Spells.Fabricate,
+          Spells.StoneShape,
+          Spells.Creation,
+        ],
+      }),
     ]),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfPassage), [
-      CharacterEffects.gainAbility(Spells.ExpeditiousRetreat),
-      CharacterEffects.gainAbility(Spells.Jump),
-      CharacterEffects.gainAbility(Spells.FindSteed),
-      CharacterEffects.gainAbility(Spells.PassWithoutTrace),
-      CharacterEffects.gainAbility(Spells.Blink),
-      CharacterEffects.gainAbility(Spells.PhantomSteed),
-      CharacterEffects.gainAbility(Spells.DimensionDoor),
-      CharacterEffects.gainAbility(Spells.FreedomOfMovement),
-      CharacterEffects.gainAbility(Spells.TeleportationCircle),
+      CharacterEffects.gainAbilities({
+        specificOptions: [
+          Spells.ExpeditiousRetreat,
+          Spells.Jump,
+          Spells.FindSteed,
+          Spells.PassWithoutTrace,
+          Spells.Blink,
+          Spells.PhantomSteed,
+          Spells.DimensionDoor,
+          Spells.FreedomOfMovement,
+          Spells.TeleportationCircle,
+        ],
+      }),
     ]),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfScribing), [
-      CharacterEffects.gainAbility(Spells.Command),
-      CharacterEffects.gainAbility(Spells.IllusoryScript),
-      CharacterEffects.gainAbility(Spells.AnimalMessenger),
-      CharacterEffects.gainAbility(Spells.Silence),
-      CharacterEffects.gainAbility(Spells.Sending),
-      CharacterEffects.gainAbility(Spells.Tongues),
-      CharacterEffects.gainAbility(Spells.ArcaneEye),
-      CharacterEffects.gainAbility(Spells.Confusion),
-      CharacterEffects.gainAbility(Spells.Dream),
+      CharacterEffects.gainAbilities({
+        specificOptions: [
+          Spells.Command,
+          Spells.IllusoryScript,
+          Spells.AnimalMessenger,
+          Spells.Silence,
+          Spells.Sending,
+          Spells.Tongues,
+          Spells.ArcaneEye,
+          Spells.Confusion,
+          Spells.Dream,
+        ],
+      }),
     ]),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfSentinel), [
-      CharacterEffects.gainAbility(Spells.CompelledDuel),
-      CharacterEffects.gainAbility(Spells.ShieldOfFaith),
-      CharacterEffects.gainAbility(Spells.WardingBond),
-      CharacterEffects.gainAbility(Spells.ZoneOfTruth),
-      CharacterEffects.gainAbility(Spells.Counterspell),
-      CharacterEffects.gainAbility(Spells.ProtectionFromEnergy),
-      CharacterEffects.gainAbility(Spells.DeathWard),
-      CharacterEffects.gainAbility(Spells.GuardianOfFaith),
-      CharacterEffects.gainAbility(Spells.BigbysHand),
+      CharacterEffects.gainAbilities({
+        specificOptions: [
+          Spells.CompelledDuel,
+          Spells.ShieldOfFaith,
+          Spells.WardingBond,
+          Spells.ZoneOfTruth,
+          Spells.Counterspell,
+          Spells.ProtectionFromEnergy,
+          Spells.DeathWard,
+          Spells.GuardianOfFaith,
+          Spells.BigbysHand,
+        ],
+      }),
     ]),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfShadow), [
-      CharacterEffects.gainAbility(Spells.DisguiseSelf),
-      CharacterEffects.gainAbility(Spells.SilentImage),
-      CharacterEffects.gainAbility(Spells.Darkness),
-      CharacterEffects.gainAbility(Spells.PassWithoutTrace),
-      CharacterEffects.gainAbility(Spells.Clairvoyance),
-      CharacterEffects.gainAbility(Spells.MajorImage),
-      CharacterEffects.gainAbility(Spells.GreaterInvisibility),
-      CharacterEffects.gainAbility(Spells.HallucinatoryTerrain),
-      CharacterEffects.gainAbility(Spells.Mislead),
+      CharacterEffects.gainAbilities({
+        specificOptions: [
+          Spells.DisguiseSelf,
+          Spells.SilentImage,
+          Spells.Darkness,
+          Spells.PassWithoutTrace,
+          Spells.Clairvoyance,
+          Spells.MajorImage,
+          Spells.GreaterInvisibility,
+          Spells.HallucinatoryTerrain,
+          Spells.Mislead,
+        ],
+      }),
     ]),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfStorm), [
-      CharacterEffects.gainAbility(Spells.FeatherFall),
-      CharacterEffects.gainAbility(Spells.FogCloud),
-      CharacterEffects.gainAbility(Spells.Levitate),
-      CharacterEffects.gainAbility(Spells.Shatter),
-      CharacterEffects.gainAbility(Spells.SleetStorm),
-      CharacterEffects.gainAbility(Spells.WindWall),
-      CharacterEffects.gainAbility(Spells.ConjureMinorElementals),
-      CharacterEffects.gainAbility(Spells.ControlWater),
-      CharacterEffects.gainAbility(Spells.ConjureElemental),
+      CharacterEffects.gainAbilities({
+        specificOptions: [
+          Spells.FeatherFall,
+          Spells.FogCloud,
+          Spells.Levitate,
+          Spells.Shatter,
+          Spells.SleetStorm,
+          Spells.WindWall,
+          Spells.ConjureMinorElementals,
+          Spells.ControlWater,
+          Spells.ConjureElemental,
+        ],
+      }),
     ]),
     CharacterEffects.conditional(Traits.traitPrerequisite(MarkOfWarding), [
-      CharacterEffects.gainAbility(Spells.ArmorOfAgathys),
-      CharacterEffects.gainAbility(Spells.Sanctuary),
-      CharacterEffects.gainAbility(Spells.Knock),
-      CharacterEffects.gainAbility(Spells.NystulsMagicAura),
-      CharacterEffects.gainAbility(Spells.GlyphOfWarding),
-      CharacterEffects.gainAbility(Spells.MagicCircle),
-      CharacterEffects.gainAbility(Spells.LeomundsSecretChest),
-      CharacterEffects.gainAbility(Spells.MordenkainensFaithfulHound),
-      CharacterEffects.gainAbility(Spells.AntilifeShell),
+      CharacterEffects.gainAbilities({
+        specificOptions: [
+          Spells.ArmorOfAgathys,
+          Spells.Sanctuary,
+          Spells.Knock,
+          Spells.NystulsMagicAura,
+          Spells.GlyphOfWarding,
+          Spells.MagicCircle,
+          Spells.LeomundsSecretChest,
+          Spells.MordenkainensFaithfulHound,
+          Spells.AntilifeShell,
+        ],
+      }),
     ]),
     CharacterEffects.descriptive(
       '**Dragonmark Spellcasting:** you have one extra spell slot, of a level equal to **half your level** (rounded up, maximum 5), which you regain when you finish a Short or Long Rest. You can use it to cast only a spell you have prepared because of your Dragonmark feat or Dragonmark Preparation.'

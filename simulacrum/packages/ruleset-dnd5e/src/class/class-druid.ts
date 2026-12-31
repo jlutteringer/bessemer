@@ -75,7 +75,7 @@ export const DruidSpellcasting = Traits.defineTrait('druid/spellcasting', {
 export const Druidic = Traits.defineTrait('druid/druidic', {
   name: 'Druidic',
   description:
-    "You know **Druidic**, the secret language of Druids, and always have **Speak with Animals** prepared.\n\nYou can leave hidden messages in Druidic. Anyone who knows the language spots them automatically. Others spot one with a successful DC 15 Intelligence (Investigation) check, but can't decipher it without magic.",
+    "You know **Druidic**, the secret language of Druids.\n\nYou can leave hidden messages in Druidic. Anyone who knows the language spots them automatically. Others spot one with a successful DC 15 Intelligence (Investigation) check, but can't decipher it without magic.",
   effects: [CharacterEffects.gainAbility(Spells.SpeakWithAnimals)],
 })
 
@@ -643,8 +643,7 @@ export const TropicalLand = Abilities.defineAbility('druid/land/tropical', {
 
 export const CircleOfTheLandSpells = Traits.defineTrait('druid/circle-of-the-land-spells', {
   name: 'Circle of the Land Spells',
-  description:
-    'Whenever you finish a Long Rest, choose one type of land: arid, polar, temperate, or tropical. You have its spells for your Druid level and lower prepared.',
+  description: 'Whenever you finish a Long Rest, choose one type of land: arid, polar, temperate, or tropical.',
   effects: [
     CharacterEffects.gainLoadoutSlot(LandLoadout, {}),
     CharacterEffects.conditional(
@@ -653,10 +652,8 @@ export const CircleOfTheLandSpells = Traits.defineTrait('druid/circle-of-the-lan
         Expressions.conditional(Traits.traitPrerequisite(Level4), false, Abilities.abilityPrerequisite(AridLand))
       ),
       [
-        CharacterEffects.gainAbility(Spells.Blur),
-        CharacterEffects.gainAbility(Spells.BurningHands),
-        CharacterEffects.gainAbility(Spells.FireBolt),
         CharacterEffects.progression(DruidLevel.variable, {
+          3: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Blur, Spells.BurningHands, Spells.FireBolt] })],
           5: [CharacterEffects.gainAbility(Spells.Fireball)],
           7: [CharacterEffects.gainAbility(Spells.Blight)],
           9: [CharacterEffects.gainAbility(Spells.WallOfStone)],
@@ -669,10 +666,8 @@ export const CircleOfTheLandSpells = Traits.defineTrait('druid/circle-of-the-lan
         Expressions.conditional(Traits.traitPrerequisite(Level4), false, Abilities.abilityPrerequisite(PolarLand))
       ),
       [
-        CharacterEffects.gainAbility(Spells.FogCloud),
-        CharacterEffects.gainAbility(Spells.HoldPerson),
-        CharacterEffects.gainAbility(Spells.RayOfFrost),
         CharacterEffects.progression(DruidLevel.variable, {
+          3: [CharacterEffects.gainAbilities({ specificOptions: [Spells.FogCloud, Spells.HoldPerson, Spells.RayOfFrost] })],
           5: [CharacterEffects.gainAbility(Spells.SleetStorm)],
           7: [CharacterEffects.gainAbility(Spells.IceStorm)],
           9: [CharacterEffects.gainAbility(Spells.ConeOfCold)],
@@ -685,10 +680,8 @@ export const CircleOfTheLandSpells = Traits.defineTrait('druid/circle-of-the-lan
         Expressions.conditional(Traits.traitPrerequisite(Level4), false, Abilities.abilityPrerequisite(TemperateLand))
       ),
       [
-        CharacterEffects.gainAbility(Spells.MistyStep),
-        CharacterEffects.gainAbility(Spells.ShockingGrasp),
-        CharacterEffects.gainAbility(Spells.Sleep),
         CharacterEffects.progression(DruidLevel.variable, {
+          3: [CharacterEffects.gainAbilities({ specificOptions: [Spells.MistyStep, Spells.ShockingGrasp, Spells.Sleep] })],
           5: [CharacterEffects.gainAbility(Spells.LightningBolt)],
           7: [CharacterEffects.gainAbility(Spells.FreedomOfMovement)],
           9: [CharacterEffects.gainAbility(Spells.TreeStride)],
@@ -701,10 +694,8 @@ export const CircleOfTheLandSpells = Traits.defineTrait('druid/circle-of-the-lan
         Expressions.conditional(Traits.traitPrerequisite(Level4), false, Abilities.abilityPrerequisite(TropicalLand))
       ),
       [
-        CharacterEffects.gainAbility(Spells.AcidSplash),
-        CharacterEffects.gainAbility(Spells.RayOfSickness),
-        CharacterEffects.gainAbility(Spells.Web),
         CharacterEffects.progression(DruidLevel.variable, {
+          3: [CharacterEffects.gainAbilities({ specificOptions: [Spells.AcidSplash, Spells.RayOfSickness, Spells.Web] })],
           5: [CharacterEffects.gainAbility(Spells.StinkingCloud)],
           7: [CharacterEffects.gainAbility(Spells.Polymorph)],
           9: [CharacterEffects.gainAbility(Spells.InsectPlague)],
@@ -934,13 +925,10 @@ export const CircleForms = Traits.defineTrait('druid/circle-forms', {
 
 export const CircleOfTheMoonSpells = Traits.defineTrait('druid/circle-of-the-moon-spells', {
   name: 'Circle of the Moon Spells',
-  description:
-    'You always have these spells prepared, and can cast them while in a Wild Shape form: Cure Wounds, Moonbeam, and Starry Wisp, then Conjure Animals (Druid level 5), Fount of Moonlight (level 7), and Mass Cure Wounds (level 9).',
+  description: 'You can cast these spells while in a Wild Shape form.',
   effects: [
-    CharacterEffects.gainAbility(Spells.CureWounds),
-    CharacterEffects.gainAbility(Spells.Moonbeam),
-    CharacterEffects.gainAbility(Spells.StarryWisp),
     CharacterEffects.progression(DruidLevel.variable, {
+      3: [CharacterEffects.gainAbilities({ specificOptions: [Spells.CureWounds, Spells.Moonbeam, Spells.StarryWisp] })],
       5: [CharacterEffects.gainAbility(Spells.ConjureAnimals)],
       7: [CharacterEffects.gainAbility(Spells.FountOfMoonlight)],
       9: [CharacterEffects.gainAbility(Spells.MassCureWounds)],
@@ -1075,18 +1063,16 @@ export const WrathOfTheSea = Abilities.defineAbility('druid/wrath-of-the-sea', {
 
 export const CircleOfTheSeaSpells = Traits.defineTrait('druid/circle-of-the-sea-spells', {
   name: 'Circle of the Sea Spells',
-  description:
-    'You always have these spells prepared: Fog Cloud, Gust of Wind, Ray of Frost, Shatter, and Thunderwave, then Lightning Bolt and Water Breathing (Druid level 5), Control Water and Ice Storm (level 7), and Conjure Elemental and Hold Monster (level 9).',
   effects: [
-    CharacterEffects.gainAbility(Spells.FogCloud),
-    CharacterEffects.gainAbility(Spells.GustOfWind),
-    CharacterEffects.gainAbility(Spells.RayOfFrost),
-    CharacterEffects.gainAbility(Spells.Shatter),
-    CharacterEffects.gainAbility(Spells.Thunderwave),
     CharacterEffects.progression(DruidLevel.variable, {
-      5: [CharacterEffects.gainAbility(Spells.LightningBolt), CharacterEffects.gainAbility(Spells.WaterBreathing)],
-      7: [CharacterEffects.gainAbility(Spells.ControlWater), CharacterEffects.gainAbility(Spells.IceStorm)],
-      9: [CharacterEffects.gainAbility(Spells.ConjureElemental), CharacterEffects.gainAbility(Spells.HoldMonster)],
+      3: [
+        CharacterEffects.gainAbilities({
+          specificOptions: [Spells.FogCloud, Spells.GustOfWind, Spells.RayOfFrost, Spells.Shatter, Spells.Thunderwave],
+        }),
+      ],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.LightningBolt, Spells.WaterBreathing] })],
+      7: [CharacterEffects.gainAbilities({ specificOptions: [Spells.ControlWater, Spells.IceStorm] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.ConjureElemental, Spells.HoldMonster] })],
     }),
   ],
 })
@@ -1237,11 +1223,7 @@ export const StarMap = Traits.defineTrait('druid/star-map', {
   name: 'Star Map',
   description:
     'You have a star chart, a Tiny object that you can use as a Spellcasting Focus for your Druid spells. While holding it, you have **Guidance** and **Guiding Bolt** prepared.\n\nChoose its form or roll a d6: a scroll of constellations (1), a stone tablet with fine holes drilled through it (2), an owlbear hide tooled with stellar symbols (3), maps bound in an ebony cover (4), a crystal engraved with starry patterns (5), or a glass disk etched with constellations (6).',
-  effects: [
-    CharacterEffects.gainAbility(Spells.Guidance),
-    CharacterEffects.gainAbility(Spells.GuidingBolt),
-    CharacterEffects.gainAbility(StarMapCasting),
-  ],
+  effects: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Guidance, Spells.GuidingBolt] }), CharacterEffects.gainAbility(StarMapCasting)],
 })
 
 export const StarryForm = Abilities.defineAbility('druid/starry-form', {

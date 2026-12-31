@@ -124,7 +124,7 @@ export const FavoredEnemy = Abilities.defineAbility('ranger/favored-enemy', {
 
 export const FavoredEnemyFeature = Traits.defineTrait('ranger/favored-enemy', {
   name: 'Favored Enemy',
-  description: "You always have **Hunter's Mark** prepared, and can cast it a number of times without a spell slot.",
+  description: "You can cast **Hunter's Mark** a number of times without a spell slot.",
   effects: [CharacterEffects.gainAbility(Spells.HuntersMark), CharacterEffects.gainAbility(FavoredEnemy)],
 })
 
@@ -839,10 +839,10 @@ export const ShareSpells = Abilities.defineAbility('ranger/share-spells', {
 export const FeyWandererSpells = Traits.defineTrait('ranger/fey-wanderer-spells', {
   name: 'Fey Wanderer Spells',
   description:
-    'You always have these spells prepared: Charm Person, then Misty Step (Ranger level 5), Summon Fey (level 9), Dimension Door (level 13), and Mislead (level 17).\n\nYou also have a fey blessing. Choose it or roll a d6: illusory butterflies flutter around you while you take a Short or Long Rest (1), flowers bloom from your hair each dawn (2), you faintly smell of a comforting herb or spice (3), your shadow dances while no one looks directly at it (4), horns or antlers sprout from your head (5), or your skin and hair change color each dawn (6).',
+    'You have a fey blessing. Choose it or roll a d6: illusory butterflies flutter around you while you take a Short or Long Rest (1), flowers bloom from your hair each dawn (2), you faintly smell of a comforting herb or spice (3), your shadow dances while no one looks directly at it (4), horns or antlers sprout from your head (5), or your skin and hair change color each dawn (6).',
   effects: [
-    CharacterEffects.gainAbility(Spells.CharmPerson),
     CharacterEffects.progression(RangerLevel.variable, {
+      3: [CharacterEffects.gainAbility(Spells.CharmPerson)],
       5: [CharacterEffects.gainAbility(Spells.MistyStep)],
       9: [CharacterEffects.gainAbility(Spells.SummonFey)],
       13: [CharacterEffects.gainAbility(Spells.DimensionDoor)],
@@ -1013,11 +1013,9 @@ export const MistyWanderer = Abilities.defineAbility('ranger/misty-wanderer', {
 
 export const GloomStalkerSpells = Traits.defineTrait('ranger/gloom-stalker-spells', {
   name: 'Gloom Stalker Spells',
-  description:
-    'You always have these spells prepared: Disguise Self, then Rope Trick (Ranger level 5), Fear (level 9), Greater Invisibility (level 13), and Seeming (level 17).',
   effects: [
-    CharacterEffects.gainAbility(Spells.DisguiseSelf),
     CharacterEffects.progression(RangerLevel.variable, {
+      3: [CharacterEffects.gainAbility(Spells.DisguiseSelf)],
       5: [CharacterEffects.gainAbility(Spells.RopeTrick)],
       9: [CharacterEffects.gainAbility(Spells.Fear)],
       13: [CharacterEffects.gainAbility(Spells.GreaterInvisibility)],

@@ -736,7 +736,7 @@ export const AspectOfTheWildsLoadout = Loadout.defineLoadoutType('barbarian/aspe
 export const AnimalSpeaker = Traits.defineTrait('barbarian/animal-speaker', {
   name: 'Animal Speaker',
   description: 'You can cast these spells only as **Rituals**. Wisdom is your spellcasting ability for them.',
-  effects: [CharacterEffects.gainAbility(Spells.BeastSense), CharacterEffects.gainAbility(Spells.SpeakWithAnimals)],
+  effects: [CharacterEffects.gainAbilities({ specificOptions: [Spells.BeastSense, Spells.SpeakWithAnimals] })],
 })
 
 export const AspectOfTheWilds = Traits.defineTrait('barbarian/aspect-of-the-wilds', {

@@ -730,10 +730,9 @@ export const Level19 = Traits.defineTrait('bard/level-19', {
 
 export const WordsOfCreation = Traits.defineTrait('bard/words-of-creation', {
   name: 'Words of Creation',
-  description: 'You have mastered the words of life and death, and always have the **Power Word Heal** and **Power Word Kill** spells prepared.',
+  description: 'You have mastered the words of life and death.',
   effects: [
-    CharacterEffects.gainAbility(Spells.PowerWordHeal),
-    CharacterEffects.gainAbility(Spells.PowerWordKill),
+    CharacterEffects.gainAbilities({ specificOptions: [Spells.PowerWordHeal, Spells.PowerWordKill] }),
     CharacterEffects.descriptive(
       'When you cast either spell, you can target a **second creature** with it if that creature is within 10 feet of the first target.'
     ),
@@ -879,8 +878,7 @@ export const CollegeOfGlamour = Traits.defineTrait('bard/college-of-glamour', {
   description: 'Bards who weave the **beguiling magic of the Feywild** into their performances, stirring wonder and dread alike.',
   tags: [BardSubclass],
   effects: [
-    CharacterEffects.gainAbility(Spells.CharmPerson),
-    CharacterEffects.gainAbility(Spells.MirrorImage),
+    CharacterEffects.gainAbilities({ specificOptions: [Spells.CharmPerson, Spells.MirrorImage] }),
     CharacterEffects.progression(BardLevel.variable, { 6: [CharacterEffects.gainAbility(Spells.Command)] }),
   ],
 })

@@ -182,11 +182,10 @@ export const GatheredWhispers = Traits.defineTrait('feat/gathered-whispers', {
   description: 'Whispering spirits that only you can hear haunt you.\n\n**Prerequisite:** Ravenloft campaign',
   tags: [DarkGift],
   effects: [
-    CharacterEffects.gainAbility(Spells.Message),
-    CharacterEffects.gainAbility(Spells.Augury),
+    CharacterEffects.gainAbilities({ specificOptions: [Spells.Message, Spells.Augury] }),
     CharacterEffects.gainCharacterOption(SelectGatheredWhispersSpellcastingAbility),
     CharacterEffects.descriptive(
-      '**Spirit Whispers:** you know the Message cantrip, which you can cast without Material components, and always have Augury prepared. Choose Intelligence, Wisdom, or Charisma as your spellcasting ability for them.'
+      '**Spirit Whispers:** you can cast Message without Material components. Choose Intelligence, Wisdom, or Charisma as your spellcasting ability for Message and Augury.'
     ),
     CharacterEffects.gainAbility(SpiritWhispersAugury),
     CharacterEffects.gainAbility(UnearthlyScream),
@@ -251,7 +250,7 @@ export const LivingShadow = Traits.defineTrait('feat/living-shadow', {
     CharacterEffects.gainAbility(Spells.MageHand),
     CharacterEffects.gainCharacterOption(SelectLivingShadowSpellcastingAbility),
     CharacterEffects.descriptive(
-      '**Grasping Shadow:** you know the Mage Hand cantrip and can cast it without spell components. Choose Intelligence, Wisdom, or Charisma as your spellcasting ability for it.'
+      '**Grasping Shadow:** you can cast Mage Hand without spell components. Choose Intelligence, Wisdom, or Charisma as your spellcasting ability for it.'
     ),
     CharacterEffects.gainAbility(LengthenedStrike),
     CharacterEffects.gainAbility(OminousWill),
@@ -409,9 +408,7 @@ export const SecondSkin = Traits.defineTrait('feat/second-skin', {
   effects: [
     CharacterEffects.gainAbility(Spells.AlterSelf),
     CharacterEffects.gainCharacterOption(SelectSecondSkinSpellcastingAbility),
-    CharacterEffects.descriptive(
-      '**Alternate Form:** you always have Alter Self prepared. Choose Intelligence, Wisdom, or Charisma as your spellcasting ability for it.'
-    ),
+    CharacterEffects.descriptive('**Alternate Form:** choose Intelligence, Wisdom, or Charisma as your spellcasting ability for Alter Self.'),
     CharacterEffects.gainAbility(AlternateForm),
     CharacterEffects.gainCharacterOption(SelectChangeCatalyst),
     CharacterEffects.gainAbility(InvoluntaryChange),
@@ -581,9 +578,7 @@ export const Watchers = Traits.defineTrait('feat/watchers', {
     'Something unnatural is always watching you through scurrying vermin and other eerie creatures.\n\n**Prerequisite:** Ravenloft campaign',
   tags: [DarkGift],
   effects: [
-    CharacterEffects.gainAbility(Spells.BeastSense),
-    CharacterEffects.gainAbility(Spells.SpeakWithAnimals),
-    CharacterEffects.descriptive('**Borrowed Eyes:** you always have Beast Sense and Speak with Animals prepared.'),
+    CharacterEffects.gainAbilities({ specificOptions: [Spells.BeastSense, Spells.SpeakWithAnimals] }),
     CharacterEffects.gainAbility(BorrowedEyesBeastSense),
     CharacterEffects.gainAbility(BorrowedEyesSpeakWithAnimals),
     CharacterEffects.descriptive(

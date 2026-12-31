@@ -178,30 +178,16 @@ export const EventidesSplendor = Abilities.defineAbility('bard/eventides-splendo
 
 export const KnowledgeDomainSpells = Traits.defineTrait('cleric/knowledge-domain-spells', {
   name: 'Knowledge Domain Spells',
-  description: "You always have your domain's spells prepared. They count as Cleric spells for you, but not against the number you can prepare.",
   effects: [
-    CharacterEffects.gainAbility(Spells.Command),
-    CharacterEffects.gainAbility(Spells.ComprehendLanguages),
-    CharacterEffects.gainAbility(Spells.DetectMagic),
-    CharacterEffects.gainAbility(Spells.DetectThoughts),
-    CharacterEffects.gainAbility(Spells.Identify),
-    CharacterEffects.gainAbility(Spells.MindSpike),
     CharacterEffects.progression(PlayerCharacteristics.ClericLevel.variable, {
-      5: [
-        CharacterEffects.gainAbility(Spells.DispelMagic),
-        CharacterEffects.gainAbility(Spells.Nondetection),
-        CharacterEffects.gainAbility(Spells.Tongues),
+      3: [
+        CharacterEffects.gainAbilities({
+          specificOptions: [Spells.Command, Spells.ComprehendLanguages, Spells.DetectMagic, Spells.DetectThoughts, Spells.Identify, Spells.MindSpike],
+        }),
       ],
-      7: [
-        CharacterEffects.gainAbility(Spells.ArcaneEye),
-        CharacterEffects.gainAbility(Spells.Banishment),
-        CharacterEffects.gainAbility(Spells.Confusion),
-      ],
-      9: [
-        CharacterEffects.gainAbility(Spells.LegendLore),
-        CharacterEffects.gainAbility(Spells.Scrying),
-        CharacterEffects.gainAbility(Spells.SynapticStatic),
-      ],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.DispelMagic, Spells.Nondetection, Spells.Tongues] })],
+      7: [CharacterEffects.gainAbilities({ specificOptions: [Spells.ArcaneEye, Spells.Banishment, Spells.Confusion] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.LegendLore, Spells.Scrying, Spells.SynapticStatic] })],
     }),
   ],
 })
@@ -378,17 +364,14 @@ export const HonedSpellfire = Traits.defineTrait('sorcerer/honed-spellfire', {
 
 export const SpellfireSpells = Traits.defineTrait('sorcerer/spellfire-spells', {
   name: 'Spellfire Spells',
-  description:
-    'You always have certain spells prepared, with more at Sorcerer levels 5, 7, and 9. They count as Sorcerer spells, but not against the number you can prepare.',
   effects: [
-    CharacterEffects.gainAbility(Spells.CureWounds),
-    CharacterEffects.gainAbility(Spells.GuidingBolt),
-    CharacterEffects.gainAbility(Spells.LesserRestoration),
-    CharacterEffects.gainAbility(Spells.ScorchingRay),
     CharacterEffects.progression(SorcererLevel.variable, {
-      5: [CharacterEffects.gainAbility(Spells.AuraOfVitality), CharacterEffects.gainAbility(Spells.DispelMagic)],
-      7: [CharacterEffects.gainAbility(Spells.FireShield), CharacterEffects.gainAbility(Spells.WallOfFire)],
-      9: [CharacterEffects.gainAbility(Spells.GreaterRestoration), CharacterEffects.gainAbility(Spells.FlameStrike)],
+      3: [
+        CharacterEffects.gainAbilities({ specificOptions: [Spells.CureWounds, Spells.GuidingBolt, Spells.LesserRestoration, Spells.ScorchingRay] }),
+      ],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.AuraOfVitality, Spells.DispelMagic] })],
+      7: [CharacterEffects.gainAbilities({ specificOptions: [Spells.FireShield, Spells.WallOfFire] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.GreaterRestoration, Spells.FlameStrike] })],
     }),
   ],
 })

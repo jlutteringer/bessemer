@@ -33,11 +33,9 @@ const AtLeastOneWisdom = NumericExpressions.max([1, WisdomModifier.variable])
 
 export const HollowWardenSpells = Traits.defineTrait('ranger/hollow-warden-spells', {
   name: 'Hollow Warden Spells',
-  description:
-    'You always have these spells prepared: Wrathful Smite, then Alter Self (Ranger level 5), Phantom Steed (level 9), Dominate Beast (level 13), and Steel Wind Strike (level 17).',
   effects: [
-    CharacterEffects.gainAbility(Spells.WrathfulSmite),
     CharacterEffects.progression(PlayerCharacteristics.RangerLevel.variable, {
+      3: [CharacterEffects.gainAbility(Spells.WrathfulSmite)],
       5: [CharacterEffects.gainAbility(Spells.AlterSelf)],
       9: [CharacterEffects.gainAbility(Spells.PhantomSteed)],
       13: [CharacterEffects.gainAbility(Spells.DominateBeast)],

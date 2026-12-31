@@ -139,7 +139,7 @@ export const HexMagicHex = ResourcePools.defineResourcePool('species/hexblood/he
 
 export const HexMagic = Traits.defineTrait('species/hexblood/hex-magic', {
   name: 'Hex Magic',
-  description: 'You always have **Disguise Self** and **Hex** prepared. You can cast each once per Long Rest without a spell slot.',
+  description: 'You can cast each of these spells once per Long Rest without a spell slot.',
   effects: [
     CharacterEffects.gainAbility(Spells.DisguiseSelf),
     CharacterEffects.gainResourcePool(HexMagicDisguiseSelf),

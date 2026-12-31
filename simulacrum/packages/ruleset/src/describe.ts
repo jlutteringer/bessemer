@@ -12,6 +12,8 @@ import {
   CharacterEffect,
   CharacterEffectTypeEnum,
   DescriptiveEffect,
+  GainAbilitiesEffect,
+  GainAbilityEffect,
   GainLoadoutSlotEffect,
   ModifyActionEffectCharacterEffect,
   ModifyResourcePoolEffect,
@@ -1676,6 +1678,16 @@ const characterEffectText = (effect: CharacterEffect, scope: Scope): string | nu
   switch (effect.type) {
     case CharacterEffectTypeEnum.ModifyActionEffect:
       return describeActionEffectModifier(effect as ModifyActionEffectCharacterEffect, scope)
+    case CharacterEffectTypeEnum.GainAbility: {
+      const { ability, loadout } = effect as GainAbilityEffect
+      return Objects.isNil(loadout) ? `You have ${scope.linkReference(ability)}.` : null
+    }
+    case CharacterEffectTypeEnum.GainAbilities: {
+      const { filter, loadout } = effect as GainAbilitiesEffect
+      return Objects.isNil(loadout) && !Arrays.isEmpty(filter.specificOptions)
+        ? `You have ${list(filter.specificOptions.map(scope.linkReference), 'and')}.`
+        : null
+    }
     case CharacterEffectTypeEnum.GainLoadoutSlot: {
       const { loadoutType, filter, count } = effect as GainLoadoutSlotEffect
       const only = [...filter.tags.map((group) => list(group.map(scope.nameOf))), list(filter.specificOptions.map(scope.nameOf))].filter(

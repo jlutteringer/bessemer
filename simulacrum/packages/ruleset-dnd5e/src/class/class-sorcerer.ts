@@ -557,25 +557,21 @@ export const ArcaneApotheosis = Abilities.defineAbility('sorcerer/arcane-apotheo
   ],
 })
 
-const AlwaysPreparedText =
-  'You always have certain spells prepared, with more at Sorcerer levels 5, 7, and 9. They count as Sorcerer spells, but not against the number you can prepare.'
-
 // ---------------------------------------------------------------------------------------------------------------------
 // Aberrant Sorcery
 
 export const PsionicSpells = Traits.defineTrait('sorcerer/psionic-spells', {
   name: 'Psionic Spells',
-  description: AlwaysPreparedText,
   effects: [
-    CharacterEffects.gainAbility(Spells.MindSliver),
-    CharacterEffects.gainAbility(Spells.ArmsOfHadar),
-    CharacterEffects.gainAbility(Spells.DissonantWhispers),
-    CharacterEffects.gainAbility(Spells.CalmEmotions),
-    CharacterEffects.gainAbility(Spells.DetectThoughts),
     CharacterEffects.progression(PlayerCharacteristics.SorcererLevel.variable, {
-      5: [CharacterEffects.gainAbility(Spells.HungerOfHadar), CharacterEffects.gainAbility(Spells.Sending)],
-      7: [CharacterEffects.gainAbility(Spells.EvardsBlackTentacles), CharacterEffects.gainAbility(Spells.SummonAberration)],
-      9: [CharacterEffects.gainAbility(Spells.RarysTelepathicBond), CharacterEffects.gainAbility(Spells.Telekinesis)],
+      3: [
+        CharacterEffects.gainAbilities({
+          specificOptions: [Spells.MindSliver, Spells.ArmsOfHadar, Spells.DissonantWhispers, Spells.CalmEmotions, Spells.DetectThoughts],
+        }),
+      ],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.HungerOfHadar, Spells.Sending] })],
+      7: [CharacterEffects.gainAbilities({ specificOptions: [Spells.EvardsBlackTentacles, Spells.SummonAberration] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.RarysTelepathicBond, Spells.Telekinesis] })],
     }),
   ],
 })
@@ -730,16 +726,15 @@ export const WarpingImplosion = Abilities.defineAbility('sorcerer/warping-implos
 
 export const ClockworkSpells = Traits.defineTrait('sorcerer/clockwork-spells', {
   name: 'Clockwork Spells',
-  description: `${AlwaysPreparedText}\n\nChoose or roll how your connection to order shows while you cast Sorcerer spells (1d6): **1** ghostly cogwheels behind you; **2** clock hands turning in your eyes; **3** glowing, brassy skin; **4** equations and geometric shapes floating over your body; **5** your Spellcasting Focus briefly becoming a Tiny clockwork device; **6** ticking or chiming heard by you and those your magic affects.`,
+  description: `Choose or roll how your connection to order shows while you cast Sorcerer spells (1d6): **1** ghostly cogwheels behind you; **2** clock hands turning in your eyes; **3** glowing, brassy skin; **4** equations and geometric shapes floating over your body; **5** your Spellcasting Focus briefly becoming a Tiny clockwork device; **6** ticking or chiming heard by you and those your magic affects.`,
   effects: [
-    CharacterEffects.gainAbility(Spells.Alarm),
-    CharacterEffects.gainAbility(Spells.ProtectionFromEvilAndGood),
-    CharacterEffects.gainAbility(Spells.Aid),
-    CharacterEffects.gainAbility(Spells.LesserRestoration),
     CharacterEffects.progression(PlayerCharacteristics.SorcererLevel.variable, {
-      5: [CharacterEffects.gainAbility(Spells.DispelMagic), CharacterEffects.gainAbility(Spells.ProtectionFromEnergy)],
-      7: [CharacterEffects.gainAbility(Spells.FreedomOfMovement), CharacterEffects.gainAbility(Spells.SummonConstruct)],
-      9: [CharacterEffects.gainAbility(Spells.GreaterRestoration), CharacterEffects.gainAbility(Spells.WallOfForce)],
+      3: [
+        CharacterEffects.gainAbilities({ specificOptions: [Spells.Alarm, Spells.ProtectionFromEvilAndGood, Spells.Aid, Spells.LesserRestoration] }),
+      ],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.DispelMagic, Spells.ProtectionFromEnergy] })],
+      7: [CharacterEffects.gainAbilities({ specificOptions: [Spells.FreedomOfMovement, Spells.SummonConstruct] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.GreaterRestoration, Spells.WallOfForce] })],
     }),
   ],
 })
@@ -873,16 +868,12 @@ export const DraconicResilience = Traits.defineTrait('sorcerer/draconic-resilien
 
 export const DraconicSpells = Traits.defineTrait('sorcerer/draconic-spells', {
   name: 'Draconic Spells',
-  description: AlwaysPreparedText,
   effects: [
-    CharacterEffects.gainAbility(Spells.ChromaticOrb),
-    CharacterEffects.gainAbility(Spells.Command),
-    CharacterEffects.gainAbility(Spells.AlterSelf),
-    CharacterEffects.gainAbility(Spells.DragonsBreath),
     CharacterEffects.progression(PlayerCharacteristics.SorcererLevel.variable, {
-      5: [CharacterEffects.gainAbility(Spells.Fear), CharacterEffects.gainAbility(Spells.Fly)],
-      7: [CharacterEffects.gainAbility(Spells.ArcaneEye), CharacterEffects.gainAbility(Spells.CharmMonster)],
-      9: [CharacterEffects.gainAbility(Spells.LegendLore), CharacterEffects.gainAbility(Spells.SummonDragon)],
+      3: [CharacterEffects.gainAbilities({ specificOptions: [Spells.ChromaticOrb, Spells.Command, Spells.AlterSelf, Spells.DragonsBreath] })],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Fear, Spells.Fly] })],
+      7: [CharacterEffects.gainAbilities({ specificOptions: [Spells.ArcaneEye, Spells.CharmMonster] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.LegendLore, Spells.SummonDragon] })],
     }),
   ],
 })

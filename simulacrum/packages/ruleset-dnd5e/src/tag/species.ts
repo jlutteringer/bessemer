@@ -139,7 +139,7 @@ export const SelectSpellcastingAbility = CharacterOptions.selectTraitOption('spe
 
 export const LightBearer = Traits.defineTrait('species/aasimar/light-bearer', {
   name: 'Light Bearer',
-  description: 'You know the **Light** cantrip. Charisma is your spellcasting ability for it.',
+  description: 'Charisma is your spellcasting ability for **Light**.',
   effects: [CharacterEffects.gainAbility(Spells.Light)],
 })
 
@@ -749,7 +749,7 @@ export const DrowLevel5Spell = ResourcePools.defineResourcePool('species/elf/dro
 export const Drow = Traits.defineTrait('species/elf/drow', {
   name: 'Drow',
   description:
-    'Elves shaped by the magic of the Underdark. The range of your Darkvision increases to 120 feet, and you know the **Dancing Lights** cantrip.\n\nYou always have **Faerie Fire** prepared from character level 3, and **Darkness** from level 5. You can cast each once per Long Rest without a spell slot.',
+    'Elves shaped by the magic of the Underdark. The range of your Darkvision increases to 120 feet.\n\nYou can cast **Faerie Fire** and **Darkness** once each per Long Rest without a spell slot.',
   tags: [ElvenLineage],
   effects: [
     CharacterEffects.modifyAbility(
@@ -832,7 +832,7 @@ export const HighElfLevel5Spell = ResourcePools.defineResourcePool('species/elf/
 export const HighElf = Traits.defineTrait('species/elf/high-elf', {
   name: 'High Elf',
   description:
-    'Elves infused with the magic of crossings between the Feywild and the Material Plane. You know a Wizard cantrip, **Prestidigitation** to begin with. Whenever you finish a Long Rest, you can replace it with a different Wizard cantrip.\n\nYou always have **Detect Magic** prepared from character level 3, and **Misty Step** from level 5. You can cast each once per Long Rest without a spell slot.',
+    'Elves infused with the magic of crossings between the Feywild and the Material Plane. You know a Wizard cantrip, **Prestidigitation** to begin with. Whenever you finish a Long Rest, you can replace it with a different Wizard cantrip.\n\nYou can cast **Detect Magic** and **Misty Step** once each per Long Rest without a spell slot.',
   tags: [ElvenLineage],
   effects: [
     CharacterEffects.gainCharacterOption(SelectHighElfCantrip),
@@ -896,7 +896,7 @@ export const WoodElfLevel5Spell = ResourcePools.defineResourcePool('species/elf/
 export const WoodElf = Traits.defineTrait('species/elf/wood-elf', {
   name: 'Wood Elf',
   description:
-    'Elves who carry the magic of primeval forests within themselves. Your Speed increases to 35 feet, and you know the **Druidcraft** cantrip.\n\nYou always have **Longstrider** prepared from character level 3, and **Pass without Trace** from level 5. You can cast each once per Long Rest without a spell slot.',
+    'Elves who carry the magic of primeval forests within themselves. Your Speed increases to 35 feet.\n\nYou can cast **Longstrider** and **Pass without Trace** once each per Long Rest without a spell slot.',
   tags: [ElvenLineage],
   effects: [
     CharacterEffects.modifyCharacteristic(MovementSpeed, Attributes.modifier(Patches.sum(5))),
@@ -1000,12 +1000,10 @@ export const ForestGnomeSpeakWithAnimals = ResourcePools.defineResourcePool('spe
 
 export const ForestGnome = Traits.defineTrait('species/gnome/forest-gnome', {
   name: 'Forest Gnome',
-  description:
-    'You know the **Minor Illusion** cantrip. You always have **Speak with Animals** prepared, and can cast it without a spell slot a number of times equal to your Proficiency Bonus per Long Rest.',
+  description: 'You can cast **Speak with Animals** without a spell slot a number of times equal to your Proficiency Bonus per Long Rest.',
   tags: [GnomishLineage],
   effects: [
-    CharacterEffects.gainAbility(Spells.MinorIllusion),
-    CharacterEffects.gainAbility(Spells.SpeakWithAnimals),
+    CharacterEffects.gainAbilities({ specificOptions: [Spells.MinorIllusion, Spells.SpeakWithAnimals] }),
     CharacterEffects.gainResourcePool(ForestGnomeSpeakWithAnimals),
     CharacterEffects.modifyAbility(
       Spells.SpeakWithAnimals,
@@ -1042,11 +1040,10 @@ export const ClockworkDevice = Abilities.defineAbility('species/gnome/clockwork-
 
 export const RockGnome = Traits.defineTrait('species/gnome/rock-gnome', {
   name: 'Rock Gnome',
-  description: 'You know the **Mending** and **Prestidigitation** cantrips, and can create tiny clockwork devices with the latter.',
+  description: 'You can create tiny clockwork devices with **Prestidigitation**.',
   tags: [GnomishLineage],
   effects: [
-    CharacterEffects.gainAbility(Spells.Mending),
-    CharacterEffects.gainAbility(Spells.Prestidigitation),
+    CharacterEffects.gainAbilities({ specificOptions: [Spells.Mending, Spells.Prestidigitation] }),
     CharacterEffects.gainAbility(ClockworkDevice),
   ],
 })
@@ -1394,7 +1391,7 @@ export const AbyssalLevel5Spell = ResourcePools.defineResourcePool('species/tief
 export const Abyssal = Traits.defineTrait('species/tiefling/abyssal', {
   name: 'Abyssal',
   description:
-    'You are tied to the Abyss, Pandemonium, or Carceri, most often by the blood of demons. You know the **Poison Spray** cantrip.\n\nYou always have **Ray of Sickness** prepared from character level 3, and **Hold Person** from level 5. You can cast each once per Long Rest without a spell slot.',
+    'You are tied to the Abyss, Pandemonium, or Carceri, most often by the blood of demons.\n\nYou can cast **Ray of Sickness** and **Hold Person** once each per Long Rest without a spell slot.',
   tags: [FiendishLegacy],
   effects: [
     CharacterEffects.descriptive('You have Resistance to **Poison** damage.'),
@@ -1459,7 +1456,7 @@ export const ChthonicLevel5Spell = ResourcePools.defineResourcePool('species/tie
 export const Chthonic = Traits.defineTrait('species/tiefling/chthonic', {
   name: 'Chthonic',
   description:
-    'You are tied to Carceri, Gehenna, or Hades, perhaps through a night hag, a yugoloth, or a succubus. You know the **Chill Touch** cantrip.\n\nYou always have **False Life** prepared from character level 3, and **Ray of Enfeeblement** from level 5. You can cast each once per Long Rest without a spell slot.',
+    'You are tied to Carceri, Gehenna, or Hades, perhaps through a night hag, a yugoloth, or a succubus.\n\nYou can cast **False Life** and **Ray of Enfeeblement** once each per Long Rest without a spell slot.',
   tags: [FiendishLegacy],
   effects: [
     CharacterEffects.descriptive('You have Resistance to **Necrotic** damage.'),
@@ -1524,7 +1521,7 @@ export const InfernalLevel5Spell = ResourcePools.defineResourcePool('species/tie
 export const Infernal = Traits.defineTrait('species/tiefling/infernal', {
   name: 'Infernal',
   description:
-    'You are tied to Gehenna, the Nine Hells, or Acheron, most often by the blood of devils. You know the **Fire Bolt** cantrip.\n\nYou always have **Hellish Rebuke** prepared from character level 3, and **Darkness** from level 5. You can cast each once per Long Rest without a spell slot.',
+    'You are tied to Gehenna, the Nine Hells, or Acheron, most often by the blood of devils.\n\nYou can cast **Hellish Rebuke** and **Darkness** once each per Long Rest without a spell slot.',
   tags: [FiendishLegacy],
   effects: [
     CharacterEffects.descriptive('You have Resistance to **Fire** damage.'),
@@ -1576,7 +1573,7 @@ export const Infernal = Traits.defineTrait('species/tiefling/infernal', {
 
 export const OtherworldlyPresence = Traits.defineTrait('species/tiefling/otherworldly-presence', {
   name: 'Otherworldly Presence',
-  description: 'You know the **Thaumaturgy** cantrip, which uses the same spellcasting ability as your Fiendish Legacy.',
+  description: '**Thaumaturgy** uses the same spellcasting ability as your Fiendish Legacy.',
   effects: [CharacterEffects.gainAbility(Spells.Thaumaturgy)],
 })
 

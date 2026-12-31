@@ -189,16 +189,13 @@ export const SharedResilience = Abilities.defineAbility('fighter/shared-resilien
 
 export const GenieSpells = Traits.defineTrait('paladin/genie-spells', {
   name: 'Genie Spells',
-  description: "You always have your oath's spells prepared. They count as Paladin spells for you, but not against the number you can prepare.",
   effects: [
-    CharacterEffects.gainAbility(Spells.ChromaticOrb),
-    CharacterEffects.gainAbility(Spells.Elementalism),
-    CharacterEffects.gainAbility(Spells.ThunderousSmite),
     CharacterEffects.progression(PlayerCharacteristics.PaladinLevel.variable, {
-      5: [CharacterEffects.gainAbility(Spells.MirrorImage), CharacterEffects.gainAbility(Spells.PhantasmalForce)],
-      9: [CharacterEffects.gainAbility(Spells.Fly), CharacterEffects.gainAbility(Spells.GaseousForm)],
-      13: [CharacterEffects.gainAbility(Spells.ConjureMinorElementals), CharacterEffects.gainAbility(Spells.SummonElemental)],
-      17: [CharacterEffects.gainAbility(Spells.BanishingSmite), CharacterEffects.gainAbility(Spells.ContactOtherPlane)],
+      3: [CharacterEffects.gainAbilities({ specificOptions: [Spells.ChromaticOrb, Spells.Elementalism, Spells.ThunderousSmite] })],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.MirrorImage, Spells.PhantasmalForce] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Fly, Spells.GaseousForm] })],
+      13: [CharacterEffects.gainAbilities({ specificOptions: [Spells.ConjureMinorElementals, Spells.SummonElemental] })],
+      17: [CharacterEffects.gainAbilities({ specificOptions: [Spells.BanishingSmite, Spells.ContactOtherPlane] })],
     }),
   ],
 })
@@ -397,11 +394,9 @@ const wisdomUses = { size: AtLeastOneWisdom, refresh: [{ period: GameTimeUnit.Lo
 
 export const WinterWalkerSpells = Traits.defineTrait('ranger/winter-walker-spells', {
   name: 'Winter Walker Spells',
-  description:
-    'You always have these spells prepared: Ice Knife, then Hold Person (Ranger level 5), Remove Curse (level 9), Ice Storm (level 13), and Cone of Cold (level 17).',
   effects: [
-    CharacterEffects.gainAbility(Spells.IceKnife),
     CharacterEffects.progression(RangerLevel.variable, {
+      3: [CharacterEffects.gainAbility(Spells.IceKnife)],
       5: [CharacterEffects.gainAbility(Spells.HoldPerson)],
       9: [CharacterEffects.gainAbility(Spells.RemoveCurse)],
       13: [CharacterEffects.gainAbility(Spells.IceStorm)],

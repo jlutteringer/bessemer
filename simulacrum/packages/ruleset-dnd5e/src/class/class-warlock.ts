@@ -568,18 +568,16 @@ export const Level20 = Traits.defineTrait('warlock/level-20', {
 
 export const ArchfeySpells = Traits.defineTrait('warlock/archfey-spells', {
   name: 'Archfey Spells',
-  description:
-    'Your patron ensures that you always have these spells prepared. They count as Warlock spells, but not against the number you can prepare.',
   effects: [
-    CharacterEffects.gainAbility(Spells.CalmEmotions),
-    CharacterEffects.gainAbility(Spells.FaerieFire),
-    CharacterEffects.gainAbility(Spells.MistyStep),
-    CharacterEffects.gainAbility(Spells.PhantasmalForce),
-    CharacterEffects.gainAbility(Spells.Sleep),
     CharacterEffects.progression(WarlockLevel.variable, {
-      5: [CharacterEffects.gainAbility(Spells.Blink), CharacterEffects.gainAbility(Spells.PlantGrowth)],
-      7: [CharacterEffects.gainAbility(Spells.DominateBeast), CharacterEffects.gainAbility(Spells.GreaterInvisibility)],
-      9: [CharacterEffects.gainAbility(Spells.DominatePerson), CharacterEffects.gainAbility(Spells.Seeming)],
+      3: [
+        CharacterEffects.gainAbilities({
+          specificOptions: [Spells.CalmEmotions, Spells.FaerieFire, Spells.MistyStep, Spells.PhantasmalForce, Spells.Sleep],
+        }),
+      ],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Blink, Spells.PlantGrowth] })],
+      7: [CharacterEffects.gainAbilities({ specificOptions: [Spells.DominateBeast, Spells.GreaterInvisibility] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.DominatePerson, Spells.Seeming] })],
     }),
   ],
 })
@@ -767,19 +765,16 @@ export const BewitchingMagic = Abilities.defineAbility('warlock/bewitching-magic
 
 export const CelestialSpells = Traits.defineTrait('warlock/celestial-spells', {
   name: 'Celestial Spells',
-  description:
-    'Your patron ensures that you always have these spells prepared. They count as Warlock spells, but not against the number you can prepare.',
   effects: [
-    CharacterEffects.gainAbility(Spells.Aid),
-    CharacterEffects.gainAbility(Spells.CureWounds),
-    CharacterEffects.gainAbility(Spells.GuidingBolt),
-    CharacterEffects.gainAbility(Spells.LesserRestoration),
-    CharacterEffects.gainAbility(Spells.Light),
-    CharacterEffects.gainAbility(Spells.SacredFlame),
     CharacterEffects.progression(WarlockLevel.variable, {
-      5: [CharacterEffects.gainAbility(Spells.Daylight), CharacterEffects.gainAbility(Spells.Revivify)],
-      7: [CharacterEffects.gainAbility(Spells.GuardianOfFaith), CharacterEffects.gainAbility(Spells.WallOfFire)],
-      9: [CharacterEffects.gainAbility(Spells.GreaterRestoration), CharacterEffects.gainAbility(Spells.SummonCelestial)],
+      3: [
+        CharacterEffects.gainAbilities({
+          specificOptions: [Spells.Aid, Spells.CureWounds, Spells.GuidingBolt, Spells.LesserRestoration, Spells.Light, Spells.SacredFlame],
+        }),
+      ],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Daylight, Spells.Revivify] })],
+      7: [CharacterEffects.gainAbilities({ specificOptions: [Spells.GuardianOfFaith, Spells.WallOfFire] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.GreaterRestoration, Spells.SummonCelestial] })],
     }),
   ],
 })
@@ -894,17 +889,12 @@ export const SearingVengeance = Abilities.defineAbility('warlock/searing-vengean
 
 export const FiendSpells = Traits.defineTrait('warlock/fiend-spells', {
   name: 'Fiend Spells',
-  description:
-    'Your patron ensures that you always have these spells prepared. They count as Warlock spells, but not against the number you can prepare.',
   effects: [
-    CharacterEffects.gainAbility(Spells.BurningHands),
-    CharacterEffects.gainAbility(Spells.Command),
-    CharacterEffects.gainAbility(Spells.ScorchingRay),
-    CharacterEffects.gainAbility(Spells.Suggestion),
     CharacterEffects.progression(WarlockLevel.variable, {
-      5: [CharacterEffects.gainAbility(Spells.Fireball), CharacterEffects.gainAbility(Spells.StinkingCloud)],
-      7: [CharacterEffects.gainAbility(Spells.FireShield), CharacterEffects.gainAbility(Spells.WallOfFire)],
-      9: [CharacterEffects.gainAbility(Spells.Geas), CharacterEffects.gainAbility(Spells.InsectPlague)],
+      3: [CharacterEffects.gainAbilities({ specificOptions: [Spells.BurningHands, Spells.Command, Spells.ScorchingRay, Spells.Suggestion] })],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Fireball, Spells.StinkingCloud] })],
+      7: [CharacterEffects.gainAbilities({ specificOptions: [Spells.FireShield, Spells.WallOfFire] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Geas, Spells.InsectPlague] })],
     }),
   ],
 })
@@ -1101,17 +1091,16 @@ export const HurlThroughHell = Abilities.defineAbility('warlock/hurl-through-hel
 
 export const GreatOldOneSpells = Traits.defineTrait('warlock/great-old-one-spells', {
   name: 'Great Old One Spells',
-  description:
-    'Your patron ensures that you always have these spells prepared. They count as Warlock spells, but not against the number you can prepare.',
   effects: [
-    CharacterEffects.gainAbility(Spells.DetectThoughts),
-    CharacterEffects.gainAbility(Spells.DissonantWhispers),
-    CharacterEffects.gainAbility(Spells.PhantasmalForce),
-    CharacterEffects.gainAbility(Spells.TashasHideousLaughter),
     CharacterEffects.progression(WarlockLevel.variable, {
-      5: [CharacterEffects.gainAbility(Spells.Clairvoyance), CharacterEffects.gainAbility(Spells.HungerOfHadar)],
-      7: [CharacterEffects.gainAbility(Spells.Confusion), CharacterEffects.gainAbility(Spells.SummonAberration)],
-      9: [CharacterEffects.gainAbility(Spells.ModifyMemory), CharacterEffects.gainAbility(Spells.Telekinesis)],
+      3: [
+        CharacterEffects.gainAbilities({
+          specificOptions: [Spells.DetectThoughts, Spells.DissonantWhispers, Spells.PhantasmalForce, Spells.TashasHideousLaughter],
+        }),
+      ],
+      5: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Clairvoyance, Spells.HungerOfHadar] })],
+      7: [CharacterEffects.gainAbilities({ specificOptions: [Spells.Confusion, Spells.SummonAberration] })],
+      9: [CharacterEffects.gainAbilities({ specificOptions: [Spells.ModifyMemory, Spells.Telekinesis] })],
     }),
   ],
 })

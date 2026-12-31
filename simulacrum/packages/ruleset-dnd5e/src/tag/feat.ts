@@ -1010,7 +1010,7 @@ export const FeyTouched = Traits.defineTrait('feat/fey-touched', {
     CharacterEffects.gainAbility(Spells.MistyStep),
     CharacterEffects.gainCharacterOption(SelectFeyTouchedSpell),
     CharacterEffects.descriptive(
-      '**Fey Magic:** you always have Misty Step and one level 1 Divination or Enchantment spell of your choice prepared. Your spellcasting ability for them is the ability this feat increased.'
+      '**Fey Magic:** you always have one level 1 Divination or Enchantment spell of your choice prepared. Your spellcasting ability for it and Misty Step is the ability this feat increased.'
     ),
     CharacterEffects.gainAbility(FeyMagicMistyStep),
     CharacterEffects.gainAbility(FeyMagicSpell),
@@ -2068,7 +2068,7 @@ export const ShadowTouched = Traits.defineTrait('feat/shadow-touched', {
     CharacterEffects.gainAbility(Spells.Invisibility),
     CharacterEffects.gainCharacterOption(SelectShadowTouchedSpell),
     CharacterEffects.descriptive(
-      '**Shadow Magic:** you always have Invisibility and one level 1 Illusion or Necromancy spell of your choice prepared. Your spellcasting ability for them is the ability this feat increased.'
+      '**Shadow Magic:** you always have one level 1 Illusion or Necromancy spell of your choice prepared. Your spellcasting ability for it and Invisibility is the ability this feat increased.'
     ),
     CharacterEffects.gainAbility(ShadowMagicInvisibility),
     CharacterEffects.gainAbility(ShadowMagicSpell),
@@ -2458,7 +2458,7 @@ export const Telekinetic = Traits.defineTrait('feat/telekinetic', {
     CharacterEffects.gainCharacterOption(SelectTelekineticAbilityScore),
     CharacterEffects.gainAbility(Spells.MageHand),
     CharacterEffects.descriptive(
-      '**Minor Telekinesis:** you know the Mage Hand cantrip. You can cast it without Verbal or Somatic components, you can make the hand Invisible, and its range increases by **30 feet**. Your spellcasting ability for it is the ability this feat increased.'
+      '**Minor Telekinesis:** you can cast Mage Hand without Verbal or Somatic components, you can make the hand Invisible, and its range increases by **30 feet**. Your spellcasting ability for it is the ability this feat increased.'
     ),
   ],
   name: 'Telekinetic',
@@ -2531,9 +2531,7 @@ export const Telepathic = Traits.defineTrait('feat/telepathic', {
       "**Telepathic Utterance:** you can speak telepathically to any creature you can see within **60 feet** of you, in a language you know. It understands you only if it knows that language, and this doesn't let it respond telepathically."
     ),
     CharacterEffects.gainAbility(Spells.DetectThoughts),
-    CharacterEffects.descriptive(
-      '**Detect Thoughts:** you always have that spell prepared. Your spellcasting ability for it is the ability this feat increased.'
-    ),
+    CharacterEffects.descriptive('**Detect Thoughts:** your spellcasting ability for it is the ability this feat increased.'),
     CharacterEffects.gainAbility(TelepathicDetectThoughts),
   ],
   name: 'Telepathic',

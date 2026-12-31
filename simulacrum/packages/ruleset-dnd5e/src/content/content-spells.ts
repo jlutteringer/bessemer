@@ -31,7 +31,8 @@ export const AlwaysPreparedSpellsSection = Content.defineSection('spells/always-
   parent: GainingSpellsSection,
   content: {
     name: 'Always-Prepared Spells',
-    description: "A spell that a feature says you always have prepared doesn't count against the number of spells you can prepare.",
+    description:
+      "When a feature says you have a spell, you always have it prepared. It doesn't count against the number of spells you can prepare. If the feature is part of a class, the spell counts as one of that class's spells for you.",
   },
 })
 
