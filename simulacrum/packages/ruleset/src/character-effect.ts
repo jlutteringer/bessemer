@@ -15,7 +15,7 @@ import { Source } from '@simulacrum/ruleset/source'
 import * as Descriptions from '@simulacrum/ruleset/describe'
 import { ValueOf } from 'type-fest'
 import { Patches, Tiptap } from '@bessemer/cornerstone'
-import { PatchType } from '@bessemer/cornerstone/patch'
+import { Patch, PatchType } from '@bessemer/cornerstone/patch'
 
 export const CharacterEffectTypeEnum = {
   Descriptive: 'Descriptive',
@@ -247,12 +247,17 @@ export const gainResourcePool = (resourcePool: ResourcePoolDefinition): GainReso
 }
 
 export const modifyAbility = (ability: Ability, modifier: Modifier<AbilityPatchProps>): ModifyAbilitiesEffect => {
-  if (modifier.patch.type === PatchType.At) {
-    // A path that leads nowhere fails here, rather than once a character has the modifier
-    Patches.getValueAt(ability, modifier.patch.path)
-  }
-
+  assertPathsExist(ability, modifier.patch)
   return modifyAbilities({ specificOptions: [ability] }, modifier)
+}
+
+/** A path that leads nowhere fails here, rather than once a character has the modifier. */
+const assertPathsExist = (ability: Ability, patch: Patch<AbilityPatchProps>) => {
+  if (patch.type === PatchType.All) {
+    patch.patches.forEach((it) => assertPathsExist(ability, it))
+  } else if (patch.type === PatchType.At) {
+    Patches.getValueAt(ability, patch.path)
+  }
 }
 
 /** Modifies every ability that matches the filter by the tags it was defined with. */

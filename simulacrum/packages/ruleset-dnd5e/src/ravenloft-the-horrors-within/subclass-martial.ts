@@ -153,30 +153,21 @@ export const RotAndViolence = Traits.defineTrait('ranger/rot-and-violence', {
   effects: [
     CharacterEffects.modifyAbility(
       WrathOfTheWild,
-      Attributes.modifier(Patches.at('actions[0].effects[0].effects[0].effects[0]', Patches.set(Actions.bonus(ArmorClass, 2))))
-    ),
-    CharacterEffects.modifyAbility(
-      WrathOfTheWild,
       Attributes.modifier(
-        Patches.at(
-          'actions[0].effects[0].effects[0].effects',
-          Patches.concatenate([
-            CharacterEffects.descriptive(
-              "**Strangling Roots:** when you hit a creature with an attack roll using a weapon, you can activate the **Sap** or **Slow** mastery property in addition to a different mastery property you're using with that weapon."
-            ),
-          ])
-        )
+        Patches.all([
+          Patches.at('actions[0].effects[0].effects[0].effects[0]', Patches.set(Actions.bonus(ArmorClass, 2))),
+          Patches.at(
+            'actions[0].effects[0].effects[0].effects',
+            Patches.concatenate([
+              CharacterEffects.descriptive(
+                "**Strangling Roots:** when you hit a creature with an attack roll using a weapon, you can activate the **Sap** or **Slow** mastery property in addition to a different mastery property you're using with that weapon."
+              ),
+            ])
+          ),
+          Patches.at('actions[0].effects[0].effects[0].triggers[0].effects[0].effects[0].outcomes.success', Patches.concatenate([menacingAura])),
+          Patches.at('actions[0].effects[1].effects[0].outcomes.success', Patches.concatenate([menacingAura])),
+        ])
       )
-    ),
-    CharacterEffects.modifyAbility(
-      WrathOfTheWild,
-      Attributes.modifier(
-        Patches.at('actions[0].effects[0].effects[0].triggers[0].effects[0].effects[0].outcomes.success', Patches.concatenate([menacingAura]))
-      )
-    ),
-    CharacterEffects.modifyAbility(
-      WrathOfTheWild,
-      Attributes.modifier(Patches.at('actions[0].effects[1].effects[0].outcomes.success', Patches.concatenate([menacingAura])))
     ),
   ],
 })

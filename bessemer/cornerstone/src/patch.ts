@@ -13,6 +13,7 @@ export enum PatchType {
   Apply = 'Patch.Apply',
   Patch = 'Patch.Patch',
   At = 'Patch.At',
+  All = 'Patch.All',
 }
 
 export type SetPatch<T> = {
@@ -37,7 +38,12 @@ export type AtPatch = {
   patch: Patch<unknown>
 }
 
-export type Patch<T> = SetPatch<T> | ApplyPatch<T> | PatchPatch<T> | AtPatch
+export type AllPatch<T> = {
+  type: PatchType.All
+  patches: Array<Patch<T>>
+}
+
+export type Patch<T> = SetPatch<T> | ApplyPatch<T> | PatchPatch<T> | AtPatch | AllPatch<T>
 
 export type PatchValue<T> = {
   value: T
@@ -96,6 +102,14 @@ export const at = <T, Path extends string>(
   }
 }
 
+/** Applies several patches as one, each to the result of the one before. */
+export const all = <T>(patches: Array<Patch<T>>): Patch<T> => {
+  return {
+    type: PatchType.All,
+    patches,
+  }
+}
+
 export const sum = (value: Expression<number>): Patch<number> => {
   return apply(value, Expressions.reference(NumericExpressions.SumExpression))
 }
@@ -130,6 +144,9 @@ export const resolveWithDetails = <T>(value: T, patches: Array<Patch<T>>, evalua
       case PatchType.At:
         currentValue = applyAt(currentValue, patch, evaluator)
         break
+      case PatchType.All:
+        currentValue = resolve(currentValue, patch.patches, evaluator)
+        break
       default:
         throw new Error(`Unrecognized PatchType for value: ${JSON.stringify(patch)}`)
     }
@@ -154,6 +171,8 @@ export const isApplicable = <T>(value: T, patch: Patch<T>): boolean => {
       return !Objects.isNil(value) && isPatchableApplicable(value, patch.patch)
     case PatchType.At:
       return !Objects.isNil(value)
+    case PatchType.All:
+      return patch.patches.every((it) => isApplicable(value, it))
   }
 }
 

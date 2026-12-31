@@ -1067,36 +1067,35 @@ export const StalkersFlurry = Traits.defineTrait('ranger/stalkers-flurry', {
   effects: [
     CharacterEffects.modifyAbility(
       DreadfulStrike,
-      Attributes.modifier(Patches.at('actions[0].effects[0].effects[0].amount', Patches.set(RandomExpressions.dice(2, 8))))
-    ),
-    CharacterEffects.modifyAbility(
-      DreadfulStrike,
       Attributes.modifier(
-        Patches.at(
-          'actions[0].effects',
-          Patches.concatenate([
-            Actions.choose(
-              [
-                {
-                  label: 'Sudden Strike',
-                  effects: [
-                    Actions.descriptive(
-                      "You make another attack with the same weapon against a different creature that is within 5 feet of the original target and within the weapon's range."
-                    ),
-                  ],
-                },
-                {
-                  label: 'Mass Fear',
-                  effects: [
-                    Actions.on(ActionRole.Object, [massFear]),
-                    Actions.select({ from: ActionRole.Object, range: 10, count: Maths.Infinity, effects: [massFear] }),
-                  ],
-                },
-              ],
-              { by: ActionRole.Self, optional: true }
-            ),
-          ])
-        )
+        Patches.all([
+          Patches.at('actions[0].effects[0].effects[0].amount', Patches.set(RandomExpressions.dice(2, 8))),
+          Patches.at(
+            'actions[0].effects',
+            Patches.concatenate([
+              Actions.choose(
+                [
+                  {
+                    label: 'Sudden Strike',
+                    effects: [
+                      Actions.descriptive(
+                        "You make another attack with the same weapon against a different creature that is within 5 feet of the original target and within the weapon's range."
+                      ),
+                    ],
+                  },
+                  {
+                    label: 'Mass Fear',
+                    effects: [
+                      Actions.on(ActionRole.Object, [massFear]),
+                      Actions.select({ from: ActionRole.Object, range: 10, count: Maths.Infinity, effects: [massFear] }),
+                    ],
+                  },
+                ],
+                { by: ActionRole.Self, optional: true }
+              ),
+            ])
+          ),
+        ])
       )
     ),
   ],

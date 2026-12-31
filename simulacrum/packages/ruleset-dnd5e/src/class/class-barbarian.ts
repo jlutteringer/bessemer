@@ -501,21 +501,20 @@ export const Level15 = Traits.defineTrait('barbarian/level-15', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(7))),
     CharacterEffects.modifyAbility(
       Rage,
-      Attributes.modifier(Patches.at('actions[0].effects[0].effects[0].duration', Patches.set([ActionDurations.minutes(10)])))
-    ),
-    CharacterEffects.modifyAbility(
-      Rage,
       Attributes.modifier(
-        Patches.at(
-          'actions[0].effects[0].effects[0].effects',
-          Patches.set([
-            CharacterEffects.descriptive('You have Resistance to Bludgeoning, Piercing, and Slashing damage.'),
-            CharacterEffects.descriptive('You gain your Rage Damage bonus.'),
-            CharacterEffects.descriptive('You have Advantage on Strength checks and Strength saving throws.'),
-            CharacterEffects.descriptive("You can't maintain Concentration or cast spells."),
-            CharacterEffects.descriptive('It ends early if you don Heavy armor or have the Unconscious condition.'),
-          ])
-        )
+        Patches.all([
+          Patches.at('actions[0].effects[0].effects[0].duration', Patches.set([ActionDurations.minutes(10)])),
+          Patches.at(
+            'actions[0].effects[0].effects[0].effects',
+            Patches.set([
+              CharacterEffects.descriptive('You have Resistance to Bludgeoning, Piercing, and Slashing damage.'),
+              CharacterEffects.descriptive('You gain your Rage Damage bonus.'),
+              CharacterEffects.descriptive('You have Advantage on Strength checks and Strength saving throws.'),
+              CharacterEffects.descriptive("You can't maintain Concentration or cast spells."),
+              CharacterEffects.descriptive('It ends early if you don Heavy armor or have the Unconscious condition.'),
+            ])
+          ),
+        ])
       )
     ),
   ],

@@ -764,21 +764,23 @@ export const CircleOfTheLand = Traits.defineTrait('druid/circle-of-the-land', {
       10: [
         CharacterEffects.modifyAbility(
           LandsAid,
-          Attributes.modifier(Patches.at('actions[0].effects[0].effects[0].outcomes.success[0].amount', Patches.set(RandomExpressions.dice(3, 6))))
-        ),
-        CharacterEffects.modifyAbility(
-          LandsAid,
-          Attributes.modifier(Patches.at('actions[0].effects[1].effects[0].amount', Patches.set(RandomExpressions.dice(3, 6))))
+          Attributes.modifier(
+            Patches.all([
+              Patches.at('actions[0].effects[0].effects[0].outcomes.success[0].amount', Patches.set(RandomExpressions.dice(3, 6))),
+              Patches.at('actions[0].effects[1].effects[0].amount', Patches.set(RandomExpressions.dice(3, 6))),
+            ])
+          )
         ),
       ],
       14: [
         CharacterEffects.modifyAbility(
           LandsAid,
-          Attributes.modifier(Patches.at('actions[0].effects[0].effects[0].outcomes.success[0].amount', Patches.set(RandomExpressions.dice(4, 6))))
-        ),
-        CharacterEffects.modifyAbility(
-          LandsAid,
-          Attributes.modifier(Patches.at('actions[0].effects[1].effects[0].amount', Patches.set(RandomExpressions.dice(4, 6))))
+          Attributes.modifier(
+            Patches.all([
+              Patches.at('actions[0].effects[0].effects[0].outcomes.success[0].amount', Patches.set(RandomExpressions.dice(4, 6))),
+              Patches.at('actions[0].effects[1].effects[0].amount', Patches.set(RandomExpressions.dice(4, 6))),
+            ])
+          )
         ),
       ],
     }),
@@ -867,34 +869,26 @@ export const CircleForms = Traits.defineTrait('druid/circle-forms', {
     CharacterEffects.modifyAbility(
       WildShape,
       Attributes.modifier(
-        Patches.at(
-          'actions[0].effects[0].effects[0]',
-          Patches.set(Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.multiply([DruidLevel.variable, 3])))
-        )
-      )
-    ),
-    CharacterEffects.modifyAbility(
-      WildShape,
-      Attributes.modifier(
-        Patches.at(
-          'actions[0].effects[0].effects[1].effects[2]',
-          Patches.set(
-            CharacterEffects.descriptive(
-              "**Spells:** you can't cast spells other than your **Circle of the Moon Spells**. Shape-shifting doesn't break your Concentration or interfere with spells you already cast."
+        Patches.all([
+          Patches.at(
+            'actions[0].effects[0].effects[0]',
+            Patches.set(Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.multiply([DruidLevel.variable, 3])))
+          ),
+          Patches.at(
+            'actions[0].effects[0].effects[1].effects[2]',
+            Patches.set(
+              CharacterEffects.descriptive(
+                "**Spells:** you can't cast spells other than your **Circle of the Moon Spells**. Shape-shifting doesn't break your Concentration or interfere with spells you already cast."
+              )
             )
-          )
-        )
-      )
-    ),
-    CharacterEffects.modifyAbility(
-      WildShape,
-      Attributes.modifier(
-        Patches.at(
-          'actions[0].effects[0].effects[1].effects',
-          Patches.concatenate([
-            CharacterEffects.descriptive("**Armor Class:** your AC equals 13 + your Wisdom modifier if that is higher than the Beast's."),
-          ])
-        )
+          ),
+          Patches.at(
+            'actions[0].effects[0].effects[1].effects',
+            Patches.concatenate([
+              CharacterEffects.descriptive("**Armor Class:** your AC equals 13 + your Wisdom modifier if that is higher than the Beast's."),
+            ])
+          ),
+        ])
       )
     ),
     CharacterEffects.modifyAbility(
@@ -1131,17 +1125,16 @@ export const AquaticAffinity = Traits.defineTrait('druid/aquatic-affinity', {
     CharacterEffects.modifyAbility(
       WrathOfTheSea,
       Attributes.modifier(
-        Patches.at(
-          'actions[0].effects[0].effects[0].effects[0]',
-          Patches.set(CharacterEffects.descriptive('Ocean spray surrounds you in a 10-foot Emanation.'))
-        )
+        Patches.all([
+          Patches.at(
+            'actions[0].effects[0].effects[0].effects[0]',
+            Patches.set(CharacterEffects.descriptive('Ocean spray surrounds you in a 10-foot Emanation.'))
+          ),
+          Patches.at('actions[0].effects[0].effects[0].actions[0].effects[0].range', Patches.set(10)),
+          Patches.at('actions[0].effects[1].range', Patches.set(10)),
+        ])
       )
     ),
-    CharacterEffects.modifyAbility(
-      WrathOfTheSea,
-      Attributes.modifier(Patches.at('actions[0].effects[0].effects[0].actions[0].effects[0].range', Patches.set(10)))
-    ),
-    CharacterEffects.modifyAbility(WrathOfTheSea, Attributes.modifier(Patches.at('actions[0].effects[1].range', Patches.set(10)))),
   ],
 })
 
@@ -1333,45 +1326,32 @@ export const TwinklingConstellations = Traits.defineTrait('druid/twinkling-const
     CharacterEffects.modifyAbility(
       StarryForm,
       Attributes.modifier(
-        Patches.at(
-          'actions[0].effects[0].effects[0].effects[1]',
-          Patches.set(
-            CharacterEffects.descriptive(
-              'You have the benefits of one constellation: Archer, Chalice, or Dragon. You choose it when you assume the form, and can change it at the start of each of your turns.'
+        Patches.all([
+          Patches.at(
+            'actions[0].effects[0].effects[0].effects[1]',
+            Patches.set(
+              CharacterEffects.descriptive(
+                'You have the benefits of one constellation: Archer, Chalice, or Dragon. You choose it when you assume the form, and can change it at the start of each of your turns.'
+              )
             )
-          )
-        )
-      )
-    ),
-    CharacterEffects.modifyAbility(
-      StarryForm,
-      Attributes.modifier(
-        Patches.at(
-          'actions[0].effects[0].effects[0].effects[2]',
-          Patches.set(
-            CharacterEffects.descriptive(
-              '**Dragon:** when you make an Intelligence or Wisdom check, or a Constitution saving throw to maintain Concentration, you can treat a roll of 9 or lower on the d20 as a 10. You also have a Fly Speed of 20 feet and can hover.'
+          ),
+          Patches.at(
+            'actions[0].effects[0].effects[0].effects[2]',
+            Patches.set(
+              CharacterEffects.descriptive(
+                '**Dragon:** when you make an Intelligence or Wisdom check, or a Constitution saving throw to maintain Concentration, you can treat a roll of 9 or lower on the d20 as a 10. You also have a Fly Speed of 20 feet and can hover.'
+              )
             )
-          )
-        )
-      )
-    ),
-    CharacterEffects.modifyAbility(
-      StarryForm,
-      Attributes.modifier(
-        Patches.at(
-          'actions[0].effects[0].effects[0].actions[0].effects[1].effects[0].outcomes.success[0]',
-          Patches.set(Actions.damage(NumericExpressions.sum([RandomExpressions.dice(2, 8), WisdomModifier.variable]), Radiant))
-        )
-      )
-    ),
-    CharacterEffects.modifyAbility(
-      StarryForm,
-      Attributes.modifier(
-        Patches.at(
-          'actions[0].effects[0].effects[0].actions[1].effects[0].effects[0]',
-          Patches.set(Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(2, 8), WisdomModifier.variable])))
-        )
+          ),
+          Patches.at(
+            'actions[0].effects[0].effects[0].actions[0].effects[1].effects[0].outcomes.success[0]',
+            Patches.set(Actions.damage(NumericExpressions.sum([RandomExpressions.dice(2, 8), WisdomModifier.variable]), Radiant))
+          ),
+          Patches.at(
+            'actions[0].effects[0].effects[0].actions[1].effects[0].effects[0]',
+            Patches.set(Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(2, 8), WisdomModifier.variable])))
+          ),
+        ])
       )
     ),
   ],

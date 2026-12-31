@@ -884,37 +884,21 @@ export const Alchemist = Traits.defineTrait('artificer/alchemist', {
         CharacterEffects.modifyAbility(
           ExperimentalElixir,
           Attributes.modifier(
-            Patches.at(
-              'actions[2].effects[0].effects[0].options[0].effects[0]',
-              Patches.set(
-                Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(3, 8), IntelligenceModifier.variable]))
-              )
-            )
-          )
-        ),
-        CharacterEffects.modifyAbility(
-          ExperimentalElixir,
-          Attributes.modifier(
-            Patches.at('actions[2].effects[0].effects[0].options[1].effects[0].effects[0]', Patches.set(Actions.bonus(MovementSpeed, 15)))
-          )
-        ),
-        CharacterEffects.modifyAbility(
-          ExperimentalElixir,
-          Attributes.modifier(Patches.at('actions[2].effects[0].effects[0].options[2].effects[0].duration', Patches.set([ActionDurations.hours(1)])))
-        ),
-        CharacterEffects.modifyAbility(
-          ExperimentalElixir,
-          Attributes.modifier(
-            Patches.at('actions[2].effects[0].effects[0].options[3].effects[0].duration', Patches.set([ActionDurations.minutes(10)]))
-          )
-        ),
-        CharacterEffects.modifyAbility(
-          ExperimentalElixir,
-          Attributes.modifier(
-            Patches.at(
-              'actions[2].effects[0].effects[0].options[4].effects[0].effects[0]',
-              Patches.set(CharacterEffects.descriptive('It has a Fly Speed of 20 feet.'))
-            )
+            Patches.all([
+              Patches.at(
+                'actions[2].effects[0].effects[0].options[0].effects[0]',
+                Patches.set(
+                  Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(3, 8), IntelligenceModifier.variable]))
+                )
+              ),
+              Patches.at('actions[2].effects[0].effects[0].options[1].effects[0].effects[0]', Patches.set(Actions.bonus(MovementSpeed, 15))),
+              Patches.at('actions[2].effects[0].effects[0].options[2].effects[0].duration', Patches.set([ActionDurations.hours(1)])),
+              Patches.at('actions[2].effects[0].effects[0].options[3].effects[0].duration', Patches.set([ActionDurations.minutes(10)])),
+              Patches.at(
+                'actions[2].effects[0].effects[0].options[4].effects[0].effects[0]',
+                Patches.set(CharacterEffects.descriptive('It has a Fly Speed of 20 feet.'))
+              ),
+            ])
           )
         ),
       ],
@@ -922,35 +906,21 @@ export const Alchemist = Traits.defineTrait('artificer/alchemist', {
         CharacterEffects.modifyAbility(
           ExperimentalElixir,
           Attributes.modifier(
-            Patches.at(
-              'actions[2].effects[0].effects[0].options[0].effects[0]',
-              Patches.set(
-                Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(4, 8), IntelligenceModifier.variable]))
-              )
-            )
-          )
-        ),
-        CharacterEffects.modifyAbility(
-          ExperimentalElixir,
-          Attributes.modifier(
-            Patches.at('actions[2].effects[0].effects[0].options[1].effects[0].effects[0]', Patches.set(Actions.bonus(MovementSpeed, 20)))
-          )
-        ),
-        CharacterEffects.modifyAbility(
-          ExperimentalElixir,
-          Attributes.modifier(Patches.at('actions[2].effects[0].effects[0].options[2].effects[0].duration', Patches.set([ActionDurations.hours(8)])))
-        ),
-        CharacterEffects.modifyAbility(
-          ExperimentalElixir,
-          Attributes.modifier(Patches.at('actions[2].effects[0].effects[0].options[3].effects[0].duration', Patches.set([ActionDurations.hours(1)])))
-        ),
-        CharacterEffects.modifyAbility(
-          ExperimentalElixir,
-          Attributes.modifier(
-            Patches.at(
-              'actions[2].effects[0].effects[0].options[4].effects[0].effects[0]',
-              Patches.set(CharacterEffects.descriptive('It has a Fly Speed of 30 feet.'))
-            )
+            Patches.all([
+              Patches.at(
+                'actions[2].effects[0].effects[0].options[0].effects[0]',
+                Patches.set(
+                  Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(4, 8), IntelligenceModifier.variable]))
+                )
+              ),
+              Patches.at('actions[2].effects[0].effects[0].options[1].effects[0].effects[0]', Patches.set(Actions.bonus(MovementSpeed, 20))),
+              Patches.at('actions[2].effects[0].effects[0].options[2].effects[0].duration', Patches.set([ActionDurations.hours(8)])),
+              Patches.at('actions[2].effects[0].effects[0].options[3].effects[0].duration', Patches.set([ActionDurations.hours(1)])),
+              Patches.at(
+                'actions[2].effects[0].effects[0].options[4].effects[0].effects[0]',
+                Patches.set(CharacterEffects.descriptive('It has a Fly Speed of 30 feet.'))
+              ),
+            ])
           )
         ),
       ],
@@ -1191,21 +1161,20 @@ export const PerfectedArmor = Traits.defineTrait('artificer/perfected-armor', {
   effects: [
     CharacterEffects.modifyAbility(
       Dreadnaught,
-      Attributes.modifier(Patches.at('actions[0].dice', Patches.set(NumericExpressions.sum([RandomExpressions.dice(2, 6), 1]))))
-    ),
-    CharacterEffects.modifyAbility(
-      Dreadnaught,
       Attributes.modifier(
-        Patches.at(
-          'actions[1].effects[0].effects[0].effects',
-          Patches.set([
-            CharacterEffects.descriptive('Your reach increases by 10 feet.'),
-            CharacterEffects.descriptive(
-              "If you are smaller, you become Large or Huge (your choice), along with anything you are wearing. If there isn't enough room, your size doesn't change."
-            ),
-            CharacterEffects.descriptive('You have Advantage on Strength checks and Strength saving throws.'),
-          ])
-        )
+        Patches.all([
+          Patches.at('actions[0].dice', Patches.set(NumericExpressions.sum([RandomExpressions.dice(2, 6), 1]))),
+          Patches.at(
+            'actions[1].effects[0].effects[0].effects',
+            Patches.set([
+              CharacterEffects.descriptive('Your reach increases by 10 feet.'),
+              CharacterEffects.descriptive(
+                "If you are smaller, you become Large or Huge (your choice), along with anything you are wearing. If there isn't enough room, your size doesn't change."
+              ),
+              CharacterEffects.descriptive('You have Advantage on Strength checks and Strength saving throws.'),
+            ])
+          ),
+        ])
       )
     ),
     CharacterEffects.modifyAbility(
@@ -1214,23 +1183,22 @@ export const PerfectedArmor = Traits.defineTrait('artificer/perfected-armor', {
     ),
     CharacterEffects.modifyAbility(
       Infiltrator,
-      Attributes.modifier(Patches.at('actions[0].dice', Patches.set(NumericExpressions.sum([RandomExpressions.dice(2, 6), 1]))))
-    ),
-    CharacterEffects.modifyAbility(
-      Infiltrator,
       Attributes.modifier(
-        Patches.at(
-          'actions[0].outcomes.success',
-          Patches.concatenate([
-            Actions.condition('Glimmering', {
-              duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart }),
-              effects: [
-                CharacterEffects.descriptive('It sheds Dim Light in a 5-foot radius.'),
-                CharacterEffects.descriptive('It has Disadvantage on attack rolls against you.'),
-              ],
-            }),
-          ])
-        )
+        Patches.all([
+          Patches.at('actions[0].dice', Patches.set(NumericExpressions.sum([RandomExpressions.dice(2, 6), 1]))),
+          Patches.at(
+            'actions[0].outcomes.success',
+            Patches.concatenate([
+              Actions.condition('Glimmering', {
+                duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart }),
+                effects: [
+                  CharacterEffects.descriptive('It sheds Dim Light in a 5-foot radius.'),
+                  CharacterEffects.descriptive('It has Disadvantage on attack rolls against you.'),
+                ],
+              }),
+            ])
+          ),
+        ])
       )
     ),
   ],
@@ -1485,85 +1453,67 @@ export const ExplosiveCannon = Traits.defineTrait('artificer/explosive-cannon', 
     CharacterEffects.modifyAbility(
       EldritchCannon,
       Attributes.modifier(
-        Patches.at(
-          'actions[0].effects[0].creature.actions[0].effects[1].options[0].effects[0].effects[0].outcomes.success[0].amount',
-          Patches.set(RandomExpressions.dice(3, 8))
-        )
-      )
-    ),
-    CharacterEffects.modifyAbility(
-      EldritchCannon,
-      Attributes.modifier(
-        Patches.at(
-          'actions[0].effects[0].creature.actions[0].effects[1].options[1].effects[0].effects[0].outcomes.success[0].amount',
-          Patches.set(RandomExpressions.dice(3, 8))
-        )
-      )
-    ),
-    CharacterEffects.modifyAbility(
-      EldritchCannon,
-      Attributes.modifier(
-        Patches.at(
-          'actions[0].effects[0].creature.actions[0].effects[1].options[2].effects[0].effects[0]',
-          Patches.set(
-            Actions.gainResource(
-              TemporaryHitPointResourcePool,
-              NumericExpressions.sum([RandomExpressions.dice(2, 8), NumericExpressions.max([1, IntelligenceModifier.variable])])
+        Patches.all([
+          Patches.at(
+            'actions[0].effects[0].creature.actions[0].effects[1].options[0].effects[0].effects[0].outcomes.success[0].amount',
+            Patches.set(RandomExpressions.dice(3, 8))
+          ),
+          Patches.at(
+            'actions[0].effects[0].creature.actions[0].effects[1].options[1].effects[0].effects[0].outcomes.success[0].amount',
+            Patches.set(RandomExpressions.dice(3, 8))
+          ),
+          Patches.at(
+            'actions[0].effects[0].creature.actions[0].effects[1].options[2].effects[0].effects[0]',
+            Patches.set(
+              Actions.gainResource(
+                TemporaryHitPointResourcePool,
+                NumericExpressions.sum([RandomExpressions.dice(2, 8), NumericExpressions.max([1, IntelligenceModifier.variable])])
+              )
             )
-          )
-        )
-      )
-    ),
-    CharacterEffects.modifyAbility(
-      EldritchCannon,
-      Attributes.modifier(
-        Patches.at(
-          'actions[0].effects[0].creature.actions[0].effects[1].options[2].effects[1].effects[0]',
-          Patches.set(
-            Actions.gainResource(
-              TemporaryHitPointResourcePool,
-              NumericExpressions.sum([RandomExpressions.dice(2, 8), NumericExpressions.max([1, IntelligenceModifier.variable])])
+          ),
+          Patches.at(
+            'actions[0].effects[0].creature.actions[0].effects[1].options[2].effects[1].effects[0]',
+            Patches.set(
+              Actions.gainResource(
+                TemporaryHitPointResourcePool,
+                NumericExpressions.sum([RandomExpressions.dice(2, 8), NumericExpressions.max([1, IntelligenceModifier.variable])])
+              )
             )
-          )
-        )
-      )
-    ),
-    CharacterEffects.modifyAbility(
-      EldritchCannon,
-      Attributes.modifier(
-        Patches.at(
-          'actions[0].effects[0].creature.actions',
-          Patches.concatenate([
-            Actions.action({
-              name: 'Detonate',
-              class: ActionClass.Reaction,
-              costs: [ActionEconomy.Reactions],
-              trigger: {
-                event: TriggerEvent.TakesDamage,
-                subject: ActionRole.Bearer,
-                requirement: 'You are within 60 feet of the cannon.',
-              },
-              effects: [
-                Actions.select({
-                  from: ActionRole.Bearer,
-                  area: { type: AreaShape.Sphere, radius: 20 },
-                  effects: [
-                    Actions.test({
-                      offense: PlayerCharacteristics.SpellSaveDC,
-                      defense: DexteritySave,
-                      defenderRolls: true,
-                      outcomes: {
-                        success: [Actions.damage(RandomExpressions.dice(3, 10), Force)],
-                        failure: [Actions.damage(Actions.half(TestDamage))],
-                      },
-                    }),
-                  ],
-                }),
-                Actions.on(ActionRole.Bearer, [Actions.destroy()]),
-              ],
-            }),
-          ])
-        )
+          ),
+          Patches.at(
+            'actions[0].effects[0].creature.actions',
+            Patches.concatenate([
+              Actions.action({
+                name: 'Detonate',
+                class: ActionClass.Reaction,
+                costs: [ActionEconomy.Reactions],
+                trigger: {
+                  event: TriggerEvent.TakesDamage,
+                  subject: ActionRole.Bearer,
+                  requirement: 'You are within 60 feet of the cannon.',
+                },
+                effects: [
+                  Actions.select({
+                    from: ActionRole.Bearer,
+                    area: { type: AreaShape.Sphere, radius: 20 },
+                    effects: [
+                      Actions.test({
+                        offense: PlayerCharacteristics.SpellSaveDC,
+                        defense: DexteritySave,
+                        defenderRolls: true,
+                        outcomes: {
+                          success: [Actions.damage(RandomExpressions.dice(3, 10), Force)],
+                          failure: [Actions.damage(Actions.half(TestDamage))],
+                        },
+                      }),
+                    ],
+                  }),
+                  Actions.on(ActionRole.Bearer, [Actions.destroy()]),
+                ],
+              }),
+            ])
+          ),
+        ])
       )
     ),
   ],
@@ -1799,11 +1749,12 @@ export const ImprovedDefender = Traits.defineTrait('artificer/improved-defender'
   effects: [
     CharacterEffects.modifyAbility(
       ArcaneJolt,
-      Attributes.modifier(Patches.at('actions[0].effects[0].options[0].effects[0].effects[0].amount', Patches.set(RandomExpressions.dice(4, 6))))
-    ),
-    CharacterEffects.modifyAbility(
-      ArcaneJolt,
-      Attributes.modifier(Patches.at('actions[0].effects[0].options[1].effects[0].effects[1].amount', Patches.set(RandomExpressions.dice(4, 6))))
+      Attributes.modifier(
+        Patches.all([
+          Patches.at('actions[0].effects[0].options[0].effects[0].effects[0].amount', Patches.set(RandomExpressions.dice(4, 6))),
+          Patches.at('actions[0].effects[0].options[1].effects[0].effects[1].amount', Patches.set(RandomExpressions.dice(4, 6))),
+        ])
+      )
     ),
     CharacterEffects.modifyAbility(
       SteelDefender,

@@ -97,6 +97,10 @@ export const abilityPrerequisite = (ability: Ability): Expression<boolean> => {
 export type AbilityPatchProps = Required<Pick<AbilityProps, 'name' | 'tags' | 'prerequisites' | 'effects' | 'actions'>>
 
 export const resolvePatch = (patch: Patch<AbilityPatchProps>): Patch<Ability> => {
+  if (patch.type === Patches.PatchType.All) {
+    return Patches.all(patch.patches.map(resolvePatch))
+  }
+
   if (patch.type === Patches.PatchType.At) {
     // A whole list of actions or tags has to be resolved, which only a named property does
     Assertions.assert(patch.path.length > 1, () => `Ability patches must reach inside a property, or patch it by name: ${patch.path}`)

@@ -365,20 +365,19 @@ export const HonedSpellfire = Traits.defineTrait('sorcerer/honed-spellfire', {
     CharacterEffects.modifyAbility(
       SpellfireBurst,
       Attributes.modifier(
-        Patches.at(
-          'actions[0].effects[0].options[0].effects[0].effects[0]',
-          Patches.set(
-            Actions.gainResource(
-              TemporaryHitPointResourcePool,
-              NumericExpressions.sum([RandomExpressions.dice(1, 4), CharismaModifier.variable, SorcererLevel.variable])
+        Patches.all([
+          Patches.at(
+            'actions[0].effects[0].options[0].effects[0].effects[0]',
+            Patches.set(
+              Actions.gainResource(
+                TemporaryHitPointResourcePool,
+                NumericExpressions.sum([RandomExpressions.dice(1, 4), CharismaModifier.variable, SorcererLevel.variable])
+              )
             )
-          )
-        )
+          ),
+          Patches.at('actions[0].effects[0].options[1].effects[0].effects[0].amount', Patches.set(RandomExpressions.dice(1, 8))),
+        ])
       )
-    ),
-    CharacterEffects.modifyAbility(
-      SpellfireBurst,
-      Attributes.modifier(Patches.at('actions[0].effects[0].options[1].effects[0].effects[0].amount', Patches.set(RandomExpressions.dice(1, 8))))
     ),
   ],
 })

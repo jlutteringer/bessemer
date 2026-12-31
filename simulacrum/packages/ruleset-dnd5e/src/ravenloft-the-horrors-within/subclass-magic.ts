@@ -160,83 +160,80 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
         CharacterEffects.modifyAbility(
           SpiritsFromBeyond,
           Attributes.modifier(
-            Patches.at(
-              'actions[0].description',
-              Patches.set(
-                Tiptap.fromMarkdown(
-                  "Roll your Bardic Inspiration die (this doesn't expend it) and channel the spirit with that number: 1. Beloved, 2. Sharpshooter, 3. Avenger, 4. Renegade, 5. Fortune Teller, 6. Wayfarer, 7. Trickster, 8. Shade. It stays with you until you unleash it or finish a Short or Long Rest."
+            Patches.all([
+              Patches.at(
+                'actions[0].description',
+                Patches.set(
+                  Tiptap.fromMarkdown(
+                    "Roll your Bardic Inspiration die (this doesn't expend it) and channel the spirit with that number: 1. Beloved, 2. Sharpshooter, 3. Avenger, 4. Renegade, 5. Fortune Teller, 6. Wayfarer, 7. Trickster, 8. Shade. It stays with you until you unleash it or finish a Short or Long Rest."
+                  )
                 )
-              )
-            )
-          )
-        ),
-        CharacterEffects.modifyAbility(
-          SpiritsFromBeyond,
-          Attributes.modifier(
-            Patches.at(
-              'actions[2].effects[0].effects[0].options',
-              Patches.concatenate([
-                {
-                  label: '7. Trickster',
-                  effects: [
-                    Actions.test({
-                      offense: PlayerCharacteristics.SpellSaveDC,
-                      defense: WisdomSave,
-                      defenderRolls: true,
-                      outcomes: {
-                        success: [
-                          Actions.damage(
-                            Expressions.descriptive(
-                              '2 Bardic Inspiration dice',
-                              NumericExpressions.sum([BardicInspirationDie, BardicInspirationDie])
-                            ) as Expression<number>,
-                            Psychic
-                          ),
-                          Actions.condition(Charmed, { duration: Spells.untilStartOfYourNextTurn }),
-                        ],
-                        failure: [Actions.damage(Actions.half(TestDamage))],
-                      },
-                    }),
-                  ],
-                },
-                {
-                  label: '8. Shade',
-                  effects: [
-                    Actions.condition(Invisible, {
-                      duration: [
-                        ActionDurations.rounds(1, { boundary: TurnBoundary.TurnEnd, of: ActionRole.Bearer }),
-                        ActionDurations.endsOn({ event: TriggerEvent.Attacks }),
-                      ],
-                      endEffects: [
-                        Actions.select({
-                          from: ActionRole.Bearer,
-                          area: { type: AreaShape.Sphere, radius: 5 },
-                          effects: [
-                            Actions.test({
-                              offense: PlayerCharacteristics.SpellSaveDC,
-                              defense: ConstitutionSave,
-                              defenderRolls: true,
-                              outcomes: {
-                                success: [
-                                  Actions.damage(
-                                    Expressions.descriptive(
-                                      '2 Bardic Inspiration dice',
-                                      NumericExpressions.sum([BardicInspirationDie, BardicInspirationDie])
-                                    ) as Expression<number>,
-                                    Necrotic
-                                  ),
-                                ],
-                              },
-                            }),
+              ),
+              Patches.at(
+                'actions[2].effects[0].effects[0].options',
+                Patches.concatenate([
+                  {
+                    label: '7. Trickster',
+                    effects: [
+                      Actions.test({
+                        offense: PlayerCharacteristics.SpellSaveDC,
+                        defense: WisdomSave,
+                        defenderRolls: true,
+                        outcomes: {
+                          success: [
+                            Actions.damage(
+                              Expressions.descriptive(
+                                '2 Bardic Inspiration dice',
+                                NumericExpressions.sum([BardicInspirationDie, BardicInspirationDie])
+                              ) as Expression<number>,
+                              Psychic
+                            ),
+                            Actions.condition(Charmed, { duration: Spells.untilStartOfYourNextTurn }),
                           ],
-                        }),
-                      ],
-                    }),
-                    Actions.descriptive('The condition also ends immediately after the target deals damage or casts a spell.'),
-                  ],
-                },
-              ])
-            )
+                          failure: [Actions.damage(Actions.half(TestDamage))],
+                        },
+                      }),
+                    ],
+                  },
+                  {
+                    label: '8. Shade',
+                    effects: [
+                      Actions.condition(Invisible, {
+                        duration: [
+                          ActionDurations.rounds(1, { boundary: TurnBoundary.TurnEnd, of: ActionRole.Bearer }),
+                          ActionDurations.endsOn({ event: TriggerEvent.Attacks }),
+                        ],
+                        endEffects: [
+                          Actions.select({
+                            from: ActionRole.Bearer,
+                            area: { type: AreaShape.Sphere, radius: 5 },
+                            effects: [
+                              Actions.test({
+                                offense: PlayerCharacteristics.SpellSaveDC,
+                                defense: ConstitutionSave,
+                                defenderRolls: true,
+                                outcomes: {
+                                  success: [
+                                    Actions.damage(
+                                      Expressions.descriptive(
+                                        '2 Bardic Inspiration dice',
+                                        NumericExpressions.sum([BardicInspirationDie, BardicInspirationDie])
+                                      ) as Expression<number>,
+                                      Necrotic
+                                    ),
+                                  ],
+                                },
+                              }),
+                            ],
+                          }),
+                        ],
+                      }),
+                      Actions.descriptive('The condition also ends immediately after the target deals damage or casts a spell.'),
+                    ],
+                  },
+                ])
+              ),
+            ])
           )
         ),
       ],
@@ -245,76 +242,73 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
         CharacterEffects.modifyAbility(
           SpiritsFromBeyond,
           Attributes.modifier(
-            Patches.at(
-              'actions[0].description',
-              Patches.set(
-                Tiptap.fromMarkdown(
-                  "Roll your Bardic Inspiration die (this doesn't expend it) and channel the spirit with that number: 1. Beloved, 2. Sharpshooter, 3. Avenger, 4. Renegade, 5. Fortune Teller, 6. Wayfarer, 7. Trickster, 8. Shade, 9. Arsonist, 10. Coward. It stays with you until you unleash it or finish a Short or Long Rest."
+            Patches.all([
+              Patches.at(
+                'actions[0].description',
+                Patches.set(
+                  Tiptap.fromMarkdown(
+                    "Roll your Bardic Inspiration die (this doesn't expend it) and channel the spirit with that number: 1. Beloved, 2. Sharpshooter, 3. Avenger, 4. Renegade, 5. Fortune Teller, 6. Wayfarer, 7. Trickster, 8. Shade, 9. Arsonist, 10. Coward. It stays with you until you unleash it or finish a Short or Long Rest."
+                  )
                 )
-              )
-            )
-          )
-        ),
-        CharacterEffects.modifyAbility(
-          SpiritsFromBeyond,
-          Attributes.modifier(
-            Patches.at(
-              'actions[2].effects[0].effects[0].options',
-              Patches.concatenate([
-                {
-                  label: '9. Arsonist',
-                  effects: [
-                    Actions.test({
-                      offense: PlayerCharacteristics.SpellSaveDC,
-                      defense: DexteritySave,
-                      defenderRolls: true,
-                      outcomes: {
-                        success: [
-                          Actions.damage(
-                            Expressions.descriptive(
-                              '4 Bardic Inspiration dice',
-                              NumericExpressions.sum(Array.from({ length: 4 }, () => BardicInspirationDie))
-                            ) as Expression<number>,
-                            Fire
-                          ),
+              ),
+              Patches.at(
+                'actions[2].effects[0].effects[0].options',
+                Patches.concatenate([
+                  {
+                    label: '9. Arsonist',
+                    effects: [
+                      Actions.test({
+                        offense: PlayerCharacteristics.SpellSaveDC,
+                        defense: DexteritySave,
+                        defenderRolls: true,
+                        outcomes: {
+                          success: [
+                            Actions.damage(
+                              Expressions.descriptive(
+                                '4 Bardic Inspiration dice',
+                                NumericExpressions.sum(Array.from({ length: 4 }, () => BardicInspirationDie))
+                              ) as Expression<number>,
+                              Fire
+                            ),
+                          ],
+                          failure: [Actions.damage(Actions.half(TestDamage))],
+                        },
+                      }),
+                    ],
+                  },
+                  {
+                    label: '10. Coward',
+                    effects: [
+                      Actions.descriptive('The target is affected along with the creatures you choose around it.'),
+                      Actions.select({
+                        from: ActionRole.Target,
+                        area: { type: AreaShape.Sphere, radius: 30 },
+                        targets: [ActionRelation.Enemy],
+                        effects: [
+                          Actions.test({
+                            offense: PlayerCharacteristics.SpellSaveDC,
+                            defense: WisdomSave,
+                            defenderRolls: true,
+                            outcomes: {
+                              success: [
+                                Actions.condition(Frightened, {
+                                  duration: Spells.untilStartOfYourNextTurn,
+                                  effects: [
+                                    CharacterEffects.descriptive(
+                                      'Its Speed is halved (round down), and it can take either an action or a Bonus Action on its turn, not both.'
+                                    ),
+                                  ],
+                                }),
+                              ],
+                            },
+                          }),
                         ],
-                        failure: [Actions.damage(Actions.half(TestDamage))],
-                      },
-                    }),
-                  ],
-                },
-                {
-                  label: '10. Coward',
-                  effects: [
-                    Actions.descriptive('The target is affected along with the creatures you choose around it.'),
-                    Actions.select({
-                      from: ActionRole.Target,
-                      area: { type: AreaShape.Sphere, radius: 30 },
-                      targets: [ActionRelation.Enemy],
-                      effects: [
-                        Actions.test({
-                          offense: PlayerCharacteristics.SpellSaveDC,
-                          defense: WisdomSave,
-                          defenderRolls: true,
-                          outcomes: {
-                            success: [
-                              Actions.condition(Frightened, {
-                                duration: Spells.untilStartOfYourNextTurn,
-                                effects: [
-                                  CharacterEffects.descriptive(
-                                    'Its Speed is halved (round down), and it can take either an action or a Bonus Action on its turn, not both.'
-                                  ),
-                                ],
-                              }),
-                            ],
-                          },
-                        }),
-                      ],
-                    }),
-                  ],
-                },
-              ])
-            )
+                      }),
+                    ],
+                  },
+                ])
+              ),
+            ])
           )
         ),
       ],
@@ -322,67 +316,64 @@ export const CollegeOfSpirits = Traits.defineTrait('bard/college-of-spirits', {
         CharacterEffects.modifyAbility(
           SpiritsFromBeyond,
           Attributes.modifier(
-            Patches.at(
-              'actions[0].description',
-              Patches.set(
-                Tiptap.fromMarkdown(
-                  "Roll your Bardic Inspiration die (this doesn't expend it) and channel the spirit with that number: 1. Beloved, 2. Sharpshooter, 3. Avenger, 4. Renegade, 5. Fortune Teller, 6. Wayfarer, 7. Trickster, 8. Shade, 9. Arsonist, 10. Coward, 11. Brute, 12. Priest. It stays with you until you unleash it or finish a Short or Long Rest."
+            Patches.all([
+              Patches.at(
+                'actions[0].description',
+                Patches.set(
+                  Tiptap.fromMarkdown(
+                    "Roll your Bardic Inspiration die (this doesn't expend it) and channel the spirit with that number: 1. Beloved, 2. Sharpshooter, 3. Avenger, 4. Renegade, 5. Fortune Teller, 6. Wayfarer, 7. Trickster, 8. Shade, 9. Arsonist, 10. Coward, 11. Brute, 12. Priest. It stays with you until you unleash it or finish a Short or Long Rest."
+                  )
                 )
-              )
-            )
-          )
-        ),
-        CharacterEffects.modifyAbility(
-          SpiritsFromBeyond,
-          Attributes.modifier(
-            Patches.at(
-              'actions[2].effects[0].effects[0].options',
-              Patches.concatenate([
-                {
-                  label: '11. Brute',
-                  effects: [
-                    Actions.select({
-                      from: ActionRole.Target,
-                      area: { type: AreaShape.Sphere, radius: 30 },
-                      targets: [ActionRelation.Enemy],
-                      effects: [
-                        Actions.test({
-                          offense: PlayerCharacteristics.SpellSaveDC,
-                          defense: StrengthSave,
-                          defenderRolls: true,
-                          outcomes: {
-                            success: [
-                              Actions.damage(
-                                Expressions.descriptive(
-                                  '3 Bardic Inspiration dice',
-                                  NumericExpressions.sum(Array.from({ length: 3 }, () => BardicInspirationDie))
-                                ) as Expression<number>,
-                                Thunder
-                              ),
-                              Actions.condition(Prone),
-                            ],
-                            failure: [Actions.damage(Actions.half(TestDamage))],
-                          },
-                        }),
-                      ],
-                    }),
-                  ],
-                },
-                {
-                  label: '12. Priest',
-                  effects: [
-                    Actions.gainResource(
-                      HitPointResourcePool,
-                      Expressions.descriptive(
-                        '2 Bardic Inspiration dice',
-                        NumericExpressions.sum([BardicInspirationDie, BardicInspirationDie])
-                      ) as Expression<number>
-                    ),
-                    Actions.end({ filter: [Blinded, Charmed, Deafened, Paralyzed, Poisoned, Stunned], count: 1 }),
-                  ],
-                },
-              ])
-            )
+              ),
+              Patches.at(
+                'actions[2].effects[0].effects[0].options',
+                Patches.concatenate([
+                  {
+                    label: '11. Brute',
+                    effects: [
+                      Actions.select({
+                        from: ActionRole.Target,
+                        area: { type: AreaShape.Sphere, radius: 30 },
+                        targets: [ActionRelation.Enemy],
+                        effects: [
+                          Actions.test({
+                            offense: PlayerCharacteristics.SpellSaveDC,
+                            defense: StrengthSave,
+                            defenderRolls: true,
+                            outcomes: {
+                              success: [
+                                Actions.damage(
+                                  Expressions.descriptive(
+                                    '3 Bardic Inspiration dice',
+                                    NumericExpressions.sum(Array.from({ length: 3 }, () => BardicInspirationDie))
+                                  ) as Expression<number>,
+                                  Thunder
+                                ),
+                                Actions.condition(Prone),
+                              ],
+                              failure: [Actions.damage(Actions.half(TestDamage))],
+                            },
+                          }),
+                        ],
+                      }),
+                    ],
+                  },
+                  {
+                    label: '12. Priest',
+                    effects: [
+                      Actions.gainResource(
+                        HitPointResourcePool,
+                        Expressions.descriptive(
+                          '2 Bardic Inspiration dice',
+                          NumericExpressions.sum([BardicInspirationDie, BardicInspirationDie])
+                        ) as Expression<number>
+                      ),
+                      Actions.end({ filter: [Blinded, Charmed, Deafened, Paralyzed, Poisoned, Stunned], count: 1 }),
+                    ],
+                  },
+                ])
+              ),
+            ])
           )
         ),
       ],

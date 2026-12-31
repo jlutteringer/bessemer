@@ -196,6 +196,16 @@ test('Patch at a path', () => {
   expect(spell.effects[0]).toEqual({ amount: 1, tags: ['fire'] })
   expect(Object.isFrozen(spell.effects[0]!.tags)).toBe(false)
 
+  // Each patch applies to the result of the one before
+  const improve = Patches.all<Spell>([
+    Patches.at('effects[0].amount', Patches.set(4)),
+    Patches.at('effects', Patches.concatenate([{ amount: 5, tags: [] }])),
+    Patches.at('effects[3].amount', Patches.sum(1)),
+  ])
+  expect(amounts(improve)).toEqual([4, 2, 3, 6])
+  expect(Patches.isApplicable(spell, improve)).toBe(true)
+  expect(Patches.isApplicable<Spell | null>(null, improve as Patch<Spell | null>)).toBe(false)
+
   expect(() => amounts(Patches.at('effects[3].amount', Patches.set(9)))).toThrow()
   // @ts-expect-error there is no such property
   expect(() => amounts(Patches.at('effects[0].amuont', Patches.set(9)))).toThrow()

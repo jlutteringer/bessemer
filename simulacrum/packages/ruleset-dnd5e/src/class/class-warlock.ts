@@ -539,15 +539,14 @@ export const EldritchMaster = Traits.defineTrait('warlock/eldritch-master', {
   effects: [
     CharacterEffects.modifyAbility(
       MagicalCunning,
-      Attributes.modifier(Patches.at('actions[0].description', Patches.set(Tiptap.fromMarkdown('You regain only expended slots.'))))
-    ),
-    CharacterEffects.modifyAbility(
-      MagicalCunning,
       Attributes.modifier(
-        Patches.at(
-          'actions[0].effects[0].effects[0]',
-          Patches.set(Actions.gainResource(PactMagicSlots, Expressions.descriptive('all of your', PactMagicSlotCount)))
-        )
+        Patches.all([
+          Patches.at('actions[0].description', Patches.set(Tiptap.fromMarkdown('You regain only expended slots.'))),
+          Patches.at(
+            'actions[0].effects[0].effects[0]',
+            Patches.set(Actions.gainResource(PactMagicSlots, Expressions.descriptive('all of your', PactMagicSlotCount)))
+          ),
+        ])
       )
     ),
   ],
