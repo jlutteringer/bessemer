@@ -4,11 +4,11 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": [".next/**", "dist/**"]
+      "outputs": [".next/**", "!.next/dev/**", "!.next/cache/**", "dist/**"]
     },
     "test": {
       "dependsOn": ["^test"],
-      "outputs": [".next/**", "dist/**"]
+      "outputs": [".next/**", "!.next/dev/**", "!.next/cache/**", "dist/**"]
     },
     "docgen": {
       "outputs": ["docs/**"]

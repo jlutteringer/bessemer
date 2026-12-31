@@ -63,33 +63,7 @@ export const Channeler = Traits.defineTrait('bard/channeler', {
   effects: [
     CharacterEffects.descriptive('**Guiding Whispers:** you know the **Guidance** cantrip, which has a range of **60 feet** when you cast it.'),
     CharacterEffects.gainAbility(Spells.Guidance),
-    CharacterEffects.modifyAbility(
-      Spells.Guidance,
-      Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              name: 'Guidance',
-              description: '**Range:** Touch · **Components:** V, S\n\nThe target must be willing. Choose a skill when you cast the spell.',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.Actions],
-              effects: [
-                Actions.select({
-                  range: 60,
-                  targets: Spells.AnyCreature,
-                  effects: [
-                    Actions.condition('Guidance', {
-                      duration: [Concentration, ActionDurations.minutes(1)],
-                      effects: [CharacterEffects.descriptive('It adds 1d4 to any ability check using the chosen skill.')],
-                    }),
-                  ],
-                }),
-              ],
-            }),
-          ]),
-        })
-      )
-    ),
+    CharacterEffects.modifyAbility(Spells.Guidance, Attributes.modifier(Patches.at('actions[0].effects[0].range', Patches.set(60)))),
     CharacterEffects.descriptive(
       '**Spiritual Focus:** you gain a Gaming Set (playing cards) and proficiency with it. You can use it, a Candle, an Ink Pen, or an Arcane Focus that is a crystal or an orb as a **Spellcasting Focus** for your Bard spells.'
     ),

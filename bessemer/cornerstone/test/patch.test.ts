@@ -1,5 +1,6 @@
+import { Patch } from '@bessemer/cornerstone/patch'
 import { Patches } from '@bessemer/cornerstone'
-import { Expressions } from '@bessemer/cornerstone/expression'
+import { Expression, Expressions, RandomExpressions } from '@bessemer/cornerstone/expression'
 
 test('Patch Numbers', () => {
   {
@@ -171,4 +172,33 @@ test('Patch Objects', () => {
       addressLine2: null,
     })
   }
+})
+
+test('Patch at a path', () => {
+  type Spell = { name: string; range: number | null; effects: Array<{ amount: Expression<number>; tags: Array<string> }> }
+  const spell: Spell = {
+    name: 'Bolt',
+    range: 5,
+    effects: [
+      { amount: 1, tags: ['fire'] },
+      { amount: 2, tags: [] },
+      { amount: 3, tags: [] },
+    ],
+  }
+  const resolve = (patch: Patch<Spell>) => Patches.resolve(spell, [patch], Expressions.createEvaluator(Expressions.defaultContext()))
+  const amounts = (patch: Patch<Spell>) => resolve(patch).effects.map((it) => it.amount)
+
+  expect(amounts(Patches.at('effects[1].amount', Patches.sum(5)))).toEqual([1, 7, 3])
+  expect(amounts(Patches.at('effects[0].amount', Patches.set(RandomExpressions.dice(1, 10))))).toEqual([RandomExpressions.dice(1, 10), 2, 3])
+  expect(resolve(Patches.at('effects[0].tags', Patches.concatenate(['cold']))).effects[0]!.tags).toEqual(['fire', 'cold'])
+  expect(resolve(Patches.at('range', Patches.set(null))).range).toBeNull()
+  expect(resolve(Patches.at('range', Patches.sum(1))).range).toEqual(6)
+  expect(spell.effects[0]).toEqual({ amount: 1, tags: ['fire'] })
+  expect(Object.isFrozen(spell.effects[0]!.tags)).toBe(false)
+
+  expect(() => amounts(Patches.at('effects[3].amount', Patches.set(9)))).toThrow()
+  // @ts-expect-error there is no such property
+  expect(() => amounts(Patches.at('effects[0].amuont', Patches.set(9)))).toThrow()
+  // @ts-expect-error an amount isn't text
+  Patches.at<Spell, 'effects[0].amount'>('effects[0].amount', Patches.set('nine'))
 })

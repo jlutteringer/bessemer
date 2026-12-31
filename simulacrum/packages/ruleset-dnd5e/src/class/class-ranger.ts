@@ -513,49 +513,7 @@ export const FoeSlayer = Traits.defineTrait('ranger/foe-slayer', {
   effects: [
     CharacterEffects.modifyAbility(
       Spells.HuntersMark,
-      Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              name: "Hunter's Mark",
-              description:
-                "**Components:** V\n\nYou must be able to see the target. The extra damage is part of the attack's damage.\n\n**Higher-Level Slot:** Your Concentration can last longer: up to 8 hours with a level 3–4 slot, or 24 hours with level 5+.",
-              class: ActionClass.Action,
-              costs: [ActionEconomy.BonusActions],
-              effects: [
-                Actions.select({
-                  range: 90,
-                  effects: [
-                    Actions.condition("Hunter's Mark", {
-                      duration: [Concentration, ActionDurations.hours(1)],
-                      effects: [CharacterEffects.descriptive('You have Advantage on any Wisdom (Perception or Survival) check you make to find it.')],
-                      triggers: [
-                        Actions.trigger({
-                          event: TriggerEvent.HitByAttack,
-                          object: ActionRole.Self,
-                          effects: [Actions.damage(RandomExpressions.dice(1, 10), Force)],
-                        }),
-                      ],
-                      actions: [
-                        Actions.action({
-                          name: 'Move the Mark',
-                          class: ActionClass.Action,
-                          costs: [ActionEconomy.BonusActions],
-                          effects: [
-                            Actions.descriptive(
-                              'If the target has dropped to 0 Hit Points, you move the mark to a new creature you can see within range.'
-                            ),
-                          ],
-                        }),
-                      ],
-                    }),
-                  ],
-                }),
-              ],
-            }),
-          ]),
-        })
-      )
+      Attributes.modifier(Patches.at('actions[0].effects[0].effects[0].triggers[0].effects[0].amount', Patches.set(RandomExpressions.dice(1, 10))))
     ),
   ],
 })

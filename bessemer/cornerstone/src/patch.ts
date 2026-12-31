@@ -3,11 +3,16 @@ import { ArrayExpressions, Expression, Expressions, NumericExpressions, Reducing
 import { ExpressionEvaluator } from '@bessemer/cornerstone/expression/expression-evaluator'
 import { UnknownRecord } from 'type-fest'
 import * as Objects from '@bessemer/cornerstone/object'
+import * as ObjectPaths from '@bessemer/cornerstone/object/object-path'
+import { ObjectPath } from '@bessemer/cornerstone/object/object-path'
+import { ParseObjectPath, TypePathGet } from '@bessemer/cornerstone/object/type-path-type'
+import * as Assertions from '@bessemer/cornerstone/assertion'
 
 export enum PatchType {
   Set = 'Patch.Set',
   Apply = 'Patch.Apply',
   Patch = 'Patch.Patch',
+  At = 'Patch.At',
 }
 
 export type SetPatch<T> = {
@@ -26,7 +31,13 @@ export type PatchPatch<T> = {
   patch: Patchable<T>
 }
 
-export type Patch<T> = SetPatch<T> | ApplyPatch<T> | PatchPatch<T>
+export type AtPatch = {
+  type: PatchType.At
+  path: ObjectPath
+  patch: Patch<unknown>
+}
+
+export type Patch<T> = SetPatch<T> | ApplyPatch<T> | PatchPatch<T> | AtPatch
 
 export type PatchValue<T> = {
   value: T
@@ -45,6 +56,10 @@ const PatchTypes = new Set<unknown>(Object.values(PatchType))
 
 export const isPatch = (value: unknown): value is Patch<unknown> => {
   return Objects.isObject(value) && PatchTypes.has(value.type)
+}
+
+export const isValue = <T>(patch: Patch<T>): patch is SetPatch<T> | ApplyPatch<T> => {
+  return patch.type === PatchType.Set || patch.type === PatchType.Apply
 }
 
 export const set = <T>(value: Expression<T>): Patch<T> => {
@@ -66,6 +81,18 @@ export const patch = <T extends object, N extends Patchable<T> = Patchable<T>>(p
   return {
     type: PatchType.Patch,
     patch,
+  }
+}
+
+/** Patches what is at a path inside the value, e.g. `actions[0].effects[0].amount`. A path that leads nowhere is an error. */
+export const at = <T, Path extends string>(
+  path: Path,
+  patch: NoInfer<Patch<Exclude<TypePathGet<ParseObjectPath<Path>, T>, undefined>>>
+): Patch<T> => {
+  return {
+    type: PatchType.At,
+    path: ObjectPaths.from(path),
+    patch: patch as Patch<unknown>,
   }
 }
 
@@ -92,13 +119,16 @@ export const resolveWithDetails = <T>(value: T, patches: Array<Patch<T>>, evalua
   const patchValues = patches.map((patch) => {
     switch (patch.type) {
       case PatchType.Set:
-        currentValue = evaluator.evaluate(patch.value)
+        currentValue = evaluator.partial(patch.value) as T
         break
       case PatchType.Apply:
-        currentValue = evaluator.evaluate(evaluator.dereference(patch.reducer, [currentValue, patch.value]))
+        currentValue = evaluator.partial(evaluator.dereference(patch.reducer, [currentValue, patch.value])) as T
         break
       case PatchType.Patch:
         currentValue = applyPatch(currentValue, patch.patch, evaluator)
+        break
+      case PatchType.At:
+        currentValue = applyAt(currentValue, patch, evaluator)
         break
       default:
         throw new Error(`Unrecognized PatchType for value: ${JSON.stringify(patch)}`)
@@ -122,6 +152,8 @@ export const isApplicable = <T>(value: T, patch: Patch<T>): boolean => {
       return !Objects.isNil(value)
     case PatchType.Patch:
       return !Objects.isNil(value) && isPatchableApplicable(value, patch.patch)
+    case PatchType.At:
+      return !Objects.isNil(value)
   }
 }
 
@@ -140,6 +172,16 @@ const isPatchableApplicable = (value: unknown, patchable: unknown): boolean => {
   })
 }
 
+const applyAt = <T>(value: T, { path, patch }: AtPatch, evaluator: ExpressionEvaluator): T => {
+  return ObjectPaths.applyAnyValue(path, value, resolve(getValueAt(value, path), [patch], evaluator)) as T
+}
+
+export const getValueAt = (value: unknown, path: ObjectPath): unknown => {
+  const current = ObjectPaths.getAnyValue(path, value)
+  Assertions.assert(current !== undefined, () => `Unable to patch, nothing is at ObjectPath: ${JSON.stringify(path)}`)
+  return current
+}
+
 const applyPatch = <T>(value: T, patch: Patchable<T>, evaluator: ExpressionEvaluator): T => {
   return Objects.deepMergeWith(value, patch, (value, patch) => {
     if (Objects.isNil(patch)) {
@@ -150,6 +192,6 @@ const applyPatch = <T>(value: T, patch: Patchable<T>, evaluator: ExpressionEvalu
       return ExpressionBuilders.isExpression(patch) ? patch : undefined
     }
 
-    return evaluator.evaluate(resolve(value, [patch as Patch<T>], evaluator))
+    return evaluator.partial(resolve(value, [patch as Patch<T>], evaluator))
   })
 }

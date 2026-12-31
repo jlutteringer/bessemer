@@ -4,7 +4,7 @@ import * as React from 'react'
 import { useContext } from 'react'
 import { Box, Divider, Stack, Typography } from '@mui/material'
 import { Bolt } from '@mui/icons-material'
-import { Arrays, Objects } from '@bessemer/cornerstone'
+import { Arrays, Objects, Patches } from '@bessemer/cornerstone'
 import { RulesetEntity, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
 import { Ability, AbilityAction, AbilityValue } from '@simulacrum/common/engine/ability'
 import { CreatureAction } from '@simulacrum/common/engine/creature'
@@ -52,7 +52,7 @@ const CharacteristicContent = ({ characteristic }: { characteristic: Characteris
   const base = Objects.isNil(characteristic.baseValue) ? [] : [{ label: null, value: <ExpressionFormat expression={characteristic.baseValue} /> }]
   const modifierLines = modifiers.flatMap(({ modifier }) => {
     const patch = modifier.patch
-    if (patch.type === PatchType.Patch) {
+    if (!Patches.isValue(patch)) {
       return []
     }
 

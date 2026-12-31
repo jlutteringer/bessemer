@@ -734,7 +734,7 @@ const addedTo = ({ patch }: Modifier<unknown>, field: string): Expression<number
 }
 
 const describeCharacteristicPatch = ({ patch, combinability }: Modifier<unknown>, name: string, scope: Scope): string => {
-  if (patch.type === PatchType.Patch) {
+  if (!Patches.isValue(patch)) {
     return `${name} is modified`
   }
 

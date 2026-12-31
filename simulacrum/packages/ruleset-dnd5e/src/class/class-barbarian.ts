@@ -381,8 +381,7 @@ const brutalStrikeOptions: Array<ActionChoiceOptionProps> = [
   },
 ]
 
-const improvedBrutalStrikeOptions: Array<ActionChoiceOptionProps> = [
-  ...brutalStrikeOptions,
+const improvedBrutalStrikeOptions = [
   {
     label: 'Staggering Blow',
     effects: [
@@ -467,19 +466,7 @@ export const ImprovedBrutalStrike = Traits.defineTrait('barbarian/improved-bruta
   effects: [
     CharacterEffects.modifyAbility(
       BrutalStrike,
-      Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              description:
-                "If you use **Reckless Attack**, you can forgo any Advantage on one Strength-based attack roll of your choice on your turn, which mustn't have Disadvantage. The extra damage on a hit has the same type as the weapon or Unarmed Strike.",
-              class: ActionClass.Free,
-              trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You gave up all Advantage on this roll.' },
-              effects: [Actions.on(ActionRole.Object, [Actions.damage(RandomExpressions.dice(1, 10)), Actions.choose(improvedBrutalStrikeOptions)])],
-            }),
-          ]),
-        })
-      )
+      Attributes.modifier(Patches.at('actions[0].effects[0].effects[1].options', Patches.concatenate(improvedBrutalStrikeOptions)))
     ),
   ],
 })
@@ -602,7 +589,7 @@ export const GreaterBrutalStrike = Traits.defineTrait('barbarian/greater-brutal-
                 Actions.on(ActionRole.Object, [
                   Actions.damage(RandomExpressions.dice(2, 10)),
                   Actions.descriptive('You can use up to two different effects from those below.'),
-                  Actions.choose(improvedBrutalStrikeOptions),
+                  Actions.choose([...brutalStrikeOptions, ...improvedBrutalStrikeOptions]),
                 ]),
               ],
             }),

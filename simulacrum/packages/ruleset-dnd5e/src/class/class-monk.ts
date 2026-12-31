@@ -575,30 +575,17 @@ export const HeightenedFocus = Traits.defineTrait('monk/heightened-focus', {
     CharacterEffects.modifyAbility(
       PatientDefense,
       Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              name: 'Disengage',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.BonusActions],
-              effects: [Actions.descriptive('You take the Disengage action.')],
-            }),
-            Actions.action({
-              name: 'Disengage and Dodge',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.BonusActions, FocusPoints],
-              effects: [
-                Actions.descriptive('You take both the Disengage and the Dodge actions.'),
-                Actions.on(ActionRole.Self, [
-                  Actions.gainResource(
-                    TemporaryHitPointResourcePool,
-                    Expressions.descriptive('2 Martial Arts dice', NumericExpressions.sum([MartialArtsDie, MartialArtsDie])) as Expression<number>
-                  ),
-                ]),
-              ],
-            }),
-          ]),
-        })
+        Patches.at(
+          'actions[1].effects',
+          Patches.concatenate([
+            Actions.on(ActionRole.Self, [
+              Actions.gainResource(
+                TemporaryHitPointResourcePool,
+                Expressions.descriptive('2 Martial Arts dice', NumericExpressions.sum([MartialArtsDie, MartialArtsDie]))
+              ),
+            ]),
+          ])
+        )
       )
     ),
     CharacterEffects.modifyAbility(

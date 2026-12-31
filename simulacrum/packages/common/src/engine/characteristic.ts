@@ -1,7 +1,6 @@
 export * from '@simulacrum/ruleset/characteristic'
 import { Characteristic, CharacteristicGroup, CharacteristicReference } from '@simulacrum/ruleset/characteristic'
 import { Expressions } from '@bessemer/cornerstone/expression'
-import { PatchType } from '@bessemer/cornerstone/patch'
 import { UnknownRecord } from 'type-fest'
 import * as Rulesets from '@simulacrum/common/engine/ruleset'
 import { Ruleset } from '@simulacrum/common/engine/ruleset'
@@ -12,7 +11,7 @@ import { CharacterEffect, ModifyCharacteristicEffect } from '@simulacrum/common/
 import { CharacterInitialValues } from '@simulacrum/common/engine/character/character'
 import { CreatureSheet } from '@simulacrum/common/engine/creature'
 import { ExpressionEvaluator } from '@bessemer/cornerstone/expression/expression-evaluator'
-import { Assertions, Maths, ObjectPaths, Objects } from '@bessemer/cornerstone'
+import { Assertions, Maths, ObjectPaths, Objects, Patches } from '@bessemer/cornerstone'
 
 export const getCharacteristics = (ruleset: Ruleset): Array<Characteristic> => {
   return Rulesets.getEntities(ruleset, RulesetEntities.RulesetEntityType.Characteristic)
@@ -49,9 +48,7 @@ const getCharacteristicChanges = (effects: Array<CharacterEffect>): Array<Modify
 }
 
 const hasVariables = ({ condition, patch }: Modifier<unknown>): boolean => {
-  return (
-    patch.type === PatchType.Patch || Expressions.hasVariables(patch.value) || (Objects.isPresent(condition) && Expressions.hasVariables(condition))
-  )
+  return !Patches.isValue(patch) || Expressions.hasVariables(patch.value) || (Objects.isPresent(condition) && Expressions.hasVariables(condition))
 }
 
 export const getCharacteristicGroups = (ruleset: Ruleset): Array<CharacteristicGroup> => {

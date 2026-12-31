@@ -89,15 +89,16 @@ export const evaluateAttribute = <T>(
   const { activeModifiers, inactiveModifiers } = evaluateModifiers(modifiers, evaluator.evaluate)
   const applicableModifiers = activeModifiers.filter((it) => Patches.isApplicable(initialValue, it.patch))
 
+  const resolver = evaluators.resolver ?? evaluator
   const candidates = Combinables.combinations(applicableModifiers).map((combination) => {
     const orderedModifiers = Arrays.sortBy(combination, (it) => getPatchPhase(it.patch))
     const { value, patchValues } = Patches.resolveWithDetails(
       initialValue,
       orderedModifiers.map((it) => it.patch),
-      evaluators.resolver ?? evaluator
+      resolver
     )
 
-    return { value, modifiers: orderedModifiers.map((it, index) => buildModifierValue(patchValues[index]!.value, it)) }
+    return { value: resolver.evaluate(value), modifiers: orderedModifiers.map((it, index) => buildModifierValue(patchValues[index]!.value, it)) }
   })
 
   if (Arrays.isEmpty(candidates)) {

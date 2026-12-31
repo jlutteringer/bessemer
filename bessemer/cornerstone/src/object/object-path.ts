@@ -12,7 +12,6 @@ import { TypePath } from '@bessemer/cornerstone/object/type-path'
 import * as TypePaths from '@bessemer/cornerstone/object/type-path'
 import * as Arrays from '@bessemer/cornerstone/collection/array'
 import * as Assertions from '@bessemer/cornerstone/assertion'
-import { produce } from 'immer'
 import * as Objects from '@bessemer/cornerstone/object'
 
 // JOHN this probably should be brought into the structured transform regime
@@ -57,26 +56,30 @@ export const applyValue = <T extends ObjectPathType, N>(path: ObjectPath<T>, obj
 }
 
 export const applyAnyValue = (path: ObjectPath, object: unknown, valueToApply: unknown): unknown => {
-  if (Arrays.isEmpty(path)) {
-    return valueToApply
-  }
+  const applyAt = (current: unknown, depth: number): unknown => {
+    if (depth === path.length) {
+      return valueToApply
+    }
 
-  return produce(object, (draft) => {
-    const rest = path.slice(0, -1)
-    const last = path[path.length - 1]!
-    const parent = getValue(of(rest), draft) as any
+    const selector = path[depth]!
+    if (Array.isArray(current)) {
+      const index = Array.isArray(selector) ? Arrays.only(selector) : Number(selector)
+      Assertions.assert(Number.isInteger(index), () => `Can't apply non-numeric selector: ${selector} to array at ObjectPath: ${path}`)
+      const copy = [...current]
+      copy[index] = applyAt(current[index], depth + 1)
+      return copy
+    }
 
     Assertions.assert(
-      Objects.isObject(parent) || Array.isArray(parent),
+      Objects.isObject(current) && !Array.isArray(selector),
       () => `Unable to apply value: ${valueToApply} at ObjectPath: ${path} against object: ${object}`
     )
-    if (Array.isArray(last)) {
-      const index = Arrays.only(last)
-      parent[index] = valueToApply
-    } else {
-      parent[last] = valueToApply
-    }
-  })
+    const parent = current as Record<string, unknown>
+    const key = selector as string
+    return { ...parent, [key]: applyAt(parent[key], depth + 1) }
+  }
+
+  return applyAt(object, 0)
 }
 
 export const matches = <MatchingPath extends TypePathType>(

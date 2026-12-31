@@ -14,7 +14,8 @@ import { Ruleset } from '@simulacrum/ruleset/ruleset'
 import { Source } from '@simulacrum/ruleset/source'
 import * as Descriptions from '@simulacrum/ruleset/describe'
 import { ValueOf } from 'type-fest'
-import { Tiptap } from '@bessemer/cornerstone'
+import { Patches, Tiptap } from '@bessemer/cornerstone'
+import { PatchType } from '@bessemer/cornerstone/patch'
 
 export const CharacterEffectTypeEnum = {
   Descriptive: 'Descriptive',
@@ -246,6 +247,11 @@ export const gainResourcePool = (resourcePool: ResourcePoolDefinition): GainReso
 }
 
 export const modifyAbility = (ability: Ability, modifier: Modifier<AbilityPatchProps>): ModifyAbilitiesEffect => {
+  if (modifier.patch.type === PatchType.At) {
+    // A path that leads nowhere fails here, rather than once a character has the modifier
+    Patches.getValueAt(ability, modifier.patch.path)
+  }
+
   return modifyAbilities({ specificOptions: [ability] }, modifier)
 }
 
