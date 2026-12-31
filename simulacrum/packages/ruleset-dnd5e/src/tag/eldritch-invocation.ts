@@ -26,6 +26,11 @@ export const SelectEldritchInvocation = CharacterOptions.selectTraitOption('eldr
   filter: { tags: [EldritchInvocation] },
 })
 
+export const ReplaceEldritchInvocation = CharacterOptions.replaceOption('eldritch-invocation/replace', {
+  name: 'Replace an Eldritch Invocation',
+  option: SelectEldritchInvocation,
+})
+
 export const PactMagicSlotCount = NumericExpressions.sum([
   NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([WarlockLevel.variable, 0])])]),
   NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([WarlockLevel.variable, -1])])]),

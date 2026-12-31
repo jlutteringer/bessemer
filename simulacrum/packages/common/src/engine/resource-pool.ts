@@ -10,7 +10,7 @@ import { Modifier, ModifierValue } from '@simulacrum/common/engine/attribute'
 import * as Rulesets from '@simulacrum/common/engine/ruleset'
 import { Ruleset } from '@simulacrum/common/engine/ruleset'
 
-export interface ResourcePoolValue extends ResourcePoolDefinition, Valued<number> {
+export interface ResourcePoolValue extends ResourcePoolDefinition, Valued<NumberOrInfinity> {
   activeModifiers: Array<ModifierValue<ResourcePool>>
   inactiveModifiers: Array<Modifier<ResourcePool>>
 }
@@ -48,7 +48,7 @@ export const evaluateResourcePool = (
     optimizer: evaluator.withDefinitions([LargestResourcePoolExpression]),
   })
 
-  return { ...resourcePool, ...value, value: Maths.toNumber(evaluator.evaluate(value.size)), activeModifiers, inactiveModifiers }
+  return { ...resourcePool, ...value, value: evaluator.evaluate(value.size), activeModifiers, inactiveModifiers }
 }
 
 export const buildInitialState = (

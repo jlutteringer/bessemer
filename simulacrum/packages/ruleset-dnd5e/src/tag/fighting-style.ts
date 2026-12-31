@@ -13,7 +13,7 @@ export const FightingStyle = Tags.defineTraitTag('fighting-style', { name: 'Figh
 export const FightingStyleFeature = Traits.defineTrait('fighting-style/feature', {
   name: 'Fighting Style',
   description:
-    'You have honed your martial prowess and can take Fighting Style feats. When you gain a level in the class that gave you this, you can replace the feat you chose with another.',
+    'You have honed your martial prowess and can take Fighting Style feats. Whenever you gain a Fighter level, you can replace the feat you chose as a Fighter with another.',
   universal: false,
   effects: [],
 })
@@ -23,6 +23,11 @@ const prerequisites = [Traits.traitPrerequisite(FightingStyleFeature)]
 export const SelectFightingStyle = CharacterOptions.selectTraitOption('fighting-style/select', {
   name: 'Fighting Style',
   filter: { tags: [FightingStyle] },
+})
+
+export const ReplaceFightingStyle = CharacterOptions.replaceOption('fighting-style/replace', {
+  name: 'Replace a Fighting Style',
+  option: SelectFightingStyle,
 })
 
 export const Archery = Traits.defineTrait('fighting-style/archery', {

@@ -1,20 +1,39 @@
 import { Trait, TraitReference } from '@simulacrum/common/engine/trait'
-import { ConditionalEffect, CharacterEffect, ModifyAbilitiesEffect } from '@simulacrum/common/engine/character-effect'
+import { CharacterEffect, ConditionalEffect, ModifyAbilitiesEffect } from '@simulacrum/common/engine/character-effect'
 import { Characteristic } from '@simulacrum/common/engine/characteristic'
-import { CharacterChoice, CharacterOptionType, CharacterSelection } from '@simulacrum/common/engine/character/character-option'
-import { CharacterOptions, CharacterProgression } from '@simulacrum/common/engine/engine'
+import {
+  CharacterChoice,
+  CharacterOptionType,
+  CharacterOptionValue,
+  CharacterOptionValueReference,
+  CharacterReplacement,
+  CharacterReplaceOption,
+  CharacterSelection,
+  CharacterSelectOption,
+  ReplacementCandidate,
+} from '@simulacrum/common/engine/character/character-option'
+import {
+  Abilities,
+  CharacterEffects,
+  Characteristics,
+  CharacterOptions,
+  CharacterProgression,
+  Loadout,
+  ProgressionTables,
+  Traits,
+} from '@simulacrum/common/engine/engine'
 import { CharacterProgress } from '@simulacrum/common/engine/character/character-progression'
 import { ProgressionTable } from '@simulacrum/ruleset/progression-table'
-import { AbilityReference, AbilityState } from '@simulacrum/common/engine/ability'
+import { Ability, AbilityReference, AbilityState } from '@simulacrum/common/engine/ability'
 import { LoadoutSlot } from '@simulacrum/common/engine/loadout'
 import { CreatureSheet } from '@simulacrum/common/engine/creature'
 import { ResourcePoolReference, ResourcePoolValue } from '@simulacrum/common/engine/resource-pool'
 import { ExpressionEvaluator } from '@bessemer/cornerstone/expression/expression-evaluator'
 import { ExpressionContext, Expressions, ExpressionVariable } from '@bessemer/cornerstone/expression'
-import { Abilities, Characteristics, CharacterEffects, ProgressionTables, Traits } from '@simulacrum/common/engine/engine'
-import { Arrays, Misc, Objects } from '@bessemer/cornerstone'
+import { Arrays, Assertions, Misc, Objects } from '@bessemer/cornerstone'
 import * as Rulesets from '@simulacrum/common/engine/ruleset'
 import { Ruleset } from '@simulacrum/common/engine/ruleset'
+import { Source, SourceType } from '@simulacrum/common/engine/source'
 import { UnknownRecord } from 'type-fest'
 import { CharacterValues, RulesetEntities } from '@simulacrum/ruleset'
 
@@ -32,12 +51,9 @@ export type CharacterRecord = {
   selectedAbilities: Array<AbilityReference>
 }
 
-/** A creature whose stats come from its progression. */
 export type CharacterSheet = CharacterRecord &
-  CreatureSheet & {
-    traits: ProgressionTable<TraitReference>
-    choices: ProgressionTable<CharacterChoice>
-    conditionalEffects: ProgressionTable<CharacterEffect>
+  CreatureSheet &
+  CharacterProgress & {
     abilities: Array<AbilityState>
     loadout: Array<LoadoutSlot>
     resources: Record<ResourcePoolReference, ResourcePoolValue>
@@ -46,15 +62,62 @@ export type CharacterSheet = CharacterRecord &
 export const selectOption = (character: CharacterRecord, selection: CharacterSelection, ruleset: Ruleset): CharacterSheet => {
   const characterDefinition = buildCharacterDefinition(character, ruleset)
 
-  const level = CharacterOptions.validateSelection(characterDefinition.choices, selection)
+  const choice = ProgressionTables.getEntries(characterDefinition.choices).find(
+    ([_, it]) => Objects.isNil(it.selection) && CharacterOptions.isAllowedSelection(it, selection)
+  )
+  const replacement = ProgressionTables.getEntries(characterDefinition.replacements).find(
+    ([level, it]) =>
+      Objects.isNil(it.selection) &&
+      it.option.id === selection.option &&
+      getReplacementValues(characterDefinition, level, it.option, ruleset).some((it) => isAllowedReplacement(it, selection))
+  )
+  const entry = choice ?? replacement
+  Assertions.assertPresent(entry)
+
+  const [level] = entry
   characterDefinition.selections[level]!.push(selection)
 
   return buildCharacterDefinition(characterDefinition, ruleset)
 }
 
+/** Looks up what a choice offers, with the character's modifiers applied to any abilities. */
+export const getOptionValues = (
+  character: CharacterSheet,
+  values: Array<CharacterOptionValueReference>,
+  ruleset: Ruleset
+): Array<CharacterOptionValue> => {
+  const evaluator = Expressions.createEvaluator(buildExpressionContext(character, ruleset))
+  const abilities = new Map<string, Ability>(Abilities.evaluateAbilities(character.effects, evaluator, ruleset).map(({ value }) => [value.id, value]))
+  return values.map((it) => abilities.get(it) ?? Traits.getTraitById(it as TraitReference, ruleset))
+}
+
+export type ReplacementValues = {
+  candidate: ReplacementCandidate
+  values: Array<CharacterOptionValue>
+}
+
+export const getReplacementValues = (
+  character: CharacterSheet,
+  level: number,
+  option: CharacterReplaceOption,
+  ruleset: Ruleset
+): Array<ReplacementValues> => {
+  const found: Array<ReplacementValues> = []
+  walkCharacterOptions({ ...character, level }, getReserved(character.level, character, ruleset), ruleset, (visited, visitedLevel, getValues) => {
+    if (visitedLevel === level && visited.option.id === option.id) {
+      found.push(...visited.candidates.map((candidate) => ({ candidate, values: getValues(candidate) })))
+    }
+  })
+  return found
+}
+
+const isAllowedReplacement = ({ candidate, values }: ReplacementValues, { selection, replaces, copy }: CharacterSelection): boolean => {
+  return candidate.value === replaces && candidate.copy === copy && values.some((it) => it.id === selection)
+}
+
 export const buildCharacterDefinition = (character: CharacterRecord, ruleset: Ruleset): CharacterSheet => {
-  const { traits, choices, conditionalEffects } = evaluateCharacterOptions(character, ruleset)
-  const characterState = buildCharacterState({ ...character, selections: getSelections(choices) }, { traits, choices, conditionalEffects }, ruleset)
+  const progress = evaluateCharacterOptions(character, ruleset)
+  const characterState = buildCharacterState({ ...character, selections: getSelections(progress) }, progress, ruleset)
   characterState.selectedAbilities = Arrays.fromNilable(characterState.loadout.map((it) => it.ability))
   return characterState
 }
@@ -65,12 +128,8 @@ type Reserved = {
   abilityModifications: ProgressionTable<ModifyAbilitiesEffect>
 }
 
-type WalkProgress = CharacterProgress & {
-  grantedTraits: ProgressionTable<TraitReference>
-}
-
-const evaluateCharacterOptions = (character: CharacterRecord, ruleset: Ruleset): WalkProgress => {
-  type Walk = Reserved & { progress: WalkProgress }
+const evaluateCharacterOptions = (character: CharacterRecord, ruleset: Ruleset): CharacterProgress => {
+  type Walk = Reserved & { progress: CharacterProgress }
 
   const { progress } = Misc.doUntilConsistent<Walk>((previous) => {
     const reserved = Objects.isNil(previous) ? guessReserved(character, ruleset) : getReserved(character.level, previous.progress, ruleset)
@@ -85,9 +144,9 @@ const evaluateCharacterOptions = (character: CharacterRecord, ruleset: Ruleset):
   return progress
 }
 
-const getReserved = (level: number, progress: WalkProgress, ruleset: Ruleset): Reserved => {
+const getReserved = (level: number, progress: CharacterProgress, ruleset: Ruleset): Reserved => {
   return {
-    reservedTraits: progress.grantedTraits,
+    reservedTraits: ProgressionTables.flatMap(progress.traits, (it) => (it.source.type === SourceType.Option ? [] : [it.trait])),
     abilityModifications: ProgressionTables.mapRows(CharacterProgression.buildEffectsTable(level, progress, ruleset), (it) =>
       CharacterEffects.filter(it, CharacterEffects.ModifyAbilities)
     ),
@@ -153,30 +212,42 @@ const guessGrantedTraits = (character: CharacterRecord, ruleset: Ruleset): Progr
   return table
 }
 
-const walkCharacterOptions = (character: CharacterRecord, { reservedTraits, abilityModifications }: Reserved, ruleset: Ruleset): WalkProgress => {
-  const choices = ProgressionTables.empty<CharacterChoice>(character.level)
-  const traits = ProgressionTables.empty<TraitReference>(character.level)
-  const grantedTraits = ProgressionTables.empty<TraitReference>(character.level)
-  const conditionalEffects = ProgressionTables.empty<CharacterEffect>(character.level)
+type VisitReplacement = (
+  replacement: CharacterReplacement,
+  level: number,
+  getValues: (candidate: ReplacementCandidate) => Array<CharacterOptionValue>
+) => void
 
-  const waitingTraits: Array<Trait> = []
-  const waitingConditionals: Array<ConditionalEffect> = []
+const walkCharacterOptions = (
+  character: CharacterRecord,
+  { reservedTraits, abilityModifications }: Reserved,
+  ruleset: Ruleset,
+  visitReplacement?: VisitReplacement
+): CharacterProgress => {
+  let progress: CharacterProgress = {
+    choices: ProgressionTables.empty(character.level),
+    replacements: ProgressionTables.empty(character.level),
+    traits: ProgressionTables.empty(character.level),
+    gainedEffects: ProgressionTables.empty(character.level),
+  }
 
-  const getEvaluatorSoFar = (level: number): ExpressionEvaluator => {
-    const progressSoFar: CharacterProgress = {
-      traits: ProgressionTables.map(traits, (it) => it),
-      choices: ProgressionTables.map(choices, (it) => it),
-      conditionalEffects: ProgressionTables.map(conditionalEffects, (it) => it),
-    }
-    const buildCharacterSoFar = () =>
-      buildCharacterState({ ...character, level, selections: getSelections(progressSoFar.choices) }, progressSoFar, ruleset)
-    const reservedSoFar = ProgressionTables.getValues(ProgressionTables.capAtLevel(reservedTraits, level))
+  // How many times each trait has been gained, including those lost since
+  const copies = new Map<TraitReference, number>()
+  let waitingTraits: Array<{ trait: Trait; source: Source }> = []
+  let waitingConditionals: Array<{ conditional: ConditionalEffect; source: Source }> = []
+
+  const getTraits = (progress: CharacterProgress, reserved: ProgressionTable<TraitReference>): Array<TraitReference> => {
+    const coming = ProgressionTables.getValues(reserved).filter((it) => !copies.has(it))
+    return [...ProgressionTables.getValues(progress.traits).map((it) => it.trait), ...coming]
+  }
+
+  const getEvaluator = (level: number, progress: CharacterProgress): ExpressionEvaluator => {
     return Expressions.createEvaluator(
       buildLazyExpressionContext(
         level,
-        [...ProgressionTables.getValues(progressSoFar.traits), ...reservedSoFar],
+        getTraits(progress, ProgressionTables.capAtLevel(reservedTraits, level)),
         (characteristic) => {
-          const effects = ProgressionTables.getValues(CharacterProgression.buildEffectsTable(level, progressSoFar, ruleset))
+          const effects = ProgressionTables.getValues(CharacterProgression.buildEffectsTable(level, progress, ruleset))
           return Characteristics.evaluateCharacteristic(
             characteristic,
             character.initialValues,
@@ -184,78 +255,152 @@ const walkCharacterOptions = (character: CharacterRecord, { reservedTraits, abil
             Expressions.createEvaluator({ variables: {} })
           ).value
         },
-        buildCharacterSoFar,
+        () => buildCharacterState({ ...character, level }, progress, ruleset),
         ruleset
       )
     )
   }
 
-  const visit = (effects: Array<CharacterEffect>, level: number, unmatchedSelections: Array<CharacterSelection>) => {
+  const getValues = (option: CharacterSelectOption, level: number, progress: CharacterProgress): Array<CharacterOptionValue> => {
+    const evaluator = getEvaluator(level, progress)
+    if (option.type === CharacterOptionType.SelectTrait) {
+      return CharacterOptions.getTraitValues(option, getTraits(progress, reservedTraits), evaluator.evaluate, ruleset)
+    }
+
+    const universalAbilities = Abilities.getAbilities(ruleset).filter((it) => it.universal && it.prerequisites.every(evaluator.evaluate))
+    const effectsSoFar = ProgressionTables.getValues(CharacterProgression.buildEffectsTable(level, progress, ruleset))
+    const modifiersSoFar = CharacterEffects.filter(effectsSoFar, CharacterEffects.ModifyAbilities).map((it) => it.modifier)
+    const comingModifications = ProgressionTables.getValues(ProgressionTables.capAtLevel(abilityModifications, level)).filter(
+      (it) => !modifiersSoFar.includes(it.modifier)
+    )
+    const abilities = Abilities.evaluateAbilities([...effectsSoFar, ...comingModifications], evaluator, ruleset).map((it) => it.value)
+    const held = [...CharacterEffects.getGainedAbilities(effectsSoFar, abilities).map((it) => it.ability), ...universalAbilities.map((it) => it.id)]
+    return CharacterOptions.getAbilityValues(option, held, abilities, evaluator.evaluate)
+  }
+
+  const getCandidates = (option: CharacterSelectOption): Array<ReplacementCandidate> => {
+    const traits = ProgressionTables.getValues(progress.traits)
+      .filter((it) => CharacterOptions.isPickedThrough(it.source, option))
+      .map((it) => ({ value: it.trait, copy: it.copy }))
+    const abilities = CharacterEffects.filter(ProgressionTables.getValues(progress.gainedEffects), CharacterEffects.GainAbility)
+      .filter((it) => CharacterOptions.isPickedThrough(it.source, option))
+      .map((it) => ({ value: it.ability, copy: 1 }))
+    return [...traits, ...abilities]
+  }
+
+  const getReplacements = (option: CharacterSelectOption, { value, copy }: ReplacementCandidate, level: number): Array<CharacterOptionValue> => {
+    if (option.type === CharacterOptionType.SelectAbility) {
+      return getValues(option, level, progress)
+    }
+
+    const without = CharacterProgression.loseTrait(progress, value as TraitReference, copy)
+    const { evaluate } = getEvaluator(level, progress)
+    const { evaluate: evaluateWithout } = getEvaluator(level, without)
+    const isNeeded = ProgressionTables.getValues(without.traits)
+      .flatMap((it) => Traits.getTraitById(it.trait, ruleset).prerequisites)
+      .some((it) => !evaluateWithout(it) && evaluate(it))
+    return isNeeded ? [] : getValues(option, level, without).filter((it) => it.id !== value || (it as Trait).repeatable)
+  }
+
+  const visit = (effects: Array<CharacterEffect>, source: Source, level: number, unmatchedSelections: Array<CharacterSelection>) => {
+    const takeSelection = (isAllowed: (selection: CharacterSelection) => boolean): CharacterSelection | null => {
+      const match = Arrays.findWithIndex(unmatchedSelections, isAllowed)
+      return Objects.isNil(match) ? null : unmatchedSelections.splice(match[1], 1)[0]!
+    }
+
     const options = CharacterEffects.filter(effects, CharacterEffects.GainCharacterOption).flatMap((it) => Arrays.repeat(it.option, it.count))
     options.forEach((option) => {
-      const evaluator = getEvaluatorSoFar(level)
-      const universalAbilities = Abilities.getAbilities(ruleset).filter((it) => it.universal && it.prerequisites.every(evaluator.evaluate))
-      const effectsSoFar = ProgressionTables.getValues(
-        CharacterProgression.buildEffectsTable(level, { traits, choices, conditionalEffects }, ruleset)
-      )
-      const modifiersSoFar = CharacterEffects.filter(effectsSoFar, CharacterEffects.ModifyAbilities).map((it) => it.modifier)
-      const comingModifications = ProgressionTables.getValues(ProgressionTables.capAtLevel(abilityModifications, level)).filter(
-        (it) => !modifiersSoFar.includes(it.modifier)
-      )
-      const abilities = Abilities.evaluateAbilities([...effectsSoFar, ...comingModifications], evaluator, ruleset).map((it) => it.value)
-      const held = {
-        traits: [...ProgressionTables.getValues(traits), ...ProgressionTables.getValues(reservedTraits)],
-        abilities: [
-          ...CharacterEffects.getGainedAbilities(effectsSoFar, abilities).map((it) => it.ability),
-          ...universalAbilities.map((it) => it.id),
-        ],
-        selectedAbilities: CharacterOptions.getSelectedAbilities(choices),
-      }
-      const choice = CharacterOptions.evaluateChoice(option, held, abilities, evaluator.evaluate, ruleset)
+      if (option.type === CharacterOptionType.Replace) {
+        const replacement: CharacterReplacement = { option, source, selection: null, candidates: getCandidates(option.option) }
+        const getReplacementsOf = (candidate: ReplacementCandidate) => getReplacements(option.option, candidate, level)
+        visitReplacement?.(replacement, level, getReplacementsOf)
 
-      const match = Arrays.findWithIndex(unmatchedSelections, (it) => CharacterOptions.isAllowedSelection(choice, it))
-      const selection = Objects.isNil(match) ? null : unmatchedSelections.splice(match[1], 1)[0]!
-      choices[level]!.push({ ...choice, selection })
+        const selection = takeSelection((it) => {
+          const candidate = replacement.candidates.find(({ value, copy }) => value === it.replaces && copy === it.copy)
+          return it.option === option.id && Objects.isPresent(candidate) && getReplacementsOf(candidate).some((value) => value.id === it.selection)
+        })
+        progress.replacements[level]!.push({ ...replacement, selection })
 
-      if (Objects.isPresent(selection) && option.type === CharacterOptionType.SelectTrait) {
-        gain(Traits.getTraitById(selection.selection as TraitReference, ruleset), level, unmatchedSelections)
+        if (Objects.isPresent(selection)) {
+          lose(option.option, selection)
+          gainSelected(option.option, selection, source, level, unmatchedSelections)
+        }
+      } else {
+        const choice: CharacterChoice = { option, source, selection: null, values: getValues(option, level, progress).map((it) => it.id) }
+        const selection = takeSelection((it) => CharacterOptions.isAllowedSelection(choice, it))
+        progress.choices[level]!.push({ ...choice, selection })
+
+        if (Objects.isPresent(selection)) {
+          gainSelected(option, selection, source, level, unmatchedSelections)
+        }
       }
     })
 
     CharacterEffects.filter(effects, CharacterEffects.GainTrait).forEach(({ trait }) => {
-      waitingTraits.push(Traits.getTraitById(trait, ruleset))
+      waitingTraits.push({ trait: Traits.getTraitById(trait, ruleset), source })
       applyWaiting(level, unmatchedSelections)
     })
 
     CharacterEffects.getConditionals(effects).forEach((conditional) => {
-      waitingConditionals.push(conditional)
+      waitingConditionals.push({ conditional, source })
       applyWaiting(level, unmatchedSelections)
     })
   }
 
-  const gain = (trait: Trait, level: number, unmatchedSelections: Array<CharacterSelection>) => {
-    traits[level]!.push(trait.id)
-    visit(trait.effects, level, unmatchedSelections)
+  const gainSelected = (
+    option: CharacterSelectOption,
+    { selection }: CharacterSelection,
+    optionSource: Source,
+    level: number,
+    unmatchedSelections: Array<CharacterSelection>
+  ) => {
+    const source: Source = { type: SourceType.Option, option: option.id, source: optionSource }
+    if (option.type === CharacterOptionType.SelectTrait) {
+      gain(Traits.getTraitById(selection as TraitReference, ruleset), source, level, unmatchedSelections)
+    } else {
+      const loadout = Objects.isNil(option.loadout) ? option.loadout : Loadout.getLoadoutTypeById(option.loadout, ruleset)
+      const effect = CharacterEffects.gainAbility(Abilities.getAbilityById(selection as AbilityReference, ruleset), loadout)
+      progress.gainedEffects[level]!.push({ ...effect, source })
+    }
+  }
+
+  const lose = (option: CharacterSelectOption, { replaces, copy }: CharacterSelection) => {
+    if (option.type === CharacterOptionType.SelectAbility) {
+      progress = CharacterProgression.loseAbility(progress, option, replaces as AbilityReference)
+      return
+    }
+
+    progress = CharacterProgression.loseTrait(progress, replaces as TraitReference, copy!)
+    const traits = ProgressionTables.getValues(progress.traits)
+    waitingTraits = waitingTraits.filter((it) => CharacterProgression.hasSource(it.source, traits))
+    waitingConditionals = waitingConditionals.filter((it) => CharacterProgression.hasSource(it.source, traits))
+  }
+
+  const gain = (trait: Trait, source: Source, level: number, unmatchedSelections: Array<CharacterSelection>) => {
+    const copy = (copies.get(trait.id) ?? 0) + 1
+    copies.set(trait.id, copy)
+    progress.traits[level]!.push({ trait: trait.id, copy, source })
+
+    visit(trait.effects, { type: SourceType.Trait, trait: trait.id, copy }, level, unmatchedSelections)
     applyWaiting(level, unmatchedSelections)
   }
 
   const applyWaiting = (level: number, unmatchedSelections: Array<CharacterSelection>) => {
-    const { evaluate } = getEvaluatorSoFar(level)
-    const traitMatch = Arrays.findWithIndex(waitingTraits, (it) => it.prerequisites.every(evaluate))
+    const { evaluate } = getEvaluator(level, progress)
+    const traitMatch = Arrays.findWithIndex(waitingTraits, (it) => it.trait.prerequisites.every(evaluate))
     if (Objects.isPresent(traitMatch)) {
-      const [trait, index] = traitMatch
+      const [{ trait, source }, index] = traitMatch
       waitingTraits.splice(index, 1)
-      grantedTraits[level]!.push(trait.id)
-      gain(trait, level, unmatchedSelections)
+      gain(trait, source, level, unmatchedSelections)
       return
     }
 
-    const conditionalMatch = Arrays.findWithIndex(waitingConditionals, (it) => evaluate(it.condition))
+    const conditionalMatch = Arrays.findWithIndex(waitingConditionals, (it) => evaluate(it.conditional.condition))
     if (Objects.isPresent(conditionalMatch)) {
-      const [conditional, index] = conditionalMatch
+      const [{ conditional, source }, index] = conditionalMatch
       waitingConditionals.splice(index, 1)
-      conditionalEffects[level]!.push(...conditional.effects)
-      visit(conditional.effects, level, unmatchedSelections)
+      progress.gainedEffects[level]!.push(...CharacterEffects.sourceEffects(conditional.effects, source))
+      visit(conditional.effects, source, level, unmatchedSelections)
       applyWaiting(level, unmatchedSelections)
     }
   }
@@ -263,10 +408,10 @@ const walkCharacterOptions = (character: CharacterRecord, { reservedTraits, abil
   Arrays.range([1, character.level]).forEach((level) => {
     const unmatchedSelections = [...(character.selections[level] ?? [])]
     applyWaiting(level, unmatchedSelections)
-    visit(ruleset.progressionTable[level] ?? [], level, unmatchedSelections)
+    visit(ruleset.progressionTable[level] ?? [], { type: SourceType.Ruleset }, level, unmatchedSelections)
   })
 
-  return { choices, traits, grantedTraits, conditionalEffects }
+  return progress
 }
 
 const buildLazyExpressionContext = (
@@ -299,8 +444,10 @@ const buildLazyExpressionContext = (
   return { variables }
 }
 
-const getSelections = (choices: ProgressionTable<CharacterChoice>): ProgressionTable<CharacterSelection> => {
-  return ProgressionTables.flatMap(choices, (it) => Arrays.fromNilable([it.selection]))
+const getSelections = ({ choices, replacements }: CharacterProgress): ProgressionTable<CharacterSelection> => {
+  return ProgressionTables.flatMap(ProgressionTables.merge<CharacterChoice | CharacterReplacement>(choices, replacements), (it) =>
+    Arrays.fromNilable([it.selection])
+  )
 }
 
 export const normalizeCharacter = <T extends CharacterRecord>(character: T, ruleset: Ruleset): T => {

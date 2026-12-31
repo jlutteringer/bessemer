@@ -5,7 +5,8 @@ import { Ability } from '@simulacrum/common/engine/ability'
 import { CreatureAction } from '@simulacrum/common/engine/creature'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { ActionType } from '@simulacrum/ruleset/action'
-import { CharacterEffect, CharacterEffectSource, CharacterEffectSourceType } from '@simulacrum/common/engine/character-effect'
+import { CharacterEffect } from '@simulacrum/common/engine/character-effect'
+import { Source, SourceType } from '@simulacrum/common/engine/source'
 import { CooldownRate } from '@simulacrum/common/engine/resource-pool'
 import { RulesetEntity, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
@@ -128,14 +129,17 @@ export const hasDescribedActions = (ability: Ability): boolean => {
   )
 }
 
-export const getEffectSourceEntity = (source: CharacterEffectSource | undefined, ruleset: Ruleset): RulesetEntity | null => {
-  if (Objects.isNil(source) || source.type === CharacterEffectSourceType.Ruleset) {
-    return null
+export const getSourceEntity = (source: Source | undefined, ruleset: Ruleset): RulesetEntity | null => {
+  switch (source?.type) {
+    case SourceType.Trait:
+      return Rulesets.getEntityById(source.trait, ruleset)
+    case SourceType.Ability:
+      return Rulesets.getEntityById(source.ability, ruleset)
+    case SourceType.Option:
+      return getSourceEntity(source.source, ruleset)
+    default:
+      return null
   }
-
-  return source.type === CharacterEffectSourceType.Trait
-    ? Rulesets.getEntityById(source.trait, ruleset)
-    : Rulesets.getEntityById(source.ability, ruleset)
 }
 
 export const getEntityTexts = (entity: RulesetEntity, ruleset: Ruleset): Array<RichText> => {

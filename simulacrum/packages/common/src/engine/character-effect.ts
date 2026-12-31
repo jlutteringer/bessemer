@@ -2,7 +2,6 @@ export * from '@simulacrum/ruleset/character-effect'
 import * as CharacterEffects from '@simulacrum/ruleset/character-effect'
 import {
   CharacterEffect,
-  CharacterEffectSource,
   CharacterEffectType,
   ConditionalEffect,
   GainAbilitiesEffect,
@@ -16,6 +15,7 @@ import * as ProgressionTables from '@simulacrum/common/engine/progression-table'
 import * as Abilities from '@simulacrum/common/engine/ability'
 import { Ability, AbilityReference } from '@simulacrum/common/engine/ability'
 import { LoadoutTypeReference } from '@simulacrum/common/engine/loadout'
+import { Source } from '@simulacrum/common/engine/source'
 
 export const filter = <T extends CharacterEffect>(effects: Array<CharacterEffect>, type: CharacterEffectType<T>): Array<T> => {
   const matchingEffects = effects.filter((it) => it.type === type.type)
@@ -46,18 +46,19 @@ export const flatten = (effects: Array<CharacterEffect>): Array<CharacterEffect>
 export type GainedAbility = {
   ability: AbilityReference
   loadout: LoadoutTypeReference | null
+  source: Source | null
 }
 
 export const getGainedAbilities = (effects: Array<CharacterEffect>, abilities: Array<Ability>): Array<GainedAbility> => {
   return effects.flatMap((effect) => {
     switch (effect.type) {
       case CharacterEffects.CharacterEffectTypeEnum.GainAbility: {
-        const { ability, loadout } = effect as GainAbilityEffect
-        return [{ ability, loadout }]
+        const { ability, loadout, source = null } = effect as GainAbilityEffect
+        return [{ ability, loadout, source }]
       }
       case CharacterEffects.CharacterEffectTypeEnum.GainAbilities: {
-        const { filter, loadout } = effect as GainAbilitiesEffect
-        return Abilities.applyFilter(abilities, filter).map((it) => ({ ability: it.id, loadout }))
+        const { filter, loadout, source = null } = effect as GainAbilitiesEffect
+        return Abilities.applyFilter(abilities, filter).map((it) => ({ ability: it.id, loadout, source }))
       }
       default:
         return []
@@ -65,13 +66,13 @@ export const getGainedAbilities = (effects: Array<CharacterEffect>, abilities: A
   })
 }
 
-export const sourceEffects = (effects: Array<CharacterEffect>, source: CharacterEffectSource): Array<CharacterEffect> => {
+export const sourceEffects = (effects: Array<CharacterEffect>, source: Source): Array<CharacterEffect> => {
   return effects.map((it) => {
     return { ...it, source }
   })
 }
 
-export const sourceModifier = <T>(effect: { modifier: Modifier<T>; source?: CharacterEffectSource }): Modifier<T> => {
+export const sourceModifier = <T>(effect: { modifier: Modifier<T>; source?: Source }): Modifier<T> => {
   return Objects.isPresent(effect.source) ? { ...effect.modifier, source: effect.source } : effect.modifier
 }
 

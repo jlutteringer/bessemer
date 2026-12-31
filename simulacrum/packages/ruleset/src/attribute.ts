@@ -7,7 +7,7 @@ import {
   ReducingExpression,
 } from '@bessemer/cornerstone/expression'
 import { Patch } from '@bessemer/cornerstone/patch'
-import { CharacterEffectSource } from '@simulacrum/ruleset/character-effect'
+import { Source } from '@simulacrum/ruleset/source'
 import { Combinability } from '@bessemer/cornerstone/combinable'
 import { Arrays, Combinables, Equalitors, Objects, Patches, Sets } from '@bessemer/cornerstone'
 
@@ -28,7 +28,7 @@ export interface Modifier<T> {
   patch: Patch<T>
   combinability: Combinability
   condition?: Expression<boolean>
-  source?: CharacterEffectSource
+  source?: Source
 }
 
 export const attribute = <T>(baseValue: Expression<T>, optimizer: ReducingExpression<T, T> | null = null): Attribute<T> => {

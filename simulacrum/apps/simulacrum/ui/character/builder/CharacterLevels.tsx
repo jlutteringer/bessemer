@@ -4,21 +4,28 @@ import * as React from 'react'
 import { useState } from 'react'
 import { Accordion, AccordionDetails, AccordionSummary, Box, Button, Chip, Divider, Stack, Typography } from '@mui/material'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
-import { Arrays, Maps } from '@bessemer/cornerstone'
+import { Arrays, Maps, Objects } from '@bessemer/cornerstone'
 import { CharacterSheet } from '@simulacrum/common/engine/character/character'
-import { CharacterOptionType, CharacterOptionValue } from '@simulacrum/common/engine/character/character-option'
+import { CharacterOption, CharacterOptionValue } from '@simulacrum/common/engine/character/character-option'
 import { RulesetEntityInfo } from '@simulacrum/ui/components/RulesetEntityInfo'
 import { RulesetEntityPopover } from '@simulacrum/ui/components/RulesetEntityPopover'
 import { RuleLinkTrigger } from '@simulacrum/ui/components/SimulacrumRichText'
 import { useRuleset } from '@simulacrum/ui/ruleset/use-ruleset'
-import { ChoiceGroup, countRemaining, getGrants, isTrait } from '@simulacrum/ui/character/builder/character-builder-model'
+import { ChoiceGroup, countRemaining, getGrants, isTrait, ReplacementGroup } from '@simulacrum/ui/character/builder/character-builder-model'
 
 type ChoiceHandlers = {
   onChoose: (group: ChoiceGroup) => void
   onChange: (group: ChoiceGroup, values: Array<CharacterOptionValue>) => void
+  onReplace: (group: ReplacementGroup) => void
+  onUndoReplace: (group: ReplacementGroup) => void
 }
 
-export const CharacterLevels = ({ character, groups, ...handlers }: { character: CharacterSheet; groups: Array<ChoiceGroup> } & ChoiceHandlers) => {
+export const CharacterLevels = ({
+  character,
+  groups,
+  replacements,
+  ...handlers
+}: { character: CharacterSheet; groups: Array<ChoiceGroup>; replacements: Array<ReplacementGroup> } & ChoiceHandlers) => {
   const [expanded, setExpanded] = useState<Array<number>>(() => [groups.find((it) => it.remaining > 0)?.level ?? 1])
 
   return (
@@ -29,6 +36,7 @@ export const CharacterLevels = ({ character, groups, ...handlers }: { character:
           level={level}
           character={character}
           groups={groups.filter((it) => it.level === level)}
+          replacements={replacements.filter((it) => it.level === level)}
           expanded={expanded.includes(level)}
           onToggle={(open) => setExpanded((current) => (open ? [...current, level] : current.filter((it) => it !== level)))}
           {...handlers}
@@ -42,22 +50,24 @@ const LevelAccordion = ({
   level,
   character,
   groups,
+  replacements,
   expanded,
   onToggle,
-  ...handlers
+  onChoose,
+  onChange,
+  onReplace,
+  onUndoReplace,
 }: {
   level: number
   character: CharacterSheet
   groups: Array<ChoiceGroup>
+  replacements: Array<ReplacementGroup>
   expanded: boolean
   onToggle: (expanded: boolean) => void
 } & ChoiceHandlers) => {
   const remaining = countRemaining(groups)
   const selected = [
-    ...Maps.groupBy(
-      groups.flatMap((it) => it.selected),
-      (it) => it.id
-    ).values(),
+    ...Maps.groupBy([...groups.flatMap((it) => it.selected), ...Arrays.fromNilable(replacements.map((it) => it.selected))], (it) => it.id).values(),
   ]
   const summary = selected.map((it) => (it.length > 1 ? `${it[0]!.name} ×${it.length}` : it[0]!.name)).join(', ')
 
@@ -98,7 +108,7 @@ const LevelAccordion = ({
         </Box>
       </AccordionSummary>
       <AccordionDetails>
-        {Arrays.isEmpty(groups) ? (
+        {Arrays.isEmpty(groups) && Arrays.isEmpty(replacements) ? (
           <Typography variant="body2">No choices at this level.</Typography>
         ) : (
           <Stack
@@ -110,7 +120,17 @@ const LevelAccordion = ({
                 key={group.key}
                 group={group}
                 character={character}
-                {...handlers}
+                onChoose={onChoose}
+                onChange={onChange}
+              />
+            ))}
+            {replacements.map((group) => (
+              <ReplacementRow
+                key={group.key}
+                group={group}
+                character={character}
+                onReplace={onReplace}
+                onUndoReplace={onUndoReplace}
               />
             ))}
           </Stack>
@@ -120,14 +140,93 @@ const LevelAccordion = ({
   )
 }
 
-const ChoiceRow = ({ group, character, onChoose, onChange }: { group: ChoiceGroup; character: CharacterSheet } & ChoiceHandlers) => {
+const ChoiceRow = ({
+  group,
+  character,
+  onChoose,
+  onChange,
+}: { group: ChoiceGroup; character: CharacterSheet } & Pick<ChoiceHandlers, 'onChoose' | 'onChange'>) => {
+  const { option, level, choices, selected, remaining } = group
+  const action = remaining > 0 ? 'Choose' : 'Change'
+
+  return (
+    <OptionRow
+      option={option}
+      level={level}
+      character={character}
+      progress={choices.length > 1 ? `${selected.length}/${choices.length}` : null}
+      picks={selected.map((value, index) => ({
+        value,
+        label: value.name,
+        onDelete: () =>
+          onChange(
+            group,
+            selected.filter((_, it) => it !== index)
+          ),
+      }))}
+      button={
+        <Button
+          variant={remaining > 0 ? 'contained' : 'outlined'}
+          onClick={() => onChoose(group)}
+          aria-label={`${action} ${option.name}, level ${level}`}
+        >
+          {action}
+        </Button>
+      }
+    />
+  )
+}
+
+const ReplacementRow = ({
+  group,
+  character,
+  onReplace,
+  onUndoReplace,
+}: { group: ReplacementGroup; character: CharacterSheet } & Pick<ChoiceHandlers, 'onReplace' | 'onUndoReplace'>) => {
+  const { option, level, replaced, selected } = group
+
+  return (
+    <OptionRow
+      option={option}
+      level={level}
+      character={character}
+      picks={
+        Objects.isNil(selected) ? [] : [{ value: selected, label: `${replaced?.name} → ${selected.name}`, onDelete: () => onUndoReplace(group) }]
+      }
+      button={
+        <Button
+          variant="outlined"
+          onClick={() => onReplace(group)}
+          aria-label={`${option.name}, level ${level}`}
+        >
+          {Objects.isNil(selected) ? 'Replace' : 'Change'}
+        </Button>
+      }
+    />
+  )
+}
+
+const OptionRow = ({
+  option,
+  level,
+  character,
+  progress = null,
+  picks,
+  button,
+}: {
+  option: CharacterOption
+  level: number
+  character: CharacterSheet
+  progress?: string | null
+  picks: Array<{ value: CharacterOptionValue; label: string; onDelete: () => void }>
+  button: React.ReactNode
+}) => {
   const ruleset = useRuleset()
-  const { option, choices, selected, remaining } = group
-  const isMultiple = choices.length > 1
-  const isReplacement = option.type === CharacterOptionType.Replace
-  const action = isReplacement && Arrays.isEmpty(selected) ? 'Replace' : remaining > 0 ? 'Choose' : 'Change'
   const grants = Arrays.dedupeBy(
-    selected.filter(isTrait).flatMap((it) => getGrants(it, group.level, character.traits, ruleset)),
+    picks
+      .map((it) => it.value)
+      .filter(isTrait)
+      .flatMap((it) => getGrants(it, level, character.traits, ruleset)),
     (it) => it.entity.id
   )
 
@@ -140,26 +239,21 @@ const ChoiceRow = ({ group, character, onChoose, onChange }: { group: ChoiceGrou
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
           <Typography variant="subtitle1">
             {option.name}
-            {isMultiple && ` (${selected.length}/${choices.length})`}
+            {Objects.isPresent(progress) && ` (${progress})`}
           </Typography>
           <RulesetEntityInfo entity={option} />
         </Box>
-        {!Arrays.isEmpty(selected) && (
+        {!Arrays.isEmpty(picks) && (
           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
-            {selected.map((value, index) => (
+            {picks.map(({ value, label, onDelete }, index) => (
               <RulesetEntityPopover
                 key={index}
                 entity={value}
                 trigger={
                   <Chip
                     clickable
-                    label={isReplacement ? `${choices[index]!.replaced?.name} → ${value.name}` : value.name}
-                    onDelete={() =>
-                      onChange(
-                        group,
-                        selected.filter((_, it) => it !== index)
-                      )
-                    }
+                    label={label}
+                    onDelete={onDelete}
                   />
                 }
               />
@@ -172,26 +266,20 @@ const ChoiceRow = ({ group, character, onChoose, onChange }: { group: ChoiceGrou
             color="text.secondary"
           >
             {'Also gives '}
-            {grants.map(({ entity, level }, index) => (
-              <React.Fragment key={entity.id}>
+            {grants.map((grant, index) => (
+              <React.Fragment key={grant.entity.id}>
                 {index > 0 && ', '}
                 <RulesetEntityPopover
-                  entity={entity}
-                  trigger={<RuleLinkTrigger>{entity.name}</RuleLinkTrigger>}
+                  entity={grant.entity}
+                  trigger={<RuleLinkTrigger>{grant.entity.name}</RuleLinkTrigger>}
                 />
-                {level !== group.level && ` (from level ${level})`}
+                {grant.level !== level && ` (from level ${grant.level})`}
               </React.Fragment>
             ))}
           </Typography>
         )}
       </Stack>
-      <Button
-        variant={remaining > 0 ? 'contained' : 'outlined'}
-        onClick={() => onChoose(group)}
-        aria-label={isReplacement ? `${option.name}, level ${group.level}` : `${action} ${option.name}, level ${group.level}`}
-      >
-        {action}
-      </Button>
+      {button}
     </Box>
   )
 }

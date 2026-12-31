@@ -11,6 +11,7 @@ import { Expression } from '@bessemer/cornerstone/expression'
 import { ProgressionTable } from '@simulacrum/ruleset/progression-table'
 import { ActionEffect, ActionEffectFilter } from '@simulacrum/ruleset/action'
 import { Ruleset } from '@simulacrum/ruleset/ruleset'
+import { Source } from '@simulacrum/ruleset/source'
 import * as Descriptions from '@simulacrum/ruleset/describe'
 import { ValueOf } from 'type-fest'
 import { Tiptap } from '@bessemer/cornerstone'
@@ -35,20 +36,8 @@ export type CharacterEffectTypeEnum = ValueOf<typeof CharacterEffectTypeEnum>
 
 export interface CharacterEffect {
   type: CharacterEffectTypeEnum
-  source?: CharacterEffectSource
+  source?: Source
 }
-
-export const CharacterEffectSourceType = {
-  Ruleset: 'Ruleset',
-  Trait: 'Trait',
-  Ability: 'Ability',
-} as const
-export type CharacterEffectSourceType = ValueOf<typeof CharacterEffectSourceType>
-
-export type CharacterEffectSource =
-  | { type: typeof CharacterEffectSourceType.Ruleset }
-  | { type: typeof CharacterEffectSourceType.Trait; trait: TraitReference }
-  | { type: typeof CharacterEffectSourceType.Ability; ability: AbilityReference }
 
 export type CharacterEffectType<T extends CharacterEffect> = { type: CharacterEffectTypeEnum }
 

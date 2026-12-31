@@ -1,34 +1,58 @@
-import { Objects } from '@bessemer/cornerstone'
-import { CharacterEffect, CharacterEffectSourceType } from '@simulacrum/common/engine/character-effect'
+import { AbilityReference } from '@simulacrum/common/engine/ability'
+import { CharacterEffect, GainAbilityEffect } from '@simulacrum/common/engine/character-effect'
 import { ProgressionTable } from '@simulacrum/ruleset/progression-table'
-import { TraitReference } from '@simulacrum/common/engine/trait'
-import { CharacterChoice } from '@simulacrum/common/engine/character/character-option'
-import { Abilities, CharacterEffects, CharacterOptions, Loadout, ProgressionTables, Traits } from '@simulacrum/common/engine/engine'
+import { TraitReference, TraitState } from '@simulacrum/common/engine/trait'
+import { CharacterChoice, CharacterReplacement, SelectAbilityOption } from '@simulacrum/common/engine/character/character-option'
+import { CharacterEffects, CharacterOptions, ProgressionTables, Traits } from '@simulacrum/common/engine/engine'
 import { Ruleset } from '@simulacrum/common/engine/ruleset'
+import { Source, SourceType } from '@simulacrum/common/engine/source'
 
 export type CharacterProgress = {
-  traits: ProgressionTable<TraitReference>
+  traits: ProgressionTable<TraitState>
   choices: ProgressionTable<CharacterChoice>
-  conditionalEffects: ProgressionTable<CharacterEffect>
+  replacements: ProgressionTable<CharacterReplacement>
+  gainedEffects: ProgressionTable<CharacterEffect>
 }
 
 export const buildEffectsTable = (level: number, progress: CharacterProgress, ruleset: Ruleset): ProgressionTable<CharacterEffect> => {
-  const selectedAbilities = CharacterOptions.getSelectedAbilities(ProgressionTables.capAtLevel(progress.choices, level))
-
   return ProgressionTables.mapRows(ProgressionTables.fromRecord(ruleset.progressionTable, level), (effects, rowLevel) => {
-    const levelTraits = (progress.traits[rowLevel] ?? []).map((it) => Traits.getTraitById(it, ruleset))
-    const gainedAbilities = selectedAbilities
-      .filter((it) => it.level === rowLevel)
-      .map(({ option, ability }) => {
-        const loadout = Objects.isNil(option.loadout) ? option.loadout : Loadout.getLoadoutTypeById(option.loadout, ruleset)
-        return CharacterEffects.gainAbility(Abilities.getAbilityById(ability, ruleset), loadout)
-      })
-
     return [
-      ...CharacterEffects.sourceEffects(effects, { type: CharacterEffectSourceType.Ruleset }),
-      ...levelTraits.flatMap((trait) => CharacterEffects.sourceEffects(trait.effects, { type: CharacterEffectSourceType.Trait, trait: trait.id })),
-      ...gainedAbilities,
-      ...(progress.conditionalEffects[rowLevel] ?? []),
+      ...CharacterEffects.sourceEffects(effects, { type: SourceType.Ruleset }),
+      ...(progress.traits[rowLevel] ?? []).flatMap(({ trait, copy }) =>
+        CharacterEffects.sourceEffects(Traits.getTraitById(trait, ruleset).effects, { type: SourceType.Trait, trait, copy })
+      ),
+      ...(progress.gainedEffects[rowLevel] ?? []),
     ]
   })
+}
+
+export const hasSource = (source: Source, traits: Array<TraitState>): boolean => {
+  switch (source.type) {
+    case SourceType.Trait:
+      return traits.some((it) => it.trait === source.trait && it.copy === source.copy)
+    case SourceType.Option:
+      return hasSource(source.source, traits)
+    default:
+      return true
+  }
+}
+
+/** Takes away a trait and everything it gave. Choices stay, as a record of what was picked. */
+export const loseTrait = (progress: CharacterProgress, trait: TraitReference, copy: number): CharacterProgress => {
+  const kept = ProgressionTables.getValues(progress.traits).reduce<Array<TraitState>>((kept, it) => {
+    const isLost = (it.trait === trait && it.copy === copy) || !hasSource(it.source, kept)
+    return isLost ? kept : [...kept, it]
+  }, [])
+
+  return {
+    ...progress,
+    traits: ProgressionTables.mapRows(progress.traits, (row) => row.filter((it) => kept.includes(it))),
+    gainedEffects: ProgressionTables.mapRows(progress.gainedEffects, (row) => row.filter((it) => hasSource(it.source!, kept))),
+  }
+}
+
+export const loseAbility = (progress: CharacterProgress, option: SelectAbilityOption, ability: AbilityReference): CharacterProgress => {
+  const isLost = (effect: CharacterEffect) =>
+    CharacterOptions.isPickedThrough(effect.source, option) && (effect as GainAbilityEffect).ability === ability
+  return { ...progress, gainedEffects: ProgressionTables.mapRows(progress.gainedEffects, (row) => row.filter((it) => !isLost(it))) }
 }

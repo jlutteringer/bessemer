@@ -6,6 +6,13 @@ import * as Tags from '@simulacrum/common/engine/tag'
 import { Arrays, Objects } from '@bessemer/cornerstone'
 import * as Rulesets from '@simulacrum/common/engine/ruleset'
 import { RulesetEntities } from '@simulacrum/ruleset'
+import { Source } from '@simulacrum/common/engine/source'
+
+export type TraitState = {
+  trait: TraitReference
+  copy: number
+  source: Source
+}
 
 export const getTraits = (ruleset: Ruleset): Array<Trait> => {
   return Rulesets.getEntities(ruleset, RulesetEntities.RulesetEntityType.Trait)

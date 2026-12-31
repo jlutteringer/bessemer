@@ -12,6 +12,7 @@ import * as Rulesets from '@simulacrum/common/engine/ruleset'
 import { RulesetEntities } from '@simulacrum/ruleset'
 import { CharacterEffects } from '@simulacrum/common/engine/engine'
 import { CharacterEffect } from '@simulacrum/common/engine/character-effect'
+import { Source } from '@simulacrum/common/engine/source'
 
 /** An ability as a creature has it: its modifiers applied, and its actions with the creature's action modifiers applied. */
 export interface AbilityValue extends Ability {
@@ -22,6 +23,7 @@ export interface AbilityValue extends Ability {
 export type AbilityState = {
   ability: AbilityValue
   loadout: LoadoutTypeReference | null
+  sources: Array<Source>
 }
 
 export const getAbilities = (ruleset: Ruleset): Array<Ability> => {

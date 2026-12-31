@@ -1,5 +1,5 @@
 import * as Creatures from '@simulacrum/common/engine/creature'
-import { CharacterEffect, CharacterEffectSourceType } from '@simulacrum/common/engine/character-effect'
+import { CharacterEffect } from '@simulacrum/common/engine/character-effect'
 import { CharacterProgression } from '@simulacrum/common/engine/engine'
 import { CharacterProgress } from '@simulacrum/common/engine/character/character-progression'
 import { Ability, AbilityReference, AbilityState, AbilityValue } from '@simulacrum/common/engine/ability'
@@ -21,6 +21,7 @@ import {
 } from '@simulacrum/common/engine/engine'
 import { Arrays, Misc, Objects } from '@bessemer/cornerstone'
 import { Ruleset } from '@simulacrum/common/engine/ruleset'
+import { SourceType } from '@simulacrum/common/engine/source'
 import { UnknownRecord } from 'type-fest'
 import { CharacterValues } from '@simulacrum/ruleset'
 
@@ -33,7 +34,7 @@ const getProgressionEffects = (character: CharacterSheet, ruleset: Ruleset): Arr
 const getLoadoutEffects = (character: CharacterSheet, ruleset: Ruleset): Array<CharacterEffect> => {
   return Arrays.fromNilable(character.loadout.map((it) => it.ability)).flatMap((reference) =>
     CharacterEffects.sourceEffects(Abilities.getAbilityById(reference, ruleset).effects, {
-      type: CharacterEffectSourceType.Ability,
+      type: SourceType.Ability,
       ability: reference,
     })
   )
@@ -45,7 +46,7 @@ const getAllEffects = (character: CharacterSheet, ruleset: Ruleset): Array<Chara
 
 const evaluateLoadout = (character: CharacterSheet, ruleset: Ruleset): Array<LoadoutSlot> => {
   const slots: Array<LoadoutSlot> = CharacterEffects.filter(getAllEffects(character, ruleset), CharacterEffects.GainLoadoutSlot).flatMap((it) =>
-    Arrays.makeBy(it.count, () => ({ type: it.loadoutType, filter: it.filter, ability: null }))
+    Arrays.makeBy(it.count, () => ({ type: it.loadoutType, filter: it.filter, ability: null, source: it.source ?? { type: SourceType.Ruleset } }))
   )
 
   character.selectedAbilities.forEach((reference) => {
@@ -146,7 +147,8 @@ const evaluateCharacterAbilities = (character: CharacterSheet, evaluator: Expres
     .filter((it) => it.value.prerequisites.every(evaluator.evaluate))
 
   return abilities.map(({ value: ability, activeModifiers, inactiveModifiers }) => {
-    const loadouts = gainedAbilities.filter((it) => it.ability === ability.id).map((it) => it.loadout)
+    const gained = gainedAbilities.filter((it) => it.ability === ability.id)
+    const loadouts = gained.map((it) => it.loadout)
     const loadout = Arrays.isEmpty(loadouts) ? ability.loadout : loadouts.includes(null) ? null : loadouts[0]!
     const value: AbilityValue = {
       ...ability,
@@ -154,7 +156,8 @@ const evaluateCharacterAbilities = (character: CharacterSheet, evaluator: Expres
       activeModifiers,
       inactiveModifiers,
     }
-    return { ability: value, loadout }
+    const sources = [...Arrays.fromNilable(gained.map((it) => it.source)), ...(ability.universal ? [{ type: SourceType.Ruleset }] : [])]
+    return { ability: value, loadout, sources }
   })
 }
 
@@ -195,7 +198,10 @@ export const buildExpressionContext = (character: CharacterSheet, ruleset: Rules
   const variables: UnknownRecord = {
     ...Creatures.buildCreatureContext(character, ruleset).variables,
     ...Expressions.buildVariable(CharacterValues.Level, character.level),
-    ...Expressions.buildVariable(CharacterValues.Traits, ProgressionTables.getValues(character.traits)),
+    ...Expressions.buildVariable(
+      CharacterValues.Traits,
+      ProgressionTables.getValues(character.traits).map((it) => it.trait)
+    ),
     ...Expressions.buildVariable(CharacterValues.Abilities, getUsableAbilities(character)),
   }
 

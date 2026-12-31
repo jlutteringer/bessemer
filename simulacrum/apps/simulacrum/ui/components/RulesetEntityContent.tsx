@@ -22,7 +22,7 @@ import { CharacterSheetContext, useCharacterEvaluator } from '@simulacrum/ui/cha
 import {
   getAbilityUsesLabel,
   getActionLabel,
-  getEffectSourceEntity,
+  getSourceEntity,
   getPassiveEffects,
   hasDescribedActions,
 } from '@simulacrum/ui/components/ruleset-entity-model'
@@ -59,7 +59,7 @@ const CharacteristicContent = ({ characteristic }: { characteristic: Characteris
     const operator = patch.type === PatchType.Set ? '= ' : ModifierOperators[patch.reducer.expressionKey] ?? ''
     return [
       {
-        source: getEffectSourceEntity(modifier.source, ruleset),
+        source: getSourceEntity(modifier.source, ruleset),
         change: (
           <>
             {operator}

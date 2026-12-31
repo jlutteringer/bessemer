@@ -29,6 +29,7 @@ import {
   AllEldritchInvocationEntities,
   PactMagicSlotCount,
   PactMagicSlots,
+  ReplaceEldritchInvocation,
   SelectEldritchInvocation,
 } from '@simulacrum/ruleset-dnd5e/tag/eldritch-invocation'
 import { SelectEpicBoon, SelectFeat } from '@simulacrum/ruleset-dnd5e/tag/feat'
@@ -163,6 +164,7 @@ export const Level2 = Traits.defineTrait('warlock/level-2', {
     gainInvocation,
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceEldritchInvocation),
   ],
 })
 
@@ -202,6 +204,7 @@ export const Level3 = Traits.defineTrait('warlock/level-3', {
     CharacterEffects.gainCharacterOption(SelectWarlockSubclass),
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceEldritchInvocation),
   ],
 })
 
@@ -216,6 +219,7 @@ export const Level4 = Traits.defineTrait('warlock/level-4', {
     gainCantrip,
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceEldritchInvocation),
   ],
 })
 
@@ -230,6 +234,7 @@ export const Level5 = Traits.defineTrait('warlock/level-5', {
     gainInvocation,
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceEldritchInvocation),
   ],
 })
 
@@ -242,6 +247,7 @@ export const Level6 = Traits.defineTrait('warlock/level-6', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceEldritchInvocation),
   ],
 })
 
@@ -255,6 +261,7 @@ export const Level7 = Traits.defineTrait('warlock/level-7', {
     gainInvocation,
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceEldritchInvocation),
   ],
 })
 
@@ -268,6 +275,7 @@ export const Level8 = Traits.defineTrait('warlock/level-8', {
     CharacterEffects.gainCharacterOption(SelectFeat),
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceEldritchInvocation),
   ],
 })
 
@@ -282,6 +290,7 @@ export const Level9 = Traits.defineTrait('warlock/level-9', {
     CharacterEffects.gainAbility(Spells.ContactOtherPlane),
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceEldritchInvocation),
   ],
 })
 
@@ -310,6 +319,7 @@ export const Level10 = Traits.defineTrait('warlock/level-10', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     gainCantrip,
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceEldritchInvocation),
   ],
 })
 
@@ -347,6 +357,7 @@ export const Level11 = Traits.defineTrait('warlock/level-11', {
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(SelectMysticArcanum6),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceEldritchInvocation),
   ],
 })
 
@@ -376,6 +387,7 @@ export const Level12 = Traits.defineTrait('warlock/level-12', {
     gainInvocation,
     CharacterEffects.gainCharacterOption(SelectFeat),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceEldritchInvocation),
   ],
 })
 
@@ -389,6 +401,7 @@ export const Level13 = Traits.defineTrait('warlock/level-13', {
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(SelectMysticArcanum7),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceEldritchInvocation),
   ],
 })
 
@@ -416,6 +429,7 @@ export const Level14 = Traits.defineTrait('warlock/level-14', {
     CharacterEffects.modifyCharacteristic(WarlockLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceEldritchInvocation),
   ],
 })
 
@@ -430,6 +444,7 @@ export const Level15 = Traits.defineTrait('warlock/level-15', {
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(SelectMysticArcanum8),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceEldritchInvocation),
   ],
 })
 
@@ -458,6 +473,7 @@ export const Level16 = Traits.defineTrait('warlock/level-16', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainCharacterOption(SelectFeat),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceEldritchInvocation),
   ],
 })
 
@@ -471,6 +487,7 @@ export const Level17 = Traits.defineTrait('warlock/level-17', {
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(SelectMysticArcanum9),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceEldritchInvocation),
   ],
 })
 
@@ -499,6 +516,7 @@ export const Level18 = Traits.defineTrait('warlock/level-18', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     gainInvocation,
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceEldritchInvocation),
   ],
 })
 
@@ -512,6 +530,7 @@ export const Level19 = Traits.defineTrait('warlock/level-19', {
     CharacterEffects.gainCharacterOption(SelectEpicBoon),
     CharacterEffects.gainCharacterOption(SelectSpell),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceEldritchInvocation),
   ],
 })
 
@@ -549,6 +568,7 @@ export const Level20 = Traits.defineTrait('warlock/level-20', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(5))),
     CharacterEffects.gainTrait(EldritchMaster),
     CharacterEffects.gainCharacterOption(ReplaceSpell),
+    CharacterEffects.gainCharacterOption(ReplaceEldritchInvocation),
   ],
 })
 

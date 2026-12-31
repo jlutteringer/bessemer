@@ -5,11 +5,13 @@ import * as Abilities from '@simulacrum/common/engine/ability'
 import { AbilityFilter, AbilityReference, AbilityState } from '@simulacrum/common/engine/ability'
 import { Ruleset } from '@simulacrum/common/engine/ruleset'
 import * as Rulesets from '@simulacrum/common/engine/ruleset'
+import { Source } from '@simulacrum/common/engine/source'
 
 export type LoadoutSlot = {
   type: LoadoutTypeReference
   filter: AbilityFilter
   ability: AbilityReference | null
+  source: Source
 }
 
 /** The open slot `ability` would go in, preferring one that few abilities fit. */

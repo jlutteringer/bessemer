@@ -28,7 +28,7 @@ import { ThirdCasterSlots } from '@simulacrum/ruleset-dnd5e/spellcasting'
 import { Class, Wizard } from '@simulacrum/ruleset-dnd5e/tag'
 import { SelectArtisansTools } from '@simulacrum/ruleset-dnd5e/tag/artisans-tools'
 import { SelectEpicBoon, SelectFeat } from '@simulacrum/ruleset-dnd5e/tag/feat'
-import { FightingStyle, FightingStyleFeature, SelectFightingStyle } from '@simulacrum/ruleset-dnd5e/tag/fighting-style'
+import { FightingStyle, FightingStyleFeature, ReplaceFightingStyle, SelectFightingStyle } from '@simulacrum/ruleset-dnd5e/tag/fighting-style'
 import { SelectManeuver, SuperiorityDice } from '@simulacrum/ruleset-dnd5e/tag/maneuver'
 import * as SavingThrowProficiencies from '@simulacrum/ruleset-dnd5e/tag/saving-throw-proficiency'
 import * as SkillProficiencies from '@simulacrum/ruleset-dnd5e/tag/skill-proficiency'
@@ -173,6 +173,7 @@ export const Level2 = Traits.defineTrait('fighter/level-2', {
     CharacterEffects.modifyCharacteristic(FighterLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainTrait(TacticalMind),
+    CharacterEffects.gainCharacterOption(ReplaceFightingStyle),
   ],
 })
 
@@ -204,6 +205,7 @@ export const Level3 = Traits.defineTrait('fighter/level-3', {
     CharacterEffects.modifyCharacteristic(FighterLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainCharacterOption(SelectFighterSubclass),
+    CharacterEffects.gainCharacterOption(ReplaceFightingStyle),
   ],
 })
 
@@ -217,6 +219,7 @@ export const Level4 = Traits.defineTrait('fighter/level-4', {
     CharacterEffects.gainCharacterOption(SelectFeat),
     CharacterEffects.gainLoadoutSlot(WeaponMasteryLoadout, {}),
     CharacterEffects.modifyResourcePool(SecondWind.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
+    CharacterEffects.gainCharacterOption(ReplaceFightingStyle),
   ],
 })
 
@@ -246,6 +249,7 @@ export const Level5 = Traits.defineTrait('fighter/level-5', {
     CharacterEffects.modifyCharacteristic(FighterLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainTrait(TacticalShift),
+    CharacterEffects.gainCharacterOption(ReplaceFightingStyle),
   ],
 })
 
@@ -263,6 +267,7 @@ export const Level6 = Traits.defineTrait('fighter/level-6', {
     CharacterEffects.modifyCharacteristic(FighterLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainCharacterOption(SelectFeat),
+    CharacterEffects.gainCharacterOption(ReplaceFightingStyle),
   ],
 })
 
@@ -273,6 +278,7 @@ export const Level7 = Traits.defineTrait('fighter/level-7', {
   effects: [
     CharacterEffects.modifyCharacteristic(FighterLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
+    CharacterEffects.gainCharacterOption(ReplaceFightingStyle),
   ],
 })
 
@@ -284,6 +290,7 @@ export const Level8 = Traits.defineTrait('fighter/level-8', {
     CharacterEffects.modifyCharacteristic(FighterLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainCharacterOption(SelectFeat),
+    CharacterEffects.gainCharacterOption(ReplaceFightingStyle),
   ],
 })
 
@@ -294,6 +301,7 @@ export const Level9 = Traits.defineTrait('fighter/level-9', {
   effects: [
     CharacterEffects.modifyCharacteristic(FighterLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
+    CharacterEffects.gainCharacterOption(ReplaceFightingStyle),
   ],
 })
 
@@ -331,6 +339,7 @@ export const Level10 = Traits.defineTrait('fighter/level-10', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainLoadoutSlot(WeaponMasteryLoadout, {}),
     CharacterEffects.modifyResourcePool(SecondWind.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
+    CharacterEffects.gainCharacterOption(ReplaceFightingStyle),
   ],
 })
 
@@ -352,6 +361,7 @@ export const Level11 = Traits.defineTrait('fighter/level-11', {
         })
       )
     ),
+    CharacterEffects.gainCharacterOption(ReplaceFightingStyle),
   ],
 })
 
@@ -363,6 +373,7 @@ export const Level12 = Traits.defineTrait('fighter/level-12', {
     CharacterEffects.modifyCharacteristic(FighterLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainCharacterOption(SelectFeat),
+    CharacterEffects.gainCharacterOption(ReplaceFightingStyle),
   ],
 })
 
@@ -374,6 +385,7 @@ export const Level13 = Traits.defineTrait('fighter/level-13', {
     CharacterEffects.modifyCharacteristic(FighterLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.modifyResourcePool(Indomitable.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
+    CharacterEffects.gainCharacterOption(ReplaceFightingStyle),
   ],
 })
 
@@ -395,6 +407,7 @@ export const Level14 = Traits.defineTrait('fighter/level-14', {
     CharacterEffects.modifyCharacteristic(FighterLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainCharacterOption(SelectFeat),
+    CharacterEffects.gainCharacterOption(ReplaceFightingStyle),
   ],
 })
 
@@ -405,6 +418,7 @@ export const Level15 = Traits.defineTrait('fighter/level-15', {
   effects: [
     CharacterEffects.modifyCharacteristic(FighterLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
+    CharacterEffects.gainCharacterOption(ReplaceFightingStyle),
   ],
 })
 
@@ -417,6 +431,7 @@ export const Level16 = Traits.defineTrait('fighter/level-16', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainCharacterOption(SelectFeat),
     CharacterEffects.gainLoadoutSlot(WeaponMasteryLoadout, {}),
+    CharacterEffects.gainCharacterOption(ReplaceFightingStyle),
   ],
 })
 
@@ -429,6 +444,7 @@ export const Level17 = Traits.defineTrait('fighter/level-17', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.modifyResourcePool(ActionSurge.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
     CharacterEffects.modifyResourcePool(Indomitable.resource, Attributes.modifier(Patches.patch<ResourcePool>({ size: Patches.sum(1) }))),
+    CharacterEffects.gainCharacterOption(ReplaceFightingStyle),
   ],
 })
 
@@ -439,6 +455,7 @@ export const Level18 = Traits.defineTrait('fighter/level-18', {
   effects: [
     CharacterEffects.modifyCharacteristic(FighterLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
+    CharacterEffects.gainCharacterOption(ReplaceFightingStyle),
   ],
 })
 
@@ -450,6 +467,7 @@ export const Level19 = Traits.defineTrait('fighter/level-19', {
     CharacterEffects.modifyCharacteristic(FighterLevel, Attributes.modifier(Patches.sum(1))),
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(6))),
     CharacterEffects.gainCharacterOption(SelectEpicBoon),
+    CharacterEffects.gainCharacterOption(ReplaceFightingStyle),
   ],
 })
 
@@ -471,6 +489,7 @@ export const Level20 = Traits.defineTrait('fighter/level-20', {
         })
       )
     ),
+    CharacterEffects.gainCharacterOption(ReplaceFightingStyle),
   ],
 })
 

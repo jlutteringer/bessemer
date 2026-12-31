@@ -6,7 +6,7 @@ import { LoadoutType, LoadoutTypeReference } from '@simulacrum/ruleset/loadout'
 import { buildReference, RulesetEntity, RulesetEntityProps, RulesetEntityReference, RulesetEntityType } from '@simulacrum/ruleset/ruleset-entity'
 import { ProgressionTable } from '@simulacrum/ruleset/progression-table'
 import { Expression } from '@bessemer/cornerstone/expression'
-import { Ruleset } from '@simulacrum/ruleset/ruleset'
+import { Source } from '@simulacrum/ruleset/source'
 import { ValueOf } from 'type-fest'
 
 export const CharacterOptionType = {
@@ -46,26 +46,39 @@ export type SelectAbilityOption = CharacterOptionBase & {
   loadout?: LoadoutTypeReference | null
 }
 
-/** Optionally swaps something chosen through `option` for something else it offers. */
-export type ReplaceOption = CharacterOptionBase & {
+export type CharacterReplaceOption = CharacterOptionBase & {
   type: typeof CharacterOptionType.Replace
-  option: SelectAbilityOption
+  option: CharacterSelectOption
 }
 
-export type CharacterOption = SelectTraitOption | SelectAbilityOption | ReplaceOption
+export type CharacterSelectOption = SelectTraitOption | SelectAbilityOption
+
+export type CharacterOption = CharacterSelectOption | CharacterReplaceOption
 
 export type CharacterChoice = {
-  option: CharacterOption
+  option: CharacterSelectOption
+  source: Source
   selection: CharacterSelection | null
-  values: Array<CharacterOptionValue>
-  inactiveValues: Array<CharacterOptionValue>
-  replaceableValues: Array<CharacterOptionValue>
+  values: Array<CharacterOptionValueReference>
+}
+
+export type CharacterReplacement = {
+  option: CharacterReplaceOption
+  source: Source
+  selection: CharacterSelection | null
+  candidates: Array<ReplacementCandidate>
+}
+
+export type ReplacementCandidate = {
+  value: CharacterOptionValueReference
+  copy: number
 }
 
 export type CharacterSelection = {
   option: CharacterOptionReference
   selection: CharacterOptionValueReference
   replaces?: CharacterOptionValueReference
+  copy?: number
 }
 
 export type SelectTraitOptionProps = RulesetEntityProps & {
@@ -99,10 +112,10 @@ export const selectAbilityOption = (reference: string, props: SelectAbilityOptio
 }
 
 export type ReplaceOptionProps = RulesetEntityProps & {
-  option: SelectAbilityOption
+  option: CharacterSelectOption
 }
 
-export const replaceOption = (reference: string, props: ReplaceOptionProps): ReplaceOption => {
+export const replaceOption = (reference: string, props: ReplaceOptionProps): CharacterReplaceOption => {
   return {
     id: buildReference(RulesetEntityType.CharacterOption, reference),
     name: props.name,

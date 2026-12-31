@@ -36,7 +36,7 @@ import { Arrays, Objects } from '@bessemer/cornerstone'
 import { CharacterRecord, CharacterSheet } from '@simulacrum/common/engine/character/character'
 import { Characteristics, Characters, ProgressionTables } from '@simulacrum/common/engine/engine'
 import { Ability } from '@simulacrum/common/engine/ability'
-import { CharacterOptionType, CharacterOptionValue } from '@simulacrum/common/engine/character/character-option'
+import { CharacterOptionValue, ReplacementCandidate } from '@simulacrum/common/engine/character/character-option'
 import { LoadoutTypeReference } from '@simulacrum/common/engine/loadout'
 import { RulesetConfiguration } from '@simulacrum/common/engine/ruleset'
 import { RulesetSummary } from '@simulacrum/common/ruleset/ruleset'
@@ -57,15 +57,20 @@ import { ValuePicker, ValuePickerProps } from '@simulacrum/ui/character/builder/
 import {
   ChoiceGroup,
   countRemaining,
+  getChoiceValues,
   getChoiceGroups,
   getInitialValueCharacteristics,
   getInitialValueFieldName,
   getLoadoutGroups,
+  getReplacementChoices,
+  getReplacementGroups,
   isTrait,
   LoadoutGroup,
   newCharacter,
+  ReplacementGroup,
   selectChoiceValues,
   selectLoadoutAbilities,
+  selectReplacement,
   setLevel,
 } from '@simulacrum/ui/character/builder/character-builder-model'
 
@@ -160,7 +165,7 @@ const BuilderTab = {
 type BuilderTab = ValueOf<typeof BuilderTab>
 
 /** What the open picker is filling, looked up again after each change since a choice can add or remove others. */
-type PickerTarget = { choice: string; replaces?: CharacterOptionValue } | { loadout: LoadoutTypeReference }
+type PickerTarget = { choice: string } | { replacement: string; replaces?: string } | { loadout: LoadoutTypeReference }
 
 const CharacterEditor = ({
   characterId,
@@ -191,8 +196,19 @@ const CharacterEditor = ({
     () => ({ character, expressionContext: Characters.buildExpressionContext(character, ruleset) }),
     [character, ruleset]
   )
-  const choiceGroups = useMemo(() => getChoiceGroups(character), [character])
+  const choiceGroups = useMemo(() => getChoiceGroups(character, ruleset), [character, ruleset])
+  const replacementGroups = useMemo(() => getReplacementGroups(character, ruleset), [character, ruleset])
   const loadoutGroups = useMemo(() => getLoadoutGroups(character, ruleset), [character, ruleset])
+  const pickedChoice = Objects.isPresent(pickerTarget) && 'choice' in pickerTarget ? pickerTarget.choice : null
+  const choiceValues = useMemo(() => {
+    const group = choiceGroups.find((it) => it.key === pickedChoice)
+    return Objects.isNil(group) ? [] : getChoiceValues(character, group, ruleset)
+  }, [character, choiceGroups, pickedChoice, ruleset])
+  const pickedReplacement = Objects.isPresent(pickerTarget) && 'replacement' in pickerTarget ? pickerTarget.replacement : null
+  const replacementChoices = useMemo(() => {
+    const group = replacementGroups.find((it) => it.key === pickedReplacement)
+    return Objects.isNil(group) ? [] : getReplacementChoices(character, group, ruleset)
+  }, [character, replacementGroups, pickedReplacement, ruleset])
   const hasUnsavedChanges = characterId === null || formState.isDirty
   const tab = selectedTab === BuilderTab.Summary && isDesktop ? BuilderTab.Build : selectedTab
 
@@ -202,10 +218,34 @@ const CharacterEditor = ({
     setValue('selectedAbilities', updated.selectedAbilities, { shouldDirty: true })
   }
 
-  const changeChoices = (group: ChoiceGroup, values: Array<CharacterOptionValue>, replaces?: CharacterOptionValue) =>
-    applyCharacter(selectChoiceValues(getValues(), group, values, ruleset, replaces))
+  const changeChoices = (group: ChoiceGroup, values: Array<CharacterOptionValue>) =>
+    applyCharacter(selectChoiceValues(getValues(), group, values, ruleset))
+  const changeReplacement = (group: ReplacementGroup, replaces: ReplacementCandidate | null, value: CharacterOptionValue | null) =>
+    applyCharacter(selectReplacement(getValues(), group, replaces, value, ruleset))
   const changeLoadout = (group: LoadoutGroup, abilities: Array<Ability>) =>
     applyCharacter(selectLoadoutAbilities(getValues(), group.type.id, abilities, ruleset))
+
+  const getReplacementPickerProps = (group: ReplacementGroup, replaces?: string): Omit<ValuePickerProps, 'onClose'> => {
+    const base = { entity: group.option, count: 1, canAdd: () => true }
+    const choice = replacementChoices.find((it) => it.value.id === replaces)
+    if (Objects.isNil(choice)) {
+      return {
+        ...base,
+        title: `${group.option.name}: What to Lose`,
+        values: replacementChoices.map((it) => it.value),
+        selected: [],
+        onChange: ([value]) => setPickerTarget({ replacement: group.key, replaces: value?.id }),
+      }
+    }
+
+    return {
+      ...base,
+      title: `${group.option.name}: What Replaces ${choice.value.name}`,
+      values: choice.replacements,
+      selected: choice.value.id === group.replaced?.id ? Arrays.fromNilable([group.selected]) : [],
+      onChange: ([value]) => changeReplacement(group, choice.candidate, value ?? null),
+    }
+  }
 
   const getPickerProps = (target: PickerTarget): Omit<ValuePickerProps, 'onClose'> | null => {
     if ('choice' in target) {
@@ -214,35 +254,22 @@ const CharacterEditor = ({
         return null
       }
 
-      if (group.option.type === CharacterOptionType.Replace) {
-        const choice = group.choices[0]!
-        const { replaces } = target
-        return {
-          entity: group.option,
-          title: Objects.isNil(replaces) ? `${group.option.name}: What to Lose` : `${group.option.name}: What Replaces ${replaces.name}`,
-          values: Objects.isNil(replaces) ? choice.replaceableValues : choice.values,
-          selected: Objects.isPresent(replaces) && replaces.id === choice.replaced?.id ? group.selected : [],
-          count: 1,
-          canAdd: () => true,
-          onChange: (values) =>
-            Objects.isNil(replaces) ? setPickerTarget({ choice: group.key, replaces: values[0] }) : changeChoices(group, values, replaces),
-        }
-      }
-
       const nextChoice = group.choices.find((it) => Objects.isNil(it.selection))
       return {
         entity: group.option,
-        values: Arrays.dedupeBy(
-          group.choices.flatMap((it) => it.values),
-          (it) => it.id
-        ),
+        values: choiceValues,
         selected: group.selected,
         count: group.choices.length,
         canAdd: (value) =>
-          nextChoice?.values.some((it) => it.id === value.id) === true &&
+          nextChoice?.values.includes(value.id) === true &&
           ((isTrait(value) && value.repeatable) || !group.selected.some((it) => it.id === value.id)),
         onChange: (values) => changeChoices(group, values),
       }
+    }
+
+    if ('replacement' in target) {
+      const group = replacementGroups.find((it) => it.key === target.replacement)
+      return Objects.isNil(group) ? null : getReplacementPickerProps(group, target.replaces)
     }
 
     const group = loadoutGroups.find((it) => it.type.id === target.loadout)
@@ -367,8 +394,11 @@ const CharacterEditor = ({
               <CharacterLevels
                 character={character}
                 groups={choiceGroups}
+                replacements={replacementGroups}
                 onChoose={(group) => setPickerTarget({ choice: group.key })}
                 onChange={changeChoices}
+                onReplace={(group) => setPickerTarget({ replacement: group.key })}
+                onUndoReplace={(group) => changeReplacement(group, null, null)}
               />
             </Stack>
           )}
@@ -405,7 +435,7 @@ const CharacterEditor = ({
 
       {Objects.isPresent(picker) && (
         <ValuePicker
-          key={Objects.isPresent(pickerTarget) && 'choice' in pickerTarget ? pickerTarget.replaces?.id : undefined}
+          key={Objects.isPresent(pickerTarget) && 'replacement' in pickerTarget ? pickerTarget.replaces : undefined}
           {...picker}
           onClose={() => setPickerTarget((current) => (current === pickerTarget ? null : current))}
         />
