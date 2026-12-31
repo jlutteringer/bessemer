@@ -180,15 +180,13 @@ export const MagicalCunning = Abilities.defineAbility('warlock/magical-cunning',
       annotation: '1 minute',
       costs: [{ cost: 1 }],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.gainResource(
-            PactMagicSlots,
-            Expressions.descriptive(
-              'up to half your maximum number of',
-              NumericExpressions.round(NumericExpressions.multiply([PactMagicSlotCount, 0.5]), 0, RoundingMode.Ceiling)
-            )
-          ),
-        ]),
+        Actions.gainResource(
+          PactMagicSlots,
+          Expressions.descriptive(
+            'up to half your maximum number of',
+            NumericExpressions.round(NumericExpressions.multiply([PactMagicSlotCount, 0.5]), 0, RoundingMode.Ceiling)
+          )
+        ),
       ],
     }),
   ],
@@ -543,7 +541,7 @@ export const EldritchMaster = Traits.defineTrait('warlock/eldritch-master', {
         Patches.all([
           Patches.at('actions[0].description', Patches.set(Tiptap.fromMarkdown('You regain only expended slots.'))),
           Patches.at(
-            'actions[0].effects[0].effects[0]',
+            'actions[0].effects[0]',
             Patches.set(Actions.gainResource(PactMagicSlots, Expressions.descriptive('all of your', PactMagicSlotCount)))
           ),
         ])
@@ -586,7 +584,7 @@ export const ArchfeySpells = Traits.defineTrait('warlock/archfey-spells', {
   ],
 })
 
-const teleport = Actions.on(ActionRole.Self, [Actions.move(MovementType.Teleport, 30)])
+const teleport = Actions.move(MovementType.Teleport, 30)
 
 const castMistyStep = Actions.action({
   name: 'Misty Step',
@@ -638,11 +636,9 @@ const mistyEscapeSteps: Array<ActionChoiceOptionProps> = [
   {
     label: 'Disappearing Step',
     effects: [
-      Actions.on(ActionRole.Self, [
-        Actions.condition(Invisible, {
-          duration: [Spells.untilStartOfYourNextTurn, ActionDurations.endsOn({ event: TriggerEvent.Attacks })],
-        }),
-      ]),
+      Actions.condition(Invisible, {
+        duration: [Spells.untilStartOfYourNextTurn, ActionDurations.endsOn({ event: TriggerEvent.Attacks })],
+      }),
       Actions.descriptive('It also ends immediately after you deal damage or cast a spell.'),
     ],
   },
@@ -841,7 +837,7 @@ export const CelestialResilience = Abilities.defineAbility('warlock/celestial-re
         'You gain this benefit whenever you use **Magical Cunning** or finish a Short or Long Rest. You must be able to see the other creatures.',
       class: ActionClass.Free,
       effects: [
-        Actions.on(ActionRole.Self, [Actions.gainResource(TemporaryHitPointResourcePool, levelPlusCharisma)]),
+        Actions.gainResource(TemporaryHitPointResourcePool, levelPlusCharisma),
         Actions.select({
           range: Maths.Infinity,
           count: 5,
@@ -939,7 +935,7 @@ export const DarkOnesBlessing = Abilities.defineAbility('warlock/dark-ones-bless
     Actions.action({
       description: 'You gain this benefit when you reduce an enemy to 0 Hit Points, or when someone else does so to an enemy within 10 feet of you.',
       class: ActionClass.Free,
-      effects: [Actions.on(ActionRole.Self, [Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.max([1, levelPlusCharisma]))])],
+      effects: [Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.max([1, levelPlusCharisma]))],
     }),
   ],
 })

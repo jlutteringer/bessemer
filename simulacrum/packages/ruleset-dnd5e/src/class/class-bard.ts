@@ -824,12 +824,10 @@ export const InspiringMovement = Abilities.defineAbility('bard/inspiring-movemen
         requirement: 'You can see the enemy.',
       },
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.move(
-            MovementType.Stride,
-            NumericExpressions.round(NumericExpressions.multiply([MovementSpeed.variable, 1 / 2]), 0, RoundingMode.Floor)
-          ),
-        ]),
+        Actions.move(
+          MovementType.Stride,
+          NumericExpressions.round(NumericExpressions.multiply([MovementSpeed.variable, 1 / 2]), 0, RoundingMode.Floor)
+        ),
         Actions.select({
           range: 30,
           targets: [ActionRelation.Ally],
@@ -850,7 +848,7 @@ export const TandemFootwork = Abilities.defineAbility('bard/tandem-footwork', {
       class: ActionClass.Free,
       requirement: "You are rolling Initiative and don't have the Incapacitated condition.",
       effects: [
-        Actions.on(ActionRole.Self, [Actions.descriptive('You gain a bonus to Initiative equal to the number rolled.')]),
+        Actions.descriptive('You gain a bonus to Initiative equal to the number rolled.'),
         Actions.select({
           area: { type: AreaShape.Sphere, radius: 30 },
           targets: [ActionRelation.Ally],
@@ -969,15 +967,13 @@ export const MantleOfMajesty = Abilities.defineAbility('bard/mantle-of-majesty',
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions, { cost: 1 }],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Mantle of Majesty', {
-            duration: [Concentration, ActionDurations.minutes(1)],
-            effects: [
-              CharacterEffects.descriptive('You can cast **Command** as a Bonus Action without expending a spell slot.'),
-              CharacterEffects.descriptive('Creatures Charmed by you automatically fail their saves against the Command you cast with this feature.'),
-            ],
-          }),
-        ]),
+        Actions.condition('Mantle of Majesty', {
+          duration: [Concentration, ActionDurations.minutes(1)],
+          effects: [
+            CharacterEffects.descriptive('You can cast **Command** as a Bonus Action without expending a spell slot.'),
+            CharacterEffects.descriptive('Creatures Charmed by you automatically fail their saves against the Command you cast with this feature.'),
+          ],
+        }),
       ],
     }),
     Actions.action({
@@ -1004,27 +1000,25 @@ export const UnbreakableMajesty = Abilities.defineAbility('bard/unbreakable-maje
       description: 'This ends early if you have the Incapacitated condition.',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Unbreakable Majesty', {
-            duration: ActionDurations.minutes(1),
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.HitByAttack,
-                requirement: 'It is the first time the attacker hits you with an attack roll this turn.',
-                effects: [
-                  Actions.on(ActionRole.Object, [
-                    Actions.test({
-                      offense: PlayerCharacteristics.SpellSaveDC,
-                      defense: CharismaSave,
-                      defenderRolls: true,
-                      outcomes: { success: [Actions.descriptive('The attack misses instead.')] },
-                    }),
-                  ]),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Unbreakable Majesty', {
+          duration: ActionDurations.minutes(1),
+          triggers: [
+            Actions.trigger({
+              event: TriggerEvent.HitByAttack,
+              requirement: 'It is the first time the attacker hits you with an attack roll this turn.',
+              effects: [
+                Actions.on(ActionRole.Object, [
+                  Actions.test({
+                    offense: PlayerCharacteristics.SpellSaveDC,
+                    defense: CharismaSave,
+                    defenderRolls: true,
+                    outcomes: { success: [Actions.descriptive('The attack misses instead.')] },
+                  }),
+                ]),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],

@@ -98,12 +98,10 @@ export const MoonsInspiration = Abilities.defineAbility('bard/moons-inspiration'
       class: ActionClass.Free,
       requirement: 'You take a Bonus Action to give a creature a Bardic Inspiration die.',
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition(Invisible, {
-            duration: [Spells.untilStartOfYourNextTurn, ActionDurations.endsOn({ event: TriggerEvent.Attacks })],
-          }),
-          Actions.move(MovementType.Teleport, 30),
-        ]),
+        Actions.condition(Invisible, {
+          duration: [Spells.untilStartOfYourNextTurn, ActionDurations.endsOn({ event: TriggerEvent.Attacks })],
+        }),
+        Actions.move(MovementType.Teleport, 30),
       ],
     }),
     Actions.action({
@@ -141,17 +139,15 @@ export const BlessingOfMoonlight = Abilities.defineAbility('bard/blessing-of-moo
       class: ActionClass.Free,
       requirement: 'You cast Moonbeam.',
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Blessing of Moonlight', {
-            duration: [Concentration, ActionDurations.minutes(1)],
-            effects: [
-              CharacterEffects.descriptive('You glow, shedding **Dim Light** in a 5-foot radius.'),
-              CharacterEffects.descriptive(
-                'Whenever a creature fails its save against this Moonbeam, another creature of your choice that you can see within 60 feet of you regains **2d4** Hit Points.'
-              ),
-            ],
-          }),
-        ]),
+        Actions.condition('Blessing of Moonlight', {
+          duration: [Concentration, ActionDurations.minutes(1)],
+          effects: [
+            CharacterEffects.descriptive('You glow, shedding **Dim Light** in a 5-foot radius.'),
+            CharacterEffects.descriptive(
+              'Whenever a creature fails its save against this Moonbeam, another creature of your choice that you can see within 60 feet of you regains **2d4** Hit Points.'
+            ),
+          ],
+        }),
       ],
     }),
   ],
@@ -301,12 +297,10 @@ export const DivineForeknowledge = Abilities.defineAbility('cleric/divine-forekn
       class: ActionClass.Action,
       costs: [BonusActions, { cost: 1 }],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Divine Foreknowledge', {
-            duration: ActionDurations.hours(1),
-            effects: [CharacterEffects.descriptive('You have **Advantage** on D20 Tests.')],
-          }),
-        ]),
+        Actions.condition('Divine Foreknowledge', {
+          duration: ActionDurations.hours(1),
+          effects: [CharacterEffects.descriptive('You have **Advantage** on D20 Tests.')],
+        }),
       ],
     }),
     Actions.action({
@@ -421,7 +415,7 @@ export const AbsorbSpells = Abilities.defineAbility('sorcerer/absorb-spells', {
     Actions.action({
       class: ActionClass.Free,
       requirement: 'A target fails its save against your Counterspell.',
-      effects: [Actions.on(ActionRole.Self, [Actions.gainResource(SorceryPoints, RandomExpressions.dice(1, 4))])],
+      effects: [Actions.gainResource(SorceryPoints, RandomExpressions.dice(1, 4))],
     }),
   ],
 })
@@ -437,18 +431,16 @@ export const CrownOfSpellfire = Abilities.defineAbility('sorcerer/crown-of-spell
       costs: [{ cost: 1 }],
       requirement: 'You use Innate Sorcery.',
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Crown of Spellfire', {
-            duration: ActionDurations.minutes(1),
-            effects: [
-              CharacterEffects.descriptive('This ends early if your Innate Sorcery does.'),
-              CharacterEffects.descriptive('**Flight:** you have a Fly Speed of 60 feet and can hover.'),
-              CharacterEffects.descriptive(
-                '**Spell Avoidance:** when a spell or other magical effect lets you make a save to take only half damage, you take **no damage** on a success and only **half** on a failure. You lose this benefit while you have the [Incapacitated](condition-tag:incapacitated) condition.'
-              ),
-            ],
-          }),
-        ]),
+        Actions.condition('Crown of Spellfire', {
+          duration: ActionDurations.minutes(1),
+          effects: [
+            CharacterEffects.descriptive('This ends early if your Innate Sorcery does.'),
+            CharacterEffects.descriptive('**Flight:** you have a Fly Speed of 60 feet and can hover.'),
+            CharacterEffects.descriptive(
+              '**Spell Avoidance:** when a spell or other magical effect lets you make a save to take only half damage, you take **no damage** on a success and only **half** on a failure. You lose this benefit while you have the [Incapacitated](condition-tag:incapacitated) condition.'
+            ),
+          ],
+        }),
       ],
     }),
     Actions.action({
@@ -512,22 +504,20 @@ export const Bladesong = Abilities.defineAbility('wizard/bladesong', {
       class: ActionClass.Action,
       requirement: "You aren't wearing armor or using a Shield.",
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Bladesong', {
-            duration: ActionDurations.minutes(1),
-            effects: [
-              Actions.bonus(ArmorClass, AtLeastOneIntelligence),
-              Actions.bonus(MovementSpeed, 10),
-              CharacterEffects.descriptive('You have **Advantage** on Dexterity (Acrobatics) checks.'),
-              CharacterEffects.descriptive(
-                '**Bladework:** whenever you attack with a weapon you are proficient with, you can use your Intelligence modifier for the attack and damage rolls instead of Strength or Dexterity.'
-              ),
-              CharacterEffects.descriptive(
-                '**Focus:** you add your Intelligence modifier to Constitution saving throws you make to maintain Concentration.'
-              ),
-            ],
-          }),
-        ]),
+        Actions.condition('Bladesong', {
+          duration: ActionDurations.minutes(1),
+          effects: [
+            Actions.bonus(ArmorClass, AtLeastOneIntelligence),
+            Actions.bonus(MovementSpeed, 10),
+            CharacterEffects.descriptive('You have **Advantage** on Dexterity (Acrobatics) checks.'),
+            CharacterEffects.descriptive(
+              '**Bladework:** whenever you attack with a weapon you are proficient with, you can use your Intelligence modifier for the attack and damage rolls instead of Strength or Dexterity.'
+            ),
+            CharacterEffects.descriptive(
+              '**Focus:** you add your Intelligence modifier to Constitution saving throws you make to maintain Concentration.'
+            ),
+          ],
+        }),
       ],
     }),
   ],

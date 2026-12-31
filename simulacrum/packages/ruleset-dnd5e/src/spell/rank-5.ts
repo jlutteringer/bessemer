@@ -698,56 +698,47 @@ export const Contagion = Abilities.defineAbility('spell/contagion', {
   universal: false,
   tags: [Spell, Rank5, Necromancy, Cleric, Druid],
   actions: [
-    Actions.action({
+    Actions.attack({
       name: 'Contagion',
       description: '**Range:** Touch · **Components:** V, S\n\nChoose one ability when you cast the spell.',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [
-        Actions.select({
-          range: TouchRange,
-          effects: [
-            Actions.test({
-              offense: PlayerCharacteristics.SpellSaveDC,
-              defense: ConstitutionSave,
-              defenderRolls: true,
-              outcomes: {
-                success: [
-                  Actions.damage(RandomExpressions.dice(11, 8), Necrotic),
-                  Actions.condition(Poisoned, {
-                    duration: ActionDurations.days(7),
-                    effects: [
-                      CharacterEffects.descriptive('It has Disadvantage on saving throws made with the chosen ability.'),
-                      CharacterEffects.descriptive(
-                        'Whenever it receives an effect that would end the Poisoned condition, it must succeed on a Constitution saving throw, or the condition does not end.'
-                      ),
-                    ],
-                    triggers: [
-                      Actions.trigger({
-                        event: TriggerEvent.TurnEnd,
-                        requirement: 'It has fewer than three successes and fewer than three failures.',
-                        effects: [
-                          Actions.test({
-                            offense: PlayerCharacteristics.SpellSaveDC,
-                            defense: ConstitutionSave,
-                            defenderRolls: true,
-                            outcomes: {
-                              success: [
-                                Actions.descriptive('After three failures, it stops repeating the save, and the spell lasts for 7 days on it.'),
-                              ],
-                              failure: [Actions.descriptive('After three successes, the spell ends on it.')],
-                            },
-                          }),
-                        ],
-                      }),
-                    ],
+      range: TouchRange,
+      offense: PlayerCharacteristics.SpellSaveDC,
+      defense: ConstitutionSave,
+      defenderRolls: true,
+      dice: RandomExpressions.dice(11, 8),
+      damageType: Necrotic,
+      outcomes: {
+        success: [
+          Actions.condition(Poisoned, {
+            duration: ActionDurations.days(7),
+            effects: [
+              CharacterEffects.descriptive('It has Disadvantage on saving throws made with the chosen ability.'),
+              CharacterEffects.descriptive(
+                'Whenever it receives an effect that would end the Poisoned condition, it must succeed on a Constitution saving throw, or the condition does not end.'
+              ),
+            ],
+            triggers: [
+              Actions.trigger({
+                event: TriggerEvent.TurnEnd,
+                requirement: 'It has fewer than three successes and fewer than three failures.',
+                effects: [
+                  Actions.test({
+                    offense: PlayerCharacteristics.SpellSaveDC,
+                    defense: ConstitutionSave,
+                    defenderRolls: true,
+                    outcomes: {
+                      success: [Actions.descriptive('After three failures, it stops repeating the save, and the spell lasts for 7 days on it.')],
+                      failure: [Actions.descriptive('After three successes, the spell ends on it.')],
+                    },
                   }),
                 ],
-              },
-            }),
-          ],
-        }),
-      ],
+              }),
+            ],
+          }),
+        ],
+      },
     }),
   ],
 })

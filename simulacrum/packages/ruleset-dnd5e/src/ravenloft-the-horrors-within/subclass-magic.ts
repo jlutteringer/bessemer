@@ -682,7 +682,7 @@ export const ShadowWalk = Abilities.defineAbility('sorcerer/shadow-walk', {
       description: 'You appear in an unoccupied space you can see that is also in Dim Light or Darkness.',
       class: ActionClass.Action,
       requirement: 'You are in Dim Light or Darkness.',
-      effects: [Actions.on(ActionRole.Self, [Actions.move(MovementType.Teleport, 120)])],
+      effects: [Actions.move(MovementType.Teleport, 120)],
     }),
   ],
 })
@@ -699,16 +699,14 @@ export const UmbralForm = Abilities.defineAbility('sorcerer/umbral-form', {
       costs: [{ cost: 1 }],
       requirement: 'You use Innate Sorcery.',
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Umbral Form', {
-            duration: ActionDurations.minutes(1),
-            effects: [
-              CharacterEffects.descriptive('This ends early if your Innate Sorcery does.'),
-              CharacterEffects.descriptive(`**Incorporeal Movement:** ${MovingThroughCreatures}`),
-              CharacterEffects.descriptive('**Shadow Resilience:** you have Resistance to all damage except Force and Radiant.'),
-            ],
-          }),
-        ]),
+        Actions.condition('Umbral Form', {
+          duration: ActionDurations.minutes(1),
+          effects: [
+            CharacterEffects.descriptive('This ends early if your Innate Sorcery does.'),
+            CharacterEffects.descriptive(`**Incorporeal Movement:** ${MovingThroughCreatures}`),
+            CharacterEffects.descriptive('**Shadow Resilience:** you have Resistance to all damage except Force and Radiant.'),
+          ],
+        }),
       ],
     }),
     Actions.action({
@@ -761,30 +759,28 @@ export const FormOfDread = Abilities.defineAbility('warlock/form-of-dread', {
         'The form ends early if you have the [Incapacitated](condition-tag:incapacitated) condition or end it yourself (no action required).',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(1, 10), WarlockLevel.variable])),
-          Actions.end({ filter: [Frightened] }),
-          Actions.condition('Form of Dread', {
-            duration: ActionDurations.minutes(1),
-            effects: [CharacterEffects.descriptive('You have Immunity to the [Frightened](condition-tag:frightened) condition.')],
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.HitsWithAttack,
-                requirement: "You haven't used this trigger yet this turn, and choose to.",
-                effects: [
-                  Actions.on(ActionRole.Object, [
-                    Actions.test({
-                      offense: PlayerCharacteristics.SpellSaveDC,
-                      defense: WisdomSave,
-                      defenderRolls: true,
-                      outcomes: { success: [Actions.condition(Frightened, { duration: Spells.untilEndOfYourNextTurn })] },
-                    }),
-                  ]),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(1, 10), WarlockLevel.variable])),
+        Actions.end({ filter: [Frightened] }),
+        Actions.condition('Form of Dread', {
+          duration: ActionDurations.minutes(1),
+          effects: [CharacterEffects.descriptive('You have Immunity to the [Frightened](condition-tag:frightened) condition.')],
+          triggers: [
+            Actions.trigger({
+              event: TriggerEvent.HitsWithAttack,
+              requirement: "You haven't used this trigger yet this turn, and choose to.",
+              effects: [
+                Actions.on(ActionRole.Object, [
+                  Actions.test({
+                    offense: PlayerCharacteristics.SpellSaveDC,
+                    defense: WisdomSave,
+                    defenderRolls: true,
+                    outcomes: { success: [Actions.condition(Frightened, { duration: Spells.untilEndOfYourNextTurn })] },
+                  }),
+                ]),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -843,9 +839,7 @@ export const UnholyResuscitation = Abilities.defineAbility('warlock/unholy-resus
             }),
           ],
         }),
-        Actions.on(ActionRole.Self, [
-          Actions.descriptive('Your Hit Points change to **twice your Warlock level**, and you gain 1 [Exhaustion](condition-tag:exhaustion) level.'),
-        ]),
+        Actions.descriptive('Your Hit Points change to **twice your Warlock level**, and you gain 1 [Exhaustion](condition-tag:exhaustion) level.'),
       ],
     }),
   ],
@@ -1143,7 +1137,7 @@ export const LifeTransfer = Abilities.defineAbility('artificer/life-transfer', {
       class: ActionClass.Reaction,
       requirement: 'You or your Reanimated Companion takes damage.',
       effects: [
-        Actions.on(ActionRole.Self, [Actions.descriptive("You gain Hit Points equal to the companion's **current Hit Points**.")]),
+        Actions.descriptive("You gain Hit Points equal to the companion's **current Hit Points**."),
         Actions.descriptive('The companion then drops to 0 Hit Points and dies, triggering its Death Burst.'),
       ],
     }),

@@ -826,17 +826,15 @@ export const CoronaOfLight = Abilities.defineAbility('cleric/corona-of-light', {
       description: 'You can end the effect early (no action required).',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Corona of Light', {
-            duration: ActionDurations.minutes(1),
-            effects: [
-              CharacterEffects.descriptive('You emit sunlight: Bright Light in a 60-foot radius and Dim Light for an additional 30 feet.'),
-              CharacterEffects.descriptive(
-                'Your enemies in the Bright Light have Disadvantage on saving throws against your Radiance of the Dawn and any spell that deals Fire or Radiant damage.'
-              ),
-            ],
-          }),
-        ]),
+        Actions.condition('Corona of Light', {
+          duration: ActionDurations.minutes(1),
+          effects: [
+            CharacterEffects.descriptive('You emit sunlight: Bright Light in a 60-foot radius and Dim Light for an additional 30 feet.'),
+            CharacterEffects.descriptive(
+              'Your enemies in the Bright Light have Disadvantage on saving throws against your Radiance of the Dawn and any spell that deals Fire or Radiant damage.'
+            ),
+          ],
+        }),
       ],
     }),
   ],
@@ -903,17 +901,15 @@ export const InvokeDuplicity = Abilities.defineAbility('cleric/invoke-duplicity'
         "You create a perfect visual illusion of yourself in an unoccupied space you can see within **30 feet** of you. It is intangible, doesn't occupy its space, and mimics your expressions and gestures. It ends early if you dismiss it (no action required) or have the Incapacitated condition.",
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Invoke Duplicity', {
-            duration: ActionDurations.minutes(1),
-            effects: [
-              CharacterEffects.descriptive("You can cast spells as though you were in the illusion's space, but you must use your own senses."),
-              CharacterEffects.descriptive(
-                'While you and the illusion are both within 5 feet of a creature that can see the illusion, you have Advantage on attack rolls against that creature.'
-              ),
-            ],
-          }),
-        ]),
+        Actions.condition('Invoke Duplicity', {
+          duration: ActionDurations.minutes(1),
+          effects: [
+            CharacterEffects.descriptive("You can cast spells as though you were in the illusion's space, but you must use your own senses."),
+            CharacterEffects.descriptive(
+              'While you and the illusion are both within 5 feet of a creature that can see the illusion, you have Advantage on attack rolls against that creature.'
+            ),
+          ],
+        }),
       ],
     }),
     Actions.action({

@@ -137,7 +137,7 @@ export const Dash = Abilities.defineAbility('common/dash', {
       description:
         'You gain extra movement for the current turn equal to your Speed, after applying any modifiers. With a Speed of 30 feet, for example, you can move up to 60 feet on your turn. If you have a special speed, such as a Fly Speed, you can use it instead.',
       class: ActionClass.Action,
-      effects: [Actions.on(ActionRole.Self, [Actions.move(MovementType.Stride, PlayerCharacteristics.MovementSpeed.variable)])],
+      effects: [Actions.move(MovementType.Stride, PlayerCharacteristics.MovementSpeed.variable)],
     }),
   ],
   costs: [ActionEconomy.Actions],
@@ -161,9 +161,7 @@ export const Dodge = Abilities.defineAbility('common/dodge', {
       description:
         'You focus entirely on avoiding attacks. Attack rolls against you have Disadvantage if you can see the attacker, and you make Dexterity saving throws with Advantage.\n\nYou lose these benefits if you have the [Incapacitated](condition-tag:incapacitated) condition or your Speed is 0.',
       class: ActionClass.Action,
-      effects: [
-        Actions.on(ActionRole.Self, [Actions.condition('Dodge', { duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart }) })]),
-      ],
+      effects: [Actions.condition('Dodge', { duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart }) })],
     }),
   ],
   costs: [ActionEconomy.Actions],

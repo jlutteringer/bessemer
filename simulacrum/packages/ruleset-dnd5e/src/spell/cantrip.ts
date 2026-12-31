@@ -77,12 +77,10 @@ export const BladeWard = Abilities.defineAbility('spell/blade-ward', {
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Blade Ward', {
-            duration: upToOneMinute,
-            effects: [CharacterEffects.descriptive('Whenever a creature makes an attack roll against you, it subtracts 1d4 from the roll.')],
-          }),
-        ]),
+        Actions.condition('Blade Ward', {
+          duration: upToOneMinute,
+          effects: [CharacterEffects.descriptive('Whenever a creature makes an attack roll against you, it subtracts 1d4 from the roll.')],
+        }),
       ],
     }),
   ],
@@ -135,19 +133,17 @@ export const DancingLights = Abilities.defineAbility('spell/dancing-lights', {
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Dancing Lights', {
-            duration: upToOneMinute,
-            actions: [
-              Actions.action({
-                name: 'Move the Lights',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.BonusActions],
-                effects: [Actions.descriptive('You move the lights up to 60 feet to a space within range.')],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Dancing Lights', {
+          duration: upToOneMinute,
+          actions: [
+            Actions.action({
+              name: 'Move the Lights',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.BonusActions],
+              effects: [Actions.descriptive('You move the lights up to 60 feet to a space within range.')],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -491,32 +487,25 @@ export const MindSliver = Abilities.defineAbility('spell/mind-sliver', {
   universal: false,
   tags: [Spell, Cantrip, Enchantment, Sorcerer, Warlock, Wizard],
   actions: [
-    Actions.action({
+    Actions.attack({
       name: 'Mind Sliver',
       description: '**Components:** V · **Duration:** 1 round\n\nYou must be able to see the target.',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [
-        Actions.select({
-          range: 60,
-          effects: [
-            Actions.test({
-              offense: PlayerCharacteristics.SpellSaveDC,
-              defense: IntelligenceSave,
-              defenderRolls: true,
-              outcomes: {
-                success: [
-                  Actions.damage(RandomExpressions.dice(CantripDice, 6), Psychic),
-                  Actions.condition('Mind Sliver', {
-                    duration: untilEndOfYourNextTurn,
-                    effects: [CharacterEffects.descriptive('It subtracts 1d4 from the next saving throw it makes.')],
-                  }),
-                ],
-              },
-            }),
-          ],
-        }),
-      ],
+      range: 60,
+      offense: PlayerCharacteristics.SpellSaveDC,
+      defense: IntelligenceSave,
+      defenderRolls: true,
+      dice: RandomExpressions.dice(CantripDice, 6),
+      damageType: Psychic,
+      outcomes: {
+        success: [
+          Actions.condition('Mind Sliver', {
+            duration: untilEndOfYourNextTurn,
+            effects: [CharacterEffects.descriptive('It subtracts 1d4 from the next saving throw it makes.')],
+          }),
+        ],
+      },
     }),
   ],
 })
@@ -561,25 +550,16 @@ export const PoisonSpray = Abilities.defineAbility('spell/poison-spray', {
   universal: false,
   tags: [Spell, Cantrip, Necromancy, Druid, Sorcerer, Warlock, Wizard],
   actions: [
-    Actions.action({
+    Actions.attack({
       name: 'Poison Spray',
       description: '**Components:** V, S · **Duration:** Instantaneous\n\nThis is a ranged spell attack.',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [
-        Actions.select({
-          range: 30,
-          effects: [
-            Actions.test({
-              offense: PlayerCharacteristics.SpellAttack,
-              defense: PlayerCharacteristics.ArmorClass,
-              outcomes: {
-                success: [Actions.damage(RandomExpressions.dice(CantripDice, 12), Poison)],
-              },
-            }),
-          ],
-        }),
-      ],
+      range: 30,
+      offense: PlayerCharacteristics.SpellAttack,
+      defense: PlayerCharacteristics.ArmorClass,
+      dice: RandomExpressions.dice(CantripDice, 12),
+      damageType: Poison,
     }),
   ],
 })
@@ -647,34 +627,32 @@ export const ProduceFlame = Abilities.defineAbility('spell/produce-flame', {
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Produce Flame', {
-            duration: ActionDurations.minutes(10),
-            effects: [CharacterEffects.descriptive('The flame sheds Bright Light in a 20-foot radius and Dim Light for an additional 20 feet.')],
-            actions: [
-              Actions.action({
-                name: 'Hurl Fire',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.Actions],
-                effects: [
-                  Actions.select({
-                    range: 60,
-                    types: CreatureOrObject,
-                    effects: [
-                      Actions.test({
-                        offense: PlayerCharacteristics.SpellAttack,
-                        defense: PlayerCharacteristics.ArmorClass,
-                        outcomes: {
-                          success: [Actions.damage(RandomExpressions.dice(CantripDice, 8), Fire)],
-                        },
-                      }),
-                    ],
-                  }),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Produce Flame', {
+          duration: ActionDurations.minutes(10),
+          effects: [CharacterEffects.descriptive('The flame sheds Bright Light in a 20-foot radius and Dim Light for an additional 20 feet.')],
+          actions: [
+            Actions.action({
+              name: 'Hurl Fire',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.Actions],
+              effects: [
+                Actions.select({
+                  range: 60,
+                  types: CreatureOrObject,
+                  effects: [
+                    Actions.test({
+                      offense: PlayerCharacteristics.SpellAttack,
+                      defense: PlayerCharacteristics.ArmorClass,
+                      outcomes: {
+                        success: [Actions.damage(RandomExpressions.dice(CantripDice, 8), Fire)],
+                      },
+                    }),
+                  ],
+                }),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -685,28 +663,19 @@ export const RayOfFrost = Abilities.defineAbility('spell/ray-of-frost', {
   universal: false,
   tags: [Spell, Cantrip, Evocation, Sorcerer, Wizard],
   actions: [
-    Actions.action({
+    Actions.attack({
       name: 'Ray of Frost',
       description: '**Components:** V, S · **Duration:** Instantaneous\n\nThis is a ranged spell attack.',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [
-        Actions.select({
-          range: 60,
-          effects: [
-            Actions.test({
-              offense: PlayerCharacteristics.SpellAttack,
-              defense: PlayerCharacteristics.ArmorClass,
-              outcomes: {
-                success: [
-                  Actions.damage(RandomExpressions.dice(CantripDice, 8), Cold),
-                  Actions.condition('Ray of Frost', { duration: untilStartOfYourNextTurn, effects: [Actions.bonus(MovementSpeed, -10)] }),
-                ],
-              },
-            }),
-          ],
-        }),
-      ],
+      range: 60,
+      offense: PlayerCharacteristics.SpellAttack,
+      defense: PlayerCharacteristics.ArmorClass,
+      dice: RandomExpressions.dice(CantripDice, 8),
+      damageType: Cold,
+      outcomes: {
+        success: [Actions.condition('Ray of Frost', { duration: untilStartOfYourNextTurn, effects: [Actions.bonus(MovementSpeed, -10)] })],
+      },
     }),
   ],
 })
@@ -749,27 +718,18 @@ export const SacredFlame = Abilities.defineAbility('spell/sacred-flame', {
   universal: false,
   tags: [Spell, Cantrip, Evocation, Cleric],
   actions: [
-    Actions.action({
+    Actions.attack({
       name: 'Sacred Flame',
       description:
         '**Components:** V, S · **Duration:** Instantaneous\n\nYou must be able to see the target. It gains no benefit from Half Cover or Three-Quarters Cover for the save.',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [
-        Actions.select({
-          range: 60,
-          effects: [
-            Actions.test({
-              offense: PlayerCharacteristics.SpellSaveDC,
-              defense: DexteritySave,
-              defenderRolls: true,
-              outcomes: {
-                success: [Actions.damage(RandomExpressions.dice(CantripDice, 8), Radiant)],
-              },
-            }),
-          ],
-        }),
-      ],
+      range: 60,
+      offense: PlayerCharacteristics.SpellSaveDC,
+      defense: DexteritySave,
+      defenderRolls: true,
+      dice: RandomExpressions.dice(CantripDice, 8),
+      damageType: Radiant,
     }),
   ],
 })
@@ -786,18 +746,16 @@ export const Shillelagh = Abilities.defineAbility('spell/shillelagh', {
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Shillelagh', {
-            duration: ActionDurations.minutes(1),
-            effects: [
-              CharacterEffects.descriptive(
-                'For melee attacks with the weapon, you can use your spellcasting ability instead of Strength for the attack and damage rolls.'
-              ),
-              CharacterEffects.descriptive("The weapon's damage die becomes a d8."),
-              CharacterEffects.descriptive("The attack's damage can be Force or the weapon's normal type, as you choose."),
-            ],
-          }),
-        ]),
+        Actions.condition('Shillelagh', {
+          duration: ActionDurations.minutes(1),
+          effects: [
+            CharacterEffects.descriptive(
+              'For melee attacks with the weapon, you can use your spellcasting ability instead of Strength for the attack and damage rolls.'
+            ),
+            CharacterEffects.descriptive("The weapon's damage die becomes a d8."),
+            CharacterEffects.descriptive("The attack's damage can be Force or the weapon's normal type, as you choose."),
+          ],
+        }),
       ],
     }),
   ],
@@ -808,31 +766,24 @@ export const ShockingGrasp = Abilities.defineAbility('spell/shocking-grasp', {
   universal: false,
   tags: [Spell, Cantrip, Evocation, Sorcerer, Wizard],
   actions: [
-    Actions.action({
+    Actions.attack({
       name: 'Shocking Grasp',
       description: '**Range:** Touch · **Components:** V, S · **Duration:** Instantaneous\n\nThis is a melee spell attack.',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [
-        Actions.select({
-          range: TouchRange,
-          effects: [
-            Actions.test({
-              offense: PlayerCharacteristics.SpellAttack,
-              defense: PlayerCharacteristics.ArmorClass,
-              outcomes: {
-                success: [
-                  Actions.damage(RandomExpressions.dice(CantripDice, 8), Lightning),
-                  Actions.condition('Shocking Grasp', {
-                    duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart, of: ActionRole.Bearer }),
-                    effects: [CharacterEffects.descriptive("It can't make Opportunity Attacks.")],
-                  }),
-                ],
-              },
-            }),
-          ],
-        }),
-      ],
+      range: TouchRange,
+      offense: PlayerCharacteristics.SpellAttack,
+      defense: PlayerCharacteristics.ArmorClass,
+      dice: RandomExpressions.dice(CantripDice, 8),
+      damageType: Lightning,
+      outcomes: {
+        success: [
+          Actions.condition('Shocking Grasp', {
+            duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart, of: ActionRole.Bearer }),
+            effects: [CharacterEffects.descriptive("It can't make Opportunity Attacks.")],
+          }),
+        ],
+      },
     }),
   ],
 })
@@ -984,29 +935,17 @@ export const ThornWhip = Abilities.defineAbility('spell/thorn-whip', {
   universal: false,
   tags: [Spell, Cantrip, Transmutation, Druid],
   actions: [
-    Actions.action({
+    Actions.attack({
       name: 'Thorn Whip',
       description: '**Components:** V, S, M (the stem of a thorny plant) · **Duration:** Instantaneous\n\nThis is a melee spell attack.',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [
-        Actions.select({
-          range: 30,
-          effects: [
-            Actions.test({
-              offense: PlayerCharacteristics.SpellAttack,
-              defense: PlayerCharacteristics.ArmorClass,
-              outcomes: {
-                success: [
-                  Actions.damage(RandomExpressions.dice(CantripDice, 6), Piercing),
-                  Actions.descriptive('If it is Large or smaller, you can also pull it:'),
-                  Actions.move(MovementType.Pull, 10),
-                ],
-              },
-            }),
-          ],
-        }),
-      ],
+      range: 30,
+      offense: PlayerCharacteristics.SpellAttack,
+      defense: PlayerCharacteristics.ArmorClass,
+      dice: RandomExpressions.dice(CantripDice, 6),
+      damageType: Piercing,
+      outcomes: { success: [Actions.descriptive('If it is Large or smaller, you can also pull it:'), Actions.move(MovementType.Pull, 10)] },
     }),
   ],
 })
@@ -1045,30 +984,19 @@ export const TollTheDead = Abilities.defineAbility('spell/toll-the-dead', {
   universal: false,
   tags: [Spell, Cantrip, Necromancy, Cleric, Warlock, Wizard],
   actions: [
-    Actions.action({
+    Actions.attack({
       name: 'Toll the Dead',
       description:
         '**Components:** V, S · **Duration:** Instantaneous\n\nYou must be able to see the target. The chime of a mournful bell is audible within 10 feet of it.',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [
-        Actions.select({
-          range: 60,
-          effects: [
-            Actions.test({
-              offense: PlayerCharacteristics.SpellSaveDC,
-              defense: WisdomSave,
-              defenderRolls: true,
-              outcomes: {
-                success: [
-                  Actions.damage(RandomExpressions.dice(CantripDice, 8), Necrotic),
-                  Actions.descriptive('If it is missing any of its Hit Points, the damage dice are d12s instead of d8s.'),
-                ],
-              },
-            }),
-          ],
-        }),
-      ],
+      range: 60,
+      offense: PlayerCharacteristics.SpellSaveDC,
+      defense: WisdomSave,
+      defenderRolls: true,
+      dice: RandomExpressions.dice(CantripDice, 8),
+      damageType: Necrotic,
+      outcomes: { success: [Actions.descriptive('If it is missing any of its Hit Points, the damage dice are d12s instead of d8s.')] },
     }),
   ],
 })
@@ -1112,32 +1040,25 @@ export const ViciousMockery = Abilities.defineAbility('spell/vicious-mockery', {
   universal: false,
   tags: [Spell, Cantrip, Enchantment, Bard],
   actions: [
-    Actions.action({
+    Actions.attack({
       name: 'Vicious Mockery',
       description: '**Components:** V · **Duration:** Instantaneous\n\nYou must be able to see or hear the target.',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [
-        Actions.select({
-          range: 60,
-          effects: [
-            Actions.test({
-              offense: PlayerCharacteristics.SpellSaveDC,
-              defense: WisdomSave,
-              defenderRolls: true,
-              outcomes: {
-                success: [
-                  Actions.damage(RandomExpressions.dice(CantripDice, 6), Psychic),
-                  Actions.condition('Vicious Mockery', {
-                    duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnEnd, of: ActionRole.Bearer }),
-                    effects: [CharacterEffects.descriptive('It has Disadvantage on the next attack roll it makes.')],
-                  }),
-                ],
-              },
-            }),
-          ],
-        }),
-      ],
+      range: 60,
+      offense: PlayerCharacteristics.SpellSaveDC,
+      defense: WisdomSave,
+      defenderRolls: true,
+      dice: RandomExpressions.dice(CantripDice, 6),
+      damageType: Psychic,
+      outcomes: {
+        success: [
+          Actions.condition('Vicious Mockery', {
+            duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnEnd, of: ActionRole.Bearer }),
+            effects: [CharacterEffects.descriptive('It has Disadvantage on the next attack roll it makes.')],
+          }),
+        ],
+      },
     }),
   ],
 })

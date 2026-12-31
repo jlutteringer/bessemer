@@ -73,16 +73,14 @@ export const Tumble = Abilities.defineAbility('combat/tumble', {
       class: ActionClass.Action,
       costs: [ActionEconomy.MinorActions, { cost: StaminaCost.Low, resource: Stamina }],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Tumbling', {
-            duration: ActionDurations.rounds(0, { boundary: TurnBoundary.TurnEnd }),
-            effects: [
-              CharacterEffects.descriptive(
-                "Your movement doesn't provoke Opportunity Attacks, and you can move through enemies' spaces as if they were allies."
-              ),
-            ],
-          }),
-        ]),
+        Actions.condition('Tumbling', {
+          duration: ActionDurations.rounds(0, { boundary: TurnBoundary.TurnEnd }),
+          effects: [
+            CharacterEffects.descriptive(
+              "Your movement doesn't provoke Opportunity Attacks, and you can move through enemies' spaces as if they were allies."
+            ),
+          ],
+        }),
       ],
     }),
   ],
@@ -97,7 +95,7 @@ export const ActionSurge = Abilities.defineAbility('combat/action-surge', {
       name: 'Action Surge',
       class: ActionClass.Action,
       costs: [ActionEconomy.MinorActions, { cost: StaminaCost.High, resource: Stamina }],
-      effects: [Actions.on(ActionRole.Self, [Actions.gainResource(ActionEconomy.MajorActions, 1)])],
+      effects: [Actions.gainResource(ActionEconomy.MajorActions, 1)],
     }),
   ],
 })

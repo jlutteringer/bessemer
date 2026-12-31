@@ -302,10 +302,8 @@ export const UncannyMetabolism = Abilities.defineAbility('monk/uncanny-metabolis
       class: ActionClass.Free,
       requirement: 'You are rolling Initiative.',
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.descriptive('You regain all expended Focus Points.'),
-          Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([MartialArtsDie, MonkLevel.variable])),
-        ]),
+        Actions.descriptive('You regain all expended Focus Points.'),
+        Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([MartialArtsDie, MonkLevel.variable])),
       ],
     }),
   ],
@@ -568,12 +566,10 @@ export const HeightenedFocus = Traits.defineTrait('monk/heightened-focus', {
         Patches.at(
           'actions[1].effects',
           Patches.concatenate([
-            Actions.on(ActionRole.Self, [
-              Actions.gainResource(
-                TemporaryHitPointResourcePool,
-                Expressions.descriptive('2 Martial Arts dice', NumericExpressions.sum([MartialArtsDie, MartialArtsDie]))
-              ),
-            ]),
+            Actions.gainResource(
+              TemporaryHitPointResourcePool,
+              Expressions.descriptive('2 Martial Arts dice', NumericExpressions.sum([MartialArtsDie, MartialArtsDie]))
+            ),
           ])
         )
       )
@@ -613,7 +609,7 @@ export const SelfRestoration = Abilities.defineAbility('monk/self-restoration', 
   triggers: [
     Actions.trigger({
       event: TriggerEvent.TurnEnd,
-      effects: [Actions.on(ActionRole.Self, [Actions.end({ filter: [Charmed, Frightened, Poisoned], count: 1, optional: true })])],
+      effects: [Actions.end({ filter: [Charmed, Frightened, Poisoned], count: 1, optional: true })],
     }),
   ],
 })
@@ -803,15 +799,13 @@ export const SuperiorDefense = Abilities.defineAbility('monk/superior-defense', 
       class: ActionClass.Free,
       trigger: { event: TriggerEvent.TurnStart },
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Superior Defense', {
-            duration: ActionDurations.minutes(1),
-            effects: [
-              CharacterEffects.descriptive('It ends early if you have the Incapacitated condition.'),
-              CharacterEffects.descriptive('You have Resistance to all damage except Force damage.'),
-            ],
-          }),
-        ]),
+        Actions.condition('Superior Defense', {
+          duration: ActionDurations.minutes(1),
+          effects: [
+            CharacterEffects.descriptive('It ends early if you have the Incapacitated condition.'),
+            CharacterEffects.descriptive('You have Resistance to all damage except Force damage.'),
+          ],
+        }),
       ],
     }),
   ],
@@ -1044,12 +1038,10 @@ export const ShadowStep = Abilities.defineAbility('monk/shadow-step', {
       class: ActionClass.Action,
       requirement: 'You are entirely within Dim Light or Darkness.',
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.move(MovementType.Teleport, 60),
-          Actions.descriptive(
-            'You must arrive in an unoccupied space you can see that is also in Dim Light or Darkness. You then have Advantage on the next melee attack you make before the end of the current turn.'
-          ),
-        ]),
+        Actions.move(MovementType.Teleport, 60),
+        Actions.descriptive(
+          'You must arrive in an unoccupied space you can see that is also in Dim Light or Darkness. You then have Advantage on the next melee attack you make before the end of the current turn.'
+        ),
       ],
     }),
   ],
@@ -1081,18 +1073,16 @@ export const CloakOfShadows = Abilities.defineAbility('monk/cloak-of-shadows', {
       class: ActionClass.Action,
       requirement: 'You are entirely within Dim Light or Darkness.',
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition(Invisible, {
-            duration: ActionDurations.minutes(1),
-            effects: [
-              CharacterEffects.descriptive('It ends early if you have the Incapacitated condition or end your turn in Bright Light.'),
-              CharacterEffects.descriptive(
-                'You can move through occupied spaces as if they were Difficult Terrain. If you end your turn in such a space, you are shunted to the last unoccupied space you were in.'
-              ),
-              CharacterEffects.descriptive('You can use your Flurry of Blows without expending any Focus Points.'),
-            ],
-          }),
-        ]),
+        Actions.condition(Invisible, {
+          duration: ActionDurations.minutes(1),
+          effects: [
+            CharacterEffects.descriptive('It ends early if you have the Incapacitated condition or end your turn in Bright Light.'),
+            CharacterEffects.descriptive(
+              'You can move through occupied spaces as if they were Difficult Terrain. If you end your turn in such a space, you are shunted to the last unoccupied space you were in.'
+            ),
+            CharacterEffects.descriptive('You can use your Flurry of Blows without expending any Focus Points.'),
+          ],
+        }),
       ],
     }),
   ],
@@ -1125,41 +1115,39 @@ export const ElementalAttunement = Abilities.defineAbility('monk/elemental-attun
       class: ActionClass.Free,
       trigger: { event: TriggerEvent.TurnStart },
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Elemental Attunement', {
-            duration: ActionDurations.minutes(10),
-            effects: [
-              CharacterEffects.descriptive('It ends early if you have the Incapacitated condition.'),
-              CharacterEffects.descriptive('When you make an Unarmed Strike, your reach is 10 feet greater than normal.'),
-              CharacterEffects.descriptive(
-                `Your Unarmed Strikes can deal ${ElementTypes} damage, as you choose on each hit, rather than their normal damage type.`
-              ),
-            ],
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.HitsWithAttack,
-                source: { tags: [UnarmedAttack] },
-                requirement: 'You dealt one of those damage types, and choose to force the save.',
-                effects: [
-                  Actions.on(ActionRole.Object, [
-                    Actions.test({
-                      offense: WisdomSaveDC,
-                      defense: StrengthSave,
-                      defenderRolls: true,
-                      outcomes: {
-                        success: [
-                          Actions.choose([{ effects: [Actions.move(MovementType.Pull, 10)] }, { effects: [Actions.move(MovementType.Push, 10)] }], {
-                            by: ActionRole.Self,
-                          }),
-                        ],
-                      },
-                    }),
-                  ]),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Elemental Attunement', {
+          duration: ActionDurations.minutes(10),
+          effects: [
+            CharacterEffects.descriptive('It ends early if you have the Incapacitated condition.'),
+            CharacterEffects.descriptive('When you make an Unarmed Strike, your reach is 10 feet greater than normal.'),
+            CharacterEffects.descriptive(
+              `Your Unarmed Strikes can deal ${ElementTypes} damage, as you choose on each hit, rather than their normal damage type.`
+            ),
+          ],
+          triggers: [
+            Actions.trigger({
+              event: TriggerEvent.HitsWithAttack,
+              source: { tags: [UnarmedAttack] },
+              requirement: 'You dealt one of those damage types, and choose to force the save.',
+              effects: [
+                Actions.on(ActionRole.Object, [
+                  Actions.test({
+                    offense: WisdomSaveDC,
+                    defense: StrengthSave,
+                    defenderRolls: true,
+                    outcomes: {
+                      success: [
+                        Actions.choose([{ effects: [Actions.move(MovementType.Pull, 10)] }, { effects: [Actions.move(MovementType.Push, 10)] }], {
+                          by: ActionRole.Self,
+                        }),
+                      ],
+                    },
+                  }),
+                ]),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -1303,9 +1291,7 @@ export const WholenessOfBody = Abilities.defineAbility('monk/wholeness-of-body',
     Actions.action({
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.gainResource(HitPointResourcePool, NumericExpressions.max([1, NumericExpressions.sum([MartialArtsDie, WisdomModifier.variable])])),
-        ]),
+        Actions.gainResource(HitPointResourcePool, NumericExpressions.max([1, NumericExpressions.sum([MartialArtsDie, WisdomModifier.variable])])),
       ],
     }),
   ],

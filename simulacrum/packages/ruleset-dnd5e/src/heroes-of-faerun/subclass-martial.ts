@@ -265,17 +265,15 @@ export const ElementalSmite = Abilities.defineAbility('paladin/elemental-smite',
       class: ActionClass.Free,
       trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You have just cast Divine Smite.' },
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.descriptive('You teleport to an unoccupied space you can see.'),
-          Actions.move(MovementType.Teleport, 30),
-          Actions.condition('Semi-Incorporeal', {
-            duration: Spells.untilEndOfYourNextTurn,
-            effects: [
-              CharacterEffects.descriptive('You have **Resistance** to Bludgeoning, Piercing, and Slashing damage.'),
-              CharacterEffects.descriptive(`You have **Immunity** to ${elementalImmunities}.`),
-            ],
-          }),
-        ]),
+        Actions.descriptive('You teleport to an unoccupied space you can see.'),
+        Actions.move(MovementType.Teleport, 30),
+        Actions.condition('Semi-Incorporeal', {
+          duration: Spells.untilEndOfYourNextTurn,
+          effects: [
+            CharacterEffects.descriptive('You have **Resistance** to Bludgeoning, Piercing, and Slashing damage.'),
+            CharacterEffects.descriptive(`You have **Immunity** to ${elementalImmunities}.`),
+          ],
+        }),
       ],
     }),
     Actions.action({
@@ -367,26 +365,24 @@ export const NobleScion = Abilities.defineAbility('paladin/noble-scion', {
         'You can end the effect early (no action required). You can restore your use of this feature by expending a level 5 spell slot (no action required).',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Noble Scion', {
-            duration: ActionDurations.minutes(10),
-            effects: [CharacterEffects.descriptive('You have a Fly Speed of 60 feet and can hover.')],
-            actions: [
-              Actions.action({
-                name: 'Minor Wish',
-                class: ActionClass.Reaction,
-                costs: [Reactions],
-                trigger: {
-                  event: TriggerEvent.FailsTest,
-                  subject: { targets: [ActionRelation.Origin, ActionRelation.Ally] },
-                  tests: [AbilityCheck, AttackRoll, SavingThrow],
-                  requirement: 'It is you, or an ally in your Aura of Protection.',
-                },
-                effects: [Actions.descriptive('The D20 Test succeeds instead.')],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Noble Scion', {
+          duration: ActionDurations.minutes(10),
+          effects: [CharacterEffects.descriptive('You have a Fly Speed of 60 feet and can hover.')],
+          actions: [
+            Actions.action({
+              name: 'Minor Wish',
+              class: ActionClass.Reaction,
+              costs: [Reactions],
+              trigger: {
+                event: TriggerEvent.FailsTest,
+                subject: { targets: [ActionRelation.Origin, ActionRelation.Ally] },
+                tests: [AbilityCheck, AttackRoll, SavingThrow],
+                requirement: 'It is you, or an ally in your Aura of Protection.',
+              },
+              effects: [Actions.descriptive('The D20 Test succeeds instead.')],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -460,11 +456,7 @@ export const HuntersRime = Abilities.defineAbility('ranger/hunters-rime', {
       name: 'Protective Rime',
       class: ActionClass.Free,
       requirement: "You cast Hunter's Mark.",
-      effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(1, 10), RangerLevel.variable])),
-        ]),
-      ],
+      effects: [Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(1, 10), RangerLevel.variable]))],
     }),
   ],
 })
@@ -547,25 +539,23 @@ export const FrozenHaunt = Abilities.defineAbility('ranger/frozen-haunt', {
       class: ActionClass.Free,
       requirement: "You cast Hunter's Mark.",
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Frozen Haunt', {
-            effects: [
-              CharacterEffects.descriptive('You have **Immunity** to Cold damage.'),
-              CharacterEffects.descriptive(`You have **Immunity** to ${elementalImmunities}.`),
-              CharacterEffects.descriptive(
-                'You can move through creatures and objects as if they were Difficult Terrain. If the form ends while you are inside one, you are shunted to the nearest unoccupied space.'
-              ),
-            ],
-            triggers: [
-              Actions.trigger({ event: TriggerEvent.TurnStart, effects: [frozenSoul] }),
-              Actions.trigger({
-                event: TriggerEvent.TurnEnd,
-                requirement: 'You are inside a creature or an object.',
-                effects: [Actions.damage(RandomExpressions.dice(1, 10), Force)],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Frozen Haunt', {
+          effects: [
+            CharacterEffects.descriptive('You have **Immunity** to Cold damage.'),
+            CharacterEffects.descriptive(`You have **Immunity** to ${elementalImmunities}.`),
+            CharacterEffects.descriptive(
+              'You can move through creatures and objects as if they were Difficult Terrain. If the form ends while you are inside one, you are shunted to the nearest unoccupied space.'
+            ),
+          ],
+          triggers: [
+            Actions.trigger({ event: TriggerEvent.TurnStart, effects: [frozenSoul] }),
+            Actions.trigger({
+              event: TriggerEvent.TurnEnd,
+              requirement: 'You are inside a creature or an object.',
+              effects: [Actions.damage(RandomExpressions.dice(1, 10), Force)],
+            }),
+          ],
+        }),
         frozenSoul,
       ],
     }),
@@ -659,7 +649,7 @@ export const Bloodthirst = Abilities.defineAbility('rogue/bloodthirst', {
         requirement: 'You can see the enemy, and the damage leaves it Bloodied but not killed outright.',
       },
       effects: [
-        Actions.on(ActionRole.Self, [Actions.move(MovementType.Teleport, null, { destination: { within: 5, of: ActionRole.Subject } })]),
+        Actions.move(MovementType.Teleport, null, { destination: { within: 5, of: ActionRole.Subject } }),
         Actions.select({ range: AttackRange, effects: [Actions.useAttack({ tags: [Melee] })] }),
       ],
     }),

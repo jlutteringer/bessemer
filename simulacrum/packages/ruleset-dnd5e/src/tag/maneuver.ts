@@ -74,10 +74,7 @@ export const BaitAndSwitch = Abilities.defineAbility('maneuver/bait-and-switch',
       class: ActionClass.Free,
       costs: [SuperiorityDice],
       effects: [
-        Actions.choose([
-          { effects: [Actions.on(ActionRole.Self, [armorClassBonus])] },
-          { effects: [Actions.select({ range: 5, targets: ['Ally'], effects: [armorClassBonus] })] },
-        ]),
+        Actions.choose([{ effects: [armorClassBonus] }, { effects: [Actions.select({ range: 5, targets: ['Ally'], effects: [armorClassBonus] })] }]),
       ],
     }),
   ],
@@ -166,7 +163,7 @@ export const EvasiveFootwork = Abilities.defineAbility('maneuver/evasive-footwor
       description: 'You take the Disengage action.',
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions, SuperiorityDice],
-      effects: [Actions.on(ActionRole.Self, [armorClassBonus])],
+      effects: [armorClassBonus],
     }),
   ],
 })

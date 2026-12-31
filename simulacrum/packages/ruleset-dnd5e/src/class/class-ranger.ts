@@ -361,12 +361,10 @@ export const Tireless = Abilities.defineAbility('ranger/tireless', {
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions, { cost: 1 }],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.gainResource(
-            TemporaryHitPointResourcePool,
-            NumericExpressions.max([1, NumericExpressions.sum([RandomExpressions.dice(1, 8), WisdomModifier.variable])])
-          ),
-        ]),
+        Actions.gainResource(
+          TemporaryHitPointResourcePool,
+          NumericExpressions.max([1, NumericExpressions.sum([RandomExpressions.dice(1, 8), WisdomModifier.variable])])
+        ),
       ],
     }),
   ],
@@ -431,7 +429,7 @@ export const NaturesVeil = Abilities.defineAbility('ranger/natures-veil', {
   actions: [
     Actions.action({
       class: ActionClass.Action,
-      effects: [Actions.on(ActionRole.Self, [Actions.condition(Invisible, { duration: Spells.untilEndOfYourNextTurn })])],
+      effects: [Actions.condition(Invisible, { duration: Spells.untilEndOfYourNextTurn })],
     }),
   ],
 })
@@ -1157,7 +1155,7 @@ export const ShadowyDodge = Abilities.defineAbility('ranger/shadowy-dodge', {
         subject: { targets: [ActionRelation.Ally, ActionRelation.Enemy] },
         object: ActionRole.Self,
       },
-      effects: [Actions.on(ActionRole.Self, [Actions.move(MovementType.Teleport, 30)])],
+      effects: [Actions.move(MovementType.Teleport, 30)],
     }),
   ],
 })

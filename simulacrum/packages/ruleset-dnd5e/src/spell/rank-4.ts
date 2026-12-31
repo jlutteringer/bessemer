@@ -207,28 +207,19 @@ export const Blight = Abilities.defineAbility('spell/blight', {
   universal: false,
   tags: [Spell, Rank4, Necromancy, Druid, Sorcerer, Warlock, Wizard],
   actions: [
-    Actions.action({
+    Actions.attack({
       name: 'Blight',
       description:
         "**Components:** V, S · **Duration:** Instantaneous\n\nYou must be able to see the target. A Plant creature automatically fails the save.\n\nYou can instead target a nonmagical plant that isn't a creature, such as a tree or shrub. It withers and dies without a save.\n\n**Higher-Level Slot:** +1d8 damage per slot level above 4.",
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [
-        Actions.select({
-          range: 30,
-          effects: [
-            Actions.test({
-              offense: PlayerCharacteristics.SpellSaveDC,
-              defense: ConstitutionSave,
-              defenderRolls: true,
-              outcomes: {
-                success: [Actions.damage(RandomExpressions.dice(8, 8), Necrotic)],
-                failure: [Actions.damage(Actions.half(TestDamage))],
-              },
-            }),
-          ],
-        }),
-      ],
+      range: 30,
+      offense: PlayerCharacteristics.SpellSaveDC,
+      defense: ConstitutionSave,
+      defenderRolls: true,
+      dice: RandomExpressions.dice(8, 8),
+      damageType: Necrotic,
+      outcomes: { failure: [Actions.damage(Actions.half(TestDamage))] },
     }),
   ],
 })
@@ -1367,42 +1358,32 @@ export const PhantasmalKiller = Abilities.defineAbility('spell/phantasmal-killer
   universal: false,
   tags: [Spell, Rank4, Illusion, Bard, Wizard, Concentration],
   actions: [
-    Actions.action({
+    Actions.attack({
       name: 'Phantasmal Killer',
       description:
         '**Components:** V, S · **Duration:** Concentration, up to 1 minute\n\nYou must be able to see the target. Only it sees the illusion of its deepest fears.\n\n**Higher-Level Slot:** +1d10 damage per slot level above 4.',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [
-        Actions.select({
-          range: 120,
-          effects: [
-            Actions.test({
-              offense: PlayerCharacteristics.SpellSaveDC,
-              defense: WisdomSave,
-              defenderRolls: true,
-              outcomes: {
-                success: [
-                  Actions.damage(RandomExpressions.dice(4, 10), Psychic),
-                  Actions.condition('Phantasmal Killer', {
-                    duration: [
-                      Duration.Concentration,
-                      ActionDurations.minutes(1),
-                      ActionDurations.endsOn(
-                        { event: 'TurnEnd' },
-                        { offense: PlayerCharacteristics.SpellSaveDC, defense: WisdomSave, defenderRolls: true }
-                      ),
-                    ],
-                    effects: [CharacterEffects.descriptive('It has Disadvantage on ability checks and attack rolls.')],
-                    triggers: [Actions.trigger({ event: TriggerEvent.FailsSave, effects: [Actions.damage(RandomExpressions.dice(4, 10), Psychic)] })],
-                  }),
-                ],
-                failure: [Actions.damage(Actions.half(TestDamage))],
-              },
-            }),
-          ],
-        }),
-      ],
+      range: 120,
+      offense: PlayerCharacteristics.SpellSaveDC,
+      defense: WisdomSave,
+      defenderRolls: true,
+      dice: RandomExpressions.dice(4, 10),
+      damageType: Psychic,
+      outcomes: {
+        success: [
+          Actions.condition('Phantasmal Killer', {
+            duration: [
+              Duration.Concentration,
+              ActionDurations.minutes(1),
+              ActionDurations.endsOn({ event: 'TurnEnd' }, { offense: PlayerCharacteristics.SpellSaveDC, defense: WisdomSave, defenderRolls: true }),
+            ],
+            effects: [CharacterEffects.descriptive('It has Disadvantage on ability checks and attack rolls.')],
+            triggers: [Actions.trigger({ event: TriggerEvent.FailsSave, effects: [Actions.damage(RandomExpressions.dice(4, 10), Psychic)] })],
+          }),
+        ],
+        failure: [Actions.damage(Actions.half(TestDamage))],
+      },
     }),
   ],
 })

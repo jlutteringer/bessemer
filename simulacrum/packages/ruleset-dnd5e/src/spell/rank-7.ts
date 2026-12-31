@@ -196,28 +196,19 @@ export const FingerOfDeath = Abilities.defineAbility('spell/finger-of-death', {
   universal: false,
   tags: [Spell, Rank7, Necromancy, Sorcerer, Warlock, Wizard],
   actions: [
-    Actions.action({
+    Actions.attack({
       name: 'Finger of Death',
       description:
         '**Components:** V, S · **Duration:** Instantaneous\n\nYou must be able to see the target. A Humanoid killed by this spell rises at the start of your next turn as a Zombie that follows your verbal orders.',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [
-        Actions.select({
-          range: 60,
-          effects: [
-            Actions.test({
-              offense: PlayerCharacteristics.SpellSaveDC,
-              defense: ConstitutionSave,
-              defenderRolls: true,
-              outcomes: {
-                success: [Actions.damage(NumericExpressions.sum([RandomExpressions.dice(7, 8), 30]), Necrotic)],
-                failure: [Actions.damage(Actions.half(TestDamage))],
-              },
-            }),
-          ],
-        }),
-      ],
+      range: 60,
+      offense: PlayerCharacteristics.SpellSaveDC,
+      defense: ConstitutionSave,
+      defenderRolls: true,
+      dice: NumericExpressions.sum([RandomExpressions.dice(7, 8), 30]),
+      damageType: Necrotic,
+      outcomes: { failure: [Actions.damage(Actions.half(TestDamage))] },
     }),
   ],
 })

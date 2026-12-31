@@ -286,32 +286,25 @@ export const Disintegrate = Abilities.defineAbility('spell/disintegrate', {
   universal: false,
   tags: [Spell, Rank6, Transmutation, Sorcerer, Wizard],
   actions: [
-    Actions.action({
+    Actions.attack({
       name: 'Disintegrate',
       description:
         '**Components:** V, S, M (a lodestone and dust) · **Duration:** Instantaneous\n\nYou must be able to see the target. Instead of a creature, you can target a nonmagical object or a creation of magical force, such as a Wall of Force. The spell automatically disintegrates it if it is Large or smaller, or a 10-foot-Cube portion of it if it is Huge or larger.\n\n**Higher-Level Slot:** +3d6 damage per slot level above 6.',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [
-        Actions.select({
-          range: 60,
-          effects: [
-            Actions.test({
-              offense: PlayerCharacteristics.SpellSaveDC,
-              defense: DexteritySave,
-              defenderRolls: true,
-              outcomes: {
-                success: [
-                  Actions.damage(NumericExpressions.sum([RandomExpressions.dice(10, 6), 40]), Force),
-                  Actions.descriptive(
-                    'If this damage reduces it to 0 Hit Points, it and everything nonmagical it is wearing and carrying turn to gray dust. Only a True Resurrection or Wish spell can revive it.'
-                  ),
-                ],
-              },
-            }),
-          ],
-        }),
-      ],
+      range: 60,
+      offense: PlayerCharacteristics.SpellSaveDC,
+      defense: DexteritySave,
+      defenderRolls: true,
+      dice: NumericExpressions.sum([RandomExpressions.dice(10, 6), 40]),
+      damageType: Force,
+      outcomes: {
+        success: [
+          Actions.descriptive(
+            'If this damage reduces it to 0 Hit Points, it and everything nonmagical it is wearing and carrying turn to gray dust. Only a True Resurrection or Wish spell can revive it.'
+          ),
+        ],
+      },
     }),
   ],
 })
@@ -389,19 +382,17 @@ export const Eyebite = Abilities.defineAbility('spell/eyebite', {
       costs: [ActionEconomy.Actions],
       effects: [
         eyebite,
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Eyebite', {
-            duration: [Duration.Concentration, ActionDurations.minutes(1)],
-            actions: [
-              Actions.action({
-                name: 'Target Another Creature',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.Actions],
-                effects: [eyebite],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Eyebite', {
+          duration: [Duration.Concentration, ActionDurations.minutes(1)],
+          actions: [
+            Actions.action({
+              name: 'Target Another Creature',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.Actions],
+              effects: [eyebite],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -538,31 +529,22 @@ export const Harm = Abilities.defineAbility('spell/harm', {
   universal: false,
   tags: [Spell, Rank6, Necromancy, Cleric],
   actions: [
-    Actions.action({
+    Actions.attack({
       name: 'Harm',
       description:
         "**Components:** V, S · **Duration:** Instantaneous\n\nYou must be able to see the target. The spell can't reduce its Hit Point maximum below 1.",
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [
-        Actions.select({
-          range: 60,
-          effects: [
-            Actions.test({
-              offense: PlayerCharacteristics.SpellSaveDC,
-              defense: ConstitutionSave,
-              defenderRolls: true,
-              outcomes: {
-                success: [
-                  Actions.damage(RandomExpressions.dice(14, 6), Necrotic),
-                  Actions.descriptive('Its Hit Point maximum is reduced by the amount of Necrotic damage it took.'),
-                ],
-                failure: [Actions.damage(Actions.half(TestDamage))],
-              },
-            }),
-          ],
-        }),
-      ],
+      range: 60,
+      offense: PlayerCharacteristics.SpellSaveDC,
+      defense: ConstitutionSave,
+      defenderRolls: true,
+      dice: RandomExpressions.dice(14, 6),
+      damageType: Necrotic,
+      outcomes: {
+        success: [Actions.descriptive('Its Hit Point maximum is reduced by the amount of Necrotic damage it took.')],
+        failure: [Actions.damage(Actions.half(TestDamage))],
+      },
     }),
   ],
 })
@@ -635,48 +617,46 @@ export const MagicJar = Abilities.defineAbility('spell/magic-jar', {
       costs: [],
       annotation: '1 minute',
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Magic Jar', {
-            duration: ActionDurations.unlimited(),
-            actions: [
-              Actions.action({
-                name: 'Possess a Humanoid',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.Actions],
-                effects: [
-                  Actions.select({
-                    range: 100,
-                    filter: [Humanoid],
-                    effects: [
-                      Actions.test({
-                        offense: PlayerCharacteristics.SpellSaveDC,
-                        defense: CharismaSave,
-                        defenderRolls: true,
-                        outcomes: {
-                          success: [Actions.descriptive('Your soul enters its body, and its soul is trapped in the container.')],
-                          failure: [Actions.descriptive("You can't try to possess it again for 24 hours.")],
-                        },
-                      }),
-                    ],
-                  }),
-                  Actions.descriptive(
-                    "Your soul must be in the container, and you must be able to see the target. Creatures warded by Protection from Evil and Good or Magic Circle can't be possessed."
-                  ),
-                ],
-              }),
-              Actions.action({
-                name: 'Return to the Container',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.Actions],
-                effects: [
-                  Actions.descriptive(
-                    "While possessing a body within 100 feet of the container, you return to the container, and the host's soul returns to its body."
-                  ),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Magic Jar', {
+          duration: ActionDurations.unlimited(),
+          actions: [
+            Actions.action({
+              name: 'Possess a Humanoid',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.Actions],
+              effects: [
+                Actions.select({
+                  range: 100,
+                  filter: [Humanoid],
+                  effects: [
+                    Actions.test({
+                      offense: PlayerCharacteristics.SpellSaveDC,
+                      defense: CharismaSave,
+                      defenderRolls: true,
+                      outcomes: {
+                        success: [Actions.descriptive('Your soul enters its body, and its soul is trapped in the container.')],
+                        failure: [Actions.descriptive("You can't try to possess it again for 24 hours.")],
+                      },
+                    }),
+                  ],
+                }),
+                Actions.descriptive(
+                  "Your soul must be in the container, and you must be able to see the target. Creatures warded by Protection from Evil and Good or Magic Circle can't be possessed."
+                ),
+              ],
+            }),
+            Actions.action({
+              name: 'Return to the Container',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.Actions],
+              effects: [
+                Actions.descriptive(
+                  "While possessing a body within 100 feet of the container, you return to the container, and the host's soul returns to its body."
+                ),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -1058,24 +1038,22 @@ export const Sunbeam = Abilities.defineAbility('spell/sunbeam', {
       costs: [ActionEconomy.Actions],
       effects: [
         sunbeamLine,
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Sunbeam', {
-            duration: [Duration.Concentration, ActionDurations.minutes(1)],
-            effects: [
-              CharacterEffects.descriptive(
-                'A mote above you sheds Bright Light in a 30-foot radius and Dim Light for an additional 30 feet. This light is sunlight.'
-              ),
-            ],
-            actions: [
-              Actions.action({
-                name: 'New Line of Radiance',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.Actions],
-                effects: [sunbeamLine],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Sunbeam', {
+          duration: [Duration.Concentration, ActionDurations.minutes(1)],
+          effects: [
+            CharacterEffects.descriptive(
+              'A mote above you sheds Bright Light in a 30-foot radius and Dim Light for an additional 30 feet. This light is sunlight.'
+            ),
+          ],
+          actions: [
+            Actions.action({
+              name: 'New Line of Radiance',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.Actions],
+              effects: [sunbeamLine],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -1311,7 +1289,7 @@ export const WordOfRecall = Abilities.defineAbility('spell/word-of-recall', {
         '**Range:** 5 feet · **Components:** V · **Duration:** Instantaneous\n\nThe other creatures must be willing. You designate a location, such as a temple, as your sanctuary by casting this spell there. If you cast it without having prepared a sanctuary, it has no effect.',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [Actions.on(ActionRole.Self, [recall]), Actions.select({ range: 5, count: 5, effects: [recall] })],
+      effects: [recall, Actions.select({ range: 5, count: 5, effects: [recall] })],
     }),
   ],
 })

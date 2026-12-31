@@ -57,47 +57,45 @@ export const WrathOfTheWild = Abilities.defineAbility('ranger/wrath-of-the-wild'
       class: ActionClass.Action,
       costs: [BonusActions, Ranger.FavoredEnemy.resource],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Wrath of the Wild', {
-            duration: ActionDurations.minutes(1),
-            effects: [Actions.bonus(ArmorClass, 1)],
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.TurnStart,
-                effects: [
-                  Actions.select({
-                    area: { type: AreaShape.Sphere, radius: 10 },
-                    targets: [ActionRelation.Enemy],
-                    count: Maths.Infinity,
-                    effects: [
-                      Actions.test({
-                        offense: PlayerCharacteristics.SpellSaveDC,
-                        defense: WisdomSave,
-                        defenderRolls: true,
-                        outcomes: { success: [Actions.condition(Frightened, { duration: Spells.untilStartOfYourNextTurn })] },
-                      }),
-                    ],
-                  }),
-                ],
-              }),
-            ],
-            actions: [
-              Actions.action({
-                name: 'Prowling Retribution',
-                description: 'You make an **Opportunity Attack** against the creature that dealt the damage.',
-                class: ActionClass.Reaction,
-                costs: [Reactions],
-                trigger: {
-                  event: TriggerEvent.TakesDamage,
-                  subject: { targets: [ActionRelation.Origin, ActionRelation.Ally] },
-                  object: { targets: [ActionRelation.Ally, ActionRelation.Enemy], range: 5 },
-                  requirement: 'The creature that dealt the damage is within 5 feet of you, and you can see it.',
-                },
-                effects: [Actions.on(ActionRole.Object, [Actions.useAttack({ tags: [Melee] })])],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Wrath of the Wild', {
+          duration: ActionDurations.minutes(1),
+          effects: [Actions.bonus(ArmorClass, 1)],
+          triggers: [
+            Actions.trigger({
+              event: TriggerEvent.TurnStart,
+              effects: [
+                Actions.select({
+                  area: { type: AreaShape.Sphere, radius: 10 },
+                  targets: [ActionRelation.Enemy],
+                  count: Maths.Infinity,
+                  effects: [
+                    Actions.test({
+                      offense: PlayerCharacteristics.SpellSaveDC,
+                      defense: WisdomSave,
+                      defenderRolls: true,
+                      outcomes: { success: [Actions.condition(Frightened, { duration: Spells.untilStartOfYourNextTurn })] },
+                    }),
+                  ],
+                }),
+              ],
+            }),
+          ],
+          actions: [
+            Actions.action({
+              name: 'Prowling Retribution',
+              description: 'You make an **Opportunity Attack** against the creature that dealt the damage.',
+              class: ActionClass.Reaction,
+              costs: [Reactions],
+              trigger: {
+                event: TriggerEvent.TakesDamage,
+                subject: { targets: [ActionRelation.Origin, ActionRelation.Ally] },
+                object: { targets: [ActionRelation.Ally, ActionRelation.Enemy], range: 5 },
+                requirement: 'The creature that dealt the damage is within 5 feet of you, and you can see it.',
+              },
+              effects: [Actions.on(ActionRole.Object, [Actions.useAttack({ tags: [Melee] })])],
+            }),
+          ],
+        }),
         Actions.select({
           area: { type: AreaShape.Sphere, radius: 10 },
           targets: [ActionRelation.Enemy],
@@ -124,11 +122,7 @@ export const HungeringStrike = Abilities.defineAbility('ranger/hungering-might',
     Actions.trigger({
       event: TriggerEvent.HitsWithAttack,
       requirement: 'You are transformed by Wrath of the Wild, and are Bloodied when you hit.',
-      effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(1, 10), WisdomModifier.variable])),
-        ]),
-      ],
+      effects: [Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(1, 10), WisdomModifier.variable]))],
     }),
   ],
 })
@@ -155,16 +149,16 @@ export const RotAndViolence = Traits.defineTrait('ranger/rot-and-violence', {
       WrathOfTheWild,
       Attributes.modifier(
         Patches.all([
-          Patches.at('actions[0].effects[0].effects[0].effects[0]', Patches.set(Actions.bonus(ArmorClass, 2))),
+          Patches.at('actions[0].effects[0].effects[0]', Patches.set(Actions.bonus(ArmorClass, 2))),
           Patches.at(
-            'actions[0].effects[0].effects[0].effects',
+            'actions[0].effects[0].effects',
             Patches.concatenate([
               CharacterEffects.descriptive(
                 "**Strangling Roots:** when you hit a creature with an attack roll using a weapon, you can activate the **Sap** or **Slow** mastery property in addition to a different mastery property you're using with that weapon."
               ),
             ])
           ),
-          Patches.at('actions[0].effects[0].effects[0].triggers[0].effects[0].effects[0].outcomes.success', Patches.concatenate([menacingAura])),
+          Patches.at('actions[0].effects[0].triggers[0].effects[0].effects[0].outcomes.success', Patches.concatenate([menacingAura])),
           Patches.at('actions[0].effects[1].effects[0].outcomes.success', Patches.concatenate([menacingAura])),
         ])
       )
@@ -1032,7 +1026,7 @@ export const UseSoulTrinkets = Abilities.defineAbility('rogue/soul-trinkets', {
       class: ActionClass.Reaction,
       costs: [Reactions],
       requirement: 'A creature you can see within 30 feet of you dies.',
-      effects: [Actions.on(ActionRole.Self, [Actions.gainResource(SoulTrinkets, 1)])],
+      effects: [Actions.gainResource(SoulTrinkets, 1)],
     }),
   ],
 })
@@ -1068,23 +1062,21 @@ export const GhostWalk = Abilities.defineAbility('rogue/ghost-walk', {
       description: 'You can end the form early (no action required).',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Ghost Walk', {
-            duration: ActionDurations.minutes(10),
-            effects: [
-              CharacterEffects.descriptive('You have a Fly Speed of 10 feet and can hover.'),
-              CharacterEffects.descriptive('Attack rolls have Disadvantage against you.'),
-              CharacterEffects.descriptive('You can move through creatures and objects as if they were Difficult Terrain.'),
-            ],
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.TurnEnd,
-                requirement: 'You are inside a creature or an object.',
-                effects: [Actions.damage(RandomExpressions.dice(1, 10), Force)],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Ghost Walk', {
+          duration: ActionDurations.minutes(10),
+          effects: [
+            CharacterEffects.descriptive('You have a Fly Speed of 10 feet and can hover.'),
+            CharacterEffects.descriptive('Attack rolls have Disadvantage against you.'),
+            CharacterEffects.descriptive('You can move through creatures and objects as if they were Difficult Terrain.'),
+          ],
+          triggers: [
+            Actions.trigger({
+              event: TriggerEvent.TurnEnd,
+              requirement: 'You are inside a creature or an object.',
+              effects: [Actions.damage(RandomExpressions.dice(1, 10), Force)],
+            }),
+          ],
+        }),
       ],
     }),
     Actions.action({

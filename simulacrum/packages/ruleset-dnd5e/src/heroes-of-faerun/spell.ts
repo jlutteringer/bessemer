@@ -93,48 +93,46 @@ export const AlustrielsMooncloak = Abilities.defineAbility('spell/alustriels-moo
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Mooncloak', {
-            duration: [Concentration, ActionDurations.minutes(1)],
-            effects: [
-              CharacterEffects.descriptive(
-                'While in the Emanation, you and your allies have Half Cover and Resistance to Cold, Lightning, and Radiant damage.'
-              ),
-              CharacterEffects.descriptive('Using Liberation or Respite ends the spell immediately.'),
-            ],
-            actions: [
-              Actions.action({
-                name: 'Liberation',
-                class: ActionClass.Reaction,
-                costs: [ActionEconomy.Reactions],
-                trigger: {
-                  event: TriggerEvent.FailsTest,
-                  tests: [SavingThrow],
-                  requirement: 'The save was to avoid or end the Frightened, Grappled, or Restrained condition.',
-                },
-                effects: [Actions.descriptive('You succeed instead.'), Actions.expire()],
-              }),
-              Actions.action({
-                name: 'Respite',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.Actions],
-                effects: [
-                  Actions.select({
-                    range: 20,
-                    targets: [ActionRelation.Origin, ActionRelation.Ally],
-                    effects: [
-                      Actions.gainResource(
-                        HitPointResourcePool,
-                        NumericExpressions.sum([RandomExpressions.dice(4, 10), PlayerCharacteristics.SpellcastingModifier.variable])
-                      ),
-                    ],
-                  }),
-                  Actions.expire(),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Mooncloak', {
+          duration: [Concentration, ActionDurations.minutes(1)],
+          effects: [
+            CharacterEffects.descriptive(
+              'While in the Emanation, you and your allies have Half Cover and Resistance to Cold, Lightning, and Radiant damage.'
+            ),
+            CharacterEffects.descriptive('Using Liberation or Respite ends the spell immediately.'),
+          ],
+          actions: [
+            Actions.action({
+              name: 'Liberation',
+              class: ActionClass.Reaction,
+              costs: [ActionEconomy.Reactions],
+              trigger: {
+                event: TriggerEvent.FailsTest,
+                tests: [SavingThrow],
+                requirement: 'The save was to avoid or end the Frightened, Grappled, or Restrained condition.',
+              },
+              effects: [Actions.descriptive('You succeed instead.'), Actions.expire()],
+            }),
+            Actions.action({
+              name: 'Respite',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.Actions],
+              effects: [
+                Actions.select({
+                  range: 20,
+                  targets: [ActionRelation.Origin, ActionRelation.Ally],
+                  effects: [
+                    Actions.gainResource(
+                      HitPointResourcePool,
+                      NumericExpressions.sum([RandomExpressions.dice(4, 10), PlayerCharacteristics.SpellcastingModifier.variable])
+                    ),
+                  ],
+                }),
+                Actions.expire(),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -234,39 +232,37 @@ export const CacophonicShield = Abilities.defineAbility('spell/cacophonic-shield
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Cacophonic Shield', {
-            duration: [Concentration, ActionDurations.minutes(10)],
-            effects: [
-              CharacterEffects.descriptive('You have Resistance to Thunder damage, and ranged attack rolls against you have Disadvantage.'),
-              CharacterEffects.descriptive(
-                `A creature also makes the save below when the Emanation enters its space and when it enters the Emanation. ${oncePerTurn}`
-              ),
-            ],
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.TurnEnd,
-                subject: { range: 10 },
-                effects: [
-                  Actions.on(ActionRole.Subject, [
-                    Actions.test({
-                      offense: PlayerCharacteristics.SpellSaveDC,
-                      defense: ConstitutionSave,
-                      defenderRolls: true,
-                      outcomes: {
-                        success: [
-                          Actions.damage(RandomExpressions.dice(3, 6), Thunder),
-                          Actions.condition(Deafened, { duration: untilStartOfYourNextTurn }),
-                        ],
-                        failure: [Actions.damage(Actions.half(TestDamage))],
-                      },
-                    }),
-                  ]),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Cacophonic Shield', {
+          duration: [Concentration, ActionDurations.minutes(10)],
+          effects: [
+            CharacterEffects.descriptive('You have Resistance to Thunder damage, and ranged attack rolls against you have Disadvantage.'),
+            CharacterEffects.descriptive(
+              `A creature also makes the save below when the Emanation enters its space and when it enters the Emanation. ${oncePerTurn}`
+            ),
+          ],
+          triggers: [
+            Actions.trigger({
+              event: TriggerEvent.TurnEnd,
+              subject: { range: 10 },
+              effects: [
+                Actions.on(ActionRole.Subject, [
+                  Actions.test({
+                    offense: PlayerCharacteristics.SpellSaveDC,
+                    defense: ConstitutionSave,
+                    defenderRolls: true,
+                    outcomes: {
+                      success: [
+                        Actions.damage(RandomExpressions.dice(3, 6), Thunder),
+                        Actions.condition(Deafened, { duration: untilStartOfYourNextTurn }),
+                      ],
+                      failure: [Actions.damage(Actions.half(TestDamage))],
+                    },
+                  }),
+                ]),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -415,37 +411,35 @@ export const Dirge = Abilities.defineAbility('spell/dirge', {
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Dirge', {
-            duration: [Concentration, ActionDurations.minutes(1)],
-            effects: [
-              CharacterEffects.descriptive("Any creature you didn't exempt can't regain Hit Points while in the Emanation."),
-              CharacterEffects.descriptive(
-                `Such a creature also makes the save below when the Emanation enters its space and when it enters the Emanation. ${oncePerTurn}`
-              ),
-              CharacterEffects.descriptive('A creature that succeeds on the save also has its Speed halved.'),
-            ],
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.TurnEnd,
-                subject: { range: 60 },
-                effects: [
-                  Actions.on(ActionRole.Subject, [
-                    Actions.test({
-                      offense: PlayerCharacteristics.SpellSaveDC,
-                      defense: ConstitutionSave,
-                      defenderRolls: true,
-                      outcomes: {
-                        success: [Actions.damage(RandomExpressions.dice(3, 10), Necrotic), Actions.condition(Prone)],
-                        failure: [Actions.damage(Actions.half(TestDamage))],
-                      },
-                    }),
-                  ]),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Dirge', {
+          duration: [Concentration, ActionDurations.minutes(1)],
+          effects: [
+            CharacterEffects.descriptive("Any creature you didn't exempt can't regain Hit Points while in the Emanation."),
+            CharacterEffects.descriptive(
+              `Such a creature also makes the save below when the Emanation enters its space and when it enters the Emanation. ${oncePerTurn}`
+            ),
+            CharacterEffects.descriptive('A creature that succeeds on the save also has its Speed halved.'),
+          ],
+          triggers: [
+            Actions.trigger({
+              event: TriggerEvent.TurnEnd,
+              subject: { range: 60 },
+              effects: [
+                Actions.on(ActionRole.Subject, [
+                  Actions.test({
+                    offense: PlayerCharacteristics.SpellSaveDC,
+                    defense: ConstitutionSave,
+                    defenderRolls: true,
+                    outcomes: {
+                      success: [Actions.damage(RandomExpressions.dice(3, 10), Necrotic), Actions.condition(Prone)],
+                      failure: [Actions.damage(Actions.half(TestDamage))],
+                    },
+                  }),
+                ]),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -504,47 +498,45 @@ export const ElminstersEffulgentSpheres = Abilities.defineAbility('spell/elminst
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Effulgent Spheres', {
-            duration: ActionDurations.hours(1),
-            stacks: 6,
-            actions: [
-              Actions.action({
-                name: 'Absorb Energy',
-                class: ActionClass.Reaction,
-                costs: [ActionEconomy.Reactions],
-                trigger: { event: TriggerEvent.TakesDamage, damageTypes: [Acid, Cold, Fire, Lightning, Thunder] },
-                effects: [
-                  Actions.condition('Absorb Energy', {
-                    duration: untilStartOfYourNextTurn,
-                    effects: [CharacterEffects.descriptive("You have Resistance to the triggering damage's type, including against that damage.")],
-                  }),
-                  Actions.removeStacks(1),
-                ],
-              }),
-              Actions.action({
-                name: 'Energy Blast',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.BonusActions],
-                effects: [
-                  Actions.descriptive('This is a ranged spell attack, and it expends the sphere whether or not it hits.'),
-                  Actions.select({
-                    range: 120,
-                    types: [TargetType.Creature, TargetType.Object],
-                    effects: [
-                      Actions.test({
-                        offense: PlayerCharacteristics.SpellAttack,
-                        defense: PlayerCharacteristics.ArmorClass,
-                        outcomes: { success: [Actions.damage(RandomExpressions.dice(3, 6), elementalChoice)] },
-                      }),
-                    ],
-                  }),
-                  Actions.removeStacks(1),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Effulgent Spheres', {
+          duration: ActionDurations.hours(1),
+          stacks: 6,
+          actions: [
+            Actions.action({
+              name: 'Absorb Energy',
+              class: ActionClass.Reaction,
+              costs: [ActionEconomy.Reactions],
+              trigger: { event: TriggerEvent.TakesDamage, damageTypes: [Acid, Cold, Fire, Lightning, Thunder] },
+              effects: [
+                Actions.condition('Absorb Energy', {
+                  duration: untilStartOfYourNextTurn,
+                  effects: [CharacterEffects.descriptive("You have Resistance to the triggering damage's type, including against that damage.")],
+                }),
+                Actions.removeStacks(1),
+              ],
+            }),
+            Actions.action({
+              name: 'Energy Blast',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.BonusActions],
+              effects: [
+                Actions.descriptive('This is a ranged spell attack, and it expends the sphere whether or not it hits.'),
+                Actions.select({
+                  range: 120,
+                  types: [TargetType.Creature, TargetType.Object],
+                  effects: [
+                    Actions.test({
+                      offense: PlayerCharacteristics.SpellAttack,
+                      defense: PlayerCharacteristics.ArmorClass,
+                      outcomes: { success: [Actions.damage(RandomExpressions.dice(3, 6), elementalChoice)] },
+                    }),
+                  ],
+                }),
+                Actions.removeStacks(1),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -561,17 +553,13 @@ export const ElminstersElusion = Abilities.defineAbility('spell/elminsters-elusi
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition("Elminster's Elusion", {
-            duration: [Concentration, ActionDurations.minutes(10)],
-            effects: [
-              CharacterEffects.descriptive('You have Advantage on saving throws against spells and magical effects.'),
-              CharacterEffects.descriptive(
-                'When you succeed on such a save and would normally take half as much damage, you take no damage instead.'
-              ),
-            ],
-          }),
-        ]),
+        Actions.condition("Elminster's Elusion", {
+          duration: [Concentration, ActionDurations.minutes(10)],
+          effects: [
+            CharacterEffects.descriptive('You have Advantage on saving throws against spells and magical effects.'),
+            CharacterEffects.descriptive('When you succeed on such a save and would normally take half as much damage, you take no damage instead.'),
+          ],
+        }),
       ],
     }),
   ],
@@ -607,33 +595,31 @@ export const HolyStarOfMystra = Abilities.defineAbility('spell/holy-star-of-myst
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Holy Star', {
-            duration: [Concentration, ActionDurations.minutes(1)],
-            effects: [CharacterEffects.descriptive('You have Three-Quarters Cover.')],
-            actions: [
-              Actions.action({
-                name: 'Shining Bolt',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.BonusActions],
-                requirement: onYourLaterTurns,
-                effects: [shiningBolt],
-              }),
-              Actions.action({
-                name: 'Deflect Spell',
-                class: ActionClass.Reaction,
-                costs: [ActionEconomy.Reactions],
-                requirement:
-                  "You succeeded on a saving throw against a spell of level 7 or lower that targeted only you and didn't create an area of effect.",
-                effects: [
-                  Actions.descriptive(
-                    "The spell is turned back on its caster, who makes a saving throw against it using the caster's own spell save DC."
-                  ),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Holy Star', {
+          duration: [Concentration, ActionDurations.minutes(1)],
+          effects: [CharacterEffects.descriptive('You have Three-Quarters Cover.')],
+          actions: [
+            Actions.action({
+              name: 'Shining Bolt',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.BonusActions],
+              requirement: onYourLaterTurns,
+              effects: [shiningBolt],
+            }),
+            Actions.action({
+              name: 'Deflect Spell',
+              class: ActionClass.Reaction,
+              costs: [ActionEconomy.Reactions],
+              requirement:
+                "You succeeded on a saving throw against a spell of level 7 or lower that targeted only you and didn't create an area of effect.",
+              effects: [
+                Actions.descriptive(
+                  "The spell is turned back on its caster, who makes a saving throw against it using the caster's own spell save DC."
+                ),
+              ],
+            }),
+          ],
+        }),
         shiningBolt,
       ],
     }),
@@ -730,16 +716,14 @@ export const SongalsElementalSuffusion = Abilities.defineAbility('spell/songals-
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Elemental Suffusion', {
-            duration: [Concentration, ActionDurations.minutes(1)],
-            effects: [
-              CharacterEffects.descriptive('You have Resistance to the chosen damage type.'),
-              CharacterEffects.descriptive('You have a Fly Speed of 30 feet and can hover.'),
-            ],
-            triggers: [Actions.trigger({ event: TriggerEvent.TurnStart, effects: [elementalPulse] })],
-          }),
-        ]),
+        Actions.condition('Elemental Suffusion', {
+          duration: [Concentration, ActionDurations.minutes(1)],
+          effects: [
+            CharacterEffects.descriptive('You have Resistance to the chosen damage type.'),
+            CharacterEffects.descriptive('You have a Fly Speed of 30 feet and can hover.'),
+          ],
+          triggers: [Actions.trigger({ event: TriggerEvent.TurnStart, effects: [elementalPulse] })],
+        }),
         elementalPulse,
       ],
     }),
@@ -821,39 +805,37 @@ export const SylunesViper = Abilities.defineAbility('spell/sylunes-viper', {
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.gainResource(TemporaryHitPointResourcePool, 15),
-          Actions.condition("Syluné's Viper", {
-            duration: ActionDurations.hours(1),
-            effects: [CharacterEffects.descriptive('You have a Climb Speed equal to your Speed.')],
-            actions: [
-              Actions.action({
-                name: 'Venomous Bite',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.Actions],
-                effects: [
-                  Actions.descriptive('This is a ranged spell attack.'),
-                  Actions.select({
-                    range: 50,
-                    effects: [
-                      Actions.test({
-                        offense: PlayerCharacteristics.SpellAttack,
-                        defense: PlayerCharacteristics.ArmorClass,
-                        outcomes: {
-                          success: [
-                            Actions.damage(RandomExpressions.dice(1, 6), Force),
-                            Actions.condition(Poisoned, { duration: untilStartOfYourNextTurn }),
-                            Actions.condition(Incapacitated, { duration: ActionDurations.while(Poisoned) }),
-                          ],
-                        },
-                      }),
-                    ],
-                  }),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.gainResource(TemporaryHitPointResourcePool, 15),
+        Actions.condition("Syluné's Viper", {
+          duration: ActionDurations.hours(1),
+          effects: [CharacterEffects.descriptive('You have a Climb Speed equal to your Speed.')],
+          actions: [
+            Actions.action({
+              name: 'Venomous Bite',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.Actions],
+              effects: [
+                Actions.descriptive('This is a ranged spell attack.'),
+                Actions.select({
+                  range: 50,
+                  effects: [
+                    Actions.test({
+                      offense: PlayerCharacteristics.SpellAttack,
+                      defense: PlayerCharacteristics.ArmorClass,
+                      outcomes: {
+                        success: [
+                          Actions.damage(RandomExpressions.dice(1, 6), Force),
+                          Actions.condition(Poisoned, { duration: untilStartOfYourNextTurn }),
+                          Actions.condition(Incapacitated, { duration: ActionDurations.while(Poisoned) }),
+                        ],
+                      },
+                    }),
+                  ],
+                }),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -864,34 +846,27 @@ export const Wardaway = Abilities.defineAbility('spell/wardaway', {
   universal: false,
   tags: [Spells.Spell, Spells.Rank1, Abjuration, Bard, Cleric, Paladin, Wizard],
   actions: [
-    Actions.action({
+    Actions.attack({
       name: 'Wardaway',
       description:
         '**Components:** V, S, M (a miniature clay hand) · **Duration:** Instantaneous\n\nConstructs and Undead automatically succeed on the save.\n\n**Higher-Level Slot:** +2d4 damage per slot level above 1.',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [
-        Actions.select({
-          range: 60,
-          effects: [
-            Actions.test({
-              offense: PlayerCharacteristics.SpellSaveDC,
-              defense: ConstitutionSave,
-              defenderRolls: true,
-              outcomes: {
-                success: [
-                  Actions.damage(RandomExpressions.dice(2, 4), Force),
-                  Actions.condition('Disoriented', {
-                    duration: untilStartOfYourNextTurn,
-                    effects: [halfSpeed, CharacterEffects.descriptive('On its next turn, it can take an action or a Bonus Action, but not both.')],
-                  }),
-                ],
-                failure: [Actions.damage(Actions.half(TestDamage))],
-              },
-            }),
-          ],
-        }),
-      ],
+      range: 60,
+      offense: PlayerCharacteristics.SpellSaveDC,
+      defense: ConstitutionSave,
+      defenderRolls: true,
+      dice: RandomExpressions.dice(2, 4),
+      damageType: Force,
+      outcomes: {
+        success: [
+          Actions.condition('Disoriented', {
+            duration: untilStartOfYourNextTurn,
+            effects: [halfSpeed, CharacterEffects.descriptive('On its next turn, it can take an action or a Bonus Action, but not both.')],
+          }),
+        ],
+        failure: [Actions.damage(Actions.half(TestDamage))],
+      },
     }),
   ],
 })

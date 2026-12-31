@@ -141,19 +141,17 @@ export const ArmorOfAgathys = Abilities.defineAbility('spell/armor-of-agathys', 
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.gainResource(TemporaryHitPointResourcePool, 5),
-          Actions.condition('Armor of Agathys', {
-            duration: ActionDurations.hours(1),
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.HitByAttack,
-                source: { tags: [Melee] },
-                effects: [Actions.on(ActionRole.Object, [Actions.damage(5, Cold)])],
-              }),
-            ],
-          }),
-        ]),
+        Actions.gainResource(TemporaryHitPointResourcePool, 5),
+        Actions.condition('Armor of Agathys', {
+          duration: ActionDurations.hours(1),
+          triggers: [
+            Actions.trigger({
+              event: TriggerEvent.HitByAttack,
+              source: { tags: [Melee] },
+              effects: [Actions.on(ActionRole.Object, [Actions.damage(5, Cold)])],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -486,15 +484,13 @@ export const ComprehendLanguages = Abilities.defineAbility('spell/comprehend-lan
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Comprehend Languages', {
-            duration: ActionDurations.hours(1),
-            effects: [
-              CharacterEffects.descriptive('You understand the literal meaning of any language you hear or see signed.'),
-              CharacterEffects.descriptive('You understand any written language you see while you touch the surface it is written on.'),
-            ],
-          }),
-        ]),
+        Actions.condition('Comprehend Languages', {
+          duration: ActionDurations.hours(1),
+          effects: [
+            CharacterEffects.descriptive('You understand the literal meaning of any language you hear or see signed.'),
+            CharacterEffects.descriptive('You understand any written language you see while you touch the surface it is written on.'),
+          ],
+        }),
       ],
     }),
   ],
@@ -573,17 +569,15 @@ export const DetectEvilAndGood = Abilities.defineAbility('spell/detect-evil-and-
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Detect Evil and Good', {
-            duration: upToTenMinutes,
-            effects: [
-              CharacterEffects.descriptive(
-                'You sense the location of any Aberration, Celestial, Elemental, Fey, Fiend, or Undead within 30 feet of you.'
-              ),
-              CharacterEffects.descriptive('You sense whether the *Hallow* spell is active within 30 feet of you and, if so, where.'),
-            ],
-          }),
-        ]),
+        Actions.condition('Detect Evil and Good', {
+          duration: upToTenMinutes,
+          effects: [
+            CharacterEffects.descriptive(
+              'You sense the location of any Aberration, Celestial, Elemental, Fey, Fiend, or Undead within 30 feet of you.'
+            ),
+            CharacterEffects.descriptive('You sense whether the *Hallow* spell is active within 30 feet of you and, if so, where.'),
+          ],
+        }),
       ],
     }),
   ],
@@ -600,24 +594,22 @@ export const DetectMagic = Abilities.defineAbility('spell/detect-magic', {
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Detect Magic', {
-            duration: upToTenMinutes,
-            effects: [CharacterEffects.descriptive('You sense the presence of magical effects within 30 feet of you.')],
-            actions: [
-              Actions.action({
-                name: 'See Auras',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.Actions],
-                effects: [
-                  Actions.descriptive(
-                    "If you sense such effects, you see a faint aura around any visible creature or object in the area that bears the magic. If a spell created an effect, you learn the spell's school of magic."
-                  ),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Detect Magic', {
+          duration: upToTenMinutes,
+          effects: [CharacterEffects.descriptive('You sense the presence of magical effects within 30 feet of you.')],
+          actions: [
+            Actions.action({
+              name: 'See Auras',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.Actions],
+              effects: [
+                Actions.descriptive(
+                  "If you sense such effects, you see a faint aura around any visible creature or object in the area that bears the magic. If a spell created an effect, you learn the spell's school of magic."
+                ),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -635,16 +627,14 @@ export const DetectPoisonAndDisease = Abilities.defineAbility('spell/detect-pois
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Detect Poison and Disease', {
-            duration: upToTenMinutes,
-            effects: [
-              CharacterEffects.descriptive(
-                'You sense the location and kind of any poison, poisonous or venomous creature, and magical contagion within 30 feet of you.'
-              ),
-            ],
-          }),
-        ]),
+        Actions.condition('Detect Poison and Disease', {
+          duration: upToTenMinutes,
+          effects: [
+            CharacterEffects.descriptive(
+              'You sense the location and kind of any poison, poisonous or venomous creature, and magical contagion within 30 feet of you.'
+            ),
+          ],
+        }),
       ],
     }),
   ],
@@ -662,16 +652,14 @@ export const DisguiseSelf = Abilities.defineAbility('spell/disguise-self', {
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Disguise Self', {
-            duration: ActionDurations.hours(1),
-            effects: [
-              CharacterEffects.descriptive(
-                'You look different, along with your clothing, armor, weapons, and other belongings on your person. You can seem up to 1 foot shorter or taller and heavier or lighter, but must keep the same basic arrangement of limbs. The rest is up to you.'
-              ),
-            ],
-          }),
-        ]),
+        Actions.condition('Disguise Self', {
+          duration: ActionDurations.hours(1),
+          effects: [
+            CharacterEffects.descriptive(
+              'You look different, along with your clothing, armor, weapons, and other belongings on your person. You can seem up to 1 foot shorter or taller and heavier or lighter, but must keep the same basic arrangement of limbs. The rest is up to you.'
+            ),
+          ],
+        }),
       ],
     }),
   ],
@@ -725,18 +713,16 @@ export const DivineFavor = Abilities.defineAbility('spell/divine-favor', {
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Divine Favor', {
-            duration: ActionDurations.minutes(1),
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.HitsWithAttack,
-                source: { tags: [WeaponAttack] },
-                effects: [Actions.on(ActionRole.Object, [Actions.damage(RandomExpressions.dice(1, 4), Radiant)])],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Divine Favor', {
+          duration: ActionDurations.minutes(1),
+          triggers: [
+            Actions.trigger({
+              event: TriggerEvent.HitsWithAttack,
+              source: { tags: [WeaponAttack] },
+              effects: [Actions.on(ActionRole.Object, [Actions.damage(RandomExpressions.dice(1, 4), Radiant)])],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -875,20 +861,18 @@ export const ExpeditiousRetreat = Abilities.defineAbility('spell/expeditious-ret
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.descriptive('You take the [Dash](ability:common/dash) action.'),
-          Actions.condition('Expeditious Retreat', {
-            duration: upToTenMinutes,
-            actions: [
-              Actions.action({
-                name: 'Dash Again',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.BonusActions],
-                effects: [Actions.descriptive('You take the [Dash](ability:common/dash) action.')],
-              }),
-            ],
-          }),
-        ]),
+        Actions.descriptive('You take the [Dash](ability:common/dash) action.'),
+        Actions.condition('Expeditious Retreat', {
+          duration: upToTenMinutes,
+          actions: [
+            Actions.action({
+              name: 'Dash Again',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.BonusActions],
+              effects: [Actions.descriptive('You take the [Dash](ability:common/dash) action.')],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -946,9 +930,7 @@ export const FalseLife = Abilities.defineAbility('spell/false-life', {
         '**Components:** V, S, M (a drop of alcohol) · **Duration:** Instantaneous\n\n**Higher-Level Slot:** +5 Temporary Hit Points per slot level above 1.',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [
-        Actions.on(ActionRole.Self, [Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(2, 4), 4]))]),
-      ],
+      effects: [Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(2, 4), 4]))],
     }),
   ],
 })
@@ -1070,22 +1052,20 @@ export const Goodberry = Abilities.defineAbility('spell/goodberry', {
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Goodberry', {
-            duration: ActionDurations.hours(24),
-            actions: [
-              Actions.action({
-                name: 'Eat a Berry',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.BonusActions],
-                effects: [
-                  Actions.descriptive('Any creature with a berry can do this, eating the berry.'),
-                  Actions.gainResource(HitPointResourcePool, 1),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Goodberry', {
+          duration: ActionDurations.hours(24),
+          actions: [
+            Actions.action({
+              name: 'Eat a Berry',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.BonusActions],
+              effects: [
+                Actions.descriptive('Any creature with a berry can do this, eating the berry.'),
+                Actions.gainResource(HitPointResourcePool, 1),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -1127,32 +1107,25 @@ export const GuidingBolt = Abilities.defineAbility('spell/guiding-bolt', {
   universal: false,
   tags: [Spell, Rank1, Evocation, Cleric],
   actions: [
-    Actions.action({
+    Actions.attack({
       name: 'Guiding Bolt',
       description:
         '**Components:** V, S · **Duration:** 1 round\n\nThis is a ranged spell attack.\n\n**Higher-Level Slot:** +1d6 damage per slot level above 1.',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [
-        Actions.select({
-          range: 120,
-          effects: [
-            Actions.test({
-              offense: PlayerCharacteristics.SpellAttack,
-              defense: PlayerCharacteristics.ArmorClass,
-              outcomes: {
-                success: [
-                  Actions.damage(RandomExpressions.dice(4, 6), Radiant),
-                  Actions.condition('Guiding Bolt', {
-                    duration: untilEndOfYourNextTurn,
-                    effects: [CharacterEffects.descriptive('The next attack roll made against it has Advantage.')],
-                  }),
-                ],
-              },
-            }),
-          ],
-        }),
-      ],
+      range: 120,
+      offense: PlayerCharacteristics.SpellAttack,
+      defense: PlayerCharacteristics.ArmorClass,
+      dice: RandomExpressions.dice(4, 6),
+      damageType: Radiant,
+      outcomes: {
+        success: [
+          Actions.condition('Guiding Bolt', {
+            duration: untilEndOfYourNextTurn,
+            effects: [CharacterEffects.descriptive('The next attack roll made against it has Advantage.')],
+          }),
+        ],
+      },
     }),
   ],
 })
@@ -1458,28 +1431,19 @@ export const InflictWounds = Abilities.defineAbility('spell/inflict-wounds', {
   universal: false,
   tags: [Spell, Rank1, Necromancy, Cleric],
   actions: [
-    Actions.action({
+    Actions.attack({
       name: 'Inflict Wounds',
       description:
         '**Range:** Touch · **Components:** V, S · **Duration:** Instantaneous\n\n**Higher-Level Slot:** +1d10 damage per slot level above 1.',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [
-        Actions.select({
-          range: TouchRange,
-          effects: [
-            Actions.test({
-              offense: PlayerCharacteristics.SpellSaveDC,
-              defense: ConstitutionSave,
-              defenderRolls: true,
-              outcomes: {
-                success: [Actions.damage(RandomExpressions.dice(2, 10), Necrotic)],
-                failure: [Actions.damage(Actions.half(TestDamage))],
-              },
-            }),
-          ],
-        }),
-      ],
+      range: TouchRange,
+      offense: PlayerCharacteristics.SpellSaveDC,
+      defense: ConstitutionSave,
+      defenderRolls: true,
+      dice: RandomExpressions.dice(2, 10),
+      damageType: Necrotic,
+      outcomes: { failure: [Actions.damage(Actions.half(TestDamage))] },
     }),
   ],
 })
@@ -1651,26 +1615,18 @@ export const RayOfSickness = Abilities.defineAbility('spell/ray-of-sickness', {
   universal: false,
   tags: [Spell, Rank1, Necromancy, Sorcerer, Wizard],
   actions: [
-    Actions.action({
+    Actions.attack({
       name: 'Ray of Sickness',
       description:
         '**Components:** V, S · **Duration:** Instantaneous\n\nThis is a ranged spell attack.\n\n**Higher-Level Slot:** +1d8 damage per slot level above 1.',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [
-        Actions.select({
-          range: 60,
-          effects: [
-            Actions.test({
-              offense: PlayerCharacteristics.SpellAttack,
-              defense: PlayerCharacteristics.ArmorClass,
-              outcomes: {
-                success: [Actions.damage(RandomExpressions.dice(2, 8), Poison), Actions.condition(Poisoned, { duration: untilEndOfYourNextTurn })],
-              },
-            }),
-          ],
-        }),
-      ],
+      range: 60,
+      offense: PlayerCharacteristics.SpellAttack,
+      defense: PlayerCharacteristics.ArmorClass,
+      dice: RandomExpressions.dice(2, 8),
+      damageType: Poison,
+      outcomes: { success: [Actions.condition(Poisoned, { duration: untilEndOfYourNextTurn })] },
     }),
   ],
 })
@@ -1757,12 +1713,10 @@ export const Shield = Abilities.defineAbility('spell/shield', {
       costs: [ActionEconomy.Reactions],
       trigger: { event: TriggerEvent.HitByAttack },
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Shield', {
-            duration: untilStartOfYourNextTurn,
-            effects: [Actions.bonus(ArmorClass, 5), CharacterEffects.descriptive('You take no damage from *Magic Missile*.')],
-          }),
-        ]),
+        Actions.condition('Shield', {
+          duration: untilStartOfYourNextTurn,
+          effects: [Actions.bonus(ArmorClass, 5), CharacterEffects.descriptive('You take no damage from *Magic Missile*.')],
+        }),
       ],
     }),
   ],
@@ -1801,23 +1755,21 @@ export const SilentImage = Abilities.defineAbility('spell/silent-image', {
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Silent Image', {
-            duration: upToTenMinutes,
-            actions: [
-              Actions.action({
-                name: 'Move the Image',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.Actions],
-                effects: [
-                  Actions.descriptive(
-                    'You move the image to any spot within range. You can alter its appearance as it moves so that its movements look natural, such as making a creature appear to walk.'
-                  ),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Silent Image', {
+          duration: upToTenMinutes,
+          actions: [
+            Actions.action({
+              name: 'Move the Image',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.Actions],
+              effects: [
+                Actions.descriptive(
+                  'You move the image to any spot within range. You can alter its appearance as it moves so that its movements look natural, such as making a creature appear to walk.'
+                ),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -1894,15 +1846,13 @@ export const SpeakWithAnimals = Abilities.defineAbility('spell/speak-with-animal
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Speak with Animals', {
-            duration: ActionDurations.minutes(10),
-            effects: [
-              CharacterEffects.descriptive('You can comprehend and verbally communicate with Beasts.'),
-              CharacterEffects.descriptive("You can use any of the [Influence](ability:common/influence) action's skill options with them."),
-            ],
-          }),
-        ]),
+        Actions.condition('Speak with Animals', {
+          duration: ActionDurations.minutes(10),
+          effects: [
+            CharacterEffects.descriptive('You can comprehend and verbally communicate with Beasts.'),
+            CharacterEffects.descriptive("You can use any of the [Influence](ability:common/influence) action's skill options with them."),
+          ],
+        }),
       ],
     }),
   ],

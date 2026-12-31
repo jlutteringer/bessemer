@@ -1,7 +1,7 @@
 import { Abilities, ActionDurations, Actions, CharacterEffects, CharacterOptions, Characteristics, Tags, Traits } from '@simulacrum/ruleset'
 import { ObjectPaths } from '@bessemer/cornerstone'
 import { NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
-import { ActionRole, MovementType, TriggerEvent } from '@simulacrum/ruleset/action'
+import { MovementType, TriggerEvent } from '@simulacrum/ruleset/action'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { Characteristic } from '@simulacrum/ruleset/characteristic'
 import { RulesetEntity } from '@simulacrum/ruleset/ruleset-entity'
@@ -80,21 +80,19 @@ export const IntrusiveEchoes = Abilities.defineAbility('feat/echoing-soul/intrus
       class: ActionClass.Free,
       requirement: 'You have just made a D20 Test and rolled a **1** on the d20. You must then make this save.',
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.test({
-            offense: DarkGiftSaveDC,
-            defense: ConstitutionSave,
-            defenderRolls: true,
-            outcomes: {
-              success: [
-                Actions.condition(Incapacitated, {
-                  duration: Spells.untilEndOfYourNextTurn,
-                  effects: [CharacterEffects.descriptive('Your Speed is halved.')],
-                }),
-              ],
-            },
-          }),
-        ]),
+        Actions.test({
+          offense: DarkGiftSaveDC,
+          defense: ConstitutionSave,
+          defenderRolls: true,
+          outcomes: {
+            success: [
+              Actions.condition(Incapacitated, {
+                duration: Spells.untilEndOfYourNextTurn,
+                effects: [CharacterEffects.descriptive('Your Speed is halved.')],
+              }),
+            ],
+          },
+        }),
       ],
     }),
   ],
@@ -160,21 +158,19 @@ export const VoicesFromBeyond = Abilities.defineAbility('feat/gathered-whispers/
       class: ActionClass.Free,
       requirement: 'You have just made a D20 Test and rolled a **1** on the d20. You must then make this save.',
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.test({
-            offense: DarkGiftSaveDC,
-            defense: WisdomSave,
-            defenderRolls: true,
-            outcomes: {
-              success: [
-                Actions.condition(Deafened, {
-                  duration: Spells.untilEndOfYourNextTurn,
-                  effects: [CharacterEffects.descriptive('You have **Disadvantage** on ability checks and attack rolls.')],
-                }),
-              ],
-            },
-          }),
-        ]),
+        Actions.test({
+          offense: DarkGiftSaveDC,
+          defense: WisdomSave,
+          defenderRolls: true,
+          outcomes: {
+            success: [
+              Actions.condition(Deafened, {
+                duration: Spells.untilEndOfYourNextTurn,
+                effects: [CharacterEffects.descriptive('You have **Disadvantage** on ability checks and attack rolls.')],
+              }),
+            ],
+          },
+        }),
       ],
     }),
   ],
@@ -228,21 +224,19 @@ export const OminousWill = Abilities.defineAbility('feat/living-shadow/ominous-w
       class: ActionClass.Free,
       requirement: 'You have just made a D20 Test and rolled a **1** on the d20. You must then make this save.',
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.test({
-            offense: DarkGiftSaveDC,
-            defense: WisdomSave,
-            defenderRolls: true,
-            outcomes: {
-              success: [
-                Actions.condition(Incapacitated, {
-                  duration: Spells.untilStartOfYourNextTurn,
-                  endEffects: [Actions.descriptive("You roll on the Shadow's Will table to find out what you do on that turn.")],
-                }),
-              ],
-            },
-          }),
-        ]),
+        Actions.test({
+          offense: DarkGiftSaveDC,
+          defense: WisdomSave,
+          defenderRolls: true,
+          outcomes: {
+            success: [
+              Actions.condition(Incapacitated, {
+                duration: Spells.untilStartOfYourNextTurn,
+                endEffects: [Actions.descriptive("You roll on the Shadow's Will table to find out what you do on that turn.")],
+              }),
+            ],
+          },
+        }),
       ],
     }),
   ],
@@ -274,7 +268,7 @@ export const MistWalk = Abilities.defineAbility('feat/mist-walker/mist-walk', {
       name: 'When Damaged',
       class: ActionClass.Reaction,
       trigger: { event: TriggerEvent.TakesDamage },
-      effects: [Actions.on(ActionRole.Self, [Actions.move(MovementType.Teleport, 15)])],
+      effects: [Actions.move(MovementType.Teleport, 15)],
     }),
     Actions.action({
       name: 'When Held',
@@ -284,7 +278,7 @@ export const MistWalk = Abilities.defineAbility('feat/mist-walker/mist-walk', {
         tests: [SavingThrow],
         requirement: 'The save was to avoid or end the Grappled or Restrained condition.',
       },
-      effects: [Actions.on(ActionRole.Self, [Actions.move(MovementType.Teleport, 15)])],
+      effects: [Actions.move(MovementType.Teleport, 15)],
     }),
   ],
   universal: false,
@@ -299,14 +293,12 @@ export const PoisonedRoots = Abilities.defineAbility('feat/mist-walker/poisoned-
       class: ActionClass.Activity,
       annotation: 'Short Rest',
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.test({
-            offense: DarkGiftSaveDC,
-            defense: ConstitutionSave,
-            defenderRolls: true,
-            outcomes: { success: [Actions.descriptive('You get no benefits from finishing that rest.')] },
-          }),
-        ]),
+        Actions.test({
+          offense: DarkGiftSaveDC,
+          defense: ConstitutionSave,
+          defenderRolls: true,
+          outcomes: { success: [Actions.descriptive('You get no benefits from finishing that rest.')] },
+        }),
       ],
     }),
   ],
@@ -390,21 +382,19 @@ export const InvoluntaryChange = Abilities.defineAbility('feat/second-skin/invol
       class: ActionClass.Free,
       requirement: 'You experienced your Change Catalyst, and your next turn is starting. You must then make this save.',
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.test({
-            offense: DarkGiftSaveDC,
-            defense: CharismaSave,
-            defenderRolls: true,
-            outcomes: {
-              success: [
-                Actions.descriptive(
-                  'You immediately use Alternate Form to cast Alter Self without a spell slot. If you have already expended its use, instead:'
-                ),
-                Actions.condition(Stunned, { duration: Spells.untilStartOfYourNextTurn }),
-              ],
-            },
-          }),
-        ]),
+        Actions.test({
+          offense: DarkGiftSaveDC,
+          defense: CharismaSave,
+          defenderRolls: true,
+          outcomes: {
+            success: [
+              Actions.descriptive(
+                'You immediately use Alternate Form to cast Alter Self without a spell slot. If you have already expended its use, instead:'
+              ),
+              Actions.condition(Stunned, { duration: Spells.untilStartOfYourNextTurn }),
+            ],
+          },
+        }),
       ],
     }),
   ],
@@ -468,36 +458,34 @@ export const SymbioticAgenda = Abilities.defineAbility('feat/symbiotic-being/sym
       class: ActionClass.Free,
       requirement: 'You have just made a D20 Test and rolled a **1** on the d20. You must then make this save.',
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.test({
-            offense: DarkGiftSaveDC,
-            defense: CharismaSave,
-            defenderRolls: true,
-            outcomes: {
-              success: [
-                Actions.condition(Charmed, {
-                  duration: ActionDurations.hours(RandomExpressions.dice(1, 12)),
-                  triggers: [
-                    Actions.trigger({
-                      event: TriggerEvent.TakesDamage,
-                      effects: [
-                        Actions.test({
-                          offense: DarkGiftSaveDC,
-                          defense: CharismaSave,
-                          defenderRolls: true,
-                          outcomes: { failure: [Actions.expire()] },
-                        }),
-                      ],
-                    }),
-                  ],
-                  effects: [
-                    CharacterEffects.descriptive("You must try to follow the symbiote's commands and further its goals, as determined by the DM."),
-                  ],
-                }),
-              ],
-            },
-          }),
-        ]),
+        Actions.test({
+          offense: DarkGiftSaveDC,
+          defense: CharismaSave,
+          defenderRolls: true,
+          outcomes: {
+            success: [
+              Actions.condition(Charmed, {
+                duration: ActionDurations.hours(RandomExpressions.dice(1, 12)),
+                triggers: [
+                  Actions.trigger({
+                    event: TriggerEvent.TakesDamage,
+                    effects: [
+                      Actions.test({
+                        offense: DarkGiftSaveDC,
+                        defense: CharismaSave,
+                        defenderRolls: true,
+                        outcomes: { failure: [Actions.expire()] },
+                      }),
+                    ],
+                  }),
+                ],
+                effects: [
+                  CharacterEffects.descriptive("You must try to follow the symbiote's commands and further its goals, as determined by the DM."),
+                ],
+              }),
+            ],
+          },
+        }),
       ],
     }),
   ],
@@ -555,34 +543,32 @@ export const IncessantWatchers = Abilities.defineAbility('feat/watchers/incessan
       class: ActionClass.Free,
       requirement: 'You have just made a D20 Test and rolled a **1** on the d20. You must then make this save.',
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.test({
-            offense: DarkGiftSaveDC,
-            defense: WisdomSave,
-            defenderRolls: true,
-            outcomes: {
-              success: [
-                Actions.condition('Paranoid', {
-                  duration: ActionDurations.minutes(1),
-                  triggers: [
-                    Actions.trigger({
-                      event: TriggerEvent.TurnEnd,
-                      effects: [
-                        Actions.test({
-                          offense: DarkGiftSaveDC,
-                          defense: WisdomSave,
-                          defenderRolls: true,
-                          outcomes: { failure: [Actions.expire()] },
-                        }),
-                      ],
-                    }),
-                  ],
-                  effects: [CharacterEffects.descriptive('You have **Disadvantage** on D20 Tests.')],
-                }),
-              ],
-            },
-          }),
-        ]),
+        Actions.test({
+          offense: DarkGiftSaveDC,
+          defense: WisdomSave,
+          defenderRolls: true,
+          outcomes: {
+            success: [
+              Actions.condition('Paranoid', {
+                duration: ActionDurations.minutes(1),
+                triggers: [
+                  Actions.trigger({
+                    event: TriggerEvent.TurnEnd,
+                    effects: [
+                      Actions.test({
+                        offense: DarkGiftSaveDC,
+                        defense: WisdomSave,
+                        defenderRolls: true,
+                        outcomes: { failure: [Actions.expire()] },
+                      }),
+                    ],
+                  }),
+                ],
+                effects: [CharacterEffects.descriptive('You have **Disadvantage** on D20 Tests.')],
+              }),
+            ],
+          },
+        }),
       ],
     }),
   ],

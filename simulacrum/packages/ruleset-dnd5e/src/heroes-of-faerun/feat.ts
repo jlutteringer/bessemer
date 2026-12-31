@@ -1465,29 +1465,27 @@ export const Shapechanger = Abilities.defineAbility('feat/boon-of-fluid-forms/sh
       description: 'You take the form of a Beast, Humanoid, or Monstrosity with a Challenge Rating of 10 or lower.',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.descriptive("You gain Temporary Hit Points equal to the form's Hit Points."),
-          Actions.condition('Shape-Shifted', {
-            duration: ActionDurations.hours(1),
-            effects: [
-              CharacterEffects.descriptive(
-                "The form's stat block replaces your game statistics, but you keep your creature type, alignment, personality, Intelligence, Wisdom, and Charisma scores, Hit Points, Hit Point Dice, proficiencies, and ability to communicate. You also keep the Spellcasting or Pact Magic feature if you have it."
-              ),
-              CharacterEffects.descriptive(
-                'You decide whether your equipment drops to the ground or changes in size and shape to fit the form while you are in it.'
-              ),
-              CharacterEffects.descriptive('This ends early if you have no Temporary Hit Points left.'),
-            ],
-            actions: [
-              Actions.action({
-                name: 'Return to True Form',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.Actions],
-                effects: [Actions.expire()],
-              }),
-            ],
-          }),
-        ]),
+        Actions.descriptive("You gain Temporary Hit Points equal to the form's Hit Points."),
+        Actions.condition('Shape-Shifted', {
+          duration: ActionDurations.hours(1),
+          effects: [
+            CharacterEffects.descriptive(
+              "The form's stat block replaces your game statistics, but you keep your creature type, alignment, personality, Intelligence, Wisdom, and Charisma scores, Hit Points, Hit Point Dice, proficiencies, and ability to communicate. You also keep the Spellcasting or Pact Magic feature if you have it."
+            ),
+            CharacterEffects.descriptive(
+              'You decide whether your equipment drops to the ground or changes in size and shape to fit the form while you are in it.'
+            ),
+            CharacterEffects.descriptive('This ends early if you have no Temporary Hit Points left.'),
+          ],
+          actions: [
+            Actions.action({
+              name: 'Return to True Form',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.Actions],
+              effects: [Actions.expire()],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -1695,31 +1693,29 @@ export const DaylightPresence = Abilities.defineAbility('feat/boon-of-the-bright
     Actions.action({
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Daylight Presence', {
-            duration: ActionDurations.unlimited(),
-            effects: [
-              CharacterEffects.descriptive('You radiate Bright Light in a 30-foot Emanation. The light is sunlight.'),
-              CharacterEffects.descriptive(
-                "If any of the Emanation's area overlaps with an area of Darkness created by a spell, that spell is dispelled."
-              ),
-              CharacterEffects.descriptive('This lasts until you dismiss it (no action required), die, or are Incapacitated.'),
-              CharacterEffects.descriptive('Fortifying Light benefits only allies you can see.'),
-            ],
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.TurnStart,
-                effects: [
-                  Actions.select({
-                    area: { type: AreaShape.Sphere, radius: 30 },
-                    targets: [ActionRelation.Origin, ActionRelation.Ally],
-                    effects: [Actions.gainResource(TemporaryHitPointResourcePool, 10)],
-                  }),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Daylight Presence', {
+          duration: ActionDurations.unlimited(),
+          effects: [
+            CharacterEffects.descriptive('You radiate Bright Light in a 30-foot Emanation. The light is sunlight.'),
+            CharacterEffects.descriptive(
+              "If any of the Emanation's area overlaps with an area of Darkness created by a spell, that spell is dispelled."
+            ),
+            CharacterEffects.descriptive('This lasts until you dismiss it (no action required), die, or are Incapacitated.'),
+            CharacterEffects.descriptive('Fortifying Light benefits only allies you can see.'),
+          ],
+          triggers: [
+            Actions.trigger({
+              event: TriggerEvent.TurnStart,
+              effects: [
+                Actions.select({
+                  area: { type: AreaShape.Sphere, radius: 30 },
+                  targets: [ActionRelation.Origin, ActionRelation.Ally],
+                  effects: [Actions.gainResource(TemporaryHitPointResourcePool, 10)],
+                }),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -1782,7 +1778,7 @@ export const SiphonLife = Abilities.defineAbility('feat/boon-of-the-soul-drinker
     Actions.action({
       description: 'You can use this when an enemy within 120 feet of you is reduced to 0 Hit Points.',
       class: ActionClass.Reaction,
-      effects: [Actions.on(ActionRole.Self, [Actions.gainResource(HitPointResourcePool, 50)])],
+      effects: [Actions.gainResource(HitPointResourcePool, 50)],
     }),
   ],
   universal: false,

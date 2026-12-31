@@ -101,34 +101,32 @@ export const AlterSelf = Abilities.defineAbility('spell/alter-self', {
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Alter Self', {
-            duration: [Duration.Concentration, ActionDurations.hours(1)],
-            effects: [
-              CharacterEffects.descriptive(
-                'Aquatic Adaptation: you grow gills and webbed fingers, can breathe underwater, and gain a Swim Speed equal to your Speed.'
-              ),
-              CharacterEffects.descriptive(
-                "Change Appearance: you decide what you look and sound like, even as a member of another species. Your statistics, size, and basic shape (such as being bipedal) don't change."
-              ),
-              CharacterEffects.descriptive(
-                'Natural Weapons: you grow claws (Slashing), fangs (Piercing), horns (Piercing), or hooves (Bludgeoning). An Unarmed Strike that deals damage with them deals 1d6 of that type instead of its normal damage, and uses your spellcasting ability modifier rather than Strength for the attack and damage rolls.'
-              ),
-            ],
-            actions: [
-              Actions.action({
-                name: 'Reshape',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.Actions],
-                effects: [
-                  Actions.descriptive(
-                    'You replace the form you chose with a different one, or change your appearance again if you have Change Appearance.'
-                  ),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Alter Self', {
+          duration: [Duration.Concentration, ActionDurations.hours(1)],
+          effects: [
+            CharacterEffects.descriptive(
+              'Aquatic Adaptation: you grow gills and webbed fingers, can breathe underwater, and gain a Swim Speed equal to your Speed.'
+            ),
+            CharacterEffects.descriptive(
+              "Change Appearance: you decide what you look and sound like, even as a member of another species. Your statistics, size, and basic shape (such as being bipedal) don't change."
+            ),
+            CharacterEffects.descriptive(
+              'Natural Weapons: you grow claws (Slashing), fangs (Piercing), horns (Piercing), or hooves (Bludgeoning). An Unarmed Strike that deals damage with them deals 1d6 of that type instead of its normal damage, and uses your spellcasting ability modifier rather than Strength for the attack and damage rolls.'
+            ),
+          ],
+          actions: [
+            Actions.action({
+              name: 'Reshape',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.Actions],
+              effects: [
+                Actions.descriptive(
+                  'You replace the form you chose with a different one, or change your appearance again if you have Change Appearance.'
+                ),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -209,15 +207,13 @@ export const ArcaneVigor = Abilities.defineAbility('spell/arcane-vigor', {
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.gainResource(
-            HitPointResourcePool,
-            NumericExpressions.sum([
-              Expressions.descriptive<number>('the total of those dice', Expressions.variable('expended-hit-point-dice')),
-              PlayerCharacteristics.SpellcastingModifier.variable,
-            ])
-          ),
-        ]),
+        Actions.gainResource(
+          HitPointResourcePool,
+          NumericExpressions.sum([
+            Expressions.descriptive<number>('the total of those dice', Expressions.variable('expended-hit-point-dice')),
+            PlayerCharacteristics.SpellcastingModifier.variable,
+          ])
+        ),
       ],
     }),
   ],
@@ -344,16 +340,14 @@ export const Blur = Abilities.defineAbility('spell/blur', {
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Blur', {
-            duration: [Duration.Concentration, ActionDurations.minutes(1)],
-            effects: [
-              CharacterEffects.descriptive(
-                'Attack rolls against you have Disadvantage, unless the attacker perceives you with Blindsight or Truesight.'
-              ),
-            ],
-          }),
-        ]),
+        Actions.condition('Blur', {
+          duration: [Duration.Concentration, ActionDurations.minutes(1)],
+          effects: [
+            CharacterEffects.descriptive(
+              'Attack rolls against you have Disadvantage, unless the attacker perceives you with Blindsight or Truesight.'
+            ),
+          ],
+        }),
       ],
     }),
   ],
@@ -627,69 +621,67 @@ export const DetectThoughts = Abilities.defineAbility('spell/detect-thoughts', {
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Detect Thoughts', {
-            duration: [Duration.Concentration, ActionDurations.minutes(1)],
-            actions: [
-              Actions.action({
-                name: 'Sense Thoughts',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.Actions],
-                effects: [
-                  Actions.descriptive(
-                    'You sense whether there are thoughts within 30 feet of you that belong to creatures that know languages or are telepathic, without reading them. This is blocked by 1 foot of stone, dirt, or wood, 1 inch of metal, or a thin sheet of lead.'
-                  ),
-                ],
-              }),
-              Actions.action({
-                name: 'Read Thoughts',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.Actions],
-                effects: [
-                  Actions.select({
-                    range: 30,
-                    effects: [
-                      Actions.descriptive(
-                        "You must see the target or have detected it with Sense Thoughts. You learn what is most on its mind right now, or nothing if it knows no languages and isn't telepathic."
-                      ),
-                      Actions.condition('Read Thoughts', {
-                        duration: untilEndOfYourNextTurn,
-                        actions: [
-                          Actions.action({
-                            name: 'Probe Deeper',
-                            class: ActionClass.Action,
-                            costs: [ActionEconomy.Actions],
-                            requirement: 'On your next turn.',
-                            effects: [
-                              Actions.on(ActionRole.Bearer, [
-                                Actions.test({
-                                  offense: PlayerCharacteristics.SpellSaveDC,
-                                  defense: WisdomSave,
-                                  defenderRolls: true,
-                                  outcomes: {
-                                    success: [
-                                      Actions.descriptive(
-                                        'You discern its reasoning, its emotions, and something that looms large in its mind, such as a worry, love, or hate.'
-                                      ),
-                                    ],
-                                    failure: [Actions.descriptive('The spell ends.')],
-                                  },
-                                }),
-                                Actions.descriptive(
-                                  'Either way, it knows that you are probing its mind. Until you shift your attention away from its mind, it can take an action on its turn to make an Intelligence (Arcana) check against your spell save DC, ending the spell on a success.'
-                                ),
-                              ]),
-                            ],
-                          }),
-                        ],
-                      }),
-                    ],
-                  }),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Detect Thoughts', {
+          duration: [Duration.Concentration, ActionDurations.minutes(1)],
+          actions: [
+            Actions.action({
+              name: 'Sense Thoughts',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.Actions],
+              effects: [
+                Actions.descriptive(
+                  'You sense whether there are thoughts within 30 feet of you that belong to creatures that know languages or are telepathic, without reading them. This is blocked by 1 foot of stone, dirt, or wood, 1 inch of metal, or a thin sheet of lead.'
+                ),
+              ],
+            }),
+            Actions.action({
+              name: 'Read Thoughts',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.Actions],
+              effects: [
+                Actions.select({
+                  range: 30,
+                  effects: [
+                    Actions.descriptive(
+                      "You must see the target or have detected it with Sense Thoughts. You learn what is most on its mind right now, or nothing if it knows no languages and isn't telepathic."
+                    ),
+                    Actions.condition('Read Thoughts', {
+                      duration: untilEndOfYourNextTurn,
+                      actions: [
+                        Actions.action({
+                          name: 'Probe Deeper',
+                          class: ActionClass.Action,
+                          costs: [ActionEconomy.Actions],
+                          requirement: 'On your next turn.',
+                          effects: [
+                            Actions.on(ActionRole.Bearer, [
+                              Actions.test({
+                                offense: PlayerCharacteristics.SpellSaveDC,
+                                defense: WisdomSave,
+                                defenderRolls: true,
+                                outcomes: {
+                                  success: [
+                                    Actions.descriptive(
+                                      'You discern its reasoning, its emotions, and something that looms large in its mind, such as a worry, love, or hate.'
+                                    ),
+                                  ],
+                                  failure: [Actions.descriptive('The spell ends.')],
+                                },
+                              }),
+                              Actions.descriptive(
+                                'Either way, it knows that you are probing its mind. Until you shift your attention away from its mind, it can take an action on its turn to make an Intelligence (Arcana) check against your spell save DC, ending the spell on a success.'
+                              ),
+                            ]),
+                          ],
+                        }),
+                      ],
+                    }),
+                  ],
+                }),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -1068,44 +1060,42 @@ export const FlameBlade = Abilities.defineAbility('spell/flame-blade', {
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Flame Blade', {
-            duration: [Duration.Concentration, ActionDurations.minutes(10)],
-            effects: [
-              CharacterEffects.descriptive(
-                'You hold a scimitar-like blade of fire in your free hand. It sheds Bright Light in a 10-foot radius and Dim Light for 10 feet more.'
-              ),
-              CharacterEffects.descriptive('If you let go of the blade, it disappears, but you can evoke it again as a Bonus Action.'),
-            ],
-            actions: [
-              Actions.action({
-                name: 'Fiery Blade',
-                class: ActionClass.Action,
-                tags: [Melee],
-                costs: [ActionEconomy.Actions],
-                effects: [
-                  Actions.select({
-                    range: TouchRange,
-                    effects: [
-                      Actions.test({
-                        offense: PlayerCharacteristics.SpellAttack,
-                        defense: PlayerCharacteristics.ArmorClass,
-                        outcomes: {
-                          success: [
-                            Actions.damage(
-                              NumericExpressions.sum([RandomExpressions.dice(3, 6), PlayerCharacteristics.SpellcastingModifier.variable]),
-                              Fire
-                            ),
-                          ],
-                        },
-                      }),
-                    ],
-                  }),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Flame Blade', {
+          duration: [Duration.Concentration, ActionDurations.minutes(10)],
+          effects: [
+            CharacterEffects.descriptive(
+              'You hold a scimitar-like blade of fire in your free hand. It sheds Bright Light in a 10-foot radius and Dim Light for 10 feet more.'
+            ),
+            CharacterEffects.descriptive('If you let go of the blade, it disappears, but you can evoke it again as a Bonus Action.'),
+          ],
+          actions: [
+            Actions.action({
+              name: 'Fiery Blade',
+              class: ActionClass.Action,
+              tags: [Melee],
+              costs: [ActionEconomy.Actions],
+              effects: [
+                Actions.select({
+                  range: TouchRange,
+                  effects: [
+                    Actions.test({
+                      offense: PlayerCharacteristics.SpellAttack,
+                      defense: PlayerCharacteristics.ArmorClass,
+                      outcomes: {
+                        success: [
+                          Actions.damage(
+                            NumericExpressions.sum([RandomExpressions.dice(3, 6), PlayerCharacteristics.SpellcastingModifier.variable]),
+                            Fire
+                          ),
+                        ],
+                      },
+                    }),
+                  ],
+                }),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -1209,29 +1199,27 @@ export const GustOfWind = Abilities.defineAbility('spell/gust-of-wind', {
       costs: [ActionEconomy.Actions],
       effects: [
         Actions.select({ area: { type: AreaShape.Line, length: 60, width: 10 }, effects: [gust] }),
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Gust of Wind', {
-            duration: [Duration.Concentration, ActionDurations.minutes(1)],
-            effects: [CharacterEffects.descriptive('A creature in the Line must spend 2 feet of movement for every foot it moves closer to you.')],
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.TurnEnd,
-                subject: { targets: ['Ally', 'Enemy'] },
-                requirement: 'It is in the Line.',
-                effects: [Actions.on(ActionRole.Subject, [gust])],
-              }),
-            ],
-            actions: [
-              Actions.action({
-                name: 'Turn the Wind',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.BonusActions],
-                requirement: onYourLaterTurns,
-                effects: [Actions.descriptive('You change the direction in which the Line blows from you.')],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Gust of Wind', {
+          duration: [Duration.Concentration, ActionDurations.minutes(1)],
+          effects: [CharacterEffects.descriptive('A creature in the Line must spend 2 feet of movement for every foot it moves closer to you.')],
+          triggers: [
+            Actions.trigger({
+              event: TriggerEvent.TurnEnd,
+              subject: { targets: ['Ally', 'Enemy'] },
+              requirement: 'It is in the Line.',
+              effects: [Actions.on(ActionRole.Subject, [gust])],
+            }),
+          ],
+          actions: [
+            Actions.action({
+              name: 'Turn the Wind',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.BonusActions],
+              requirement: onYourLaterTurns,
+              effects: [Actions.descriptive('You change the direction in which the Line blows from you.')],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -1269,20 +1257,18 @@ export const HeatMetal = Abilities.defineAbility('spell/heat-metal', {
       costs: [ActionEconomy.Actions],
       effects: [
         ...heatMetalEffects,
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Heat Metal', {
-            duration: [Duration.Concentration, ActionDurations.minutes(1)],
-            actions: [
-              Actions.action({
-                name: 'Reheat',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.BonusActions],
-                requirement: 'On each of your later turns, if the object is within range.',
-                effects: heatMetalEffects,
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Heat Metal', {
+          duration: [Duration.Concentration, ActionDurations.minutes(1)],
+          actions: [
+            Actions.action({
+              name: 'Reheat',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.BonusActions],
+              requirement: 'On each of your later turns, if the object is within range.',
+              effects: heatMetalEffects,
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -1480,17 +1466,15 @@ export const LocateObject = Abilities.defineAbility('spell/locate-object', {
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Locate Object', {
-            duration: [Duration.Concentration, ActionDurations.minutes(10)],
-            effects: [
-              CharacterEffects.descriptive(
-                "You sense the direction to the object while it is within 1,000 feet of you, and the direction it is moving if it's in motion."
-              ),
-              CharacterEffects.descriptive('Lead of any thickness that blocks a direct path between you and the object blocks the spell.'),
-            ],
-          }),
-        ]),
+        Actions.condition('Locate Object', {
+          duration: [Duration.Concentration, ActionDurations.minutes(10)],
+          effects: [
+            CharacterEffects.descriptive(
+              "You sense the direction to the object while it is within 1,000 feet of you, and the direction it is moving if it's in motion."
+            ),
+            CharacterEffects.descriptive('Lead of any thickness that blocks a direct path between you and the object blocks the spell.'),
+          ],
+        }),
       ],
     }),
   ],
@@ -1582,37 +1566,30 @@ export const MindSpike = Abilities.defineAbility('spell/mind-spike', {
   universal: false,
   tags: [Spell, Rank2, Divination, Sorcerer, Warlock, Wizard, Concentration],
   actions: [
-    Actions.action({
+    Actions.attack({
       name: 'Mind Spike',
       description: '**Components:** S\n\nYou must be able to see the target.\n\n**Higher-Level Slot:** +1d8 damage per slot level above 2.',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [
-        Actions.select({
-          range: 120,
-          effects: [
-            Actions.test({
-              offense: PlayerCharacteristics.SpellSaveDC,
-              defense: WisdomSave,
-              defenderRolls: true,
-              outcomes: {
-                success: [
-                  Actions.damage(RandomExpressions.dice(3, 8), Psychic),
-                  Actions.condition('Mind Spike', {
-                    duration: [Duration.Concentration, ActionDurations.hours(1)],
-                    effects: [
-                      CharacterEffects.descriptive(
-                        "While you are on the same plane of existence, you always know its location, it can't become hidden from you, and it gains no benefit from the Invisible condition against you."
-                      ),
-                    ],
-                  }),
-                ],
-                failure: [Actions.damage(Actions.half(TestDamage))],
-              },
-            }),
-          ],
-        }),
-      ],
+      range: 120,
+      offense: PlayerCharacteristics.SpellSaveDC,
+      defense: WisdomSave,
+      defenderRolls: true,
+      dice: RandomExpressions.dice(3, 8),
+      damageType: Psychic,
+      outcomes: {
+        success: [
+          Actions.condition('Mind Spike', {
+            duration: [Duration.Concentration, ActionDurations.hours(1)],
+            effects: [
+              CharacterEffects.descriptive(
+                "While you are on the same plane of existence, you always know its location, it can't become hidden from you, and it gains no benefit from the Invisible condition against you."
+              ),
+            ],
+          }),
+        ],
+        failure: [Actions.damage(Actions.half(TestDamage))],
+      },
     }),
   ],
 })
@@ -1629,22 +1606,20 @@ export const MirrorImage = Abilities.defineAbility('spell/mirror-image', {
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Mirror Image', {
-            duration: ActionDurations.minutes(1),
-            stacks: 3,
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.HitByAttack,
-                effects: [
-                  Actions.descriptive(
-                    'Roll a d6 for each of your remaining duplicates. If any die shows 3 or higher, the attack hits a duplicate instead of you, which destroys it: remove 1 stack.'
-                  ),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Mirror Image', {
+          duration: ActionDurations.minutes(1),
+          stacks: 3,
+          triggers: [
+            Actions.trigger({
+              event: TriggerEvent.HitByAttack,
+              effects: [
+                Actions.descriptive(
+                  'Roll a d6 for each of your remaining duplicates. If any die shows 3 or higher, the attack hits a duplicate instead of you, which destroys it: remove 1 stack.'
+                ),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -1660,7 +1635,7 @@ export const MistyStep = Abilities.defineAbility('spell/misty-step', {
       description: '**Components:** V · **Duration:** Instantaneous\n\nYou appear in an unoccupied space you can see.',
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions],
-      effects: [Actions.on(ActionRole.Self, [Actions.move(MovementType.Teleport, 30)])],
+      effects: [Actions.move(MovementType.Teleport, 30)],
     }),
   ],
 })
@@ -1785,10 +1760,7 @@ export const PassWithoutTrace = Abilities.defineAbility('spell/pass-without-trac
         '**Components:** V, S, M (ashes from burned mistletoe)\n\nThe aura is a 30-foot Emanation that moves with you. Each creature you choose benefits only while it is in the aura.',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [
-        Actions.on(ActionRole.Self, [withoutTrace]),
-        Actions.select({ area: { type: AreaShape.Sphere, radius: 30 }, count: Maths.Infinity, effects: [withoutTrace] }),
-      ],
+      effects: [withoutTrace, Actions.select({ area: { type: AreaShape.Sphere, radius: 30 }, count: Maths.Infinity, effects: [withoutTrace] })],
     }),
   ],
 })
@@ -2014,15 +1986,13 @@ export const SeeInvisibility = Abilities.defineAbility('spell/see-invisibility',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('See Invisibility', {
-            duration: ActionDurations.hours(1),
-            effects: [
-              CharacterEffects.descriptive('You see creatures and objects that have the Invisible condition as if they were visible.'),
-              CharacterEffects.descriptive('You can see into the Ethereal Plane, where creatures and objects look ghostly.'),
-            ],
-          }),
-        ]),
+        Actions.condition('See Invisibility', {
+          duration: ActionDurations.hours(1),
+          effects: [
+            CharacterEffects.descriptive('You see creatures and objects that have the Invisible condition as if they were visible.'),
+            CharacterEffects.descriptive('You can see into the Ethereal Plane, where creatures and objects look ghostly.'),
+          ],
+        }),
       ],
     }),
   ],

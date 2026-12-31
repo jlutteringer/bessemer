@@ -197,48 +197,44 @@ export const CelestialRevelation = Abilities.defineAbility('species/aasimar/cele
       name: 'Heavenly Wings',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Heavenly Wings', {
-            duration: ActionDurations.minutes(1),
-            effects: [
-              CharacterEffects.descriptive('Two spectral wings give you a **Fly Speed** equal to your Speed.'),
-              CharacterEffects.descriptive(
-                'Once on each of your turns, when you deal damage to a target with an attack or a spell, you can deal extra **Radiant** damage to it equal to your Proficiency Bonus.'
-              ),
-            ],
-            triggers: [],
-          }),
-        ]),
+        Actions.condition('Heavenly Wings', {
+          duration: ActionDurations.minutes(1),
+          effects: [
+            CharacterEffects.descriptive('Two spectral wings give you a **Fly Speed** equal to your Speed.'),
+            CharacterEffects.descriptive(
+              'Once on each of your turns, when you deal damage to a target with an attack or a spell, you can deal extra **Radiant** damage to it equal to your Proficiency Bonus.'
+            ),
+          ],
+          triggers: [],
+        }),
       ],
     }),
     Actions.action({
       name: 'Inner Radiance',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Inner Radiance', {
-            duration: ActionDurations.minutes(1),
-            effects: [
-              CharacterEffects.descriptive(
-                'Light from your eyes and mouth sheds Bright Light in a 10-foot radius and Dim Light for 10 feet beyond that.'
-              ),
-              CharacterEffects.descriptive(
-                'Once on each of your turns, when you deal damage to a target with an attack or a spell, you can deal extra **Radiant** damage to it equal to your Proficiency Bonus.'
-              ),
-            ],
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.TurnEnd,
-                effects: [
-                  Actions.select({
-                    area: { type: AreaShape.Sphere, radius: 10 },
-                    effects: [Actions.damage(ProficiencyBonus.variable, Radiant)],
-                  }),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Inner Radiance', {
+          duration: ActionDurations.minutes(1),
+          effects: [
+            CharacterEffects.descriptive(
+              'Light from your eyes and mouth sheds Bright Light in a 10-foot radius and Dim Light for 10 feet beyond that.'
+            ),
+            CharacterEffects.descriptive(
+              'Once on each of your turns, when you deal damage to a target with an attack or a spell, you can deal extra **Radiant** damage to it equal to your Proficiency Bonus.'
+            ),
+          ],
+          triggers: [
+            Actions.trigger({
+              event: TriggerEvent.TurnEnd,
+              effects: [
+                Actions.select({
+                  area: { type: AreaShape.Sphere, radius: 10 },
+                  effects: [Actions.damage(ProficiencyBonus.variable, Radiant)],
+                }),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
     Actions.action({
@@ -246,17 +242,15 @@ export const CelestialRevelation = Abilities.defineAbility('species/aasimar/cele
       class: ActionClass.Action,
       description: 'Your eyes become pools of darkness and flightless wings sprout from your back.',
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Necrotic Shroud', {
-            duration: ActionDurations.minutes(1),
-            effects: [
-              CharacterEffects.descriptive(
-                'Once on each of your turns, when you deal damage to a target with an attack or a spell, you can deal extra **Necrotic** damage to it equal to your Proficiency Bonus.'
-              ),
-            ],
-            triggers: [],
-          }),
-        ]),
+        Actions.condition('Necrotic Shroud', {
+          duration: ActionDurations.minutes(1),
+          effects: [
+            CharacterEffects.descriptive(
+              'Once on each of your turns, when you deal damage to a target with an attack or a spell, you can deal extra **Necrotic** damage to it equal to your Proficiency Bonus.'
+            ),
+          ],
+          triggers: [],
+        }),
         Actions.select({
           area: { type: AreaShape.Sphere, radius: 10 },
           targets: [ActionRelation.Enemy],
@@ -670,16 +664,14 @@ export const DraconicFlight = Abilities.defineAbility('species/dragonborn/dracon
     Actions.action({
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Draconic Flight', {
-            duration: ActionDurations.minutes(10),
-            effects: [
-              CharacterEffects.descriptive(
-                'Spectral wings of the same energy as your Breath Weapon give you a **Fly Speed** equal to your Speed. They vanish early if you retract them (no action required) or have the Incapacitated condition.'
-              ),
-            ],
-          }),
-        ]),
+        Actions.condition('Draconic Flight', {
+          duration: ActionDurations.minutes(10),
+          effects: [
+            CharacterEffects.descriptive(
+              'Spectral wings of the same energy as your Breath Weapon give you a **Fly Speed** equal to your Speed. They vanish early if you retract them (no action required) or have the Incapacitated condition.'
+            ),
+          ],
+        }),
       ],
     }),
   ],
@@ -719,16 +711,14 @@ export const Stonecunning = Abilities.defineAbility('species/dwarf/stonecunning'
     Actions.action({
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Stonecunning', {
-            duration: ActionDurations.minutes(10),
-            effects: [
-              CharacterEffects.descriptive(
-                'You have **Tremorsense** with a range of 60 feet. You must be on or touching a stone surface, natural or worked, to use it.'
-              ),
-            ],
-          }),
-        ]),
+        Actions.condition('Stonecunning', {
+          duration: ActionDurations.minutes(10),
+          effects: [
+            CharacterEffects.descriptive(
+              'You have **Tremorsense** with a range of 60 feet. You must be on or touching a stone surface, natural or worked, to use it.'
+            ),
+          ],
+        }),
       ],
     }),
   ],
@@ -1101,7 +1091,7 @@ export const CloudsJaunt = Abilities.defineAbility('species/goliath/clouds-jaunt
     Actions.action({
       description: 'You must be able to see the unoccupied space you teleport to.',
       class: ActionClass.Action,
-      effects: [Actions.on(ActionRole.Self, [Actions.move(MovementType.Teleport, 30)])],
+      effects: [Actions.move(MovementType.Teleport, 30)],
     }),
   ],
 })
@@ -1250,15 +1240,13 @@ export const LargeForm = Abilities.defineAbility('species/goliath/large-form', {
       description: 'You need to be in a big enough space. You can end the transformation early (no action required).',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Large Form', {
-            duration: ActionDurations.minutes(10),
-            effects: [
-              CharacterEffects.descriptive('Your size is **Large**, and you have **Advantage** on Strength checks.'),
-              Actions.bonus(MovementSpeed, 10),
-            ],
-          }),
-        ]),
+        Actions.condition('Large Form', {
+          duration: ActionDurations.minutes(10),
+          effects: [
+            CharacterEffects.descriptive('Your size is **Large**, and you have **Advantage** on Strength checks.'),
+            Actions.bonus(MovementSpeed, 10),
+          ],
+        }),
       ],
     }),
   ],
@@ -1362,7 +1350,7 @@ export const AdrenalineRush = Abilities.defineAbility('species/orc/adrenaline-ru
     Actions.action({
       description: 'You take the Dash action.',
       class: ActionClass.Action,
-      effects: [Actions.on(ActionRole.Self, [Actions.gainResource(TemporaryHitPointResourcePool, ProficiencyBonus.variable)])],
+      effects: [Actions.gainResource(TemporaryHitPointResourcePool, ProficiencyBonus.variable)],
     }),
   ],
 })

@@ -166,28 +166,26 @@ export const Rage = Abilities.defineAbility('barbarian/rage', {
       class: ActionClass.Action,
       requirement: "You aren't wearing Heavy armor.",
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Rage', {
-            duration: [
-              ActionDurations.upkeep(
-                Actions.action({
-                  name: 'Extend Rage',
-                  class: ActionClass.Action,
-                  costs: [ActionEconomy.BonusActions],
-                })
-              ),
-              ActionDurations.minutes(10),
-            ],
-            effects: [
-              CharacterEffects.descriptive('You have Resistance to Bludgeoning, Piercing, and Slashing damage.'),
-              CharacterEffects.descriptive('You gain your Rage Damage bonus.'),
-              CharacterEffects.descriptive('You have Advantage on Strength checks and Strength saving throws.'),
-              CharacterEffects.descriptive("You can't maintain Concentration or cast spells."),
-              CharacterEffects.descriptive('Making an attack roll against an enemy, or forcing an enemy to make a saving throw, also extends it.'),
-              CharacterEffects.descriptive('It ends early if you don Heavy armor or have the Incapacitated condition.'),
-            ],
-          }),
-        ]),
+        Actions.condition('Rage', {
+          duration: [
+            ActionDurations.upkeep(
+              Actions.action({
+                name: 'Extend Rage',
+                class: ActionClass.Action,
+                costs: [ActionEconomy.BonusActions],
+              })
+            ),
+            ActionDurations.minutes(10),
+          ],
+          effects: [
+            CharacterEffects.descriptive('You have Resistance to Bludgeoning, Piercing, and Slashing damage.'),
+            CharacterEffects.descriptive('You gain your Rage Damage bonus.'),
+            CharacterEffects.descriptive('You have Advantage on Strength checks and Strength saving throws.'),
+            CharacterEffects.descriptive("You can't maintain Concentration or cast spells."),
+            CharacterEffects.descriptive('Making an attack roll against an enemy, or forcing an enemy to make a saving throw, also extends it.'),
+            CharacterEffects.descriptive('It ends early if you don Heavy armor or have the Incapacitated condition.'),
+          ],
+        }),
       ],
     }),
   ],
@@ -218,15 +216,13 @@ export const RecklessAttack = Abilities.defineAbility('barbarian/reckless-attack
       class: ActionClass.Free,
       requirement: 'You are making your first attack roll on your turn.',
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Reckless Attack', {
-            duration: untilStartOfYourNextTurn,
-            effects: [
-              CharacterEffects.descriptive('You have Advantage on attack rolls using Strength.'),
-              CharacterEffects.descriptive('Attack rolls against you have Advantage.'),
-            ],
-          }),
-        ]),
+        Actions.condition('Reckless Attack', {
+          duration: untilStartOfYourNextTurn,
+          effects: [
+            CharacterEffects.descriptive('You have Advantage on attack rolls using Strength.'),
+            CharacterEffects.descriptive('Attack rolls against you have Advantage.'),
+          ],
+        }),
       ],
     }),
   ],
@@ -503,9 +499,9 @@ export const Level15 = Traits.defineTrait('barbarian/level-15', {
       Rage,
       Attributes.modifier(
         Patches.all([
-          Patches.at('actions[0].effects[0].effects[0].duration', Patches.set([ActionDurations.minutes(10)])),
+          Patches.at('actions[0].effects[0].duration', Patches.set([ActionDurations.minutes(10)])),
           Patches.at(
-            'actions[0].effects[0].effects[0].effects',
+            'actions[0].effects[0].effects',
             Patches.set([
               CharacterEffects.descriptive('You have Resistance to Bludgeoning, Piercing, and Slashing damage.'),
               CharacterEffects.descriptive('You gain your Rage Damage bonus.'),
@@ -841,7 +837,7 @@ export const VitalityOfTheTree = Abilities.defineAbility('barbarian/vitality-of-
       name: 'Vitality Surge',
       class: ActionClass.Free,
       requirement: 'You are activating your Rage.',
-      effects: [Actions.on(ActionRole.Self, [Actions.gainResource(TemporaryHitPointResourcePool, BarbarianLevel.variable)])],
+      effects: [Actions.gainResource(TemporaryHitPointResourcePool, BarbarianLevel.variable)],
     }),
     Actions.action({
       name: 'Life-Giving Force',
@@ -909,12 +905,7 @@ export const TravelAlongTheTree = Abilities.defineAbility('barbarian/travel-alon
         'You can also teleport this way when you activate your Rage, without another Bonus Action.\n\nOnce per Rage, you can increase the range to **150 feet**. You can then also bring up to six willing creatures within 10 feet of you, each teleporting to an unoccupied space of your choice within 10 feet of your destination.',
       class: ActionClass.Action,
       requirement: 'Your Rage is active.',
-      effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.move(MovementType.Teleport, 60),
-          Actions.descriptive('You must arrive in an unoccupied space you can see.'),
-        ]),
-      ],
+      effects: [Actions.move(MovementType.Teleport, 60), Actions.descriptive('You must arrive in an unoccupied space you can see.')],
     }),
   ],
 })
@@ -933,12 +924,10 @@ export const WarriorOfTheGods = Abilities.defineAbility('barbarian/warrior-of-th
       description: 'You have a pool of **d12s**. You can expend any number of them at once, regaining Hit Points equal to their total.',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.gainResource(
-            HitPointResourcePool,
-            Expressions.descriptive('1d12 per expended die', RandomExpressions.dice(1, 12)) as Expression<number>
-          ),
-        ]),
+        Actions.gainResource(
+          HitPointResourcePool,
+          Expressions.descriptive('1d12 per expended die', RandomExpressions.dice(1, 12)) as Expression<number>
+        ),
       ],
     }),
   ],
@@ -1037,29 +1026,27 @@ export const RageOfTheGods = Abilities.defineAbility('barbarian/rage-of-the-gods
       class: ActionClass.Free,
       requirement: 'You are activating your Rage.',
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Divine Warrior', {
-            duration: ActionDurations.minutes(1),
-            effects: [
-              CharacterEffects.descriptive('It ends early if you drop to 0 Hit Points.'),
-              CharacterEffects.descriptive('You have a Fly Speed equal to your Speed and can hover.'),
-              CharacterEffects.descriptive('You have Resistance to Necrotic, Psychic, and Radiant damage.'),
-            ],
-            actions: [
-              Actions.action({
-                name: 'Revivification',
-                class: ActionClass.Reaction,
-                costs: [ActionEconomy.Reactions, Rage.resource],
-                trigger: {
-                  event: TriggerEvent.TakesDamage,
-                  subject: { targets: [ActionRelation.Origin, ActionRelation.Ally, ActionRelation.Enemy], range: 30 },
-                  requirement: 'It would drop to 0 Hit Points.',
-                },
-                effects: [Actions.descriptive('Its Hit Points instead change to a number equal to your Barbarian level.')],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Divine Warrior', {
+          duration: ActionDurations.minutes(1),
+          effects: [
+            CharacterEffects.descriptive('It ends early if you drop to 0 Hit Points.'),
+            CharacterEffects.descriptive('You have a Fly Speed equal to your Speed and can hover.'),
+            CharacterEffects.descriptive('You have Resistance to Necrotic, Psychic, and Radiant damage.'),
+          ],
+          actions: [
+            Actions.action({
+              name: 'Revivification',
+              class: ActionClass.Reaction,
+              costs: [ActionEconomy.Reactions, Rage.resource],
+              trigger: {
+                event: TriggerEvent.TakesDamage,
+                subject: { targets: [ActionRelation.Origin, ActionRelation.Ally, ActionRelation.Enemy], range: 30 },
+                requirement: 'It would drop to 0 Hit Points.',
+              },
+              effects: [Actions.descriptive('Its Hit Points instead change to a number equal to your Barbarian level.')],
+            }),
+          ],
+        }),
       ],
     }),
   ],

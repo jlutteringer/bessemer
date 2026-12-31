@@ -660,7 +660,7 @@ export const BolsteringTreats = Abilities.defineAbility('feat/chef/bolstering-tr
       description: 'Any creature can do this with one of your treats, gaining the same amount.',
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions],
-      effects: [Actions.on(ActionRole.Self, [Actions.gainResource(TemporaryHitPointResourcePool, ProficiencyBonus.variable)])],
+      effects: [Actions.gainResource(TemporaryHitPointResourcePool, ProficiencyBonus.variable)],
     }),
   ],
   universal: false,
@@ -761,11 +761,7 @@ export const DefensiveDuelistParry = Abilities.defineAbility('feat/defensive-due
         source: { tags: [Melee] },
         requirement: "You're holding a Finesse weapon.",
       },
-      effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Parry', { duration: untilStartOfNextTurn, effects: [Actions.bonus(ArmorClass, ProficiencyBonus.variable)] }),
-        ]),
-      ],
+      effects: [Actions.condition('Parry', { duration: untilStartOfNextTurn, effects: [Actions.bonus(ArmorClass, ProficiencyBonus.variable)] })],
     }),
   ],
   universal: false,
@@ -1530,34 +1526,29 @@ export const BrewPoisonDexterity = Abilities.defineAbility('feat/poisoner/brew-p
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Poisoned Weapon', {
-            duration: ActionDurations.minutes(1),
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.HitsWithAttack,
-                source: { tags: [WeaponAttack] },
-                requirement: 'You attack with the poisoned item and deal damage.',
-                effects: [
-                  Actions.on(ActionRole.Object, [
-                    Actions.test({
-                      offense: PlayerCharacteristics.DexteritySaveDC,
-                      defense: ConstitutionSave,
-                      defenderRolls: true,
-                      outcomes: {
-                        success: [
-                          Actions.damage(RandomExpressions.dice(2, 8), Poison),
-                          Actions.condition(Poisoned, { duration: untilEndOfNextTurn }),
-                        ],
-                      },
-                    }),
-                  ]),
-                  Actions.expire(),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Poisoned Weapon', {
+          duration: ActionDurations.minutes(1),
+          triggers: [
+            Actions.trigger({
+              event: TriggerEvent.HitsWithAttack,
+              source: { tags: [WeaponAttack] },
+              requirement: 'You attack with the poisoned item and deal damage.',
+              effects: [
+                Actions.on(ActionRole.Object, [
+                  Actions.test({
+                    offense: PlayerCharacteristics.DexteritySaveDC,
+                    defense: ConstitutionSave,
+                    defenderRolls: true,
+                    outcomes: {
+                      success: [Actions.damage(RandomExpressions.dice(2, 8), Poison), Actions.condition(Poisoned, { duration: untilEndOfNextTurn })],
+                    },
+                  }),
+                ]),
+                Actions.expire(),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -1580,34 +1571,29 @@ export const BrewPoisonIntelligence = Abilities.defineAbility('feat/poisoner/bre
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Poisoned Weapon', {
-            duration: ActionDurations.minutes(1),
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.HitsWithAttack,
-                source: { tags: [WeaponAttack] },
-                requirement: 'You attack with the poisoned item and deal damage.',
-                effects: [
-                  Actions.on(ActionRole.Object, [
-                    Actions.test({
-                      offense: PlayerCharacteristics.IntelligenceSaveDC,
-                      defense: ConstitutionSave,
-                      defenderRolls: true,
-                      outcomes: {
-                        success: [
-                          Actions.damage(RandomExpressions.dice(2, 8), Poison),
-                          Actions.condition(Poisoned, { duration: untilEndOfNextTurn }),
-                        ],
-                      },
-                    }),
-                  ]),
-                  Actions.expire(),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Poisoned Weapon', {
+          duration: ActionDurations.minutes(1),
+          triggers: [
+            Actions.trigger({
+              event: TriggerEvent.HitsWithAttack,
+              source: { tags: [WeaponAttack] },
+              requirement: 'You attack with the poisoned item and deal damage.',
+              effects: [
+                Actions.on(ActionRole.Object, [
+                  Actions.test({
+                    offense: PlayerCharacteristics.IntelligenceSaveDC,
+                    defense: ConstitutionSave,
+                    defenderRolls: true,
+                    outcomes: {
+                      success: [Actions.damage(RandomExpressions.dice(2, 8), Poison), Actions.condition(Poisoned, { duration: untilEndOfNextTurn })],
+                    },
+                  }),
+                ]),
+                Actions.expire(),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -2661,7 +2647,7 @@ export const BlinkSteps = Abilities.defineAbility('feat/boon-of-dimensional-trav
       description:
         'You can use this immediately after you take the Attack action or the Magic action. You teleport to an unoccupied space you can see.',
       class: ActionClass.Free,
-      effects: [Actions.on(ActionRole.Self, [Actions.move(MovementType.Teleport, 30)])],
+      effects: [Actions.move(MovementType.Teleport, 30)],
     }),
   ],
   universal: false,
@@ -2979,15 +2965,13 @@ export const LastStand = Abilities.defineAbility('feat/boon-of-recovery/last-sta
       description: 'When you would be reduced to 0 Hit Points, you drop to 1 Hit Point instead and regain Hit Points.',
       class: ActionClass.Free,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.gainResource(
-            HitPointResourcePool,
-            Expressions.descriptive(
-              'half your maximum',
-              NumericExpressions.round(NumericExpressions.multiply([HitPoints.variable, 1 / 2]), 0, RoundingMode.Floor)
-            ) as Expression<number>
-          ),
-        ]),
+        Actions.gainResource(
+          HitPointResourcePool,
+          Expressions.descriptive(
+            'half your maximum',
+            NumericExpressions.round(NumericExpressions.multiply([HitPoints.variable, 1 / 2]), 0, RoundingMode.Floor)
+          ) as Expression<number>
+        ),
       ],
     }),
   ],
@@ -3233,7 +3217,7 @@ export const EscapeArtist = Abilities.defineAbility('feat/boon-of-speed/escape-a
     Actions.action({
       description: 'You take the Disengage action.',
       class: ActionClass.Action,
-      effects: [Actions.on(ActionRole.Self, [Actions.end({ filter: [Grappled] })])],
+      effects: [Actions.end({ filter: [Grappled] })],
     }),
   ],
   universal: false,
@@ -3295,7 +3279,7 @@ export const MergeWithShadows = Abilities.defineAbility('feat/boon-of-the-night-
       description: 'The condition ends on you immediately after you take an action, a Bonus Action, or a Reaction.',
       class: ActionClass.Action,
       requirement: "You're within Dim Light or Darkness.",
-      effects: [Actions.on(ActionRole.Self, [Actions.condition(Invisible)])],
+      effects: [Actions.condition(Invisible)],
     }),
   ],
   universal: false,

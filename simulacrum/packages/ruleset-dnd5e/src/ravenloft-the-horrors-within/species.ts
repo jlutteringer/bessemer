@@ -12,7 +12,7 @@ import {
 import { Patches } from '@bessemer/cornerstone'
 import { RandomExpressions } from '@bessemer/cornerstone/expression'
 import { AbilityPatchProps } from '@simulacrum/ruleset/ability'
-import { ActionRelation, ActionRole, ModifyTarget, TriggerEvent } from '@simulacrum/ruleset/action'
+import { ActionRelation, ModifyTarget, TriggerEvent } from '@simulacrum/ruleset/action'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { RulesetEntity } from '@simulacrum/ruleset/ruleset-entity'
 import { AreaShape } from '@simulacrum/ruleset/targeting'
@@ -113,12 +113,10 @@ export const VampiricBite = Abilities.defineAbility('species/dhampir/vampiric-bi
       class: ActionClass.Free,
       trigger: onBite,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Strengthened', {
-            duration: ActionDurations.minutes(1),
-            effects: [CharacterEffects.descriptive('The next ability check or attack roll you make has a bonus equal to the Piercing damage dealt.')],
-          }),
-        ]),
+        Actions.condition('Strengthened', {
+          duration: ActionDurations.minutes(1),
+          effects: [CharacterEffects.descriptive('The next ability check or attack roll you make has a bonus equal to the Piercing damage dealt.')],
+        }),
       ],
     }),
   ],
@@ -220,16 +218,14 @@ export const EerieToken = Abilities.defineAbility('species/hexblood/eerie-token'
       costs: [ActionEconomy.Actions],
       requirement: 'You are within 10 miles of the token.',
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Remote Viewing', {
-            duration: ActionDurations.minutes(1),
-            effects: [
-              CharacterEffects.descriptive('You see and hear from the token as if you were where it is.'),
-              CharacterEffects.descriptive('This ends early if you have the Incapacitated condition or choose to end it (no action required).'),
-            ],
-            endEffects: [Actions.descriptive('The token is harmlessly destroyed.')],
-          }),
-        ]),
+        Actions.condition('Remote Viewing', {
+          duration: ActionDurations.minutes(1),
+          effects: [
+            CharacterEffects.descriptive('You see and hear from the token as if you were where it is.'),
+            CharacterEffects.descriptive('This ends early if you have the Incapacitated condition or choose to end it (no action required).'),
+          ],
+          endEffects: [Actions.descriptive('The token is harmlessly destroyed.')],
+        }),
       ],
     }),
   ],

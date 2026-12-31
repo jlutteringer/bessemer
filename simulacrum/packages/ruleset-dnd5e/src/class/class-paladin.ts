@@ -266,17 +266,15 @@ export const DivineSense = Abilities.defineAbility('paladin/divine-sense', {
       description: 'The effect ends early if you have the Incapacitated condition.',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Divine Sense', {
-            duration: ActionDurations.minutes(10),
-            effects: [
-              CharacterEffects.descriptive('You know the location and creature type of any Celestial, Fiend, or Undead within 60 feet of you.'),
-              CharacterEffects.descriptive(
-                'You detect any place or object within 60 feet of you that has been consecrated or desecrated, as with the Hallow spell.'
-              ),
-            ],
-          }),
-        ]),
+        Actions.condition('Divine Sense', {
+          duration: ActionDurations.minutes(10),
+          effects: [
+            CharacterEffects.descriptive('You know the location and creature type of any Celestial, Fiend, or Undead within 60 feet of you.'),
+            CharacterEffects.descriptive(
+              'You detect any place or object within 60 feet of you that has been consecrated or desecrated, as with the Hallow spell.'
+            ),
+          ],
+        }),
       ],
     }),
   ],
@@ -671,18 +669,14 @@ export const SacredWeapon = Abilities.defineAbility('paladin/sacred-weapon', {
       requirement: 'You are taking the Attack action.',
       costs: [ChannelDivinityPool],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Sacred Weapon', {
-            duration: ActionDurations.minutes(10),
-            effects: [
-              CharacterEffects.descriptive('You add your Charisma modifier (minimum of +1) to attack rolls you make with the weapon.'),
-              CharacterEffects.descriptive(
-                'Each time you hit with the weapon, you choose whether it deals its normal damage type or Radiant damage.'
-              ),
-              CharacterEffects.descriptive('The weapon emits Bright Light in a 20-foot radius and Dim Light 20 feet beyond that.'),
-            ],
-          }),
-        ]),
+        Actions.condition('Sacred Weapon', {
+          duration: ActionDurations.minutes(10),
+          effects: [
+            CharacterEffects.descriptive('You add your Charisma modifier (minimum of +1) to attack rolls you make with the weapon.'),
+            CharacterEffects.descriptive('Each time you hit with the weapon, you choose whether it deals its normal damage type or Radiant damage.'),
+            CharacterEffects.descriptive('The weapon emits Bright Light in a 20-foot radius and Dim Light 20 feet beyond that.'),
+          ],
+        }),
       ],
     }),
   ],
@@ -719,27 +713,25 @@ export const HolyNimbus = Abilities.defineAbility('paladin/holy-nimbus', {
         'You can end the effect early (no action required). You can restore your use of this feature by expending a level 5 spell slot (no action required).',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Holy Nimbus', {
-            duration: ActionDurations.minutes(10),
-            effects: [
-              CharacterEffects.descriptive('You have Advantage on any saving throw a Fiend or an Undead forces you to make.'),
-              CharacterEffects.descriptive('Your Aura of Protection is filled with Bright Light that is sunlight.'),
-            ],
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.TurnStart,
-                subject: { targets: [ActionRelation.Enemy] },
-                requirement: 'The enemy is in your Aura of Protection.',
-                effects: [
-                  Actions.on(ActionRole.Subject, [
-                    Actions.damage(NumericExpressions.sum([CharismaModifier.variable, ProficiencyBonus.variable]), Radiant),
-                  ]),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Holy Nimbus', {
+          duration: ActionDurations.minutes(10),
+          effects: [
+            CharacterEffects.descriptive('You have Advantage on any saving throw a Fiend or an Undead forces you to make.'),
+            CharacterEffects.descriptive('Your Aura of Protection is filled with Bright Light that is sunlight.'),
+          ],
+          triggers: [
+            Actions.trigger({
+              event: TriggerEvent.TurnStart,
+              subject: { targets: [ActionRelation.Enemy] },
+              requirement: 'The enemy is in your Aura of Protection.',
+              effects: [
+                Actions.on(ActionRole.Subject, [
+                  Actions.damage(NumericExpressions.sum([CharismaModifier.variable, ProficiencyBonus.variable]), Radiant),
+                ]),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -812,15 +804,13 @@ export const PeerlessAthlete = Abilities.defineAbility('paladin/peerless-athlete
     Actions.action({
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Peerless Athlete', {
-            duration: ActionDurations.hours(1),
-            effects: [
-              CharacterEffects.descriptive('Advantage on Strength (Athletics) and Dexterity (Acrobatics) checks.'),
-              CharacterEffects.descriptive('The distance of your Long and High Jumps increases by 10 feet, which costs movement as normal.'),
-            ],
-          }),
-        ]),
+        Actions.condition('Peerless Athlete', {
+          duration: ActionDurations.hours(1),
+          effects: [
+            CharacterEffects.descriptive('Advantage on Strength (Athletics) and Dexterity (Acrobatics) checks.'),
+            CharacterEffects.descriptive('The distance of your Long and High Jumps increases by 10 feet, which costs movement as normal.'),
+          ],
+        }),
       ],
     }),
   ],
@@ -861,26 +851,24 @@ export const LivingLegend = Abilities.defineAbility('paladin/living-legend', {
       description: 'You can restore your use of this feature by expending a level 5 spell slot (no action required).',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Living Legend', {
-            duration: ActionDurations.minutes(10),
-            effects: [
-              CharacterEffects.descriptive('You have Advantage on all Charisma checks.'),
-              CharacterEffects.descriptive(
-                'Once on each of your turns when you make an attack roll with a weapon and miss, you can cause that attack to hit instead.'
-              ),
-            ],
-            actions: [
-              Actions.action({
-                name: 'Reroll Saving Throw',
-                class: ActionClass.Reaction,
-                costs: [ActionEconomy.Reactions],
-                trigger: { event: TriggerEvent.FailsTest, tests: [SavingThrow] },
-                effects: [Actions.reroll()],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Living Legend', {
+          duration: ActionDurations.minutes(10),
+          effects: [
+            CharacterEffects.descriptive('You have Advantage on all Charisma checks.'),
+            CharacterEffects.descriptive(
+              'Once on each of your turns when you make an attack roll with a weapon and miss, you can cause that attack to hit instead.'
+            ),
+          ],
+          actions: [
+            Actions.action({
+              name: 'Reroll Saving Throw',
+              class: ActionClass.Reaction,
+              costs: [ActionEconomy.Reactions],
+              trigger: { event: TriggerEvent.FailsTest, tests: [SavingThrow] },
+              effects: [Actions.reroll()],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -973,10 +961,8 @@ export const UndyingSentinel = Abilities.defineAbility('paladin/undying-sentinel
         requirement: "The damage reduces you to 0 Hit Points and doesn't kill you outright.",
       },
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.descriptive('You drop to 1 Hit Point instead.'),
-          Actions.gainResource(HitPointResourcePool, NumericExpressions.multiply([3, PaladinLevel.variable]) as Expression<number>),
-        ]),
+        Actions.descriptive('You drop to 1 Hit Point instead.'),
+        Actions.gainResource(HitPointResourcePool, NumericExpressions.multiply([3, PaladinLevel.variable]) as Expression<number>),
       ],
     }),
   ],
@@ -993,20 +979,18 @@ export const ElderChampion = Abilities.defineAbility('paladin/elder-champion', {
         'You can end the effect early (no action required). You can restore your use of this feature by expending a level 5 spell slot (no action required).',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Elder Champion', {
-            duration: ActionDurations.minutes(1),
-            effects: [
-              CharacterEffects.descriptive(
-                'Enemies in your Aura of Protection have Disadvantage on saving throws against your spells and Channel Divinity options.'
-              ),
-              CharacterEffects.descriptive(
-                'Whenever you cast a spell that has a casting time of an action, you can cast it using a Bonus Action instead.'
-              ),
-            ],
-            triggers: [Actions.trigger({ event: TriggerEvent.TurnStart, effects: [Actions.gainResource(HitPointResourcePool, 10)] })],
-          }),
-        ]),
+        Actions.condition('Elder Champion', {
+          duration: ActionDurations.minutes(1),
+          effects: [
+            CharacterEffects.descriptive(
+              'Enemies in your Aura of Protection have Disadvantage on saving throws against your spells and Channel Divinity options.'
+            ),
+            CharacterEffects.descriptive(
+              'Whenever you cast a spell that has a casting time of an action, you can cast it using a Bonus Action instead.'
+            ),
+          ],
+          triggers: [Actions.trigger({ event: TriggerEvent.TurnStart, effects: [Actions.gainResource(HitPointResourcePool, 10)] })],
+        }),
       ],
     }),
   ],
@@ -1101,36 +1085,34 @@ export const AvengingAngel = Abilities.defineAbility('paladin/avenging-angel', {
         'You can end the effect early (no action required). You can restore your use of this feature by expending a level 5 spell slot (no action required).',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Avenging Angel', {
-            duration: ActionDurations.minutes(10),
-            effects: [CharacterEffects.descriptive('You sprout spectral wings, have a Fly Speed of 60 feet, and can hover.')],
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.TurnStart,
-                subject: { targets: [ActionRelation.Enemy] },
-                requirement: 'The enemy is in your Aura of Protection.',
-                effects: [
-                  Actions.on(ActionRole.Subject, [
-                    Actions.test({
-                      offense: PlayerCharacteristics.SpellSaveDC,
-                      defense: WisdomSave,
-                      defenderRolls: true,
-                      outcomes: {
-                        success: [
-                          Actions.condition(Frightened, {
-                            duration: untilDamaged,
-                            effects: [CharacterEffects.descriptive('Attack rolls against it have Advantage.')],
-                          }),
-                        ],
-                      },
-                    }),
-                  ]),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Avenging Angel', {
+          duration: ActionDurations.minutes(10),
+          effects: [CharacterEffects.descriptive('You sprout spectral wings, have a Fly Speed of 60 feet, and can hover.')],
+          triggers: [
+            Actions.trigger({
+              event: TriggerEvent.TurnStart,
+              subject: { targets: [ActionRelation.Enemy] },
+              requirement: 'The enemy is in your Aura of Protection.',
+              effects: [
+                Actions.on(ActionRole.Subject, [
+                  Actions.test({
+                    offense: PlayerCharacteristics.SpellSaveDC,
+                    defense: WisdomSave,
+                    defenderRolls: true,
+                    outcomes: {
+                      success: [
+                        Actions.condition(Frightened, {
+                          duration: untilDamaged,
+                          effects: [CharacterEffects.descriptive('Attack rolls against it have Advantage.')],
+                        }),
+                      ],
+                    },
+                  }),
+                ]),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],

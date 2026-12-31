@@ -86,24 +86,22 @@ export const AntimagicField = Abilities.defineAbility('spell/antimagic-field', {
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Antimagic Field', {
-            duration: [Duration.Concentration, ActionDurations.hours(1)],
-            effects: [
-              CharacterEffects.descriptive(
-                "No one can cast spells, take Magic actions, or create other magical effects in the aura, and those things can't target or otherwise affect anything inside it."
-              ),
-              CharacterEffects.descriptive("Magical properties of magic items don't work in the aura or on anything inside it."),
-              CharacterEffects.descriptive("Areas of effect created by magic can't extend into the aura."),
-              CharacterEffects.descriptive(
-                'No one can teleport into or out of the aura or use planar travel there, and portals close temporarily while in it.'
-              ),
-              CharacterEffects.descriptive(
-                "Ongoing spells in the aura are suppressed, except those cast by an Artifact or a deity. A suppressed effect doesn't function, but the time still counts against its duration."
-              ),
-            ],
-          }),
-        ]),
+        Actions.condition('Antimagic Field', {
+          duration: [Duration.Concentration, ActionDurations.hours(1)],
+          effects: [
+            CharacterEffects.descriptive(
+              "No one can cast spells, take Magic actions, or create other magical effects in the aura, and those things can't target or otherwise affect anything inside it."
+            ),
+            CharacterEffects.descriptive("Magical properties of magic items don't work in the aura or on anything inside it."),
+            CharacterEffects.descriptive("Areas of effect created by magic can't extend into the aura."),
+            CharacterEffects.descriptive(
+              'No one can teleport into or out of the aura or use planar travel there, and portals close temporarily while in it.'
+            ),
+            CharacterEffects.descriptive(
+              "Ongoing spells in the aura are suppressed, except those cast by an Artifact or a deity. A suppressed effect doesn't function, but the time still counts against its duration."
+            ),
+          ],
+        }),
       ],
     }),
   ],
@@ -212,36 +210,29 @@ export const Befuddlement = Abilities.defineAbility('spell/befuddlement', {
   universal: false,
   tags: [Spell, Rank8, Enchantment, Bard, Druid, Warlock, Wizard],
   actions: [
-    Actions.action({
+    Actions.attack({
       name: 'Befuddlement',
       description: '**Components:** V, S, M (a key ring with no keys) · **Duration:** Instantaneous\n\nYou must be able to see the target.',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
-      effects: [
-        Actions.select({
-          range: 150,
-          effects: [
-            Actions.test({
-              offense: PlayerCharacteristics.SpellSaveDC,
-              defense: IntelligenceSave,
-              defenderRolls: true,
-              outcomes: {
-                success: [
-                  Actions.damage(RandomExpressions.dice(10, 12), Psychic),
-                  Actions.condition('Befuddlement', {
-                    effects: [
-                      CharacterEffects.descriptive("It can't cast spells or take the Magic action."),
-                      CharacterEffects.descriptive('It repeats the save at the end of every 30 days, ending the effect on a success.'),
-                      CharacterEffects.descriptive('Greater Restoration, Heal, or Wish also ends the effect.'),
-                    ],
-                  }),
-                ],
-                failure: [Actions.damage(Actions.half(TestDamage))],
-              },
-            }),
-          ],
-        }),
-      ],
+      range: 150,
+      offense: PlayerCharacteristics.SpellSaveDC,
+      defense: IntelligenceSave,
+      defenderRolls: true,
+      dice: RandomExpressions.dice(10, 12),
+      damageType: Psychic,
+      outcomes: {
+        success: [
+          Actions.condition('Befuddlement', {
+            effects: [
+              CharacterEffects.descriptive("It can't cast spells or take the Magic action."),
+              CharacterEffects.descriptive('It repeats the save at the end of every 30 days, ending the effect on a success.'),
+              CharacterEffects.descriptive('Greater Restoration, Heal, or Wish also ends the effect.'),
+            ],
+          }),
+        ],
+        failure: [Actions.damage(Actions.half(TestDamage))],
+      },
     }),
   ],
 })
@@ -390,15 +381,13 @@ export const Glibness = Abilities.defineAbility('spell/glibness', {
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Glibness', {
-            duration: ActionDurations.hours(1),
-            effects: [
-              CharacterEffects.descriptive('When you make a Charisma check, you can replace the number you roll with a 15.'),
-              CharacterEffects.descriptive('Magic that would determine whether you are telling the truth indicates that you are, whatever you say.'),
-            ],
-          }),
-        ]),
+        Actions.condition('Glibness', {
+          duration: ActionDurations.hours(1),
+          effects: [
+            CharacterEffects.descriptive('When you make a Charisma check, you can replace the number you roll with a 15.'),
+            CharacterEffects.descriptive('Magic that would determine whether you are telling the truth indicates that you are, whatever you say.'),
+          ],
+        }),
       ],
     }),
   ],

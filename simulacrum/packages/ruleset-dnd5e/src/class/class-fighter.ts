@@ -135,11 +135,7 @@ export const SecondWind = Abilities.defineAbility('fighter/second-wind', {
     Actions.action({
       name: 'Use Second Wind',
       class: ActionClass.Action,
-      effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(1, 10), FighterLevel.variable])),
-        ]),
-      ],
+      effects: [Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(1, 10), FighterLevel.variable]))],
     }),
   ],
 })
@@ -192,7 +188,7 @@ export const ActionSurge = Abilities.defineAbility('fighter/action-surge', {
     Actions.action({
       description: 'On your turn, you can take one additional action, except the Magic action. You can use this only once on a turn.',
       class: ActionClass.Free,
-      effects: [Actions.on(ActionRole.Self, [Actions.gainResource(ActionEconomy.Actions, 1)])],
+      effects: [Actions.gainResource(ActionEconomy.Actions, 1)],
     }),
   ],
 })
@@ -631,9 +627,7 @@ export const Survivor = Abilities.defineAbility('fighter/survivor', {
     Actions.trigger({
       event: TriggerEvent.TurnStart,
       requirement: 'You are Bloodied and have at least 1 Hit Point.',
-      effects: [
-        Actions.on(ActionRole.Self, [Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([5, ConstitutionModifier.variable]))]),
-      ],
+      effects: [Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([5, ConstitutionModifier.variable]))],
     }),
   ],
 })
@@ -941,7 +935,7 @@ export const GuardedMind = Abilities.defineAbility('fighter/guarded-mind', {
     Actions.action({
       class: ActionClass.Free,
       trigger: { event: TriggerEvent.TurnStart },
-      effects: [Actions.on(ActionRole.Self, [Actions.end({ filter: [Charmed, Frightened] })])],
+      effects: [Actions.end({ filter: [Charmed, Frightened] })],
     }),
   ],
 })

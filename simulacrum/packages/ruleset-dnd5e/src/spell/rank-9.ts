@@ -482,29 +482,27 @@ export const Shapechange = Abilities.defineAbility('spell/shapechange', {
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.descriptive("When you shape-shift, you gain Temporary Hit Points equal to the form's Hit Points."),
-          Actions.condition('Shapechange', {
-            duration: [Duration.Concentration, ActionDurations.hours(1)],
-            effects: [
-              CharacterEffects.descriptive(
-                "The form's stat block replaces your game statistics, but you keep your creature type, alignment, personality, Intelligence, Wisdom, and Charisma scores, Hit Points, Hit Point Dice, proficiencies, and ability to communicate. You also keep the Spellcasting feature if you have it."
-              ),
-              CharacterEffects.descriptive(
-                'You decide whether your equipment drops to the ground or changes in size and shape to fit the form while you are in it.'
-              ),
-              CharacterEffects.descriptive('The spell ends early if you have no Temporary Hit Points left.'),
-            ],
-            actions: [
-              Actions.action({
-                name: 'Change Form',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.Actions],
-                effects: [Actions.descriptive('You shape-shift into a different eligible form.')],
-              }),
-            ],
-          }),
-        ]),
+        Actions.descriptive("When you shape-shift, you gain Temporary Hit Points equal to the form's Hit Points."),
+        Actions.condition('Shapechange', {
+          duration: [Duration.Concentration, ActionDurations.hours(1)],
+          effects: [
+            CharacterEffects.descriptive(
+              "The form's stat block replaces your game statistics, but you keep your creature type, alignment, personality, Intelligence, Wisdom, and Charisma scores, Hit Points, Hit Point Dice, proficiencies, and ability to communicate. You also keep the Spellcasting feature if you have it."
+            ),
+            CharacterEffects.descriptive(
+              'You decide whether your equipment drops to the ground or changes in size and shape to fit the form while you are in it.'
+            ),
+            CharacterEffects.descriptive('The spell ends early if you have no Temporary Hit Points left.'),
+          ],
+          actions: [
+            Actions.action({
+              name: 'Change Form',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.Actions],
+              effects: [Actions.descriptive('You shape-shift into a different eligible form.')],
+            }),
+          ],
+        }),
       ],
     }),
   ],

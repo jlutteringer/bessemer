@@ -1,6 +1,6 @@
 import { Patches } from '@bessemer/cornerstone'
 import { Abilities, Actions, Attributes, CharacterEffects, Tags, Traits } from '@simulacrum/ruleset'
-import { ActionRelation, ActionRole, MovementType } from '@simulacrum/ruleset/action'
+import { ActionRelation, MovementType } from '@simulacrum/ruleset/action'
 import { AreaShape } from '@simulacrum/ruleset/targeting'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import * as ActionEconomy from '@simulacrum/ruleset-khydrian-drift/action-economy'
@@ -48,10 +48,8 @@ export const KineticLimbs = Abilities.defineAbility('cyberware/kinetic-limbs', {
       costs: [ActionEconomy.MajorActions, { cost: StaminaCost.Medium, resource: Stamina }],
       potency: BrawnPotency,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.move(MovementType.Move, RangeBand.Medium),
-          Actions.descriptive('This movement is a leap that passes over creatures and obstacles.'),
-        ]),
+        Actions.move(MovementType.Move, RangeBand.Medium),
+        Actions.descriptive('This movement is a leap that passes over creatures and obstacles.'),
         Actions.select({
           area: { type: AreaShape.Sphere, radius: 1 },
           targets: [ActionRelation.Ally, ActionRelation.Enemy],

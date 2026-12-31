@@ -461,11 +461,9 @@ export const DrainMagicItem = Abilities.defineAbility('artificer/drain-magic-ite
         'You touch a magic item within 5 feet of yourself that you created with **Replicate Magic Item**. It vanishes and becomes a spell slot, which itself vanishes when you finish a Long Rest.',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.choose([
-            { label: 'Common Item', effects: [Actions.gainResource(SpellSlots1, 1)] },
-            { label: 'Uncommon or Rare Item', effects: [Actions.gainResource(SpellSlots2, 1)] },
-          ]),
+        Actions.choose([
+          { label: 'Common Item', effects: [Actions.gainResource(SpellSlots1, 1)] },
+          { label: 'Uncommon or Rare Item', effects: [Actions.gainResource(SpellSlots2, 1)] },
         ]),
       ],
     }),
@@ -1058,17 +1056,15 @@ export const Dreadnaught = Abilities.defineAbility('artificer/armor-model/dreadn
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions, { cost: 1 }],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Giant Stature', {
-            duration: ActionDurations.minutes(1),
-            effects: [
-              CharacterEffects.descriptive('Your reach increases by 5 feet.'),
-              CharacterEffects.descriptive(
-                "If you are smaller than Large, you become Large, along with anything you are wearing. If there isn't enough room, your size doesn't change."
-              ),
-            ],
-          }),
-        ]),
+        Actions.condition('Giant Stature', {
+          duration: ActionDurations.minutes(1),
+          effects: [
+            CharacterEffects.descriptive('Your reach increases by 5 feet.'),
+            CharacterEffects.descriptive(
+              "If you are smaller than Large, you become Large, along with anything you are wearing. If there isn't enough room, your size doesn't change."
+            ),
+          ],
+        }),
       ],
     }),
   ],
@@ -1106,7 +1102,7 @@ export const Guardian = Abilities.defineAbility('artificer/armor-model/guardian'
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions],
       requirement: 'You are Bloodied.',
-      effects: [Actions.on(ActionRole.Self, [Actions.gainResource(TemporaryHitPointResourcePool, ArtificerLevel.variable)])],
+      effects: [Actions.gainResource(TemporaryHitPointResourcePool, ArtificerLevel.variable)],
     }),
   ],
 })
@@ -1165,7 +1161,7 @@ export const PerfectedArmor = Traits.defineTrait('artificer/perfected-armor', {
         Patches.all([
           Patches.at('actions[0].dice', Patches.set(NumericExpressions.sum([RandomExpressions.dice(2, 6), 1]))),
           Patches.at(
-            'actions[1].effects[0].effects[0].effects',
+            'actions[1].effects[0].effects',
             Patches.set([
               CharacterEffects.descriptive('Your reach increases by 10 feet.'),
               CharacterEffects.descriptive(

@@ -1,6 +1,6 @@
 import { Abilities, Actions, CharacterEffects, CharacterOptions, ResourcePools, Tags, Traits, Attributes, CharacterValues } from '@simulacrum/ruleset'
 import { NumericExpressions, Expressions } from '@bessemer/cornerstone/expression'
-import { ActionRelation, ActionRole, TriggerEvent } from '@simulacrum/ruleset/action'
+import { ActionRelation, TriggerEvent } from '@simulacrum/ruleset/action'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import * as ActionEconomy from '@simulacrum/ruleset-dnd5e/action-economy'
 import { PlayerCharacteristics } from '@simulacrum/ruleset-dnd5e/characteristic'
@@ -616,7 +616,7 @@ export const ArcaneWard = Abilities.defineAbility('wizard/arcane-ward', {
         'When you cast an Abjuration spell with a spell slot, you create the ward on yourself at the same time. It lasts until you finish a Long Rest.',
       class: ActionClass.Free,
       costs: [{ cost: 1 }],
-      effects: [Actions.on(ActionRole.Self, [Actions.gainResource(ArcaneWardHitPoints, WardHitPoints)])],
+      effects: [Actions.gainResource(ArcaneWardHitPoints, WardHitPoints)],
     }),
     Actions.action({
       name: 'Restore the Ward',

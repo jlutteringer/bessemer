@@ -1055,12 +1055,10 @@ export const SoulBlades = Abilities.defineAbility('rogue/soul-blades', {
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions, SoulknifeEnergyDice],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.descriptive(
-            'You manifest a Psychic Blade and throw it at an unoccupied space you can see, then follow it there. The blade vanishes.'
-          ),
-          Actions.move(MovementType.Teleport, NumericExpressions.multiply([10, PsionicEnergyDie])),
-        ]),
+        Actions.descriptive(
+          'You manifest a Psychic Blade and throw it at an unoccupied space you can see, then follow it there. The blade vanishes.'
+        ),
+        Actions.move(MovementType.Teleport, NumericExpressions.multiply([10, PsionicEnergyDie])),
       ],
     }),
   ],
@@ -1075,16 +1073,14 @@ export const PsychicVeil = Abilities.defineAbility('rogue/psychic-veil', {
     Actions.action({
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition(Invisible, {
-            duration: ActionDurations.hours(1),
-            effects: [
-              CharacterEffects.descriptive(
-                'You can dismiss it (no action required). It ends early immediately after you deal damage to a creature or force a creature to make a saving throw.'
-              ),
-            ],
-          }),
-        ]),
+        Actions.condition(Invisible, {
+          duration: ActionDurations.hours(1),
+          effects: [
+            CharacterEffects.descriptive(
+              'You can dismiss it (no action required). It ends early immediately after you deal damage to a creature or force a creature to make a saving throw.'
+            ),
+          ],
+        }),
       ],
     }),
     Actions.action({

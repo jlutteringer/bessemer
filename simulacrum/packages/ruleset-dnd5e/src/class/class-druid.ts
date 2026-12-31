@@ -198,36 +198,32 @@ export const WildShape = Abilities.defineAbility('druid/wild-shape', {
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions, { cost: 1 }],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.gainResource(TemporaryHitPointResourcePool, DruidLevel.variable),
-          Actions.condition('Wild Shape', {
-            duration: ActionDurations.hours(
-              NumericExpressions.round(NumericExpressions.multiply([DruidLevel.variable, 1 / 2]), 0, RoundingMode.Floor)
+        Actions.gainResource(TemporaryHitPointResourcePool, DruidLevel.variable),
+        Actions.condition('Wild Shape', {
+          duration: ActionDurations.hours(NumericExpressions.round(NumericExpressions.multiply([DruidLevel.variable, 1 / 2]), 0, RoundingMode.Floor)),
+          effects: [
+            CharacterEffects.descriptive(
+              "**Statistics:** the Beast's stat block replaces your game statistics, but you keep your creature type, Hit Points, Hit Point Dice, Intelligence, Wisdom, and Charisma scores, class features, languages, and feats, as well as your personality, memories, and ability to speak."
             ),
-            effects: [
-              CharacterEffects.descriptive(
-                "**Statistics:** the Beast's stat block replaces your game statistics, but you keep your creature type, Hit Points, Hit Point Dice, Intelligence, Wisdom, and Charisma scores, class features, languages, and feats, as well as your personality, memories, and ability to speak."
-              ),
-              CharacterEffects.descriptive(
-                "**Proficiencies:** you keep your skill and saving throw proficiencies, using your Proficiency Bonus for them, and gain the Beast's. If its modifier for a skill or saving throw is higher than yours, use the one in the stat block."
-              ),
-              CharacterEffects.descriptive(
-                "**Spells:** you can't cast spells. Shape-shifting doesn't break your Concentration or interfere with spells you already cast."
-              ),
-              CharacterEffects.descriptive(
-                "**Objects:** the form's limbs determine how you handle objects. You choose whether your equipment falls in your space, merges into the form, or is worn by it. Worn equipment works as normal if the DM finds it practical for the form. Equipment doesn't change size or shape, so what the form can't wear must fall or merge, and merged equipment has no effect."
-              ),
-            ],
-            actions: [
-              Actions.action({
-                name: 'Leave the Form',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.BonusActions],
-                effects: [Actions.expire()],
-              }),
-            ],
-          }),
-        ]),
+            CharacterEffects.descriptive(
+              "**Proficiencies:** you keep your skill and saving throw proficiencies, using your Proficiency Bonus for them, and gain the Beast's. If its modifier for a skill or saving throw is higher than yours, use the one in the stat block."
+            ),
+            CharacterEffects.descriptive(
+              "**Spells:** you can't cast spells. Shape-shifting doesn't break your Concentration or interfere with spells you already cast."
+            ),
+            CharacterEffects.descriptive(
+              "**Objects:** the form's limbs determine how you handle objects. You choose whether your equipment falls in your space, merges into the form, or is worn by it. Worn equipment works as normal if the DM finds it practical for the form. Equipment doesn't change size or shape, so what the form can't wear must fall or merge, and merged equipment has no effect."
+            ),
+          ],
+          actions: [
+            Actions.action({
+              name: 'Leave the Form',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.BonusActions],
+              effects: [Actions.expire()],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -319,13 +315,13 @@ export const WildResurgence = Abilities.defineAbility('druid/wild-resurgence', {
       description: 'You expend a spell slot. You can do this once on each of your turns.',
       class: ActionClass.Free,
       requirement: 'You have no uses of Wild Shape left.',
-      effects: [Actions.on(ActionRole.Self, [Actions.gainResource(WildShape.resource, 1)])],
+      effects: [Actions.gainResource(WildShape.resource, 1)],
     }),
     Actions.action({
       name: 'Restore a Spell Slot',
       class: ActionClass.Free,
       costs: [WildShape.resource, { cost: 1 }],
-      effects: [Actions.on(ActionRole.Self, [Actions.gainResource(SpellSlots1, 1)])],
+      effects: [Actions.gainResource(SpellSlots1, 1)],
     }),
   ],
 })
@@ -871,11 +867,11 @@ export const CircleForms = Traits.defineTrait('druid/circle-forms', {
       Attributes.modifier(
         Patches.all([
           Patches.at(
-            'actions[0].effects[0].effects[0]',
+            'actions[0].effects[0]',
             Patches.set(Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.multiply([DruidLevel.variable, 3])))
           ),
           Patches.at(
-            'actions[0].effects[0].effects[1].effects[2]',
+            'actions[0].effects[1].effects[2]',
             Patches.set(
               CharacterEffects.descriptive(
                 "**Spells:** you can't cast spells other than your **Circle of the Moon Spells**. Shape-shifting doesn't break your Concentration or interfere with spells you already cast."
@@ -883,7 +879,7 @@ export const CircleForms = Traits.defineTrait('druid/circle-forms', {
             )
           ),
           Patches.at(
-            'actions[0].effects[0].effects[1].effects',
+            'actions[0].effects[1].effects',
             Patches.concatenate([
               CharacterEffects.descriptive("**Armor Class:** your AC equals 13 + your Wisdom modifier if that is higher than the Beast's."),
             ])
@@ -981,7 +977,7 @@ export const MoonlightStep = Abilities.defineAbility('druid/moonlight-step', {
         'You reappear in an unoccupied space you can see, and have Advantage on the next attack roll you make before the end of this turn.',
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions, { cost: 1 }],
-      effects: [Actions.on(ActionRole.Self, [Actions.move(MovementType.Teleport, 30)])],
+      effects: [Actions.move(MovementType.Teleport, 30)],
     }),
     Actions.action({
       name: 'Restore Moonlight Step',
@@ -1029,38 +1025,36 @@ export const WrathOfTheSea = Abilities.defineAbility('druid/wrath-of-the-sea', {
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions, WildShape.resource],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Wrath of the Sea', {
-            duration: ActionDurations.minutes(10),
-            effects: [CharacterEffects.descriptive('Ocean spray surrounds you in a 5-foot Emanation.')],
-            actions: [
-              Actions.action({
-                name: 'Lash with the Sea',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.BonusActions],
-                effects: [
-                  Actions.select({
-                    from: ActionRole.Bearer,
-                    range: 5,
-                    effects: [
-                      Actions.test({
-                        offense: PlayerCharacteristics.SpellSaveDC,
-                        defense: ConstitutionSave,
-                        defenderRolls: true,
-                        outcomes: {
-                          success: [
-                            Actions.damage(WrathDice, Cold),
-                            Actions.descriptive('If it is Large or smaller, it is also pushed up to 15 feet away.'),
-                          ],
-                        },
-                      }),
-                    ],
-                  }),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Wrath of the Sea', {
+          duration: ActionDurations.minutes(10),
+          effects: [CharacterEffects.descriptive('Ocean spray surrounds you in a 5-foot Emanation.')],
+          actions: [
+            Actions.action({
+              name: 'Lash with the Sea',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.BonusActions],
+              effects: [
+                Actions.select({
+                  from: ActionRole.Bearer,
+                  range: 5,
+                  effects: [
+                    Actions.test({
+                      offense: PlayerCharacteristics.SpellSaveDC,
+                      defense: ConstitutionSave,
+                      defenderRolls: true,
+                      outcomes: {
+                        success: [
+                          Actions.damage(WrathDice, Cold),
+                          Actions.descriptive('If it is Large or smaller, it is also pushed up to 15 feet away.'),
+                        ],
+                      },
+                    }),
+                  ],
+                }),
+              ],
+            }),
+          ],
+        }),
         Actions.select({
           range: 5,
           effects: [
@@ -1106,7 +1100,7 @@ export const Stormborn = Traits.defineTrait('druid/stormborn', {
       WrathOfTheSea,
       Attributes.modifier(
         Patches.at(
-          'actions[0].effects[0].effects[0].effects',
+          'actions[0].effects[0].effects',
           Patches.concatenate([
             CharacterEffects.descriptive('You have a **Fly Speed** equal to your Speed.'),
             CharacterEffects.descriptive('You have **Resistance** to Cold, Lightning, and Thunder damage.'),
@@ -1127,10 +1121,10 @@ export const AquaticAffinity = Traits.defineTrait('druid/aquatic-affinity', {
       Attributes.modifier(
         Patches.all([
           Patches.at(
-            'actions[0].effects[0].effects[0].effects[0]',
+            'actions[0].effects[0].effects[0]',
             Patches.set(CharacterEffects.descriptive('Ocean spray surrounds you in a 10-foot Emanation.'))
           ),
-          Patches.at('actions[0].effects[0].effects[0].actions[0].effects[0].range', Patches.set(10)),
+          Patches.at('actions[0].effects[0].actions[0].effects[0].range', Patches.set(10)),
           Patches.at('actions[0].effects[1].range', Patches.set(10)),
         ])
       )
@@ -1261,58 +1255,54 @@ export const StarryForm = Abilities.defineAbility('druid/starry-form', {
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions, WildShape.resource],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Starry Form', {
-            duration: ActionDurations.minutes(10),
-            effects: [
-              CharacterEffects.descriptive('You shed Bright Light in a 10-foot radius and Dim Light for an additional 10 feet.'),
-              CharacterEffects.descriptive(
-                'You have the benefits of one constellation, chosen when you assume the form: Archer, Chalice, or Dragon.'
-              ),
-              CharacterEffects.descriptive(
-                '**Dragon:** when you make an Intelligence or Wisdom check, or a Constitution saving throw to maintain Concentration, you can treat a roll of 9 or lower on the d20 as a 10.'
-              ),
-            ],
-            actions: [
-              Actions.action({
-                name: 'Archer: Luminous Arrow',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.BonusActions],
-                effects: [
-                  Actions.descriptive(
-                    'This is a ranged spell attack. You can also make it when you assume the form, as part of the same Bonus Action.'
-                  ),
-                  Actions.select({
-                    range: 60,
-                    effects: [
-                      Actions.test({
-                        offense: PlayerCharacteristics.SpellAttack,
-                        defense: PlayerCharacteristics.ArmorClass,
-                        outcomes: {
-                          success: [Actions.damage(NumericExpressions.sum([RandomExpressions.dice(1, 8), WisdomModifier.variable]), Radiant)],
-                        },
-                      }),
-                    ],
-                  }),
-                ],
-              }),
-              Actions.action({
-                name: 'Chalice: Healing',
-                class: ActionClass.Free,
-                requirement: 'You cast a spell using a spell slot that restores Hit Points to a creature.',
-                effects: [
-                  Actions.select({
-                    range: 30,
-                    targets: Spells.AnyCreature,
-                    effects: [
-                      Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(1, 8), WisdomModifier.variable])),
-                    ],
-                  }),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Starry Form', {
+          duration: ActionDurations.minutes(10),
+          effects: [
+            CharacterEffects.descriptive('You shed Bright Light in a 10-foot radius and Dim Light for an additional 10 feet.'),
+            CharacterEffects.descriptive('You have the benefits of one constellation, chosen when you assume the form: Archer, Chalice, or Dragon.'),
+            CharacterEffects.descriptive(
+              '**Dragon:** when you make an Intelligence or Wisdom check, or a Constitution saving throw to maintain Concentration, you can treat a roll of 9 or lower on the d20 as a 10.'
+            ),
+          ],
+          actions: [
+            Actions.action({
+              name: 'Archer: Luminous Arrow',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.BonusActions],
+              effects: [
+                Actions.descriptive(
+                  'This is a ranged spell attack. You can also make it when you assume the form, as part of the same Bonus Action.'
+                ),
+                Actions.select({
+                  range: 60,
+                  effects: [
+                    Actions.test({
+                      offense: PlayerCharacteristics.SpellAttack,
+                      defense: PlayerCharacteristics.ArmorClass,
+                      outcomes: {
+                        success: [Actions.damage(NumericExpressions.sum([RandomExpressions.dice(1, 8), WisdomModifier.variable]), Radiant)],
+                      },
+                    }),
+                  ],
+                }),
+              ],
+            }),
+            Actions.action({
+              name: 'Chalice: Healing',
+              class: ActionClass.Free,
+              requirement: 'You cast a spell using a spell slot that restores Hit Points to a creature.',
+              effects: [
+                Actions.select({
+                  range: 30,
+                  targets: Spells.AnyCreature,
+                  effects: [
+                    Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(1, 8), WisdomModifier.variable])),
+                  ],
+                }),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -1328,7 +1318,7 @@ export const TwinklingConstellations = Traits.defineTrait('druid/twinkling-const
       Attributes.modifier(
         Patches.all([
           Patches.at(
-            'actions[0].effects[0].effects[0].effects[1]',
+            'actions[0].effects[0].effects[1]',
             Patches.set(
               CharacterEffects.descriptive(
                 'You have the benefits of one constellation: Archer, Chalice, or Dragon. You choose it when you assume the form, and can change it at the start of each of your turns.'
@@ -1336,7 +1326,7 @@ export const TwinklingConstellations = Traits.defineTrait('druid/twinkling-const
             )
           ),
           Patches.at(
-            'actions[0].effects[0].effects[0].effects[2]',
+            'actions[0].effects[0].effects[2]',
             Patches.set(
               CharacterEffects.descriptive(
                 '**Dragon:** when you make an Intelligence or Wisdom check, or a Constitution saving throw to maintain Concentration, you can treat a roll of 9 or lower on the d20 as a 10. You also have a Fly Speed of 20 feet and can hover.'
@@ -1344,11 +1334,11 @@ export const TwinklingConstellations = Traits.defineTrait('druid/twinkling-const
             )
           ),
           Patches.at(
-            'actions[0].effects[0].effects[0].actions[0].effects[1].effects[0].outcomes.success[0]',
+            'actions[0].effects[0].actions[0].effects[1].effects[0].outcomes.success[0]',
             Patches.set(Actions.damage(NumericExpressions.sum([RandomExpressions.dice(2, 8), WisdomModifier.variable]), Radiant))
           ),
           Patches.at(
-            'actions[0].effects[0].effects[0].actions[1].effects[0].effects[0]',
+            'actions[0].effects[0].actions[1].effects[0].effects[0]',
             Patches.set(Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(2, 8), WisdomModifier.variable])))
           ),
         ])

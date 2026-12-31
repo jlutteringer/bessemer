@@ -12,7 +12,7 @@ import {
 import { Patches } from '@bessemer/cornerstone'
 import { NumericExpressions, Expressions, RandomExpressions } from '@bessemer/cornerstone/expression'
 import { AbilityPatchProps } from '@simulacrum/ruleset/ability'
-import { ActionRole, ModifyTarget, MovementType, TargetType, TestDamage } from '@simulacrum/ruleset/action'
+import { ModifyTarget, MovementType, TargetType, TestDamage } from '@simulacrum/ruleset/action'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { AreaShape } from '@simulacrum/ruleset/targeting'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
@@ -141,12 +141,10 @@ export const InnateSorcery = Abilities.defineAbility('sorcerer/innate-sorcery', 
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions, { cost: 1 }],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Innate Sorcery', {
-            duration: ActionDurations.minutes(1),
-            effects: [Actions.bonus(SpellSaveDC, 1), CharacterEffects.descriptive('You have **Advantage** on the attack rolls of spells you cast.')],
-          }),
-        ]),
+        Actions.condition('Innate Sorcery', {
+          duration: ActionDurations.minutes(1),
+          effects: [Actions.bonus(SpellSaveDC, 1), CharacterEffects.descriptive('You have **Advantage** on the attack rolls of spells you cast.')],
+        }),
       ],
     }),
   ],
@@ -187,7 +185,7 @@ export const FontOfMagic = Abilities.defineAbility('sorcerer/font-of-magic', {
       description: 'Spell slots you create with this feature vanish when you finish a Long Rest.',
       class: ActionClass.Action,
       costs: [ActionEconomy.BonusActions, { cost: 2, resource: SorceryPoints }],
-      effects: [Actions.on(ActionRole.Self, [Actions.gainResource(SpellSlots1, 1)])],
+      effects: [Actions.gainResource(SpellSlots1, 1)],
     }),
   ],
 })
@@ -209,7 +207,7 @@ export const Level3 = Traits.defineTrait('sorcerer/level-3', {
               name: 'Create Level 2 Spell Slot',
               class: ActionClass.Action,
               costs: [ActionEconomy.BonusActions, { cost: 3, resource: SorceryPoints }],
-              effects: [Actions.on(ActionRole.Self, [Actions.gainResource(SpellSlots2, 1)])],
+              effects: [Actions.gainResource(SpellSlots2, 1)],
             }),
           ]),
         })
@@ -252,7 +250,7 @@ export const Level5 = Traits.defineTrait('sorcerer/level-5', {
               name: 'Create Level 3 Spell Slot',
               class: ActionClass.Action,
               costs: [ActionEconomy.BonusActions, { cost: 5, resource: SorceryPoints }],
-              effects: [Actions.on(ActionRole.Self, [Actions.gainResource(SpellSlots3, 1)])],
+              effects: [Actions.gainResource(SpellSlots3, 1)],
             }),
           ]),
         })
@@ -275,12 +273,10 @@ export const SorcerousRestoration = Abilities.defineAbility('sorcerer/sorcerous-
       class: ActionClass.Activity,
       annotation: 'Short Rest',
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.gainResource(
-            SorceryPoints,
-            NumericExpressions.round(NumericExpressions.multiply([PlayerCharacteristics.SorcererLevel.variable, 1 / 2]), 0, RoundingMode.Floor)
-          ),
-        ]),
+        Actions.gainResource(
+          SorceryPoints,
+          NumericExpressions.round(NumericExpressions.multiply([PlayerCharacteristics.SorcererLevel.variable, 1 / 2]), 0, RoundingMode.Floor)
+        ),
       ],
     }),
   ],
@@ -313,15 +309,13 @@ export const SorceryIncarnate = Traits.defineTrait('sorcerer/sorcery-incarnate',
               costs: [ActionEconomy.BonusActions, { cost: 2, resource: SorceryPoints }],
               requirement: 'You have no uses of Innate Sorcery left.',
               effects: [
-                Actions.on(ActionRole.Self, [
-                  Actions.condition('Innate Sorcery', {
-                    duration: ActionDurations.minutes(1),
-                    effects: [
-                      Actions.bonus(SpellSaveDC, 1),
-                      CharacterEffects.descriptive('You have **Advantage** on the attack rolls of spells you cast.'),
-                    ],
-                  }),
-                ]),
+                Actions.condition('Innate Sorcery', {
+                  duration: ActionDurations.minutes(1),
+                  effects: [
+                    Actions.bonus(SpellSaveDC, 1),
+                    CharacterEffects.descriptive('You have **Advantage** on the attack rolls of spells you cast.'),
+                  ],
+                }),
               ],
             }),
           ]),
@@ -353,7 +347,7 @@ export const Level7 = Traits.defineTrait('sorcerer/level-7', {
               name: 'Create Level 4 Spell Slot',
               class: ActionClass.Action,
               costs: [ActionEconomy.BonusActions, { cost: 6, resource: SorceryPoints }],
-              effects: [Actions.on(ActionRole.Self, [Actions.gainResource(SpellSlots4, 1)])],
+              effects: [Actions.gainResource(SpellSlots4, 1)],
             }),
           ]),
         })
@@ -395,7 +389,7 @@ export const Level9 = Traits.defineTrait('sorcerer/level-9', {
               name: 'Create Level 5 Spell Slot',
               class: ActionClass.Action,
               costs: [ActionEconomy.BonusActions, { cost: 7, resource: SorceryPoints }],
-              effects: [Actions.on(ActionRole.Self, [Actions.gainResource(SpellSlots5, 1)])],
+              effects: [Actions.gainResource(SpellSlots5, 1)],
             }),
           ]),
         })
@@ -648,45 +642,43 @@ export const RevelationInFlesh = Abilities.defineAbility('sorcerer/revelation-in
       description: 'You can spend more than 1 Sorcery Point, gaining a different one of these benefits for each point you spend.',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.choose([
-            {
-              effects: [
-                Actions.condition('Aquatic Adaptation', {
-                  duration: ActionDurations.minutes(10),
-                  effects: [CharacterEffects.descriptive('You have a Swim Speed equal to twice your Speed and can breathe underwater.')],
-                }),
-              ],
-            },
-            {
-              effects: [
-                Actions.condition('Glistening Flight', {
-                  duration: ActionDurations.minutes(10),
-                  effects: [CharacterEffects.descriptive('You have a Fly Speed equal to your Speed and can hover.')],
-                }),
-              ],
-            },
-            {
-              effects: [
-                Actions.condition('See the Invisible', {
-                  duration: ActionDurations.minutes(10),
-                  effects: [CharacterEffects.descriptive("You can see any Invisible creature within 60 feet of you that isn't behind Total Cover.")],
-                }),
-              ],
-            },
-            {
-              effects: [
-                Actions.condition('Wormlike Movement', {
-                  duration: ActionDurations.minutes(10),
-                  effects: [
-                    CharacterEffects.descriptive(
-                      'You and your equipment can move through any space as narrow as 1 inch, and you can spend 5 feet of movement to escape from nonmagical restraints or the Grappled condition.'
-                    ),
-                  ],
-                }),
-              ],
-            },
-          ]),
+        Actions.choose([
+          {
+            effects: [
+              Actions.condition('Aquatic Adaptation', {
+                duration: ActionDurations.minutes(10),
+                effects: [CharacterEffects.descriptive('You have a Swim Speed equal to twice your Speed and can breathe underwater.')],
+              }),
+            ],
+          },
+          {
+            effects: [
+              Actions.condition('Glistening Flight', {
+                duration: ActionDurations.minutes(10),
+                effects: [CharacterEffects.descriptive('You have a Fly Speed equal to your Speed and can hover.')],
+              }),
+            ],
+          },
+          {
+            effects: [
+              Actions.condition('See the Invisible', {
+                duration: ActionDurations.minutes(10),
+                effects: [CharacterEffects.descriptive("You can see any Invisible creature within 60 feet of you that isn't behind Total Cover.")],
+              }),
+            ],
+          },
+          {
+            effects: [
+              Actions.condition('Wormlike Movement', {
+                duration: ActionDurations.minutes(10),
+                effects: [
+                  CharacterEffects.descriptive(
+                    'You and your equipment can move through any space as narrow as 1 inch, and you can spend 5 feet of movement to escape from nonmagical restraints or the Grappled condition.'
+                  ),
+                ],
+              }),
+            ],
+          },
         ]),
       ],
     }),
@@ -704,7 +696,7 @@ export const WarpingImplosion = Abilities.defineAbility('sorcerer/warping-implos
       description: 'You teleport to an unoccupied space you can see. The area is centered on the space you left.',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [Actions.move(MovementType.Teleport, 120)]),
+        Actions.move(MovementType.Teleport, 120),
         Actions.select({
           area: { type: AreaShape.Sphere, radius: 30 },
           effects: [
@@ -815,15 +807,13 @@ export const TranceOfOrder = Abilities.defineAbility('sorcerer/trance-of-order',
       name: 'Enter Trance',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Trance of Order', {
-            duration: ActionDurations.minutes(1),
-            effects: [
-              CharacterEffects.descriptive("Attack rolls against you can't benefit from Advantage."),
-              CharacterEffects.descriptive('Whenever you make a D20 Test, you can treat a roll of 9 or lower on the d20 as a **10**.'),
-            ],
-          }),
-        ]),
+        Actions.condition('Trance of Order', {
+          duration: ActionDurations.minutes(1),
+          effects: [
+            CharacterEffects.descriptive("Attack rolls against you can't benefit from Advantage."),
+            CharacterEffects.descriptive('Whenever you make a D20 Test, you can treat a roll of 9 or lower on the d20 as a **10**.'),
+          ],
+        }),
       ],
     }),
     Actions.action({
@@ -983,12 +973,10 @@ export const DragonWings = Abilities.defineAbility('sorcerer/dragon-wings', {
       description: 'You can dismiss the wings early (no action required).',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Dragon Wings', {
-            duration: ActionDurations.hours(1),
-            effects: [CharacterEffects.descriptive('You have a **Fly Speed** of 60 feet.')],
-          }),
-        ]),
+        Actions.condition('Dragon Wings', {
+          duration: ActionDurations.hours(1),
+          effects: [CharacterEffects.descriptive('You have a **Fly Speed** of 60 feet.')],
+        }),
       ],
     }),
     Actions.action({

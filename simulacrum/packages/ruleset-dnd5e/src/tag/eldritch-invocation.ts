@@ -1100,7 +1100,7 @@ export const EldritchInvocationFiendishVigor = Abilities.defineAbility('eldritch
         'You cast [False Life](ability:spell/false-life) on yourself with the highest number on each die instead of rolling, without expending a spell slot.',
       class: 'Action',
       costs: [ActionEconomy.Actions],
-      effects: [Actions.on(ActionRole.Self, [Actions.gainResource(TemporaryHitPointResourcePool, 12)])],
+      effects: [Actions.gainResource(TemporaryHitPointResourcePool, 12)],
     }),
   ],
 })

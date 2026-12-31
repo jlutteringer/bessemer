@@ -276,10 +276,8 @@ export const ItemBootsOfTheWindingPath = Abilities.defineAbility('artificer/item
       name: 'Retrace Your Path',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.move(MovementType.Teleport, 15),
-          Actions.descriptive('You must arrive in an unoccupied space you can see that you occupied at some point during the current turn.'),
-        ]),
+        Actions.move(MovementType.Teleport, 15),
+        Actions.descriptive('You must arrive in an unoccupied space you can see that you occupied at some point during the current turn.'),
       ],
     }),
   ],
@@ -520,12 +518,10 @@ export const ItemSpellRefuelingRing = Abilities.defineAbility('artificer/item/sp
       name: 'Recover a Spell Slot',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.choose([
-            { effects: [Actions.gainResource(SpellSlots1, 1)] },
-            { effects: [Actions.gainResource(SpellSlots2, 1)] },
-            { effects: [Actions.gainResource(SpellSlots3, 1)] },
-          ]),
+        Actions.choose([
+          { effects: [Actions.gainResource(SpellSlots1, 1)] },
+          { effects: [Actions.gainResource(SpellSlots2, 1)] },
+          { effects: [Actions.gainResource(SpellSlots3, 1)] },
         ]),
       ],
     }),

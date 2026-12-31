@@ -120,12 +120,10 @@ export const AuraOfVitality = Abilities.defineAbility('spell/aura-of-vitality', 
       costs: [ActionEconomy.Actions],
       effects: [
         vitality,
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Aura of Vitality', {
-            duration: [Duration.Concentration, ActionDurations.minutes(1)],
-            triggers: [Actions.trigger({ event: TriggerEvent.TurnStart, effects: [vitality] })],
-          }),
-        ]),
+        Actions.condition('Aura of Vitality', {
+          duration: [Duration.Concentration, ActionDurations.minutes(1)],
+          triggers: [Actions.trigger({ event: TriggerEvent.TurnStart, effects: [vitality] })],
+        }),
       ],
     }),
   ],
@@ -265,21 +263,19 @@ export const Blink = Abilities.defineAbility('spell/blink', {
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Blink', {
-            duration: ActionDurations.minutes(1),
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.TurnEnd,
-                effects: [
-                  Actions.descriptive(
-                    'Roll 1d6. On a 4-6, you vanish to the Ethereal Plane, or the spell ends instantly if you are already on that plane.'
-                  ),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Blink', {
+          duration: ActionDurations.minutes(1),
+          triggers: [
+            Actions.trigger({
+              event: TriggerEvent.TurnEnd,
+              effects: [
+                Actions.descriptive(
+                  'Roll 1d6. On a 4-6, you vanish to the Ethereal Plane, or the spell ends instantly if you are already on that plane.'
+                ),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -298,19 +294,17 @@ export const CallLightning = Abilities.defineAbility('spell/call-lightning', {
       costs: [ActionEconomy.Actions],
       effects: [
         lightningStrike,
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Call Lightning', {
-            duration: [Duration.Concentration, ActionDurations.minutes(10)],
-            actions: [
-              Actions.action({
-                name: 'Call Down Lightning',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.Actions],
-                effects: [lightningStrike],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Call Lightning', {
+          duration: [Duration.Concentration, ActionDurations.minutes(10)],
+          actions: [
+            Actions.action({
+              name: 'Call Down Lightning',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.Actions],
+              effects: [lightningStrike],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -473,19 +467,17 @@ export const CrusadersMantle = Abilities.defineAbility('spell/crusaders-mantle',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition("Crusader's Mantle", {
-            duration: [Duration.Concentration, ActionDurations.minutes(1)],
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.HitsWithAttack,
-                subject: { range: 30, targets: [ActionRelation.Origin, ActionRelation.Ally] },
-                source: { tags: [[WeaponAttack, UnarmedAttack]] },
-                effects: [Actions.on(ActionRole.Object, [Actions.damage(RandomExpressions.dice(1, 4), Radiant)])],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition("Crusader's Mantle", {
+          duration: [Duration.Concentration, ActionDurations.minutes(1)],
+          triggers: [
+            Actions.trigger({
+              event: TriggerEvent.HitsWithAttack,
+              subject: { range: 30, targets: [ActionRelation.Origin, ActionRelation.Ally] },
+              source: { tags: [[WeaponAttack, UnarmedAttack]] },
+              effects: [Actions.on(ActionRole.Object, [Actions.damage(RandomExpressions.dice(1, 4), Radiant)])],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -1092,19 +1084,17 @@ export const MeldIntoStone = Abilities.defineAbility('spell/meld-into-stone', {
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Meld into Stone', {
-            duration: ActionDurations.hours(8),
-            effects: [
-              CharacterEffects.descriptive(
-                "You can't see outside the stone, and have Disadvantage on Wisdom (Perception) checks to hear sounds outside it. You stay aware of the passage of time and can cast spells on yourself."
-              ),
-              CharacterEffects.descriptive(
-                "You can't move, except to spend 5 feet of movement to leave the stone where you entered it, which ends the spell."
-              ),
-            ],
-          }),
-        ]),
+        Actions.condition('Meld into Stone', {
+          duration: ActionDurations.hours(8),
+          effects: [
+            CharacterEffects.descriptive(
+              "You can't see outside the stone, and have Disadvantage on Wisdom (Perception) checks to hear sounds outside it. You stay aware of the passage of time and can cast spells on yourself."
+            ),
+            CharacterEffects.descriptive(
+              "You can't move, except to spend 5 feet of movement to leave the stone where you entered it, which ends the spell."
+            ),
+          ],
+        }),
       ],
     }),
   ],
@@ -1418,41 +1408,39 @@ export const SpiritGuardians = Abilities.defineAbility('spell/spirit-guardians',
       class: ActionClass.Action,
       costs: [ActionEconomy.Actions],
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Spirit Guardians', {
-            duration: [Duration.Concentration, ActionDurations.minutes(10)],
-            effects: [
-              CharacterEffects.descriptive("Any creature you didn't exempt has its Speed halved in the Emanation."),
-              CharacterEffects.descriptive(
-                'Such a creature also makes the save below when the Emanation enters its space and when it enters the Emanation, but only once per turn.'
-              ),
-            ],
-            triggers: [
-              Actions.trigger({
-                event: TriggerEvent.TurnEnd,
-                subject: { range: 15 },
-                effects: [
-                  Actions.on(ActionRole.Subject, [
-                    Actions.test({
-                      offense: PlayerCharacteristics.SpellSaveDC,
-                      defense: WisdomSave,
-                      defenderRolls: true,
-                      outcomes: {
-                        success: [
-                          Actions.damage(
-                            RandomExpressions.dice(3, 8),
-                            Expressions.descriptive<DamageType>('Radiant (if you are good or neutral) or Necrotic (if you are evil) type', Radiant)
-                          ),
-                        ],
-                        failure: [Actions.damage(Actions.half(TestDamage))],
-                      },
-                    }),
-                  ]),
-                ],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Spirit Guardians', {
+          duration: [Duration.Concentration, ActionDurations.minutes(10)],
+          effects: [
+            CharacterEffects.descriptive("Any creature you didn't exempt has its Speed halved in the Emanation."),
+            CharacterEffects.descriptive(
+              'Such a creature also makes the save below when the Emanation enters its space and when it enters the Emanation, but only once per turn.'
+            ),
+          ],
+          triggers: [
+            Actions.trigger({
+              event: TriggerEvent.TurnEnd,
+              subject: { range: 15 },
+              effects: [
+                Actions.on(ActionRole.Subject, [
+                  Actions.test({
+                    offense: PlayerCharacteristics.SpellSaveDC,
+                    defense: WisdomSave,
+                    defenderRolls: true,
+                    outcomes: {
+                      success: [
+                        Actions.damage(
+                          RandomExpressions.dice(3, 8),
+                          Expressions.descriptive<DamageType>('Radiant (if you are good or neutral) or Necrotic (if you are evil) type', Radiant)
+                        ),
+                      ],
+                      failure: [Actions.damage(Actions.half(TestDamage))],
+                    },
+                  }),
+                ]),
+              ],
+            }),
+          ],
+        }),
       ],
     }),
   ],
@@ -1815,19 +1803,17 @@ export const VampiricTouch = Abilities.defineAbility('spell/vampiric-touch', {
       costs: [ActionEconomy.Actions],
       effects: [
         drainingTouch,
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Vampiric Touch', {
-            duration: [Duration.Concentration, ActionDurations.minutes(1)],
-            actions: [
-              Actions.action({
-                name: 'Repeat the Attack',
-                class: ActionClass.Action,
-                costs: [ActionEconomy.Actions],
-                effects: [drainingTouch],
-              }),
-            ],
-          }),
-        ]),
+        Actions.condition('Vampiric Touch', {
+          duration: [Duration.Concentration, ActionDurations.minutes(1)],
+          actions: [
+            Actions.action({
+              name: 'Repeat the Attack',
+              class: ActionClass.Action,
+              costs: [ActionEconomy.Actions],
+              effects: [drainingTouch],
+            }),
+          ],
+        }),
       ],
     }),
   ],

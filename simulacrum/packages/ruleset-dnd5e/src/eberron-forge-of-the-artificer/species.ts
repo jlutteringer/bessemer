@@ -12,7 +12,7 @@ import {
 } from '@simulacrum/ruleset'
 import { Patches } from '@bessemer/cornerstone'
 import { Expressions, NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
-import { ActionRelation, ActionRole, MovementType, TriggerEvent } from '@simulacrum/ruleset/action'
+import { ActionRelation, MovementType, TriggerEvent } from '@simulacrum/ruleset/action'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { RulesetEntity } from '@simulacrum/ruleset/ruleset-entity'
 import * as ActionEconomy from '@simulacrum/ruleset-dnd5e/action-economy'
@@ -67,12 +67,10 @@ export const ShapeShifter = Abilities.defineAbility('species/changeling/shape-sh
         "You choose the details of your new appearance and voice, including coloration, hair length, sex, height, and weight, and can switch between Medium and Small size. You can look like a member of another playable species, but none of your game statistics change.\n\nYou can't copy an individual you have never seen, the form must have your basic arrangement of limbs, and your clothing and equipment don't change.",
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.condition('Shape-Shifted', {
-            duration: ActionDurations.unlimited(),
-            effects: [CharacterEffects.descriptive('You have **Advantage** on Charisma checks.')],
-          }),
-        ]),
+        Actions.condition('Shape-Shifted', {
+          duration: ActionDurations.unlimited(),
+          effects: [CharacterEffects.descriptive('You have **Advantage** on Charisma checks.')],
+        }),
       ],
     }),
     Actions.action({
@@ -1119,13 +1117,11 @@ export const BeasthideShifting = Abilities.defineAbility('species/shifter/shifti
       description: 'You assume a more bestial appearance. You can revert early as a **Bonus Action**.',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.gainResource(
-            TemporaryHitPointResourcePool,
-            NumericExpressions.sum([RandomExpressions.dice(1, 6), NumericExpressions.multiply([2, ProficiencyBonus.variable])])
-          ),
-          Actions.condition('Shifted', { duration: ActionDurations.minutes(1), effects: [Actions.bonus(ArmorClass, 1)] }),
-        ]),
+        Actions.gainResource(
+          TemporaryHitPointResourcePool,
+          NumericExpressions.sum([RandomExpressions.dice(1, 6), NumericExpressions.multiply([2, ProficiencyBonus.variable])])
+        ),
+        Actions.condition('Shifted', { duration: ActionDurations.minutes(1), effects: [Actions.bonus(ArmorClass, 1)] }),
       ],
     }),
   ],
@@ -1152,10 +1148,8 @@ export const LongtoothShifting = Abilities.defineAbility('species/shifter/shifti
       description: 'You assume a more bestial appearance. You can revert early as a **Bonus Action**.',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.multiply([2, ProficiencyBonus.variable])),
-          Actions.condition('Shifted', { duration: ActionDurations.minutes(1), effects: [] }),
-        ]),
+        Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.multiply([2, ProficiencyBonus.variable])),
+        Actions.condition('Shifted', { duration: ActionDurations.minutes(1), effects: [] }),
         Actions.descriptive('You can make a Fang Strike as part of the same Bonus Action.'),
       ],
     }),
@@ -1197,10 +1191,8 @@ export const SwiftstrideShifting = Abilities.defineAbility('species/shifter/shif
       description: 'You assume a more bestial appearance. You can revert early as a **Bonus Action**.',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.multiply([2, ProficiencyBonus.variable])),
-          Actions.condition('Shifted', { duration: ActionDurations.minutes(1), effects: [Actions.bonus(MovementSpeed, 10)] }),
-        ]),
+        Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.multiply([2, ProficiencyBonus.variable])),
+        Actions.condition('Shifted', { duration: ActionDurations.minutes(1), effects: [Actions.bonus(MovementSpeed, 10)] }),
       ],
     }),
     Actions.action({
@@ -1213,7 +1205,7 @@ export const SwiftstrideShifting = Abilities.defineAbility('species/shifter/shif
         event: TriggerEvent.TurnEnd,
         subject: { range: 5, targets: [ActionRelation.Ally, ActionRelation.Enemy] },
       },
-      effects: [Actions.on(ActionRole.Self, [Actions.move(MovementType.Move, 10)])],
+      effects: [Actions.move(MovementType.Move, 10)],
     }),
   ],
 })
@@ -1239,18 +1231,16 @@ export const WildhuntShifting = Abilities.defineAbility('species/shifter/shiftin
       description: 'You assume a more bestial appearance. You can revert early as a **Bonus Action**.',
       class: ActionClass.Action,
       effects: [
-        Actions.on(ActionRole.Self, [
-          Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.multiply([2, ProficiencyBonus.variable])),
-          Actions.condition('Shifted', {
-            duration: ActionDurations.minutes(1),
-            effects: [
-              CharacterEffects.descriptive('You have **Advantage** on Wisdom checks.'),
-              CharacterEffects.descriptive(
-                "No creature within 30 feet of you can have Advantage on an attack roll against you unless you're Incapacitated."
-              ),
-            ],
-          }),
-        ]),
+        Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.multiply([2, ProficiencyBonus.variable])),
+        Actions.condition('Shifted', {
+          duration: ActionDurations.minutes(1),
+          effects: [
+            CharacterEffects.descriptive('You have **Advantage** on Wisdom checks.'),
+            CharacterEffects.descriptive(
+              "No creature within 30 feet of you can have Advantage on an attack roll against you unless you're Incapacitated."
+            ),
+          ],
+        }),
       ],
     }),
   ],
