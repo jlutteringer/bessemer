@@ -50,34 +50,13 @@ const MovingThroughCreatures =
 
 const BardicInspirationDie = Expressions.descriptive(
   '1 Bardic Inspiration die',
-  NumericExpressions.sum([
-    RandomExpressions.dice(
-      NumericExpressions.sum([
-        NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([BardLevel.variable, 0])])]),
-        NumericExpressions.multiply([-1, NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([BardLevel.variable, -4])])])]),
-      ]),
-      6
-    ),
-    RandomExpressions.dice(
-      NumericExpressions.sum([
-        NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([BardLevel.variable, -4])])]),
-        NumericExpressions.multiply([-1, NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([BardLevel.variable, -9])])])]),
-      ]),
-      8
-    ),
-    RandomExpressions.dice(
-      NumericExpressions.sum([
-        NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([BardLevel.variable, -9])])]),
-        NumericExpressions.multiply([
-          -1,
-          NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([BardLevel.variable, -14])])]),
-        ]),
-      ]),
-      10
-    ),
-    RandomExpressions.dice(NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([BardLevel.variable, -14])])]), 12),
-  ])
-) as Expression<number>
+  Expressions.steps(BardLevel.variable, {
+    1: RandomExpressions.dice(1, 6),
+    5: RandomExpressions.dice(1, 8),
+    10: RandomExpressions.dice(1, 10),
+    15: RandomExpressions.dice(1, 12),
+  })
+)
 
 export const Channeler = Traits.defineTrait('bard/channeler', {
   name: 'Channeler',
@@ -889,22 +868,7 @@ export const GraveDomain = Traits.defineTrait('cleric/grave-domain', {
   effects: [CharacterEffects.gainTrait(GraveDomainSpells)],
 })
 
-const PullOfDeathDie = Expressions.descriptive(
-  '1d4 (1d6 at Cleric level 11)',
-  NumericExpressions.sum([
-    RandomExpressions.dice(
-      NumericExpressions.sum([
-        NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([ClericLevel.variable, 0])])]),
-        NumericExpressions.multiply([
-          -1,
-          NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([ClericLevel.variable, -10])])]),
-        ]),
-      ]),
-      4
-    ),
-    RandomExpressions.dice(NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([ClericLevel.variable, -10])])]), 6),
-  ])
-) as Expression<number>
+const PullOfDeathDie = Expressions.steps(ClericLevel.variable, { 1: RandomExpressions.dice(1, 4), 11: RandomExpressions.dice(1, 6) })
 
 export const CircleOfMortality = Abilities.defineAbility('cleric/circle-of-mortality', {
   name: 'Circle of Mortality',
@@ -1460,19 +1424,7 @@ export const Reanimator = Traits.defineTrait('artificer/reanimator', {
   ],
 })
 
-const JoltDamage = Expressions.descriptive(
-  '2d4 (3d4 at Artificer level 11, 4d4 at level 17)',
-  RandomExpressions.dice(
-    NumericExpressions.sum([
-      2,
-      NumericExpressions.sum([
-        NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([Artificer.ArtificerLevel.variable, -10])])]),
-        NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([Artificer.ArtificerLevel.variable, -16])])]),
-      ]),
-    ]),
-    4
-  )
-) as Expression<number>
+const JoltDamage = RandomExpressions.dice(Expressions.steps(Artificer.ArtificerLevel.variable, { 1: 2, 11: 3, 17: 4 }), 4)
 
 export const JoltToLife = Abilities.defineAbility('artificer/jolt-to-life', {
   name: 'Jolt to Life',

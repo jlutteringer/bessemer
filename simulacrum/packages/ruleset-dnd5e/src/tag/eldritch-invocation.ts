@@ -31,20 +31,9 @@ export const ReplaceEldritchInvocation = CharacterOptions.replaceOption('eldritc
   option: SelectEldritchInvocation,
 })
 
-export const PactMagicSlotCount = NumericExpressions.sum([
-  NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([WarlockLevel.variable, 0])])]),
-  NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([WarlockLevel.variable, -1])])]),
-  NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([WarlockLevel.variable, -10])])]),
-  NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([WarlockLevel.variable, -16])])]),
-])
+export const PactMagicSlotCount = Expressions.steps(WarlockLevel.variable, { 0: 0, 1: 1, 2: 2, 11: 3, 17: 4 })
 
-export const PactMagicSlotLevel = NumericExpressions.sum([
-  NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([WarlockLevel.variable, 0])])]),
-  NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([WarlockLevel.variable, -2])])]),
-  NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([WarlockLevel.variable, -4])])]),
-  NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([WarlockLevel.variable, -6])])]),
-  NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([WarlockLevel.variable, -8])])]),
-])
+export const PactMagicSlotLevel = Expressions.steps(WarlockLevel.variable, { 0: 0, 1: 1, 3: 2, 5: 3, 7: 4, 9: 5 })
 
 export const PactMagicSlots = ResourcePools.defineResourcePool('warlock/pact-magic-slots', {
   name: 'Pact Magic Slots',

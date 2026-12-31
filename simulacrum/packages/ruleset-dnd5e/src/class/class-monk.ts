@@ -67,37 +67,13 @@ const {
 
 const MartialArtsDie = Expressions.descriptive(
   '1 Martial Arts die',
-  NumericExpressions.sum([
-    RandomExpressions.dice(
-      NumericExpressions.sum([
-        NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([MonkLevel.variable, 0])])]),
-        NumericExpressions.multiply([-1, NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([MonkLevel.variable, -4])])])]),
-      ]),
-      6
-    ),
-    RandomExpressions.dice(
-      NumericExpressions.sum([
-        NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([MonkLevel.variable, -4])])]),
-        NumericExpressions.multiply([
-          -1,
-          NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([MonkLevel.variable, -10])])]),
-        ]),
-      ]),
-      8
-    ),
-    RandomExpressions.dice(
-      NumericExpressions.sum([
-        NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([MonkLevel.variable, -10])])]),
-        NumericExpressions.multiply([
-          -1,
-          NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([MonkLevel.variable, -16])])]),
-        ]),
-      ]),
-      10
-    ),
-    RandomExpressions.dice(NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([MonkLevel.variable, -16])])]), 12),
-  ])
-) as Expression<number>
+  Expressions.steps(MonkLevel.variable, {
+    1: RandomExpressions.dice(1, 6),
+    5: RandomExpressions.dice(1, 8),
+    11: RandomExpressions.dice(1, 10),
+    17: RandomExpressions.dice(1, 12),
+  })
+)
 
 const IsUnencumbered = Expressions.descriptive(
   "you aren't wearing armor or wielding a Shield",

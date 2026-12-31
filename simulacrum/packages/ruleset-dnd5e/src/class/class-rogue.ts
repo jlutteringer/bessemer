@@ -904,40 +904,13 @@ export const SoulknifeEnergyDice = ResourcePools.defineResourcePool('rogue/psion
 
 const PsionicEnergyDie = Expressions.descriptive(
   '1 Psionic Energy Die',
-  NumericExpressions.sum([
-    RandomExpressions.dice(
-      NumericExpressions.sum([
-        NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([RogueLevel.variable, 0])])]),
-        NumericExpressions.multiply([
-          -1,
-          NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([RogueLevel.variable, -4])])]),
-        ]),
-      ]),
-      6
-    ),
-    RandomExpressions.dice(
-      NumericExpressions.sum([
-        NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([RogueLevel.variable, -4])])]),
-        NumericExpressions.multiply([
-          -1,
-          NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([RogueLevel.variable, -10])])]),
-        ]),
-      ]),
-      8
-    ),
-    RandomExpressions.dice(
-      NumericExpressions.sum([
-        NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([RogueLevel.variable, -10])])]),
-        NumericExpressions.multiply([
-          -1,
-          NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([RogueLevel.variable, -16])])]),
-        ]),
-      ]),
-      10
-    ),
-    RandomExpressions.dice(NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([RogueLevel.variable, -16])])]), 12),
-  ])
-) as Expression<number>
+  Expressions.steps(RogueLevel.variable, {
+    1: RandomExpressions.dice(1, 6),
+    5: RandomExpressions.dice(1, 8),
+    11: RandomExpressions.dice(1, 10),
+    17: RandomExpressions.dice(1, 12),
+  })
+)
 
 export const Soulknife = Traits.defineTrait('rogue/soulknife', {
   name: 'Soulknife',

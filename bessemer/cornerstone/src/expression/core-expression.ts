@@ -2,7 +2,7 @@ import * as ExpressionBuilders from '@bessemer/cornerstone/expression/expression
 import * as Eithers from '@bessemer/cornerstone/either'
 import { Expression, ExpressionResult } from '@bessemer/cornerstone/expression'
 import { BasicType, NilableBasicType } from '@bessemer/cornerstone/types'
-import { Arrays, Objects, Signatures } from '@bessemer/cornerstone'
+import { Arrays, Assertions, Objects, Signatures } from '@bessemer/cornerstone'
 import * as Results from '@bessemer/cornerstone/result'
 import { Result } from '@bessemer/cornerstone/result'
 
@@ -154,6 +154,25 @@ export const ConditionalExpression = ExpressionBuilders.expression({
     }
 
     return Eithers.right(ExpressionBuilders.copy(expression, { predicate: predicate.value }))
+  },
+})
+
+export const StepsExpression = ExpressionBuilders.expression({
+  expressionKey: 'Steps',
+  builder: (value: Expression<number>, steps: Record<number, Expression<unknown>>) => {
+    return { value, steps }
+  },
+  resolver: (expression, resolve): ExpressionResult<unknown> => {
+    const value = resolve(expression.value)
+    if (Eithers.isRight(value)) {
+      return Eithers.right(ExpressionBuilders.copy(expression, { value: value.value }))
+    }
+
+    const reached = Object.keys(expression.steps)
+      .map(Number)
+      .filter((it) => it <= value)
+    Assertions.assert(!Arrays.isEmpty(reached), () => `No step covers ${value}: the first is at ${Object.keys(expression.steps)[0]}`)
+    return resolve(expression.steps[Math.max(...reached)]!)
   },
 })
 

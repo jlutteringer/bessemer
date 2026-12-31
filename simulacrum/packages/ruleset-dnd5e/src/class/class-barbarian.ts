@@ -57,16 +57,7 @@ const {
   WisdomSave,
 } = PlayerCharacteristics
 
-const RageDamage = Expressions.descriptive(
-  '(Rage Damage)',
-  NumericExpressions.sum([
-    2,
-    NumericExpressions.sum([
-      NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([BarbarianLevel.variable, -8])])]),
-      NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([BarbarianLevel.variable, -15])])]),
-    ]),
-  ])
-) as Expression<number>
+const RageDamage = Expressions.descriptive('(Rage Damage)', Expressions.steps(BarbarianLevel.variable, { 1: 2, 9: 3, 16: 4 }))
 
 const RageDamageDice = RandomExpressions.dice(RageDamage, 6)
 

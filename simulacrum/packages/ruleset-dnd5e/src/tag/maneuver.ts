@@ -1,5 +1,5 @@
 import { Abilities, ActionDurations, Actions, CharacterOptions, ResourcePools, Tags } from '@simulacrum/ruleset'
-import { NumericExpressions, Expressions, RandomExpressions, Expression } from '@bessemer/cornerstone/expression'
+import { NumericExpressions, Expressions, RandomExpressions } from '@bessemer/cornerstone/expression'
 import { ActionRole, ModifyTarget, MovementType, TriggerEvent, TurnBoundary } from '@simulacrum/ruleset/action'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
@@ -32,30 +32,12 @@ export const SuperiorityDice = ResourcePools.defineResourcePool('maneuver/superi
 
 const SuperiorityDie = Expressions.descriptive(
   '1 Superiority Die',
-  NumericExpressions.sum([
-    RandomExpressions.dice(
-      NumericExpressions.sum([
-        NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([FighterLevel.variable, 0])])]),
-        NumericExpressions.multiply([
-          -1,
-          NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([FighterLevel.variable, -9])])]),
-        ]),
-      ]),
-      8
-    ),
-    RandomExpressions.dice(
-      NumericExpressions.sum([
-        NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([FighterLevel.variable, -9])])]),
-        NumericExpressions.multiply([
-          -1,
-          NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([FighterLevel.variable, -17])])]),
-        ]),
-      ]),
-      10
-    ),
-    RandomExpressions.dice(NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([FighterLevel.variable, -17])])]), 12),
-  ])
-) as Expression<number>
+  Expressions.steps(FighterLevel.variable, {
+    1: RandomExpressions.dice(1, 8),
+    10: RandomExpressions.dice(1, 10),
+    18: RandomExpressions.dice(1, 12),
+  })
+)
 
 const onHit = { event: TriggerEvent.HitsWithAttack }
 

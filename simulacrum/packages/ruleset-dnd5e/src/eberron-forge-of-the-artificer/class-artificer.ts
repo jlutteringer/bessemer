@@ -798,14 +798,7 @@ export const ExperimentalElixir = Abilities.defineAbility('artificer/experimenta
   name: 'Experimental Elixir',
   universal: false,
   resource: {
-    size: NumericExpressions.sum([
-      2,
-      NumericExpressions.sum([
-        NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([ArtificerLevel.variable, -4])])]),
-        NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([ArtificerLevel.variable, -8])])]),
-        NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([ArtificerLevel.variable, -14])])]),
-      ]),
-    ]),
+    size: Expressions.steps(ArtificerLevel.variable, { 0: 0, 1: 2, 5: 3, 9: 4, 15: 5 }),
     refresh: onLongRest,
   },
   actions: [

@@ -1,6 +1,5 @@
+import { Expressions } from '@bessemer/cornerstone/expression'
 import { ActionDurations, CharacterValues, Tags } from '@simulacrum/ruleset'
-import { Expression, NumericExpressions } from '@bessemer/cornerstone/expression'
-import { RoundingMode } from '@bessemer/cornerstone/math'
 import { ActionRelation } from '@simulacrum/ruleset/action'
 import { ActionDurationPart } from '@simulacrum/ruleset/action-duration'
 
@@ -78,12 +77,7 @@ export const AllSpellTags = [
 /** For a selection that can include you. The default is your allies and enemies. */
 export const AnyCreature: Array<ActionRelation> = [ActionRelation.Origin, ActionRelation.Ally, ActionRelation.Enemy]
 
-/** 1 die, then 2, 3 and 4 at character levels 5, 11 and 17. */
-export const CantripDice: Expression<number> = NumericExpressions.round(
-  NumericExpressions.multiply([NumericExpressions.sum([CharacterValues.Level, 7]), 1 / 6]),
-  0,
-  RoundingMode.Floor
-)
+export const CantripDice = Expressions.steps(CharacterValues.Level, { 1: 1, 5: 2, 11: 3, 17: 4 })
 
 export const untilStartOfYourNextTurn: ActionDurationPart = ActionDurations.rounds(1, { boundary: 'TurnStart' })
 

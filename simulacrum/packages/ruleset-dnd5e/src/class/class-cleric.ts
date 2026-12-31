@@ -181,20 +181,7 @@ export const Level2 = Traits.defineTrait('cleric/level-2', {
 })
 
 const DivineSparkAmount = NumericExpressions.sum([
-  Expressions.descriptive(
-    '1d8 (2d8 at Cleric level 7, 3d8 at level 13, 4d8 at level 18)',
-    RandomExpressions.dice(
-      NumericExpressions.sum([
-        1,
-        NumericExpressions.sum([
-          NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([ClericLevel.variable, -6])])]),
-          NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([ClericLevel.variable, -12])])]),
-          NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([ClericLevel.variable, -17])])]),
-        ]),
-      ]),
-      8
-    )
-  ) as Expression<number>,
+  RandomExpressions.dice(Expressions.steps(ClericLevel.variable, { 1: 1, 7: 2, 13: 3, 18: 4 }), 8),
   WisdomModifier.variable,
 ])
 
@@ -506,19 +493,7 @@ export const DivineStrikeDamage = Abilities.defineAbility('cleric/divine-strike'
       source: { tags: [WeaponAttack] },
       effects: [
         Actions.on(ActionRole.Object, [
-          Actions.damage(
-            Expressions.descriptive(
-              '1d8 (2d8 at Cleric level 14)',
-              RandomExpressions.dice(
-                NumericExpressions.sum([
-                  1,
-                  NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([ClericLevel.variable, -13])])]),
-                ]),
-                8
-              )
-            ) as Expression<number>,
-            NecroticOrRadiant
-          ),
+          Actions.damage(RandomExpressions.dice(Expressions.steps(ClericLevel.variable, { 1: 1, 14: 2 }), 8), NecroticOrRadiant),
         ]),
       ],
     }),

@@ -180,6 +180,19 @@ test('conditional partially evaluates only the chosen branch', () => {
   )
 })
 
+test('steps picks the last step the value has reached', () => {
+  const expression = Expressions.steps(Expressions.variable('level'), { 1: 'low', 5: 'middle', 11: 'high' })
+  const evaluateAt = (level: number) => Expressions.evaluate(expression, { variables: { level } })
+  expect([1, 4, 5, 10, 11, 20].map(evaluateAt)).toEqual(['low', 'low', 'middle', 'middle', 'high', 'high'])
+  expect(() => evaluateAt(0)).toThrow()
+})
+
+test('steps partially evaluates only the step it picks', () => {
+  const expression = Expressions.steps(Expressions.variable('level'), { 1: RandomExpressions.dice(1, 6), 5: RandomExpressions.dice(1, 8) })
+  expect(Expressions.partial(expression, { variables: {} })).toEqual(expression)
+  expect(Expressions.partial(expression, { variables: { level: 5 } })).toEqual(RandomExpressions.dice(1, 8))
+})
+
 test('descriptive evaluates as its expression', () => {
   const expression = Expressions.descriptive('twice the level', NumericExpressions.multiply([Expressions.variable('level'), 2]))
   expect(Expressions.evaluate(expression, { variables: { level: 3 } })).toEqual(6)

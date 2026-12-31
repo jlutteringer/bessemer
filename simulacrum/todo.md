@@ -92,7 +92,6 @@ The ruleset is written with raw engine calls and no local helpers, so what repea
 
 - **Rulebook level tables.** The class sections' level tables are written by hand. They could be generated from the class level traits and the subclasses' `CharacterEffects.progression` rows.
 - **Always-prepared spells.** Each is a `gainAbility`, usually inside a `progression`. A way to gain a list of abilities by level would cover domain, oath, patron and circle spells.
-- **Dice that grow with level.** Each is a sum of conditional dice plus a hand-written description of the progression.
 - **Improving an ability.** A patch can't reach inside an action, so "the die becomes a d10" or "the range becomes 60 feet" repeats the whole action, its description included (Brutal Strike, Land's Aid, Hunter's Mark, Guidance).
 - **Spell lines.** Components, and any range or duration the generated text doesn't state, are text at the top of each spell action's description. Components as data would remove them.
 - **Free castings** repeat the spell's casting time in a second action.
@@ -105,10 +104,6 @@ The ruleset is written with raw engine calls and no local helpers, so what repea
 - **Four Dark Gifts** are missing from the same copy: Sharp Eye, Survivor, Aberrant Anatomy and Touch of Death. Haunted One and Investigator offer the rest.
 - **Magic items in the Artificer's plans** that only the Dungeon Master's Guide describes. Check the numbers on Alchemy Jug, Bag of Holding, Cap of Water Breathing, Goggles of Night, Rope of Climbing, Sending Stones, Wand of Magic Detection and Wand of Secrets; the others are one-line summaries.
 - **Not encoded:** faction renown and bastions (Heroes of Faerûn), bastions and airships (Forge of the Artificer), and trinkets.
-
-## `ConditionalExpression` ignores its predicate
-
-The resolver in cornerstone's `core-expression.ts` tests `predicate`, the result wrapper, instead of `predicate.value`. The wrapper is always truthy, so it always takes `ifTrue`.
 
 ## Fix the context / Bessemer context situation
 

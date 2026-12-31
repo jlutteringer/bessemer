@@ -521,23 +521,8 @@ export const FrigidExplorer = Abilities.defineAbility('ranger/frigid-explorer', 
           Actions.damage(
             Expressions.descriptive(
               '1 Polar Strikes die',
-              NumericExpressions.sum([
-                RandomExpressions.dice(
-                  NumericExpressions.sum([
-                    NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([RangerLevel.variable, 0])])]),
-                    NumericExpressions.multiply([
-                      -1,
-                      NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([RangerLevel.variable, -10])])]),
-                    ]),
-                  ]),
-                  4
-                ),
-                RandomExpressions.dice(
-                  NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([RangerLevel.variable, -10])])]),
-                  6
-                ),
-              ])
-            ) as Expression<number>,
+              Expressions.steps(RangerLevel.variable, { 1: RandomExpressions.dice(1, 4), 11: RandomExpressions.dice(1, 6) })
+            ),
             Cold
           ),
         ]),

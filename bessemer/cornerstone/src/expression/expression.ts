@@ -27,6 +27,7 @@ import {
   ListExpression,
   NotExpression,
   OrExpression,
+  StepsExpression,
   ValueExpression,
   VariableExpression,
 } from '@bessemer/cornerstone/expression/core-expression'
@@ -207,6 +208,24 @@ export const conditional = <T>(predicate: Expression<boolean>, ifTrue: Expressio
   return ConditionalExpression.builder(predicate, ifTrue, ifFalse) as Expression<T>
 }
 
+/**
+ * Picks the entry with the highest key that `value` has reached. A value below every key is an error.
+ *
+ * **Example**
+ *
+ * ```ts
+ * import { Expressions } from "@bessemer/cornerstone/expression"
+ *
+ * const dice = Expressions.steps(Expressions.variable('level'), { 1: 1, 5: 2, 11: 3 })
+ * console.log(Expressions.evaluate(dice, { variables: { level: 7 } })) // 2
+ * ```
+ *
+ * @category builders
+ */
+export const steps = <T>(value: Expression<number>, steps: Record<number, Expression<T>>): Expression<T> => {
+  return StepsExpression.builder(value, steps) as Expression<T>
+}
+
 const DEFAULT_EXPRESSION_DEFINITIONS: ExpressionDefinitions = [
   ValueExpression,
   VariableExpression,
@@ -221,6 +240,7 @@ const DEFAULT_EXPRESSION_DEFINITIONS: ExpressionDefinitions = [
   GreaterThanExpression,
   GreaterThanOrEqualExpression,
   ConditionalExpression,
+  StepsExpression,
   DescriptiveExpression,
   NumericExpressions.SumExpression,
   NumericExpressions.MultiplyExpression,

@@ -1,5 +1,5 @@
+import { Expressions } from '@bessemer/cornerstone/expression'
 import { CharacterEffects, CharacterValues, ResourcePools, Traits } from '@simulacrum/ruleset'
-import { NumericExpressions } from '@bessemer/cornerstone/expression'
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { PlayerCharacteristics } from '@simulacrum/ruleset-dnd5e/characteristic'
 
@@ -8,90 +8,63 @@ const { SpellcasterLevel } = PlayerCharacteristics
 export const SpellSlots1 = ResourcePools.defineResourcePool('spell-slots/level-1', {
   name: 'Spell Slots (Level 1)',
   description: 'Expend one to cast a prepared spell of level 1 or lower.',
-  size: NumericExpressions.sum([
-    NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([SpellcasterLevel.variable, 0])])]),
-    NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([SpellcasterLevel.variable, 0])])]),
-    NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([SpellcasterLevel.variable, -1])])]),
-    NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([SpellcasterLevel.variable, -2])])]),
-  ]),
+  size: Expressions.steps(SpellcasterLevel.variable, { 0: 0, 1: 2, 2: 3, 3: 4 }),
   refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const SpellSlots2 = ResourcePools.defineResourcePool('spell-slots/level-2', {
   name: 'Spell Slots (Level 2)',
   description: 'Expend one to cast a prepared spell of level 2 or lower.',
-  size: NumericExpressions.sum([
-    NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([SpellcasterLevel.variable, -2])])]),
-    NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([SpellcasterLevel.variable, -2])])]),
-    NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([SpellcasterLevel.variable, -3])])]),
-  ]),
+  size: Expressions.steps(SpellcasterLevel.variable, { 0: 0, 3: 2, 4: 3 }),
   refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const SpellSlots3 = ResourcePools.defineResourcePool('spell-slots/level-3', {
   name: 'Spell Slots (Level 3)',
   description: 'Expend one to cast a prepared spell of level 3 or lower.',
-  size: NumericExpressions.sum([
-    NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([SpellcasterLevel.variable, -4])])]),
-    NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([SpellcasterLevel.variable, -4])])]),
-    NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([SpellcasterLevel.variable, -5])])]),
-  ]),
+  size: Expressions.steps(SpellcasterLevel.variable, { 0: 0, 5: 2, 6: 3 }),
   refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const SpellSlots4 = ResourcePools.defineResourcePool('spell-slots/level-4', {
   name: 'Spell Slots (Level 4)',
   description: 'Expend one to cast a prepared spell of level 4 or lower.',
-  size: NumericExpressions.sum([
-    NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([SpellcasterLevel.variable, -6])])]),
-    NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([SpellcasterLevel.variable, -7])])]),
-    NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([SpellcasterLevel.variable, -8])])]),
-  ]),
+  size: Expressions.steps(SpellcasterLevel.variable, { 0: 0, 7: 1, 8: 2, 9: 3 }),
   refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const SpellSlots5 = ResourcePools.defineResourcePool('spell-slots/level-5', {
   name: 'Spell Slots (Level 5)',
   description: 'Expend one to cast a prepared spell of level 5 or lower.',
-  size: NumericExpressions.sum([
-    NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([SpellcasterLevel.variable, -8])])]),
-    NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([SpellcasterLevel.variable, -9])])]),
-    NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([SpellcasterLevel.variable, -17])])]),
-  ]),
+  size: Expressions.steps(SpellcasterLevel.variable, { 0: 0, 9: 1, 10: 2, 18: 3 }),
   refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const SpellSlots6 = ResourcePools.defineResourcePool('spell-slots/level-6', {
   name: 'Spell Slots (Level 6)',
   description: 'Expend one to cast a prepared spell of level 6 or lower.',
-  size: NumericExpressions.sum([
-    NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([SpellcasterLevel.variable, -10])])]),
-    NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([SpellcasterLevel.variable, -18])])]),
-  ]),
+  size: Expressions.steps(SpellcasterLevel.variable, { 0: 0, 11: 1, 19: 2 }),
   refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const SpellSlots7 = ResourcePools.defineResourcePool('spell-slots/level-7', {
   name: 'Spell Slots (Level 7)',
   description: 'Expend one to cast a prepared spell of level 7 or lower.',
-  size: NumericExpressions.sum([
-    NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([SpellcasterLevel.variable, -12])])]),
-    NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([SpellcasterLevel.variable, -19])])]),
-  ]),
+  size: Expressions.steps(SpellcasterLevel.variable, { 0: 0, 13: 1, 20: 2 }),
   refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const SpellSlots8 = ResourcePools.defineResourcePool('spell-slots/level-8', {
   name: 'Spell Slots (Level 8)',
   description: 'Expend one to cast a prepared spell of level 8 or lower.',
-  size: NumericExpressions.sum([NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([SpellcasterLevel.variable, -14])])])]),
+  size: Expressions.steps(SpellcasterLevel.variable, { 0: 0, 15: 1 }),
   refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 
 export const SpellSlots9 = ResourcePools.defineResourcePool('spell-slots/level-9', {
   name: 'Spell Slots (Level 9)',
   description: 'Expend one to cast a prepared spell of level 9 or lower.',
-  size: NumericExpressions.sum([NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([SpellcasterLevel.variable, -16])])])]),
+  size: Expressions.steps(SpellcasterLevel.variable, { 0: 0, 17: 1 }),
   refresh: [{ period: GameTimeUnit.LongRest, amount: RelativeAmount.All }],
 })
 

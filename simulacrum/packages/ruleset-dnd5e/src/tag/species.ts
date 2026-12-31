@@ -304,15 +304,7 @@ export const AcidBreathWeapon = Abilities.defineAbility('species/dragonborn/brea
               defense: DexteritySave,
               defenderRolls: true,
               outcomes: {
-                success: [
-                  Actions.damage(
-                    Expressions.descriptive(
-                      '1d10 (2d10 at level 5, 3d10 at level 11, 4d10 at level 17)',
-                      RandomExpressions.dice(Spells.CantripDice, 10)
-                    ),
-                    Acid
-                  ),
-                ],
+                success: [Actions.damage(RandomExpressions.dice(Spells.CantripDice, 10), Acid)],
                 failure: [Actions.damage(Actions.half(TestDamage))],
               },
             }),
@@ -334,15 +326,7 @@ export const AcidBreathWeapon = Abilities.defineAbility('species/dragonborn/brea
               defense: DexteritySave,
               defenderRolls: true,
               outcomes: {
-                success: [
-                  Actions.damage(
-                    Expressions.descriptive(
-                      '1d10 (2d10 at level 5, 3d10 at level 11, 4d10 at level 17)',
-                      RandomExpressions.dice(Spells.CantripDice, 10)
-                    ),
-                    Acid
-                  ),
-                ],
+                success: [Actions.damage(RandomExpressions.dice(Spells.CantripDice, 10), Acid)],
                 failure: [Actions.damage(Actions.half(TestDamage))],
               },
             }),
@@ -373,15 +357,7 @@ export const ColdBreathWeapon = Abilities.defineAbility('species/dragonborn/brea
               defense: DexteritySave,
               defenderRolls: true,
               outcomes: {
-                success: [
-                  Actions.damage(
-                    Expressions.descriptive(
-                      '1d10 (2d10 at level 5, 3d10 at level 11, 4d10 at level 17)',
-                      RandomExpressions.dice(Spells.CantripDice, 10)
-                    ),
-                    Cold
-                  ),
-                ],
+                success: [Actions.damage(RandomExpressions.dice(Spells.CantripDice, 10), Cold)],
                 failure: [Actions.damage(Actions.half(TestDamage))],
               },
             }),
@@ -403,15 +379,7 @@ export const ColdBreathWeapon = Abilities.defineAbility('species/dragonborn/brea
               defense: DexteritySave,
               defenderRolls: true,
               outcomes: {
-                success: [
-                  Actions.damage(
-                    Expressions.descriptive(
-                      '1d10 (2d10 at level 5, 3d10 at level 11, 4d10 at level 17)',
-                      RandomExpressions.dice(Spells.CantripDice, 10)
-                    ),
-                    Cold
-                  ),
-                ],
+                success: [Actions.damage(RandomExpressions.dice(Spells.CantripDice, 10), Cold)],
                 failure: [Actions.damage(Actions.half(TestDamage))],
               },
             }),
@@ -442,15 +410,7 @@ export const FireBreathWeapon = Abilities.defineAbility('species/dragonborn/brea
               defense: DexteritySave,
               defenderRolls: true,
               outcomes: {
-                success: [
-                  Actions.damage(
-                    Expressions.descriptive(
-                      '1d10 (2d10 at level 5, 3d10 at level 11, 4d10 at level 17)',
-                      RandomExpressions.dice(Spells.CantripDice, 10)
-                    ),
-                    Fire
-                  ),
-                ],
+                success: [Actions.damage(RandomExpressions.dice(Spells.CantripDice, 10), Fire)],
                 failure: [Actions.damage(Actions.half(TestDamage))],
               },
             }),
@@ -472,15 +432,7 @@ export const FireBreathWeapon = Abilities.defineAbility('species/dragonborn/brea
               defense: DexteritySave,
               defenderRolls: true,
               outcomes: {
-                success: [
-                  Actions.damage(
-                    Expressions.descriptive(
-                      '1d10 (2d10 at level 5, 3d10 at level 11, 4d10 at level 17)',
-                      RandomExpressions.dice(Spells.CantripDice, 10)
-                    ),
-                    Fire
-                  ),
-                ],
+                success: [Actions.damage(RandomExpressions.dice(Spells.CantripDice, 10), Fire)],
                 failure: [Actions.damage(Actions.half(TestDamage))],
               },
             }),
@@ -511,15 +463,7 @@ export const LightningBreathWeapon = Abilities.defineAbility('species/dragonborn
               defense: DexteritySave,
               defenderRolls: true,
               outcomes: {
-                success: [
-                  Actions.damage(
-                    Expressions.descriptive(
-                      '1d10 (2d10 at level 5, 3d10 at level 11, 4d10 at level 17)',
-                      RandomExpressions.dice(Spells.CantripDice, 10)
-                    ),
-                    Lightning
-                  ),
-                ],
+                success: [Actions.damage(RandomExpressions.dice(Spells.CantripDice, 10), Lightning)],
                 failure: [Actions.damage(Actions.half(TestDamage))],
               },
             }),
@@ -541,15 +485,7 @@ export const LightningBreathWeapon = Abilities.defineAbility('species/dragonborn
               defense: DexteritySave,
               defenderRolls: true,
               outcomes: {
-                success: [
-                  Actions.damage(
-                    Expressions.descriptive(
-                      '1d10 (2d10 at level 5, 3d10 at level 11, 4d10 at level 17)',
-                      RandomExpressions.dice(Spells.CantripDice, 10)
-                    ),
-                    Lightning
-                  ),
-                ],
+                success: [Actions.damage(RandomExpressions.dice(Spells.CantripDice, 10), Lightning)],
                 failure: [Actions.damage(Actions.half(TestDamage))],
               },
             }),
@@ -580,15 +516,7 @@ export const PoisonBreathWeapon = Abilities.defineAbility('species/dragonborn/br
               defense: DexteritySave,
               defenderRolls: true,
               outcomes: {
-                success: [
-                  Actions.damage(
-                    Expressions.descriptive(
-                      '1d10 (2d10 at level 5, 3d10 at level 11, 4d10 at level 17)',
-                      RandomExpressions.dice(Spells.CantripDice, 10)
-                    ),
-                    Poison
-                  ),
-                ],
+                success: [Actions.damage(RandomExpressions.dice(Spells.CantripDice, 10), Poison)],
                 failure: [Actions.damage(Actions.half(TestDamage))],
               },
             }),
@@ -610,15 +538,7 @@ export const PoisonBreathWeapon = Abilities.defineAbility('species/dragonborn/br
               defense: DexteritySave,
               defenderRolls: true,
               outcomes: {
-                success: [
-                  Actions.damage(
-                    Expressions.descriptive(
-                      '1d10 (2d10 at level 5, 3d10 at level 11, 4d10 at level 17)',
-                      RandomExpressions.dice(Spells.CantripDice, 10)
-                    ),
-                    Poison
-                  ),
-                ],
+                success: [Actions.damage(RandomExpressions.dice(Spells.CantripDice, 10), Poison)],
                 failure: [Actions.damage(Actions.half(TestDamage))],
               },
             }),

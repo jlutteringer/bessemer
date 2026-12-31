@@ -37,34 +37,13 @@ const oncePerLongRest = { size: 1, refresh: [{ period: GameTimeUnit.LongRest, am
 
 const BardicInspirationDie = Expressions.descriptive(
   '1 Bardic Inspiration die',
-  NumericExpressions.sum([
-    RandomExpressions.dice(
-      NumericExpressions.sum([
-        NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([BardLevel.variable, 0])])]),
-        NumericExpressions.multiply([-1, NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([BardLevel.variable, -4])])])]),
-      ]),
-      6
-    ),
-    RandomExpressions.dice(
-      NumericExpressions.sum([
-        NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([BardLevel.variable, -4])])]),
-        NumericExpressions.multiply([-1, NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([BardLevel.variable, -9])])])]),
-      ]),
-      8
-    ),
-    RandomExpressions.dice(
-      NumericExpressions.sum([
-        NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([BardLevel.variable, -9])])]),
-        NumericExpressions.multiply([
-          -1,
-          NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([BardLevel.variable, -14])])]),
-        ]),
-      ]),
-      10
-    ),
-    RandomExpressions.dice(NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([BardLevel.variable, -14])])]), 12),
-  ])
-) as Expression<number>
+  Expressions.steps(BardLevel.variable, {
+    1: RandomExpressions.dice(1, 6),
+    5: RandomExpressions.dice(1, 8),
+    10: RandomExpressions.dice(1, 10),
+    15: RandomExpressions.dice(1, 12),
+  })
+)
 
 export const SelectPrimalLoreCantrip = CharacterOptions.selectAbilityOption('bard/select-primal-lore-cantrip', {
   name: 'Primal Lore Cantrip',

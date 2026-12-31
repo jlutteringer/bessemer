@@ -37,6 +37,7 @@ import {
   GreaterThanOrEqualExpression,
   ConditionalExpression,
   DescriptiveExpression,
+  StepsExpression,
   LessThanExpression,
   LessThanOrEqualExpression,
   ListExpression,
@@ -433,7 +434,22 @@ Formatter.register(VariableExpression, ({ name }, _, scope) => {
   return Objects.isPresent(special) ? special.name(scope) : scope.linkReference(name)
 })
 
-Formatter.register(RandomExpressions.DiceExpression, ({ count, sides }, map) => `${map(count)}d${sides}`)
+Formatter.register(RandomExpressions.DiceExpression, ({ count, sides }, map) => {
+  if (ExpressionBuilders.isType(count, StepsExpression)) {
+    const steps = Objects.mapValues(count.steps, (it) => (it === 0 ? 0 : RandomExpressions.dice(it as Expression<number>, sides)))
+    return map(Expressions.steps(count.value, steps))
+  }
+
+  return `${map(count)}d${sides}`
+})
+
+/** "1d10 (2d10 at level 5, 3d10 at level 11)" */
+Formatter.register(StepsExpression, ({ value, steps }, map) => {
+  const name = Expressions.isVariable(value, CharacterValues.Level) ? 'level' : map(value)
+  const [first, ...rest] = Object.entries(steps)
+  const later = rest.map(([key, it]) => `${map(it)} at ${name} ${key}`).join(', ')
+  return first![1] === 0 ? later : `${map(first![1])} (${later})`
+})
 
 const formatBounded = (operands: Array<Expression<number>>, map: (it: Expression<number>) => string, bound: string): string | null => {
   const limit = operands.find((it) => Maths.isNumber(it))

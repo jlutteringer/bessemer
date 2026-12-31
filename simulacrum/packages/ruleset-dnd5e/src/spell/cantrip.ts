@@ -1,5 +1,5 @@
 import { ActionDurations, Actions, CharacterEffects, CharacterValues, Abilities } from '@simulacrum/ruleset'
-import { Expression, Expressions, NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
+import { Expression, Expressions, RandomExpressions } from '@bessemer/cornerstone/expression'
 import { ActionRole, AttackRange, ModifyTarget, MovementType, TargetType, TouchRange, TriggerEvent, TurnBoundary } from '@simulacrum/ruleset/action'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { DamageType } from '@simulacrum/ruleset/damage'
@@ -56,12 +56,7 @@ export const AcidSplash = Abilities.defineAbility('spell/acid-splash', {
               defense: DexteritySave,
               defenderRolls: true,
               outcomes: {
-                success: [
-                  Actions.damage(
-                    Expressions.descriptive('1d6 (2d6 at level 5, 3d6 at level 11, 4d6 at level 17)', RandomExpressions.dice(CantripDice, 6)),
-                    Acid
-                  ),
-                ],
+                success: [Actions.damage(RandomExpressions.dice(CantripDice, 6), Acid)],
               },
             }),
           ],
@@ -113,10 +108,7 @@ export const ChillTouch = Abilities.defineAbility('spell/chill-touch', {
               defense: PlayerCharacteristics.ArmorClass,
               outcomes: {
                 success: [
-                  Actions.damage(
-                    Expressions.descriptive('1d10 (2d10 at level 5, 3d10 at level 11, 4d10 at level 17)', RandomExpressions.dice(CantripDice, 10)),
-                    Necrotic
-                  ),
+                  Actions.damage(RandomExpressions.dice(CantripDice, 10), Necrotic),
                   Actions.condition('Chill Touch', {
                     duration: untilEndOfYourNextTurn,
                     effects: [CharacterEffects.descriptive("It can't regain Hit Points.")],
@@ -217,7 +209,7 @@ export const EldritchBlast = Abilities.defineAbility('spell/eldritch-blast', {
         Actions.select({
           range: 120,
           types: CreatureOrObject,
-          count: Expressions.descriptive('1 (2 at level 5, 3 at level 11, 4 at level 17)', CantripDice),
+          count: CantripDice,
           repeats: true,
           effects: [
             Actions.test({
@@ -310,12 +302,7 @@ export const FireBolt = Abilities.defineAbility('spell/fire-bolt', {
               offense: PlayerCharacteristics.SpellAttack,
               defense: PlayerCharacteristics.ArmorClass,
               outcomes: {
-                success: [
-                  Actions.damage(
-                    Expressions.descriptive('1d10 (2d10 at level 5, 3d10 at level 11, 4d10 at level 17)', RandomExpressions.dice(CantripDice, 10)),
-                    Fire
-                  ),
-                ],
+                success: [Actions.damage(RandomExpressions.dice(CantripDice, 10), Fire)],
               },
             }),
           ],
@@ -519,10 +506,7 @@ export const MindSliver = Abilities.defineAbility('spell/mind-sliver', {
               defenderRolls: true,
               outcomes: {
                 success: [
-                  Actions.damage(
-                    Expressions.descriptive('1d6 (2d6 at level 5, 3d6 at level 11, 4d6 at level 17)', RandomExpressions.dice(CantripDice, 6)),
-                    Psychic
-                  ),
+                  Actions.damage(RandomExpressions.dice(CantripDice, 6), Psychic),
                   Actions.condition('Mind Sliver', {
                     duration: untilEndOfYourNextTurn,
                     effects: [CharacterEffects.descriptive('It subtracts 1d4 from the next saving throw it makes.')],
@@ -590,12 +574,7 @@ export const PoisonSpray = Abilities.defineAbility('spell/poison-spray', {
               offense: PlayerCharacteristics.SpellAttack,
               defense: PlayerCharacteristics.ArmorClass,
               outcomes: {
-                success: [
-                  Actions.damage(
-                    Expressions.descriptive('1d12 (2d12 at level 5, 3d12 at level 11, 4d12 at level 17)', RandomExpressions.dice(CantripDice, 12)),
-                    Poison
-                  ),
-                ],
+                success: [Actions.damage(RandomExpressions.dice(CantripDice, 12), Poison)],
               },
             }),
           ],
@@ -686,15 +665,7 @@ export const ProduceFlame = Abilities.defineAbility('spell/produce-flame', {
                         offense: PlayerCharacteristics.SpellAttack,
                         defense: PlayerCharacteristics.ArmorClass,
                         outcomes: {
-                          success: [
-                            Actions.damage(
-                              Expressions.descriptive(
-                                '1d8 (2d8 at level 5, 3d8 at level 11, 4d8 at level 17)',
-                                RandomExpressions.dice(CantripDice, 8)
-                              ),
-                              Fire
-                            ),
-                          ],
+                          success: [Actions.damage(RandomExpressions.dice(CantripDice, 8), Fire)],
                         },
                       }),
                     ],
@@ -728,10 +699,7 @@ export const RayOfFrost = Abilities.defineAbility('spell/ray-of-frost', {
               defense: PlayerCharacteristics.ArmorClass,
               outcomes: {
                 success: [
-                  Actions.damage(
-                    Expressions.descriptive('1d8 (2d8 at level 5, 3d8 at level 11, 4d8 at level 17)', RandomExpressions.dice(CantripDice, 8)),
-                    Cold
-                  ),
+                  Actions.damage(RandomExpressions.dice(CantripDice, 8), Cold),
                   Actions.condition('Ray of Frost', { duration: untilStartOfYourNextTurn, effects: [Actions.bonus(MovementSpeed, -10)] }),
                 ],
               },
@@ -796,12 +764,7 @@ export const SacredFlame = Abilities.defineAbility('spell/sacred-flame', {
               defense: DexteritySave,
               defenderRolls: true,
               outcomes: {
-                success: [
-                  Actions.damage(
-                    Expressions.descriptive('1d8 (2d8 at level 5, 3d8 at level 11, 4d8 at level 17)', RandomExpressions.dice(CantripDice, 8)),
-                    Radiant
-                  ),
-                ],
+                success: [Actions.damage(RandomExpressions.dice(CantripDice, 8), Radiant)],
               },
             }),
           ],
@@ -859,10 +822,7 @@ export const ShockingGrasp = Abilities.defineAbility('spell/shocking-grasp', {
               defense: PlayerCharacteristics.ArmorClass,
               outcomes: {
                 success: [
-                  Actions.damage(
-                    Expressions.descriptive('1d8 (2d8 at level 5, 3d8 at level 11, 4d8 at level 17)', RandomExpressions.dice(CantripDice, 8)),
-                    Lightning
-                  ),
+                  Actions.damage(RandomExpressions.dice(CantripDice, 8), Lightning),
                   Actions.condition('Shocking Grasp', {
                     duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart, of: ActionRole.Bearer }),
                     effects: [CharacterEffects.descriptive("It can't make Opportunity Attacks.")],
@@ -902,12 +862,7 @@ export const SorcerousBurst = Abilities.defineAbility('spell/sorcerous-burst', {
               offense: PlayerCharacteristics.SpellAttack,
               defense: PlayerCharacteristics.ArmorClass,
               outcomes: {
-                success: [
-                  Actions.damage(
-                    Expressions.descriptive('1d8 (2d8 at level 5, 3d8 at level 11, 4d8 at level 17)', RandomExpressions.dice(CantripDice, 8)),
-                    SorcerousBurstType
-                  ),
-                ],
+                success: [Actions.damage(RandomExpressions.dice(CantripDice, 8), SorcerousBurstType)],
               },
             }),
           ],
@@ -917,15 +872,7 @@ export const SorcerousBurst = Abilities.defineAbility('spell/sorcerous-burst', {
   ],
 })
 
-export const SpareTheDyingRange = Expressions.descriptive(
-  '15 (30 at level 5, 60 at level 11, 120 at level 17)',
-  NumericExpressions.sum([
-    15,
-    NumericExpressions.multiply([15, NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([CharacterValues.Level, -4])])])]),
-    NumericExpressions.multiply([30, NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([CharacterValues.Level, -10])])])]),
-    NumericExpressions.multiply([60, NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([CharacterValues.Level, -16])])])]),
-  ])
-)
+export const SpareTheDyingRange = Expressions.steps(CharacterValues.Level, { 1: 15, 5: 30, 11: 60, 17: 120 })
 
 export const SpareTheDying = Abilities.defineAbility('spell/spare-the-dying', {
   name: 'Spare the Dying',
@@ -962,10 +909,7 @@ export const StarryWisp = Abilities.defineAbility('spell/starry-wisp', {
               defense: PlayerCharacteristics.ArmorClass,
               outcomes: {
                 success: [
-                  Actions.damage(
-                    Expressions.descriptive('1d8 (2d8 at level 5, 3d8 at level 11, 4d8 at level 17)', RandomExpressions.dice(CantripDice, 8)),
-                    Radiant
-                  ),
+                  Actions.damage(RandomExpressions.dice(CantripDice, 8), Radiant),
                   Actions.condition('Starry Wisp', {
                     duration: untilEndOfYourNextTurn,
                     effects: [
@@ -1054,10 +998,7 @@ export const ThornWhip = Abilities.defineAbility('spell/thorn-whip', {
               defense: PlayerCharacteristics.ArmorClass,
               outcomes: {
                 success: [
-                  Actions.damage(
-                    Expressions.descriptive('1d6 (2d6 at level 5, 3d6 at level 11, 4d6 at level 17)', RandomExpressions.dice(CantripDice, 6)),
-                    Piercing
-                  ),
+                  Actions.damage(RandomExpressions.dice(CantripDice, 6), Piercing),
                   Actions.descriptive('If it is Large or smaller, you can also pull it:'),
                   Actions.move(MovementType.Pull, 10),
                 ],
@@ -1089,12 +1030,7 @@ export const Thunderclap = Abilities.defineAbility('spell/thunderclap', {
               defense: ConstitutionSave,
               defenderRolls: true,
               outcomes: {
-                success: [
-                  Actions.damage(
-                    Expressions.descriptive('1d6 (2d6 at level 5, 3d6 at level 11, 4d6 at level 17)', RandomExpressions.dice(CantripDice, 6)),
-                    Thunder
-                  ),
-                ],
+                success: [Actions.damage(RandomExpressions.dice(CantripDice, 6), Thunder)],
               },
             }),
           ],
@@ -1125,10 +1061,7 @@ export const TollTheDead = Abilities.defineAbility('spell/toll-the-dead', {
               defenderRolls: true,
               outcomes: {
                 success: [
-                  Actions.damage(
-                    Expressions.descriptive('1d8 (2d8 at level 5, 3d8 at level 11, 4d8 at level 17)', RandomExpressions.dice(CantripDice, 8)),
-                    Necrotic
-                  ),
+                  Actions.damage(RandomExpressions.dice(CantripDice, 8), Necrotic),
                   Actions.descriptive('If it is missing any of its Hit Points, the damage dice are d12s instead of d8s.'),
                 ],
               },
@@ -1162,20 +1095,7 @@ export const TrueStrike = Abilities.defineAbility('spell/true-strike', {
                 potency: SpellcastingModifier,
                 outcomes: {
                   success: [
-                    Actions.damage(
-                      Expressions.descriptive(
-                        '1d6 (from level 5; 2d6 from level 11, 3d6 from level 17)',
-                        RandomExpressions.dice(
-                          NumericExpressions.sum([
-                            NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([CharacterValues.Level, -4])])]),
-                            NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([CharacterValues.Level, -10])])]),
-                            NumericExpressions.min([1, NumericExpressions.max([0, NumericExpressions.sum([CharacterValues.Level, -16])])]),
-                          ]),
-                          6
-                        )
-                      ),
-                      Radiant
-                    ),
+                    Actions.damage(RandomExpressions.dice(Expressions.steps(CharacterValues.Level, { 1: 0, 5: 1, 11: 2, 17: 3 }), 6), Radiant),
                   ],
                 },
               }
@@ -1207,10 +1127,7 @@ export const ViciousMockery = Abilities.defineAbility('spell/vicious-mockery', {
               defenderRolls: true,
               outcomes: {
                 success: [
-                  Actions.damage(
-                    Expressions.descriptive('1d6 (2d6 at level 5, 3d6 at level 11, 4d6 at level 17)', RandomExpressions.dice(CantripDice, 6)),
-                    Psychic
-                  ),
+                  Actions.damage(RandomExpressions.dice(CantripDice, 6), Psychic),
                   Actions.condition('Vicious Mockery', {
                     duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnEnd, of: ActionRole.Bearer }),
                     effects: [CharacterEffects.descriptive('It has Disadvantage on the next attack roll it makes.')],
@@ -1246,12 +1163,7 @@ export const WordOfRadiance = Abilities.defineAbility('spell/word-of-radiance', 
               defense: ConstitutionSave,
               defenderRolls: true,
               outcomes: {
-                success: [
-                  Actions.damage(
-                    Expressions.descriptive('1d6 (2d6 at level 5, 3d6 at level 11, 4d6 at level 17)', RandomExpressions.dice(CantripDice, 6)),
-                    Radiant
-                  ),
-                ],
+                success: [Actions.damage(RandomExpressions.dice(CantripDice, 6), Radiant)],
               },
             }),
           ],
