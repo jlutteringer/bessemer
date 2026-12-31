@@ -813,16 +813,7 @@ export const InfiltrationExpertise = Traits.defineTrait('rogue/infiltration-expe
     CharacterEffects.modifyAbility(
       SteadyAim,
       Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              class: ActionClass.Action,
-              costs: [ActionEconomy.BonusActions],
-              requirement: "You haven't moved this turn.",
-              effects: [Actions.descriptive('You have Advantage on your next attack roll on the current turn.')],
-            }),
-          ]),
-        })
+        Patches.at('actions[0].effects[0]', Patches.set(Actions.descriptive('You have Advantage on your next attack roll on the current turn.')))
       )
     ),
   ],

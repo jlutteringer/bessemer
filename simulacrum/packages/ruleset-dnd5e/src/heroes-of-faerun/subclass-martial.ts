@@ -99,28 +99,7 @@ export const TeamTactics = Traits.defineTrait('fighter/team-tactics', {
   effects: [
     CharacterEffects.modifyAbility(
       GroupRecovery,
-      Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              class: ActionClass.Free,
-              requirement: 'You use your Second Wind to regain Hit Points.',
-              effects: [
-                Actions.select({
-                  area: { type: AreaShape.Sphere, radius: 30 },
-                  targets: [ActionRelation.Ally],
-                  count: AtLeastOneCharisma,
-                  effects: [
-                    Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(1, 4), FighterLevel.variable])),
-                    teamTactics,
-                  ],
-                }),
-              ],
-              costs: [GroupRecovery.resource],
-            }),
-          ]),
-        })
-      )
+      Attributes.modifier(Patches.at('actions[0].effects[0].effects', Patches.concatenate([teamTactics])))
     ),
   ],
 })
@@ -163,67 +142,8 @@ export const InspiringCommander = Traits.defineTrait('fighter/inspiring-commande
   name: 'Inspiring Commander',
   description: 'The area of both **Group Recovery** and **Rallying Surge** becomes a 60-foot Emanation.',
   effects: [
-    CharacterEffects.modifyAbility(
-      GroupRecovery,
-      Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              class: ActionClass.Free,
-              requirement: 'You use your Second Wind to regain Hit Points.',
-              effects: [
-                Actions.select({
-                  area: { type: AreaShape.Sphere, radius: 60 },
-                  targets: [ActionRelation.Ally],
-                  count: AtLeastOneCharisma,
-                  effects: [
-                    Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(1, 4), FighterLevel.variable])),
-                    teamTactics,
-                  ],
-                }),
-              ],
-              costs: [GroupRecovery.resource],
-            }),
-          ]),
-        })
-      )
-    ),
-    CharacterEffects.modifyAbility(
-      RallyingSurge,
-      Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              description: 'Each ally can immediately take a **Reaction** to use one of the options.',
-              class: ActionClass.Free,
-              requirement: 'You use your Action Surge.',
-              effects: [
-                Actions.select({
-                  area: { type: AreaShape.Sphere, radius: 60 },
-                  targets: [ActionRelation.Ally],
-                  count: AtLeastOneCharisma,
-                  effects: [
-                    Actions.choose(
-                      [
-                        {
-                          label: 'Attack',
-                          effects: [Actions.useAttack({ tags: [[WeaponAttack, UnarmedAttack]] }, { by: ActionRole.Target })],
-                        },
-                        {
-                          label: 'Move',
-                          effects: [Actions.descriptive('It moves up to half its Speed without provoking Opportunity Attacks.')],
-                        },
-                      ],
-                      { by: ActionRole.Target, optional: true }
-                    ),
-                  ],
-                }),
-              ],
-            }),
-          ]),
-        })
-      )
-    ),
+    CharacterEffects.modifyAbility(GroupRecovery, Attributes.modifier(Patches.at('actions[0].effects[0].area.radius', Patches.set(60)))),
+    CharacterEffects.modifyAbility(RallyingSurge, Attributes.modifier(Patches.at('actions[0].effects[0].area.radius', Patches.set(60)))),
     CharacterEffects.descriptive(
       '**Unshakable Bravery:** you have **Immunity** to the [Charmed](condition-tag:charmed) and [Frightened](condition-tag:frightened) conditions.'
     ),

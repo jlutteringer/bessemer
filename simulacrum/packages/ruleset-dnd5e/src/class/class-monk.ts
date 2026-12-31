@@ -560,17 +560,7 @@ export const HeightenedFocus = Traits.defineTrait('monk/heightened-focus', {
   effects: [
     CharacterEffects.modifyAbility(
       FlurryOfBlows,
-      Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              class: ActionClass.Action,
-              costs: [ActionEconomy.BonusActions, FocusPoints],
-              effects: [Actions.descriptive('You make **three** Unarmed Strikes.')],
-            }),
-          ]),
-        })
-      )
+      Attributes.modifier(Patches.at('actions[0].effects[0]', Patches.set(Actions.descriptive('You make **three** Unarmed Strikes.'))))
     ),
     CharacterEffects.modifyAbility(
       PatientDefense,
@@ -591,27 +581,14 @@ export const HeightenedFocus = Traits.defineTrait('monk/heightened-focus', {
     CharacterEffects.modifyAbility(
       StepOfTheWind,
       Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              name: 'Dash',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.BonusActions],
-              effects: [Actions.descriptive('You take the Dash action.')],
-            }),
-            Actions.action({
-              name: 'Disengage and Dash',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.BonusActions, FocusPoints],
-              effects: [
-                Actions.descriptive('You take both the Disengage and Dash actions, and your jump distance is doubled for the turn.'),
-                Actions.descriptive(
-                  "You can choose a willing creature within 5 feet of you that is Large or smaller, and move it with you until the end of your turn. Its movement doesn't provoke Opportunity Attacks."
-                ),
-              ],
-            }),
-          ]),
-        })
+        Patches.at(
+          'actions[1].effects',
+          Patches.concatenate([
+            Actions.descriptive(
+              "You can choose a willing creature within 5 feet of you that is Large or smaller, and move it with you until the end of your turn. Its movement doesn't provoke Opportunity Attacks."
+            ),
+          ])
+        )
       )
     ),
   ],
@@ -665,98 +642,7 @@ export const Level12 = Traits.defineTrait('monk/level-12', {
 export const DeflectEnergy = Traits.defineTrait('monk/deflect-energy', {
   name: 'Deflect Energy',
   description: 'You can use **Deflect Attacks** against attacks that deal any damage type.',
-  effects: [
-    CharacterEffects.modifyAbility(
-      DeflectAttacks,
-      Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              class: ActionClass.Reaction,
-              costs: [ActionEconomy.Reactions],
-              trigger: { event: TriggerEvent.HitByAttack, damageTypes: [] },
-              effects: [
-                Actions.modify(
-                  ModifyTarget.Damage,
-                  Actions.negative(NumericExpressions.sum([RandomExpressions.dice(1, 10), DexterityModifier.variable, MonkLevel.variable]))
-                ),
-              ],
-            }),
-            Actions.action({
-              name: 'Redirect Attack',
-              class: ActionClass.Free,
-              costs: [FocusPoints],
-              requirement: 'You reduced the damage to 0.',
-              effects: [
-                Actions.choose([
-                  {
-                    label: 'If it was a melee attack',
-                    effects: [
-                      Actions.select({
-                        range: 5,
-                        effects: [
-                          Actions.test({
-                            offense: WisdomSaveDC,
-                            defense: DexteritySave,
-                            defenderRolls: true,
-                            outcomes: {
-                              success: [
-                                Actions.damage(
-                                  NumericExpressions.sum([
-                                    Expressions.descriptive(
-                                      '2 Martial Arts dice',
-                                      NumericExpressions.sum([MartialArtsDie, MartialArtsDie])
-                                    ) as Expression<number>,
-                                    DexterityModifier.variable,
-                                  ])
-                                ),
-                              ],
-                            },
-                          }),
-                          Actions.descriptive("You must be able to see the target. The damage has the attack's type."),
-                        ],
-                      }),
-                    ],
-                  },
-                  {
-                    label: 'If it was a ranged attack',
-                    effects: [
-                      Actions.select({
-                        range: 60,
-                        effects: [
-                          Actions.test({
-                            offense: WisdomSaveDC,
-                            defense: DexteritySave,
-                            defenderRolls: true,
-                            outcomes: {
-                              success: [
-                                Actions.damage(
-                                  NumericExpressions.sum([
-                                    Expressions.descriptive(
-                                      '2 Martial Arts dice',
-                                      NumericExpressions.sum([MartialArtsDie, MartialArtsDie])
-                                    ) as Expression<number>,
-                                    DexterityModifier.variable,
-                                  ])
-                                ),
-                              ],
-                            },
-                          }),
-                          Actions.descriptive(
-                            "You must be able to see the target, and it can't be behind Total Cover. The damage has the attack's type."
-                          ),
-                        ],
-                      }),
-                    ],
-                  },
-                ]),
-              ],
-            }),
-          ]),
-        })
-      )
-    ),
-  ],
+  effects: [CharacterEffects.modifyAbility(DeflectAttacks, Attributes.modifier(Patches.at('actions[0].trigger.damageTypes', Patches.set([]))))],
 })
 
 export const Level13 = Traits.defineTrait('monk/level-13', {
@@ -1019,51 +905,21 @@ export const PhysiciansTouch = Traits.defineTrait('monk/physicians-touch', {
     CharacterEffects.modifyAbility(
       HandOfHarm,
       Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              description: 'You can use this once per turn.',
-              class: ActionClass.Free,
-              costs: [FocusPoints],
-              trigger: {
-                event: TriggerEvent.HitsWithAttack,
-                source: { tags: [UnarmedAttack] },
-                requirement: 'The attack deals damage.',
-              },
-              effects: [
-                Actions.on(ActionRole.Object, [
-                  Actions.damage(NumericExpressions.sum([MartialArtsDie, WisdomModifier.variable]), Necrotic),
-                  Actions.choose([{ effects: [Actions.condition(Poisoned, { duration: untilEndOfYourNextTurn })] }], { optional: true }),
-                ]),
-              ],
-            }),
-          ]),
-        })
+        Patches.at(
+          'actions[0].effects[0].effects',
+          Patches.concatenate([
+            Actions.choose([{ effects: [Actions.condition(Poisoned, { duration: untilEndOfYourNextTurn })] }], { optional: true }),
+          ])
+        )
       )
     ),
     CharacterEffects.modifyAbility(
       HandOfHealing,
       Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              description:
-                'When you use your **Flurry of Blows**, you can replace one of the Unarmed Strikes with a use of this feature, without expending a Focus Point for the healing.',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.Actions, FocusPoints],
-              effects: [
-                Actions.select({
-                  range: TouchRange,
-                  targets: [ActionRelation.Origin, ActionRelation.Ally, ActionRelation.Enemy],
-                  effects: [
-                    Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([MartialArtsDie, WisdomModifier.variable])),
-                    Actions.end({ filter: [Blinded, Deafened, Paralyzed, Poisoned, Stunned], count: 1, optional: true }),
-                  ],
-                }),
-              ],
-            }),
-          ]),
-        })
+        Patches.at(
+          'actions[0].effects[0].effects',
+          Patches.concatenate([Actions.end({ filter: [Blinded, Deafened, Paralyzed, Poisoned, Stunned], count: 1, optional: true })])
+        )
       )
     ),
   ],

@@ -141,6 +141,11 @@ export const HungeringMight = Traits.defineTrait('ranger/hungering-might', {
   ],
 })
 
+const menacingAura = Actions.condition('Menacing Aura', {
+  duration: Spells.untilStartOfYourNextTurn,
+  effects: [CharacterEffects.descriptive("It can't regain Hit Points or take Reactions.")],
+})
+
 export const RotAndViolence = Traits.defineTrait('ranger/rot-and-violence', {
   name: 'Rot and Violence',
   description:
@@ -148,96 +153,30 @@ export const RotAndViolence = Traits.defineTrait('ranger/rot-and-violence', {
   effects: [
     CharacterEffects.modifyAbility(
       WrathOfTheWild,
+      Attributes.modifier(Patches.at('actions[0].effects[0].effects[0].effects[0]', Patches.set(Actions.bonus(ArmorClass, 2))))
+    ),
+    CharacterEffects.modifyAbility(
+      WrathOfTheWild,
       Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              name: 'Transform',
-              description:
-                'You sprout unnatural growths, or your shadow twists around you. The transformation ends early if you have the Incapacitated condition, if you die, or if you end it (no action required).',
-              class: ActionClass.Action,
-              costs: [BonusActions, Ranger.FavoredEnemy.resource],
-              effects: [
-                Actions.on(ActionRole.Self, [
-                  Actions.condition('Wrath of the Wild', {
-                    duration: ActionDurations.minutes(1),
-                    effects: [
-                      Actions.bonus(ArmorClass, 2),
-                      CharacterEffects.descriptive(
-                        "**Strangling Roots:** when you hit a creature with an attack roll using a weapon, you can activate the **Sap** or **Slow** mastery property in addition to a different mastery property you're using with that weapon."
-                      ),
-                    ],
-                    triggers: [
-                      Actions.trigger({
-                        event: TriggerEvent.TurnStart,
-                        effects: [
-                          Actions.select({
-                            area: { type: AreaShape.Sphere, radius: 10 },
-                            targets: [ActionRelation.Enemy],
-                            count: Maths.Infinity,
-                            effects: [
-                              Actions.test({
-                                offense: PlayerCharacteristics.SpellSaveDC,
-                                defense: WisdomSave,
-                                defenderRolls: true,
-                                outcomes: {
-                                  success: [
-                                    Actions.condition(Frightened, { duration: Spells.untilStartOfYourNextTurn }),
-                                    Actions.condition('Menacing Aura', {
-                                      duration: Spells.untilStartOfYourNextTurn,
-                                      effects: [CharacterEffects.descriptive("It can't regain Hit Points or take Reactions.")],
-                                    }),
-                                  ],
-                                },
-                              }),
-                            ],
-                          }),
-                        ],
-                      }),
-                    ],
-                    actions: [
-                      Actions.action({
-                        name: 'Prowling Retribution',
-                        description: 'You make an **Opportunity Attack** against the creature that dealt the damage.',
-                        class: ActionClass.Reaction,
-                        costs: [Reactions],
-                        trigger: {
-                          event: TriggerEvent.TakesDamage,
-                          subject: { targets: [ActionRelation.Origin, ActionRelation.Ally] },
-                          object: { targets: [ActionRelation.Ally, ActionRelation.Enemy], range: 5 },
-                          requirement: 'The creature that dealt the damage is within 5 feet of you, and you can see it.',
-                        },
-                        effects: [Actions.on(ActionRole.Object, [Actions.useAttack({ tags: [Melee] })])],
-                      }),
-                    ],
-                  }),
-                ]),
-                Actions.select({
-                  area: { type: AreaShape.Sphere, radius: 10 },
-                  targets: [ActionRelation.Enemy],
-                  count: Maths.Infinity,
-                  effects: [
-                    Actions.test({
-                      offense: PlayerCharacteristics.SpellSaveDC,
-                      defense: WisdomSave,
-                      defenderRolls: true,
-                      outcomes: {
-                        success: [
-                          Actions.condition(Frightened, { duration: Spells.untilStartOfYourNextTurn }),
-                          Actions.condition('Menacing Aura', {
-                            duration: Spells.untilStartOfYourNextTurn,
-                            effects: [CharacterEffects.descriptive("It can't regain Hit Points or take Reactions.")],
-                          }),
-                        ],
-                      },
-                    }),
-                  ],
-                }),
-              ],
-            }),
-          ]),
-        })
+        Patches.at(
+          'actions[0].effects[0].effects[0].effects',
+          Patches.concatenate([
+            CharacterEffects.descriptive(
+              "**Strangling Roots:** when you hit a creature with an attack roll using a weapon, you can activate the **Sap** or **Slow** mastery property in addition to a different mastery property you're using with that weapon."
+            ),
+          ])
+        )
       )
+    ),
+    CharacterEffects.modifyAbility(
+      WrathOfTheWild,
+      Attributes.modifier(
+        Patches.at('actions[0].effects[0].effects[0].triggers[0].effects[0].effects[0].outcomes.success', Patches.concatenate([menacingAura]))
+      )
+    ),
+    CharacterEffects.modifyAbility(
+      WrathOfTheWild,
+      Attributes.modifier(Patches.at('actions[0].effects[1].effects[0].outcomes.success', Patches.concatenate([menacingAura])))
     ),
   ],
 })
@@ -1007,15 +946,7 @@ export const TokensOfTheDeparted = Traits.defineTrait('rogue/tokens-of-the-depar
       WailsFromTheGrave,
       Attributes.modifier(
         Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              name: 'Wails from the Grave',
-              description: 'The second creature must be one you can see.',
-              class: ActionClass.Free,
-              costs: [WailsFromTheGrave.resource],
-              trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You deal Sneak Attack damage on your turn.' },
-              effects: [Actions.select({ from: ActionRole.Object, range: 30, effects: [Actions.damage(WailsDice, Necrotic)] })],
-            }),
+          actions: Patches.concatenate([
             Actions.action({
               name: "Death's Knell",
               description: 'The second creature must be one you can see.',

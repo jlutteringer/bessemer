@@ -1366,25 +1366,7 @@ export const GreaterAberrantMark = Traits.defineTrait('feat/greater-aberrant-mar
     ),
     CharacterEffects.modifyAbility(
       AberrantFortitude,
-      Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              class: ActionClass.Reaction,
-              costs: [ActionEconomy.Reactions, { cost: 1 }],
-              trigger: {
-                event: TriggerEvent.FailsTest,
-                tests: [SavingThrow],
-                requirement: 'It is a Constitution saving throw.',
-              },
-              effects: [
-                Actions.modify(ModifyTarget.Roll, RandomExpressions.dice(1, 6)),
-                Actions.descriptive('This can turn the failure into a success.'),
-              ],
-            }),
-          ]),
-        })
-      )
+      Attributes.modifier(Patches.at('actions[0].effects[0].amount', Patches.set(RandomExpressions.dice(1, 6))))
     ),
     CharacterEffects.modifyResourcePool(
       AberrantFortitude.resource,

@@ -22,7 +22,7 @@ import { IsWearingHeavyArmor } from '@simulacrum/ruleset-dnd5e/armor'
 import { PlayerCharacteristics } from '@simulacrum/ruleset-dnd5e/characteristic'
 import { Charmed, Frightened, Grappled, Invisible } from '@simulacrum/ruleset-dnd5e/condition'
 import { Beast } from '@simulacrum/ruleset-dnd5e/creature-type'
-import { Bludgeoning, Force, Psychic, Slashing } from '@simulacrum/ruleset-dnd5e/damage-type'
+import { Bludgeoning, Psychic, Slashing } from '@simulacrum/ruleset-dnd5e/damage-type'
 import { PreparedSpellLoadout, WeaponMasteryLoadout } from '@simulacrum/ruleset-dnd5e/loadout'
 import * as Proficiencies from '@simulacrum/ruleset-dnd5e/proficiency'
 import { TemporaryHitPointResourcePool } from '@simulacrum/ruleset-dnd5e/resource-pool'
@@ -37,8 +37,6 @@ import * as SkillProficiencies from '@simulacrum/ruleset-dnd5e/tag/skill-profici
 import { GameTimeUnit, RelativeAmount } from '@simulacrum/ruleset/types'
 import { SpellcastingAbility } from '@simulacrum/ruleset-dnd5e/bonus-type'
 import { ResourcePool } from '@simulacrum/ruleset/resource-pool'
-import { Concentration } from '@simulacrum/ruleset-dnd5e/duration'
-import { AbilityPatchProps } from '@simulacrum/ruleset/ability'
 
 const {
   ArmorClass,
@@ -1069,40 +1067,36 @@ export const StalkersFlurry = Traits.defineTrait('ranger/stalkers-flurry', {
   effects: [
     CharacterEffects.modifyAbility(
       DreadfulStrike,
+      Attributes.modifier(Patches.at('actions[0].effects[0].effects[0].amount', Patches.set(RandomExpressions.dice(2, 8))))
+    ),
+    CharacterEffects.modifyAbility(
+      DreadfulStrike,
       Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              description: 'You can use this only once per turn.',
-              class: ActionClass.Free,
-              costs: [{ cost: 1 }],
-              trigger: { event: TriggerEvent.HitsWithAttack, source: { tags: [WeaponAttack] } },
-              effects: [
-                Actions.on(ActionRole.Object, [Actions.damage(RandomExpressions.dice(2, 8), Psychic)]),
-                Actions.choose(
-                  [
-                    {
-                      label: 'Sudden Strike',
-                      effects: [
-                        Actions.descriptive(
-                          "You make another attack with the same weapon against a different creature that is within 5 feet of the original target and within the weapon's range."
-                        ),
-                      ],
-                    },
-                    {
-                      label: 'Mass Fear',
-                      effects: [
-                        Actions.on(ActionRole.Object, [massFear]),
-                        Actions.select({ from: ActionRole.Object, range: 10, count: Maths.Infinity, effects: [massFear] }),
-                      ],
-                    },
+        Patches.at(
+          'actions[0].effects',
+          Patches.concatenate([
+            Actions.choose(
+              [
+                {
+                  label: 'Sudden Strike',
+                  effects: [
+                    Actions.descriptive(
+                      "You make another attack with the same weapon against a different creature that is within 5 feet of the original target and within the weapon's range."
+                    ),
                   ],
-                  { by: ActionRole.Self, optional: true }
-                ),
+                },
+                {
+                  label: 'Mass Fear',
+                  effects: [
+                    Actions.on(ActionRole.Object, [massFear]),
+                    Actions.select({ from: ActionRole.Object, range: 10, count: Maths.Infinity, effects: [massFear] }),
+                  ],
+                },
               ],
-            }),
-          ]),
-        })
+              { by: ActionRole.Self, optional: true }
+            ),
+          ])
+        )
       )
     ),
   ],

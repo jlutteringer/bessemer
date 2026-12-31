@@ -10,7 +10,7 @@ import {
   Traits,
   CharacterValues,
 } from '@simulacrum/ruleset'
-import { Maths, Patches } from '@bessemer/cornerstone'
+import { Maths, Patches, Tiptap } from '@bessemer/cornerstone'
 import { Expressions, NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
 import { RoundingMode } from '@bessemer/cornerstone/math'
 import { AbilityPatchProps } from '@simulacrum/ruleset/ability'
@@ -539,21 +539,15 @@ export const EldritchMaster = Traits.defineTrait('warlock/eldritch-master', {
   effects: [
     CharacterEffects.modifyAbility(
       MagicalCunning,
+      Attributes.modifier(Patches.at('actions[0].description', Patches.set(Tiptap.fromMarkdown('You regain only expended slots.'))))
+    ),
+    CharacterEffects.modifyAbility(
+      MagicalCunning,
       Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              name: 'Perform the Rite',
-              description: 'You regain only expended slots.',
-              class: ActionClass.Activity,
-              annotation: '1 minute',
-              costs: [{ cost: 1 }],
-              effects: [
-                Actions.on(ActionRole.Self, [Actions.gainResource(PactMagicSlots, Expressions.descriptive('all of your', PactMagicSlotCount))]),
-              ],
-            }),
-          ]),
-        })
+        Patches.at(
+          'actions[0].effects[0].effects[0]',
+          Patches.set(Actions.gainResource(PactMagicSlots, Expressions.descriptive('all of your', PactMagicSlotCount)))
+        )
       )
     ),
   ],

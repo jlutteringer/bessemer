@@ -762,29 +762,14 @@ export const ImprovedWardingFlare = Traits.defineTrait('cleric/improved-warding-
     CharacterEffects.modifyAbility(
       WardingFlare,
       Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              description: 'Light flares before the attack hits or misses.',
-              class: ActionClass.Reaction,
-              trigger: {
-                event: TriggerEvent.Attacks,
-                subject: { targets: [ActionRelation.Ally, ActionRelation.Enemy], range: 30 },
-                requirement: 'You can see the attacker.',
-              },
-              effects: [
-                Actions.descriptive('The attack roll has Disadvantage.'),
-                Actions.on(ActionRole.Object, [
-                  Actions.gainResource(
-                    TemporaryHitPointResourcePool,
-                    NumericExpressions.sum([RandomExpressions.dice(2, 6), WisdomModifier.variable])
-                  ),
-                ]),
-              ],
-              costs: [ActionEconomy.Reactions, WardingFlare.resource],
-            }),
-          ]),
-        })
+        Patches.at(
+          'actions[0].effects',
+          Patches.concatenate([
+            Actions.on(ActionRole.Object, [
+              Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(2, 6), WisdomModifier.variable])),
+            ]),
+          ])
+        )
       )
     ),
   ],

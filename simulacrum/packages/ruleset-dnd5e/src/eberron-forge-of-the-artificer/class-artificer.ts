@@ -884,88 +884,37 @@ export const Alchemist = Traits.defineTrait('artificer/alchemist', {
         CharacterEffects.modifyAbility(
           ExperimentalElixir,
           Attributes.modifier(
-            Patches.patch<AbilityPatchProps>({
-              actions: Patches.set([
-                Actions.action({
-                  name: 'Produce Elixirs',
-                  description:
-                    "Holding Alchemist's Supplies, you produce as many elixirs as you have uses of this feature, and roll **1d6** for the effect of each. An elixir and its vial vanish when it is drunk or poured out, or when you finish your next Long Rest.",
-                  class: ActionClass.Activity,
-                  annotation: 'Long Rest',
-                }),
-                Actions.action({
-                  name: 'Produce an Additional Elixir',
-                  description:
-                    "Holding Alchemist's Supplies, you expend a spell slot to produce another elixir, choosing its effect instead of rolling.",
-                  class: ActionClass.Action,
-                  costs: [ActionEconomy.Actions],
-                }),
-                Actions.action({
-                  name: 'Drink or Administer an Elixir',
-                  description:
-                    'Any creature that has the elixir can do this. The effect is the one the elixir was made with, by its number on the d6; on a 6, you choose it from the others when you produce the elixir.',
-                  class: ActionClass.Action,
-                  costs: [ActionEconomy.BonusActions, { cost: 1 }],
-                  effects: [
-                    Actions.select({
-                      range: 5,
-                      targets: AnyCreature,
-                      effects: [
-                        Actions.choose([
-                          {
-                            label: '1: Healing',
-                            effects: [
-                              Actions.gainResource(
-                                HitPointResourcePool,
-                                NumericExpressions.sum([RandomExpressions.dice(3, 8), IntelligenceModifier.variable])
-                              ),
-                            ],
-                          },
-                          {
-                            label: '2: Swiftness',
-                            effects: [
-                              Actions.condition('Elixir of Swiftness', {
-                                duration: ActionDurations.hours(1),
-                                effects: [Actions.bonus(MovementSpeed, 15)],
-                              }),
-                            ],
-                          },
-                          {
-                            label: '3: Resilience',
-                            effects: [
-                              Actions.condition('Elixir of Resilience', {
-                                duration: ActionDurations.hours(1),
-                                effects: [Actions.bonus(ArmorClass, 1)],
-                              }),
-                            ],
-                          },
-                          {
-                            label: '4: Boldness',
-                            effects: [
-                              Actions.condition('Elixir of Boldness', {
-                                duration: ActionDurations.minutes(10),
-                                effects: [
-                                  CharacterEffects.descriptive('It can roll 1d4 and add the number to every attack roll and saving throw it makes.'),
-                                ],
-                              }),
-                            ],
-                          },
-                          {
-                            label: '5: Flight',
-                            effects: [
-                              Actions.condition('Elixir of Flight', {
-                                duration: ActionDurations.minutes(10),
-                                effects: [CharacterEffects.descriptive('It has a Fly Speed of 20 feet.')],
-                              }),
-                            ],
-                          },
-                        ]),
-                      ],
-                    }),
-                  ],
-                }),
-              ]),
-            })
+            Patches.at(
+              'actions[2].effects[0].effects[0].options[0].effects[0]',
+              Patches.set(
+                Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(3, 8), IntelligenceModifier.variable]))
+              )
+            )
+          )
+        ),
+        CharacterEffects.modifyAbility(
+          ExperimentalElixir,
+          Attributes.modifier(
+            Patches.at('actions[2].effects[0].effects[0].options[1].effects[0].effects[0]', Patches.set(Actions.bonus(MovementSpeed, 15)))
+          )
+        ),
+        CharacterEffects.modifyAbility(
+          ExperimentalElixir,
+          Attributes.modifier(Patches.at('actions[2].effects[0].effects[0].options[2].effects[0].duration', Patches.set([ActionDurations.hours(1)])))
+        ),
+        CharacterEffects.modifyAbility(
+          ExperimentalElixir,
+          Attributes.modifier(
+            Patches.at('actions[2].effects[0].effects[0].options[3].effects[0].duration', Patches.set([ActionDurations.minutes(10)]))
+          )
+        ),
+        CharacterEffects.modifyAbility(
+          ExperimentalElixir,
+          Attributes.modifier(
+            Patches.at(
+              'actions[2].effects[0].effects[0].options[4].effects[0].effects[0]',
+              Patches.set(CharacterEffects.descriptive('It has a Fly Speed of 20 feet.'))
+            )
           )
         ),
       ],
@@ -973,88 +922,35 @@ export const Alchemist = Traits.defineTrait('artificer/alchemist', {
         CharacterEffects.modifyAbility(
           ExperimentalElixir,
           Attributes.modifier(
-            Patches.patch<AbilityPatchProps>({
-              actions: Patches.set([
-                Actions.action({
-                  name: 'Produce Elixirs',
-                  description:
-                    "Holding Alchemist's Supplies, you produce as many elixirs as you have uses of this feature, and roll **1d6** for the effect of each. An elixir and its vial vanish when it is drunk or poured out, or when you finish your next Long Rest.",
-                  class: ActionClass.Activity,
-                  annotation: 'Long Rest',
-                }),
-                Actions.action({
-                  name: 'Produce an Additional Elixir',
-                  description:
-                    "Holding Alchemist's Supplies, you expend a spell slot to produce another elixir, choosing its effect instead of rolling.",
-                  class: ActionClass.Action,
-                  costs: [ActionEconomy.Actions],
-                }),
-                Actions.action({
-                  name: 'Drink or Administer an Elixir',
-                  description:
-                    'Any creature that has the elixir can do this. The effect is the one the elixir was made with, by its number on the d6; on a 6, you choose it from the others when you produce the elixir.',
-                  class: ActionClass.Action,
-                  costs: [ActionEconomy.BonusActions, { cost: 1 }],
-                  effects: [
-                    Actions.select({
-                      range: 5,
-                      targets: AnyCreature,
-                      effects: [
-                        Actions.choose([
-                          {
-                            label: '1: Healing',
-                            effects: [
-                              Actions.gainResource(
-                                HitPointResourcePool,
-                                NumericExpressions.sum([RandomExpressions.dice(4, 8), IntelligenceModifier.variable])
-                              ),
-                            ],
-                          },
-                          {
-                            label: '2: Swiftness',
-                            effects: [
-                              Actions.condition('Elixir of Swiftness', {
-                                duration: ActionDurations.hours(1),
-                                effects: [Actions.bonus(MovementSpeed, 20)],
-                              }),
-                            ],
-                          },
-                          {
-                            label: '3: Resilience',
-                            effects: [
-                              Actions.condition('Elixir of Resilience', {
-                                duration: ActionDurations.hours(8),
-                                effects: [Actions.bonus(ArmorClass, 1)],
-                              }),
-                            ],
-                          },
-                          {
-                            label: '4: Boldness',
-                            effects: [
-                              Actions.condition('Elixir of Boldness', {
-                                duration: ActionDurations.hours(1),
-                                effects: [
-                                  CharacterEffects.descriptive('It can roll 1d4 and add the number to every attack roll and saving throw it makes.'),
-                                ],
-                              }),
-                            ],
-                          },
-                          {
-                            label: '5: Flight',
-                            effects: [
-                              Actions.condition('Elixir of Flight', {
-                                duration: ActionDurations.minutes(10),
-                                effects: [CharacterEffects.descriptive('It has a Fly Speed of 30 feet.')],
-                              }),
-                            ],
-                          },
-                        ]),
-                      ],
-                    }),
-                  ],
-                }),
-              ]),
-            })
+            Patches.at(
+              'actions[2].effects[0].effects[0].options[0].effects[0]',
+              Patches.set(
+                Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(4, 8), IntelligenceModifier.variable]))
+              )
+            )
+          )
+        ),
+        CharacterEffects.modifyAbility(
+          ExperimentalElixir,
+          Attributes.modifier(
+            Patches.at('actions[2].effects[0].effects[0].options[1].effects[0].effects[0]', Patches.set(Actions.bonus(MovementSpeed, 20)))
+          )
+        ),
+        CharacterEffects.modifyAbility(
+          ExperimentalElixir,
+          Attributes.modifier(Patches.at('actions[2].effects[0].effects[0].options[2].effects[0].duration', Patches.set([ActionDurations.hours(8)])))
+        ),
+        CharacterEffects.modifyAbility(
+          ExperimentalElixir,
+          Attributes.modifier(Patches.at('actions[2].effects[0].effects[0].options[3].effects[0].duration', Patches.set([ActionDurations.hours(1)])))
+        ),
+        CharacterEffects.modifyAbility(
+          ExperimentalElixir,
+          Attributes.modifier(
+            Patches.at(
+              'actions[2].effects[0].effects[0].options[4].effects[0].effects[0]',
+              Patches.set(CharacterEffects.descriptive('It has a Fly Speed of 30 feet.'))
+            )
           )
         ),
       ],
@@ -1283,117 +1179,9 @@ export const ImprovedArmorer = Traits.defineTrait('artificer/improved-armorer', 
     CharacterEffects.gainCharacterOption(SelectArmorPlan),
     CharacterEffects.gainLoadoutSlot(ReplicatedItemLoadout, { filter: { tags: [ReplicatedArmor] } }),
     CharacterEffects.modifyCharacteristic(ArcaneArmorAttack, Attributes.modifier(Patches.sum(1))),
-    CharacterEffects.modifyAbility(
-      Dreadnaught,
-      Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.attack({
-              name: 'Attack with Force Demolisher',
-              description: 'A Simple Melee weapon with the Reach property.',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.Actions],
-              tags: [WeaponAttack, Melee],
-              range: 10,
-              offense: ArcaneArmorAttack,
-              defense: ArmorClass,
-              dice: NumericExpressions.sum([RandomExpressions.dice(1, 10), 1]),
-              damageType: Force,
-              potency: IntelligenceModifier,
-              outcomes: {
-                success: [
-                  Actions.descriptive('If the target is a creature at least one size smaller than you, you can move it.'),
-                  Actions.choose([{ effects: [Actions.move(MovementType.Push, 10)] }, { effects: [Actions.move(MovementType.Pull, 10)] }], {
-                    optional: true,
-                  }),
-                ],
-              },
-            }),
-            Actions.action({
-              name: 'Giant Stature',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.BonusActions, { cost: 1 }],
-              effects: [
-                Actions.on(ActionRole.Self, [
-                  Actions.condition('Giant Stature', {
-                    duration: ActionDurations.minutes(1),
-                    effects: [
-                      CharacterEffects.descriptive('Your reach increases by 5 feet.'),
-                      CharacterEffects.descriptive(
-                        "If you are smaller than Large, you become Large, along with anything you are wearing. If there isn't enough room, your size doesn't change."
-                      ),
-                    ],
-                  }),
-                ]),
-              ],
-            }),
-          ]),
-        })
-      )
-    ),
-    CharacterEffects.modifyAbility(
-      Guardian,
-      Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.attack({
-              name: 'Attack with Thunder Pulse',
-              description: 'A Simple Melee weapon.',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.Actions],
-              tags: [WeaponAttack, Melee],
-              range: 5,
-              offense: ArcaneArmorAttack,
-              defense: ArmorClass,
-              dice: NumericExpressions.sum([RandomExpressions.dice(1, 8), 1]),
-              damageType: Thunder,
-              potency: IntelligenceModifier,
-              outcomes: {
-                success: [
-                  Actions.condition('Thunder Pulse', {
-                    duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart }),
-                    effects: [CharacterEffects.descriptive('It has Disadvantage on attack rolls against targets other than you.')],
-                  }),
-                ],
-              },
-            }),
-            Actions.action({
-              name: 'Defensive Field',
-              description: 'You lose these Temporary Hit Points if you doff the armor.',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.BonusActions],
-              requirement: 'You are Bloodied.',
-              effects: [Actions.on(ActionRole.Self, [Actions.gainResource(TemporaryHitPointResourcePool, ArtificerLevel.variable)])],
-            }),
-          ]),
-        })
-      )
-    ),
-    CharacterEffects.modifyAbility(
-      Infiltrator,
-      Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.attack({
-              name: 'Attack with Lightning Launcher',
-              description: 'A Simple Ranged weapon. Attacks beyond 90 feet, up to 300 feet, have Disadvantage.',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.Actions],
-              tags: [WeaponAttack, Ranged],
-              range: 90,
-              offense: ArcaneArmorAttack,
-              defense: ArmorClass,
-              dice: NumericExpressions.sum([RandomExpressions.dice(1, 6), 1]),
-              damageType: Lightning,
-              potency: IntelligenceModifier,
-              outcomes: {
-                success: [Actions.descriptive('Once on each of your turns, you can deal an extra 1d6 Lightning damage to a creature you hit.')],
-              },
-            }),
-          ]),
-        })
-      )
-    ),
+    CharacterEffects.modifyAbility(Dreadnaught, Attributes.modifier(Patches.at('actions[0].dice', Patches.sum(1)))),
+    CharacterEffects.modifyAbility(Guardian, Attributes.modifier(Patches.at('actions[0].dice', Patches.sum(1)))),
+    CharacterEffects.modifyAbility(Infiltrator, Attributes.modifier(Patches.at('actions[0].dice', Patches.sum(1)))),
   ],
 })
 
@@ -1403,123 +1191,46 @@ export const PerfectedArmor = Traits.defineTrait('artificer/perfected-armor', {
   effects: [
     CharacterEffects.modifyAbility(
       Dreadnaught,
+      Attributes.modifier(Patches.at('actions[0].dice', Patches.set(NumericExpressions.sum([RandomExpressions.dice(2, 6), 1]))))
+    ),
+    CharacterEffects.modifyAbility(
+      Dreadnaught,
       Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.attack({
-              name: 'Attack with Force Demolisher',
-              description: 'A Simple Melee weapon with the Reach property.',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.Actions],
-              tags: [WeaponAttack, Melee],
-              range: 10,
-              offense: ArcaneArmorAttack,
-              defense: ArmorClass,
-              dice: NumericExpressions.sum([RandomExpressions.dice(2, 6), 1]),
-              damageType: Force,
-              potency: IntelligenceModifier,
-              outcomes: {
-                success: [
-                  Actions.descriptive('If the target is a creature at least one size smaller than you, you can move it.'),
-                  Actions.choose([{ effects: [Actions.move(MovementType.Push, 10)] }, { effects: [Actions.move(MovementType.Pull, 10)] }], {
-                    optional: true,
-                  }),
-                ],
-              },
-            }),
-            Actions.action({
-              name: 'Giant Stature',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.BonusActions, { cost: 1 }],
-              effects: [
-                Actions.on(ActionRole.Self, [
-                  Actions.condition('Giant Stature', {
-                    duration: ActionDurations.minutes(1),
-                    effects: [
-                      CharacterEffects.descriptive('Your reach increases by 10 feet.'),
-                      CharacterEffects.descriptive(
-                        "If you are smaller, you become Large or Huge (your choice), along with anything you are wearing. If there isn't enough room, your size doesn't change."
-                      ),
-                      CharacterEffects.descriptive('You have Advantage on Strength checks and Strength saving throws.'),
-                    ],
-                  }),
-                ]),
-              ],
-            }),
-          ]),
-        })
+        Patches.at(
+          'actions[1].effects[0].effects[0].effects',
+          Patches.set([
+            CharacterEffects.descriptive('Your reach increases by 10 feet.'),
+            CharacterEffects.descriptive(
+              "If you are smaller, you become Large or Huge (your choice), along with anything you are wearing. If there isn't enough room, your size doesn't change."
+            ),
+            CharacterEffects.descriptive('You have Advantage on Strength checks and Strength saving throws.'),
+          ])
+        )
       )
     ),
     CharacterEffects.modifyAbility(
       Guardian,
-      Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.attack({
-              name: 'Attack with Thunder Pulse',
-              description: 'A Simple Melee weapon.',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.Actions],
-              tags: [WeaponAttack, Melee],
-              range: 5,
-              offense: ArcaneArmorAttack,
-              defense: ArmorClass,
-              dice: NumericExpressions.sum([RandomExpressions.dice(1, 10), 1]),
-              damageType: Thunder,
-              potency: IntelligenceModifier,
-              outcomes: {
-                success: [
-                  Actions.condition('Thunder Pulse', {
-                    duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart }),
-                    effects: [CharacterEffects.descriptive('It has Disadvantage on attack rolls against targets other than you.')],
-                  }),
-                ],
-              },
-            }),
-            Actions.action({
-              name: 'Defensive Field',
-              description: 'You lose these Temporary Hit Points if you doff the armor.',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.BonusActions],
-              requirement: 'You are Bloodied.',
-              effects: [Actions.on(ActionRole.Self, [Actions.gainResource(TemporaryHitPointResourcePool, ArtificerLevel.variable)])],
-            }),
-          ]),
-        })
-      )
+      Attributes.modifier(Patches.at('actions[0].dice', Patches.set(NumericExpressions.sum([RandomExpressions.dice(1, 10), 1]))))
+    ),
+    CharacterEffects.modifyAbility(
+      Infiltrator,
+      Attributes.modifier(Patches.at('actions[0].dice', Patches.set(NumericExpressions.sum([RandomExpressions.dice(2, 6), 1]))))
     ),
     CharacterEffects.modifyAbility(
       Infiltrator,
       Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.attack({
-              name: 'Attack with Lightning Launcher',
-              description: 'A Simple Ranged weapon. Attacks beyond 90 feet, up to 300 feet, have Disadvantage.',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.Actions],
-              tags: [WeaponAttack, Ranged],
-              range: 90,
-              offense: ArcaneArmorAttack,
-              defense: ArmorClass,
-              dice: NumericExpressions.sum([RandomExpressions.dice(2, 6), 1]),
-              damageType: Lightning,
-              potency: IntelligenceModifier,
-              outcomes: {
-                success: [
-                  Actions.descriptive('Once on each of your turns, you can deal an extra 1d6 Lightning damage to a creature you hit.'),
-                  Actions.condition('Glimmering', {
-                    duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart }),
-                    effects: [
-                      CharacterEffects.descriptive('It sheds Dim Light in a 5-foot radius.'),
-                      CharacterEffects.descriptive('It has Disadvantage on attack rolls against you.'),
-                    ],
-                  }),
-                ],
-              },
+        Patches.at(
+          'actions[0].outcomes.success',
+          Patches.concatenate([
+            Actions.condition('Glimmering', {
+              duration: ActionDurations.rounds(1, { boundary: TurnBoundary.TurnStart }),
+              effects: [
+                CharacterEffects.descriptive('It sheds Dim Light in a 5-foot radius.'),
+                CharacterEffects.descriptive('It has Disadvantage on attack rolls against you.'),
+              ],
             }),
-          ]),
-        })
+          ])
+        )
       )
     ),
   ],
@@ -1774,149 +1485,85 @@ export const ExplosiveCannon = Traits.defineTrait('artificer/explosive-cannon', 
     CharacterEffects.modifyAbility(
       EldritchCannon,
       Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
+        Patches.at(
+          'actions[0].effects[0].creature.actions[0].effects[1].options[0].effects[0].effects[0].outcomes.success[0].amount',
+          Patches.set(RandomExpressions.dice(3, 8))
+        )
+      )
+    ),
+    CharacterEffects.modifyAbility(
+      EldritchCannon,
+      Attributes.modifier(
+        Patches.at(
+          'actions[0].effects[0].creature.actions[0].effects[1].options[1].effects[0].effects[0].outcomes.success[0].amount',
+          Patches.set(RandomExpressions.dice(3, 8))
+        )
+      )
+    ),
+    CharacterEffects.modifyAbility(
+      EldritchCannon,
+      Attributes.modifier(
+        Patches.at(
+          'actions[0].effects[0].creature.actions[0].effects[1].options[2].effects[0].effects[0]',
+          Patches.set(
+            Actions.gainResource(
+              TemporaryHitPointResourcePool,
+              NumericExpressions.sum([RandomExpressions.dice(2, 8), NumericExpressions.max([1, IntelligenceModifier.variable])])
+            )
+          )
+        )
+      )
+    ),
+    CharacterEffects.modifyAbility(
+      EldritchCannon,
+      Attributes.modifier(
+        Patches.at(
+          'actions[0].effects[0].creature.actions[0].effects[1].options[2].effects[1].effects[0]',
+          Patches.set(
+            Actions.gainResource(
+              TemporaryHitPointResourcePool,
+              NumericExpressions.sum([RandomExpressions.dice(2, 8), NumericExpressions.max([1, IntelligenceModifier.variable])])
+            )
+          )
+        )
+      )
+    ),
+    CharacterEffects.modifyAbility(
+      EldritchCannon,
+      Attributes.modifier(
+        Patches.at(
+          'actions[0].effects[0].creature.actions',
+          Patches.concatenate([
             Actions.action({
-              name: 'Create Eldritch Cannon',
-              description:
-                "Using Smith's Tools or Woodcarver's Tools, you create a Small or Tiny cannon in an unoccupied space on a horizontal surface. You decide what it looks like, whether you carry it, and otherwise whether it has legs or wheels. You can't create one while you already have one.",
-              class: ActionClass.Action,
-              costs: [ActionEconomy.Actions, { cost: 1 }],
+              name: 'Detonate',
+              class: ActionClass.Reaction,
+              costs: [ActionEconomy.Reactions],
+              trigger: {
+                event: TriggerEvent.TakesDamage,
+                subject: ActionRole.Bearer,
+                requirement: 'You are within 60 feet of the cannon.',
+              },
               effects: [
-                Actions.conjure({
-                  range: 5,
-                  duration: ActionDurations.hours(1),
-                  creature: Creatures.buildCreatureRecord({
-                    name: 'the cannon',
-                    characteristics: { [ArmorClass.id]: 18, [HitPoints.id]: NumericExpressions.multiply([5, ArtificerLevel.variable]) },
-                    effects: [
-                      CharacterEffects.descriptive(
-                        'It is an object with Immunity to Poison and Psychic damage. Casting **Mending** on it restores 2d6 Hit Points to it.'
-                      ),
-                      CharacterEffects.descriptive('It disappears if it is reduced to 0 Hit Points, and you can dismiss it as a Magic action.'),
-                    ],
-                    actions: [
-                      Actions.action({
-                        name: 'Activate Cannon',
-                        description: 'The cannon can move before or after the option you choose.',
-                        class: ActionClass.Action,
-                        costs: [ActionEconomy.BonusActions],
-                        requirement: 'You are within 60 feet of the cannon.',
-                        effects: [
-                          Actions.on(ActionRole.Bearer, [Actions.move(MovementType.Move, 15)]),
-                          Actions.choose([
-                            {
-                              label: 'Flamethrower',
-                              effects: [
-                                Actions.select({
-                                  from: ActionRole.Bearer,
-                                  area: { type: AreaShape.Cone, length: 15 },
-                                  effects: [
-                                    Actions.test({
-                                      offense: PlayerCharacteristics.SpellSaveDC,
-                                      defense: DexteritySave,
-                                      defenderRolls: true,
-                                      outcomes: {
-                                        success: [Actions.damage(RandomExpressions.dice(3, 8), Fire)],
-                                        failure: [Actions.damage(Actions.half(TestDamage))],
-                                      },
-                                    }),
-                                  ],
-                                }),
-                                Actions.descriptive("Flammable objects in the Cone that aren't being worn or carried start burning."),
-                              ],
-                            },
-                            {
-                              label: 'Force Ballista',
-                              effects: [
-                                Actions.select({
-                                  from: ActionRole.Bearer,
-                                  range: 120,
-                                  types: [TargetType.Creature, TargetType.Object],
-                                  effects: [
-                                    Actions.test({
-                                      offense: PlayerCharacteristics.SpellAttack,
-                                      defense: PlayerCharacteristics.ArmorClass,
-                                      outcomes: {
-                                        success: [
-                                          Actions.damage(RandomExpressions.dice(3, 8), Force),
-                                          Actions.descriptive('A creature is pushed up to 5 feet away from the cannon.'),
-                                        ],
-                                      },
-                                    }),
-                                  ],
-                                }),
-                              ],
-                            },
-                            {
-                              label: 'Protector',
-                              effects: [
-                                Actions.on(ActionRole.Bearer, [
-                                  Actions.gainResource(
-                                    TemporaryHitPointResourcePool,
-                                    NumericExpressions.sum([RandomExpressions.dice(2, 8), NumericExpressions.max([1, IntelligenceModifier.variable])])
-                                  ),
-                                ]),
-                                Actions.select({
-                                  from: ActionRole.Bearer,
-                                  range: 10,
-                                  count: Maths.Infinity,
-                                  effects: [
-                                    Actions.gainResource(
-                                      TemporaryHitPointResourcePool,
-                                      NumericExpressions.sum([
-                                        RandomExpressions.dice(2, 8),
-                                        NumericExpressions.max([1, IntelligenceModifier.variable]),
-                                      ])
-                                    ),
-                                  ],
-                                }),
-                              ],
-                            },
-                          ]),
-                        ],
-                      }),
-                      Actions.action({
-                        name: 'Detonate',
-                        class: ActionClass.Reaction,
-                        costs: [ActionEconomy.Reactions],
-                        trigger: {
-                          event: TriggerEvent.TakesDamage,
-                          subject: ActionRole.Bearer,
-                          requirement: 'You are within 60 feet of the cannon.',
-                        },
-                        effects: [
-                          Actions.select({
-                            from: ActionRole.Bearer,
-                            area: { type: AreaShape.Sphere, radius: 20 },
-                            effects: [
-                              Actions.test({
-                                offense: PlayerCharacteristics.SpellSaveDC,
-                                defense: DexteritySave,
-                                defenderRolls: true,
-                                outcomes: {
-                                  success: [Actions.damage(RandomExpressions.dice(3, 10), Force)],
-                                  failure: [Actions.damage(Actions.half(TestDamage))],
-                                },
-                              }),
-                            ],
-                          }),
-                          Actions.on(ActionRole.Bearer, [Actions.destroy()]),
-                        ],
-                      }),
-                    ],
-                  }),
+                Actions.select({
+                  from: ActionRole.Bearer,
+                  area: { type: AreaShape.Sphere, radius: 20 },
+                  effects: [
+                    Actions.test({
+                      offense: PlayerCharacteristics.SpellSaveDC,
+                      defense: DexteritySave,
+                      defenderRolls: true,
+                      outcomes: {
+                        success: [Actions.damage(RandomExpressions.dice(3, 10), Force)],
+                        failure: [Actions.damage(Actions.half(TestDamage))],
+                      },
+                    }),
+                  ],
                 }),
+                Actions.on(ActionRole.Bearer, [Actions.destroy()]),
               ],
             }),
-            Actions.action({
-              name: 'Create Eldritch Cannon with a Spell Slot',
-              description: 'You expend a spell slot to create a cannon in the same way without using this feature up.',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.Actions],
-            }),
-          ]),
-        })
+          ])
+        )
       )
     ),
   ],
@@ -2152,152 +1799,19 @@ export const ImprovedDefender = Traits.defineTrait('artificer/improved-defender'
   effects: [
     CharacterEffects.modifyAbility(
       ArcaneJolt,
-      Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              description: 'You can use this no more than once per turn.',
-              class: ActionClass.Free,
-              costs: [{ cost: 1 }],
-              trigger: {
-                event: TriggerEvent.HitsWithAttack,
-                requirement: 'You used a magic weapon. A hit by your Steel Defender triggers this too.',
-              },
-              effects: [
-                Actions.choose([
-                  {
-                    label: 'Destructive Energy',
-                    effects: [Actions.on(ActionRole.Object, [Actions.damage(RandomExpressions.dice(4, 6), Force)])],
-                  },
-                  {
-                    label: 'Restorative Energy',
-                    effects: [
-                      Actions.select({
-                        from: ActionRole.Object,
-                        range: 30,
-                        targets: AnyCreature,
-                        types: [TargetType.Creature, TargetType.Object],
-                        effects: [
-                          Actions.descriptive('You must be able to see it.'),
-                          Actions.gainResource(HitPointResourcePool, RandomExpressions.dice(4, 6)),
-                        ],
-                      }),
-                    ],
-                  },
-                ]),
-              ],
-            }),
-          ]),
-        })
-      )
+      Attributes.modifier(Patches.at('actions[0].effects[0].options[0].effects[0].effects[0].amount', Patches.set(RandomExpressions.dice(4, 6))))
+    ),
+    CharacterEffects.modifyAbility(
+      ArcaneJolt,
+      Attributes.modifier(Patches.at('actions[0].effects[0].options[1].effects[0].effects[1].amount', Patches.set(RandomExpressions.dice(4, 6))))
     ),
     CharacterEffects.modifyAbility(
       SteelDefender,
       Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              name: 'Create Steel Defender',
-              description: "You need Smith's Tools in hand. A defender you already have from this feature vanishes.",
-              class: ActionClass.Activity,
-              annotation: 'Long Rest',
-              effects: [
-                Actions.conjure({
-                  duration: ActionDurations.unlimited(),
-                  creature: Creatures.buildCreatureRecord({
-                    name: 'the defender',
-                    tags: [Construct],
-                    characteristics: {
-                      [ArmorClass.id]: NumericExpressions.sum([12, yourIntelligenceModifier]),
-                      [HitPoints.id]: NumericExpressions.sum([5, NumericExpressions.multiply([5, ArtificerLevel.variable])]),
-                      [MovementSpeed.id]: 40,
-                      [Strength.id]: 14,
-                      [Dexterity.id]: 12,
-                      [Constitution.id]: 14,
-                      [Intelligence.id]: 4,
-                      [Wisdom.id]: 10,
-                      [Charisma.id]: 6,
-                    },
-                    effects: [
-                      CharacterEffects.descriptive(
-                        'Medium Construct, Neutral. It has a number of d8 Hit Dice equal to your Artificer level. Immunity to Poison damage and the Charmed, Exhaustion, and Poisoned conditions. Darkvision 60 feet, Passive Perception 10. It understands the languages you know. Its Proficiency Bonus equals yours.'
-                      ),
-                      CharacterEffects.descriptive('Steel Bond: it adds your Proficiency Bonus to its ability checks and saving throws.'),
-                    ],
-                    actions: [
-                      Actions.action({
-                        name: 'Force-Empowered Rend',
-                        class: ActionClass.Action,
-                        costs: [ActionEconomy.Actions],
-                        tags: [Melee],
-                        effects: [
-                          Actions.select({
-                            from: ActionRole.Bearer,
-                            range: 5,
-                            effects: [
-                              Actions.test({
-                                offense: PlayerCharacteristics.SpellAttack,
-                                defense: PlayerCharacteristics.ArmorClass,
-                                outcomes: {
-                                  success: [
-                                    Actions.damage(NumericExpressions.sum([RandomExpressions.dice(1, 8), 2, IntelligenceModifier.variable]), Force),
-                                  ],
-                                },
-                              }),
-                            ],
-                          }),
-                        ],
-                      }),
-                      Actions.action({
-                        name: 'Repair (3/Day)',
-                        description: 'Instead of itself, the defender can repair a Construct or an object it can see within 5 feet.',
-                        class: ActionClass.Action,
-                        costs: [ActionEconomy.Actions],
-                        effects: [
-                          Actions.on(ActionRole.Bearer, [
-                            Actions.gainResource(
-                              HitPointResourcePool,
-                              NumericExpressions.sum([RandomExpressions.dice(2, 8), IntelligenceModifier.variable])
-                            ),
-                          ]),
-                        ],
-                      }),
-                      Actions.action({
-                        name: 'Deflect Attack',
-                        class: ActionClass.Reaction,
-                        costs: [ActionEconomy.Reactions],
-                        trigger: {
-                          event: TriggerEvent.Attacks,
-                          subject: { targets: [ActionRelation.Ally, ActionRelation.Enemy], range: 5 },
-                          requirement: 'The defender can see the attacker, and the target is a creature other than the defender.',
-                        },
-                        effects: [
-                          Actions.on(ActionRole.Subject, [
-                            Actions.descriptive('It makes the attack roll with Disadvantage.'),
-                            Actions.damage(NumericExpressions.sum([RandomExpressions.dice(1, 4), IntelligenceModifier.variable]), Force),
-                          ]),
-                        ],
-                      }),
-                    ],
-                  }),
-                }),
-              ],
-            }),
-            Actions.action({
-              name: 'Command Steel Defender',
-              description: 'You command the defender to take an action.',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.BonusActions],
-            }),
-            Actions.action({
-              name: 'Restore Steel Defender',
-              description:
-                'You expend a spell slot and touch the defender, which must have died within the last hour. It returns to life after 1 minute with all its Hit Points.',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.Actions],
-            }),
-          ]),
-        })
+        Patches.at(
+          'actions[0].effects[0].creature.actions[2].effects[0].effects',
+          Patches.concatenate([Actions.damage(NumericExpressions.sum([RandomExpressions.dice(1, 4), IntelligenceModifier.variable]), Force)])
+        )
       )
     ),
   ],

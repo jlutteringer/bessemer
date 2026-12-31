@@ -501,31 +501,21 @@ export const Level15 = Traits.defineTrait('barbarian/level-15', {
     CharacterEffects.modifyCharacteristic(PlayerCharacteristics.HitPoints, Attributes.modifier(Patches.sum(7))),
     CharacterEffects.modifyAbility(
       Rage,
+      Attributes.modifier(Patches.at('actions[0].effects[0].effects[0].duration', Patches.set([ActionDurations.minutes(10)])))
+    ),
+    CharacterEffects.modifyAbility(
+      Rage,
       Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              name: 'Enter Rage',
-              costs: [ActionEconomy.BonusActions, Rage.resource],
-              class: ActionClass.Action,
-              requirement: "You aren't wearing Heavy armor.",
-              effects: [
-                Actions.on(ActionRole.Self, [
-                  Actions.condition('Rage', {
-                    duration: ActionDurations.minutes(10),
-                    effects: [
-                      CharacterEffects.descriptive('You have Resistance to Bludgeoning, Piercing, and Slashing damage.'),
-                      CharacterEffects.descriptive('You gain your Rage Damage bonus.'),
-                      CharacterEffects.descriptive('You have Advantage on Strength checks and Strength saving throws.'),
-                      CharacterEffects.descriptive("You can't maintain Concentration or cast spells."),
-                      CharacterEffects.descriptive('It ends early if you don Heavy armor or have the Unconscious condition.'),
-                    ],
-                  }),
-                ]),
-              ],
-            }),
-          ]),
-        })
+        Patches.at(
+          'actions[0].effects[0].effects[0].effects',
+          Patches.set([
+            CharacterEffects.descriptive('You have Resistance to Bludgeoning, Piercing, and Slashing damage.'),
+            CharacterEffects.descriptive('You gain your Rage Damage bonus.'),
+            CharacterEffects.descriptive('You have Advantage on Strength checks and Strength saving throws.'),
+            CharacterEffects.descriptive("You can't maintain Concentration or cast spells."),
+            CharacterEffects.descriptive('It ends early if you don Heavy armor or have the Unconscious condition.'),
+          ])
+        )
       )
     ),
   ],
@@ -578,23 +568,14 @@ export const GreaterBrutalStrike = Traits.defineTrait('barbarian/greater-brutal-
     CharacterEffects.modifyAbility(
       BrutalStrike,
       Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              description:
-                "If you use **Reckless Attack**, you can forgo any Advantage on one Strength-based attack roll of your choice on your turn, which mustn't have Disadvantage. The extra damage on a hit has the same type as the weapon or Unarmed Strike.",
-              class: ActionClass.Free,
-              trigger: { event: TriggerEvent.HitsWithAttack, requirement: 'You gave up all Advantage on this roll.' },
-              effects: [
-                Actions.on(ActionRole.Object, [
-                  Actions.damage(RandomExpressions.dice(2, 10)),
-                  Actions.descriptive('You can use up to two different effects from those below.'),
-                  Actions.choose([...brutalStrikeOptions, ...improvedBrutalStrikeOptions]),
-                ]),
-              ],
-            }),
-          ]),
-        })
+        Patches.at(
+          'actions[0].effects[0].effects',
+          Patches.set([
+            Actions.damage(RandomExpressions.dice(2, 10)),
+            Actions.descriptive('You can use up to two different effects from those below.'),
+            Actions.choose([...brutalStrikeOptions, ...improvedBrutalStrikeOptions]),
+          ])
+        )
       )
     ),
   ],

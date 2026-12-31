@@ -503,28 +503,7 @@ export const ImprovedElementalFury = Traits.defineTrait('druid/improved-elementa
     CharacterEffects.gainAbility(ImprovedPotentSpellcasting),
     CharacterEffects.modifyAbility(
       PrimalStrikeAttack,
-      Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              description: 'You can use this once on each of your turns.',
-              class: ActionClass.Free,
-              trigger: {
-                event: TriggerEvent.HitsWithAttack,
-                requirement: "You attacked with a weapon or with a Beast form's attack in Wild Shape.",
-              },
-              effects: [
-                Actions.on(ActionRole.Object, [
-                  Actions.damage(
-                    RandomExpressions.dice(2, 8),
-                    Expressions.descriptive<DamageType>('Cold, Fire, Lightning, or Thunder (you choose when you hit)', Cold)
-                  ),
-                ]),
-              ],
-            }),
-          ]),
-        })
-      )
+      Attributes.modifier(Patches.at('actions[0].effects[0].effects[0].amount', Patches.set(RandomExpressions.dice(2, 8))))
     ),
   ],
 })
@@ -785,81 +764,21 @@ export const CircleOfTheLand = Traits.defineTrait('druid/circle-of-the-land', {
       10: [
         CharacterEffects.modifyAbility(
           LandsAid,
-          Attributes.modifier(
-            Patches.patch<AbilityPatchProps>({
-              actions: Patches.set([
-                Actions.action({
-                  description:
-                    'Flowers and thorns appear for a moment. You choose which creatures in the Sphere they harm, and heal one creature in it.',
-                  class: ActionClass.Action,
-                  costs: [ActionEconomy.Actions, WildShape.resource],
-                  effects: [
-                    Actions.select({
-                      range: 60,
-                      area: { type: AreaShape.Sphere, radius: 10 },
-                      targets: [ActionRelation.Enemy],
-                      effects: [
-                        Actions.test({
-                          offense: PlayerCharacteristics.SpellSaveDC,
-                          defense: ConstitutionSave,
-                          defenderRolls: true,
-                          outcomes: {
-                            success: [Actions.damage(RandomExpressions.dice(3, 6), Necrotic)],
-                            failure: [Actions.damage(Actions.half(TestDamage))],
-                          },
-                        }),
-                      ],
-                    }),
-                    Actions.select({
-                      range: 60,
-                      targets: Spells.AnyCreature,
-                      effects: [Actions.gainResource(HitPointResourcePool, RandomExpressions.dice(3, 6))],
-                    }),
-                  ],
-                }),
-              ]),
-            })
-          )
+          Attributes.modifier(Patches.at('actions[0].effects[0].effects[0].outcomes.success[0].amount', Patches.set(RandomExpressions.dice(3, 6))))
+        ),
+        CharacterEffects.modifyAbility(
+          LandsAid,
+          Attributes.modifier(Patches.at('actions[0].effects[1].effects[0].amount', Patches.set(RandomExpressions.dice(3, 6))))
         ),
       ],
       14: [
         CharacterEffects.modifyAbility(
           LandsAid,
-          Attributes.modifier(
-            Patches.patch<AbilityPatchProps>({
-              actions: Patches.set([
-                Actions.action({
-                  description:
-                    'Flowers and thorns appear for a moment. You choose which creatures in the Sphere they harm, and heal one creature in it.',
-                  class: ActionClass.Action,
-                  costs: [ActionEconomy.Actions, WildShape.resource],
-                  effects: [
-                    Actions.select({
-                      range: 60,
-                      area: { type: AreaShape.Sphere, radius: 10 },
-                      targets: [ActionRelation.Enemy],
-                      effects: [
-                        Actions.test({
-                          offense: PlayerCharacteristics.SpellSaveDC,
-                          defense: ConstitutionSave,
-                          defenderRolls: true,
-                          outcomes: {
-                            success: [Actions.damage(RandomExpressions.dice(4, 6), Necrotic)],
-                            failure: [Actions.damage(Actions.half(TestDamage))],
-                          },
-                        }),
-                      ],
-                    }),
-                    Actions.select({
-                      range: 60,
-                      targets: Spells.AnyCreature,
-                      effects: [Actions.gainResource(HitPointResourcePool, RandomExpressions.dice(4, 6))],
-                    }),
-                  ],
-                }),
-              ]),
-            })
-          )
+          Attributes.modifier(Patches.at('actions[0].effects[0].effects[0].outcomes.success[0].amount', Patches.set(RandomExpressions.dice(4, 6))))
+        ),
+        CharacterEffects.modifyAbility(
+          LandsAid,
+          Attributes.modifier(Patches.at('actions[0].effects[1].effects[0].amount', Patches.set(RandomExpressions.dice(4, 6))))
         ),
       ],
     }),
@@ -948,50 +867,34 @@ export const CircleForms = Traits.defineTrait('druid/circle-forms', {
     CharacterEffects.modifyAbility(
       WildShape,
       Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              name: 'Shape-Shift',
-              description:
-                'You take a Beast form you know. The form ends early if you use Wild Shape again, have the [Incapacitated](condition-tag:incapacitated) condition, or die.',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.BonusActions, { cost: 1 }],
-              effects: [
-                Actions.on(ActionRole.Self, [
-                  Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.multiply([DruidLevel.variable, 3])),
-                  Actions.condition('Wild Shape', {
-                    duration: ActionDurations.hours(
-                      NumericExpressions.round(NumericExpressions.multiply([DruidLevel.variable, 1 / 2]), 0, RoundingMode.Floor)
-                    ),
-                    effects: [
-                      CharacterEffects.descriptive(
-                        "**Statistics:** the Beast's stat block replaces your game statistics, but you keep your creature type, Hit Points, Hit Point Dice, Intelligence, Wisdom, and Charisma scores, class features, languages, and feats, as well as your personality, memories, and ability to speak."
-                      ),
-                      CharacterEffects.descriptive(
-                        "**Proficiencies:** you keep your skill and saving throw proficiencies, using your Proficiency Bonus for them, and gain the Beast's. If its modifier for a skill or saving throw is higher than yours, use the one in the stat block."
-                      ),
-                      CharacterEffects.descriptive(
-                        "**Spells:** you can't cast spells other than your **Circle of the Moon Spells**. Shape-shifting doesn't break your Concentration or interfere with spells you already cast."
-                      ),
-                      CharacterEffects.descriptive(
-                        "**Objects:** the form's limbs determine how you handle objects. You choose whether your equipment falls in your space, merges into the form, or is worn by it. Worn equipment works as normal if the DM finds it practical for the form. Equipment doesn't change size or shape, so what the form can't wear must fall or merge, and merged equipment has no effect."
-                      ),
-                      CharacterEffects.descriptive("**Armor Class:** your AC equals 13 + your Wisdom modifier if that is higher than the Beast's."),
-                    ],
-                    actions: [
-                      Actions.action({
-                        name: 'Leave the Form',
-                        class: ActionClass.Action,
-                        costs: [ActionEconomy.BonusActions],
-                        effects: [Actions.expire()],
-                      }),
-                    ],
-                  }),
-                ]),
-              ],
-            }),
-          ]),
-        })
+        Patches.at(
+          'actions[0].effects[0].effects[0]',
+          Patches.set(Actions.gainResource(TemporaryHitPointResourcePool, NumericExpressions.multiply([DruidLevel.variable, 3])))
+        )
+      )
+    ),
+    CharacterEffects.modifyAbility(
+      WildShape,
+      Attributes.modifier(
+        Patches.at(
+          'actions[0].effects[0].effects[1].effects[2]',
+          Patches.set(
+            CharacterEffects.descriptive(
+              "**Spells:** you can't cast spells other than your **Circle of the Moon Spells**. Shape-shifting doesn't break your Concentration or interfere with spells you already cast."
+            )
+          )
+        )
+      )
+    ),
+    CharacterEffects.modifyAbility(
+      WildShape,
+      Attributes.modifier(
+        Patches.at(
+          'actions[0].effects[0].effects[1].effects',
+          Patches.concatenate([
+            CharacterEffects.descriptive("**Armor Class:** your AC equals 13 + your Wisdom modifier if that is higher than the Beast's."),
+          ])
+        )
       )
     ),
     CharacterEffects.modifyAbility(
@@ -1208,71 +1111,13 @@ export const Stormborn = Traits.defineTrait('druid/stormborn', {
     CharacterEffects.modifyAbility(
       WrathOfTheSea,
       Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              name: 'Manifest the Emanation',
-              description:
-                'You must be able to see a creature to choose it as the target. You can target one when you manifest the Emanation, and one with each later Bonus Action.\n\nIt ends early if you dismiss it (no action required), manifest it again, or have the [Incapacitated](condition-tag:incapacitated) condition.',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.BonusActions, WildShape.resource],
-              effects: [
-                Actions.on(ActionRole.Self, [
-                  Actions.condition('Wrath of the Sea', {
-                    duration: ActionDurations.minutes(10),
-                    effects: [
-                      CharacterEffects.descriptive('Ocean spray surrounds you in a 10-foot Emanation.'),
-                      CharacterEffects.descriptive('You have a **Fly Speed** equal to your Speed.'),
-                      CharacterEffects.descriptive('You have **Resistance** to Cold, Lightning, and Thunder damage.'),
-                    ],
-                    actions: [
-                      Actions.action({
-                        name: 'Lash with the Sea',
-                        class: ActionClass.Action,
-                        costs: [ActionEconomy.BonusActions],
-                        effects: [
-                          Actions.select({
-                            from: ActionRole.Bearer,
-                            range: 10,
-                            effects: [
-                              Actions.test({
-                                offense: PlayerCharacteristics.SpellSaveDC,
-                                defense: ConstitutionSave,
-                                defenderRolls: true,
-                                outcomes: {
-                                  success: [
-                                    Actions.damage(WrathDice, Cold),
-                                    Actions.descriptive('If it is Large or smaller, it is also pushed up to 15 feet away.'),
-                                  ],
-                                },
-                              }),
-                            ],
-                          }),
-                        ],
-                      }),
-                    ],
-                  }),
-                ]),
-                Actions.select({
-                  range: 10,
-                  effects: [
-                    Actions.test({
-                      offense: PlayerCharacteristics.SpellSaveDC,
-                      defense: ConstitutionSave,
-                      defenderRolls: true,
-                      outcomes: {
-                        success: [
-                          Actions.damage(WrathDice, Cold),
-                          Actions.descriptive('If it is Large or smaller, it is also pushed up to 15 feet away.'),
-                        ],
-                      },
-                    }),
-                  ],
-                }),
-              ],
-            }),
-          ]),
-        })
+        Patches.at(
+          'actions[0].effects[0].effects[0].effects',
+          Patches.concatenate([
+            CharacterEffects.descriptive('You have a **Fly Speed** equal to your Speed.'),
+            CharacterEffects.descriptive('You have **Resistance** to Cold, Lightning, and Thunder damage.'),
+          ])
+        )
       )
     ),
   ],
@@ -1286,69 +1131,17 @@ export const AquaticAffinity = Traits.defineTrait('druid/aquatic-affinity', {
     CharacterEffects.modifyAbility(
       WrathOfTheSea,
       Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              name: 'Manifest the Emanation',
-              description:
-                'You must be able to see a creature to choose it as the target. You can target one when you manifest the Emanation, and one with each later Bonus Action.\n\nIt ends early if you dismiss it (no action required), manifest it again, or have the [Incapacitated](condition-tag:incapacitated) condition.',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.BonusActions, WildShape.resource],
-              effects: [
-                Actions.on(ActionRole.Self, [
-                  Actions.condition('Wrath of the Sea', {
-                    duration: ActionDurations.minutes(10),
-                    effects: [CharacterEffects.descriptive('Ocean spray surrounds you in a 10-foot Emanation.')],
-                    actions: [
-                      Actions.action({
-                        name: 'Lash with the Sea',
-                        class: ActionClass.Action,
-                        costs: [ActionEconomy.BonusActions],
-                        effects: [
-                          Actions.select({
-                            from: ActionRole.Bearer,
-                            range: 10,
-                            effects: [
-                              Actions.test({
-                                offense: PlayerCharacteristics.SpellSaveDC,
-                                defense: ConstitutionSave,
-                                defenderRolls: true,
-                                outcomes: {
-                                  success: [
-                                    Actions.damage(WrathDice, Cold),
-                                    Actions.descriptive('If it is Large or smaller, it is also pushed up to 15 feet away.'),
-                                  ],
-                                },
-                              }),
-                            ],
-                          }),
-                        ],
-                      }),
-                    ],
-                  }),
-                ]),
-                Actions.select({
-                  range: 10,
-                  effects: [
-                    Actions.test({
-                      offense: PlayerCharacteristics.SpellSaveDC,
-                      defense: ConstitutionSave,
-                      defenderRolls: true,
-                      outcomes: {
-                        success: [
-                          Actions.damage(WrathDice, Cold),
-                          Actions.descriptive('If it is Large or smaller, it is also pushed up to 15 feet away.'),
-                        ],
-                      },
-                    }),
-                  ],
-                }),
-              ],
-            }),
-          ]),
-        })
+        Patches.at(
+          'actions[0].effects[0].effects[0].effects[0]',
+          Patches.set(CharacterEffects.descriptive('Ocean spray surrounds you in a 10-foot Emanation.'))
+        )
       )
     ),
+    CharacterEffects.modifyAbility(
+      WrathOfTheSea,
+      Attributes.modifier(Patches.at('actions[0].effects[0].effects[0].actions[0].effects[0].range', Patches.set(10)))
+    ),
+    CharacterEffects.modifyAbility(WrathOfTheSea, Attributes.modifier(Patches.at('actions[0].effects[1].range', Patches.set(10)))),
   ],
 })
 
@@ -1540,74 +1333,45 @@ export const TwinklingConstellations = Traits.defineTrait('druid/twinkling-const
     CharacterEffects.modifyAbility(
       StarryForm,
       Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              name: 'Assume Starry Form',
-              description:
-                'You take on this form rather than shape-shifting, and keep your game statistics. It ends early if you dismiss it (no action required), have the [Incapacitated](condition-tag:incapacitated) condition, or use this feature again.',
-              class: ActionClass.Action,
-              costs: [ActionEconomy.BonusActions, WildShape.resource],
-              effects: [
-                Actions.on(ActionRole.Self, [
-                  Actions.condition('Starry Form', {
-                    duration: ActionDurations.minutes(10),
-                    effects: [
-                      CharacterEffects.descriptive('You shed Bright Light in a 10-foot radius and Dim Light for an additional 10 feet.'),
-                      CharacterEffects.descriptive(
-                        'You have the benefits of one constellation: Archer, Chalice, or Dragon. You choose it when you assume the form, and can change it at the start of each of your turns.'
-                      ),
-                      CharacterEffects.descriptive(
-                        '**Dragon:** when you make an Intelligence or Wisdom check, or a Constitution saving throw to maintain Concentration, you can treat a roll of 9 or lower on the d20 as a 10. You also have a Fly Speed of 20 feet and can hover.'
-                      ),
-                    ],
-                    actions: [
-                      Actions.action({
-                        name: 'Archer: Luminous Arrow',
-                        class: ActionClass.Action,
-                        costs: [ActionEconomy.BonusActions],
-                        effects: [
-                          Actions.descriptive(
-                            'This is a ranged spell attack. You can also make it when you assume the form, as part of the same Bonus Action.'
-                          ),
-                          Actions.select({
-                            range: 60,
-                            effects: [
-                              Actions.test({
-                                offense: PlayerCharacteristics.SpellAttack,
-                                defense: PlayerCharacteristics.ArmorClass,
-                                outcomes: {
-                                  success: [Actions.damage(NumericExpressions.sum([RandomExpressions.dice(2, 8), WisdomModifier.variable]), Radiant)],
-                                },
-                              }),
-                            ],
-                          }),
-                        ],
-                      }),
-                      Actions.action({
-                        name: 'Chalice: Healing',
-                        class: ActionClass.Free,
-                        requirement: 'You cast a spell using a spell slot that restores Hit Points to a creature.',
-                        effects: [
-                          Actions.select({
-                            range: 30,
-                            targets: Spells.AnyCreature,
-                            effects: [
-                              Actions.gainResource(
-                                HitPointResourcePool,
-                                NumericExpressions.sum([RandomExpressions.dice(2, 8), WisdomModifier.variable])
-                              ),
-                            ],
-                          }),
-                        ],
-                      }),
-                    ],
-                  }),
-                ]),
-              ],
-            }),
-          ]),
-        })
+        Patches.at(
+          'actions[0].effects[0].effects[0].effects[1]',
+          Patches.set(
+            CharacterEffects.descriptive(
+              'You have the benefits of one constellation: Archer, Chalice, or Dragon. You choose it when you assume the form, and can change it at the start of each of your turns.'
+            )
+          )
+        )
+      )
+    ),
+    CharacterEffects.modifyAbility(
+      StarryForm,
+      Attributes.modifier(
+        Patches.at(
+          'actions[0].effects[0].effects[0].effects[2]',
+          Patches.set(
+            CharacterEffects.descriptive(
+              '**Dragon:** when you make an Intelligence or Wisdom check, or a Constitution saving throw to maintain Concentration, you can treat a roll of 9 or lower on the d20 as a 10. You also have a Fly Speed of 20 feet and can hover.'
+            )
+          )
+        )
+      )
+    ),
+    CharacterEffects.modifyAbility(
+      StarryForm,
+      Attributes.modifier(
+        Patches.at(
+          'actions[0].effects[0].effects[0].actions[0].effects[1].effects[0].outcomes.success[0]',
+          Patches.set(Actions.damage(NumericExpressions.sum([RandomExpressions.dice(2, 8), WisdomModifier.variable]), Radiant))
+        )
+      )
+    ),
+    CharacterEffects.modifyAbility(
+      StarryForm,
+      Attributes.modifier(
+        Patches.at(
+          'actions[0].effects[0].effects[0].actions[1].effects[0].effects[0]',
+          Patches.set(Actions.gainResource(HitPointResourcePool, NumericExpressions.sum([RandomExpressions.dice(2, 8), WisdomModifier.variable])))
+        )
       )
     ),
   ],

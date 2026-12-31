@@ -1,7 +1,6 @@
 import { Abilities, ActionDurations, Actions, Attributes, CharacterEffects, CharacterOptions, Traits } from '@simulacrum/ruleset'
 import { Maths, Patches } from '@bessemer/cornerstone'
 import { Expression, Expressions, NumericExpressions, RandomExpressions } from '@bessemer/cornerstone/expression'
-import { AbilityPatchProps } from '@simulacrum/ruleset/ability'
 import { ActionRole, MovementType, TriggerEvent } from '@simulacrum/ruleset/action'
 import { ActionClass } from '@simulacrum/ruleset/action-class'
 import { DamageType } from '@simulacrum/ruleset/damage'
@@ -366,39 +365,20 @@ export const HonedSpellfire = Traits.defineTrait('sorcerer/honed-spellfire', {
     CharacterEffects.modifyAbility(
       SpellfireBurst,
       Attributes.modifier(
-        Patches.patch<AbilityPatchProps>({
-          actions: Patches.set([
-            Actions.action({
-              description: 'You can use this once per turn. A creature other than you must be one you can see.',
-              class: ActionClass.Free,
-              requirement: 'On your turn, you spend at least 1 Sorcery Point as part of a Magic action or a Bonus Action.',
-              effects: [
-                Actions.choose([
-                  {
-                    label: 'Bolstering Flames',
-                    effects: [
-                      Actions.select({
-                        range: 30,
-                        targets: Spells.AnyCreature,
-                        effects: [
-                          Actions.gainResource(
-                            TemporaryHitPointResourcePool,
-                            NumericExpressions.sum([RandomExpressions.dice(1, 4), CharismaModifier.variable, SorcererLevel.variable])
-                          ),
-                        ],
-                      }),
-                    ],
-                  },
-                  {
-                    label: 'Radiant Fire',
-                    effects: [Actions.select({ range: 30, effects: [Actions.damage(RandomExpressions.dice(1, 8), FireOrRadiant)] })],
-                  },
-                ]),
-              ],
-            }),
-          ]),
-        })
+        Patches.at(
+          'actions[0].effects[0].options[0].effects[0].effects[0]',
+          Patches.set(
+            Actions.gainResource(
+              TemporaryHitPointResourcePool,
+              NumericExpressions.sum([RandomExpressions.dice(1, 4), CharismaModifier.variable, SorcererLevel.variable])
+            )
+          )
+        )
       )
+    ),
+    CharacterEffects.modifyAbility(
+      SpellfireBurst,
+      Attributes.modifier(Patches.at('actions[0].effects[0].options[1].effects[0].effects[0].amount', Patches.set(RandomExpressions.dice(1, 8))))
     ),
   ],
 })
