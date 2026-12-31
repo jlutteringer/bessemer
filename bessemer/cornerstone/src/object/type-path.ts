@@ -1,7 +1,8 @@
 import { WeakBrand } from '@bessemer/cornerstone/brand'
 import * as Assertions from '@bessemer/cornerstone/assertion'
-import Zod from 'zod'
+import Zod, { ZodType } from 'zod'
 import {
+  ExistingTypePath,
   IndexSelector,
   InferTypePath,
   NameSelector,
@@ -17,22 +18,28 @@ import * as Maths from '@bessemer/cornerstone/math'
 import * as Arrays from '@bessemer/cornerstone/collection/array'
 import * as Results from '@bessemer/cornerstone/result'
 import { Result } from '@bessemer/cornerstone/result'
+import * as ResourceKeys from '@bessemer/cornerstone/resource-key'
+import * as ErrorEvents from '@bessemer/cornerstone/error/error-event'
+import { ErrorEvent } from '@bessemer/cornerstone/error/error-event'
+import * as ZodUtil from '@bessemer/cornerstone/zod-util'
 
-// JOHN this probably should be brought into the structured transform regime
+export const Namespace = ResourceKeys.createNamespace('type-path')
 export type TypePath<T extends TypePathType = TypePathType> = TypePathConcreteType & WeakBrand<'TypePath', T>
 
-export const of = <T extends TypePathConcreteType>(value: T): TypePath<InferTypePath<T>> => {
+export const of = <const T extends TypePathConcreteType>(value: T): TypePath<InferTypePath<T>> => {
   return value as TypePath<InferTypePath<T>>
 }
 
 const TypePathRegex =
   /^(?:[a-zA-Z_$][a-zA-Z0-9_$]*|\*|\d+|\[\s*(?:\*|\d+(?:\s*,\s*\d+)*)\s*])(?:\.(?:[a-zA-Z_$][a-zA-Z0-9_$]*|\*|\d+)|\[\s*(?:\*|\d+(?:\s*,\s*\d+)*)\s*])*$|^$/
 
-export const from = <T extends string>(path: T): TypePath<ParseTypePath<T>> => {
-  Assertions.assert(TypePathRegex.test(path), () => `Unable to parse TypePath from string: ${path}`)
+export const parseString = <T extends string>(path: T): Result<TypePath<ParseTypePath<T>>, ErrorEvent> => {
+  if (!TypePathRegex.test(path)) {
+    return Results.failure(ErrorEvents.invalidValue(path, { namespace: Namespace, message: `Unable to parse TypePath from string: ${path}` }))
+  }
 
   if (path === '') {
-    return [] as TypePath<ParseTypePath<T>>
+    return Results.success([] as TypePath<ParseTypePath<T>>)
   }
 
   const segments: Array<string | Array<string | number>> = []
@@ -94,24 +101,36 @@ export const from = <T extends string>(path: T): TypePath<ParseTypePath<T>> => {
     segments.push(current)
   }
 
-  return segments as TypePath<ParseTypePath<T>>
+  return Results.success(segments as TypePath<ParseTypePath<T>>)
 }
 
-export const Schema = Zod.union([Zod.array(Zod.string()), Zod.string()]).transform((it) => {
-  if (Array.isArray(it)) {
-    return of(it)
-  } else {
-    return from(it)
-  }
-})
+export const from = <T extends string>(path: T): TypePath<ParseTypePath<T>> => {
+  return ErrorEvents.unpackResult(parseString(path))
+}
 
-export const getValue = <T extends TypePathType, N>(path: TypePath<T>, object: N): TypePathGet<T, N> => {
+export const parse = (value: string | TypePathConcreteType): Result<TypePath, ErrorEvent> => {
+  return Array.isArray(value) ? Results.success(of(value)) : parseString(value)
+}
+
+/** A path as it's written or stored, before it's parsed */
+export const InputSchema: ZodType<string | TypePathConcreteType, string | TypePathConcreteType> = Zod.union([
+  Zod.string(),
+  Zod.array(Zod.union([Zod.string(), Zod.array(Zod.int().nonnegative()).min(1)])),
+])
+
+export const Schema = ZodUtil.structuredTransform(InputSchema, parse)
+
+export const getValue = <T extends TypePathType, N>(path: TypePath<T> & ExistingTypePath<T, N>, object: N): TypePathGet<T, N> => {
+  return getAnyValue(path, object) as TypePathGet<T, N>
+}
+
+export const getAnyValue = (path: TypePath, object: unknown): unknown => {
   let current: unknown = object
   let collectorMode = false
 
   for (const selector of path) {
     if (Objects.isNil(current)) {
-      return undefined as TypePathGet<T, N>
+      return undefined
     }
 
     if (collectorMode) {
@@ -119,16 +138,14 @@ export const getValue = <T extends TypePathType, N>(path: TypePath<T>, object: N
         throw new Error('Illegal State - in collectorMode but current value is not an Array')
       }
 
-      const result = current.flatMap((it) => {
-        const [value, isCollecting] = evaluateSelector(selector, it)
-        if (isCollecting) {
-          return value
-        } else {
-          return [value]
+      current = current.flatMap((it) => {
+        if (Objects.isNil(it)) {
+          return isCollectingSelector(selector) ? [] : [undefined]
         }
-      })
 
-      current = result
+        const [value, isCollecting] = evaluateSelector(selector, it)
+        return isCollecting ? value : [value]
+      })
     } else {
       const [result, isCollecting] = evaluateSelector(selector, current)
       current = result
@@ -136,7 +153,11 @@ export const getValue = <T extends TypePathType, N>(path: TypePath<T>, object: N
     }
   }
 
-  return current as TypePathGet<T, N>
+  return current
+}
+
+const isCollectingSelector = (selector: TypePathSelector): boolean => {
+  return isWildcardSelector(selector) || (Array.isArray(selector) && selector.length > 1)
 }
 
 const evaluateSelector = (selector: TypePathSelector, current: unknown): [unknown, boolean] => {
@@ -171,7 +192,7 @@ const evaluateWildcardSelector = (current: unknown): [unknown, boolean] => {
   }
 
   if (Objects.isObject(current)) {
-    throw new Error('Wildcard operations on Objects is not yet supported')
+    return [Object.values(current), true]
   }
 
   throw new Error(`Unable to apply wildcard operator to value: ${current}`)

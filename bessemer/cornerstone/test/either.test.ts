@@ -83,14 +83,14 @@ describe('Eithers.isRight', () => {
   })
 
   test('should return false for plain objects', () => {
-    expect(Eithers.isRight({ value: 5 })).toBe(false)
-    expect(Eithers.isRight({})).toBe(false)
+    expect(Eithers.isRight({ value: 5 } as Either<{ value: number }, unknown>)).toBe(false)
+    expect(Eithers.isRight({} as Either<{}, unknown>)).toBe(false)
   })
 
   test('should return false for primitive values', () => {
-    expect(Eithers.isRight(5)).toBe(false)
-    expect(Eithers.isRight('string')).toBe(false)
-    expect(Eithers.isRight(true)).toBe(false)
+    expect(Eithers.isRight(5 as Either<number, unknown>)).toBe(false)
+    expect(Eithers.isRight('string' as Either<string, unknown>)).toBe(false)
+    expect(Eithers.isRight(true as Either<boolean, unknown>)).toBe(false)
   })
 })
 

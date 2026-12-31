@@ -1,5 +1,6 @@
 import {
   ArrayExpressions,
+  Expression,
   ExpressionBuilders,
   Expressions,
   NumericExpressions,
@@ -159,7 +160,7 @@ test('bound clamps once its inputs are known', () => {
 test('later definitions override earlier ones', () => {
   const fixedDice = ExpressionBuilders.expression({
     expressionKey: RandomExpressions.DiceExpression.expressionKey,
-    builder: RandomExpressions.DiceExpression.builder,
+    builder: (count: Expression<number>, sides: number) => ({ count, sides }),
     evaluate: ({ count, sides }) => count * sides,
   })
 

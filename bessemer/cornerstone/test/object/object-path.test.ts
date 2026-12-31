@@ -186,7 +186,7 @@ describe('ObjectPaths.applyValue', () => {
   test('should set undefined value', () => {
     const obj = { name: 'John', age: 30 }
 
-    const result = ObjectPaths.applyValue(ObjectPaths.from('age'), obj, undefined)
+    const result = ObjectPaths.applyAnyValue(ObjectPaths.from('age'), obj, undefined)
 
     expect(result).toEqual({ name: 'John', age: undefined })
   })
@@ -229,5 +229,44 @@ describe('ObjectPaths.applyValue', () => {
     const result = ObjectPaths.applyValue(ObjectPaths.from('items[1]'), obj, 2)
 
     expect(result).toEqual({ items: [1, 2, 3] })
+  })
+
+  test('should append but not leave holes', () => {
+    const obj = { items: [1, 2] }
+
+    expect(ObjectPaths.applyValue(ObjectPaths.from('items[2]'), obj, 3)).toEqual({ items: [1, 2, 3] })
+    expect(() => ObjectPaths.applyValue(ObjectPaths.from('items[5]'), obj, 3)).toThrow()
+  })
+
+  test('should only accept what the path can hold', () => {
+    const obj: { items: Array<{ n: number; note?: string }>; either: { x: number } | { y: string }; none: string | null } = {
+      items: [{ n: 1, note: 'a' }],
+      either: { x: 1 },
+      none: 'a',
+    }
+
+    expect(ObjectPaths.applyValue(ObjectPaths.from('items[0].note'), obj, undefined).items[0]).toEqual({ n: 1, note: undefined })
+    expect(ObjectPaths.applyValue(ObjectPaths.from('none'), obj, null).none).toBeNull()
+    expect(ObjectPaths.applyValue(ObjectPaths.from('either.x'), obj, 2).either).toEqual({ x: 2 })
+    // @ts-expect-error
+    ObjectPaths.applyValue(ObjectPaths.from('items[0].n'), obj, undefined)
+    // @ts-expect-error
+    ObjectPaths.applyValue(ObjectPaths.from('items[0].n'), obj, 'one')
+    // @ts-expect-error
+    ObjectPaths.applyValue(ObjectPaths.from('items[0].typo'), obj, undefined)
+  })
+})
+
+describe('ObjectPaths.Schema', () => {
+  test('should read back a parsed path', () => {
+    const path = ObjectPaths.from('store.books[1].title')
+    expect(ObjectPaths.Schema.parse(JSON.parse(JSON.stringify(path)))).toEqual(path)
+  })
+
+  test('should fail on wildcards and multiple indices', () => {
+    expect(ObjectPaths.Schema.safeParse('store.*').success).toBe(false)
+    expect(ObjectPaths.Schema.safeParse(['store', '*']).success).toBe(false)
+    expect(ObjectPaths.Schema.safeParse(['store', [1, 2]]).success).toBe(false)
+    expect(() => ObjectPaths.of(['*'])).toThrow()
   })
 })

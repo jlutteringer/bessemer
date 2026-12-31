@@ -169,7 +169,7 @@ describe('Results.tryResult', () => {
     const result = Results.tryResult(async () => Results.success(42))
     expect(result).toBeInstanceOf(Promise)
     const awaited = await result
-    Results.assertSuccess(result)
+    Results.assertSuccess(awaited)
     expect(awaited).toBe(42)
   })
 

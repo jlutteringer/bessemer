@@ -1,6 +1,5 @@
-/** @type {import('ts-jest').JestConfigWithTsJest} */
+/** @type {import('jest').Config} */
 export default {
-  preset: 'ts-jest',
   testEnvironment: 'node',
   passWithNoTests: true,
   moduleNameMapper: {

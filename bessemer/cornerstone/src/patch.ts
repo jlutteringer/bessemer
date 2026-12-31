@@ -5,7 +5,7 @@ import { UnknownRecord } from 'type-fest'
 import * as Objects from '@bessemer/cornerstone/object'
 import * as ObjectPaths from '@bessemer/cornerstone/object/object-path'
 import { ObjectPath } from '@bessemer/cornerstone/object/object-path'
-import { ParseObjectPath, TypePathGet } from '@bessemer/cornerstone/object/type-path-type'
+import { ParseObjectPath, TypePathSet } from '@bessemer/cornerstone/object/type-path-type'
 import * as Assertions from '@bessemer/cornerstone/assertion'
 
 export enum PatchType {
@@ -87,7 +87,7 @@ export const patch = <T extends object, N extends Patchable<T> = Patchable<T>>(p
 /** Patches what is at a path inside the value, e.g. `actions[0].effects[0].amount`. A path that leads nowhere is an error. */
 export const at = <T, Path extends string>(
   path: Path,
-  patch: NoInfer<Patch<Exclude<TypePathGet<ParseObjectPath<Path>, T>, undefined>>>
+  patch: NoInfer<Patch<Exclude<TypePathSet<ParseObjectPath<Path>, T>, undefined>>>
 ): Patch<T> => {
   return {
     type: PatchType.At,

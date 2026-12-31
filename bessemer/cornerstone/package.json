@@ -17,7 +17,7 @@
   },
   "scripts": {
     "build": "rm -rf dist && tsc --project tsconfig.build.json",
-    "test": "jest",
+    "test": "tsc --project tsconfig.test.json && jest",
     "prettier-fix": "prettier --write .",
     "clean": "rm -rf dist && rm -rf .turbo",
     "docgen": "docgen"

@@ -55,7 +55,11 @@ test('Objects.cloneDeep', () => {
 
 test('Objects.deepMerge', () => {
   const first = { nested: { a: 1, b: 2 }, list: [{ name: 'one', value: 1 }, { name: 'two' }], kept: 'kept' }
-  const second = { nested: { b: 3, c: 4 }, list: [{ value: 10 }], kept: undefined }
+  const second: { nested: { b: number; c: number }; list: Array<{ value: number }>; kept?: string } = {
+    nested: { b: 3, c: 4 },
+    list: [{ value: 10 }],
+    kept: undefined,
+  }
 
   const merged = Objects.deepMerge(first, second)
   expect(merged).toEqual({

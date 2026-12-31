@@ -354,20 +354,16 @@ describe('TypePaths.from', () => {
 
   test('should parse multiple array indices - whitespace', () => {
     const result = TypePaths.from('store.books[1, 2, 3]')
-    // JOHN we lose typechecking in subsequent arrays - should we even allow whitespace like this in the query language?
     expectTypeOf(result).toEqualTypeOf<
-      TypePath<[NameSelectorType<'store'>, NameSelectorType<'books'>, [IndexSelectorType<1>, IndexSelectorType<number>, IndexSelectorType<number>]]>
+      TypePath<[NameSelectorType<'store'>, NameSelectorType<'books'>, [IndexSelectorType<1>, IndexSelectorType<2>, IndexSelectorType<3>]]>
     >()
     expect(result).toEqual(['store', 'books', [1, 2, 3]])
   })
 
   test('should parse multiple array indices - more whitespace', () => {
     const result = TypePaths.from('store.books[  1, 2  , 3 ]')
-    // JOHN we lose typechecking in subsequent arrays - should we even allow whitespace like this in the query language?
     expectTypeOf(result).toEqualTypeOf<
-      TypePath<
-        [NameSelectorType<'store'>, NameSelectorType<'books'>, [IndexSelectorType<number>, IndexSelectorType<number>, IndexSelectorType<number>]]
-      >
+      TypePath<[NameSelectorType<'store'>, NameSelectorType<'books'>, [IndexSelectorType<1>, IndexSelectorType<2>, IndexSelectorType<3>]]>
     >()
     expect(result).toEqual(['store', 'books', [1, 2, 3]])
   })
@@ -543,9 +539,8 @@ describe('TypePaths.getValue', () => {
   {
     const path = '*'
     test(path, () => {
-      // JOHN Wildcard operations on Objects is not yet supported
-      // const result = TypePaths.getValue(TypePaths.fromString(path), TestObject)
-      // expect(result).toEqual(Object.values(TestObject))
+      const result = TypePaths.getValue(TypePaths.from(path), TestObject)
+      expect(result).toEqual(Object.values(TestObject))
 
       type Type = TypePathParse<typeof path, TestObjectType>
       expectTypeOf<Type>().toEqualTypeOf(Object.values(TestObject))
@@ -586,9 +581,8 @@ describe('TypePaths.getValue', () => {
   {
     const path = 'store.bicycle.*'
     test(path, () => {
-      // JOHN Wildcard operations on Objects is not yet supported
-      // const result = TypePaths.getValue(TypePaths.fromString(path), TestObject)
-      // expect(result).toEqual(Object.values(TestObject.store.bicycle))
+      const result = TypePaths.getValue(TypePaths.from(path), TestObject)
+      expect(result).toEqual(Object.values(TestObject.store.bicycle))
 
       type Type = TypePathParse<typeof path, TestObjectType>
       expectTypeOf<Type>().toEqualTypeOf<Array<string | number>>()
@@ -668,20 +662,19 @@ describe('TypePaths.getValue', () => {
     })
   }
 
-  // JOHN
-  // {
-  //   const path = 'store.books.1'
-  //   test(path, () => {
-  //     const result = TypePaths.getValue(TypePaths.fromString(path), TestObject)
-  //     expect(result).toEqual(TestObject.store.books[1])
-  //
-  //     type Type = TypePathParse<typeof path, TestObjectType>
-  //     expectTypeOf<Type>().toEqualTypeOf(TestObject.store.books[1])
-  //
-  //     type Const = TypePathParse<typeof path, TestObjectConstType>
-  //     expectTypeOf<Const>().toEqualTypeOf(TestObjectConst.store.books[1])
-  //   })
-  // }
+  {
+    const path = 'store.books.1'
+    test(path, () => {
+      const result = TypePaths.getValue(TypePaths.from(path), TestObject)
+      expect(result).toEqual(TestObject.store.books[1])
+
+      type Type = TypePathParse<typeof path, TestObjectType>
+      expectTypeOf<Type>().toEqualTypeOf(TestObject.store.books[1])
+
+      type Const = TypePathParse<typeof path, TestObjectConstType>
+      expectTypeOf<Const>().toEqualTypeOf(TestObjectConst.store.books[1])
+    })
+  }
 
   {
     const path = 'store.books[1].category'
@@ -697,20 +690,19 @@ describe('TypePaths.getValue', () => {
     })
   }
 
-  // JOHN
-  // {
-  //   const path = 'store.books.1.category'
-  //   test(path, () => {
-  //     const result = TypePaths.getValue(TypePaths.fromString(path), TestObject)
-  //     expect(result).toEqual(TestObject.store.books[1]?.category)
-  //
-  //     type Type = TypePathParse<typeof path, TestObjectType>
-  //     expectTypeOf<Type>().toEqualTypeOf(TestObject.store.books[1]?.category)
-  //
-  //     type Const = TypePathParse<typeof path, TestObjectConstType>
-  //     expectTypeOf<Const>().toEqualTypeOf(TestObjectConst.store.books[1].category)
-  //   })
-  // }
+  {
+    const path = 'store.books.1.category'
+    test(path, () => {
+      const result = TypePaths.getValue(TypePaths.from(path), TestObject)
+      expect(result).toEqual(TestObject.store.books[1]?.category)
+
+      type Type = TypePathParse<typeof path, TestObjectType>
+      expectTypeOf<Type>().toEqualTypeOf(TestObject.store.books[1]?.category)
+
+      type Const = TypePathParse<typeof path, TestObjectConstType>
+      expectTypeOf<Const>().toEqualTypeOf(TestObjectConst.store.books[1].category)
+    })
+  }
 
   {
     const path = 'store.books[*].category'
@@ -743,14 +735,14 @@ describe('TypePaths.getValue', () => {
   {
     const path = 'store.books.category'
     test(path, () => {
+      // @ts-expect-error A wildcard is needed to reach into each item
       expect(() => TypePaths.getValue(TypePaths.from(path), TestObject)).toThrow()
 
-      // JOHN we shoudn't resolve a type in the unsupported implicit wildcard case, but we do
-      // type Type = TypePathParse<typeof path, TestObjectType>
-      // expectTypeOf<Type>().toEqualTypeOf(TestObject.store.books.map((it) => it.category))
-      //
-      // type Const = TypePathParse<typeof path, TestObjectConstType>
-      // expectTypeOf<Const>().toEqualTypeOf<[BookCategory.Reference, BookCategory.Fiction, BookCategory.Fiction, BookCategory.Fiction]>()
+      type Type = TypePathParse<typeof path, TestObjectType>
+      expectTypeOf<Type>().toEqualTypeOf<never>()
+
+      type Const = TypePathParse<typeof path, TestObjectConstType>
+      expectTypeOf<Const>().toEqualTypeOf<never>()
     })
   }
 
@@ -764,7 +756,7 @@ describe('TypePaths.getValue', () => {
       expectTypeOf<Type>().toEqualTypeOf(TestObject.store.books.map((it) => it.publisher?.name))
 
       type Const = TypePathParse<typeof path, TestObjectConstType>
-      expectTypeOf<Const>().toEqualTypeOf<[never, 'John Publisher', never, 1234]>()
+      expectTypeOf<Const>().toEqualTypeOf<[undefined, 'John Publisher', undefined, 1234]>()
     })
   }
 
@@ -805,9 +797,8 @@ describe('TypePaths.getValue', () => {
       type Type = TypePathParse<typeof path, TestObjectType>
       expectTypeOf<Type>().toEqualTypeOf(TestObject.store.advertisement?.value)
 
-      // JOHN
-      // type Const = TypePathParse<typeof path, TestObjectConstType>
-      // expectTypeOf<Const>().toEqualTypeOf<never>()
+      type Const = TypePathParse<typeof path, TestObjectConstType>
+      expectTypeOf<Const>().toEqualTypeOf<never>()
     })
   }
 
@@ -947,7 +938,7 @@ describe('TypePaths.getValue', () => {
       expectTypeOf<Type>().toEqualTypeOf(TestData.map((it) => it.store.additionalAdvertisement))
 
       type Const = TypePathParse<typeof path, TestDataConstType>
-      expectTypeOf<Const>().toEqualTypeOf<[never, never]>()
+      expectTypeOf<Const>().toEqualTypeOf<never>()
     })
   }
 
@@ -961,7 +952,7 @@ describe('TypePaths.getValue', () => {
       expectTypeOf<Type>().toEqualTypeOf(TestData.map((it) => it.store.additionalAdvertisement?.value))
 
       type Const = TypePathParse<typeof path, TestDataConstType>
-      expectTypeOf<Const>().toEqualTypeOf<[never, never]>()
+      expectTypeOf<Const>().toEqualTypeOf<never>()
     })
   }
 
@@ -1013,12 +1004,11 @@ describe('TypePaths.getValue', () => {
       const result = TypePaths.getValue(TypePaths.from(path), TestData)
       expect(result).toEqual(TestData.flatMap((it) => it.store.books))
 
-      // JOHN
-      // type Type = TypePathParse<typeof path, TestDataType>
-      // expectTypeOf<Type>().toEqualTypeOf(TestData.flatMap((it) => it.store.books))
-      //
-      // type Const = TypePathParse<typeof path, TestDataConstType>
-      // expectTypeOf<Const>().toEqualTypeOf<[TestDataConstType[0]['store']['books'], TestDataConstType[1]['store']['books']]>()
+      type Type = TypePathParse<typeof path, TestDataType>
+      expectTypeOf<Type>().toEqualTypeOf(TestData.flatMap((it) => it.store.books))
+
+      type Const = TypePathParse<typeof path, TestDataConstType>
+      expectTypeOf<Const>().toEqualTypeOf<[...TestDataConstType[0]['store']['books'], ...TestDataConstType[1]['store']['books']]>()
     })
   }
 
@@ -1028,12 +1018,8 @@ describe('TypePaths.getValue', () => {
       const result = TypePaths.getValue(TypePaths.from(path), TestData)
       expect(result).toEqual(TestData.flatMap((it) => it.store.books.map((it) => it.author)))
 
-      // JOHN
-      // type Type = TypePathParse<typeof path, TestDataType>
-      // expectTypeOf<Type>().toEqualTypeOf(TestData.map((it) => it.store.books.map((it) => it.author)))
-      //
-      // type Const = TypePathParse<typeof path, TestDataConstType>
-      // expectTypeOf<Const>().toEqualTypeOf<[TestDataConstType[0]['store']['books'], TestDataConstType[1]['store']['books']]>()
+      type Type = TypePathParse<typeof path, TestDataType>
+      expectTypeOf<Type>().toEqualTypeOf(TestData.flatMap((it) => it.store.books.map((it) => it.author)))
     })
   }
 
@@ -1057,50 +1043,138 @@ describe('TypePaths.getValue', () => {
       const result = TypePaths.getValue(TypePaths.from(path), TestData)
       expect(result).toEqual(TestData[0]?.store.books[0]?.author)
 
-      // JOHN
-      // type Type = TypePathParse<typeof path, TestDataType>
-      // expectTypeOf<Type>().toEqualTypeOf(TestData[0]?.store.books[0]?.author)
-      //
-      // type Const = TypePathParse<typeof path, TestDataConstType>
-      // expectTypeOf<Const>().toEqualTypeOf<'Nigel Rees'>()
+      type Type = TypePathParse<typeof path, TestDataType>
+      expectTypeOf<Type>().toEqualTypeOf(TestData[0]?.store.books[0]?.author)
+
+      type Const = TypePathParse<typeof path, TestDataConstType>
+      expectTypeOf<Const>().toEqualTypeOf<'Nigel Rees'>()
     })
   }
+})
 
-  // JOHN need to do some double array tests on store => books
+describe('TypePaths.getValue - the type matches the value', () => {
+  type Shape = {
+    list: Array<{ n: number; nested: Array<number>; optional?: { deep: Array<string> } }>
+    matrix: Array<Array<{ title: string }>>
+    fixed: [string, number, boolean]
+    either: { kind: 'a'; x: number } | { kind: 'b'; y: string }
+    counts: Record<string, number>
+    frozen: ReadonlyArray<number>
+    maybe: { n: number } | null
+    anything: any
+  }
+  const shape: Shape = {
+    list: [
+      { n: 1, nested: [1, 2], optional: { deep: ['a'] } },
+      { n: 2, nested: [3] },
+    ],
+    matrix: [[{ title: 'a' }, { title: 'b' }], [{ title: 'c' }]],
+    fixed: ['x', 1, true],
+    either: { kind: 'b', y: 'why' },
+    counts: { one: 1, two: 2 },
+    frozen: [1, 2],
+    maybe: null,
+    anything: { a: 1 },
+  } as Shape
 
-  // JOHN
-  // type MatrixType = Array<
-  //   Array<{
-  //     category: string
-  //     author: string
-  //     title: string
-  //     price: number
-  //     isbn?: {
-  //       name: string
-  //       number: string
-  //     }
-  //   }>
-  // >
+  test('collected items are flat', () => {
+    const nested = TypePaths.getValue(TypePaths.from('list[*].nested[*]'), shape)
+    expectTypeOf(nested).toEqualTypeOf<Array<number>>()
+    expect(nested).toEqual([1, 2, 3])
 
-  // {
-  //   const path = '[*][*].title'
-  //   test(path, () => {
-  //     type Expected = Array<Array<string | undefined>>
-  //     type Test = TypePathParse<typeof path, MatrixType>
-  //
-  //     expectTypeOf<Expected>().toEqualTypeOf<Test>()
-  //   })
-  // }
+    const titles = TypePaths.getValue(TypePaths.from('matrix[*][*].title'), shape)
+    expectTypeOf(titles).toEqualTypeOf<Array<string>>()
+    expect(titles).toEqual(['a', 'b', 'c'])
 
-  // {
-  //   const path = '[*][*].title'
-  //   test(path, () => {
-  //     type Expected = Array<Array<string | undefined>>
-  //     type Test = TypePathParse<typeof path, MatrixType>
-  //
-  //     expectTypeOf<Expected>().toEqualTypeOf<Test>()
-  //   })
-  // }
+    const firsts = TypePaths.getValue(TypePaths.from('list[*].nested[0]'), shape)
+    expectTypeOf(firsts).toEqualTypeOf<Array<number | undefined>>()
+    expect(firsts).toEqual([1, 3])
+  })
+
+  test('something missing gives undefined, or no items at all', () => {
+    const deep = TypePaths.getValue(TypePaths.from('list[*].optional.deep'), shape)
+    expectTypeOf(deep).toEqualTypeOf<Array<Array<string> | undefined>>()
+    expect(deep).toEqual([['a'], undefined])
+
+    const deepItems = TypePaths.getValue(TypePaths.from('list[*].optional.deep[*]'), shape)
+    expectTypeOf(deepItems).toEqualTypeOf<Array<string>>()
+    expect(deepItems).toEqual(['a'])
+
+    const maybe = TypePaths.getValue(TypePaths.from('maybe.n'), shape)
+    expectTypeOf(maybe).toEqualTypeOf<number | undefined>()
+    expect(maybe).toBeUndefined()
+  })
+
+  test('indices', () => {
+    const picked = TypePaths.getValue(TypePaths.from('list[0,1].n'), shape)
+    expectTypeOf(picked).toEqualTypeOf<[number | undefined, number | undefined]>()
+    expect(picked).toEqual([1, 2])
+
+    const fixed = TypePaths.getValue(TypePaths.from('fixed[0,2]'), shape)
+    expectTypeOf(fixed).toEqualTypeOf<[string, boolean]>()
+    expect(fixed).toEqual(['x', true])
+
+    const named = TypePaths.getValue(TypePaths.from('list.0.n'), shape)
+    expectTypeOf(named).toEqualTypeOf<number | undefined>()
+    expect(named).toEqual(1)
+
+    const frozen = TypePaths.getValue(TypePaths.from('frozen[1]'), shape)
+    expectTypeOf(frozen).toEqualTypeOf<number | undefined>()
+    expect(frozen).toEqual(2)
+  })
+
+  test('unions, records and any', () => {
+    const x = TypePaths.getValue(TypePaths.from('either.x'), shape)
+    expectTypeOf(x).toEqualTypeOf<number | undefined>()
+    expect(x).toBeUndefined()
+
+    const kind = TypePaths.getValue(TypePaths.from('either.kind'), shape)
+    expectTypeOf(kind).toEqualTypeOf<'a' | 'b'>()
+    expect(kind).toEqual('b')
+
+    const counts = TypePaths.getValue(TypePaths.from('counts.*'), shape)
+    expectTypeOf(counts).toEqualTypeOf<Array<number>>()
+    expect(counts).toEqual([1, 2])
+
+    const count = TypePaths.getValue(TypePaths.from('counts.three'), shape)
+    expectTypeOf(count).toEqualTypeOf<number | undefined>()
+    expect(count).toBeUndefined()
+
+    const anything = TypePaths.getValue(TypePaths.from('anything.a.b'), shape)
+    expectTypeOf(anything).toBeAny()
+    expect(anything).toBeUndefined()
+  })
+
+  test('paths built from selectors keep their type', () => {
+    const n = TypePaths.getValue(TypePaths.of(['list', [0], 'n']), shape)
+    expectTypeOf(n).toEqualTypeOf<number | undefined>()
+    expect(n).toEqual(1)
+  })
+
+  test('misspelt paths are type errors', () => {
+    // @ts-expect-error
+    TypePaths.getValue(TypePaths.from('typo'), shape)
+    // @ts-expect-error
+    TypePaths.getValue(TypePaths.from('list[0].typo'), shape)
+    // @ts-expect-error
+    TypePaths.getValue(TypePaths.from('list[*].typo'), shape)
+    // @ts-expect-error
+    TypePaths.getValue(TypePaths.from('maybe.typo'), shape)
+    // @ts-expect-error
+    TypePaths.getValue(TypePaths.from('fixed[3]'), shape)
+  })
+})
+
+describe('TypePaths.Schema', () => {
+  test('reads back a parsed path', () => {
+    const path = TypePaths.from('store.books[0,1].*')
+    expect(TypePaths.Schema.parse(JSON.parse(JSON.stringify(path)))).toEqual(path)
+    expect(TypePaths.Schema.parse('store.books[0,1].*')).toEqual(path)
+  })
+
+  test('fails on a malformed path', () => {
+    expect(TypePaths.Schema.safeParse('a..b').success).toBe(false)
+  })
 })
 
 describe('TypePaths.intersect', () => {

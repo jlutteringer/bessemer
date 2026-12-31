@@ -4,15 +4,31 @@ import { Arrayable } from 'type-fest'
 
 export type TypePathParse<TPath extends string, TValue extends any> = TypePathGet<ParseTypePath<TPath>, TValue>
 export type ConstrainTypePath<TPath extends TypePathType, TValue> = [TypePathGet<TPath, TValue>] extends [never] ? never : TPath
-export type TypePathGet<TSelectors extends TypePathType, TValue> = TSelectors['length'] extends 0
-  ? TValue
-  : TSelectors extends [infer TFirst, ...infer TRest]
-  ? TFirst extends AnyTypePathSelectorType | AnyTypePathSelectorType[]
-    ? TRest extends TypePathType
-      ? TypePathGet<TRest, ExtractSelection<TFirst, TValue>>
-      : ExtractSelection<TFirst, TValue>
-    : []
-  : []
+
+/** What reading a path gives, step for step with TypePaths.getValue. A path that can't lead anywhere is never. */
+export type TypePathGet<TSelectors extends TypePathType, TValue> = IsTuple<TSelectors> extends false
+  ? unknown
+  : TSelectors extends [infer TFirst, ...infer TRest extends TypePathType]
+  ? [TFirst] extends [never]
+    ? never
+    : TFirst extends CollectingSelectorType
+    ? OrMissing<TValue, CollectFrom<TFirst, TRest, NonNullable<TValue>>>
+    : ContinueGet<TRest, ReadField<SelectorKey<TFirst>, TValue>>
+  : TValue
+
+/** What can be written to a path. Unlike a read, it isn't undefined just because something on the way might be missing. */
+export type TypePathSet<TSelectors extends TypePathType, TValue> = IsTuple<TSelectors> extends false
+  ? unknown
+  : TSelectors extends [infer TFirst, ...infer TRest extends TypePathType]
+  ? [TFirst] extends [never]
+    ? never
+    : TypePathSet<TRest, Field<SelectorKey<TFirst>, NonNullable<TValue>>>
+  : TValue
+
+/** Intersected with a path parameter so that a path that can't lead anywhere is a type error. */
+export type ExistingTypePath<TSelectors extends TypePathType, TValue> = [TypePathGet<TSelectors, TValue>] extends [never]
+  ? { error: 'Nothing is at this path' }
+  : unknown
 
 // JOHN we don't have all of the concrete types represented here
 export type NameSelector = string
@@ -37,39 +53,13 @@ export interface AnyIndexSelectorType extends IndexSelectorType<number> {}
 export interface WildcardSelectorType {
   type: 'WildcardSelector'
 }
-export interface ArraySliceSelectorType<
-  TStart extends number | never = never,
-  TEnd extends number | never = never,
-  TStep extends number | never = never
-> {
-  type: 'ArraySliceSelector'
-  start: TStart
-  end: TEnd
-  step: TStep
-}
-export interface AnySliceSelectorType extends ArraySliceSelectorType<any, any, any> {}
 
 type AnyObjectPathSelectorType = AnyIndexSelectorType | AnyNameSelectorType
-type AnyTypePathSelectorType = AnyObjectPathSelectorType | WildcardSelectorType | AnySliceSelectorType
+type AnyTypePathSelectorType = AnyObjectPathSelectorType | WildcardSelectorType
 
-type ParseBracketSelector<TInner extends string> =
-  TInner extends `${infer TStart extends number}:${infer TEnd extends number}:${infer TStep extends number}`
-    ? ArraySliceSelectorType<TStart, TEnd, TStep>
-    : TInner extends `:${infer TEnd extends number}:${infer TStep extends number}`
-    ? ArraySliceSelectorType<never, TEnd, TStep>
-    : TInner extends `::${infer TStep extends number}`
-    ? ArraySliceSelectorType<never, never, TStep>
-    : TInner extends `${infer TStart extends number}:${infer TEnd extends number}`
-    ? ArraySliceSelectorType<TStart, TEnd, never>
-    : TInner extends `:${infer TEnd extends number}`
-    ? ArraySliceSelectorType<never, TEnd, never>
-    : TInner extends `${string}"${infer TKey}"${string}`
-    ? NameSelectorType<FormatString<TKey>>
-    : TInner extends `${string}'${infer TKey}'${string}`
-    ? NameSelectorType<FormatString<TKey>>
-    : TInner extends `${infer TStart extends number}`
-    ? IndexSelectorType<TStart>
-    : never
+type ParseBracketSelector<TInner extends string> = StripWhitespace<TInner> extends `${infer TIndex extends number}`
+  ? IndexSelectorType<TIndex>
+  : never
 
 type ParseBracketIndexInner<T> = T extends `${infer TFirst},${infer TRest}`
   ? [ParseBracketSelector<TFirst>, ...ParseBracketIndexInner<TRest>]
@@ -155,101 +145,152 @@ export type ParseObjectPath<TPath extends string> = FilterObjectPathSelectors<Pa
 export type ObjectPathType = Array<Arrayable<AnyObjectPathSelectorType>>
 export type TypePathType = Array<Arrayable<AnyTypePathSelectorType>>
 
-export type InferObjectPath<TPath extends TypePathConcreteType> = ObjectPathType
-export type InferTypePath<TPath extends TypePathConcreteType> = TypePathType
+export type InferObjectPath<TPath extends TypePathConcreteType> = InferTypePath<TPath> extends infer T extends ObjectPathType ? T : ObjectPathType
+export type InferTypePath<TPath extends TypePathConcreteType> = IsTuple<TPath> extends false
+  ? TypePathType
+  : { -readonly [K in keyof TPath]: InferSelector<TPath[K]> } extends infer T extends TypePathType
+  ? T
+  : TypePathType
 
-type ExtractRecordSelection<TSelector extends AnyTypePathSelectorType, TValue extends AnyRecord> = TSelector extends WildcardSelectorType
-  ? Array<TValue[keyof TValue]>
-  : TSelector extends NameSelectorType<infer TKey>
-  ? TKey extends keyof TValue
-    ? TValue[TKey]
-    : never
-  : never
-
-type ExtractArraySelection<TSelector extends AnyTypePathSelectorType, TValue extends AnyArray> = TSelector extends WildcardSelectorType
-  ? TValue
-  : TSelector extends IndexSelectorType<infer TIndex>
-  ? PickArray<TIndex, TValue>
-  : TSelector extends ArraySliceSelectorType<infer TStart, infer TEnd> // TODO: Handle step somehow
-  ? Slice<TValue, OrDefault<TStart, 0>, OrDefault<TEnd, TValue['length']>>
-  : TSelector extends NameSelectorType<infer TKey>
-  ? PickArrayField<TValue, TKey>
-  : TSelector extends WildcardSelectorType
-  ? TValue
-  : []
-
-type ExtractMultipleArraySelections<TSelectors extends AnyTypePathSelectorType[], TValue extends AnyArray> = TSelectors['length'] extends 0
-  ? []
-  : TSelectors extends [infer TFirst, ...infer TRest]
-  ? TFirst extends AnyTypePathSelectorType
-    ? TRest extends AnyTypePathSelectorType[]
-      ? [ExtractArraySelection<TFirst, TValue>, ...ExtractMultipleArraySelections<TRest, TValue>]
-      : ExtractArraySelection<TFirst, TValue>
-    : []
-  : []
-
-type ExtractSelection<TSelector extends AnyTypePathSelectorType | AnyTypePathSelectorType[], TValue> = TValue extends any
-  ? TValue extends undefined
-    ? undefined
-    : TValue extends null
-    ? undefined
-    : TValue extends AnyArray
-    ? TSelector extends AnyTypePathSelectorType[]
-      ? TSelector['length'] extends 1
-        ? ExtractArraySelection<TSelector[0], Extract<TValue, AnyArray>>
-        : ExtractMultipleArraySelections<TSelector, Extract<TValue, AnyArray>>
-      : TSelector extends AnyTypePathSelectorType
-      ? ExtractArraySelection<TSelector, Extract<TValue, AnyArray>>
-      : never
-    : TValue extends AnyRecord
-    ? TSelector extends AnyTypePathSelectorType
-      ? ExtractRecordSelection<TSelector, Extract<TValue, AnyRecord>>
-      : never
-    : never
+type InferSelector<TSelector> = TSelector extends WildcardSelector
+  ? WildcardSelectorType
+  : TSelector extends string
+  ? NameSelectorType<TSelector>
+  : TSelector extends readonly number[]
+  ? { -readonly [K in keyof TSelector]: TSelector[K] extends number ? IndexSelectorType<TSelector[K]> : never }
   : never
 
 type AnyRecord = Record<PropertyKey, any>
-type AnyArray = any[]
+type AnyArray = readonly any[]
 type StripWhitespace<T extends string> = T extends ` ${infer TRest}`
   ? StripWhitespace<TRest>
   : T extends `${infer TRest} `
   ? StripWhitespace<TRest>
   : T
-type StripQuotes<T extends string> = T extends `'${infer TValue}'` ? TValue : T extends `"${infer TValue}"` ? TValue : T
-type FormatString<T extends string> = '' extends T ? never : StripQuotes<StripWhitespace<T>>
 
-type PickArray<TIndex extends number, TArray extends any[]> = TArray['length'] extends 0
-  ? never
-  : TArray extends [...infer TRest, infer TLast]
-  ? TIndex extends TRest['length']
-    ? TLast
-    : PickArray<TIndex, TRest>
-  : TArray extends Array<infer T>
-  ? T | undefined
+type IsAny<T> = 0 extends 1 & T ? true : false
+type IsTuple<T extends AnyArray> = number extends T['length'] ? false : true
+
+type CollectingSelectorType = WildcardSelectorType | [AnyIndexSelectorType, AnyIndexSelectorType, ...AnyIndexSelectorType[]]
+
+type IndexKey<TIndex extends number> = { index: `${TIndex}` }
+type SelectorKey<TSelector> = TSelector extends NameSelectorType<infer TKey>
+  ? TKey
+  : TSelector extends [IndexSelectorType<infer TIndex>]
+  ? IndexKey<TIndex>
   : never
 
-type ToPositive<N extends number, Arr extends unknown[]> = `${N}` extends `-${infer P extends number}` ? Slice<Arr, P>['length'] : N
+// The type at a key, for each member of a union that has it; never when none do
+type Field<TKey, TValue> = IsAny<TValue> extends true
+  ? any
+  : unknown extends TValue
+  ? unknown
+  : TValue extends AnyArray
+  ? ArrayField<TKey extends { index: infer TIndex } ? TIndex : TKey, TValue>
+  : TValue extends AnyRecord
+  ? RecordField<TKey, TValue>
+  : never
 
-type InitialN<Arr extends unknown[], N extends number, _Acc extends unknown[] = []> = _Acc['length'] extends N | Arr['length']
-  ? _Acc
-  : InitialN<Arr, N, [..._Acc, Arr[_Acc['length']]]>
+type ArrayField<TKey, TValue extends AnyArray> = IsTuple<TValue> extends true
+  ? TKey extends `${number}` & keyof TValue
+    ? TValue[TKey]
+    : never
+  : TKey extends `${number}`
+  ? TValue[number]
+  : never
 
-type Slice<Arr extends unknown[], Start extends number = 0, End extends number = Arr['length']> = InitialN<Arr, ToPositive<End, Arr>> extends [
-  ...InitialN<Arr, ToPositive<Start, Arr>>,
-  ...infer Rest
-]
-  ? Rest
+type RecordField<TKey, TValue> = TKey extends keyof TValue
+  ? TValue[TKey]
+  : TKey extends `${infer TIndex extends number}`
+  ? TIndex extends keyof TValue
+    ? TValue[TIndex]
+    : never
+  : never
+
+// True for each member of a union that might have nothing at the key
+type MayMiss<TKey, TValue> = TValue extends null | undefined
+  ? true
+  : TValue extends AnyArray
+  ? IsTuple<TValue> extends false
+    ? true
+    : IsMissing<TKey, TValue>
+  : string extends keyof TValue
+  ? true
+  : IsMissing<TKey, TValue>
+
+type IsMissing<TKey, TValue> = [Field<TKey, TValue>] extends [never] ? true : false
+
+type ReadField<TKey, TValue> = IsAny<TValue> extends true
+  ? any
+  : unknown extends TValue
+  ? unknown
+  : [Field<TKey, NonNullable<TValue>>] extends [never]
+  ? never
+  : Field<TKey, NonNullable<TValue>> | (true extends MayMiss<TKey, TValue> ? undefined : never)
+
+type ContinueGet<TRest extends TypePathType, TValue> = [TValue] extends [never] ? never : TypePathGet<TRest, TValue>
+
+// A read stops at a missing value and gives undefined
+type OrMissing<TValue, TResult> = [TResult] extends [never] ? never : TResult | (Extract<TValue, null | undefined> extends never ? never : undefined)
+
+type CollectFrom<TSelector, TRest extends TypePathType, TValue> = IsAny<TValue> extends true
+  ? any
+  : unknown extends TValue
+  ? unknown
+  : TValue extends any
+  ? ContinueCollect<TRest, Collect<TSelector, TValue>>
+  : never
+
+type ContinueCollect<TRest extends TypePathType, TItems> = [TItems] extends [never] ? never : TItems extends AnyArray ? GetEach<TRest, TItems> : never
+
+// The items a wildcard or a list of indices picks out of one value
+type Collect<TSelector, TValue> = TSelector extends WildcardSelectorType
+  ? TValue extends AnyArray
+    ? TValue
+    : TValue extends AnyRecord
+    ? Array<TValue[keyof TValue]>
+    : never
+  : TValue extends AnyArray
+  ? NeverIfAllNever<{
+      [K in keyof TSelector]: TSelector[K] extends IndexSelectorType<infer TIndex> ? ReadField<IndexKey<TIndex>, TValue> : never
+    }>
+  : never
+
+// Once a path has collected items, every later selector applies to each of them
+type GetEach<TSelectors extends TypePathType, TItems extends AnyArray> = TSelectors extends [infer TFirst, ...infer TRest extends TypePathType]
+  ? [TFirst] extends [never]
+    ? never
+    : ContinueCollect<
+        TRest,
+        TFirst extends CollectingSelectorType
+          ? CollectEach<TFirst, TItems>
+          : NeverIfAllNever<{ [K in keyof TItems]: ReadField<SelectorKey<TFirst>, TItems[K]> }>
+      >
+  : TItems
+
+type CollectEach<TSelector, TItems extends AnyArray> = [Collect<TSelector, NonNullable<TItems[number]>>] extends [never]
+  ? never
+  : IsTuple<TItems> extends true
+  ? FlattenEach<TSelector, TItems>
+  : Array<ItemOf<Collect<TSelector, NonNullable<TItems[number]>>>>
+
+type FlattenEach<TSelector, TItems extends AnyArray> = TItems extends readonly [infer TFirst, ...infer TRest]
+  ? [...ItemsOf<TFirst, Collect<TSelector, NonNullable<TFirst>>>, ...FlattenEach<TSelector, TRest>]
   : []
 
-type PickArrayField<TArr extends any[], TKey extends string> = TArr extends [infer TFirst, ...infer TRest]
-  ? [TFirst[TKey & keyof TFirst], ...PickArrayField<TRest, TKey>]
-  : TArr extends []
+type ItemOf<TItems> = TItems extends AnyArray ? TItems[number] : never
+type ItemsOf<TValue, TItems> = [TItems] extends [never]
   ? []
-  : TArr extends Array<infer T>
-  ? Array<T extends any ? (TKey extends keyof T ? T[TKey] : undefined) : never>
-  : []
+  : Extract<TValue, null | undefined> extends never
+  ? Extract<TItems, AnyArray>
+  : Array<ItemOf<TItems>>
 
-type OrDefault<T, D> = [T] extends [never] ? D : T
+// An item with nothing at the path reads as undefined, unless that's true of all of them
+type NeverIfAllNever<TItems> = TItems extends AnyArray
+  ? [TItems[number]] extends [never]
+    ? never
+    : { [K in keyof TItems]: [TItems[K]] extends [never] ? undefined : TItems[K] }
+  : never
 
 // JOHN
 type HasNever<T extends Array<any>> = T extends readonly [infer Head, ...infer Tail]
